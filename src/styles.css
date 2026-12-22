@@ -608,7 +608,7 @@ code {
   top: 78px;
   right: 12px;
   width: 332px;
-  max-height: calc(100vh - 165px);
+  max-height: calc(100vh - 196px);
   overflow-y: auto;
   background: var(--surface);
   backdrop-filter: blur(12px);

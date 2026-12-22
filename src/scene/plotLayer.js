@@ -336,7 +336,12 @@ export function buildPlotLayer(plotsData) {
       ring.visible = false;
       return;
     }
-    const p = entries.get(id).plot;
+    const e = entries.get(id);
+    if (ring === selRing && e.isHero) {
+      ring.visible = false; // Hero Plot 476 already has its dedicated emerald beacon ring
+      return;
+    }
+    const p = e.plot;
     ring.position.set(p.x, 0.58, p.z);
     const sc = Math.max(0.95, Math.min(2.1, Math.max(p.widthM || 6, p.depthM || 8) / 8.5));
     ring.scale.set(sc, sc, 1);

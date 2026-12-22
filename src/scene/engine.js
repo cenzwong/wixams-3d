@@ -42,7 +42,8 @@ export function createEngine(container, { onTick, onCameraMove } = {}) {
   controls.minDistance = 24;
   controls.maxDistance = 3000;
   controls.screenSpacePanning = false;
-  controls.target.set(-40, 0, 10);
+  controls.target.set(-170, 0, 20);
+  camera.position.set(40, 1280, 1480);
   controls.update();
 
   // Lighting: soft semi-realistic architectural daylight driven by SunCalc

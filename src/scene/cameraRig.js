@@ -3,8 +3,8 @@ import * as THREE from 'three';
 export const CAMERA_PRESETS = {
   town: {
     label: 'Town View',
-    target: [-30, 0, 10],
-    offset: [220, 1140, 1280],
+    target: [-170, 0, 20],
+    offset: [210, 1280, 1460],
   },
   'v1-lakeview': {
     label: 'Lakeview (V1)',
@@ -13,8 +13,8 @@ export const CAMERA_PRESETS = {
   },
   'v2-willow-grove': {
     label: 'Willow Grove (V2)',
-    target: [-80, 0, 60],
-    offset: [200, 440, 480],
+    target: [-120, 0, 80],
+    offset: [230, 580, 640],
   },
   'willow-grove-31': {
     label: 'Parcel 3.1 (Barratt)',

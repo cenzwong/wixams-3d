@@ -105,7 +105,7 @@ export function mountAppUI({
   sidebar.setAttribute('aria-label', 'Explorer controls');
   sidebar.innerHTML = `
     <div class="search-wrap">
-      <input type="search" id="search-input" placeholder="Search plot #, house type, village, street…" autocomplete="off" />
+      <input type="search" id="search-input" placeholder="Search plot #, house type, zone…" autocomplete="off" />
       <div class="search-results" id="search-results" hidden></div>
     </div>
 
@@ -303,6 +303,8 @@ export function mountAppUI({
   function selectPlot(plot, { fly = true, close = false } = {}) {
     state.selectedPlotId = plot.id;
     state.selectedZoneId = null;
+    if (plot.isHero) setActiveViewPill('plot-476');
+    else setActiveViewPill('v2-willow-grove');
     plotLayer.setSelected(plot.id);
     zoneLayer.setSelected(null);
     detailPanel.showPlot(plot);
