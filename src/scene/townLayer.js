@@ -298,33 +298,45 @@ export function buildTownLayer(context) {
   ground.receiveShadow = true;
   group.add(ground);
 
-  // 2) Green spaces (grass, park, pitch, wood)
-  const greenBuckets = { grass: [], park: [], pitch: [], wood: [] };
+  // 2) Green spaces (grass, park, pitch, wood) — split developer site-plan greens so
+  //    Present Day mode shows pure existing OSM greens.
+  const devGreensGroup = new THREE.Group();
+  devGreensGroup.name = 'DeveloperSitePlanGreens';
+  group.add(devGreensGroup);
+
   const greenY = { grass: 0.02, park: 0.035, pitch: 0.05, wood: 0.045 };
-  for (const g of context.greens || []) {
-    const geo = makeFlatPoly(g.pts, greenY[g.kind] || 0.02);
-    if (geo && greenBuckets[g.kind]) greenBuckets[g.kind].push(geo);
-  }
   const greenColors = {
     grass: 0xccdab8,
     park: 0xbad0a4,
     pitch: 0xa4c48c,
     wood: 0x9cb48a,
   };
-  for (const [kind, list] of Object.entries(greenBuckets)) {
-    if (!list.length) continue;
-    const merged = mergeGeometries(list, false);
-    const mat = new THREE.MeshStandardMaterial({
-      color: greenColors[kind],
-      roughness: 0.95,
-      polygonOffset: true,
-      polygonOffsetFactor: -1,
-      polygonOffsetUnits: -1,
-    });
-    const mesh = new THREE.Mesh(merged, mat);
-    mesh.receiveShadow = true;
-    group.add(mesh);
+  const osmGreenBuckets = { grass: [], park: [], pitch: [], wood: [] };
+  const devGreenBuckets = { grass: [], park: [], pitch: [], wood: [] };
+  for (const g of context.greens || []) {
+    const geo = makeFlatPoly(g.pts, greenY[g.kind] || 0.02);
+    if (!geo) continue;
+    const targetBuckets = g.source === 'developer_site_plan' ? devGreenBuckets : osmGreenBuckets;
+    if (targetBuckets[g.kind]) targetBuckets[g.kind].push(geo);
   }
+  function flushGreenBuckets(buckets, targetGroup) {
+    for (const [kind, list] of Object.entries(buckets)) {
+      if (!list.length) continue;
+      const merged = mergeGeometries(list, false);
+      const mat = new THREE.MeshStandardMaterial({
+        color: greenColors[kind],
+        roughness: 0.95,
+        polygonOffset: true,
+        polygonOffsetFactor: -1,
+        polygonOffsetUnits: -1,
+      });
+      const mesh = new THREE.Mesh(merged, mat);
+      mesh.receiveShadow = true;
+      targetGroup.add(mesh);
+    }
+  }
+  flushGreenBuckets(osmGreenBuckets, group);
+  flushGreenBuckets(devGreenBuckets, devGreensGroup);
 
   // 3) Water bodies & streams
   const waterGeos = [];
@@ -478,22 +490,35 @@ export function buildTownLayer(context) {
     group.add(tm);
   }
 
-  // 6) Merged OSM Buildings by natural architectural palette
-  const buckets = {
-    resWarm: [],
-    resLight: [],
-    resBrick: [],
-    roofSlate: [],
-    roofClay: [],
-    school: [],
-    industrial: [],
-    commercial: [],
-    garage: [],
-    construction: [],
-  };
-  const roofBuckets = []; // keep track for visual mode toggling
+  // 6) Merged OSM Buildings split into base (`!b.sup`) and superseded (`Boolean(b.sup)`).
+  //    Superseded OSM buildings are hidden in Future Build-out so developer site-plan
+  //    buildings never overlap/duplicate, and shown again in Present Day mode.
+  const osmBaseGroup = new THREE.Group();
+  osmBaseGroup.name = 'OsmBuildingsBase';
+  const osmSupersededGroup = new THREE.Group();
+  osmSupersededGroup.name = 'OsmBuildingsSuperseded';
+  osmSupersededGroup.visible = false;
+  group.add(osmBaseGroup, osmSupersededGroup);
+
+  function makeBuildingBuckets() {
+    return {
+      resWarm: [],
+      resLight: [],
+      resBrick: [],
+      roofSlate: [],
+      roofClay: [],
+      school: [],
+      industrial: [],
+      commercial: [],
+      garage: [],
+      construction: [],
+    };
+  }
+  const baseBuckets = makeBuildingBuckets();
+  const supBuckets = makeBuildingBuckets();
 
   for (const b of context.buildings || []) {
+    const buckets = b.sup ? supBuckets : baseBuckets;
     if (b.k === 'construction') {
       const geo = makeExtrudedPoly(b.pts, Math.max(3.6, b.h));
       if (geo) buckets.construction.push(geo);
@@ -553,26 +578,29 @@ export function buildTownLayer(context) {
   };
 
   const naturalColors = {};
-  const buildingMeshes = {};
+  const allBuildingEntries = [];
 
-  for (const [key, list] of Object.entries(buckets)) {
-    if (!list.length) continue;
-    const def = matDefs[key];
-    const mat = new THREE.MeshStandardMaterial({
-      color: def.color,
-      roughness: def.roughness,
-      transparent: Boolean(def.transparent),
-      opacity: def.opacity ?? 1.0,
-    });
-    const mesh = new THREE.Mesh(mergeGeometries(list, false), mat);
-    mesh.castShadow = key !== 'garage';
-    mesh.receiveShadow = true;
-    mesh.name = `TownBuildings_${key}`;
-    group.add(mesh);
-    buildingMeshes[key] = mesh;
-    naturalColors[key] = def.color;
-    if (key.startsWith('roof')) roofBuckets.push(mesh);
+  function flushBuildingBuckets(buckets, targetGroup, suffix) {
+    for (const [key, list] of Object.entries(buckets)) {
+      if (!list.length) continue;
+      const def = matDefs[key];
+      const mat = new THREE.MeshStandardMaterial({
+        color: def.color,
+        roughness: def.roughness,
+        transparent: Boolean(def.transparent),
+        opacity: def.opacity ?? 1.0,
+      });
+      const mesh = new THREE.Mesh(mergeGeometries(list, false), mat);
+      mesh.castShadow = key !== 'garage';
+      mesh.receiveShadow = true;
+      mesh.name = `TownBuildings_${key}${suffix}`;
+      targetGroup.add(mesh);
+      allBuildingEntries.push({ key, mesh });
+      naturalColors[key] = def.color;
+    }
   }
+  flushBuildingBuckets(baseBuckets, osmBaseGroup, '');
+  flushBuildingBuckets(supBuckets, osmSupersededGroup, '_Superseded');
 
   // 7) Instanced architectural trees placed strictly inside OSM wood/park polygons
   const rng = mulberry32(20261222);
@@ -648,14 +676,14 @@ export function buildTownLayer(context) {
    */
   function setVisualMode(mode) {
     const muted = mode !== 'natural' && mode !== 'developer';
-    for (const [key, mesh] of Object.entries(buildingMeshes)) {
+    for (const { key, mesh } of allBuildingEntries) {
       if (key === 'construction') {
         mesh.material.color.setHex(mode === 'construction' ? 0xd97724 : mode === 'planning' ? 0x7d868c : naturalColors[key]);
         continue;
       }
       if (!muted) {
         mesh.material.color.setHex(naturalColors[key]);
-        mesh.material.opacity = matDefs[key].opacity ?? 1.0;
+        mesh.material.opacity = buildingsFaded ? Math.min(matDefs[key].opacity ?? 1.0, 0.28) : (matDefs[key].opacity ?? 1.0);
       } else {
         const tint = key.startsWith('roof') ? 0xbcc1bf : 0xe8eae6;
         mesh.material.color.setHex(tint);
@@ -690,12 +718,14 @@ export function buildTownLayer(context) {
 
   function setPresentDayMode(present) {
     isPresentDay = Boolean(present);
+    osmSupersededGroup.visible = isPresentDay;
+    devGreensGroup.visible = !isPresentDay;
     applyRoadVisibility();
   }
 
   function setBuildingFade(faded) {
     buildingsFaded = Boolean(faded);
-    for (const [key, mesh] of Object.entries(buildingMeshes)) {
+    for (const { key, mesh } of allBuildingEntries) {
       const baseOp = matDefs[key].opacity ?? 1.0;
       const targetOp = buildingsFaded ? Math.min(baseOp, 0.28) : baseOp;
       mesh.material.transparent = targetOp < 1.0;

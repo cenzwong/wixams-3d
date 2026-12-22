@@ -340,6 +340,17 @@ export function mountAppUI({
     onFocusPlot: (plot) => cameraRig.focusPlot(plot, { close: true }),
     onSelectPlot: (plot) => selectPlot(plot, { fly: true, close: true }),
     onOpenNorbury: (plot) => openNorburyViewer(plot),
+    onOverlayPlan: (planId) => {
+      setConceptualView('source-plans');
+      sitePlanLayer.setPlanVisible(planId, true);
+      state.compareFade = true;
+      const fadeCb = sidebar.querySelector('#sp-compare-fade');
+      if (fadeCb) fadeCb.checked = true;
+      townLayer.setBuildingFade(true);
+      plotLayer.setBuildingFade(true);
+      const b = sitePlanLayer.focusPlanBounds(planId);
+      if (b) cameraRig.focusExtent(b);
+    },
   });
 
   function openNorburyViewer(plot) {
@@ -377,13 +388,19 @@ export function mountAppUI({
         const hasOverlay = Boolean(st?.hasCorners);
         const al = p.alignment || {};
         const rmseBadge = al.rmseM != null
-          ? `RMSE ${al.rmseM} m${al.independentCheckRmseM != null ? ` · check ${al.independentCheckRmseM} m` : ''}`
+          ? `fit ${al.rmseM} m${al.independentCheckRmseM != null ? ` · check ${al.independentCheckRmseM} m` : ''}`
           : p.coverageStatus.replaceAll('_', ' ');
+        const planCovLabel = (p.planCoverage || p.coverageStatus || 'unknown').replaceAll('_', ' ');
+        const modelCovLabel = (p.modelCoverage || 'none').replaceAll('_', ' ');
+        const uc = p.unitCounts;
+        const unitLabel = uc && (uc.digitisedUnits != null || uc.plannedUnits != null)
+          ? `${uc.digitisedUnits ?? 0}${uc.plannedUnits ? ` / ${uc.plannedUnits}` : ''} units`
+          : '';
         const isWarn = Boolean(al.warning) || p.coverageStatus === 'superseded' || p.coverageStatus === 'missing_plan';
         const statusLabel = st?.textureStatus === 'loaded'
           ? 'Loaded'
           : st?.textureStatus === 'unavailable'
-            ? 'Local image missing'
+            ? 'Image unavailable'
             : st?.textureStatus === 'loading'
               ? 'Loading…'
               : st?.textureStatus === 'no_asset'
@@ -405,6 +422,10 @@ export function mountAppUI({
             <div class="sp-card__badges">
               <span class="sp-badge ${p.coverageStatus === 'georeferenced_overlay' ? 'is-good' : p.coverageStatus === 'missing_plan' ? 'is-miss' : p.coverageStatus === 'superseded' ? 'is-sup' : ''}">${esc(rmseBadge)}</span>
               ${statusLabel ? `<span class="sp-tex-note">${esc(statusLabel)}</span>` : ''}
+            </div>
+            <div class="sp-card__meta">
+              <span>Plan: <code>${esc(planCovLabel)}</code></span>
+              <span>3D: <code>${esc(modelCovLabel)}</code>${unitLabel ? ` · ${esc(unitLabel)}` : ''}</span>
             </div>
             ${isWarn && al.warning ? `<div class="sp-warn">${esc(al.warning)}</div>` : ''}
             ${p.supersededBy ? `<div class="sp-warn">Superseded by <code>${esc(p.supersededBy)}</code></div>` : ''}
@@ -523,7 +544,7 @@ export function mountAppUI({
       viewBanner.innerHTML = '<strong>Present Day</strong> — Showing existing OpenStreetMap buildings &amp; roads only.';
     } else if (isSource) {
       viewBanner.hidden = false;
-      viewBanner.innerHTML = '<strong>Source Site Plans</strong> — Georeferenced drawings over town geometry. Local rasters are gitignored; use “Load local image…” if unavailable.';
+      viewBanner.innerHTML = '<strong>Source Site Plans</strong> — Georeferenced official developer site plans bundled in repo. Toggle overlays, adjust opacity, or fade 3D buildings to verify alignment.';
       renderSourcePlansList();
     } else {
       viewBanner.hidden = true;

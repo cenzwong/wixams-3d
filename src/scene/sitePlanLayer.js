@@ -57,7 +57,10 @@ export function buildSitePlanLayer(inventory) {
 
   function frameStyleForPlan(plan) {
     if (plan.coverageStatus === 'superseded') return { color: 0x8a7a9c, dashed: true };
-    if (plan.coverageStatus === 'georeferenced_overlay' && plan.alignment?.rmseM != null && plan.alignment.rmseM <= 6 && !plan.alignment?.independentCheckRmseM) {
+    const al = plan.alignment || {};
+    const fitOk = al.rmseM != null && al.rmseM <= 8;
+    const checkOk = al.independentCheckRmseM == null || al.independentCheckRmseM <= 8;
+    if (plan.coverageStatus === 'georeferenced_overlay' && fitOk && checkOk) {
       return { color: 0x23493f, dashed: false };
     }
     return { color: 0xc4832b, dashed: true };

@@ -25,6 +25,7 @@ export const DEVELOPER_STYLES = {
   'David Wilson Homes': { label: 'David Wilson Homes', color: '#8d5284', hex: 0x8d5284 },
   'Tilia Homes': { label: 'Tilia Homes', color: '#2e867a', hex: 0x2e867a },
   'Hopkins Homes': { label: 'Hopkins Homes', color: '#3a6cac', hex: 0x3a6cac },
+  'Tilia & Hopkins (Affordable)': { label: 'Tilia & Hopkins (Affordable)', color: '#6b9ebb', hex: 0x6b9ebb },
   'Abbey New Homes': { label: 'Abbey New Homes', color: '#c4842a', hex: 0xc4842a },
   'Taylor Wimpey': { label: 'Taylor Wimpey', color: '#ac4462', hex: 0xac4462 },
   'Vistry / Amplius': { label: 'Vistry / Amplius', color: '#6a8a3e', hex: 0x6a8a3e },

@@ -64,6 +64,7 @@ export function createDetailPanel(container, {
   onFocusPlot,
   onSelectPlot,
   onOpenNorbury,
+  onOverlayPlan,
   sourcesIndex,
   allPlots = [],
   context = null,
@@ -139,6 +140,7 @@ export function createDetailPanel(container, {
     const alignWarning = plot.alignmentWarning || null;
 
     const specs = [
+      plot.unitCount > 1 ? `${plot.unitCount} units` : null,
       plot.bedrooms ? `${plot.bedrooms} bed` : null,
       plot.storeys ? `${plot.storeys} storey` : null,
       plot.heightM ? `~${plot.heightM} m high` : null,
@@ -197,12 +199,16 @@ export function createDetailPanel(container, {
       `
       : '';
 
+    const plotLabel = String(plot.plotNumber || '').startsWith('Plot')
+      ? esc(plot.plotNumber)
+      : `Plot ${esc(plot.plotNumber)}`;
     const titleLine = plot.isProposed
       ? esc(plot.houseType)
-      : `Plot ${esc(plot.plotNumber)} · ${esc(plot.houseType)}`;
+      : `${plotLabel} · ${esc(plot.houseType)}`;
     const eyebrowLine = plot.developmentName
       ? `${esc(plot.developmentName)} · ${esc(plot.developer)}`
       : `${esc(plot.parcelName)} · ${esc(plot.developer)}`;
+    const canOverlayPlan = Boolean(linkedPlan?.alignment?.cornersXZ?.length === 4);
 
     panel.innerHTML = `
       <div class="detail-head">
@@ -228,6 +234,7 @@ export function createDetailPanel(container, {
 
       <div class="detail-actions">
         <button type="button" class="btn-secondary" id="btn-focus-plot">Zoom to Plot</button>
+        ${canOverlayPlan ? '<button type="button" class="btn-secondary" id="btn-overlay-plan">Overlay Site Plan</button>' : ''}
       </div>
 
       <div class="section-heading">Future Surroundings</div>
@@ -279,6 +286,8 @@ export function createDetailPanel(container, {
 
     panel.querySelector('#btn-close-detail').onclick = () => onClose?.();
     panel.querySelector('#btn-focus-plot').onclick = () => onFocusPlot?.(plot);
+    const overlayBtn = panel.querySelector('#btn-overlay-plan');
+    if (overlayBtn && linkedPlan) overlayBtn.onclick = () => onOverlayPlan?.(linkedPlan.id);
     const norbBtn = panel.querySelector('#btn-open-norbury');
     if (norbBtn) norbBtn.onclick = () => onOpenNorbury?.(plot);
     panel.querySelectorAll('[data-neighbour-id]').forEach((btn) => {

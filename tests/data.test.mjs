@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { latLonToScene, sceneToLatLon } from '../src/data/projection.js';
@@ -25,6 +25,33 @@ const VALID_COVERAGE = new Set([
   'missing_plan',
   'superseded',
 ]);
+const VALID_PLAN_COV = new Set([
+  'saved_georeferenced',
+  'saved_not_georeferenced',
+  'catalogued_url_only',
+  'missing_plan',
+  'superseded',
+]);
+const VALID_MODEL_COV = new Set([
+  'complete_footprints',
+  'partial_footprints',
+  'roads_and_parcel_only',
+  'parcel_outline_only',
+  'conceptual_massing',
+  'none',
+]);
+
+function pointInPolygon(px, pz, pts) {
+  let inside = false;
+  for (let i = 0, j = pts.length - 1; i < pts.length; j = i++) {
+    const [xi, zi] = pts[i];
+    const [xj, zj] = pts[j];
+    if ((zi > pz) !== (zj > pz) && px < ((xj - xi) * (pz - zi)) / ((zj - zi) || 1e-12) + xi) {
+      inside = !inside;
+    }
+  }
+  return inside;
+}
 
 test('projection round-trips within 0.01 m across Wixams', () => {
   const samples = [
@@ -69,10 +96,10 @@ test('willow-grove-plots.json has unique IDs, honest 3-1-2b alignment, and 5-tie
 
   assert.ok(data.metadata.alignments['r8-r9'].rmseM < 5);
   assert.ok(data.metadata.alignments['3-1-1b'].rmseM < 6);
-  // Zero-DoF stitch MUST NOT report rmseM === 0
-  assert.notEqual(data.metadata.alignments['3-1-2b'].rmseM, 0, '3-1-2b zero-DoF stitch must not report 0 m RMSE');
-  assert.ok(data.metadata.alignments['3-1-2b'].independentCheckRmseM > 10);
-  assert.ok(data.metadata.alignments['3-1-2b'].alignmentWarning);
+  // Parcel 3.1 (2B) is re-aligned onto a validated 10-GCP fit (never zero-DoF 0 m!)
+  const al2b = data.metadata.alignments['3-1-2b'];
+  assert.ok(typeof al2b.rmseM === 'number' && al2b.rmseM > 0 && al2b.rmseM < 6, `unexpected 3-1-2b rmseM: ${al2b.rmseM}`);
+  assert.ok(typeof al2b.independentCheckRmseM === 'number' && al2b.independentCheckRmseM < 20, `unexpected 3-1-2b check RMSE: ${al2b.independentCheckRmseM}`);
 });
 
 test('town-zones.geojson includes villages and explicitly flags proposed zones', () => {
@@ -131,17 +158,21 @@ test('town-context.json includes tagged OSM, developer site-plan, and masterplan
   }
 });
 
-test('developer-plans.json has NO synthetic row_plots or OSM-* fabrications', () => {
+test('developer-plans.json unifies all developers with zero synthetic OSM-* plots', () => {
   const dp = readJson('public/data/developer-plans.json');
-  assert.equal(dp.plots.length, 6, 'expected ONLY the 6 proposed Town Centre conceptual blocks');
-  assert.equal(dp.parcels.length, 6, 'expected 6 honest developer parcel outlines');
+  assert.ok(dp.plots.length >= 450, `expected >= 450 developer plots/buildings, got ${dp.plots.length}`);
+  assert.equal(dp.parcels.length, 6, 'expected 6 developer parcel outlines');
 
-  for (const p of dp.plots) {
-    assert.equal(p.village, 'town-centre');
+  const tcBlocks = dp.plots.filter((p) => p.village === 'town-centre');
+  assert.equal(tcBlocks.length, 6, 'expected all 6 proposed Town Centre conceptual blocks preserved');
+  for (const p of tcBlocks) {
     assert.equal(p.planningStatus, 'proposed');
     assert.equal(p.constructionStatus, 'planned');
     assert.equal(p.geometryConfidence, 'masterplan_conceptual');
+  }
+  for (const p of dp.plots) {
     assert.ok(!String(p.plotNumber).startsWith('OSM-'), `synthetic OSM plot found: ${p.id}`);
+    assert.ok(Array.isArray(p.footprint) && p.footprint.length >= 3, `missing footprint for ${p.id}`);
   }
   for (const parcel of dp.parcels) {
     assert.ok(VALID_CONF.has(parcel.geometryConfidence), `invalid parcel confidence: ${parcel.id}`);
@@ -149,7 +180,61 @@ test('developer-plans.json has NO synthetic row_plots or OSM-* fabrications', ()
   }
 });
 
-test('site-plan-inventory.json covers all Wixams areas with valid enums and conflicts', () => {
+test('Greenway View (Tilia & Hopkins) passes end-to-end 168-unit acceptance check', () => {
+  const dp = readJson('public/data/developer-plans.json');
+  const ctx = readJson('public/data/town-context.json');
+  const inv = readJson('public/data/site-plan-inventory.json');
+  const gwId = 'v3-tilia-hopkins-greenway-view-2025';
+
+  assert.equal(dp.metadata.countsByPlan[gwId]?.units, 168, 'expected exact 168 residential units in Greenway View');
+  const gwPlots = dp.plots.filter((p) => p.sitePlanId === gwId);
+  assert.ok(gwPlots.some((p) => p.developer === 'Tilia Homes'), 'missing Tilia Homes plots');
+  assert.ok(gwPlots.some((p) => p.developer === 'Hopkins Homes'), 'missing Hopkins Homes plots');
+  assert.ok(gwPlots.some((p) => p.id === 'GV-APT-HOLLINGFORD' && p.unitCount === 9), 'missing Hollingford House (9 apts)');
+  assert.ok(gwPlots.some((p) => p.id === 'GV-APT-156-163' && p.unitCount === 8), 'missing Affordable Apartments 156-163 (8 apts)');
+  for (const p of gwPlots) {
+    const area = p.widthM * p.depthM;
+    assert.ok(area >= 20, `Greenway building ${p.id} footprint too small: ${area.toFixed(1)} m2`);
+  }
+
+  assert.ok(ctx.roads.some((r) => r.source === 'developer_site_plan' && r.sitePlanId === gwId), 'missing Greenway View roads');
+  assert.ok(ctx.greens.some((g) => g.source === 'developer_site_plan' && g.name === 'Central Garden Square (Greenway View)'), 'missing Central Garden Square');
+
+  const gwPlan = inv.plans.find((p) => p.id === gwId);
+  assert.ok(gwPlan && gwPlan.coverageStatus === 'georeferenced_overlay');
+  assert.ok(typeof gwPlan.alignment?.independentCheckRmseM === 'number' && gwPlan.alignment.independentCheckRmseM <= 5);
+});
+
+test('Zero active Future Build-out OSM buildings overlap digitised developer footprints', () => {
+  const dp = readJson('public/data/developer-plans.json');
+  const ctx = readJson('public/data/town-context.json');
+
+  const supCount = ctx.buildings.filter((b) => Boolean(b.sup)).length;
+  assert.ok(supCount > 0, 'expected superseded OSM buildings to be tagged `sup`, not deleted');
+
+  const devBbs = dp.plots.map((p) => {
+    const xs = p.footprint.map((pt) => pt[0]);
+    const zs = p.footprint.map((pt) => pt[1]);
+    return { id: p.id, fp: p.footprint, x0: Math.min(...xs), x1: Math.max(...xs), z0: Math.min(...zs), z1: Math.max(...zs) };
+  });
+
+  let overlaps = 0;
+  for (const b of ctx.buildings) {
+    if (b.sup || !b.pts || b.pts.length < 3) continue;
+    const cx = b.pts.reduce((s, pt) => s + pt[0], 0) / b.pts.length;
+    const cz = b.pts.reduce((s, pt) => s + pt[1], 0) / b.pts.length;
+    for (const d of devBbs) {
+      if (cx < d.x0 || cx > d.x1 || cz < d.z0 || cz > d.z1) continue;
+      if (pointInPolygon(cx, cz, d.fp)) {
+        overlaps += 1;
+        break;
+      }
+    }
+  }
+  assert.equal(overlaps, 0, `found ${overlaps} active OSM buildings overlapping developer footprints`);
+});
+
+test('site-plan-inventory.json has dual coverage metrics, valid enums, and repo-backed assets', () => {
   const inv = readJson('public/data/site-plan-inventory.json');
   assert.ok(inv.plans.length >= 18, 'expected comprehensive site plan inventory');
   assert.ok(inv.conflicts.length >= 3, 'expected documented conflicts');
@@ -163,9 +248,16 @@ test('site-plan-inventory.json covers all Wixams areas with valid enums and conf
     assert.ok(VALID_TIERS.has(p.sourceTier), `invalid sourceTier for ${p.id}: ${p.sourceTier}`);
     assert.ok(VALID_CONF.has(p.geometryConfidence), `invalid geometryConfidence for ${p.id}: ${p.geometryConfidence}`);
     assert.ok(VALID_COVERAGE.has(p.coverageStatus), `invalid coverageStatus for ${p.id}: ${p.coverageStatus}`);
+    assert.ok(VALID_PLAN_COV.has(p.planCoverage), `invalid planCoverage for ${p.id}: ${p.planCoverage}`);
+    assert.ok(VALID_MODEL_COV.has(p.modelCoverage), `invalid modelCoverage for ${p.id}: ${p.modelCoverage}`);
     assert.ok(p.url && p.url.startsWith('http'), `missing valid URL for ${p.id}`);
+    if (p.overlayAsset?.localPath) {
+      const rel = p.overlayAsset.localPath.replace(/^\.\//, '');
+      assert.ok(existsSync(join(root, 'public', rel)), `missing repo site plan asset: public/${rel}`);
+    }
     if (p.coverageStatus === 'georeferenced_overlay') {
       assert.ok(Array.isArray(p.alignment?.cornersXZ) && p.alignment.cornersXZ.length === 4, `missing cornersXZ for ${p.id}`);
+      assert.ok(typeof p.alignment?.rmseM === 'number' && p.alignment.rmseM > 0, `expected numeric rmseM > 0 for ${p.id}`);
     }
   }
 });

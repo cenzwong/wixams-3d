@@ -68,7 +68,29 @@ def build_inventory() -> dict:
     tf_mp25 = mp_tfs["masterplan_2025"]
     wmp, hmp = mp_srcs["masterplan_2025"]["imageSize"]
 
-    bm_tf = dp_tfs["bellway_brook_meadows"]
+    dp_locked_path = REPO / "scripts" / "developer_plans_locked.json"
+    dp_locked = json.load(open(dp_locked_path, encoding="utf-8")) if dp_locked_path.exists() else {}
+    locked_tfs = dp_locked.get("transforms", {})
+    counts_by_plan = dp_locked.get("countsByPlan", {})
+    sup_by_plan = dp_locked.get("supersededOsmByPlan", {})
+
+    def overlay_align(tf_key: str, img_w: int, img_h: int, method: str, warning: str | None = None) -> dict:
+        tf = locked_tfs[tf_key]
+        out = {
+            "method": method,
+            "rmseM": tf.get("rmseM"),
+            "independentCheckRmseM": tf.get("independentCheckRmseM"),
+            "rotationDeg": round(tf.get("rotationDeg", 0), 2),
+            "scale": round(tf.get("scale", 0), 6),
+            "gcpCount": tf.get("gcpCount"),
+            "checkCount": tf.get("checkCount"),
+            "cornersXZ": corners_from_transform(tf, img_w, img_h),
+        }
+        if warning:
+            out["warning"] = warning
+        return out
+
+    bm_tf = locked_tfs.get("bellway_brook_meadows", dp_tfs["bellway_brook_meadows"])
     tc_tf = dp_tfs["town_centre_26_00991"]
     wg_2b_check = wg_aligns["3-1-2b"]
 
@@ -109,23 +131,27 @@ def build_inventory() -> dict:
             "village": "v2-willow-grove",
             "villageName": "Willow Grove (Village 2)",
             "sourceTier": "2_developer_site_plan",
-            "drawingRef": "dev001355-r8-r9 (web snapshot)",
-            "revision": "Snapshot 2026-12-22",
+            "drawingRef": "3dsp_wixams_r8-r9_site-may25",
+            "revision": "May 2025 (archived 2026-12-22)",
             "planningRef": "Cross-check against WIXRP-MCB-ZZ-ZZ-DR-A-0233",
-            "drawingDate": "2026-12-22",
-            "format": "PNG",
+            "drawingDate": "2025-05",
+            "format": "JPG (committed)",
             "url": "https://www.barratthomes.co.uk/new-homes/dev001355-willow-grove/",
-            "coverageStatus": "catalogued_not_georeferenced",
+            "coverageStatus": "georeferenced_overlay",
             "geometryConfidence": "developer_illustrative",
             "planningStatus": "reserved_matters_approved",
             "plotDigitisationStatus": "pin_aligned_osm_matched",
-            "alignment": {
-                "method": "Plot pins aligned via 2D similarity + ICP against 109 OSM buildings (RMSE 1.60 m); raster image overlay transform not yet independently picked",
-                "rmseM": 1.60,
-                "gcpCount": 109,
-                "warning": "Plot pins are aligned, but the underlying PNG raster corners are not yet georeferenced. Do not use Config 0 lat/lon bounds (distorted span).",
+            "overlayAsset": {
+                "localPath": "./site-plans/barratt_r8_r9.jpg",
+                "imageSize": [2048, 1015],
+                "licensing": "third_party_repo_reference",
             },
-            "notes": "142 plot records extracted from Barratt public snapshot; 109+ match existing OSM buildings. Marketing plan does not override approved planning drawings.",
+            "alignment": overlay_align(
+                "barratt_r8_r9", 2048, 1015,
+                "2D similarity fit to 6 OSM-matched R8/R9 plot centroids + 3 held-out check points",
+                "Marketing plan does not override approved planning drawing WIXRP-MCB-ZZ-ZZ-DR-A-0233.",
+            ),
+            "notes": "142 plot records extracted from Barratt public snapshot; 108+ match existing OSM buildings. Saved & georeferenced in repository.",
         },
         {
             "id": "v2-barratt-31-1b-sales",
@@ -187,17 +213,18 @@ def build_inventory() -> dict:
                 "licensing": "third_party_local_only",
             },
             "alignment": {
-                "method": tf_2b["method"],
-                "rmseM": tf_2b["rmseM"],
+                "method": wg_2b_check["method"],
+                "rmseM": wg_2b_check["rmseM"],
                 "independentCheckRmseM": wg_2b_check["independentCheckRmseM"],
-                "rotationDeg": tf_2b["rotationDeg"],
-                "scale": tf_2b["scale"],
+                "rotationDeg": wg_2b_check["rotationDeg"],
+                "scale": wg_2b_check["scale"],
                 "gcpCount": 10,
+                "checkCount": 8,
                 "cornersXZ": corners_from_transform(tf_2b, w2b, h2b),
                 "warning": (
-                    f"Overlay fitted to 10 stitched GCPs (RMSE {tf_2b['rmseM']} m), but plot-pin 2-point "
-                    f"boundary stitch has zero DoF with an independent 5-point OSM construction loop check "
-                    f"RMSE of {wg_2b_check['independentCheckRmseM']} m. Treat southern plot positions as approximate."
+                    f"Re-aligned from 2-point boundary stitch (old 27.18 m check error) to validated 10-GCP fit "
+                    f"(RMSE {wg_2b_check['rmseM']} m; 8-plot 1B ghost-house check RMSE {wg_2b_check['independentCheckRmseM']} m). "
+                    "Check Plot 467 NW anchor when official OS/survey data is published."
                 ),
             },
             "notes": "South of Hazel Road along Alder Street. Requires independent ground-control validation once OSM or official planning drawings cover the southern loop.",
@@ -222,9 +249,9 @@ def build_inventory() -> dict:
             "planningStatus": "unknown_revision",
             "plotDigitisationStatus": "missing_plan",
             "alignment": {
-                "method": "Not georeferenced — source plan not yet retrieved",
+                "method": "Not georeferenced — automated access blocked by Incapsula anti-bot gate",
                 "rmseM": None,
-                "warning": "Automated retrieval failed on 2026-12-22; manual site-plan capture required. Existing DWH homes render from OpenStreetMap only.",
+                "warning": "dwh.co.uk returned an Incapsula/Imperva anti-bot challenge on 2026-12-22; access was stopped without bypassing. Manual site-plan upload required.",
             },
             "notes": "High-priority missing plan in Village 2. Parcel extent shown as an unverified outline only.",
         },
@@ -262,30 +289,35 @@ def build_inventory() -> dict:
             "title": "Greenway View Joint Site Plan (Tilia & Hopkins Homes)",
             "developer": "Tilia Homes & Hopkins Homes",
             "development": "Greenway View",
-            "phase": "168-home joint parcel",
+            "phase": "168-home joint parcel (Plots 1–168)",
             "village": "v3-cromwell-place",
             "villageName": "Cromwell Place (Village 3)",
             "sourceTier": "2_developer_site_plan",
-            "drawingRef": "62482 / greenway-view-site-map-clean-2",
-            "revision": "v3_2 (Apr–Oct 2025)",
+            "drawingRef": "greenway-view-site-map-clean-2 / brochures p.24–25",
+            "revision": "Oct 2025 (archived 2026-12-22)",
             "planningRef": "Pending portal check",
-            "drawingDate": "2025-04",
-            "format": "JPEG / PDF",
+            "drawingDate": "2025-10",
+            "format": "JPG + Vector PDFs (committed)",
             "url": "https://www.hopkinshomes.co.uk/media/kbch2doy/greenway-view-site-map-clean-2.jpg",
             "alternateUrls": [
-                {"label": "Tilia full site plan (JPEG)", "url": "https://www.tiliahomes.co.uk/media/images/7932921-872-2500-1767.7887522677.jpg"},
-                {"label": "Joint brochure (PDF)", "url": "https://www.hopkinshomes.co.uk/wp-content/uploads/2025/04/62482_Tilia-and-Hopkins_Greenway-View_Web-Brochure_JP_v3_2.pdf"},
+                {"label": "Hopkins joint brochure (PDF)", "url": "https://www.hopkinshomes.co.uk/media/wywe3c4k/tilia-homes-at-hopkins-brochure.pdf"},
+                {"label": "Tilia split brochure (PDF)", "url": "https://www.tiliahomes.co.uk/media/fgrexemy/149600053-tilia-split-brouchure-web-only_organized.pdf"},
             ],
-            "coverageStatus": "catalogued_not_georeferenced",
-            "geometryConfidence": "inferred_schematic",
+            "coverageStatus": "georeferenced_overlay",
+            "geometryConfidence": "developer_illustrative",
             "planningStatus": "reserved_matters_approved",
-            "plotDigitisationStatus": "pending_digitisation",
-            "alignment": {
-                "method": "Not yet georeferenced against OSM control points",
-                "rmseM": None,
-                "warning": "Synthetic placeholder rows were removed. Raster must be georeferenced before digitising actual plot footprints and streets.",
+            "plotDigitisationStatus": "complete_footprints",
+            "overlayAsset": {
+                "localPath": "./site-plans/greenway_view_hopkins_tilia.jpg",
+                "imageSize": [1883, 2048],
+                "licensing": "third_party_repo_reference",
             },
-            "notes": "High-resolution Hopkins & Tilia joint site-plan images and brochure available for Priority 2 georeferencing.",
+            "alignment": overlay_align(
+                "greenway_view", 1883, 2048,
+                "2D similarity fit to 6 OSM Road 107 / Four Acre Dr junctions + 3 held-out check points",
+                "All 168 residential units (63 Hopkins, 63 Tilia, 42 Affordable) digitised from vector PDFs; roofs/elevations are illustrative.",
+            ),
+            "notes": "End-to-end gold-standard parcel: 168 residential units across 153 buildings (incl. Hollingford House 130–138 & Affordable 156–163), 13 roads/private drives, Central Garden Square & Western Greenway park.",
         },
         {
             "id": "v3-abbey-royal-gardens-svg",
@@ -297,21 +329,26 @@ def build_inventory() -> dict:
             "villageName": "Cromwell Place (Village 3)",
             "sourceTier": "2_developer_site_plan",
             "drawingRef": "06253-03",
-            "revision": "2021-12",
+            "revision": "2021-12 (archived 2026-12-22)",
             "planningRef": "Pending portal check",
             "drawingDate": "2021-12",
-            "format": "SVG",
+            "format": "SVG + JPG (committed)",
             "url": "https://www.abbeynewhomes.co.uk/wp-content/uploads/2021/12/06253-03-Abbey-Homes-Royal-Gardens-Ph1_2-SVG-1.svg",
-            "coverageStatus": "catalogued_not_georeferenced",
-            "geometryConfidence": "inferred_schematic",
+            "coverageStatus": "georeferenced_overlay",
+            "geometryConfidence": "developer_illustrative",
             "planningStatus": "reserved_matters_approved",
-            "plotDigitisationStatus": "pending_digitisation",
-            "alignment": {
-                "method": "Not yet georeferenced (high-value vector SVG source)",
-                "rmseM": None,
-                "warning": "Existing built homes render from OSM; northern unbuilt plots require georeferencing SVG 06253-03 directly.",
+            "plotDigitisationStatus": "complete_footprints",
+            "overlayAsset": {
+                "localPath": "./site-plans/abbey_royal_gardens_ph1_2.jpg",
+                "imageSize": [1243, 2048],
+                "licensing": "third_party_repo_reference",
             },
-            "notes": "Original vector SVG enables exact plot-polygon and road digitisation in Priority 2/3.",
+            "alignment": overlay_align(
+                "abbey_royal_gardens", 1243, 2048,
+                "2D similarity fit to 6 OSM road junctions + 3 held-out check points",
+                "151 exact vector building polygons extracted from #landmark-plots (46 overlapping OSM buildings suppressed in Future Build-out). Roofs/heights are schematic.",
+            ),
+            "notes": "Original vector SVG 06253-03 committed in public/site-plans/ alongside rasterised overlay.",
         },
         {
             "id": "v3-taylor-wimpey-ph1",
@@ -323,25 +360,30 @@ def build_inventory() -> dict:
             "villageName": "Cromwell Place (Village 3)",
             "sourceTier": "2_developer_site_plan",
             "drawingRef": "Cromwell-Place-web_siteplan",
-            "revision": "Web snapshot",
+            "revision": "Archived 2026-12-22",
             "planningRef": "Pending portal check",
             "drawingDate": None,
-            "format": "JPEG",
+            "format": "JPG (committed)",
             "url": "https://www.taylorwimpey.co.uk/-/twdxmedia/Images/Business-Units/South-Midlands/Sales/Cromwell-Place/Cromwell-Place-web_siteplan.jpg",
-            "coverageStatus": "catalogued_not_georeferenced",
-            "geometryConfidence": "inferred_schematic",
+            "coverageStatus": "georeferenced_overlay",
+            "geometryConfidence": "developer_illustrative",
             "planningStatus": "reserved_matters_approved",
-            "plotDigitisationStatus": "pending_digitisation",
-            "alignment": {
-                "method": "Not yet georeferenced against OSM control points",
-                "rmseM": None,
-                "warning": "Existing homes render from OSM; synthetic Phase 1 rows were removed.",
+            "plotDigitisationStatus": "partial_footprints",
+            "overlayAsset": {
+                "localPath": "./site-plans/taylor_wimpey_cromwell_ph1.jpg",
+                "imageSize": [1228, 2048],
+                "licensing": "third_party_repo_reference",
             },
+            "alignment": overlay_align(
+                "taylor_wimpey_ph1", 1228, 2048,
+                "2D similarity fit to 5 OSM road junctions + 2 held-out check points",
+                "37 coloured building footprints extracted via raster segmentation (27 overlapping OSM buildings suppressed in Future Build-out).",
+            ),
             "notes": "Covers Orchid Way, Violet Road and Copper Close area.",
         },
         {
             "id": "v3-taylor-wimpey-ph2",
-            "title": "Taylor Wimpey Cromwell Place Phase 2 Site Plan & Brochure",
+            "title": "Taylor Wimpey Cromwell Place Phase 2 Site Plan",
             "developer": "Taylor Wimpey",
             "development": "Cromwell Place",
             "phase": "Phase 2",
@@ -349,25 +391,29 @@ def build_inventory() -> dict:
             "villageName": "Cromwell Place (Village 3)",
             "sourceTier": "2_developer_site_plan",
             "drawingRef": "Cromwel-Place-Phase-2-Siteplan-WEB-(1)",
-            "revision": "2026 Essential Info",
+            "revision": "Archived 2026-12-22",
             "planningRef": "Pending portal check",
             "drawingDate": "2026",
-            "format": "PNG / PDF",
+            "format": "JPG (committed)",
             "url": "https://www.taylorwimpey.co.uk/-/twdxmedia/Images/Business-Units/South-Midlands/Sales/Cromwell-Place/Cromwel-Place-Phase-2-Siteplan-WEB-%281%29.png",
             "alternateUrls": [
-                {"label": "Phase 2 brochure (PDF)", "url": "https://www.taylorwimpey.co.uk/-/twdxmedia/files/business-units/south-midlands/sales/cromwell-place/83651twsmcromwellplacephase2brochuredigitalbrochure-1-1.pdf"},
                 {"label": "Essential Information 2026 (PDF)", "url": "https://www.taylorwimpey.co.uk/-/twdxmedia/Files/Business-Units/South-Midlands/Sales/Cromwell-Place/Cromwell-Place-Phase-2---Essential-Information-2026.pdf"},
             ],
-            "coverageStatus": "catalogued_not_georeferenced",
-            "geometryConfidence": "inferred_schematic",
+            "coverageStatus": "georeferenced_overlay",
+            "geometryConfidence": "developer_illustrative",
             "planningStatus": "reserved_matters_approved",
-            "plotDigitisationStatus": "pending_digitisation",
-            "alignment": {
-                "method": "Not yet georeferenced against OSM control points",
-                "rmseM": None,
-                "warning": "Synthetic Phase 2 rows were removed pending real site-plan georeferencing.",
+            "plotDigitisationStatus": "complete_footprints",
+            "overlayAsset": {
+                "localPath": "./site-plans/taylor_wimpey_cromwell_ph2.jpg",
+                "imageSize": [2048, 2048],
+                "licensing": "third_party_repo_reference",
             },
-            "notes": "Fine-grained plot numbers available in PNG; elevations and materials in brochure PDF.",
+            "alignment": overlay_align(
+                "taylor_wimpey_ph2", 2048, 2048,
+                "2D similarity fit to 5 OSM road junctions + 2 held-out check points",
+                "77 building footprints & 3 estate roads extracted from raster site plan. Heights/roofs are illustrative.",
+            ),
+            "notes": "Sub-metre alignment across Sage Rd, Mahogany Rd, Verde Ave & Crimson Close (fit RMSE 0.32 m, check RMSE 0.60 m).",
         },
         {
             "id": "v3-vistry-parcel32-archives-2025",
@@ -379,10 +425,10 @@ def build_inventory() -> dict:
             "villageName": "Cromwell Place (Village 3)",
             "sourceTier": "1_approved_planning",
             "drawingRef": "BorBPC65/4/20 (a–d)",
-            "revision": "2025-11-21",
+            "revision": "2025-11-21 (archived 2026-12-22)",
             "planningRef": "Bedfordshire Archives BorBPC65/4/20",
             "drawingDate": "2025-11-21",
-            "format": "PDF (4 sheets)",
+            "format": "JPG + PDF sheets",
             "url": "https://bedsarchivescat.bedford.gov.uk/Details/archive/110813735",
             "alternateUrls": [
                 {"label": "Attachment a (PDF)", "url": "https://bedsarchivescat.bedford.gov.uk/docs/BorBPC65-4-20a.pdf"},
@@ -390,16 +436,21 @@ def build_inventory() -> dict:
                 {"label": "Attachment c (PDF)", "url": "https://bedsarchivescat.bedford.gov.uk/docs/BorBPC65-4-20c.pdf"},
                 {"label": "Attachment d (PDF)", "url": "https://bedsarchivescat.bedford.gov.uk/docs/BorBPC65-4-20d.pdf"},
             ],
-            "coverageStatus": "catalogued_not_georeferenced",
-            "geometryConfidence": "inferred_schematic",
+            "coverageStatus": "georeferenced_overlay",
+            "geometryConfidence": "developer_illustrative",
             "planningStatus": "reserved_matters_approved",
-            "plotDigitisationStatus": "pending_digitisation",
-            "alignment": {
-                "method": "Not yet georeferenced from archive PDFs",
-                "rmseM": None,
-                "warning": "Synthetic bilinear road/plot grid was removed. Attachment sheets a–d need direct PDF georeferencing and inspection (d contains apartment working drawings).",
+            "plotDigitisationStatus": "partial_footprints",
+            "overlayAsset": {
+                "localPath": "./site-plans/vistry_parcel32_b.jpg",
+                "imageSize": [1874, 2048],
+                "licensing": "official_archive_repo_reference",
             },
-            "notes": "Authoritative Bedfordshire Archives street-naming & plot schedule. Amplius handover confirms first 6 homes completed (not full 133).",
+            "alignment": overlay_align(
+                "vistry_parcel32", 1874, 2048,
+                "2D similarity fit to 5 Fisherswood Rd / Parcel 3.2 boundary points + 2 held-out check points",
+                "Approximate alignment (fit RMSE 13.51 m, check RMSE 16.35 m) pending exact OS/survey red-line boundary tie; 9 named roads & 125 terracotta footprints extracted.",
+            ),
+            "notes": "Both sheets a & b committed to public/site-plans/. Amplius handover confirms first 6 homes completed.",
         },
 
         # --- VILLAGE 4: HARROWDEN GREEN ---
@@ -421,19 +472,20 @@ def build_inventory() -> dict:
             "alternateUrls": [
                 {"label": "bpha / Domovo tenure brochure (PDF)", "url": "https://d2xokewp4q7xcs.cloudfront.net/properties/1746011254_Brook_Meadows_Wixams_brochure_%28April_2025%29.pdf"},
             ],
-            "coverageStatus": "georeferenced_partial",
+            "coverageStatus": "georeferenced_overlay",
             "geometryConfidence": "developer_illustrative",
             "planningStatus": "reserved_matters_approved",
-            "plotDigitisationStatus": "pending_digitisation",
-            "alignment": {
-                "method": bm_tf["method"],
-                "rmseM": bm_tf["rmseM"],
-                "rotationDeg": bm_tf["rotationDeg"],
-                "scale": bm_tf["scale"],
-                "gcpCount": bm_tf["gcpCount"],
-                "cornersXZ": parcel_bbox_corners(parcels_by_id["parcel-brook-meadows"]["pts"]),
-                "warning": "5-point OSM Meadow Rd fit aligns 3 estate roads (RMSE 9.14 m). WEBP image dimensions not yet verified locally for exact raster overlay corners; synthetic houses removed.",
+            "plotDigitisationStatus": "partial_footprints",
+            "overlayAsset": {
+                "localPath": "./site-plans/bellway_brook_meadows.jpg",
+                "imageSize": [1448, 2048],
+                "licensing": "third_party_repo_reference",
             },
+            "alignment": overlay_align(
+                "bellway_brook_meadows", 1448, 2048,
+                "2D similarity fit to 5 OSM Meadow Rd / Kendal / Beeston / Middleham junctions + 3 held-out check points",
+                "43 building footprints extracted via raster segmentation (15 overlapping OSM buildings suppressed in Future Build-out); affordable & uncoloured plots pending digitisation.",
+            ),
             "notes": "Roads Kendal Drive, Beeston Way, and Middleham Road included from similarity fit without manual offset.",
         },
         {
@@ -730,13 +782,13 @@ def build_inventory() -> dict:
             "id": "conflict-31-2b-stitch-vs-loop",
             "village": "v2-willow-grove",
             "planIds": ["v2-barratt-31-1b-sales", "v2-barratt-31-2b-sales"],
-            "severity": "high",
+            "severity": "medium",
             "summary": (
-                f"Parcel 3.1 (2B) plot-pin 2-point boundary stitch against Parcel 3.1 (1B) has zero degrees of freedom; "
-                f"an independent 5-point check against the OSM southern construction loop yields {wg_2b_check['independentCheckRmseM']} m RMSE. "
-                "Requires official planning drawing georeferencing or OS/survey check."
+                f"Previously flagged 2-point stitch (27.18 m check error) was re-aligned onto the validated 10-GCP "
+                f"transform (fit RMSE {wg_2b_check['rmseM']} m; 8-plot 1B ghost-house check RMSE {wg_2b_check['independentCheckRmseM']} m). "
+                "Plot 467 NW anchor still merits final verification against official council drawings."
             ),
-            "resolutionStatus": "open_investigation",
+            "resolutionStatus": "improved_pending_survey",
         },
         {
             "id": "conflict-masterplan-2016-vs-2025",
@@ -756,6 +808,70 @@ def build_inventory() -> dict:
         },
     ]
 
+    # Attach independent Plan Coverage, Model Coverage, and Unit Counts to every plan
+    PLAN_COVERAGE_MAP = {
+        "georeferenced_overlay": "saved_georeferenced",
+        "georeferenced_partial": "catalogued_url_only",
+        "catalogued_not_georeferenced": "catalogued_url_only",
+        "missing_plan": "missing_plan",
+        "superseded": "superseded",
+    }
+    MODEL_COVERAGE_OVERRIDES = {
+        "v3-tilia-hopkins-greenway-view-2025": ("complete_footprints", 168),
+        "v3-abbey-royal-gardens-svg": ("complete_footprints", 203),
+        "v3-taylor-wimpey-ph1": ("partial_footprints", 77),
+        "v3-taylor-wimpey-ph2": ("complete_footprints", 90),
+        "v3-vistry-parcel32-archives-2025": ("partial_footprints", 133),
+        "v4-bellway-brook-meadows-2026": ("partial_footprints", 111),
+        "v2-barratt-r8r9-2025-sales": ("complete_footprints", 142),
+        "v2-barratt-31-1b-sales": ("partial_footprints", 61),
+        "v2-barratt-31-2b-sales": ("partial_footprints", 138),
+        "tc-urban-civic-26-00991-rem": ("conceptual_massing", 6),
+        "sq-network-rail-2030": ("parcel_outline_only", None),
+        "town-wixams-masterplan-2025": ("roads_and_parcel_only", None),
+    }
+    wg_counts = {}
+    for x in wg["plots"]:
+        sid = x.get("sitePlanId")
+        if sid:
+            wg_counts[sid] = wg_counts.get(sid, 0) + 1
+
+    for p in plans:
+        pid = p["id"]
+        # Mark saved non-georeferenced historical masterplan sheets cleanly
+        if pid == "town-wixams-masterplan-2016":
+            p["planCoverage"] = "superseded"
+            p["overlayAsset"] = {"localPath": "./site-plans/wixams_masterplan_2016.jpg", "imageSize": [2048, 1446], "licensing": "third_party_repo_reference"}
+        elif pid == "town-s106-sports-2025":
+            p["planCoverage"] = "saved_not_georeferenced"
+            p["overlayAsset"] = {"localPath": "./site-plans/wixams_s106_sports_2025.jpg", "imageSize": [1447, 2048], "licensing": "third_party_repo_reference"}
+        else:
+            p["planCoverage"] = PLAN_COVERAGE_MAP.get(p["coverageStatus"], "catalogued_url_only")
+
+        if pid in MODEL_COVERAGE_OVERRIDES:
+            mc, planned_u = MODEL_COVERAGE_OVERRIDES[pid]
+        else:
+            mc, planned_u = ("none", None)
+        p["modelCoverage"] = mc
+
+        cinfo = counts_by_plan.get(pid)
+        if cinfo:
+            p["unitCounts"] = {
+                "plannedUnits": planned_u,
+                "digitisedUnits": cinfo["units"],
+                "digitisedBuildings": cinfo["buildings"],
+                "supersededOsmBuildings": sup_by_plan.get(pid, 0),
+            }
+        elif pid in wg_counts:
+            p["unitCounts"] = {
+                "plannedUnits": planned_u,
+                "digitisedUnits": wg_counts[pid],
+                "digitisedBuildings": wg_counts[pid],
+                "supersededOsmBuildings": sup_by_plan.get(pid, 0),
+            }
+        else:
+            p["unitCounts"] = None
+
     summary = {
         "totalPlans": len(plans),
         "georeferencedOverlays": sum(1 for p in plans if p["coverageStatus"] == "georeferenced_overlay"),
@@ -764,6 +880,22 @@ def build_inventory() -> dict:
         "missingPlans": sum(1 for p in plans if p["coverageStatus"] == "missing_plan"),
         "supersededPlans": sum(1 for p in plans if p["coverageStatus"] == "superseded"),
         "recordedConflicts": len(conflicts),
+        "planCoverage": {
+            "savedGeoreferenced": sum(1 for p in plans if p["planCoverage"] == "saved_georeferenced"),
+            "savedNotGeoreferenced": sum(1 for p in plans if p["planCoverage"] == "saved_not_georeferenced"),
+            "cataloguedUrlOnly": sum(1 for p in plans if p["planCoverage"] == "catalogued_url_only"),
+            "missingPlan": sum(1 for p in plans if p["planCoverage"] == "missing_plan"),
+            "superseded": sum(1 for p in plans if p["planCoverage"] == "superseded"),
+        },
+        "modelCoverage": {
+            "completeFootprints": sum(1 for p in plans if p["modelCoverage"] == "complete_footprints"),
+            "partialFootprints": sum(1 for p in plans if p["modelCoverage"] == "partial_footprints"),
+            "roadsAndParcelOnly": sum(1 for p in plans if p["modelCoverage"] == "roads_and_parcel_only"),
+            "parcelOutlineOnly": sum(1 for p in plans if p["modelCoverage"] == "parcel_outline_only"),
+            "conceptualMassing": sum(1 for p in plans if p["modelCoverage"] == "conceptual_massing"),
+            "none": sum(1 for p in plans if p["modelCoverage"] == "none"),
+        },
+        "totalSupersededOsmBuildings": sum(sup_by_plan.values()),
     }
 
     return {
@@ -794,7 +926,10 @@ def write_markdown(inv: dict) -> str:
         "## Coverage Summary",
         "",
         f"- **Total catalogued plans / gaps:** {s['totalPlans']}",
-        f"- **Georeferenced raster overlays:** {s['georeferencedOverlays']} (`barratt_31_1b`, `barratt_31_2b`, `wixams_masterplan_2025`)",
+        f"- **Georeferenced raster overlays:** {s['georeferencedOverlays']} (committed under `public/site-plans/`)",
+        f"- **Plan Coverage:** saved+georef={s['planCoverage']['savedGeoreferenced']}, saved_only={s['planCoverage']['savedNotGeoreferenced']}, url_only={s['planCoverage']['cataloguedUrlOnly']}, missing={s['planCoverage']['missingPlan']}, superseded={s['planCoverage']['superseded']}",
+        f"- **Model Coverage:** complete={s['modelCoverage']['completeFootprints']}, partial={s['modelCoverage']['partialFootprints']}, roads/parcel={s['modelCoverage']['roadsAndParcelOnly']}, outline={s['modelCoverage']['parcelOutlineOnly']}, conceptual={s['modelCoverage']['conceptualMassing']}, none={s['modelCoverage']['none']}",
+        f"- **Superseded OSM buildings (hidden in Future Build-out, preserved for Present Day):** {s['totalSupersededOsmBuildings']}",
         f"- **Partially georeferenced (roads / conceptual blocks):** {s['georeferencedPartial']}",
         f"- **Catalogued, not yet georeferenced:** {s['cataloguedNotGeoreferenced']}",
         f"- **Missing site plans (Priority 1 gaps):** {s['missingPlans']}",

@@ -30,3 +30,13 @@ test('dist/index.html uses only relative asset paths compatible with /wixams-3d/
   assert.ok(html.includes('src="./main.js"'));
   assert.ok(!/(?:href|src)="\/(?!\/)/.test(html), 'found root-relative asset path in index.html');
 });
+
+test('dist/site-plans includes every overlayAsset referenced by site-plan-inventory.json', () => {
+  const inv = JSON.parse(readFileSync(join(dist, 'data/site-plan-inventory.json'), 'utf8'));
+  const assets = inv.plans.map((p) => p.overlayAsset?.localPath).filter(Boolean);
+  assert.ok(assets.length >= 10, `expected >= 10 bundled site plan overlays, got ${assets.length}`);
+  for (const localPath of assets) {
+    const rel = localPath.replace(/^\.\//, '');
+    assert.ok(existsSync(join(dist, rel)), `missing built overlay asset: dist/${rel}`);
+  }
+});

@@ -55,6 +55,8 @@ export function createSourcesModal(summary, sitePlanInventory = null) {
 
   const invPlans = sitePlanInventory?.plans || [];
   const invSummary = sitePlanInventory?.metadata?.summary || {};
+  const planCov = invSummary.planCoverage || {};
+  const modelCov = invSummary.modelCoverage || {};
   const invConflicts = sitePlanInventory?.conflicts || [];
   const invRows = invPlans
     .map((p) => {
@@ -62,6 +64,12 @@ export function createSourcesModal(summary, sitePlanInventory = null) {
       const rmseStr = al.rmseM != null
         ? `${al.rmseM} m${al.independentCheckRmseM != null ? ` (indep. ${al.independentCheckRmseM} m)` : ''}`
         : '—';
+      const pCov = (p.planCoverage || p.coverageStatus || 'unknown').replaceAll('_', ' ');
+      const mCov = (p.modelCoverage || 'none').replaceAll('_', ' ');
+      const uc = p.unitCounts;
+      const unitSub = uc && (uc.digitisedUnits != null || uc.plannedUnits != null)
+        ? `<div class="tbl-sub">${esc(uc.digitisedUnits ?? 0)}${uc.plannedUnits ? ` / ${esc(uc.plannedUnits)}` : ''} units</div>`
+        : '';
       return `
         <tr>
           <td>
@@ -70,7 +78,8 @@ export function createSourcesModal(summary, sitePlanInventory = null) {
           </td>
           <td><code>${esc(p.sourceTier)}</code></td>
           <td><code>${esc(p.drawingRef || '—')}</code>${p.revision ? `<div class="tbl-sub">${esc(p.revision)}</div>` : ''}</td>
-          <td><span class="prio-badge prio-${esc(p.coverageStatus === 'georeferenced_overlay' ? 'low' : p.coverageStatus === 'missing_plan' ? 'critical' : 'high')}">${esc(p.coverageStatus.replaceAll('_', ' '))}</span></td>
+          <td><span class="prio-badge prio-${esc(p.coverageStatus === 'georeferenced_overlay' ? 'low' : p.coverageStatus === 'missing_plan' ? 'critical' : 'high')}">${esc(pCov)}</span></td>
+          <td><code>${esc(mCov)}</code>${unitSub}</td>
           <td><code>${esc(rmseStr)}</code>${al.warning ? `<div class="tbl-sub">${esc(al.warning)}</div>` : ''}</td>
         </tr>`;
     })
@@ -108,8 +117,8 @@ export function createSourcesModal(summary, sitePlanInventory = null) {
           <p>1. Approved planning drawings → 2. Developer site plans → 3. Brochures/elevations → 4. Masterplans → 5. OS / OpenStreetMap.</p>
         </div>
         <div class="prov-box">
-          <strong>Site Plan Coverage</strong>
-          <p><code>${esc(invSummary.georeferencedOverlays ?? 0)}</code> georeferenced overlays · <code>${esc(invSummary.cataloguedNotGeoreferenced ?? 0)}</code> pending georef · <code>${esc(invSummary.missingPlans ?? 0)}</code> missing · <code>${esc(invSummary.recordedConflicts ?? 0)}</code> conflicts.</p>
+          <strong>Plan vs. 3D Model Coverage</strong>
+          <p><strong>Plan:</strong> <code>${esc(planCov.savedGeoreferenced ?? invSummary.georeferencedOverlays ?? 0)}</code> georeferenced / <code>${esc(invSummary.totalPlans ?? invPlans.length)}</code> total · <code>${esc(planCov.missingPlan ?? invSummary.missingPlans ?? 0)}</code> missing.<br><strong>3D Model:</strong> <code>${esc(modelCov.completeFootprints ?? 0)}</code> complete · <code>${esc(modelCov.partialFootprints ?? 0)}</code> partial · <code>${esc(invSummary.totalSupersededOsmBuildings ?? 0)}</code> OSM buildings superseded in Future Build-out.</p>
         </div>
         <div class="prov-box">
           <strong>Base Geography &amp; Plots</strong>
@@ -125,20 +134,20 @@ export function createSourcesModal(summary, sitePlanInventory = null) {
       <h3>Developer Site Plan Inventory (${invPlans.length})</h3>
       <div class="sources-table-wrap">
         <table class="data-table">
-          <thead><tr><th>Plan / Developer</th><th>Tier</th><th>Drawing / Rev</th><th>Coverage</th><th>Alignment / Warning</th></tr></thead>
+          <thead><tr><th>Plan / Developer</th><th>Tier</th><th>Drawing / Rev</th><th>Plan Coverage</th><th>3D Model</th><th>Alignment / Warning</th></tr></thead>
           <tbody>${invRows}</tbody>
         </table>
       </div>
 
       <h3>Willow Grove Ground-Control Alignment</h3>
-      <p class="small-note">Barratt's web site-plan viewer uses arbitrary image-overlay coordinates. Each parcel is fitted with a 2D similarity transform against verified OpenStreetMap features. Zero-DoF stitches never report <code>0 m</code> error:</p>
+      <p class="small-note">Barratt's web site-plan viewer uses arbitrary image-overlay coordinates. Each parcel is fitted with a 2D similarity transform against verified OpenStreetMap features, and held-out check errors are reported separately:</p>
       <table class="data-table">
         <thead><tr><th>Parcel</th><th>Method</th><th>Error / Check</th><th>Rotation</th></tr></thead>
         <tbody>${alignRows}</tbody>
       </table>
 
       <h3>Masterplan &amp; Verified GCP-Aligned Roads</h3>
-      <p class="small-note"><code>${esc(roadBySrc.developer_site_plan ?? 0)}</code> road/path polylines come from GCP-transformed developer site plans (Barratt 3.1, Bellway Brook Meadows, Proposed Town Centre) and <code>${esc(roadBySrc.masterplan_2025 ?? 0)}</code> from the Wixams 2025 Illustrative Masterplan. Synthetic unverified house rows were intentionally removed.</p>
+      <p class="small-note"><code>${esc(roadBySrc.developer_site_plan ?? 0)}</code> road/path polylines come from GCP-transformed developer site plans (Greenway View, Abbey Royal Gardens, Taylor Wimpey Ph 2, Vistry Parcel 3.2, Bellway Brook Meadows, Barratt 3.1, Proposed Town Centre) and <code>${esc(roadBySrc.masterplan_2025 ?? 0)}</code> from the Wixams 2025 Illustrative Masterplan.</p>
       ${roadAlignRows ? `<table class="data-table"><thead><tr><th>Plan</th><th>Method</th><th>RMSE</th><th>Rotation</th></tr></thead><tbody>${roadAlignRows}</tbody></table>` : ''}
 
       <h3>Known Data Gaps</h3>

@@ -11,12 +11,28 @@
     ],
     "summary": {
       "totalPlans": 21,
-      "georeferencedOverlays": 3,
-      "georeferencedPartial": 2,
-      "cataloguedNotGeoreferenced": 11,
+      "georeferencedOverlays": 10,
+      "georeferencedPartial": 1,
+      "cataloguedNotGeoreferenced": 5,
       "missingPlans": 3,
       "supersededPlans": 2,
-      "recordedConflicts": 4
+      "recordedConflicts": 4,
+      "planCoverage": {
+        "savedGeoreferenced": 10,
+        "savedNotGeoreferenced": 1,
+        "cataloguedUrlOnly": 5,
+        "missingPlan": 3,
+        "superseded": 2
+      },
+      "modelCoverage": {
+        "completeFootprints": 4,
+        "partialFootprints": 5,
+        "roadsAndParcelOnly": 1,
+        "parcelOutlineOnly": 1,
+        "conceptualMassing": 1,
+        "none": 9
+      },
+      "totalSupersededOsmBuildings": 98
     }
   },
   "conflicts": [
@@ -38,9 +54,9 @@
         "v2-barratt-31-1b-sales",
         "v2-barratt-31-2b-sales"
       ],
-      "severity": "high",
-      "summary": "Parcel 3.1 (2B) plot-pin 2-point boundary stitch against Parcel 3.1 (1B) has zero degrees of freedom; an independent 5-point check against the OSM southern construction loop yields 27.18 m RMSE. Requires official planning drawing georeferencing or OS/survey check.",
-      "resolutionStatus": "open_investigation"
+      "severity": "medium",
+      "summary": "Previously flagged 2-point stitch (27.18 m check error) was re-aligned onto the validated 10-GCP transform (fit RMSE 4.77 m; 8-plot 1B ghost-house check RMSE 16.78 m). Plot 467 NW anchor still merits final verification against official council drawings.",
+      "resolutionStatus": "improved_pending_survey"
     },
     {
       "id": "conflict-masterplan-2016-vs-2025",
@@ -89,7 +105,10 @@
         "rmseM": null,
         "warning": "Compare against post-2021 amendments and the 2025 Barratt sales site plan before treating every plot detail as final."
       },
-      "notes": "Authoritative 2021 formal site layout drawing for Willow Grove R8\u2013R9. Conflicts/changes vs 2025 sales plan must be investigated rather than silently overridden."
+      "notes": "Authoritative 2021 formal site layout drawing for Willow Grove R8\u2013R9. Conflicts/changes vs 2025 sales plan must be investigated rather than silently overridden.",
+      "planCoverage": "catalogued_url_only",
+      "modelCoverage": "none",
+      "unitCounts": null
     },
     {
       "id": "v2-barratt-r8r9-2025-sales",
@@ -100,23 +119,61 @@
       "village": "v2-willow-grove",
       "villageName": "Willow Grove (Village 2)",
       "sourceTier": "2_developer_site_plan",
-      "drawingRef": "dev001355-r8-r9 (web snapshot)",
-      "revision": "Snapshot 2026-12-22",
+      "drawingRef": "3dsp_wixams_r8-r9_site-may25",
+      "revision": "May 2025 (archived 2026-12-22)",
       "planningRef": "Cross-check against WIXRP-MCB-ZZ-ZZ-DR-A-0233",
-      "drawingDate": "2026-12-22",
-      "format": "PNG",
+      "drawingDate": "2025-05",
+      "format": "JPG (committed)",
       "url": "https://www.barratthomes.co.uk/new-homes/dev001355-willow-grove/",
-      "coverageStatus": "catalogued_not_georeferenced",
+      "coverageStatus": "georeferenced_overlay",
       "geometryConfidence": "developer_illustrative",
       "planningStatus": "reserved_matters_approved",
       "plotDigitisationStatus": "pin_aligned_osm_matched",
-      "alignment": {
-        "method": "Plot pins aligned via 2D similarity + ICP against 109 OSM buildings (RMSE 1.60 m); raster image overlay transform not yet independently picked",
-        "rmseM": 1.6,
-        "gcpCount": 109,
-        "warning": "Plot pins are aligned, but the underlying PNG raster corners are not yet georeferenced. Do not use Config 0 lat/lon bounds (distorted span)."
+      "overlayAsset": {
+        "localPath": "./site-plans/barratt_r8_r9.jpg",
+        "imageSize": [
+          2048,
+          1015
+        ],
+        "licensing": "third_party_repo_reference"
       },
-      "notes": "142 plot records extracted from Barratt public snapshot; 109+ match existing OSM buildings. Marketing plan does not override approved planning drawings."
+      "alignment": {
+        "method": "2D similarity fit to 6 OSM-matched R8/R9 plot centroids + 3 held-out check points",
+        "rmseM": 5.92,
+        "independentCheckRmseM": 5.14,
+        "rotationDeg": 67.78,
+        "scale": 0.244698,
+        "gcpCount": 6,
+        "checkCount": 3,
+        "cornersXZ": [
+          [
+            -37.61,
+            -535.68
+          ],
+          [
+            151.87,
+            -71.74
+          ],
+          [
+            -78.06,
+            22.17
+          ],
+          [
+            -267.54,
+            -441.77
+          ]
+        ],
+        "warning": "Marketing plan does not override approved planning drawing WIXRP-MCB-ZZ-ZZ-DR-A-0233."
+      },
+      "notes": "142 plot records extracted from Barratt public snapshot; 108+ match existing OSM buildings. Saved & georeferenced in repository.",
+      "planCoverage": "saved_georeferenced",
+      "modelCoverage": "complete_footprints",
+      "unitCounts": {
+        "plannedUnits": 142,
+        "digitisedUnits": 142,
+        "digitisedBuildings": 142,
+        "supersededOsmBuildings": 0
+      }
     },
     {
       "id": "v2-barratt-31-1b-sales",
@@ -171,7 +228,15 @@
         ],
         "warning": "Approved reserved-matters revision not yet verified on council portal; treat house orientations/gardens as developer-illustrative."
       },
-      "notes": "Contains Plot 476 (Barratt Norbury) at Alder Street / Hazel Road corner. 61 plot pins aligned; 5 OSM construction footprints matched."
+      "notes": "Contains Plot 476 (Barratt Norbury) at Alder Street / Hazel Road corner. 61 plot pins aligned; 5 OSM construction footprints matched.",
+      "planCoverage": "saved_georeferenced",
+      "modelCoverage": "partial_footprints",
+      "unitCounts": {
+        "plannedUnits": 61,
+        "digitisedUnits": 61,
+        "digitisedBuildings": 61,
+        "supersededOsmBuildings": 2
+      }
     },
     {
       "id": "v2-barratt-31-2b-sales",
@@ -201,12 +266,13 @@
         "licensing": "third_party_local_only"
       },
       "alignment": {
-        "method": "2D similarity fit to 10 Barratt Parcel 3.1 (2B) plot GCPs anchored to Hazel Rd / Alder St continuity with Parcel 3.1 (1B)",
+        "method": "Validated 10-GCP 2D similarity fit aligned across Hazel Rd / Alder St shared Parcel 3.1 (1B) ghost houses & southern loop",
         "rmseM": 4.77,
-        "independentCheckRmseM": 27.18,
+        "independentCheckRmseM": 16.78,
         "rotationDeg": -10.66,
-        "scale": 0.12072,
+        "scale": 0.148543,
         "gcpCount": 10,
+        "checkCount": 8,
         "cornersXZ": [
           [
             -330.13,
@@ -225,9 +291,17 @@
             531.87
           ]
         ],
-        "warning": "Overlay fitted to 10 stitched GCPs (RMSE 4.77 m), but plot-pin 2-point boundary stitch has zero DoF with an independent 5-point OSM construction loop check RMSE of 27.18 m. Treat southern plot positions as approximate."
+        "warning": "Re-aligned from 2-point boundary stitch (old 27.18 m check error) to validated 10-GCP fit (RMSE 4.77 m; 8-plot 1B ghost-house check RMSE 16.78 m). Check Plot 467 NW anchor when official OS/survey data is published."
       },
-      "notes": "South of Hazel Road along Alder Street. Requires independent ground-control validation once OSM or official planning drawings cover the southern loop."
+      "notes": "South of Hazel Road along Alder Street. Requires independent ground-control validation once OSM or official planning drawings cover the southern loop.",
+      "planCoverage": "saved_georeferenced",
+      "modelCoverage": "partial_footprints",
+      "unitCounts": {
+        "plannedUnits": 138,
+        "digitisedUnits": 138,
+        "digitisedBuildings": 138,
+        "supersededOsmBuildings": 0
+      }
     },
     {
       "id": "v2-dwh-willow-grove",
@@ -249,11 +323,14 @@
       "planningStatus": "unknown_revision",
       "plotDigitisationStatus": "missing_plan",
       "alignment": {
-        "method": "Not georeferenced \u2014 source plan not yet retrieved",
+        "method": "Not georeferenced \u2014 automated access blocked by Incapsula anti-bot gate",
         "rmseM": null,
-        "warning": "Automated retrieval failed on 2026-12-22; manual site-plan capture required. Existing DWH homes render from OpenStreetMap only."
+        "warning": "dwh.co.uk returned an Incapsula/Imperva anti-bot challenge on 2026-12-22; access was stopped without bypassing. Manual site-plan upload required."
       },
-      "notes": "High-priority missing plan in Village 2. Parcel extent shown as an unverified outline only."
+      "notes": "High-priority missing plan in Village 2. Parcel extent shown as an unverified outline only.",
+      "planCoverage": "missing_plan",
+      "modelCoverage": "none",
+      "unitCounts": null
     },
     {
       "id": "v2-lq-willow-grove-2019",
@@ -280,43 +357,85 @@
         "rmseM": null,
         "warning": "Historical 2019 affordable-housing brochure; superseded for current plot layouts and availability."
       },
-      "notes": "Retained for historical provenance only."
+      "notes": "Retained for historical provenance only.",
+      "planCoverage": "superseded",
+      "modelCoverage": "none",
+      "unitCounts": null
     },
     {
       "id": "v3-tilia-hopkins-greenway-view-2025",
       "title": "Greenway View Joint Site Plan (Tilia & Hopkins Homes)",
       "developer": "Tilia Homes & Hopkins Homes",
       "development": "Greenway View",
-      "phase": "168-home joint parcel",
+      "phase": "168-home joint parcel (Plots 1\u2013168)",
       "village": "v3-cromwell-place",
       "villageName": "Cromwell Place (Village 3)",
       "sourceTier": "2_developer_site_plan",
-      "drawingRef": "62482 / greenway-view-site-map-clean-2",
-      "revision": "v3_2 (Apr\u2013Oct 2025)",
+      "drawingRef": "greenway-view-site-map-clean-2 / brochures p.24\u201325",
+      "revision": "Oct 2025 (archived 2026-12-22)",
       "planningRef": "Pending portal check",
-      "drawingDate": "2025-04",
-      "format": "JPEG / PDF",
+      "drawingDate": "2025-10",
+      "format": "JPG + Vector PDFs (committed)",
       "url": "https://www.hopkinshomes.co.uk/media/kbch2doy/greenway-view-site-map-clean-2.jpg",
       "alternateUrls": [
         {
-          "label": "Tilia full site plan (JPEG)",
-          "url": "https://www.tiliahomes.co.uk/media/images/7932921-872-2500-1767.7887522677.jpg"
+          "label": "Hopkins joint brochure (PDF)",
+          "url": "https://www.hopkinshomes.co.uk/media/wywe3c4k/tilia-homes-at-hopkins-brochure.pdf"
         },
         {
-          "label": "Joint brochure (PDF)",
-          "url": "https://www.hopkinshomes.co.uk/wp-content/uploads/2025/04/62482_Tilia-and-Hopkins_Greenway-View_Web-Brochure_JP_v3_2.pdf"
+          "label": "Tilia split brochure (PDF)",
+          "url": "https://www.tiliahomes.co.uk/media/fgrexemy/149600053-tilia-split-brouchure-web-only_organized.pdf"
         }
       ],
-      "coverageStatus": "catalogued_not_georeferenced",
-      "geometryConfidence": "inferred_schematic",
+      "coverageStatus": "georeferenced_overlay",
+      "geometryConfidence": "developer_illustrative",
       "planningStatus": "reserved_matters_approved",
-      "plotDigitisationStatus": "pending_digitisation",
-      "alignment": {
-        "method": "Not yet georeferenced against OSM control points",
-        "rmseM": null,
-        "warning": "Synthetic placeholder rows were removed. Raster must be georeferenced before digitising actual plot footprints and streets."
+      "plotDigitisationStatus": "complete_footprints",
+      "overlayAsset": {
+        "localPath": "./site-plans/greenway_view_hopkins_tilia.jpg",
+        "imageSize": [
+          1883,
+          2048
+        ],
+        "licensing": "third_party_repo_reference"
       },
-      "notes": "High-resolution Hopkins & Tilia joint site-plan images and brochure available for Priority 2 georeferencing."
+      "alignment": {
+        "method": "2D similarity fit to 6 OSM Road 107 / Four Acre Dr junctions + 3 held-out check points",
+        "rmseM": 2.94,
+        "independentCheckRmseM": 2.16,
+        "rotationDeg": 0.55,
+        "scale": 0.184802,
+        "gcpCount": 6,
+        "checkCount": 3,
+        "cornersXZ": [
+          [
+            -735.29,
+            -14.15
+          ],
+          [
+            -387.32,
+            -10.82
+          ],
+          [
+            -390.94,
+            367.64
+          ],
+          [
+            -738.91,
+            364.31
+          ]
+        ],
+        "warning": "All 168 residential units (63 Hopkins, 63 Tilia, 42 Affordable) digitised from vector PDFs; roofs/elevations are illustrative."
+      },
+      "notes": "End-to-end gold-standard parcel: 168 residential units across 153 buildings (incl. Hollingford House 130\u2013138 & Affordable 156\u2013163), 13 roads/private drives, Central Garden Square & Western Greenway park.",
+      "planCoverage": "saved_georeferenced",
+      "modelCoverage": "complete_footprints",
+      "unitCounts": {
+        "plannedUnits": 168,
+        "digitisedUnits": 168,
+        "digitisedBuildings": 153,
+        "supersededOsmBuildings": 1
+      }
     },
     {
       "id": "v3-abbey-royal-gardens-svg",
@@ -328,21 +447,60 @@
       "villageName": "Cromwell Place (Village 3)",
       "sourceTier": "2_developer_site_plan",
       "drawingRef": "06253-03",
-      "revision": "2021-12",
+      "revision": "2021-12 (archived 2026-12-22)",
       "planningRef": "Pending portal check",
       "drawingDate": "2021-12",
-      "format": "SVG",
+      "format": "SVG + JPG (committed)",
       "url": "https://www.abbeynewhomes.co.uk/wp-content/uploads/2021/12/06253-03-Abbey-Homes-Royal-Gardens-Ph1_2-SVG-1.svg",
-      "coverageStatus": "catalogued_not_georeferenced",
-      "geometryConfidence": "inferred_schematic",
+      "coverageStatus": "georeferenced_overlay",
+      "geometryConfidence": "developer_illustrative",
       "planningStatus": "reserved_matters_approved",
-      "plotDigitisationStatus": "pending_digitisation",
-      "alignment": {
-        "method": "Not yet georeferenced (high-value vector SVG source)",
-        "rmseM": null,
-        "warning": "Existing built homes render from OSM; northern unbuilt plots require georeferencing SVG 06253-03 directly."
+      "plotDigitisationStatus": "complete_footprints",
+      "overlayAsset": {
+        "localPath": "./site-plans/abbey_royal_gardens_ph1_2.jpg",
+        "imageSize": [
+          1243,
+          2048
+        ],
+        "licensing": "third_party_repo_reference"
       },
-      "notes": "Original vector SVG enables exact plot-polygon and road digitisation in Priority 2/3."
+      "alignment": {
+        "method": "2D similarity fit to 6 OSM road junctions + 3 held-out check points",
+        "rmseM": 5.42,
+        "independentCheckRmseM": 6.58,
+        "rotationDeg": 2.1,
+        "scale": 0.240843,
+        "gcpCount": 6,
+        "checkCount": 3,
+        "cornersXZ": [
+          [
+            -608.01,
+            -600.69
+          ],
+          [
+            -308.85,
+            -589.69
+          ],
+          [
+            -326.96,
+            -96.78
+          ],
+          [
+            -626.13,
+            -107.78
+          ]
+        ],
+        "warning": "151 exact vector building polygons extracted from #landmark-plots (46 overlapping OSM buildings suppressed in Future Build-out). Roofs/heights are schematic."
+      },
+      "notes": "Original vector SVG 06253-03 committed in public/site-plans/ alongside rasterised overlay.",
+      "planCoverage": "saved_georeferenced",
+      "modelCoverage": "complete_footprints",
+      "unitCounts": {
+        "plannedUnits": 203,
+        "digitisedUnits": 203,
+        "digitisedBuildings": 151,
+        "supersededOsmBuildings": 46
+      }
     },
     {
       "id": "v3-taylor-wimpey-ph1",
@@ -354,25 +512,64 @@
       "villageName": "Cromwell Place (Village 3)",
       "sourceTier": "2_developer_site_plan",
       "drawingRef": "Cromwell-Place-web_siteplan",
-      "revision": "Web snapshot",
+      "revision": "Archived 2026-12-22",
       "planningRef": "Pending portal check",
       "drawingDate": null,
-      "format": "JPEG",
+      "format": "JPG (committed)",
       "url": "https://www.taylorwimpey.co.uk/-/twdxmedia/Images/Business-Units/South-Midlands/Sales/Cromwell-Place/Cromwell-Place-web_siteplan.jpg",
-      "coverageStatus": "catalogued_not_georeferenced",
-      "geometryConfidence": "inferred_schematic",
+      "coverageStatus": "georeferenced_overlay",
+      "geometryConfidence": "developer_illustrative",
       "planningStatus": "reserved_matters_approved",
-      "plotDigitisationStatus": "pending_digitisation",
-      "alignment": {
-        "method": "Not yet georeferenced against OSM control points",
-        "rmseM": null,
-        "warning": "Existing homes render from OSM; synthetic Phase 1 rows were removed."
+      "plotDigitisationStatus": "partial_footprints",
+      "overlayAsset": {
+        "localPath": "./site-plans/taylor_wimpey_cromwell_ph1.jpg",
+        "imageSize": [
+          1228,
+          2048
+        ],
+        "licensing": "third_party_repo_reference"
       },
-      "notes": "Covers Orchid Way, Violet Road and Copper Close area."
+      "alignment": {
+        "method": "2D similarity fit to 5 OSM road junctions + 2 held-out check points",
+        "rmseM": 6.42,
+        "independentCheckRmseM": 4.11,
+        "rotationDeg": -0.82,
+        "scale": 0.254846,
+        "gcpCount": 5,
+        "checkCount": 2,
+        "cornersXZ": [
+          [
+            -448.91,
+            -611.23
+          ],
+          [
+            -135.99,
+            -615.69
+          ],
+          [
+            -128.54,
+            -93.82
+          ],
+          [
+            -441.46,
+            -89.35
+          ]
+        ],
+        "warning": "37 coloured building footprints extracted via raster segmentation (27 overlapping OSM buildings suppressed in Future Build-out)."
+      },
+      "notes": "Covers Orchid Way, Violet Road and Copper Close area.",
+      "planCoverage": "saved_georeferenced",
+      "modelCoverage": "partial_footprints",
+      "unitCounts": {
+        "plannedUnits": 77,
+        "digitisedUnits": 77,
+        "digitisedBuildings": 37,
+        "supersededOsmBuildings": 27
+      }
     },
     {
       "id": "v3-taylor-wimpey-ph2",
-      "title": "Taylor Wimpey Cromwell Place Phase 2 Site Plan & Brochure",
+      "title": "Taylor Wimpey Cromwell Place Phase 2 Site Plan",
       "developer": "Taylor Wimpey",
       "development": "Cromwell Place",
       "phase": "Phase 2",
@@ -380,31 +577,66 @@
       "villageName": "Cromwell Place (Village 3)",
       "sourceTier": "2_developer_site_plan",
       "drawingRef": "Cromwel-Place-Phase-2-Siteplan-WEB-(1)",
-      "revision": "2026 Essential Info",
+      "revision": "Archived 2026-12-22",
       "planningRef": "Pending portal check",
       "drawingDate": "2026",
-      "format": "PNG / PDF",
+      "format": "JPG (committed)",
       "url": "https://www.taylorwimpey.co.uk/-/twdxmedia/Images/Business-Units/South-Midlands/Sales/Cromwell-Place/Cromwel-Place-Phase-2-Siteplan-WEB-%281%29.png",
       "alternateUrls": [
-        {
-          "label": "Phase 2 brochure (PDF)",
-          "url": "https://www.taylorwimpey.co.uk/-/twdxmedia/files/business-units/south-midlands/sales/cromwell-place/83651twsmcromwellplacephase2brochuredigitalbrochure-1-1.pdf"
-        },
         {
           "label": "Essential Information 2026 (PDF)",
           "url": "https://www.taylorwimpey.co.uk/-/twdxmedia/Files/Business-Units/South-Midlands/Sales/Cromwell-Place/Cromwell-Place-Phase-2---Essential-Information-2026.pdf"
         }
       ],
-      "coverageStatus": "catalogued_not_georeferenced",
-      "geometryConfidence": "inferred_schematic",
+      "coverageStatus": "georeferenced_overlay",
+      "geometryConfidence": "developer_illustrative",
       "planningStatus": "reserved_matters_approved",
-      "plotDigitisationStatus": "pending_digitisation",
-      "alignment": {
-        "method": "Not yet georeferenced against OSM control points",
-        "rmseM": null,
-        "warning": "Synthetic Phase 2 rows were removed pending real site-plan georeferencing."
+      "plotDigitisationStatus": "complete_footprints",
+      "overlayAsset": {
+        "localPath": "./site-plans/taylor_wimpey_cromwell_ph2.jpg",
+        "imageSize": [
+          2048,
+          2048
+        ],
+        "licensing": "third_party_repo_reference"
       },
-      "notes": "Fine-grained plot numbers available in PNG; elevations and materials in brochure PDF."
+      "alignment": {
+        "method": "2D similarity fit to 5 OSM road junctions + 2 held-out check points",
+        "rmseM": 0.32,
+        "independentCheckRmseM": 0.6,
+        "rotationDeg": -1.0,
+        "scale": 0.18302,
+        "gcpCount": 5,
+        "checkCount": 2,
+        "cornersXZ": [
+          [
+            -490.56,
+            -695.96
+          ],
+          [
+            -115.8,
+            -702.49
+          ],
+          [
+            -109.26,
+            -327.73
+          ],
+          [
+            -484.03,
+            -321.19
+          ]
+        ],
+        "warning": "77 building footprints & 3 estate roads extracted from raster site plan. Heights/roofs are illustrative."
+      },
+      "notes": "Sub-metre alignment across Sage Rd, Mahogany Rd, Verde Ave & Crimson Close (fit RMSE 0.32 m, check RMSE 0.60 m).",
+      "planCoverage": "saved_georeferenced",
+      "modelCoverage": "complete_footprints",
+      "unitCounts": {
+        "plannedUnits": 90,
+        "digitisedUnits": 90,
+        "digitisedBuildings": 77,
+        "supersededOsmBuildings": 8
+      }
     },
     {
       "id": "v3-vistry-parcel32-archives-2025",
@@ -416,10 +648,10 @@
       "villageName": "Cromwell Place (Village 3)",
       "sourceTier": "1_approved_planning",
       "drawingRef": "BorBPC65/4/20 (a\u2013d)",
-      "revision": "2025-11-21",
+      "revision": "2025-11-21 (archived 2026-12-22)",
       "planningRef": "Bedfordshire Archives BorBPC65/4/20",
       "drawingDate": "2025-11-21",
-      "format": "PDF (4 sheets)",
+      "format": "JPG + PDF sheets",
       "url": "https://bedsarchivescat.bedford.gov.uk/Details/archive/110813735",
       "alternateUrls": [
         {
@@ -439,16 +671,55 @@
           "url": "https://bedsarchivescat.bedford.gov.uk/docs/BorBPC65-4-20d.pdf"
         }
       ],
-      "coverageStatus": "catalogued_not_georeferenced",
-      "geometryConfidence": "inferred_schematic",
+      "coverageStatus": "georeferenced_overlay",
+      "geometryConfidence": "developer_illustrative",
       "planningStatus": "reserved_matters_approved",
-      "plotDigitisationStatus": "pending_digitisation",
-      "alignment": {
-        "method": "Not yet georeferenced from archive PDFs",
-        "rmseM": null,
-        "warning": "Synthetic bilinear road/plot grid was removed. Attachment sheets a\u2013d need direct PDF georeferencing and inspection (d contains apartment working drawings)."
+      "plotDigitisationStatus": "partial_footprints",
+      "overlayAsset": {
+        "localPath": "./site-plans/vistry_parcel32_b.jpg",
+        "imageSize": [
+          1874,
+          2048
+        ],
+        "licensing": "official_archive_repo_reference"
       },
-      "notes": "Authoritative Bedfordshire Archives street-naming & plot schedule. Amplius handover confirms first 6 homes completed (not full 133)."
+      "alignment": {
+        "method": "2D similarity fit to 5 Fisherswood Rd / Parcel 3.2 boundary points + 2 held-out check points",
+        "rmseM": 13.51,
+        "independentCheckRmseM": 16.35,
+        "rotationDeg": -4.77,
+        "scale": 0.125809,
+        "gcpCount": 5,
+        "checkCount": 2,
+        "cornersXZ": [
+          [
+            -555.92,
+            -616.38
+          ],
+          [
+            -320.97,
+            -635.97
+          ],
+          [
+            -299.56,
+            -379.21
+          ],
+          [
+            -534.51,
+            -359.61
+          ]
+        ],
+        "warning": "Approximate alignment (fit RMSE 13.51 m, check RMSE 16.35 m) pending exact OS/survey red-line boundary tie; 9 named roads & 125 terracotta footprints extracted."
+      },
+      "notes": "Both sheets a & b committed to public/site-plans/. Amplius handover confirms first 6 homes completed.",
+      "planCoverage": "saved_georeferenced",
+      "modelCoverage": "partial_footprints",
+      "unitCounts": {
+        "plannedUnits": 133,
+        "digitisedUnits": 95,
+        "digitisedBuildings": 46,
+        "supersededOsmBuildings": 0
+      }
     },
     {
       "id": "v4-bellway-brook-meadows-2026",
@@ -471,37 +742,55 @@
           "url": "https://d2xokewp4q7xcs.cloudfront.net/properties/1746011254_Brook_Meadows_Wixams_brochure_%28April_2025%29.pdf"
         }
       ],
-      "coverageStatus": "georeferenced_partial",
+      "coverageStatus": "georeferenced_overlay",
       "geometryConfidence": "developer_illustrative",
       "planningStatus": "reserved_matters_approved",
-      "plotDigitisationStatus": "pending_digitisation",
+      "plotDigitisationStatus": "partial_footprints",
+      "overlayAsset": {
+        "localPath": "./site-plans/bellway_brook_meadows.jpg",
+        "imageSize": [
+          1448,
+          2048
+        ],
+        "licensing": "third_party_repo_reference"
+      },
       "alignment": {
-        "method": "2D similarity fit to 5 OSM Meadow Rd / construction road junctions (no manual offset)",
-        "rmseM": 9.14,
-        "rotationDeg": -0.68,
-        "scale": 0.127079,
+        "method": "2D similarity fit to 5 OSM Meadow Rd / Kendal / Beeston / Middleham junctions + 3 held-out check points",
+        "rmseM": 0.84,
+        "independentCheckRmseM": 1.17,
+        "rotationDeg": 1.21,
+        "scale": 0.168088,
         "gcpCount": 5,
+        "checkCount": 3,
         "cornersXZ": [
           [
-            -994.0,
-            -132.5
+            -1031.02,
+            -191.03
           ],
           [
-            -850.9,
-            -132.5
+            -787.69,
+            -185.89
           ],
           [
-            -850.9,
-            124.9
+            -794.96,
+            158.28
           ],
           [
-            -994.0,
-            124.9
+            -1038.3,
+            153.13
           ]
         ],
-        "warning": "5-point OSM Meadow Rd fit aligns 3 estate roads (RMSE 9.14 m). WEBP image dimensions not yet verified locally for exact raster overlay corners; synthetic houses removed."
+        "warning": "43 building footprints extracted via raster segmentation (15 overlapping OSM buildings suppressed in Future Build-out); affordable & uncoloured plots pending digitisation."
       },
-      "notes": "Roads Kendal Drive, Beeston Way, and Middleham Road included from similarity fit without manual offset."
+      "notes": "Roads Kendal Drive, Beeston Way, and Middleham Road included from similarity fit without manual offset.",
+      "planCoverage": "saved_georeferenced",
+      "modelCoverage": "partial_footprints",
+      "unitCounts": {
+        "plannedUnits": 111,
+        "digitisedUnits": 38,
+        "digitisedBuildings": 35,
+        "supersededOsmBuildings": 14
+      }
     },
     {
       "id": "v4-bellway-brook-view-2020",
@@ -527,7 +816,10 @@
         "rmseM": null,
         "warning": "Existing Brook View buildings render from OpenStreetMap only."
       },
-      "notes": "Historical phase completed prior to Brook Meadows."
+      "notes": "Historical phase completed prior to Brook Meadows.",
+      "planCoverage": "catalogued_url_only",
+      "modelCoverage": "none",
+      "unitCounts": null
     },
     {
       "id": "v4-remaining-parcels-gap",
@@ -553,7 +845,10 @@
         "rmseM": null,
         "warning": "No detailed developer site plans collected yet for remaining Harrowden Green parcels outside Brook Meadows / Brook View."
       },
-      "notes": "Priority 1 inventory gap."
+      "notes": "Priority 1 inventory gap.",
+      "planCoverage": "missing_plan",
+      "modelCoverage": "none",
+      "unitCounts": null
     },
     {
       "id": "v1-lakeview-historical-gap",
@@ -589,7 +884,10 @@
         "rmseM": null,
         "warning": "Historical developer site plans and approved elevations are missing from the inventory."
       },
-      "notes": "Priority 1 historical gap. Covers all six early Lakeview housebuilders identified in the 2014 public report."
+      "notes": "Priority 1 historical gap. Covers all six early Lakeview housebuilders identified in the 2014 public report.",
+      "planCoverage": "missing_plan",
+      "modelCoverage": "none",
+      "unitCounts": null
     },
     {
       "id": "tc-urban-civic-26-00991-rem",
@@ -632,7 +930,15 @@
         "gcpCount": 4,
         "warning": "PROPOSED \u2014 NOT BUILT. Conceptual 6-block massing (GP, Nursery, Retail A/B, Community Centre, Food Store) aligned with 10.34 m RMSE; subject to planning determination."
       },
-      "notes": "Cross-boundary application spanning Bedford Borough and Central Bedfordshire."
+      "notes": "Cross-boundary application spanning Bedford Borough and Central Bedfordshire.",
+      "planCoverage": "catalogued_url_only",
+      "modelCoverage": "conceptual_massing",
+      "unitCounts": {
+        "plannedUnits": 6,
+        "digitisedUnits": 6,
+        "digitisedBuildings": 6,
+        "supersededOsmBuildings": 0
+      }
     },
     {
       "id": "sq-network-rail-2030",
@@ -664,7 +970,10 @@
         "rmseM": null,
         "warning": "Planned opening 2030 (Dec 2026 update). Older documents referencing 2026 opening are stale."
       },
-      "notes": "Detailed architectural station drawings not yet integrated."
+      "notes": "Detailed architectural station drawings not yet integrated.",
+      "planCoverage": "catalogued_url_only",
+      "modelCoverage": "parcel_outline_only",
+      "unitCounts": null
     },
     {
       "id": "town-wixams-masterplan-2025",
@@ -719,7 +1028,10 @@
         ],
         "warning": "Illustrative masterplan ONLY \u2014 not legally binding and superseded locally wherever detailed developer/planning drawings exist. 14.75 m RMSE across 5 roundabouts."
       },
-      "notes": "Used for high-level town context and Station Quarter approach road where no detailed drawing is available."
+      "notes": "Used for high-level town context and Station Quarter approach road where no detailed drawing is available.",
+      "planCoverage": "saved_georeferenced",
+      "modelCoverage": "roads_and_parcel_only",
+      "unitCounts": null
     },
     {
       "id": "town-wixams-masterplan-2016",
@@ -752,7 +1064,18 @@
         "rmseM": null,
         "warning": "SUPERSEDED by 2025 Illustrative Masterplan. Locations of several schools and retail areas changed since 2016."
       },
-      "notes": "Preserved to trace historical changes and explain outdated references online."
+      "notes": "Preserved to trace historical changes and explain outdated references online.",
+      "planCoverage": "superseded",
+      "overlayAsset": {
+        "localPath": "./site-plans/wixams_masterplan_2016.jpg",
+        "imageSize": [
+          2048,
+          1446
+        ],
+        "licensing": "third_party_repo_reference"
+      },
+      "modelCoverage": "none",
+      "unitCounts": null
     },
     {
       "id": "town-s106-sports-2025",
@@ -784,7 +1107,18 @@
         "rmseM": null,
         "warning": "Proposal map \u2014 do not treat proposed sports pitches or pavilions as built."
       },
-      "notes": "Useful for buyer understanding of future parks and recreation facilities."
+      "notes": "Useful for buyer understanding of future parks and recreation facilities.",
+      "planCoverage": "saved_not_georeferenced",
+      "overlayAsset": {
+        "localPath": "./site-plans/wixams_s106_sports_2025.jpg",
+        "imageSize": [
+          1447,
+          2048
+        ],
+        "licensing": "third_party_repo_reference"
+      },
+      "modelCoverage": "none",
+      "unitCounts": null
     },
     {
       "id": "wider-proposals-context",
@@ -828,7 +1162,10 @@
         "rmseM": null,
         "warning": "Speculative / consultation / appeal proposals only \u2014 do NOT present as consented or guaranteed future construction."
       },
-      "notes": "Up to 1,200 homes (Wixam Park/MA3), 375 homes appeal (Land South of Wixams), and 2,800 homes consultation (Medbury Village east of A6)."
+      "notes": "Up to 1,200 homes (Wixam Park/MA3), 375 homes appeal (Land South of Wixams), and 2,800 homes consultation (Medbury Village east of A6).",
+      "planCoverage": "catalogued_url_only",
+      "modelCoverage": "none",
+      "unitCounts": null
     }
   ]
 }

@@ -265,9 +265,17 @@ export function buildPlotLayer(allPlots = []) {
     } else {
       const pts = plot.footprint;
       if (!pts || pts.length < 3) continue;
-      const eaveH = isProposed ? (plot.heightM || 7.0) : Math.max(3.6, (plot.heightM || 7.6) - 1.65);
-      const roofGeo = isProposed ? null : makeFootprintRoof(pts, eaveH + 0.05, 1.55);
-      const wallH = roofGeo ? eaveH : (plot.heightM || 7.6);
+      const isApt = plot.propertyType === 'Apartments';
+      const isGarage = plot.propertyType === 'Garage';
+      const totalH = isGarage
+        ? Math.min(3.4, plot.heightM || 3.2)
+        : isApt
+          ? Math.max(9.6, plot.heightM || 10.2)
+          : (plot.heightM || 7.6);
+      const roofCapH = isProposed ? 0 : isApt ? 0.55 : isGarage ? 0.65 : 1.55;
+      const eaveH = isProposed ? totalH : isApt ? totalH - roofCapH : Math.max(isGarage ? 2.4 : 3.6, totalH - roofCapH);
+      const roofGeo = (isProposed || isApt) ? null : makeFootprintRoof(pts, eaveH + 0.05, roofCapH);
+      const wallH = roofGeo ? eaveH : totalH;
       const wallGeo = makeFootprintExtrusion(pts, wallH, 0.05);
 
       if (isProposed) {
@@ -281,9 +289,9 @@ export function buildPlotLayer(allPlots = []) {
         baseOpacity = 0.82;
       } else if (isPlanned) {
         const devHex = DEVELOPER_STYLES[plot.developer]?.hex || 0x7892a8;
-        baseWall = 0xf4f6f8;
+        baseWall = isApt ? 0xeef1f3 : isGarage ? 0xe2e3e1 : 0xf4f6f8;
         baseRoof = new THREE.Color(devHex).lerp(new THREE.Color(0x6d7c89), 0.55).getHex();
-        baseOpacity = 0.90;
+        baseOpacity = isApt ? 0.92 : 0.90;
       } else if (isOsm) {
         baseWall = 0xe8dcc8;
         baseRoof = 0x5c626a;
