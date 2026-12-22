@@ -27,12 +27,23 @@ npm test           # runs data, inventory, projection, filter & subpath build te
 npm run dev        # watches src/ and rebuilds dist/
 ```
 
-To regenerate datasets and local-only georeferenced site-plan overlays (gitignored under `public/site-plans/`):
+## Regenerating Data
+
+All generated datasets in `public/data/`, `scripts/developer_plans_locked.json`, and `docs/site-plan-inventory.md` are reproducible from a clean checkout using the versioned canonical inputs under `data-src/`:
 
 ```bash
-python3 scripts/extract_developer_plans.py
-python3 scripts/build_data.py
-python3 scripts/build_site_plan_inventory.py
+npm run data         # runs python3 scripts/regenerate_data.py (PYTHONHASHSEED=0)
+npm run data:check   # snapshots outputs, regenerates, compares semantically, restores & fails on drift
+```
+
+Pipeline order: `build_data.py` → `realign_barratt_2b.py` → `apply_unified_layout.py` → `finalize_sources_summary.py` → `build_site_plan_inventory.py` → `qa_road_topology.py` (when present).
+
+Digitised developer vectors under `data-src/digitised/` are **frozen canonical inputs** verified by SHA-256 in `data-src/MANIFEST.json` and `tests/provenance.test.mjs`. The optional `scripts/digitise_*.py` scripts are **not** run in CI; they require raw PDFs/rasters in `$WIXAMS_DIGITISE_WORKDIR` (default `data-src/work/`, gitignored).
+
+To refresh local-only site-plan overlays under `public/site-plans/` (if needed):
+
+```bash
+python3 scripts/fetch_site_plans.py
 python3 scripts/prepare_site_plan_overlays.py
 ```
 

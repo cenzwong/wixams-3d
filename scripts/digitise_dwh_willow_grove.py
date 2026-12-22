@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import json
 import math
+import os
 import sys
 from pathlib import Path
 
@@ -27,7 +28,8 @@ import georef_utils as gu
 REPO = Path(__file__).resolve().parent.parent
 PLAN = REPO / "public" / "site-plans"
 DATA = REPO / "public" / "data"
-SCRATCH = Path("/Users/cenzwong/.gemini/antigravity/brain/740e7403-d798-419d-ae0a-0f13cdf5246f/scratch")
+DIGITISED_DIR = Path(os.environ.get("WIXAMS_DIGITISED_DIR") or (REPO / "data-src" / "digitised"))
+SCRATCH = Path(os.environ.get("WIXAMS_DIGITISE_WORKDIR") or (REPO / "data-src" / "work"))
 VER = SCRATCH / "dwh_verify"
 VER.mkdir(parents=True, exist_ok=True)
 
@@ -232,8 +234,9 @@ def main() -> None:
         "dwh_willow_grove_overall": tf_2024,
         "dwh_willow_grove_r6_r7": tf_r6r7,
     }
-    (SCRATCH / "tf_dwh_locked.json").write_text(json.dumps(locked, indent=2), encoding="utf-8")
-    (SCRATCH / "dwh_digitised.json").write_text(json.dumps({"buildings": dwh_r6r7_bldgs}, indent=2), encoding="utf-8")
+    DIGITISED_DIR.mkdir(parents=True, exist_ok=True)
+    (DIGITISED_DIR / "tf_dwh_locked.json").write_text(json.dumps(locked, indent=2), encoding="utf-8")
+    (DIGITISED_DIR / "dwh_digitised.json").write_text(json.dumps({"buildings": dwh_r6r7_bldgs}, indent=2), encoding="utf-8")
     print("Saved tf_dwh_locked.json & dwh_digitised.json")
 
 

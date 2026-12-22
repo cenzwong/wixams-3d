@@ -13,6 +13,7 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import gzip
 import html
 import json
 import math
@@ -39,9 +40,19 @@ STUDY_LON_MAX = -0.453
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_SCRATCH = Path(
-    "/Users/cenzwong/.gemini/antigravity/brain/cb7f3ebc-1e00-4aa9-9d6b-f480ed220620/scratch"
+    os.environ.get("WIXAMS_RAW_DIR") or (REPO_ROOT / "data-src" / "raw")
 )
 OUT_DIR = REPO_ROOT / "public" / "data"
+
+
+def open_text(path: Path, *, errors: str | None = None):
+    """Open a text file, falling back to `<path>.gz` if gzip-compressed."""
+    if path.exists():
+        return open(path, "r", encoding="utf-8", errors=errors)
+    gz_path = Path(f"{path}.gz")
+    if gz_path.exists():
+        return gzip.open(gz_path, "rt", encoding="utf-8", errors=errors)
+    raise FileNotFoundError(f"Neither {path} nor {gz_path} exists")
 
 
 def ll_to_xz(lat: float, lon: float) -> tuple[float, float]:
@@ -352,7 +363,8 @@ def slugify(name: str) -> str:
 
 
 def build_zones(kml_path: Path) -> dict:
-    tree = ET.parse(kml_path)
+    with open_text(kml_path) as fh:
+        tree = ET.parse(fh)
     root = tree.getroot()
     ns = {"k": "http://www.opengis.net/kml/2.2"}
     keep_folders = {
@@ -473,7 +485,8 @@ def load_osm(scratch: Path) -> tuple[dict[int, tuple[float, float]], dict[int, d
     nodes: dict[int, tuple[float, float]] = {}
     ways: dict[int, dict] = {}
     for fn in ["osm_tile_w.json", "osm_tile_e.json"]:
-        d = json.load(open(scratch / fn, encoding="utf-8"))
+        with open_text(scratch / fn) as fh:
+            d = json.load(fh)
         for el in d.get("elements", []):
             if el["type"] == "node":
                 nodes[el["id"]] = (el["lat"], el["lon"])
@@ -698,9 +711,11 @@ def build_willow_grove_plots(
     osm_buildings: list[dict],
     road_segs: list[tuple[float, float, float, float, str]],
 ) -> tuple[dict, set[int]]:
-    html_txt = open(scratch / "barratt_willow.html", encoding="utf-8", errors="ignore").read()
+    with open_text(scratch / "barratt_willow.html", errors="ignore") as fh:
+        html_txt = fh.read()
     configs = [json.loads(c) for c in re.findall(r"data-map-config='(.*?)'", html_txt, re.S)]
-    isp_list = json.load(open(scratch / "barratt_isp.json", encoding="utf-8"))
+    with open_text(scratch / "barratt_isp.json") as fh:
+        isp_list = json.load(fh)
     isp_by_alt = {p["altId"]: p for p in isp_list if p.get("altId")}
 
     def bldg_center(wid: int) -> tuple[float, float]:

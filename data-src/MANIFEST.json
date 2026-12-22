@@ -1,0 +1,134 @@
+{
+  "policy": "Canonical versioned inputs for reproducible data generation. Digitised vectors are frozen inputs; optional re-digitisation uses $WIXAMS_DIGITISE_WORKDIR.",
+  "fileCount": 16,
+  "files": [
+    {
+      "path": "data-src/digitised/dwh_digitised.json",
+      "sha256": "9dc2ae76dc61e3d2bb28d034dc3bccf97b83921955f5681f88dfcc9b12db3769",
+      "bytes": 68500,
+      "origin": "S2 (740e7403) / digitise_dwh_willow_grove.py",
+      "description": "Frozen digitised David Wilson Homes R6-R7 building blocks (43 blocks)",
+      "licence": "Derivative of Bedford Borough Council approved planning layout 20/02603/MAR"
+    },
+    {
+      "path": "data-src/digitised/gw_digitised.json",
+      "sha256": "937a63d03dafef6d4df775a27d8c5227b86acccfc39ee3f382a761444e80521b",
+      "bytes": 255347,
+      "origin": "S2 (740e7403) / digitise_greenway_view.py",
+      "description": "Frozen digitised Greenway View buildings, roads & greens (168 units)",
+      "licence": "Derivative of Tilia/Hopkins joint brochure PDFs; third-party copyright"
+    },
+    {
+      "path": "data-src/digitised/gw_pdf_polys.json",
+      "sha256": "105e97cc675e5e9f284f0332e4dd143e941319b2b5e9560eb679eff37c7471de",
+      "bytes": 663437,
+      "origin": "S2 (740e7403) / PDF vector extract",
+      "description": "Extracted vector polygons from Greenway View brochure PDF",
+      "licence": "Derivative of Tilia/Hopkins brochure PDF; third-party copyright"
+    },
+    {
+      "path": "data-src/digitised/gw_plot_centers_pdf.json",
+      "sha256": "415b804ad726272b13f050f49f52ed8d3be73ae0f8942d47dacda7d5c974982f",
+      "bytes": 6104,
+      "origin": "S2 (740e7403) / PDF extract",
+      "description": "Plot centroid coordinates extracted from Hopkins Greenway View PDF",
+      "licence": "Derivative of Hopkins Homes brochure PDF; third-party copyright"
+    },
+    {
+      "path": "data-src/digitised/other_developers_digitised.json",
+      "sha256": "ffa7916265f68df95d03d0d6ad4a736f6b3e277023ee7101d2f31c10534d8378",
+      "bytes": 560961,
+      "origin": "S2 (740e7403) / digitise_other_developers.py",
+      "description": "Frozen digitised Abbey SVG, Bellway, Taylor Wimpey Ph 1/2 & Vistry Parcel 3.2 vectors",
+      "licence": "Derivative of developer/council site plans; third-party copyright"
+    },
+    {
+      "path": "data-src/digitised/tf_all_locked.json",
+      "sha256": "77416dfaf861818010b04041b477a87a733cb2c1edcd16f38541aff82563ce8b",
+      "bytes": 8261,
+      "origin": "S2 (740e7403) / digitise_other_developers.py",
+      "description": "Locked similarity transforms & validation residuals for developer plans",
+      "licence": "Original georeferencing parameters derived from GCPs"
+    },
+    {
+      "path": "data-src/digitised/tf_dwh_locked.json",
+      "sha256": "2d28bba6913f0ef4b4165c7c78a94caf6156d78db3400d1dcc72243217ad7025",
+      "bytes": 2272,
+      "origin": "S2 (740e7403) / digitise_dwh_willow_grove.py",
+      "description": "Locked similarity transforms for DWH Willow Grove approved layouts",
+      "licence": "Original georeferencing parameters derived from GCPs"
+    },
+    {
+      "path": "data-src/digitised/tf_greenway_locked.json",
+      "sha256": "02a11c2ab59c10a153fee150d1e686ccf56ea50d0e5fefd467d2f6cbf3e9cafe",
+      "bytes": 2548,
+      "origin": "S2 (740e7403) / georeferencing",
+      "description": "Locked similarity transform for Greenway View JPG & PDF",
+      "licence": "Original georeferencing parameters derived from GCPs"
+    },
+    {
+      "path": "data-src/digitised/tf_gw_pdf.json",
+      "sha256": "48c1bdfffc482d46a0103d48ebdace7ac8e2be9a7f87e9bd3f0b205b1c970396",
+      "bytes": 167,
+      "origin": "S2 (740e7403) / georeferencing",
+      "description": "PDF-to-JPG alignment transform for Greenway View brochure",
+      "licence": "Original georeferencing parameters"
+    },
+    {
+      "path": "data-src/digitised/tf_others_v2.json",
+      "sha256": "556b5db3da26ec7087d94e2515f95938cc1fffc2525514c5fb515131dab96ec0",
+      "bytes": 4399,
+      "origin": "S2 (740e7403) / georeferencing",
+      "description": "Historical v2 transform snapshot retained for provenance",
+      "licence": "Original georeferencing parameters derived from GCPs"
+    },
+    {
+      "path": "data-src/digitised/tf_others_v3.json",
+      "sha256": "9200ca4736932e75b3a0f85ff2e7ba78b0d42bb7c3f021d9e97d003484761e52",
+      "bytes": 10998,
+      "origin": "S2 (740e7403) / georeferencing",
+      "description": "Locked v3 similarity transforms + GCP/check arrays for Abbey/Bellway/TW/Barratt R8-R9",
+      "licence": "Original georeferencing parameters derived from GCPs"
+    },
+    {
+      "path": "data-src/raw/barratt_isp.json.gz",
+      "sha256": "ad0dc154da40dba6876023788b548c44d5409f418960ab90cf9048a92b0e4961",
+      "bytes": 41271,
+      "origin": "S1 (cb7f3ebc)",
+      "description": "Barratt Homes Willow Grove ISP plot API snapshot (2026-12-22)",
+      "licence": "Third-party copyright (Barratt Developments); kept for reproducibility"
+    },
+    {
+      "path": "data-src/raw/barratt_willow.html.gz",
+      "sha256": "bc6905cb3c9d1302e9ef0189e013851cf2c2f2caf19a3f7f5403c159f08f753d",
+      "bytes": 71387,
+      "origin": "S1 (cb7f3ebc)",
+      "description": "Barratt Homes Willow Grove public development page snapshot (2026-12-22)",
+      "licence": "Third-party copyright (Barratt Developments); kept for reproducibility"
+    },
+    {
+      "path": "data-src/raw/osm_tile_e.json.gz",
+      "sha256": "812e66e48066bbafb19730a3a506152150b3a04d709dde4c5e1821d8dc775776",
+      "bytes": 359487,
+      "origin": "S1 (cb7f3ebc)",
+      "description": "OpenStreetMap API 0.6 east tile extract",
+      "licence": "\u00a9 OpenStreetMap contributors (ODbL)"
+    },
+    {
+      "path": "data-src/raw/osm_tile_w.json.gz",
+      "sha256": "7f9c36284a96bc85a252accbdfdeebe3e4ff780b0fa7c22c2b06f082da9fe011",
+      "bytes": 286827,
+      "origin": "S1 (cb7f3ebc)",
+      "description": "OpenStreetMap API 0.6 west tile extract",
+      "licence": "\u00a9 OpenStreetMap contributors (ODbL)"
+    },
+    {
+      "path": "data-src/raw/wixams_residents_map.kml.gz",
+      "sha256": "df2ff7fbba3d837875759d21aac7c4a90f9a13d80d60600daf15bb7f3d6c87b9",
+      "bytes": 178613,
+      "origin": "S1 (cb7f3ebc)",
+      "description": "Wixams Residents Google My Maps KML export",
+      "licence": "Wixams Residents community map; attribution required"
+    }
+  ]
+}

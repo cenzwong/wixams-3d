@@ -11,6 +11,7 @@ working directory (--work-dir) for accurate georeferencing & digitisation.
 from __future__ import annotations
 
 import argparse
+import os
 import shutil
 import subprocess
 import sys
@@ -19,7 +20,7 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parent.parent
 OUT_DIR = REPO / "public" / "site-plans"
 DEFAULT_WORK = Path(
-    "/Users/cenzwong/.gemini/antigravity/brain/740e7403-d798-419d-ae0a-0f13cdf5246f/scratch"
+    os.environ.get("WIXAMS_DIGITISE_WORKDIR") or (REPO / "data-src" / "work")
 )
 
 UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"

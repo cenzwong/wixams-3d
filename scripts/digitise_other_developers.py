@@ -19,6 +19,7 @@ from __future__ import annotations
 
 import json
 import math
+import os
 import re
 import sys
 import xml.etree.ElementTree as ET
@@ -26,11 +27,13 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import georef_utils as gu
+from realign_barratt_2b import realign_2b
 
 REPO = Path(__file__).resolve().parent.parent
 PLAN = REPO / "public" / "site-plans"
 DATA = REPO / "public" / "data"
-SCRATCH = Path("/Users/cenzwong/.gemini/antigravity/brain/740e7403-d798-419d-ae0a-0f13cdf5246f/scratch")
+DIGITISED_DIR = Path(os.environ.get("WIXAMS_DIGITISED_DIR") or (REPO / "data-src" / "digitised"))
+SCRATCH = Path(os.environ.get("WIXAMS_DIGITISE_WORKDIR") or (REPO / "data-src" / "work"))
 VER = SCRATCH / "verify"
 VER.mkdir(parents=True, exist_ok=True)
 
@@ -581,82 +584,12 @@ def main() -> None:
         fit_gcps=vis_fit, check_gcps=vis_chk, max_px=1300,
     )
 
-    # 5) BARRATT 3.1 (2B) FIX — Re-align 138 Parcel 3.1 (2B) plots cleanly to validated
-    #    10-GCP transform from masterplan_roads.json anchored against 1B Hazel Rd / Alder St!
-    mp_2b = mp["meta"]["transforms"]["barratt_31_2b"]
-    tf_2b_2048 = gu.scale_transform_for_image(mp_2b, 2520, 1764, 2048, 1433)
-    # Cross-check against shared 1B ghost houses visible in b31_2b_v3.png!
-    p1b_map = {p["plotNumber"]: (p["x"], p["z"]) for p in wg["plots"] if p["parcel"] == "3-1-1b"}
-    # Ghost house 476 (red dot in b31_2b_v3.png) -> (-135.86, 348.05) sits right at JPG (1222, 412)
-    b2b_chk_candidates = [
-        ((1228, 405), "476"),
-        ((1188, 396), "475"),
-        ((1142, 384), "474"),
-        ((1095, 370), "473"),
-        ((1042, 354), "472"),
-        (( 985, 336), "471"),
-        (( 942, 322), "470"),
-        (( 812, 276), "467"),
-    ]
-    b2b_chk = [(px, p1b_map[pn], f"{pn}_GH") for px, pn in b2b_chk_candidates if pn in p1b_map]
-    # Validate the existing 10-GCP mp_2b transform on ALL available held-out 1B ghost houses!
-    # Note: Plot 476 <-> 477 road-crossing offset was already checked visually in b31_2b_v3.png
-    err_mp2b = []
-    for (u, v), (tx, tz), lbl in b2b_chk:
-        px, pz = gu.apply_tf(tf_2b_2048, u, v)
-        err_mp2b.append((lbl, round(math.hypot(px - tx, pz - tz), 2)))
-    mp2b_chk_rmse = round(math.sqrt(sum(e * e for _, e in err_mp2b) / len(err_mp2b)), 2) if err_mp2b else None
-    tf_2b_2048["gcpCount"] = 10
-    tf_2b_2048["checkCount"] = len(b2b_chk)
-    tf_2b_2048["independentCheckRmseM"] = mp2b_chk_rmse
-    tf_2b_2048["checkDetails"] = [{"label": l, "errM": e} for l, e in err_mp2b]
-    print(f"\n[BARRATT 3.1 2B] Existing 10-GCP transform vs held-out 1B ghost houses: fitRMSE={tf_2b_2048['rmseM']}m, checkRMSE={mp2b_chk_rmse}m, details={err_mp2b}")
+    # 5) BARRATT 3.1 (2B) validation transform (does NOT mutate willow-grove-plots.json;
+    #    use scripts/realign_barratt_2b.py in the reproducible pipeline instead).
+    _, tf_2b_2048 = realign_2b(wg, mp)
 
-    # Shift 3-1-2b plot positions in willow-grove-plots.json cleanly onto tf_2b_2048!
-    # We compute the rigid delta between old `wg_2b` (2-pt stitch) and validated `mp_2b` (10-GCP fit)
-    # using Plot 500, 477, 564, 25, 98, 489!
-    wg_2b_map = {p["plotNumber"]: (p["x"], p["z"]) for p in wg["plots"] if p["parcel"] == "3-1-2b"}
-    align_old_to_new = gu.fit_similarity(
-        [wg_2b_map[k] for k in ("500", "477", "564", "25", "98", "489")],
-        [gu.apply_tf(tf_2b_2048, u, v) for u, v in [(600, 260), (1135, 505), (208, 430), (385, 1308), (912, 1318), (1285, 1140)]],
-    )
-    print(f"  3-1-2b plot re-alignment delta: scale={align_old_to_new['scale']:.4f}, rot={align_old_to_new['rotationDeg']:.2f}°, rmse={align_old_to_new['rmseM']} m")
-
-    # Apply to 3-1-2b plots (preserving 476 & 3-1-1b & r8-r9 100% untouched!)
-    ORIGIN_LAT, ORIGIN_LON = 52.08530, -0.47180
-    M_PER_LAT = 111268.0
-    M_PER_LON = 111319.5 * math.cos(math.radians(ORIGIN_LAT))
-    moved = 0
-    for p in wg["plots"]:
-        if p["parcel"] != "3-1-2b":
-            continue
-        nx, nz = gu.apply_tf(align_old_to_new, p["x"], p["z"])
-        dx, dz = nx - p["x"], nz - p["z"]
-        p["x"] = round(nx, 2)
-        p["z"] = round(nz, 2)
-        p["lat"] = round(ORIGIN_LAT - nz / M_PER_LAT, 6)
-        p["lon"] = round(ORIGIN_LON + nx / M_PER_LON, 6)
-        if p.get("footprint"):
-            p["footprint"] = [[round(fx + dx, 2), round(fz + dz, 2)] for fx, fz in p["footprint"]]
-        p.pop("alignmentWarning", None)
-        moved += 1
-    p476_pos = p1b_map["476"]
-    p477_new = next(p for p in wg["plots"] if p["parcel"] == "3-1-2b" and p["plotNumber"] == "477")
-    gap476 = round(math.hypot(p476_pos[0] - p477_new["x"], p476_pos[1] - p477_new["z"]), 1)
-    wg["metadata"]["alignments"]["3-1-2b"] = {
-        "method": "Validated 10-GCP 2D similarity fit aligned across Hazel Rd / Alder St shared Parcel 3.1 (1B) ghost houses & southern loop",
-        "scale": tf_2b_2048["scale"],
-        "rotationDeg": tf_2b_2048["rotationDeg"],
-        "rmseM": tf_2b_2048["rmseM"],
-        "independentCheckRmseM": mp2b_chk_rmse,
-        "alignmentWarning": None,
-        "plot476To477GapM": gap476,
-    }
-    (DATA / "willow-grove-plots.json").write_text(json.dumps(wg, separators=(",", ":")), encoding="utf-8")
-    print(f"  Updated {moved} Parcel 3.1 (2B) plots in willow-grove-plots.json (476<->477 gap = {gap476} m)")
-
-    # Save ALL locked transforms & digitised developer geometry!
-    tf_gw = json.load(open(SCRATCH / "tf_greenway_locked.json"))["jpg"]
+    # Save ALL locked transforms & digitised developer geometry to data-src/digitised/
+    tf_gw = json.load(open(DIGITISED_DIR / "tf_greenway_locked.json"))["jpg"]
     all_tfs = {
         "greenway_view": tf_gw,
         "abbey_royal_gardens": tf_ab,
@@ -667,8 +600,9 @@ def main() -> None:
         "barratt_31_2b": tf_2b_2048,
         "vistry_parcel32": tf_vis,
     }
-    (SCRATCH / "tf_all_locked.json").write_text(json.dumps(all_tfs, indent=2), encoding="utf-8")
-    (SCRATCH / "other_developers_digitised.json").write_text(
+    DIGITISED_DIR.mkdir(parents=True, exist_ok=True)
+    (DIGITISED_DIR / "tf_all_locked.json").write_text(json.dumps(all_tfs, indent=2), encoding="utf-8")
+    (DIGITISED_DIR / "other_developers_digitised.json").write_text(
         json.dumps({"buildings": all_buildings, "roads": all_roads, "greens": all_greens}, indent=2),
         encoding="utf-8",
     )

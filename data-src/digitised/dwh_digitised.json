@@ -1,0 +1,2068 @@
+{
+  "buildings": [
+    {
+      "id": "V2-DWH-R6R7-1",
+      "plotNumber": "R67-1",
+      "unitCount": 8,
+      "developer": "David Wilson Homes",
+      "developmentName": "Willow Grove",
+      "village": "v2-willow-grove",
+      "villageName": "Willow Grove (Village 2)",
+      "parcel": "dwh-willow-grove",
+      "parcelName": "Willow Grove \u00b7 DWH R6\u2013R7",
+      "sitePlanId": "v2-dwh-willow-grove",
+      "houseType": "Willow Grove Apartment Block",
+      "propertyType": "Apartments",
+      "bedrooms": null,
+      "storeys": 3,
+      "heightM": 10.2,
+      "widthM": 19.14,
+      "depthM": 28.67,
+      "orientationDeg": 154.7,
+      "x": -5.98,
+      "z": -57.62,
+      "footprint": [
+        [
+          -3.46,
+          -74.67
+        ],
+        [
+          8.81,
+          -48.76
+        ],
+        [
+          -8.49,
+          -40.57
+        ],
+        [
+          -20.77,
+          -66.47
+        ]
+      ],
+      "planningStatus": "reserved_matters_approved",
+      "planningNote": "Digitised from Bedford Borough Council approved planning layout 20/02603/MAR (0232 D5 P4 \u2014 DWH Parcels R6\u2013R7). Live retail sales status unverified (dwh.co.uk gated); roof/height schematic.",
+      "constructionStatus": "planned",
+      "geometryConfidence": "verified_approved",
+      "geometryAccuracy": "site_plan_gcp_aligned",
+      "sourceLabel": "Bedford Borough Council 20/02603/MAR \u2014 DWH Willow Grove R6\u2013R7 (0232 D5 P4)",
+      "sourceUrl": "https://edrms.bedford.gov.uk/OpenDocument.aspx?id=8aC4w938zp7vfLUxnRgbbg%3d%3d&name=20+02603+MAR+V010B.pdf",
+      "isProposed": false
+    },
+    {
+      "id": "V2-DWH-R6R7-2",
+      "plotNumber": "R67-2",
+      "unitCount": 3,
+      "developer": "David Wilson Homes",
+      "developmentName": "Willow Grove",
+      "village": "v2-willow-grove",
+      "villageName": "Willow Grove (Village 2)",
+      "parcel": "dwh-willow-grove",
+      "parcelName": "Willow Grove \u00b7 DWH R6\u2013R7",
+      "sitePlanId": "v2-dwh-willow-grove",
+      "houseType": "Willow Grove Semi / Terrace",
+      "propertyType": "House",
+      "bedrooms": null,
+      "storeys": 2,
+      "heightM": 8.0,
+      "widthM": 11.31,
+      "depthM": 14.19,
+      "orientationDeg": 17.4,
+      "x": 17.34,
+      "z": -63.34,
+      "footprint": [
+        [
+          9.83,
+          -58.26
+        ],
+        [
+          14.07,
+          -71.8
+        ],
+        [
+          24.86,
+          -68.42
+        ],
+        [
+          20.62,
+          -54.88
+        ]
+      ],
+      "planningStatus": "reserved_matters_approved",
+      "planningNote": "Digitised from Bedford Borough Council approved planning layout 20/02603/MAR (0232 D5 P4 \u2014 DWH Parcels R6\u2013R7). Live retail sales status unverified (dwh.co.uk gated); roof/height schematic.",
+      "constructionStatus": "planned",
+      "geometryConfidence": "verified_approved",
+      "geometryAccuracy": "site_plan_gcp_aligned",
+      "sourceLabel": "Bedford Borough Council 20/02603/MAR \u2014 DWH Willow Grove R6\u2013R7 (0232 D5 P4)",
+      "sourceUrl": "https://edrms.bedford.gov.uk/OpenDocument.aspx?id=8aC4w938zp7vfLUxnRgbbg%3d%3d&name=20+02603+MAR+V010B.pdf",
+      "isProposed": false
+    },
+    {
+      "id": "V2-DWH-R6R7-3",
+      "plotNumber": "R67-3",
+      "unitCount": 3,
+      "developer": "David Wilson Homes",
+      "developmentName": "Willow Grove",
+      "village": "v2-willow-grove",
+      "villageName": "Willow Grove (Village 2)",
+      "parcel": "dwh-willow-grove",
+      "parcelName": "Willow Grove \u00b7 DWH R6\u2013R7",
+      "sitePlanId": "v2-dwh-willow-grove",
+      "houseType": "Willow Grove Apartment Block",
+      "propertyType": "Apartments",
+      "bedrooms": null,
+      "storeys": 3,
+      "heightM": 10.2,
+      "widthM": 12.56,
+      "depthM": 14.56,
+      "orientationDeg": 110.6,
+      "x": 31.62,
+      "z": -57.5,
+      "footprint": [
+        [
+          28.3,
+          -66.53
+        ],
+        [
+          40.06,
+          -62.11
+        ],
+        [
+          34.95,
+          -48.48
+        ],
+        [
+          23.19,
+          -52.89
+        ]
+      ],
+      "planningStatus": "reserved_matters_approved",
+      "planningNote": "Digitised from Bedford Borough Council approved planning layout 20/02603/MAR (0232 D5 P4 \u2014 DWH Parcels R6\u2013R7). Live retail sales status unverified (dwh.co.uk gated); roof/height schematic.",
+      "constructionStatus": "planned",
+      "geometryConfidence": "verified_approved",
+      "geometryAccuracy": "site_plan_gcp_aligned",
+      "sourceLabel": "Bedford Borough Council 20/02603/MAR \u2014 DWH Willow Grove R6\u2013R7 (0232 D5 P4)",
+      "sourceUrl": "https://edrms.bedford.gov.uk/OpenDocument.aspx?id=8aC4w938zp7vfLUxnRgbbg%3d%3d&name=20+02603+MAR+V010B.pdf",
+      "isProposed": false
+    },
+    {
+      "id": "V2-DWH-R6R7-4",
+      "plotNumber": "R67-4",
+      "unitCount": 4,
+      "developer": "David Wilson Homes",
+      "developmentName": "Willow Grove",
+      "village": "v2-willow-grove",
+      "villageName": "Willow Grove (Village 2)",
+      "parcel": "dwh-willow-grove",
+      "parcelName": "Willow Grove \u00b7 DWH R6\u2013R7",
+      "sitePlanId": "v2-dwh-willow-grove",
+      "houseType": "Willow Grove Apartment Block",
+      "propertyType": "Apartments",
+      "bedrooms": null,
+      "storeys": 3,
+      "heightM": 10.2,
+      "widthM": 14.76,
+      "depthM": 18.05,
+      "orientationDeg": 29.5,
+      "x": 99.19,
+      "z": -48.35,
+      "footprint": [
+        [
+          88.33,
+          -44.13
+        ],
+        [
+          97.21,
+          -59.84
+        ],
+        [
+          110.06,
+          -52.58
+        ],
+        [
+          101.18,
+          -36.87
+        ]
+      ],
+      "planningStatus": "reserved_matters_approved",
+      "planningNote": "Digitised from Bedford Borough Council approved planning layout 20/02603/MAR (0232 D5 P4 \u2014 DWH Parcels R6\u2013R7). Live retail sales status unverified (dwh.co.uk gated); roof/height schematic.",
+      "constructionStatus": "planned",
+      "geometryConfidence": "verified_approved",
+      "geometryAccuracy": "site_plan_gcp_aligned",
+      "sourceLabel": "Bedford Borough Council 20/02603/MAR \u2014 DWH Willow Grove R6\u2013R7 (0232 D5 P4)",
+      "sourceUrl": "https://edrms.bedford.gov.uk/OpenDocument.aspx?id=8aC4w938zp7vfLUxnRgbbg%3d%3d&name=20+02603+MAR+V010B.pdf",
+      "isProposed": false
+    },
+    {
+      "id": "V2-DWH-R6R7-5",
+      "plotNumber": "R67-5",
+      "unitCount": 3,
+      "developer": "David Wilson Homes",
+      "developmentName": "Willow Grove",
+      "village": "v2-willow-grove",
+      "villageName": "Willow Grove (Village 2)",
+      "parcel": "dwh-willow-grove",
+      "parcelName": "Willow Grove \u00b7 DWH R6\u2013R7",
+      "sitePlanId": "v2-dwh-willow-grove",
+      "houseType": "Willow Grove Semi / Terrace",
+      "propertyType": "House",
+      "bedrooms": null,
+      "storeys": 2,
+      "heightM": 8.0,
+      "widthM": 11.95,
+      "depthM": 13.66,
+      "orientationDeg": 115.9,
+      "x": 45.67,
+      "z": -51.17,
+      "footprint": [
+        [
+          43.28,
+          -59.93
+        ],
+        [
+          54.03,
+          -54.71
+        ],
+        [
+          48.07,
+          -42.42
+        ],
+        [
+          37.31,
+          -47.64
+        ]
+      ],
+      "planningStatus": "reserved_matters_approved",
+      "planningNote": "Digitised from Bedford Borough Council approved planning layout 20/02603/MAR (0232 D5 P4 \u2014 DWH Parcels R6\u2013R7). Live retail sales status unverified (dwh.co.uk gated); roof/height schematic.",
+      "constructionStatus": "planned",
+      "geometryConfidence": "verified_approved",
+      "geometryAccuracy": "site_plan_gcp_aligned",
+      "sourceLabel": "Bedford Borough Council 20/02603/MAR \u2014 DWH Willow Grove R6\u2013R7 (0232 D5 P4)",
+      "sourceUrl": "https://edrms.bedford.gov.uk/OpenDocument.aspx?id=8aC4w938zp7vfLUxnRgbbg%3d%3d&name=20+02603+MAR+V010B.pdf",
+      "isProposed": false
+    },
+    {
+      "id": "V2-DWH-R6R7-6",
+      "plotNumber": "R67-6",
+      "unitCount": 4,
+      "developer": "David Wilson Homes",
+      "developmentName": "Willow Grove",
+      "village": "v2-willow-grove",
+      "villageName": "Willow Grove (Village 2)",
+      "parcel": "dwh-willow-grove",
+      "parcelName": "Willow Grove \u00b7 DWH R6\u2013R7",
+      "sitePlanId": "v2-dwh-willow-grove",
+      "houseType": "Willow Grove Apartment Block",
+      "propertyType": "Apartments",
+      "bedrooms": null,
+      "storeys": 3,
+      "heightM": 10.2,
+      "widthM": 13.2,
+      "depthM": 19.17,
+      "orientationDeg": 97.9,
+      "x": 64.78,
+      "z": -44.97,
+      "footprint": [
+        [
+          56.2,
+          -52.83
+        ],
+        [
+          75.19,
+          -50.18
+        ],
+        [
+          73.37,
+          -37.11
+        ],
+        [
+          54.37,
+          -39.76
+        ]
+      ],
+      "planningStatus": "reserved_matters_approved",
+      "planningNote": "Digitised from Bedford Borough Council approved planning layout 20/02603/MAR (0232 D5 P4 \u2014 DWH Parcels R6\u2013R7). Live retail sales status unverified (dwh.co.uk gated); roof/height schematic.",
+      "constructionStatus": "planned",
+      "geometryConfidence": "verified_approved",
+      "geometryAccuracy": "site_plan_gcp_aligned",
+      "sourceLabel": "Bedford Borough Council 20/02603/MAR \u2014 DWH Willow Grove R6\u2013R7 (0232 D5 P4)",
+      "sourceUrl": "https://edrms.bedford.gov.uk/OpenDocument.aspx?id=8aC4w938zp7vfLUxnRgbbg%3d%3d&name=20+02603+MAR+V010B.pdf",
+      "isProposed": false
+    },
+    {
+      "id": "V2-DWH-R6R7-7",
+      "plotNumber": "R67-7",
+      "unitCount": 3,
+      "developer": "David Wilson Homes",
+      "developmentName": "Willow Grove",
+      "village": "v2-willow-grove",
+      "villageName": "Willow Grove (Village 2)",
+      "parcel": "dwh-willow-grove",
+      "parcelName": "Willow Grove \u00b7 DWH R6\u2013R7",
+      "sitePlanId": "v2-dwh-willow-grove",
+      "houseType": "Willow Grove Semi / Terrace",
+      "propertyType": "House",
+      "bedrooms": null,
+      "storeys": 2,
+      "heightM": 8.0,
+      "widthM": 12.31,
+      "depthM": 12.99,
+      "orientationDeg": 80.8,
+      "x": 78.68,
+      "z": -44.03,
+      "footprint": [
+        [
+          71.57,
+          -49.46
+        ],
+        [
+          83.72,
+          -51.42
+        ],
+        [
+          85.79,
+          -38.6
+        ],
+        [
+          73.64,
+          -36.64
+        ]
+      ],
+      "planningStatus": "reserved_matters_approved",
+      "planningNote": "Digitised from Bedford Borough Council approved planning layout 20/02603/MAR (0232 D5 P4 \u2014 DWH Parcels R6\u2013R7). Live retail sales status unverified (dwh.co.uk gated); roof/height schematic.",
+      "constructionStatus": "planned",
+      "geometryConfidence": "verified_approved",
+      "geometryAccuracy": "site_plan_gcp_aligned",
+      "sourceLabel": "Bedford Borough Council 20/02603/MAR \u2014 DWH Willow Grove R6\u2013R7 (0232 D5 P4)",
+      "sourceUrl": "https://edrms.bedford.gov.uk/OpenDocument.aspx?id=8aC4w938zp7vfLUxnRgbbg%3d%3d&name=20+02603+MAR+V010B.pdf",
+      "isProposed": false
+    },
+    {
+      "id": "V2-DWH-R6R7-8",
+      "plotNumber": "R67-8",
+      "unitCount": 4,
+      "developer": "David Wilson Homes",
+      "developmentName": "Willow Grove",
+      "village": "v2-willow-grove",
+      "villageName": "Willow Grove (Village 2)",
+      "parcel": "dwh-willow-grove",
+      "parcelName": "Willow Grove \u00b7 DWH R6\u2013R7",
+      "sitePlanId": "v2-dwh-willow-grove",
+      "houseType": "Willow Grove Apartment Block",
+      "propertyType": "Apartments",
+      "bedrooms": null,
+      "storeys": 3,
+      "heightM": 10.2,
+      "widthM": 15.42,
+      "depthM": 16.12,
+      "orientationDeg": 322.7,
+      "x": 106.61,
+      "z": -26.87,
+      "footprint": [
+        [
+          105.37,
+          -15.78
+        ],
+        [
+          95.59,
+          -28.6
+        ],
+        [
+          107.85,
+          -37.95
+        ],
+        [
+          117.63,
+          -25.13
+        ]
+      ],
+      "planningStatus": "reserved_matters_approved",
+      "planningNote": "Digitised from Bedford Borough Council approved planning layout 20/02603/MAR (0232 D5 P4 \u2014 DWH Parcels R6\u2013R7). Live retail sales status unverified (dwh.co.uk gated); roof/height schematic.",
+      "constructionStatus": "planned",
+      "geometryConfidence": "verified_approved",
+      "geometryAccuracy": "site_plan_gcp_aligned",
+      "sourceLabel": "Bedford Borough Council 20/02603/MAR \u2014 DWH Willow Grove R6\u2013R7 (0232 D5 P4)",
+      "sourceUrl": "https://edrms.bedford.gov.uk/OpenDocument.aspx?id=8aC4w938zp7vfLUxnRgbbg%3d%3d&name=20+02603+MAR+V010B.pdf",
+      "isProposed": false
+    },
+    {
+      "id": "V2-DWH-R6R7-9",
+      "plotNumber": "R67-9",
+      "unitCount": 8,
+      "developer": "David Wilson Homes",
+      "developmentName": "Willow Grove",
+      "village": "v2-willow-grove",
+      "villageName": "Willow Grove (Village 2)",
+      "parcel": "dwh-willow-grove",
+      "parcelName": "Willow Grove \u00b7 DWH R6\u2013R7",
+      "sitePlanId": "v2-dwh-willow-grove",
+      "houseType": "Willow Grove Apartment Block",
+      "propertyType": "Apartments",
+      "bedrooms": null,
+      "storeys": 3,
+      "heightM": 10.2,
+      "widthM": 19.05,
+      "depthM": 25.63,
+      "orientationDeg": 21.6,
+      "x": 60.57,
+      "z": -15.77,
+      "footprint": [
+        [
+          47.0,
+          -7.35
+        ],
+        [
+          56.42,
+          -31.19
+        ],
+        [
+          74.14,
+          -24.19
+        ],
+        [
+          64.71,
+          -0.34
+        ]
+      ],
+      "planningStatus": "reserved_matters_approved",
+      "planningNote": "Digitised from Bedford Borough Council approved planning layout 20/02603/MAR (0232 D5 P4 \u2014 DWH Parcels R6\u2013R7). Live retail sales status unverified (dwh.co.uk gated); roof/height schematic.",
+      "constructionStatus": "planned",
+      "geometryConfidence": "verified_approved",
+      "geometryAccuracy": "site_plan_gcp_aligned",
+      "sourceLabel": "Bedford Borough Council 20/02603/MAR \u2014 DWH Willow Grove R6\u2013R7 (0232 D5 P4)",
+      "sourceUrl": "https://edrms.bedford.gov.uk/OpenDocument.aspx?id=8aC4w938zp7vfLUxnRgbbg%3d%3d&name=20+02603+MAR+V010B.pdf",
+      "isProposed": false
+    },
+    {
+      "id": "V2-DWH-R6R7-10",
+      "plotNumber": "R67-10",
+      "unitCount": 2,
+      "developer": "David Wilson Homes",
+      "developmentName": "Willow Grove",
+      "village": "v2-willow-grove",
+      "villageName": "Willow Grove (Village 2)",
+      "parcel": "dwh-willow-grove",
+      "parcelName": "Willow Grove \u00b7 DWH R6\u2013R7",
+      "sitePlanId": "v2-dwh-willow-grove",
+      "houseType": "Willow Grove Semi / Terrace",
+      "propertyType": "House",
+      "bedrooms": null,
+      "storeys": 2,
+      "heightM": 8.0,
+      "widthM": 10.08,
+      "depthM": 11.87,
+      "orientationDeg": 349.9,
+      "x": 86.06,
+      "z": -22.8,
+      "footprint": [
+        [
+          81.1,
+          -16.79
+        ],
+        [
+          79.33,
+          -26.71
+        ],
+        [
+          91.01,
+          -28.8
+        ],
+        [
+          92.78,
+          -18.88
+        ]
+      ],
+      "planningStatus": "reserved_matters_approved",
+      "planningNote": "Digitised from Bedford Borough Council approved planning layout 20/02603/MAR (0232 D5 P4 \u2014 DWH Parcels R6\u2013R7). Live retail sales status unverified (dwh.co.uk gated); roof/height schematic.",
+      "constructionStatus": "planned",
+      "geometryConfidence": "verified_approved",
+      "geometryAccuracy": "site_plan_gcp_aligned",
+      "sourceLabel": "Bedford Borough Council 20/02603/MAR \u2014 DWH Willow Grove R6\u2013R7 (0232 D5 P4)",
+      "sourceUrl": "https://edrms.bedford.gov.uk/OpenDocument.aspx?id=8aC4w938zp7vfLUxnRgbbg%3d%3d&name=20+02603+MAR+V010B.pdf",
+      "isProposed": false
+    },
+    {
+      "id": "V2-DWH-R6R7-11",
+      "plotNumber": "R67-11",
+      "unitCount": 7,
+      "developer": "David Wilson Homes",
+      "developmentName": "Willow Grove",
+      "village": "v2-willow-grove",
+      "villageName": "Willow Grove (Village 2)",
+      "parcel": "dwh-willow-grove",
+      "parcelName": "Willow Grove \u00b7 DWH R6\u2013R7",
+      "sitePlanId": "v2-dwh-willow-grove",
+      "houseType": "Willow Grove Apartment Block",
+      "propertyType": "Apartments",
+      "bedrooms": null,
+      "storeys": 3,
+      "heightM": 10.2,
+      "widthM": 19.7,
+      "depthM": 21.97,
+      "orientationDeg": 64.2,
+      "x": 111.08,
+      "z": -8.43,
+      "footprint": [
+        [
+          97.43,
+          -14.04
+        ],
+        [
+          115.17,
+          -22.61
+        ],
+        [
+          124.72,
+          -2.82
+        ],
+        [
+          106.98,
+          5.74
+        ]
+      ],
+      "planningStatus": "reserved_matters_approved",
+      "planningNote": "Digitised from Bedford Borough Council approved planning layout 20/02603/MAR (0232 D5 P4 \u2014 DWH Parcels R6\u2013R7). Live retail sales status unverified (dwh.co.uk gated); roof/height schematic.",
+      "constructionStatus": "planned",
+      "geometryConfidence": "verified_approved",
+      "geometryAccuracy": "site_plan_gcp_aligned",
+      "sourceLabel": "Bedford Borough Council 20/02603/MAR \u2014 DWH Willow Grove R6\u2013R7 (0232 D5 P4)",
+      "sourceUrl": "https://edrms.bedford.gov.uk/OpenDocument.aspx?id=8aC4w938zp7vfLUxnRgbbg%3d%3d&name=20+02603+MAR+V010B.pdf",
+      "isProposed": false
+    },
+    {
+      "id": "V2-DWH-R6R7-12",
+      "plotNumber": "R67-12",
+      "unitCount": 1,
+      "developer": "David Wilson Homes",
+      "developmentName": "Willow Grove",
+      "village": "v2-willow-grove",
+      "villageName": "Willow Grove (Village 2)",
+      "parcel": "dwh-willow-grove",
+      "parcelName": "Willow Grove \u00b7 DWH R6\u2013R7",
+      "sitePlanId": "v2-dwh-willow-grove",
+      "houseType": "Willow Grove House",
+      "propertyType": "House",
+      "bedrooms": null,
+      "storeys": 2,
+      "heightM": 8.0,
+      "widthM": 4.56,
+      "depthM": 9.49,
+      "orientationDeg": 60.1,
+      "x": 100.36,
+      "z": -17.72,
+      "footprint": [
+        [
+          95.11,
+          -17.33
+        ],
+        [
+          103.34,
+          -22.06
+        ],
+        [
+          105.61,
+          -18.11
+        ],
+        [
+          97.38,
+          -13.39
+        ]
+      ],
+      "planningStatus": "reserved_matters_approved",
+      "planningNote": "Digitised from Bedford Borough Council approved planning layout 20/02603/MAR (0232 D5 P4 \u2014 DWH Parcels R6\u2013R7). Live retail sales status unverified (dwh.co.uk gated); roof/height schematic.",
+      "constructionStatus": "planned",
+      "geometryConfidence": "verified_approved",
+      "geometryAccuracy": "site_plan_gcp_aligned",
+      "sourceLabel": "Bedford Borough Council 20/02603/MAR \u2014 DWH Willow Grove R6\u2013R7 (0232 D5 P4)",
+      "sourceUrl": "https://edrms.bedford.gov.uk/OpenDocument.aspx?id=8aC4w938zp7vfLUxnRgbbg%3d%3d&name=20+02603+MAR+V010B.pdf",
+      "isProposed": false
+    },
+    {
+      "id": "V2-DWH-R6R7-13",
+      "plotNumber": "R67-13",
+      "unitCount": 8,
+      "developer": "David Wilson Homes",
+      "developmentName": "Willow Grove",
+      "village": "v2-willow-grove",
+      "villageName": "Willow Grove (Village 2)",
+      "parcel": "dwh-willow-grove",
+      "parcelName": "Willow Grove \u00b7 DWH R6\u2013R7",
+      "sitePlanId": "v2-dwh-willow-grove",
+      "houseType": "Willow Grove Apartment Block",
+      "propertyType": "Apartments",
+      "bedrooms": null,
+      "storeys": 3,
+      "heightM": 10.2,
+      "widthM": 19.95,
+      "depthM": 33.03,
+      "orientationDeg": 301.7,
+      "x": 81.88,
+      "z": -0.62,
+      "footprint": [
+        [
+          90.69,
+          16.54
+        ],
+        [
+          62.59,
+          -0.82
+        ],
+        [
+          73.07,
+          -17.79
+        ],
+        [
+          101.18,
+          -0.43
+        ]
+      ],
+      "planningStatus": "reserved_matters_approved",
+      "planningNote": "Digitised from Bedford Borough Council approved planning layout 20/02603/MAR (0232 D5 P4 \u2014 DWH Parcels R6\u2013R7). Live retail sales status unverified (dwh.co.uk gated); roof/height schematic.",
+      "constructionStatus": "planned",
+      "geometryConfidence": "verified_approved",
+      "geometryAccuracy": "site_plan_gcp_aligned",
+      "sourceLabel": "Bedford Borough Council 20/02603/MAR \u2014 DWH Willow Grove R6\u2013R7 (0232 D5 P4)",
+      "sourceUrl": "https://edrms.bedford.gov.uk/OpenDocument.aspx?id=8aC4w938zp7vfLUxnRgbbg%3d%3d&name=20+02603+MAR+V010B.pdf",
+      "isProposed": false
+    },
+    {
+      "id": "V2-DWH-R6R7-14",
+      "plotNumber": "R67-14",
+      "unitCount": 3,
+      "developer": "David Wilson Homes",
+      "developmentName": "Willow Grove",
+      "village": "v2-willow-grove",
+      "villageName": "Willow Grove (Village 2)",
+      "parcel": "dwh-willow-grove",
+      "parcelName": "Willow Grove \u00b7 DWH R6\u2013R7",
+      "sitePlanId": "v2-dwh-willow-grove",
+      "houseType": "Willow Grove Apartment Block",
+      "propertyType": "Apartments",
+      "bedrooms": null,
+      "storeys": 3,
+      "heightM": 10.2,
+      "widthM": 13.44,
+      "depthM": 13.85,
+      "orientationDeg": 137.1,
+      "x": 146.82,
+      "z": -5.63,
+      "footprint": [
+        [
+          147.32,
+          -15.27
+        ],
+        [
+          156.47,
+          -5.42
+        ],
+        [
+          146.32,
+          4.0
+        ],
+        [
+          137.18,
+          -5.85
+        ]
+      ],
+      "planningStatus": "reserved_matters_approved",
+      "planningNote": "Digitised from Bedford Borough Council approved planning layout 20/02603/MAR (0232 D5 P4 \u2014 DWH Parcels R6\u2013R7). Live retail sales status unverified (dwh.co.uk gated); roof/height schematic.",
+      "constructionStatus": "planned",
+      "geometryConfidence": "verified_approved",
+      "geometryAccuracy": "site_plan_gcp_aligned",
+      "sourceLabel": "Bedford Borough Council 20/02603/MAR \u2014 DWH Willow Grove R6\u2013R7 (0232 D5 P4)",
+      "sourceUrl": "https://edrms.bedford.gov.uk/OpenDocument.aspx?id=8aC4w938zp7vfLUxnRgbbg%3d%3d&name=20+02603+MAR+V010B.pdf",
+      "isProposed": false
+    },
+    {
+      "id": "V2-DWH-R6R7-15",
+      "plotNumber": "R67-15",
+      "unitCount": 3,
+      "developer": "David Wilson Homes",
+      "developmentName": "Willow Grove",
+      "village": "v2-willow-grove",
+      "villageName": "Willow Grove (Village 2)",
+      "parcel": "dwh-willow-grove",
+      "parcelName": "Willow Grove \u00b7 DWH R6\u2013R7",
+      "sitePlanId": "v2-dwh-willow-grove",
+      "houseType": "Willow Grove Semi / Terrace",
+      "propertyType": "House",
+      "bedrooms": null,
+      "storeys": 2,
+      "heightM": 8.0,
+      "widthM": 11.82,
+      "depthM": 13.14,
+      "orientationDeg": 152.4,
+      "x": 120.38,
+      "z": 2.4,
+      "footprint": [
+        [
+          123.46,
+          -5.88
+        ],
+        [
+          128.94,
+          4.59
+        ],
+        [
+          117.3,
+          10.68
+        ],
+        [
+          111.82,
+          0.21
+        ]
+      ],
+      "planningStatus": "reserved_matters_approved",
+      "planningNote": "Digitised from Bedford Borough Council approved planning layout 20/02603/MAR (0232 D5 P4 \u2014 DWH Parcels R6\u2013R7). Live retail sales status unverified (dwh.co.uk gated); roof/height schematic.",
+      "constructionStatus": "planned",
+      "geometryConfidence": "verified_approved",
+      "geometryAccuracy": "site_plan_gcp_aligned",
+      "sourceLabel": "Bedford Borough Council 20/02603/MAR \u2014 DWH Willow Grove R6\u2013R7 (0232 D5 P4)",
+      "sourceUrl": "https://edrms.bedford.gov.uk/OpenDocument.aspx?id=8aC4w938zp7vfLUxnRgbbg%3d%3d&name=20+02603+MAR+V010B.pdf",
+      "isProposed": false
+    },
+    {
+      "id": "V2-DWH-R6R7-16",
+      "plotNumber": "R67-16",
+      "unitCount": 3,
+      "developer": "David Wilson Homes",
+      "developmentName": "Willow Grove",
+      "village": "v2-willow-grove",
+      "villageName": "Willow Grove (Village 2)",
+      "parcel": "dwh-willow-grove",
+      "parcelName": "Willow Grove \u00b7 DWH R6\u2013R7",
+      "sitePlanId": "v2-dwh-willow-grove",
+      "houseType": "Willow Grove Apartment Block",
+      "propertyType": "Apartments",
+      "bedrooms": null,
+      "storeys": 3,
+      "heightM": 10.2,
+      "widthM": 8.79,
+      "depthM": 21.43,
+      "orientationDeg": 151.2,
+      "x": 129.85,
+      "z": 14.93,
+      "footprint": [
+        [
+          128.53,
+          3.42
+        ],
+        [
+          138.87,
+          22.19
+        ],
+        [
+          131.17,
+          26.43
+        ],
+        [
+          120.84,
+          7.66
+        ]
+      ],
+      "planningStatus": "reserved_matters_approved",
+      "planningNote": "Digitised from Bedford Borough Council approved planning layout 20/02603/MAR (0232 D5 P4 \u2014 DWH Parcels R6\u2013R7). Live retail sales status unverified (dwh.co.uk gated); roof/height schematic.",
+      "constructionStatus": "planned",
+      "geometryConfidence": "verified_approved",
+      "geometryAccuracy": "site_plan_gcp_aligned",
+      "sourceLabel": "Bedford Borough Council 20/02603/MAR \u2014 DWH Willow Grove R6\u2013R7 (0232 D5 P4)",
+      "sourceUrl": "https://edrms.bedford.gov.uk/OpenDocument.aspx?id=8aC4w938zp7vfLUxnRgbbg%3d%3d&name=20+02603+MAR+V010B.pdf",
+      "isProposed": false
+    },
+    {
+      "id": "V2-DWH-R6R7-17",
+      "plotNumber": "R67-17",
+      "unitCount": 5,
+      "developer": "David Wilson Homes",
+      "developmentName": "Willow Grove",
+      "village": "v2-willow-grove",
+      "villageName": "Willow Grove (Village 2)",
+      "parcel": "dwh-willow-grove",
+      "parcelName": "Willow Grove \u00b7 DWH R6\u2013R7",
+      "sitePlanId": "v2-dwh-willow-grove",
+      "houseType": "Willow Grove Apartment Block",
+      "propertyType": "Apartments",
+      "bedrooms": null,
+      "storeys": 3,
+      "heightM": 10.2,
+      "widthM": 13.24,
+      "depthM": 22.56,
+      "orientationDeg": 250.8,
+      "x": 100.3,
+      "z": 12.75,
+      "footprint": [
+        [
+          113.13,
+          15.29
+        ],
+        [
+          91.83,
+          22.72
+        ],
+        [
+          87.46,
+          10.22
+        ],
+        [
+          108.77,
+          2.79
+        ]
+      ],
+      "planningStatus": "reserved_matters_approved",
+      "planningNote": "Digitised from Bedford Borough Council approved planning layout 20/02603/MAR (0232 D5 P4 \u2014 DWH Parcels R6\u2013R7). Live retail sales status unverified (dwh.co.uk gated); roof/height schematic.",
+      "constructionStatus": "planned",
+      "geometryConfidence": "verified_approved",
+      "geometryAccuracy": "site_plan_gcp_aligned",
+      "sourceLabel": "Bedford Borough Council 20/02603/MAR \u2014 DWH Willow Grove R6\u2013R7 (0232 D5 P4)",
+      "sourceUrl": "https://edrms.bedford.gov.uk/OpenDocument.aspx?id=8aC4w938zp7vfLUxnRgbbg%3d%3d&name=20+02603+MAR+V010B.pdf",
+      "isProposed": false
+    },
+    {
+      "id": "V2-DWH-R6R7-18",
+      "plotNumber": "R67-18",
+      "unitCount": 5,
+      "developer": "David Wilson Homes",
+      "developmentName": "Willow Grove",
+      "village": "v2-willow-grove",
+      "villageName": "Willow Grove (Village 2)",
+      "parcel": "dwh-willow-grove",
+      "parcelName": "Willow Grove \u00b7 DWH R6\u2013R7",
+      "sitePlanId": "v2-dwh-willow-grove",
+      "houseType": "Willow Grove Apartment Block",
+      "propertyType": "Apartments",
+      "bedrooms": null,
+      "storeys": 3,
+      "heightM": 10.2,
+      "widthM": 17.61,
+      "depthM": 18.79,
+      "orientationDeg": 64.4,
+      "x": 119.16,
+      "z": 20.34,
+      "footprint": [
+        [
+          107.16,
+          15.68
+        ],
+        [
+          123.04,
+          8.06
+        ],
+        [
+          131.16,
+          25.0
+        ],
+        [
+          115.29,
+          32.61
+        ]
+      ],
+      "planningStatus": "reserved_matters_approved",
+      "planningNote": "Digitised from Bedford Borough Council approved planning layout 20/02603/MAR (0232 D5 P4 \u2014 DWH Parcels R6\u2013R7). Live retail sales status unverified (dwh.co.uk gated); roof/height schematic.",
+      "constructionStatus": "planned",
+      "geometryConfidence": "verified_approved",
+      "geometryAccuracy": "site_plan_gcp_aligned",
+      "sourceLabel": "Bedford Borough Council 20/02603/MAR \u2014 DWH Willow Grove R6\u2013R7 (0232 D5 P4)",
+      "sourceUrl": "https://edrms.bedford.gov.uk/OpenDocument.aspx?id=8aC4w938zp7vfLUxnRgbbg%3d%3d&name=20+02603+MAR+V010B.pdf",
+      "isProposed": false
+    },
+    {
+      "id": "V2-DWH-R6R7-19",
+      "plotNumber": "R67-19",
+      "unitCount": 2,
+      "developer": "David Wilson Homes",
+      "developmentName": "Willow Grove",
+      "village": "v2-willow-grove",
+      "villageName": "Willow Grove (Village 2)",
+      "parcel": "dwh-willow-grove",
+      "parcelName": "Willow Grove \u00b7 DWH R6\u2013R7",
+      "sitePlanId": "v2-dwh-willow-grove",
+      "houseType": "Willow Grove Semi / Terrace",
+      "propertyType": "House",
+      "bedrooms": null,
+      "storeys": 2,
+      "heightM": 8.0,
+      "widthM": 8.88,
+      "depthM": 11.76,
+      "orientationDeg": 151.2,
+      "x": 111.76,
+      "z": 28.83,
+      "footprint": [
+        [
+          112.81,
+          21.54
+        ],
+        [
+          118.48,
+          31.84
+        ],
+        [
+          110.7,
+          36.12
+        ],
+        [
+          105.03,
+          25.83
+        ]
+      ],
+      "planningStatus": "reserved_matters_approved",
+      "planningNote": "Digitised from Bedford Borough Council approved planning layout 20/02603/MAR (0232 D5 P4 \u2014 DWH Parcels R6\u2013R7). Live retail sales status unverified (dwh.co.uk gated); roof/height schematic.",
+      "constructionStatus": "planned",
+      "geometryConfidence": "verified_approved",
+      "geometryAccuracy": "site_plan_gcp_aligned",
+      "sourceLabel": "Bedford Borough Council 20/02603/MAR \u2014 DWH Willow Grove R6\u2013R7 (0232 D5 P4)",
+      "sourceUrl": "https://edrms.bedford.gov.uk/OpenDocument.aspx?id=8aC4w938zp7vfLUxnRgbbg%3d%3d&name=20+02603+MAR+V010B.pdf",
+      "isProposed": false
+    },
+    {
+      "id": "V2-DWH-R6R7-20",
+      "plotNumber": "R67-20",
+      "unitCount": 8,
+      "developer": "David Wilson Homes",
+      "developmentName": "Willow Grove",
+      "village": "v2-willow-grove",
+      "villageName": "Willow Grove (Village 2)",
+      "parcel": "dwh-willow-grove",
+      "parcelName": "Willow Grove \u00b7 DWH R6\u2013R7",
+      "sitePlanId": "v2-dwh-willow-grove",
+      "houseType": "Willow Grove Apartment Block",
+      "propertyType": "Apartments",
+      "bedrooms": null,
+      "storeys": 3,
+      "heightM": 10.2,
+      "widthM": 31.4,
+      "depthM": 32.6,
+      "orientationDeg": 149.8,
+      "x": 136.33,
+      "z": 50.75,
+      "footprint": [
+        [
+          142.54,
+          28.99
+        ],
+        [
+          158.31,
+          56.14
+        ],
+        [
+          130.12,
+          72.51
+        ],
+        [
+          114.35,
+          45.36
+        ]
+      ],
+      "planningStatus": "reserved_matters_approved",
+      "planningNote": "Digitised from Bedford Borough Council approved planning layout 20/02603/MAR (0232 D5 P4 \u2014 DWH Parcels R6\u2013R7). Live retail sales status unverified (dwh.co.uk gated); roof/height schematic.",
+      "constructionStatus": "planned",
+      "geometryConfidence": "verified_approved",
+      "geometryAccuracy": "site_plan_gcp_aligned",
+      "sourceLabel": "Bedford Borough Council 20/02603/MAR \u2014 DWH Willow Grove R6\u2013R7 (0232 D5 P4)",
+      "sourceUrl": "https://edrms.bedford.gov.uk/OpenDocument.aspx?id=8aC4w938zp7vfLUxnRgbbg%3d%3d&name=20+02603+MAR+V010B.pdf",
+      "isProposed": false
+    },
+    {
+      "id": "V2-DWH-R6R7-21",
+      "plotNumber": "R67-21",
+      "unitCount": 3,
+      "developer": "David Wilson Homes",
+      "developmentName": "Willow Grove",
+      "village": "v2-willow-grove",
+      "villageName": "Willow Grove (Village 2)",
+      "parcel": "dwh-willow-grove",
+      "parcelName": "Willow Grove \u00b7 DWH R6\u2013R7",
+      "sitePlanId": "v2-dwh-willow-grove",
+      "houseType": "Willow Grove Apartment Block",
+      "propertyType": "Apartments",
+      "bedrooms": null,
+      "storeys": 3,
+      "heightM": 10.2,
+      "widthM": 14.06,
+      "depthM": 15.32,
+      "orientationDeg": 24.5,
+      "x": 207.04,
+      "z": 62.74,
+      "footprint": [
+        [
+          197.16,
+          65.96
+        ],
+        [
+          202.99,
+          53.17
+        ],
+        [
+          216.93,
+          59.52
+        ],
+        [
+          211.09,
+          72.31
+        ]
+      ],
+      "planningStatus": "reserved_matters_approved",
+      "planningNote": "Digitised from Bedford Borough Council approved planning layout 20/02603/MAR (0232 D5 P4 \u2014 DWH Parcels R6\u2013R7). Live retail sales status unverified (dwh.co.uk gated); roof/height schematic.",
+      "constructionStatus": "planned",
+      "geometryConfidence": "verified_approved",
+      "geometryAccuracy": "site_plan_gcp_aligned",
+      "sourceLabel": "Bedford Borough Council 20/02603/MAR \u2014 DWH Willow Grove R6\u2013R7 (0232 D5 P4)",
+      "sourceUrl": "https://edrms.bedford.gov.uk/OpenDocument.aspx?id=8aC4w938zp7vfLUxnRgbbg%3d%3d&name=20+02603+MAR+V010B.pdf",
+      "isProposed": false
+    },
+    {
+      "id": "V2-DWH-R6R7-22",
+      "plotNumber": "R67-22",
+      "unitCount": 4,
+      "developer": "David Wilson Homes",
+      "developmentName": "Willow Grove",
+      "village": "v2-willow-grove",
+      "villageName": "Willow Grove (Village 2)",
+      "parcel": "dwh-willow-grove",
+      "parcelName": "Willow Grove \u00b7 DWH R6\u2013R7",
+      "sitePlanId": "v2-dwh-willow-grove",
+      "houseType": "Willow Grove Apartment Block",
+      "propertyType": "Apartments",
+      "bedrooms": null,
+      "storeys": 3,
+      "heightM": 10.2,
+      "widthM": 15.07,
+      "depthM": 17.43,
+      "orientationDeg": 229.2,
+      "x": 158.51,
+      "z": 63.66,
+      "footprint": [
+        [
+          170.03,
+          63.66
+        ],
+        [
+          156.84,
+          75.06
+        ],
+        [
+          146.99,
+          63.66
+        ],
+        [
+          160.18,
+          52.26
+        ]
+      ],
+      "planningStatus": "reserved_matters_approved",
+      "planningNote": "Digitised from Bedford Borough Council approved planning layout 20/02603/MAR (0232 D5 P4 \u2014 DWH Parcels R6\u2013R7). Live retail sales status unverified (dwh.co.uk gated); roof/height schematic.",
+      "constructionStatus": "planned",
+      "geometryConfidence": "verified_approved",
+      "geometryAccuracy": "site_plan_gcp_aligned",
+      "sourceLabel": "Bedford Borough Council 20/02603/MAR \u2014 DWH Willow Grove R6\u2013R7 (0232 D5 P4)",
+      "sourceUrl": "https://edrms.bedford.gov.uk/OpenDocument.aspx?id=8aC4w938zp7vfLUxnRgbbg%3d%3d&name=20+02603+MAR+V010B.pdf",
+      "isProposed": false
+    },
+    {
+      "id": "V2-DWH-R6R7-23",
+      "plotNumber": "R67-23",
+      "unitCount": 5,
+      "developer": "David Wilson Homes",
+      "developmentName": "Willow Grove",
+      "village": "v2-willow-grove",
+      "villageName": "Willow Grove (Village 2)",
+      "parcel": "dwh-willow-grove",
+      "parcelName": "Willow Grove \u00b7 DWH R6\u2013R7",
+      "sitePlanId": "v2-dwh-willow-grove",
+      "houseType": "Willow Grove Apartment Block",
+      "propertyType": "Apartments",
+      "bedrooms": null,
+      "storeys": 3,
+      "heightM": 10.2,
+      "widthM": 14.25,
+      "depthM": 21.17,
+      "orientationDeg": 137.1,
+      "x": 130.83,
+      "z": 68.09,
+      "footprint": [
+        [
+          133.74,
+          55.67
+        ],
+        [
+          143.44,
+          66.11
+        ],
+        [
+          127.92,
+          80.51
+        ],
+        [
+          118.23,
+          70.07
+        ]
+      ],
+      "planningStatus": "reserved_matters_approved",
+      "planningNote": "Digitised from Bedford Borough Council approved planning layout 20/02603/MAR (0232 D5 P4 \u2014 DWH Parcels R6\u2013R7). Live retail sales status unverified (dwh.co.uk gated); roof/height schematic.",
+      "constructionStatus": "planned",
+      "geometryConfidence": "verified_approved",
+      "geometryAccuracy": "site_plan_gcp_aligned",
+      "sourceLabel": "Bedford Borough Council 20/02603/MAR \u2014 DWH Willow Grove R6\u2013R7 (0232 D5 P4)",
+      "sourceUrl": "https://edrms.bedford.gov.uk/OpenDocument.aspx?id=8aC4w938zp7vfLUxnRgbbg%3d%3d&name=20+02603+MAR+V010B.pdf",
+      "isProposed": false
+    },
+    {
+      "id": "V2-DWH-R6R7-24",
+      "plotNumber": "R67-24",
+      "unitCount": 2,
+      "developer": "David Wilson Homes",
+      "developmentName": "Willow Grove",
+      "village": "v2-willow-grove",
+      "villageName": "Willow Grove (Village 2)",
+      "parcel": "dwh-willow-grove",
+      "parcelName": "Willow Grove \u00b7 DWH R6\u2013R7",
+      "sitePlanId": "v2-dwh-willow-grove",
+      "houseType": "Willow Grove Semi / Terrace",
+      "propertyType": "House",
+      "bedrooms": null,
+      "storeys": 2,
+      "heightM": 8.0,
+      "widthM": 8.0,
+      "depthM": 14.61,
+      "orientationDeg": 123.1,
+      "x": 172.97,
+      "z": 74.04,
+      "footprint": [
+        [
+          173.61,
+          65.74
+        ],
+        [
+          180.31,
+          70.11
+        ],
+        [
+          172.34,
+          82.35
+        ],
+        [
+          165.64,
+          77.98
+        ]
+      ],
+      "planningStatus": "reserved_matters_approved",
+      "planningNote": "Digitised from Bedford Borough Council approved planning layout 20/02603/MAR (0232 D5 P4 \u2014 DWH Parcels R6\u2013R7). Live retail sales status unverified (dwh.co.uk gated); roof/height schematic.",
+      "constructionStatus": "planned",
+      "geometryConfidence": "verified_approved",
+      "geometryAccuracy": "site_plan_gcp_aligned",
+      "sourceLabel": "Bedford Borough Council 20/02603/MAR \u2014 DWH Willow Grove R6\u2013R7 (0232 D5 P4)",
+      "sourceUrl": "https://edrms.bedford.gov.uk/OpenDocument.aspx?id=8aC4w938zp7vfLUxnRgbbg%3d%3d&name=20+02603+MAR+V010B.pdf",
+      "isProposed": false
+    },
+    {
+      "id": "V2-DWH-R6R7-25",
+      "plotNumber": "R67-25",
+      "unitCount": 7,
+      "developer": "David Wilson Homes",
+      "developmentName": "Willow Grove",
+      "village": "v2-willow-grove",
+      "villageName": "Willow Grove (Village 2)",
+      "parcel": "dwh-willow-grove",
+      "parcelName": "Willow Grove \u00b7 DWH R6\u2013R7",
+      "sitePlanId": "v2-dwh-willow-grove",
+      "houseType": "Willow Grove Apartment Block",
+      "propertyType": "Apartments",
+      "bedrooms": null,
+      "storeys": 3,
+      "heightM": 10.2,
+      "widthM": 13.83,
+      "depthM": 31.04,
+      "orientationDeg": 119.8,
+      "x": 189.97,
+      "z": 83.72,
+      "footprint": [
+        [
+          179.94,
+          70.01
+        ],
+        [
+          206.87,
+          85.44
+        ],
+        [
+          199.99,
+          97.44
+        ],
+        [
+          173.06,
+          82.0
+        ]
+      ],
+      "planningStatus": "reserved_matters_approved",
+      "planningNote": "Digitised from Bedford Borough Council approved planning layout 20/02603/MAR (0232 D5 P4 \u2014 DWH Parcels R6\u2013R7). Live retail sales status unverified (dwh.co.uk gated); roof/height schematic.",
+      "constructionStatus": "planned",
+      "geometryConfidence": "verified_approved",
+      "geometryAccuracy": "site_plan_gcp_aligned",
+      "sourceLabel": "Bedford Borough Council 20/02603/MAR \u2014 DWH Willow Grove R6\u2013R7 (0232 D5 P4)",
+      "sourceUrl": "https://edrms.bedford.gov.uk/OpenDocument.aspx?id=8aC4w938zp7vfLUxnRgbbg%3d%3d&name=20+02603+MAR+V010B.pdf",
+      "isProposed": false
+    },
+    {
+      "id": "V2-DWH-R6R7-26",
+      "plotNumber": "R67-26",
+      "unitCount": 2,
+      "developer": "David Wilson Homes",
+      "developmentName": "Willow Grove",
+      "village": "v2-willow-grove",
+      "villageName": "Willow Grove (Village 2)",
+      "parcel": "dwh-willow-grove",
+      "parcelName": "Willow Grove \u00b7 DWH R6\u2013R7",
+      "sitePlanId": "v2-dwh-willow-grove",
+      "houseType": "Willow Grove Semi / Terrace",
+      "propertyType": "House",
+      "bedrooms": null,
+      "storeys": 2,
+      "heightM": 8.0,
+      "widthM": 8.06,
+      "depthM": 12.96,
+      "orientationDeg": 92.1,
+      "x": 139.61,
+      "z": 79.79,
+      "footprint": [
+        [
+          133.29,
+          75.53
+        ],
+        [
+          146.24,
+          76.01
+        ],
+        [
+          145.94,
+          84.06
+        ],
+        [
+          132.99,
+          83.58
+        ]
+      ],
+      "planningStatus": "reserved_matters_approved",
+      "planningNote": "Digitised from Bedford Borough Council approved planning layout 20/02603/MAR (0232 D5 P4 \u2014 DWH Parcels R6\u2013R7). Live retail sales status unverified (dwh.co.uk gated); roof/height schematic.",
+      "constructionStatus": "planned",
+      "geometryConfidence": "verified_approved",
+      "geometryAccuracy": "site_plan_gcp_aligned",
+      "sourceLabel": "Bedford Borough Council 20/02603/MAR \u2014 DWH Willow Grove R6\u2013R7 (0232 D5 P4)",
+      "sourceUrl": "https://edrms.bedford.gov.uk/OpenDocument.aspx?id=8aC4w938zp7vfLUxnRgbbg%3d%3d&name=20+02603+MAR+V010B.pdf",
+      "isProposed": false
+    },
+    {
+      "id": "V2-DWH-R6R7-27",
+      "plotNumber": "R67-27",
+      "unitCount": 5,
+      "developer": "David Wilson Homes",
+      "developmentName": "Willow Grove",
+      "village": "v2-willow-grove",
+      "villageName": "Willow Grove (Village 2)",
+      "parcel": "dwh-willow-grove",
+      "parcelName": "Willow Grove \u00b7 DWH R6\u2013R7",
+      "sitePlanId": "v2-dwh-willow-grove",
+      "houseType": "Willow Grove Apartment Block",
+      "propertyType": "Apartments",
+      "bedrooms": null,
+      "storeys": 3,
+      "heightM": 10.2,
+      "widthM": 13.1,
+      "depthM": 24.15,
+      "orientationDeg": 154.0,
+      "x": 125.52,
+      "z": 90.25,
+      "footprint": [
+        [
+          126.11,
+          76.53
+        ],
+        [
+          136.7,
+          98.23
+        ],
+        [
+          124.93,
+          103.98
+        ],
+        [
+          114.33,
+          82.27
+        ]
+      ],
+      "planningStatus": "reserved_matters_approved",
+      "planningNote": "Digitised from Bedford Borough Council approved planning layout 20/02603/MAR (0232 D5 P4 \u2014 DWH Parcels R6\u2013R7). Live retail sales status unverified (dwh.co.uk gated); roof/height schematic.",
+      "constructionStatus": "planned",
+      "geometryConfidence": "verified_approved",
+      "geometryAccuracy": "site_plan_gcp_aligned",
+      "sourceLabel": "Bedford Borough Council 20/02603/MAR \u2014 DWH Willow Grove R6\u2013R7 (0232 D5 P4)",
+      "sourceUrl": "https://edrms.bedford.gov.uk/OpenDocument.aspx?id=8aC4w938zp7vfLUxnRgbbg%3d%3d&name=20+02603+MAR+V010B.pdf",
+      "isProposed": false
+    },
+    {
+      "id": "V2-DWH-R6R7-28",
+      "plotNumber": "R67-28",
+      "unitCount": 7,
+      "developer": "David Wilson Homes",
+      "developmentName": "Willow Grove",
+      "village": "v2-willow-grove",
+      "villageName": "Willow Grove (Village 2)",
+      "parcel": "dwh-willow-grove",
+      "parcelName": "Willow Grove \u00b7 DWH R6\u2013R7",
+      "sitePlanId": "v2-dwh-willow-grove",
+      "houseType": "Willow Grove Apartment Block",
+      "propertyType": "Apartments",
+      "bedrooms": null,
+      "storeys": 3,
+      "heightM": 10.2,
+      "widthM": 18.4,
+      "depthM": 22.71,
+      "orientationDeg": 280.2,
+      "x": 147.02,
+      "z": 94.07,
+      "footprint": [
+        [
+          156.56,
+          105.14
+        ],
+        [
+          134.21,
+          101.1
+        ],
+        [
+          137.49,
+          82.99
+        ],
+        [
+          159.84,
+          87.03
+        ]
+      ],
+      "planningStatus": "reserved_matters_approved",
+      "planningNote": "Digitised from Bedford Borough Council approved planning layout 20/02603/MAR (0232 D5 P4 \u2014 DWH Parcels R6\u2013R7). Live retail sales status unverified (dwh.co.uk gated); roof/height schematic.",
+      "constructionStatus": "planned",
+      "geometryConfidence": "verified_approved",
+      "geometryAccuracy": "site_plan_gcp_aligned",
+      "sourceLabel": "Bedford Borough Council 20/02603/MAR \u2014 DWH Willow Grove R6\u2013R7 (0232 D5 P4)",
+      "sourceUrl": "https://edrms.bedford.gov.uk/OpenDocument.aspx?id=8aC4w938zp7vfLUxnRgbbg%3d%3d&name=20+02603+MAR+V010B.pdf",
+      "isProposed": false
+    },
+    {
+      "id": "V2-DWH-R6R7-29",
+      "plotNumber": "R67-29",
+      "unitCount": 4,
+      "developer": "David Wilson Homes",
+      "developmentName": "Willow Grove",
+      "village": "v2-willow-grove",
+      "villageName": "Willow Grove (Village 2)",
+      "parcel": "dwh-willow-grove",
+      "parcelName": "Willow Grove \u00b7 DWH R6\u2013R7",
+      "sitePlanId": "v2-dwh-willow-grove",
+      "houseType": "Willow Grove Apartment Block",
+      "propertyType": "Apartments",
+      "bedrooms": null,
+      "storeys": 3,
+      "heightM": 10.2,
+      "widthM": 16.04,
+      "depthM": 16.84,
+      "orientationDeg": 113.9,
+      "x": 215.66,
+      "z": 98.87,
+      "footprint": [
+        [
+          211.22,
+          88.12
+        ],
+        [
+          226.61,
+          94.95
+        ],
+        [
+          220.11,
+          109.61
+        ],
+        [
+          204.71,
+          102.78
+        ]
+      ],
+      "planningStatus": "reserved_matters_approved",
+      "planningNote": "Digitised from Bedford Borough Council approved planning layout 20/02603/MAR (0232 D5 P4 \u2014 DWH Parcels R6\u2013R7). Live retail sales status unverified (dwh.co.uk gated); roof/height schematic.",
+      "constructionStatus": "planned",
+      "geometryConfidence": "verified_approved",
+      "geometryAccuracy": "site_plan_gcp_aligned",
+      "sourceLabel": "Bedford Borough Council 20/02603/MAR \u2014 DWH Willow Grove R6\u2013R7 (0232 D5 P4)",
+      "sourceUrl": "https://edrms.bedford.gov.uk/OpenDocument.aspx?id=8aC4w938zp7vfLUxnRgbbg%3d%3d&name=20+02603+MAR+V010B.pdf",
+      "isProposed": false
+    },
+    {
+      "id": "V2-DWH-R6R7-30",
+      "plotNumber": "R67-30",
+      "unitCount": 5,
+      "developer": "David Wilson Homes",
+      "developmentName": "Willow Grove",
+      "village": "v2-willow-grove",
+      "villageName": "Willow Grove (Village 2)",
+      "parcel": "dwh-willow-grove",
+      "parcelName": "Willow Grove \u00b7 DWH R6\u2013R7",
+      "sitePlanId": "v2-dwh-willow-grove",
+      "houseType": "Willow Grove Apartment Block",
+      "propertyType": "Apartments",
+      "bedrooms": null,
+      "storeys": 3,
+      "heightM": 10.2,
+      "widthM": 15.88,
+      "depthM": 19.13,
+      "orientationDeg": 47.1,
+      "x": 231.81,
+      "z": 106.55,
+      "footprint": [
+        [
+          219.48,
+          104.94
+        ],
+        [
+          231.12,
+          94.14
+        ],
+        [
+          244.14,
+          108.16
+        ],
+        [
+          232.5,
+          118.97
+        ]
+      ],
+      "planningStatus": "reserved_matters_approved",
+      "planningNote": "Digitised from Bedford Borough Council approved planning layout 20/02603/MAR (0232 D5 P4 \u2014 DWH Parcels R6\u2013R7). Live retail sales status unverified (dwh.co.uk gated); roof/height schematic.",
+      "constructionStatus": "planned",
+      "geometryConfidence": "verified_approved",
+      "geometryAccuracy": "site_plan_gcp_aligned",
+      "sourceLabel": "Bedford Borough Council 20/02603/MAR \u2014 DWH Willow Grove R6\u2013R7 (0232 D5 P4)",
+      "sourceUrl": "https://edrms.bedford.gov.uk/OpenDocument.aspx?id=8aC4w938zp7vfLUxnRgbbg%3d%3d&name=20+02603+MAR+V010B.pdf",
+      "isProposed": false
+    },
+    {
+      "id": "V2-DWH-R6R7-31",
+      "plotNumber": "R67-31",
+      "unitCount": 3,
+      "developer": "David Wilson Homes",
+      "developmentName": "Willow Grove",
+      "village": "v2-willow-grove",
+      "villageName": "Willow Grove (Village 2)",
+      "parcel": "dwh-willow-grove",
+      "parcelName": "Willow Grove \u00b7 DWH R6\u2013R7",
+      "sitePlanId": "v2-dwh-willow-grove",
+      "houseType": "Willow Grove Apartment Block",
+      "propertyType": "Apartments",
+      "bedrooms": null,
+      "storeys": 3,
+      "heightM": 10.2,
+      "widthM": 12.42,
+      "depthM": 14.71,
+      "orientationDeg": 105.1,
+      "x": 169.98,
+      "z": 102.79,
+      "footprint": [
+        [
+          164.5,
+          94.87
+        ],
+        [
+          178.7,
+          98.71
+        ],
+        [
+          175.46,
+          110.7
+        ],
+        [
+          161.26,
+          106.87
+        ]
+      ],
+      "planningStatus": "reserved_matters_approved",
+      "planningNote": "Digitised from Bedford Borough Council approved planning layout 20/02603/MAR (0232 D5 P4 \u2014 DWH Parcels R6\u2013R7). Live retail sales status unverified (dwh.co.uk gated); roof/height schematic.",
+      "constructionStatus": "planned",
+      "geometryConfidence": "verified_approved",
+      "geometryAccuracy": "site_plan_gcp_aligned",
+      "sourceLabel": "Bedford Borough Council 20/02603/MAR \u2014 DWH Willow Grove R6\u2013R7 (0232 D5 P4)",
+      "sourceUrl": "https://edrms.bedford.gov.uk/OpenDocument.aspx?id=8aC4w938zp7vfLUxnRgbbg%3d%3d&name=20+02603+MAR+V010B.pdf",
+      "isProposed": false
+    },
+    {
+      "id": "V2-DWH-R6R7-32",
+      "plotNumber": "R67-32",
+      "unitCount": 3,
+      "developer": "David Wilson Homes",
+      "developmentName": "Willow Grove",
+      "village": "v2-willow-grove",
+      "villageName": "Willow Grove (Village 2)",
+      "parcel": "dwh-willow-grove",
+      "parcelName": "Willow Grove \u00b7 DWH R6\u2013R7",
+      "sitePlanId": "v2-dwh-willow-grove",
+      "houseType": "Willow Grove Semi / Terrace",
+      "propertyType": "House",
+      "bedrooms": null,
+      "storeys": 2,
+      "heightM": 8.0,
+      "widthM": 12.16,
+      "depthM": 14.1,
+      "orientationDeg": 279.6,
+      "x": 119.44,
+      "z": 101.59,
+      "footprint": [
+        [
+          125.38,
+          108.76
+        ],
+        [
+          111.48,
+          106.41
+        ],
+        [
+          113.5,
+          94.42
+        ],
+        [
+          127.4,
+          96.76
+        ]
+      ],
+      "planningStatus": "reserved_matters_approved",
+      "planningNote": "Digitised from Bedford Borough Council approved planning layout 20/02603/MAR (0232 D5 P4 \u2014 DWH Parcels R6\u2013R7). Live retail sales status unverified (dwh.co.uk gated); roof/height schematic.",
+      "constructionStatus": "planned",
+      "geometryConfidence": "verified_approved",
+      "geometryAccuracy": "site_plan_gcp_aligned",
+      "sourceLabel": "Bedford Borough Council 20/02603/MAR \u2014 DWH Willow Grove R6\u2013R7 (0232 D5 P4)",
+      "sourceUrl": "https://edrms.bedford.gov.uk/OpenDocument.aspx?id=8aC4w938zp7vfLUxnRgbbg%3d%3d&name=20+02603+MAR+V010B.pdf",
+      "isProposed": false
+    },
+    {
+      "id": "V2-DWH-R6R7-33",
+      "plotNumber": "R67-33",
+      "unitCount": 2,
+      "developer": "David Wilson Homes",
+      "developmentName": "Willow Grove",
+      "village": "v2-willow-grove",
+      "villageName": "Willow Grove (Village 2)",
+      "parcel": "dwh-willow-grove",
+      "parcelName": "Willow Grove \u00b7 DWH R6\u2013R7",
+      "sitePlanId": "v2-dwh-willow-grove",
+      "houseType": "Willow Grove Semi / Terrace",
+      "propertyType": "House",
+      "bedrooms": null,
+      "storeys": 2,
+      "heightM": 8.0,
+      "widthM": 8.93,
+      "depthM": 13.81,
+      "orientationDeg": 92.1,
+      "x": 191.75,
+      "z": 111.12,
+      "footprint": [
+        [
+          187.54,
+          104.05
+        ],
+        [
+          196.46,
+          104.38
+        ],
+        [
+          195.95,
+          118.18
+        ],
+        [
+          187.03,
+          117.85
+        ]
+      ],
+      "planningStatus": "reserved_matters_approved",
+      "planningNote": "Digitised from Bedford Borough Council approved planning layout 20/02603/MAR (0232 D5 P4 \u2014 DWH Parcels R6\u2013R7). Live retail sales status unverified (dwh.co.uk gated); roof/height schematic.",
+      "constructionStatus": "planned",
+      "geometryConfidence": "verified_approved",
+      "geometryAccuracy": "site_plan_gcp_aligned",
+      "sourceLabel": "Bedford Borough Council 20/02603/MAR \u2014 DWH Willow Grove R6\u2013R7 (0232 D5 P4)",
+      "sourceUrl": "https://edrms.bedford.gov.uk/OpenDocument.aspx?id=8aC4w938zp7vfLUxnRgbbg%3d%3d&name=20+02603+MAR+V010B.pdf",
+      "isProposed": false
+    },
+    {
+      "id": "V2-DWH-R6R7-34",
+      "plotNumber": "R67-34",
+      "unitCount": 2,
+      "developer": "David Wilson Homes",
+      "developmentName": "Willow Grove",
+      "village": "v2-willow-grove",
+      "villageName": "Willow Grove (Village 2)",
+      "parcel": "dwh-willow-grove",
+      "parcelName": "Willow Grove \u00b7 DWH R6\u2013R7",
+      "sitePlanId": "v2-dwh-willow-grove",
+      "houseType": "Willow Grove Semi / Terrace",
+      "propertyType": "House",
+      "bedrooms": null,
+      "storeys": 2,
+      "heightM": 8.0,
+      "widthM": 8.26,
+      "depthM": 15.41,
+      "orientationDeg": 21.6,
+      "x": 211.07,
+      "z": 118.06,
+      "footprint": [
+        [
+          204.39,
+          123.7
+        ],
+        [
+          210.06,
+          109.37
+        ],
+        [
+          217.74,
+          112.41
+        ],
+        [
+          212.07,
+          126.74
+        ]
+      ],
+      "planningStatus": "reserved_matters_approved",
+      "planningNote": "Digitised from Bedford Borough Council approved planning layout 20/02603/MAR (0232 D5 P4 \u2014 DWH Parcels R6\u2013R7). Live retail sales status unverified (dwh.co.uk gated); roof/height schematic.",
+      "constructionStatus": "planned",
+      "geometryConfidence": "verified_approved",
+      "geometryAccuracy": "site_plan_gcp_aligned",
+      "sourceLabel": "Bedford Borough Council 20/02603/MAR \u2014 DWH Willow Grove R6\u2013R7 (0232 D5 P4)",
+      "sourceUrl": "https://edrms.bedford.gov.uk/OpenDocument.aspx?id=8aC4w938zp7vfLUxnRgbbg%3d%3d&name=20+02603+MAR+V010B.pdf",
+      "isProposed": false
+    },
+    {
+      "id": "V2-DWH-R6R7-35",
+      "plotNumber": "R67-35",
+      "unitCount": 5,
+      "developer": "David Wilson Homes",
+      "developmentName": "Willow Grove",
+      "village": "v2-willow-grove",
+      "villageName": "Willow Grove (Village 2)",
+      "parcel": "dwh-willow-grove",
+      "parcelName": "Willow Grove \u00b7 DWH R6\u2013R7",
+      "sitePlanId": "v2-dwh-willow-grove",
+      "houseType": "Willow Grove Apartment Block",
+      "propertyType": "Apartments",
+      "bedrooms": null,
+      "storeys": 3,
+      "heightM": 10.2,
+      "widthM": 13.8,
+      "depthM": 21.11,
+      "orientationDeg": 284.7,
+      "x": 120.5,
+      "z": 118.75,
+      "footprint": [
+        [
+          128.97,
+          128.1
+        ],
+        [
+          108.55,
+          122.76
+        ],
+        [
+          112.04,
+          109.41
+        ],
+        [
+          132.46,
+          114.75
+        ]
+      ],
+      "planningStatus": "reserved_matters_approved",
+      "planningNote": "Digitised from Bedford Borough Council approved planning layout 20/02603/MAR (0232 D5 P4 \u2014 DWH Parcels R6\u2013R7). Live retail sales status unverified (dwh.co.uk gated); roof/height schematic.",
+      "constructionStatus": "planned",
+      "geometryConfidence": "verified_approved",
+      "geometryAccuracy": "site_plan_gcp_aligned",
+      "sourceLabel": "Bedford Borough Council 20/02603/MAR \u2014 DWH Willow Grove R6\u2013R7 (0232 D5 P4)",
+      "sourceUrl": "https://edrms.bedford.gov.uk/OpenDocument.aspx?id=8aC4w938zp7vfLUxnRgbbg%3d%3d&name=20+02603+MAR+V010B.pdf",
+      "isProposed": false
+    },
+    {
+      "id": "V2-DWH-R6R7-36",
+      "plotNumber": "R67-36",
+      "unitCount": 8,
+      "developer": "David Wilson Homes",
+      "developmentName": "Willow Grove",
+      "village": "v2-willow-grove",
+      "villageName": "Willow Grove (Village 2)",
+      "parcel": "dwh-willow-grove",
+      "parcelName": "Willow Grove \u00b7 DWH R6\u2013R7",
+      "sitePlanId": "v2-dwh-willow-grove",
+      "houseType": "Willow Grove Apartment Block",
+      "propertyType": "Apartments",
+      "bedrooms": null,
+      "storeys": 3,
+      "heightM": 10.2,
+      "widthM": 16.68,
+      "depthM": 34.43,
+      "orientationDeg": 284.1,
+      "x": 145.31,
+      "z": 124.04,
+      "footprint": [
+        [
+          159.97,
+          136.32
+        ],
+        [
+          126.58,
+          127.94
+        ],
+        [
+          130.65,
+          111.76
+        ],
+        [
+          164.03,
+          120.15
+        ]
+      ],
+      "planningStatus": "reserved_matters_approved",
+      "planningNote": "Digitised from Bedford Borough Council approved planning layout 20/02603/MAR (0232 D5 P4 \u2014 DWH Parcels R6\u2013R7). Live retail sales status unverified (dwh.co.uk gated); roof/height schematic.",
+      "constructionStatus": "planned",
+      "geometryConfidence": "verified_approved",
+      "geometryAccuracy": "site_plan_gcp_aligned",
+      "sourceLabel": "Bedford Borough Council 20/02603/MAR \u2014 DWH Willow Grove R6\u2013R7 (0232 D5 P4)",
+      "sourceUrl": "https://edrms.bedford.gov.uk/OpenDocument.aspx?id=8aC4w938zp7vfLUxnRgbbg%3d%3d&name=20+02603+MAR+V010B.pdf",
+      "isProposed": false
+    },
+    {
+      "id": "V2-DWH-R6R7-37",
+      "plotNumber": "R67-37",
+      "unitCount": 3,
+      "developer": "David Wilson Homes",
+      "developmentName": "Willow Grove",
+      "village": "v2-willow-grove",
+      "villageName": "Willow Grove (Village 2)",
+      "parcel": "dwh-willow-grove",
+      "parcelName": "Willow Grove \u00b7 DWH R6\u2013R7",
+      "sitePlanId": "v2-dwh-willow-grove",
+      "houseType": "Willow Grove Apartment Block",
+      "propertyType": "Apartments",
+      "bedrooms": null,
+      "storeys": 3,
+      "heightM": 10.2,
+      "widthM": 13.11,
+      "depthM": 14.25,
+      "orientationDeg": 190.2,
+      "x": 232.13,
+      "z": 125.39,
+      "footprint": [
+        [
+          240.3,
+          120.21
+        ],
+        [
+          237.97,
+          133.11
+        ],
+        [
+          223.95,
+          130.57
+        ],
+        [
+          226.28,
+          117.68
+        ]
+      ],
+      "planningStatus": "reserved_matters_approved",
+      "planningNote": "Digitised from Bedford Borough Council approved planning layout 20/02603/MAR (0232 D5 P4 \u2014 DWH Parcels R6\u2013R7). Live retail sales status unverified (dwh.co.uk gated); roof/height schematic.",
+      "constructionStatus": "planned",
+      "geometryConfidence": "verified_approved",
+      "geometryAccuracy": "site_plan_gcp_aligned",
+      "sourceLabel": "Bedford Borough Council 20/02603/MAR \u2014 DWH Willow Grove R6\u2013R7 (0232 D5 P4)",
+      "sourceUrl": "https://edrms.bedford.gov.uk/OpenDocument.aspx?id=8aC4w938zp7vfLUxnRgbbg%3d%3d&name=20+02603+MAR+V010B.pdf",
+      "isProposed": false
+    },
+    {
+      "id": "V2-DWH-R6R7-38",
+      "plotNumber": "R67-38",
+      "unitCount": 3,
+      "developer": "David Wilson Homes",
+      "developmentName": "Willow Grove",
+      "village": "v2-willow-grove",
+      "villageName": "Willow Grove (Village 2)",
+      "parcel": "dwh-willow-grove",
+      "parcelName": "Willow Grove \u00b7 DWH R6\u2013R7",
+      "sitePlanId": "v2-dwh-willow-grove",
+      "houseType": "Willow Grove Apartment Block",
+      "propertyType": "Apartments",
+      "bedrooms": null,
+      "storeys": 3,
+      "heightM": 10.2,
+      "widthM": 14.12,
+      "depthM": 14.86,
+      "orientationDeg": 277.9,
+      "x": 258.24,
+      "z": 130.79,
+      "footprint": [
+        [
+          264.22,
+          139.12
+        ],
+        [
+          250.23,
+          137.19
+        ],
+        [
+          252.26,
+          122.47
+        ],
+        [
+          266.25,
+          124.39
+        ]
+      ],
+      "planningStatus": "reserved_matters_approved",
+      "planningNote": "Digitised from Bedford Borough Council approved planning layout 20/02603/MAR (0232 D5 P4 \u2014 DWH Parcels R6\u2013R7). Live retail sales status unverified (dwh.co.uk gated); roof/height schematic.",
+      "constructionStatus": "planned",
+      "geometryConfidence": "verified_approved",
+      "geometryAccuracy": "site_plan_gcp_aligned",
+      "sourceLabel": "Bedford Borough Council 20/02603/MAR \u2014 DWH Willow Grove R6\u2013R7 (0232 D5 P4)",
+      "sourceUrl": "https://edrms.bedford.gov.uk/OpenDocument.aspx?id=8aC4w938zp7vfLUxnRgbbg%3d%3d&name=20+02603+MAR+V010B.pdf",
+      "isProposed": false
+    },
+    {
+      "id": "V2-DWH-R6R7-39",
+      "plotNumber": "R67-39",
+      "unitCount": 8,
+      "developer": "David Wilson Homes",
+      "developmentName": "Willow Grove",
+      "village": "v2-willow-grove",
+      "villageName": "Willow Grove (Village 2)",
+      "parcel": "dwh-willow-grove",
+      "parcelName": "Willow Grove \u00b7 DWH R6\u2013R7",
+      "sitePlanId": "v2-dwh-willow-grove",
+      "houseType": "Willow Grove Apartment Block",
+      "propertyType": "Apartments",
+      "bedrooms": null,
+      "storeys": 3,
+      "heightM": 10.2,
+      "widthM": 18.28,
+      "depthM": 29.23,
+      "orientationDeg": 284.8,
+      "x": 178.99,
+      "z": 132.16,
+      "footprint": [
+        [
+          190.78,
+          144.73
+        ],
+        [
+          162.52,
+          137.26
+        ],
+        [
+          167.2,
+          119.59
+        ],
+        [
+          195.45,
+          127.06
+        ]
+      ],
+      "planningStatus": "reserved_matters_approved",
+      "planningNote": "Digitised from Bedford Borough Council approved planning layout 20/02603/MAR (0232 D5 P4 \u2014 DWH Parcels R6\u2013R7). Live retail sales status unverified (dwh.co.uk gated); roof/height schematic.",
+      "constructionStatus": "planned",
+      "geometryConfidence": "verified_approved",
+      "geometryAccuracy": "site_plan_gcp_aligned",
+      "sourceLabel": "Bedford Borough Council 20/02603/MAR \u2014 DWH Willow Grove R6\u2013R7 (0232 D5 P4)",
+      "sourceUrl": "https://edrms.bedford.gov.uk/OpenDocument.aspx?id=8aC4w938zp7vfLUxnRgbbg%3d%3d&name=20+02603+MAR+V010B.pdf",
+      "isProposed": false
+    },
+    {
+      "id": "V2-DWH-R6R7-40",
+      "plotNumber": "R67-40",
+      "unitCount": 4,
+      "developer": "David Wilson Homes",
+      "developmentName": "Willow Grove",
+      "village": "v2-willow-grove",
+      "villageName": "Willow Grove (Village 2)",
+      "parcel": "dwh-willow-grove",
+      "parcelName": "Willow Grove \u00b7 DWH R6\u2013R7",
+      "sitePlanId": "v2-dwh-willow-grove",
+      "houseType": "Willow Grove Apartment Block",
+      "propertyType": "Apartments",
+      "bedrooms": null,
+      "storeys": 3,
+      "heightM": 10.2,
+      "widthM": 12.66,
+      "depthM": 20.34,
+      "orientationDeg": 106.9,
+      "x": 112.38,
+      "z": 143.99,
+      "footprint": [
+        [
+          104.48,
+          134.99
+        ],
+        [
+          123.95,
+          140.89
+        ],
+        [
+          120.27,
+          153.0
+        ],
+        [
+          100.81,
+          147.1
+        ]
+      ],
+      "planningStatus": "reserved_matters_approved",
+      "planningNote": "Digitised from Bedford Borough Council approved planning layout 20/02603/MAR (0232 D5 P4 \u2014 DWH Parcels R6\u2013R7). Live retail sales status unverified (dwh.co.uk gated); roof/height schematic.",
+      "constructionStatus": "planned",
+      "geometryConfidence": "verified_approved",
+      "geometryAccuracy": "site_plan_gcp_aligned",
+      "sourceLabel": "Bedford Borough Council 20/02603/MAR \u2014 DWH Willow Grove R6\u2013R7 (0232 D5 P4)",
+      "sourceUrl": "https://edrms.bedford.gov.uk/OpenDocument.aspx?id=8aC4w938zp7vfLUxnRgbbg%3d%3d&name=20+02603+MAR+V010B.pdf",
+      "isProposed": false
+    },
+    {
+      "id": "V2-DWH-R6R7-41",
+      "plotNumber": "R67-41",
+      "unitCount": 3,
+      "developer": "David Wilson Homes",
+      "developmentName": "Willow Grove",
+      "village": "v2-willow-grove",
+      "villageName": "Willow Grove (Village 2)",
+      "parcel": "dwh-willow-grove",
+      "parcelName": "Willow Grove \u00b7 DWH R6\u2013R7",
+      "sitePlanId": "v2-dwh-willow-grove",
+      "houseType": "Willow Grove Apartment Block",
+      "propertyType": "Apartments",
+      "bedrooms": null,
+      "storeys": 3,
+      "heightM": 10.2,
+      "widthM": 9.82,
+      "depthM": 21.65,
+      "orientationDeg": 104.5,
+      "x": 136.75,
+      "z": 148.8,
+      "footprint": [
+        [
+          127.5,
+          141.34
+        ],
+        [
+          148.46,
+          146.75
+        ],
+        [
+          146.0,
+          156.26
+        ],
+        [
+          125.04,
+          150.85
+        ]
+      ],
+      "planningStatus": "reserved_matters_approved",
+      "planningNote": "Digitised from Bedford Borough Council approved planning layout 20/02603/MAR (0232 D5 P4 \u2014 DWH Parcels R6\u2013R7). Live retail sales status unverified (dwh.co.uk gated); roof/height schematic.",
+      "constructionStatus": "planned",
+      "geometryConfidence": "verified_approved",
+      "geometryAccuracy": "site_plan_gcp_aligned",
+      "sourceLabel": "Bedford Borough Council 20/02603/MAR \u2014 DWH Willow Grove R6\u2013R7 (0232 D5 P4)",
+      "sourceUrl": "https://edrms.bedford.gov.uk/OpenDocument.aspx?id=8aC4w938zp7vfLUxnRgbbg%3d%3d&name=20+02603+MAR+V010B.pdf",
+      "isProposed": false
+    },
+    {
+      "id": "V2-DWH-R6R7-42",
+      "plotNumber": "R67-42",
+      "unitCount": 1,
+      "developer": "David Wilson Homes",
+      "developmentName": "Willow Grove",
+      "village": "v2-willow-grove",
+      "villageName": "Willow Grove (Village 2)",
+      "parcel": "dwh-willow-grove",
+      "parcelName": "Willow Grove \u00b7 DWH R6\u2013R7",
+      "sitePlanId": "v2-dwh-willow-grove",
+      "houseType": "Willow Grove House",
+      "propertyType": "House",
+      "bedrooms": null,
+      "storeys": 2,
+      "heightM": 8.0,
+      "widthM": 6.5,
+      "depthM": 6.67,
+      "orientationDeg": 214.5,
+      "x": 126.5,
+      "z": 150.04,
+      "footprint": [
+        [
+          131.06,
+          149.14
+        ],
+        [
+          127.28,
+          154.63
+        ],
+        [
+          121.93,
+          150.94
+        ],
+        [
+          125.72,
+          145.46
+        ]
+      ],
+      "planningStatus": "reserved_matters_approved",
+      "planningNote": "Digitised from Bedford Borough Council approved planning layout 20/02603/MAR (0232 D5 P4 \u2014 DWH Parcels R6\u2013R7). Live retail sales status unverified (dwh.co.uk gated); roof/height schematic.",
+      "constructionStatus": "planned",
+      "geometryConfidence": "verified_approved",
+      "geometryAccuracy": "site_plan_gcp_aligned",
+      "sourceLabel": "Bedford Borough Council 20/02603/MAR \u2014 DWH Willow Grove R6\u2013R7 (0232 D5 P4)",
+      "sourceUrl": "https://edrms.bedford.gov.uk/OpenDocument.aspx?id=8aC4w938zp7vfLUxnRgbbg%3d%3d&name=20+02603+MAR+V010B.pdf",
+      "isProposed": false
+    },
+    {
+      "id": "V2-DWH-R6R7-43",
+      "plotNumber": "R67-43",
+      "unitCount": 1,
+      "developer": "David Wilson Homes",
+      "developmentName": "Willow Grove",
+      "village": "v2-willow-grove",
+      "villageName": "Willow Grove (Village 2)",
+      "parcel": "dwh-willow-grove",
+      "parcelName": "Willow Grove \u00b7 DWH R6\u2013R7",
+      "sitePlanId": "v2-dwh-willow-grove",
+      "houseType": "Willow Grove House",
+      "propertyType": "House",
+      "bedrooms": null,
+      "storeys": 2,
+      "heightM": 8.0,
+      "widthM": 5.18,
+      "depthM": 14.97,
+      "orientationDeg": 92.1,
+      "x": 155.27,
+      "z": 150.95,
+      "footprint": [
+        [
+          147.88,
+          148.09
+        ],
+        [
+          162.84,
+          148.64
+        ],
+        [
+          162.65,
+          153.82
+        ],
+        [
+          147.69,
+          153.26
+        ]
+      ],
+      "planningStatus": "reserved_matters_approved",
+      "planningNote": "Digitised from Bedford Borough Council approved planning layout 20/02603/MAR (0232 D5 P4 \u2014 DWH Parcels R6\u2013R7). Live retail sales status unverified (dwh.co.uk gated); roof/height schematic.",
+      "constructionStatus": "planned",
+      "geometryConfidence": "verified_approved",
+      "geometryAccuracy": "site_plan_gcp_aligned",
+      "sourceLabel": "Bedford Borough Council 20/02603/MAR \u2014 DWH Willow Grove R6\u2013R7 (0232 D5 P4)",
+      "sourceUrl": "https://edrms.bedford.gov.uk/OpenDocument.aspx?id=8aC4w938zp7vfLUxnRgbbg%3d%3d&name=20+02603+MAR+V010B.pdf",
+      "isProposed": false
+    }
+  ]
+}

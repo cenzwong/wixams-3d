@@ -1,4 +1,7 @@
 node_modules/
 dist/
+data-src/work/
+__pycache__/
+*.pyc
 .DS_Store
 *.log

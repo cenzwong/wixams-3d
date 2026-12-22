@@ -7,7 +7,9 @@
   "scripts": {
     "build": "node scripts/build.mjs",
     "dev": "node scripts/build.mjs --watch",
-    "test": "node --test tests/*.test.mjs"
+    "test": "node --test tests/*.test.mjs",
+    "data": "python3 scripts/regenerate_data.py",
+    "data:check": "python3 scripts/regenerate_data.py --check"
   },
   "dependencies": {
     "suncalc": "^1.9.0",

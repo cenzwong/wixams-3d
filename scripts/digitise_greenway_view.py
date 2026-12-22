@@ -12,14 +12,17 @@ from __future__ import annotations
 
 import json
 import math
+import os
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import georef_utils as gu
 
-SCRATCH = Path("/Users/cenzwong/.gemini/antigravity/brain/740e7403-d798-419d-ae0a-0f13cdf5246f/scratch")
-PLAN_DIR = Path(__file__).resolve().parent.parent / "public" / "site-plans"
+REPO = Path(__file__).resolve().parent.parent
+DIGITISED_DIR = Path(os.environ.get("WIXAMS_DIGITISED_DIR") or (REPO / "data-src" / "digitised"))
+SCRATCH = Path(os.environ.get("WIXAMS_DIGITISE_WORKDIR") or (REPO / "data-src" / "work"))
+PLAN_DIR = REPO / "public" / "site-plans"
 
 # Exact brochure plot-by-plot house-type schedules (63 Hopkins + 63 Tilia + 42 Affordable = 168!)
 HOPKINS_TYPES = {
@@ -303,10 +306,10 @@ def load_plot_centers_hopkins(fallback_json: Path) -> dict[int, tuple[float, flo
 
 
 def main() -> None:
-    gw_tf = json.load(open(SCRATCH / "tf_greenway_locked.json"))
+    gw_tf = json.load(open(DIGITISED_DIR / "tf_greenway_locked.json"))
     tf_jpg = gw_tf["jpg"]
-    pdf_polys = json.load(open(SCRATCH / "gw_pdf_polys.json"))
-    plot_centers_pdf = load_plot_centers_hopkins(SCRATCH / "gw_plot_centers_pdf.json")
+    pdf_polys = json.load(open(DIGITISED_DIR / "gw_pdf_polys.json"))
+    plot_centers_pdf = load_plot_centers_hopkins(DIGITISED_DIR / "gw_plot_centers_pdf.json")
 
     def p2xz(xp: float, yp: float) -> list[float]:
         ux, vy = pdf_to_jpg(xp, yp)
@@ -587,7 +590,8 @@ def main() -> None:
         "roads": roads_out,
         "greens": greens_out,
     }
-    (SCRATCH / "gw_digitised.json").write_text(json.dumps(out, indent=2), encoding="utf-8")
+    DIGITISED_DIR.mkdir(parents=True, exist_ok=True)
+    (DIGITISED_DIR / "gw_digitised.json").write_text(json.dumps(out, indent=2), encoding="utf-8")
     print(f"SUCCESS: Greenway View — {total_units} residential units across {len(buildings_out)} buildings (matched 1:1 = {len(matched_plot)}/{len(rem_plots)})")
     print("  Units by developer:", units_by_dev)
     print("  Buildings by developer:", by_dev)

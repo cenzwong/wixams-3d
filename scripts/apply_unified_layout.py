@@ -6,17 +6,19 @@ Completely independent of the old inaccessible scratch directory and 100%
 idempotent on re-runs.
 
 Reads:
-  - scratch/gw_digitised.json             (168 residential units, Tilia & Hopkins)
-  - scratch/other_developers_digitised.json (Abbey SVG, Bellway, TW1/TW2, Vistry 3.2)
-  - scratch/tf_all_locked.json            (validated similarity transforms + check RMSEs)
-  - public/data/developer-plans.json      (existing 6 parcels & 6 Town Centre blocks)
-  - public/data/willow-grove-plots.json   (341 Barratt plots, incl. fixed 3.1 2B)
-  - public/data/town-context.json         (OSM base buildings, roads, greens)
+  - data-src/digitised/gw_digitised.json             (168 residential units, Tilia & Hopkins)
+  - data-src/digitised/other_developers_digitised.json (Abbey SVG, Bellway, TW1/TW2, Vistry 3.2)
+  - data-src/digitised/tf_all_locked.json            (validated similarity transforms + check RMSEs)
+  - data-src/digitised/dwh_digitised.json            (43 DWH R6-R7 building blocks)
+  - data-src/digitised/tf_dwh_locked.json            (locked DWH planning layout transforms)
+  - public/data/developer-plans.json                 (existing 6 parcels & 6 Town Centre blocks)
+  - public/data/willow-grove-plots.json              (341 Barratt plots, incl. fixed 3.1 2B)
+  - public/data/town-context.json                    (OSM base buildings, roads, greens)
 
 Writes:
-  - public/data/developer-plans.json      (ALL 592+ developer buildings + 6 parcels)
-  - public/data/town-context.json         (merged developer roads/greens + OSM `sup` flags)
-  - scripts/developer_plans.json          (mirrors transforms & summary metadata)
+  - public/data/developer-plans.json                 (ALL 548 developer buildings/blocks + 6 parcels)
+  - public/data/town-context.json                    (merged developer roads/greens + OSM `sup` flags)
+  - scripts/developer_plans_locked.json              (persisted transforms & summary metadata)
 
 Guarantees:
   - Zero active Future Build-out OSM buildings (`!b.sup`) overlap any digitised
@@ -29,6 +31,7 @@ from __future__ import annotations
 
 import json
 import math
+import os
 import sys
 from pathlib import Path
 
@@ -37,7 +40,7 @@ import georef_utils as gu
 
 REPO = Path(__file__).resolve().parent.parent
 DATA = REPO / "public" / "data"
-SCRATCH = Path("/Users/cenzwong/.gemini/antigravity/brain/740e7403-d798-419d-ae0a-0f13cdf5246f/scratch")
+SCRATCH = Path(os.environ.get("WIXAMS_DIGITISED_DIR") or (REPO / "data-src" / "digitised"))
 OBSERVED_DATE = "2026-12-22"
 
 ORIGIN_LAT = 52.08530
