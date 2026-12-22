@@ -587,24 +587,42 @@ def classify_road(tags: dict) -> str | None:
 
 
 def estimate_road_bearing(px: float, pz: float, road_segs: list[tuple[float, float, float, float, str]]) -> tuple[float, float]:
-    """Return (dist_to_road, outward_normal_bearing_deg_from_north_clockwise)."""
-    best_d = 1e9
-    best_nx, best_nz = 0.94, 0.34
-    for x0, z0, x1, z1, cls in road_segs:
-        if cls == "path":
-            continue
-        dx, dz = x1 - x0, z1 - z0
-        len2 = dx * dx + dz * dz
-        if len2 < 1e-4:
-            continue
-        t = max(0.0, min(1.0, ((px - x0) * dx + (pz - z0) * dz) / len2))
-        cx, cz = x0 + t * dx, z0 + t * dz
-        d = math.hypot(cx - px, cz - pz)
-        if d < best_d:
-            best_d = d
-            if d > 0.2:
-                best_nx = (cx - px) / d
-                best_nz = (cz - pz) / d
+    """Return (dist_to_road, outward_normal_bearing_deg_from_north_clockwise).
+
+    Prefers adopted/estate streets (trunk..residential, planned_*) over rear
+    service lanes/parking courts whenever a fronting street is within 28 m.
+    """
+    primary_classes = {
+        "trunk", "primary", "secondary", "tertiary", "residential",
+    }
+
+    def nearest_for(allowed: set[str] | None):
+        best_d = 1e9
+        best_nx, best_nz = 0.94, 0.34
+        for x0, z0, x1, z1, cls in road_segs:
+            if cls == "path":
+                continue
+            if allowed is not None and cls not in allowed:
+                continue
+            dx, dz = x1 - x0, z1 - z0
+            len2 = dx * dx + dz * dz
+            if len2 < 1e-4:
+                continue
+            t = max(0.0, min(1.0, ((px - x0) * dx + (pz - z0) * dz) / len2))
+            cx, cz = x0 + t * dx, z0 + t * dz
+            d = math.hypot(cx - px, cz - pz)
+            if d < best_d:
+                best_d = d
+                if d > 0.2:
+                    best_nx = (cx - px) / d
+                    best_nz = (cz - pz) / d
+        return best_d, best_nx, best_nz
+
+    best_d, best_nx, best_nz = nearest_for(primary_classes)
+    if best_d > 28.0:
+        d_any, nx_any, nz_any = nearest_for(None)
+        if d_any < best_d:
+            best_d, best_nx, best_nz = d_any, nx_any, nz_any
     bearing_deg = (math.degrees(math.atan2(best_nx, -best_nz)) + 360.0) % 360.0
     return (best_d, bearing_deg)
 
@@ -1022,7 +1040,10 @@ def build_willow_grove_plots(
 def build_town_context(
     nodes: dict[int, tuple[float, float]],
     ways: dict[int, dict],
-) -> tuple[dict, list[dict], list[tuple[float, float, float, float, str]]]:
+    superseded_road_way_ids: set[int] | None = None,
+) -> tuple[dict, list[dict], list[tuple[float, float, float, float, str]], int]:
+    superseded = superseded_road_way_ids or set()
+    superseded_count = 0
     buildings: list[dict] = []
     roads: list[dict] = []
     road_segs: list[tuple[float, float, float, float, str]] = []
@@ -1073,12 +1094,20 @@ def build_town_context(
             continue
 
         if "highway" in tags:
+            if wid in superseded:
+                superseded_count += 1
+                continue
             cls = classify_road(tags)
             if cls is None:
                 continue
             simp = simplify_ring(pts, tol_m=0.8) if len(pts) > 2 else pts
             name = tags.get("name")
-            rec: dict = {"pts": [round_pt(p, 1) for p in simp], "cls": cls}
+            rec: dict = {
+                "pts": [round_pt(p, 1) for p in simp],
+                "cls": cls,
+                "source": "osm",
+                "status": "in_build" if cls == "construction" else "built",
+            }
             if name:
                 rec["name"] = name
             roads.append(rec)
@@ -1139,7 +1168,71 @@ def build_town_context(
         "waterLines": water_lines,
         "greens": greens,
     }
-    return ctx, buildings, road_segs
+    return ctx, buildings, road_segs, superseded_count
+
+
+def apply_plan_roads(
+    mp_path: Path,
+    ctx: dict,
+    road_segs: list[tuple[float, float, float, float, str]],
+) -> dict:
+    """Transform digitized developer site-plan & 2025 masterplan roads into scene space."""
+    mp = json.load(open(mp_path, encoding="utf-8"))
+    transforms = mp["meta"]["transforms"]
+    sources_meta = mp["meta"]["sources"]
+
+    def tx_pt(plan_key: str, pt: list[float]) -> tuple[float, float]:
+        t = transforms[plan_key]
+        x, y = pt[0], pt[1]
+        return (t["a"] * x - t["b"] * y + t["tx"], t["b"] * x + t["a"] * y + t["ty"])
+
+    added_roads = 0
+    by_source: dict[str, int] = {}
+    for rd in mp.get("roads", []):
+        plan_key = rd["plan"]
+        pts = [tx_pt(plan_key, p) for p in rd["px"]]
+        if len(pts) < 2:
+            continue
+        src_info = sources_meta.get(plan_key, {})
+        rec: dict = {
+            "id": rd["id"],
+            "pts": [round_pt(p, 1) for p in pts],
+            "cls": rd["cls"],
+            "source": rd["source"],
+            "status": rd.get("status", "in_build"),
+            "sourceLabel": src_info.get("label"),
+            "sourceUrl": src_info.get("url"),
+        }
+        if rd.get("name"):
+            rec["name"] = rd["name"]
+        ctx["roads"].append(rec)
+        by_source[rd["source"]] = by_source.get(rd["source"], 0) + 1
+        added_roads += 1
+        # Feed estate/developer roads into plot-orientation estimator
+        for i in range(len(pts) - 1):
+            road_segs.append((pts[i][0], pts[i][1], pts[i + 1][0], pts[i + 1][1], rd["cls"]))
+
+    added_greens = 0
+    for gr in mp.get("greens", []):
+        pts = [tx_pt(gr["plan"], p) for p in gr["px"]]
+        if len(pts) < 3:
+            continue
+        ctx["greens"].append({
+            "pts": [round_pt(p, 1) for p in pts],
+            "kind": gr.get("kind", "park"),
+            "name": gr.get("name"),
+            "source": gr.get("source", "developer_site_plan"),
+        })
+        added_greens += 1
+
+    return {
+        "addedRoads": added_roads,
+        "addedGreens": added_greens,
+        "roadsBySource": by_source,
+        "transforms": transforms,
+        "supersededOsmWayIds": mp["meta"].get("supersededOsmWayIds", []),
+        "supersededNote": mp["meta"].get("supersededNote", ""),
+    }
 
 
 def build_sources_summary(manifest_path: Path, wg_meta: dict, osm_meta: dict) -> dict:
@@ -1191,8 +1284,20 @@ def main() -> None:
     print(f"    -> {len(zones['features'])} features ({zones_path.stat().st_size / 1024:.1f} KB)")
 
     print("2/4 Loading OpenStreetMap tiles & building town-context.json...")
+    mp_path = REPO_ROOT / "scripts" / "masterplan_roads.json"
+    mp_meta_raw = json.load(open(mp_path, encoding="utf-8"))["meta"] if mp_path.exists() else {}
+    superseded_ids = set(int(i) for i in mp_meta_raw.get("supersededOsmWayIds", []))
     nodes, ways = load_osm(scratch)
-    ctx, osm_buildings, road_segs = build_town_context(nodes, ways)
+    ctx, osm_buildings, road_segs, superseded_count = build_town_context(nodes, ways, superseded_ids)
+
+    plan_roads_stats = {"addedRoads": 0, "addedGreens": 0, "roadsBySource": {}, "transforms": {}}
+    if mp_path.exists():
+        plan_roads_stats = apply_plan_roads(mp_path, ctx, road_segs)
+        print(
+            f"    -> Merged {plan_roads_stats['addedRoads']} developer/masterplan roads "
+            f"({plan_roads_stats['roadsBySource']}), {plan_roads_stats['addedGreens']} open-space polygons "
+            f"(superseded {superseded_count} rough OSM construction way)"
+        )
 
     print("3/4 Aligning Barratt Willow Grove plots (R8/R9, 3.1 1B, 3.1 2B)...")
     wg, matched_osm_ids = build_willow_grove_plots(scratch, nodes, ways, osm_buildings, road_segs)
@@ -1231,9 +1336,15 @@ def main() -> None:
     )
 
     print("4/4 Writing sources-summary.json...")
+    road_source_counts: dict[str, int] = {}
+    for r in ctx["roads"]:
+        s = r.get("source", "osm")
+        road_source_counts[s] = road_source_counts.get(s, 0) + 1
     osm_counts = {
         "buildings": len(compact_buildings) + skipped,
         "roads": len(ctx["roads"]),
+        "roadsBySource": road_source_counts,
+        "supersededOsmRoadWays": plan_roads_stats.get("supersededOsmWayIds", []),
         "railways": len(ctx["railways"]),
         "waterBodies": len(ctx["waterPolys"]),
         "greens": len(ctx["greens"]),
@@ -1243,6 +1354,15 @@ def main() -> None:
         wg["metadata"],
         osm_counts,
     )
+    summary["datasets"]["masterplanAndDeveloperRoads"] = {
+        "title": "Barratt Willow Grove site plans (3.1 1B/2B) & Wixams 2025 Illustrative Masterplan roads",
+        "observedAt": OBSERVED_DATE,
+        "roadsBySource": plan_roads_stats.get("roadsBySource", {}),
+        "addedOpenSpaces": plan_roads_stats.get("addedGreens", 0),
+        "supersededOsmWayIds": plan_roads_stats.get("supersededOsmWayIds", []),
+        "supersededNote": plan_roads_stats.get("supersededNote", ""),
+        "transforms": plan_roads_stats.get("transforms", {}),
+    }
     sum_path = OUT_DIR / "sources-summary.json"
     sum_path.write_text(json.dumps(summary, separators=(",", ":")), encoding="utf-8")
     print(f"    -> {summary['sourceCount']} curated sources ({sum_path.stat().st_size / 1024:.1f} KB)")

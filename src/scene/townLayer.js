@@ -52,9 +52,27 @@ function makeExtrudedPoly(pts, h, yBase = 0) {
 }
 
 /**
- * Creates a thick ribbon strip on the ground following a polyline [[x, z], ...].
+ * Appends a circular disc cap (n-segment fan facing +Y) at (cx, y, cz).
  */
-function makeRibbon(pts, width, y = 0.08) {
+function pushDiscCap(positions, normals, cx, cz, radius, y, segs = 6) {
+  for (let i = 0; i < segs; i++) {
+    const a0 = (i / segs) * Math.PI * 2;
+    const a1 = ((i + 1) / segs) * Math.PI * 2;
+    const x0 = cx + Math.cos(a0) * radius;
+    const z0 = cz - Math.sin(a0) * radius;
+    const x1 = cx + Math.cos(a1) * radius;
+    const z1 = cz - Math.sin(a1) * radius;
+    positions.push(cx, y, cz, x0, y, z0, x1, y, z1);
+    normals.push(0, 1, 0, 0, 1, 0, 0, 1, 0);
+  }
+}
+
+/**
+ * Creates a thick ribbon strip on the ground following a polyline [[x, z], ...]
+ * with rounded circular disc joins at every vertex so bends and junctions have
+ * zero wedge cracks when zoomed in.
+ */
+function makeRibbon(pts, width, y = 0.08, addCaps = true) {
   if (!pts || pts.length < 2) return null;
   const hw = width * 0.5;
   const positions = [];
@@ -82,6 +100,62 @@ function makeRibbon(pts, width, y = 0.08) {
       bx, y, bz,  ex, y, ez,  cx, y, cz
     );
     for (let k = 0; k < 6; k++) normals.push(...up);
+  }
+  if (!positions.length) return null;
+  if (addCaps) {
+    const capSegs = hw >= 2.2 ? 8 : 6;
+    for (let i = 0; i < pts.length; i++) {
+      const [px, pz] = pts[i];
+      pushDiscCap(positions, normals, px, pz, hw, y, capSegs);
+    }
+  }
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+  geo.setAttribute('normal', new THREE.Float32BufferAttribute(normals, 3));
+  return geo;
+}
+
+/**
+ * Creates a dashed centreline ribbon along a polyline [[x, z], ...].
+ */
+function makeDashedRibbon(pts, width, y, dashLen = 4.0, gapLen = 5.0) {
+  if (!pts || pts.length < 2) return null;
+  const hw = width * 0.5;
+  const positions = [];
+  const normals = [];
+  const up = [0, 1, 0];
+  const cycle = dashLen + gapLen;
+
+  let accum = 0;
+  for (let i = 0; i < pts.length - 1; i++) {
+    const [x0, z0] = pts[i];
+    const [x1, z1] = pts[i + 1];
+    const dx = x1 - x0;
+    const dz = z1 - z0;
+    const segLen = Math.hypot(dx, dz);
+    if (segLen < 0.2) continue;
+    const ux = dx / segLen;
+    const uz = dz / segLen;
+    const nx = -uz * hw;
+    const nz = ux * hw;
+
+    let s = 0;
+    while (s < segLen) {
+      const phase = (accum + s) % cycle;
+      const inDash = phase < dashLen;
+      const step = Math.min(segLen - s, inDash ? dashLen - phase : cycle - phase);
+      if (inDash && step > 0.35) {
+        const ax = x0 + ux * s, az = z0 + uz * s;
+        const bx = x0 + ux * (s + step), bz = z0 + uz * (s + step);
+        positions.push(
+          ax + nx, y, az + nz,  bx + nx, y, bz + nz,  ax - nx, y, az - nz,
+          ax - nx, y, az - nz,  bx + nx, y, bz + nz,  bx - nx, y, bz - nz
+        );
+        for (let k = 0; k < 6; k++) normals.push(...up);
+      }
+      s += step;
+    }
+    accum += segLen;
   }
   if (!positions.length) return null;
   const geo = new THREE.BufferGeometry();
@@ -257,47 +331,114 @@ export function buildTownLayer(context) {
     group.add(waterMesh);
   }
 
-  // 4) Road hierarchy
+  // 4) Road hierarchy — high-contrast architectural masterplan stack well above
+  //    plot pads (y <= 0.11) and zone fills (y <= 0.12), split into OSM vs
+  //    developer site-plan / 2025 masterplan groups so supplemental roads can be toggled.
+  const osmRoadsGroup = new THREE.Group();
+  osmRoadsGroup.name = 'OsmRoads';
+  const masterplanRoadsGroup = new THREE.Group();
+  masterplanRoadsGroup.name = 'MasterplanAndDeveloperRoads';
+  group.add(osmRoadsGroup, masterplanRoadsGroup);
+
   const roadStyles = {
-    trunk: { width: 12.0, color: 0x767c80, y: 0.16 },
-    primary: { width: 9.5, color: 0x80868a, y: 0.15 },
-    secondary: { width: 8.2, color: 0x8b9094, y: 0.14 },
-    tertiary: { width: 7.0, color: 0x9aa0a2, y: 0.13 },
-    residential: { width: 5.4, color: 0xaab0af, y: 0.12 },
-    service: { width: 3.4, color: 0xbac0bc, y: 0.105 },
-    construction: { width: 5.2, color: 0xd4b68c, y: 0.115 },
-    path: { width: 1.9, color: 0xd5cdb9, y: 0.095 },
+    trunk: { width: 11.5, color: 0x4d545c, y: 0.35, kerb: 2.4, kerbColor: 0xd2d0c8, dash: [4.0, 5.0, 0.25, 0xdde0de] },
+    primary: { width: 9.2, color: 0x555d65, y: 0.34, kerb: 2.4, kerbColor: 0xd2d0c8, dash: [4.0, 5.0, 0.25, 0xdde0de] },
+    secondary: { width: 8.0, color: 0x5e666e, y: 0.32, kerb: 2.4, kerbColor: 0xd2d0c8, dash: [4.0, 5.0, 0.25, 0xdde0de] },
+    tertiary: { width: 6.8, color: 0x687078, y: 0.30, kerb: 2.4, kerbColor: 0xd2d0c8 },
+    residential: { width: 5.5, color: 0x727a82, devColor: 0x6c747c, y: 0.28, kerb: 2.4, kerbColor: 0xd2d0c8 },
+    service: { width: 3.5, color: 0x8c9296, y: 0.26 },
+    construction: { width: 5.0, color: 0xb89668, y: 0.265 },
+    planned_primary: { width: 7.4, color: 0x9c8c74, y: 0.27, kerb: 2.4, kerbColor: 0xdfd5c2, dash: [3.5, 4.5, 0.30, 0xf2eadc] },
+    planned_residential: { width: 5.2, color: 0xa89a84, y: 0.255, kerb: 2.4, kerbColor: 0xdfd5c2, dash: [3.5, 4.5, 0.30, 0xf2eadc] },
+    path: { width: 2.0, color: 0xc7beaa, y: 0.23 },
   };
-  const roadBuckets = Object.fromEntries(Object.keys(roadStyles).map((k) => [k, []]));
+
+  function makeRoadBuckets() {
+    return Object.fromEntries(
+      Object.keys(roadStyles).map((k) => [k, { kerb: [], asphalt: [], dash: [] }])
+    );
+  }
+  const osmBuckets = makeRoadBuckets();
+  const planBuckets = makeRoadBuckets();
+
   for (const rd of context.roads || []) {
     const st = roadStyles[rd.cls];
     if (!st) continue;
-    const geo = makeRibbon(rd.pts, st.width, st.y);
-    if (geo) roadBuckets[rd.cls].push(geo);
+    const isPlan = rd.source === 'developer_site_plan' || rd.source === 'masterplan_2025';
+    const b = (isPlan ? planBuckets : osmBuckets)[rd.cls];
+    if (st.kerb) {
+      const kg = makeRibbon(rd.pts, st.width + st.kerb, st.y - 0.055, true);
+      if (kg) b.kerb.push(kg);
+    }
+    const ag = makeRibbon(rd.pts, st.width, st.y, true);
+    if (ag) b.asphalt.push(ag);
+    if (st.dash) {
+      const [dl, gl, dw] = st.dash;
+      const dg = makeDashedRibbon(rd.pts, dw, st.y + 0.015, dl, gl);
+      if (dg) b.dash.push(dg);
+    }
   }
-  for (const [cls, list] of Object.entries(roadBuckets)) {
-    if (!list.length) continue;
-    const mesh = new THREE.Mesh(
-      mergeGeometries(list, false),
-      new THREE.MeshStandardMaterial({
-        color: roadStyles[cls].color,
-        roughness: 0.92,
-        polygonOffset: true,
-        polygonOffsetFactor: -3,
-        polygonOffsetUnits: -3,
-      })
-    );
-    mesh.receiveShadow = true;
-    group.add(mesh);
+
+  const roadMeshes = [];
+  function flushRoadBuckets(buckets, targetGroup, isPlanGroup) {
+    for (const [cls, lists] of Object.entries(buckets)) {
+      const st = roadStyles[cls];
+      if (lists.kerb.length) {
+        const km = new THREE.Mesh(
+          mergeGeometries(lists.kerb, false),
+          new THREE.MeshStandardMaterial({
+            color: st.kerbColor,
+            roughness: 0.94,
+            polygonOffset: true,
+            polygonOffsetFactor: -2,
+            polygonOffsetUnits: -2,
+          })
+        );
+        km.receiveShadow = true;
+        targetGroup.add(km);
+      }
+      if (lists.asphalt.length) {
+        const col = isPlanGroup && st.devColor ? st.devColor : st.color;
+        const am = new THREE.Mesh(
+          mergeGeometries(lists.asphalt, false),
+          new THREE.MeshStandardMaterial({
+            color: col,
+            roughness: 0.90,
+            polygonOffset: true,
+            polygonOffsetFactor: -3,
+            polygonOffsetUnits: -3,
+          })
+        );
+        am.receiveShadow = true;
+        targetGroup.add(am);
+        roadMeshes.push({ mesh: am, cls, baseColor: col });
+      }
+      if (lists.dash.length) {
+        const dm = new THREE.Mesh(
+          mergeGeometries(lists.dash, false),
+          new THREE.MeshStandardMaterial({
+            color: st.dash[3],
+            roughness: 0.85,
+            polygonOffset: true,
+            polygonOffsetFactor: -4,
+            polygonOffsetUnits: -4,
+          })
+        );
+        dm.receiveShadow = true;
+        targetGroup.add(dm);
+      }
+    }
   }
+  flushRoadBuckets(osmBuckets, osmRoadsGroup, false);
+  flushRoadBuckets(planBuckets, masterplanRoadsGroup, true);
 
   // 5) Midland Main Line railway corridor
   const railBallast = [];
   const railTrack = [];
   for (const rw of context.railways || []) {
-    const b = makeRibbon(rw.pts, 8.8, 0.22);
+    const b = makeRibbon(rw.pts, 8.8, 0.38, true);
     if (b) railBallast.push(b);
-    const t = makeRibbon(rw.pts, 1.8, 0.30);
+    const t = makeRibbon(rw.pts, 1.8, 0.45, true);
     if (t) railTrack.push(t);
   }
   if (railBallast.length) {
@@ -496,7 +637,23 @@ export function buildTownLayer(context) {
         mesh.material.color.setHex(tint);
       }
     }
+    // Keep roads crisp and legible across analytical overlay modes
+    for (const rm of roadMeshes) {
+      if (!muted) {
+        rm.mesh.material.color.setHex(rm.baseColor);
+      } else if (rm.cls === 'planned_primary' || rm.cls === 'planned_residential') {
+        rm.mesh.material.color.setHex(0x8d8272);
+      } else if (rm.cls === 'path') {
+        rm.mesh.material.color.setHex(0xb8b3a6);
+      } else {
+        rm.mesh.material.color.copy(new THREE.Color(rm.baseColor)).lerp(new THREE.Color(0x464d52), 0.15);
+      }
+    }
   }
 
-  return { group, setVisualMode };
+  function setMasterplanRoadsVisible(visible) {
+    masterplanRoadsGroup.visible = Boolean(visible);
+  }
+
+  return { group, setVisualMode, setMasterplanRoadsVisible };
 }

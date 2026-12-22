@@ -28,6 +28,20 @@ export function createSourcesModal(summary) {
     )
     .join('');
 
+  const roadInfo = summary?.datasets?.masterplanAndDeveloperRoads || {};
+  const roadBySrc = roadInfo.roadsBySource || {};
+  const roadAlignRows = Object.entries(roadInfo.transforms || {})
+    .map(
+      ([k, v]) => `
+      <tr>
+        <td><code>${esc(k)}</code></td>
+        <td>${esc(v.method)}</td>
+        <td><code>${v.rmseM != null ? `${v.rmseM} m` : '—'}</code></td>
+        <td><code>${esc(v.rotationDeg)}°</code></td>
+      </tr>`
+    )
+    .join('');
+
   const gaps = (summary?.knownGaps || []).map((g) => `<li>${esc(g)}</li>`).join('');
   const cautions = (summary?.cautions || []).map((c) => `<li>${esc(c)}</li>`).join('');
 
@@ -65,6 +79,10 @@ export function createSourcesModal(summary) {
         <thead><tr><th>Parcel</th><th>Method</th><th>RMSE</th><th>Rotation</th></tr></thead>
         <tbody>${alignRows}</tbody>
       </table>
+
+      <h3>Masterplan &amp; Developer Site-Plan Roads</h3>
+      <p class="small-note">Because OpenStreetMap lags behind active housebuilding, <code>${esc(roadBySrc.developer_site_plan ?? 0)}</code> estate road/path polylines were digitized from Barratt Willow Grove Parcel 3.1 (1B &amp; 2B) site plans and <code>${esc(roadBySrc.masterplan_2025 ?? 0)}</code> roads from the Wixams 2025 Illustrative Masterplan (Stantec / Urban&amp;Civic). ${esc(roadInfo.supersededNote || '')}</p>
+      ${roadAlignRows ? `<table class="data-table"><thead><tr><th>Plan</th><th>Method</th><th>RMSE</th><th>Rotation</th></tr></thead><tbody>${roadAlignRows}</tbody></table>` : ''}
 
       <h3>Known Data Gaps</h3>
       <ul class="bullet-list">${gaps}</ul>

@@ -79,3 +79,33 @@ test('independent filtering and search work accurately', () => {
   const hitsNorbury = searchAll('norbury', plots, zones);
   assert.ok(hitsNorbury.some((h) => h.item.id === 'V2-BARRATT-476'));
 });
+
+test('town-context.json includes tagged OSM, developer site-plan, and masterplan 2025 roads', () => {
+  const ctx = readJson('public/data/town-context.json');
+  const plots = readJson('public/data/willow-grove-plots.json').plots;
+  const validSources = new Set(['osm', 'developer_site_plan', 'masterplan_2025']);
+
+  assert.ok(ctx.roads.length >= 1350, 'expected >= 1350 total road segments');
+  for (const r of ctx.roads) {
+    assert.ok(validSources.has(r.source), `invalid road source: ${r.source}`);
+  }
+
+  for (const requiredName of ['Hazel Road', 'Alder Street', 'Larch Drive']) {
+    assert.ok(
+      ctx.roads.some((r) => r.source === 'developer_site_plan' && r.name === requiredName),
+      `missing developer_site_plan road: ${requiredName}`
+    );
+  }
+  assert.ok(
+    ctx.roads.some((r) => r.source === 'masterplan_2025'),
+    'expected masterplan_2025 supplemental roads'
+  );
+
+  // Plots 470-474 on Hazel Road must face NNE toward Hazel Road (not sideways)
+  for (const pn of ['470', '471', '472', '473', '474']) {
+    const p = plots.find((x) => x.parcel === '3-1-1b' && x.plotNumber === pn);
+    assert.ok(p, `missing plot ${pn} in 3-1-1b`);
+    const brg = p.orientationDeg;
+    assert.ok(brg <= 40 || brg >= 340, `Plot ${pn} bearing ${brg}° should face NNE toward Hazel Road`);
+  }
+});

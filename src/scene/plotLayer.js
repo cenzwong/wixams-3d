@@ -97,29 +97,29 @@ function buildNorburyHero(plot) {
   roof.receiveShadow = true;
   g.add(roof);
 
-  // Small front dormer + gable window hint
+  // Small front dormer + gable window hint (aligned to Norbury 3D model, -X side)
   const dormer = new THREE.Mesh(new THREE.BoxGeometry(1.35, 1.45, 1.6), wallMat);
-  dormer.position.set(0, eaveH + 1.05, D * 0.22);
+  dormer.position.set(-0.90, eaveH + 1.05, D * 0.22);
   dormer.castShadow = true;
   g.add(dormer);
   const dormerCap = new THREE.Mesh(new THREE.BoxGeometry(1.52, 0.2, 1.85), roofMat);
-  dormerCap.position.set(0, eaveH + 1.82, D * 0.22);
+  dormerCap.position.set(-0.90, eaveH + 1.82, D * 0.22);
   g.add(dormerCap);
 
-  // Front entrance door + canopy (+Z street facade)
+  // Front entrance door + canopy (+Z street facade, x=+0.60 matches norbury_model.js)
   const door = new THREE.Mesh(new THREE.BoxGeometry(0.95, 2.08, 0.14), doorMat);
-  door.position.set(-0.75, 1.04, D / 2 + 0.04);
+  door.position.set(0.60, 1.04, D / 2 + 0.04);
   g.add(door);
   const canopy = new THREE.Mesh(new THREE.BoxGeometry(1.4, 0.16, 0.72), roofMat);
-  canopy.position.set(-0.75, 2.25, D / 2 + 0.34);
+  canopy.position.set(0.60, 2.25, D / 2 + 0.34);
   g.add(canopy);
 
   // Front windows (ground + first + dormer)
   const winPositions = [
-    [0.85, 1.35, D / 2 + 0.04, 1.35, 1.3],
-    [-0.95, 4.15, D / 2 + 0.04, 1.05, 1.25],
-    [0.95, 4.15, D / 2 + 0.04, 1.05, 1.25],
-    [0, eaveH + 1.05, D * 0.22 + 0.82, 0.9, 0.9],
+    [-0.90, 1.35, D / 2 + 0.04, 1.35, 1.3],
+    [-0.90, 4.15, D / 2 + 0.04, 1.05, 1.25],
+    [0.85, 4.15, D / 2 + 0.04, 1.05, 1.25],
+    [-0.90, eaveH + 1.05, D * 0.22 + 0.82, 0.9, 0.9],
   ];
   for (const [x, y, z, w, h] of winPositions) {
     const frame = new THREE.Mesh(new THREE.BoxGeometry(w + 0.14, h + 0.14, 0.1), trimMat);
@@ -130,22 +130,42 @@ function buildNorburyHero(plot) {
     g.add(pane);
   }
 
-  // Ground context: Rear garden (-Z) & Tandem driveway on south side (+X when facing ESE)
-  const gardenMat = new THREE.MeshStandardMaterial({ color: 0x99bd7c, roughness: 0.96, polygonOffset: true, polygonOffsetFactor: -5 });
-  const garden = new THREE.Mesh(new THREE.PlaneGeometry(W + 2.4, 9.2), gardenMat);
+  // Ground context: Rear garden (-Z, slightly wrapping -X) & Tandem driveway on SSW (-X) side
+  // between Plot 476 and Plot 477, matching norbury_model.js and Barratt 3.1 (1B) site plan.
+  const gardenMat = new THREE.MeshStandardMaterial({ color: 0x99bd7c, roughness: 0.96, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1 });
+  const garden = new THREE.Mesh(new THREE.PlaneGeometry(W + 3.2, 9.0), gardenMat);
   garden.rotation.x = -Math.PI / 2;
-  garden.position.set(0.6, 0.18, -D / 2 - 4.6);
+  garden.position.set(-0.35, 0.11, -D / 2 - 4.5);
   garden.receiveShadow = true;
   g.add(garden);
 
-  const driveMat = new THREE.MeshStandardMaterial({ color: 0x8f9294, roughness: 0.94, polygonOffset: true, polygonOffsetFactor: -5 });
-  const drive = new THREE.Mesh(new THREE.PlaneGeometry(2.6, 10.6), driveMat);
+  const driveMat = new THREE.MeshStandardMaterial({ color: 0x8f9294, roughness: 0.94, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1 });
+  const drive = new THREE.Mesh(new THREE.PlaneGeometry(2.7, 11.0), driveMat);
   drive.rotation.x = -Math.PI / 2;
-  drive.position.set(W / 2 + 1.35, 0.2, 0.3);
+  drive.position.set(-(W / 2 + 1.45), 0.14, 0.8);
   drive.receiveShadow = true;
   g.add(drive);
 
-  // Subtle architectural beacon ring around Plot 476
+  // Subtle tandem parking bay dividing lines matching norbury_model.js
+  const stripeMat = new THREE.MeshBasicMaterial({ color: 0xe4dccb, polygonOffset: true, polygonOffsetFactor: -2 });
+  const bayLines = [];
+  for (const bz of [-4.4, 0.85, 6.1]) {
+    const line = new THREE.Mesh(new THREE.PlaneGeometry(2.55, 0.08), stripeMat);
+    line.rotation.x = -Math.PI / 2;
+    line.position.set(-(W / 2 + 1.45), 0.145, bz);
+    g.add(line);
+    bayLines.push(line);
+  }
+
+  // Front paved walkway (+Z side) from front door toward Alder Street kerb
+  const walkMat = new THREE.MeshStandardMaterial({ color: 0xd5cec0, roughness: 0.95, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1 });
+  const walk = new THREE.Mesh(new THREE.PlaneGeometry(1.15, 3.8), walkMat);
+  walk.rotation.x = -Math.PI / 2;
+  walk.position.set(0.60, 0.14, D / 2 + 1.9);
+  walk.receiveShadow = true;
+  g.add(walk);
+
+  // Subtle architectural beacon ring around Plot 476 (stays above road layer)
   const beaconGeo = new THREE.RingGeometry(6.8, 7.6, 40);
   beaconGeo.rotateX(-Math.PI / 2);
   const beaconMat = new THREE.MeshBasicMaterial({
@@ -156,10 +176,10 @@ function buildNorburyHero(plot) {
     side: THREE.DoubleSide,
   });
   const beacon = new THREE.Mesh(beaconGeo, beaconMat);
-  beacon.position.y = 0.45;
+  beacon.position.y = 0.56;
   g.add(beacon);
 
-  return { group: g, body, roof, beacon, baseWall: 0xdecbb0, baseRoof: 0x3a3f46, wallMat, roofMat, padMeshes: [garden, drive] };
+  return { group: g, body, roof, beacon, baseWall: 0xdecbb0, baseRoof: 0x3a3f46, wallMat, roofMat, padMeshes: [garden, drive, walk, ...bayLines] };
 }
 
 /**
@@ -245,22 +265,50 @@ export function buildPlotLayer(plotsData) {
       group.add(bodyMesh, roofMesh);
       pickables.push(bodyMesh, roofMesh);
 
-      // Lightweight parcel pad shown at closer zoom (LOD)
+      // Lightweight parcel pad shown at closer zoom (LOD) — strictly below road pavements (>= 0.19)
       const padGeo = makeFootprintExtrusion(
-        pts.map(([x, z]) => [plot.x + (x - plot.x) * 1.48, plot.z + (z - plot.z) * 1.48]),
-        0.04,
-        0.14
+        pts.map(([x, z]) => [plot.x + (x - plot.x) * 1.30, plot.z + (z - plot.z) * 1.30]),
+        0.03,
+        0.08
       );
       const padMat = new THREE.MeshStandardMaterial({
         color: isOsm ? 0xc2d1ae : 0xd8c9ae,
         roughness: 0.96,
         transparent: true,
         opacity: 0.55,
+        polygonOffset: true,
+        polygonOffsetFactor: -1,
+        polygonOffsetUnits: -1,
       });
       const pad = new THREE.Mesh(padGeo, padMat);
       pad.receiveShadow = true;
       group.add(pad);
       detailPads.push(pad);
+
+      // Subtle front driveway/access strip for non-OSM Parcel 3.1 plots oriented toward fronting street
+      if (!isOsm && (plot.parcel === '3-1-1b' || plot.parcel === '3-1-2b')) {
+        const rad = ((plot.orientationDeg ?? 107) * Math.PI) / 180;
+        const fx = Math.sin(rad);
+        const fz = -Math.cos(rad);
+        const halfD = (plot.depthM || 8.6) * 0.5;
+        const stripGeo = new THREE.PlaneGeometry(2.2, 4.2);
+        stripGeo.rotateX(-Math.PI / 2);
+        const stripMat = new THREE.MeshStandardMaterial({
+          color: 0xaeb0ab,
+          roughness: 0.94,
+          transparent: true,
+          opacity: 0.72,
+          polygonOffset: true,
+          polygonOffsetFactor: -1,
+          polygonOffsetUnits: -1,
+        });
+        const strip = new THREE.Mesh(stripGeo, stripMat);
+        strip.position.set(plot.x + fx * (halfD + 2.0), 0.115, plot.z + fz * (halfD + 2.0));
+        strip.rotation.y = Math.PI - rad;
+        strip.receiveShadow = true;
+        group.add(strip);
+        detailPads.push(strip);
+      }
     }
 
     entries.set(plot.id, {

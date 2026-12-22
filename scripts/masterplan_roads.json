@@ -1,0 +1,1777 @@
+{
+  "meta": {
+    "observedAt": "2026-12-22",
+    "description": "Source-grounded road & open-space polylines digitized from Barratt Homes Willow Grove developer site plans (Parcel 3.1 1B & 3.1 2B) and Wixams 2025 Illustrative Masterplan (Stantec / Urban&Civic) to supplement outdated OpenStreetMap coverage.",
+    "supersededOsmWayIds": [
+      1388880379
+    ],
+    "supersededNote": "OSM way 1388880379 (unlabelled highway=construction track around Parcel 3.1 2B) is superseded by exact Barratt Homes Parcel 3.1 1B/2B site-plan carriageways for Alder Street and the Parcel 3.1 2B loop.",
+    "sources": {
+      "barratt_31_1b": {
+        "label": "Barratt Homes Willow Grove \u2014 Parcel 3.1 (1B) Site Plan",
+        "url": "https://www.barratthomes.co.uk/new-homes/dev001355-willow-grove/",
+        "imageSize": [
+          2520,
+          1584
+        ],
+        "observedAt": "2026-12-22"
+      },
+      "barratt_31_2b": {
+        "label": "Barratt Homes Willow Grove \u2014 Parcel 3.1 (2B) Site Plan",
+        "url": "https://www.barratthomes.co.uk/new-homes/dev001355-willow-grove/",
+        "imageSize": [
+          2520,
+          1764
+        ],
+        "observedAt": "2026-12-22"
+      },
+      "masterplan_2025": {
+        "label": "Wixams 2025 Illustrative Masterplan (Stantec / Urban&Civic)",
+        "url": "https://www.wixams.town/wp-content/uploads/2026/06/Wixams-2025-Illustrative-Masterplan.jpeg",
+        "imageSize": [
+          2048,
+          1446
+        ],
+        "observedAt": "2026-12-22"
+      }
+    },
+    "transforms": {
+      "barratt_31_1b": {
+        "method": "2D similarity fit to 6 OSM construction building centroids (289, 293, 297, 299, 303, 305) + OSM Rowan Road SW junction",
+        "a": 0.148604,
+        "b": -0.018229,
+        "tx": -431.497,
+        "ty": 182.931,
+        "scale": 0.149721,
+        "rotationDeg": -6.99,
+        "rmseM": 2.78
+      },
+      "barratt_31_2b": {
+        "method": "2D similarity fit to 10 Barratt Parcel 3.1 (2B) plot GCPs anchored to Hazel Rd / Alder St continuity with Parcel 3.1 (1B)",
+        "a": 0.118636,
+        "b": -0.022339,
+        "tx": -330.127,
+        "ty": 322.599,
+        "scale": 0.12072,
+        "rotationDeg": -10.66,
+        "rmseM": 4.77
+      },
+      "masterplan_2025": {
+        "method": "2D similarity fit to 5 exact OSM roundabout centroids (A6 N, A6/Southern Cross, Lakeview S, Primrose/Green, Emp/Bedford)",
+        "a": 1.646995,
+        "b": 0.028436,
+        "tx": -1680.175,
+        "ty": -1451.787,
+        "scale": 1.64724,
+        "rotationDeg": 0.99,
+        "rmseM": 14.75
+      }
+    }
+  },
+  "roads": [
+    {
+      "id": "wg31b-alder-street",
+      "source": "developer_site_plan",
+      "plan": "barratt_31_1b",
+      "cls": "residential",
+      "status": "in_build",
+      "name": "Alder Street",
+      "px": [
+        [
+          2455,
+          345
+        ],
+        [
+          2335,
+          415
+        ],
+        [
+          2280,
+          468
+        ],
+        [
+          2195,
+          600
+        ],
+        [
+          2128,
+          805
+        ],
+        [
+          2042,
+          1060
+        ],
+        [
+          1985,
+          1212
+        ],
+        [
+          1932,
+          1345
+        ]
+      ]
+    },
+    {
+      "id": "wg31b-hazel-road",
+      "source": "developer_site_plan",
+      "plan": "barratt_31_1b",
+      "cls": "residential",
+      "status": "in_build",
+      "name": "Hazel Road",
+      "px": [
+        [
+          1040,
+          625
+        ],
+        [
+          1085,
+          700
+        ],
+        [
+          1142,
+          795
+        ],
+        [
+          1205,
+          895
+        ],
+        [
+          1265,
+          955
+        ],
+        [
+          1355,
+          1005
+        ],
+        [
+          1495,
+          1052
+        ],
+        [
+          1670,
+          1110
+        ],
+        [
+          1845,
+          1168
+        ],
+        [
+          1985,
+          1212
+        ]
+      ]
+    },
+    {
+      "id": "wg31b-larch-drive",
+      "source": "developer_site_plan",
+      "plan": "barratt_31_1b",
+      "cls": "residential",
+      "status": "in_build",
+      "name": "Larch Drive",
+      "px": [
+        [
+          1445,
+          395
+        ],
+        [
+          1508,
+          495
+        ],
+        [
+          1568,
+          580
+        ],
+        [
+          1655,
+          628
+        ],
+        [
+          1795,
+          682
+        ],
+        [
+          1945,
+          738
+        ],
+        [
+          2128,
+          805
+        ]
+      ]
+    },
+    {
+      "id": "wg31b-court-302-305",
+      "source": "developer_site_plan",
+      "plan": "barratt_31_1b",
+      "cls": "service",
+      "status": "in_build",
+      "px": [
+        [
+          1520,
+          478
+        ],
+        [
+          1578,
+          398
+        ],
+        [
+          1645,
+          342
+        ],
+        [
+          1738,
+          316
+        ],
+        [
+          1832,
+          362
+        ],
+        [
+          1932,
+          415
+        ]
+      ]
+    },
+    {
+      "id": "wg31b-court-404-409",
+      "source": "developer_site_plan",
+      "plan": "barratt_31_1b",
+      "cls": "service",
+      "status": "in_build",
+      "px": [
+        [
+          1280,
+          485
+        ],
+        [
+          1345,
+          575
+        ],
+        [
+          1270,
+          625
+        ],
+        [
+          1165,
+          680
+        ]
+      ]
+    },
+    {
+      "id": "wg31b-parking-460-464",
+      "source": "developer_site_plan",
+      "plan": "barratt_31_1b",
+      "cls": "service",
+      "status": "in_build",
+      "px": [
+        [
+          860,
+          755
+        ],
+        [
+          915,
+          845
+        ],
+        [
+          980,
+          815
+        ]
+      ]
+    },
+    {
+      "id": "wg31b-parking-385-390",
+      "source": "developer_site_plan",
+      "plan": "barratt_31_1b",
+      "cls": "service",
+      "status": "in_build",
+      "px": [
+        [
+          1790,
+          765
+        ],
+        [
+          1845,
+          825
+        ],
+        [
+          1910,
+          875
+        ]
+      ]
+    },
+    {
+      "id": "wg31b-parking-467-473",
+      "source": "developer_site_plan",
+      "plan": "barratt_31_1b",
+      "cls": "service",
+      "status": "in_build",
+      "px": [
+        [
+          1540,
+          1098
+        ],
+        [
+          1518,
+          1148
+        ]
+      ]
+    },
+    {
+      "id": "wg31b-path-alder-west",
+      "source": "developer_site_plan",
+      "plan": "barratt_31_1b",
+      "cls": "path",
+      "status": "in_build",
+      "px": [
+        [
+          1765,
+          290
+        ],
+        [
+          1865,
+          310
+        ],
+        [
+          2025,
+          355
+        ],
+        [
+          2195,
+          425
+        ]
+      ]
+    },
+    {
+      "id": "wg32b-alder-street",
+      "source": "developer_site_plan",
+      "plan": "barratt_31_2b",
+      "cls": "residential",
+      "status": "in_build",
+      "name": "Alder Street",
+      "px": [
+        [
+          1673.3,
+          525.7
+        ],
+        [
+          1605,
+          610
+        ],
+        [
+          1540,
+          695
+        ],
+        [
+          1505,
+          770
+        ],
+        [
+          1492,
+          875
+        ],
+        [
+          1525,
+          985
+        ],
+        [
+          1572,
+          1125
+        ],
+        [
+          1618,
+          1275
+        ],
+        [
+          1645,
+          1335
+        ]
+      ]
+    },
+    {
+      "id": "wg32b-north-cross-street",
+      "source": "developer_site_plan",
+      "plan": "barratt_31_2b",
+      "cls": "residential",
+      "status": "in_build",
+      "px": [
+        [
+          1605,
+          610
+        ],
+        [
+          1485,
+          645
+        ],
+        [
+          1375,
+          675
+        ],
+        [
+          1230,
+          635
+        ],
+        [
+          1075,
+          588
+        ],
+        [
+          925,
+          540
+        ],
+        [
+          770,
+          490
+        ],
+        [
+          655,
+          445
+        ],
+        [
+          565,
+          452
+        ],
+        [
+          472,
+          512
+        ],
+        [
+          355,
+          595
+        ],
+        [
+          208,
+          632
+        ]
+      ]
+    },
+    {
+      "id": "wg32b-west-perimeter",
+      "source": "developer_site_plan",
+      "plan": "barratt_31_2b",
+      "cls": "residential",
+      "status": "in_build",
+      "px": [
+        [
+          118,
+          520
+        ],
+        [
+          182,
+          642
+        ],
+        [
+          225,
+          755
+        ],
+        [
+          250,
+          912
+        ],
+        [
+          278,
+          1085
+        ],
+        [
+          310,
+          1245
+        ],
+        [
+          342,
+          1418
+        ],
+        [
+          358,
+          1540
+        ],
+        [
+          392,
+          1650
+        ]
+      ]
+    },
+    {
+      "id": "wg32b-south-loop",
+      "source": "developer_site_plan",
+      "plan": "barratt_31_2b",
+      "cls": "residential",
+      "status": "in_build",
+      "px": [
+        [
+          342,
+          1425
+        ],
+        [
+          478,
+          1470
+        ],
+        [
+          655,
+          1502
+        ],
+        [
+          845,
+          1512
+        ],
+        [
+          1038,
+          1498
+        ],
+        [
+          1225,
+          1462
+        ],
+        [
+          1392,
+          1418
+        ],
+        [
+          1530,
+          1368
+        ],
+        [
+          1645,
+          1335
+        ],
+        [
+          1782,
+          1248
+        ],
+        [
+          1922,
+          1165
+        ],
+        [
+          2055,
+          1085
+        ],
+        [
+          2180,
+          1042
+        ]
+      ]
+    },
+    {
+      "id": "wg32b-east-park-road",
+      "source": "developer_site_plan",
+      "plan": "barratt_31_2b",
+      "cls": "residential",
+      "status": "in_build",
+      "px": [
+        [
+          1673.3,
+          525.7
+        ],
+        [
+          1735,
+          535
+        ],
+        [
+          1815,
+          558
+        ],
+        [
+          1942,
+          622
+        ],
+        [
+          2048,
+          720
+        ],
+        [
+          2112,
+          835
+        ],
+        [
+          2132,
+          952
+        ],
+        [
+          2105,
+          1035
+        ],
+        [
+          2055,
+          1085
+        ]
+      ]
+    },
+    {
+      "id": "wg32b-middle-cross",
+      "source": "developer_site_plan",
+      "plan": "barratt_31_2b",
+      "cls": "residential",
+      "status": "in_build",
+      "px": [
+        [
+          1505,
+          770
+        ],
+        [
+          1395,
+          765
+        ],
+        [
+          1235,
+          725
+        ],
+        [
+          1075,
+          675
+        ],
+        [
+          915,
+          625
+        ],
+        [
+          765,
+          580
+        ],
+        [
+          630,
+          560
+        ],
+        [
+          540,
+          625
+        ],
+        [
+          500,
+          718
+        ],
+        [
+          482,
+          835
+        ],
+        [
+          465,
+          985
+        ],
+        [
+          452,
+          1135
+        ],
+        [
+          482,
+          1280
+        ],
+        [
+          538,
+          1372
+        ],
+        [
+          655,
+          1455
+        ]
+      ]
+    },
+    {
+      "id": "wg32b-lower-spine",
+      "source": "developer_site_plan",
+      "plan": "barratt_31_2b",
+      "cls": "residential",
+      "status": "in_build",
+      "px": [
+        [
+          1492,
+          875
+        ],
+        [
+          1365,
+          892
+        ],
+        [
+          1225,
+          855
+        ],
+        [
+          1085,
+          815
+        ],
+        [
+          945,
+          772
+        ],
+        [
+          805,
+          730
+        ],
+        [
+          672,
+          702
+        ],
+        [
+          582,
+          725
+        ],
+        [
+          518,
+          812
+        ]
+      ]
+    },
+    {
+      "id": "wg32b-mews-loop-west",
+      "source": "developer_site_plan",
+      "plan": "barratt_31_2b",
+      "cls": "residential",
+      "status": "in_build",
+      "px": [
+        [
+          548,
+          902
+        ],
+        [
+          675,
+          940
+        ],
+        [
+          805,
+          978
+        ],
+        [
+          755,
+          1102
+        ],
+        [
+          698,
+          1255
+        ],
+        [
+          668,
+          1408
+        ]
+      ]
+    },
+    {
+      "id": "wg32b-mews-loop-east",
+      "source": "developer_site_plan",
+      "plan": "barratt_31_2b",
+      "cls": "residential",
+      "status": "in_build",
+      "px": [
+        [
+          805,
+          978
+        ],
+        [
+          955,
+          1015
+        ],
+        [
+          1115,
+          1055
+        ],
+        [
+          1225,
+          1092
+        ],
+        [
+          1295,
+          1162
+        ],
+        [
+          1355,
+          1270
+        ],
+        [
+          1385,
+          1385
+        ]
+      ]
+    },
+    {
+      "id": "wg32b-park-south-spur",
+      "source": "developer_site_plan",
+      "plan": "barratt_31_2b",
+      "cls": "residential",
+      "status": "in_build",
+      "px": [
+        [
+          1285,
+          1145
+        ],
+        [
+          1405,
+          1102
+        ],
+        [
+          1505,
+          1045
+        ]
+      ]
+    },
+    {
+      "id": "wg32b-court-588-619",
+      "source": "developer_site_plan",
+      "plan": "barratt_31_2b",
+      "cls": "service",
+      "status": "in_build",
+      "px": [
+        [
+          685,
+          1245
+        ],
+        [
+          820,
+          1255
+        ],
+        [
+          965,
+          1265
+        ],
+        [
+          1120,
+          1250
+        ],
+        [
+          1215,
+          1215
+        ]
+      ]
+    },
+    {
+      "id": "wg32b-court-603-611",
+      "source": "developer_site_plan",
+      "plan": "barratt_31_2b",
+      "cls": "service",
+      "status": "in_build",
+      "px": [
+        [
+          785,
+          1080
+        ],
+        [
+          905,
+          1115
+        ],
+        [
+          1035,
+          1152
+        ],
+        [
+          1145,
+          1175
+        ]
+      ]
+    },
+    {
+      "id": "wg32b-park-east-parking",
+      "source": "developer_site_plan",
+      "plan": "barratt_31_2b",
+      "cls": "service",
+      "status": "in_build",
+      "px": [
+        [
+          2095,
+          925
+        ],
+        [
+          2205,
+          912
+        ],
+        [
+          2295,
+          895
+        ]
+      ]
+    },
+    {
+      "id": "wg32b-court-south-25-37",
+      "source": "developer_site_plan",
+      "plan": "barratt_31_2b",
+      "cls": "service",
+      "status": "in_build",
+      "px": [
+        [
+          1035,
+          1435
+        ],
+        [
+          1072,
+          1595
+        ],
+        [
+          1155,
+          1655
+        ]
+      ]
+    },
+    {
+      "id": "wg32b-pos-path-main",
+      "source": "developer_site_plan",
+      "plan": "barratt_31_2b",
+      "cls": "path",
+      "status": "in_build",
+      "px": [
+        [
+          1555,
+          598
+        ],
+        [
+          1635,
+          650
+        ],
+        [
+          1685,
+          765
+        ],
+        [
+          1695,
+          895
+        ],
+        [
+          1680,
+          1020
+        ],
+        [
+          1655,
+          1135
+        ],
+        [
+          1625,
+          1235
+        ]
+      ]
+    },
+    {
+      "id": "wg32b-pos-path-loop",
+      "source": "developer_site_plan",
+      "plan": "barratt_31_2b",
+      "cls": "path",
+      "status": "in_build",
+      "px": [
+        [
+          1635,
+          650
+        ],
+        [
+          1765,
+          668
+        ],
+        [
+          1885,
+          725
+        ],
+        [
+          1955,
+          825
+        ],
+        [
+          1945,
+          935
+        ],
+        [
+          1885,
+          1025
+        ],
+        [
+          1775,
+          1085
+        ],
+        [
+          1655,
+          1135
+        ]
+      ]
+    },
+    {
+      "id": "wg32b-pos-path-west-cut",
+      "source": "developer_site_plan",
+      "plan": "barratt_31_2b",
+      "cls": "path",
+      "status": "in_build",
+      "px": [
+        [
+          1495,
+          825
+        ],
+        [
+          1615,
+          845
+        ],
+        [
+          1685,
+          860
+        ]
+      ]
+    },
+    {
+      "id": "mp25-v3-west-spine",
+      "source": "masterplan_2025",
+      "plan": "masterplan_2025",
+      "cls": "tertiary",
+      "status": "in_build",
+      "px": [
+        [
+          608,
+          728
+        ],
+        [
+          596,
+          800
+        ],
+        [
+          588,
+          882
+        ],
+        [
+          608,
+          955
+        ],
+        [
+          648,
+          1018
+        ],
+        [
+          712,
+          1068
+        ],
+        [
+          748,
+          1102
+        ]
+      ]
+    },
+    {
+      "id": "mp25-v3-west-outer-loop",
+      "source": "masterplan_2025",
+      "plan": "masterplan_2025",
+      "cls": "residential",
+      "status": "in_build",
+      "px": [
+        [
+          608,
+          795
+        ],
+        [
+          662,
+          818
+        ],
+        [
+          712,
+          838
+        ],
+        [
+          722,
+          912
+        ],
+        [
+          735,
+          995
+        ],
+        [
+          755,
+          1062
+        ],
+        [
+          748,
+          1102
+        ]
+      ]
+    },
+    {
+      "id": "mp25-v3-west-inner-1",
+      "source": "masterplan_2025",
+      "plan": "masterplan_2025",
+      "cls": "residential",
+      "status": "in_build",
+      "px": [
+        [
+          596,
+          835
+        ],
+        [
+          645,
+          848
+        ],
+        [
+          678,
+          895
+        ],
+        [
+          692,
+          962
+        ],
+        [
+          712,
+          1022
+        ],
+        [
+          742,
+          1058
+        ]
+      ]
+    },
+    {
+      "id": "mp25-v3-west-inner-2",
+      "source": "masterplan_2025",
+      "plan": "masterplan_2025",
+      "cls": "residential",
+      "status": "in_build",
+      "px": [
+        [
+          590,
+          885
+        ],
+        [
+          635,
+          898
+        ],
+        [
+          662,
+          945
+        ],
+        [
+          685,
+          995
+        ]
+      ]
+    },
+    {
+      "id": "mp25-v3-west-inner-3",
+      "source": "masterplan_2025",
+      "plan": "masterplan_2025",
+      "cls": "residential",
+      "status": "in_build",
+      "px": [
+        [
+          612,
+          948
+        ],
+        [
+          658,
+          962
+        ],
+        [
+          692,
+          995
+        ],
+        [
+          728,
+          1018
+        ]
+      ]
+    },
+    {
+      "id": "mp25-v3-west-cross-n",
+      "source": "masterplan_2025",
+      "plan": "masterplan_2025",
+      "cls": "residential",
+      "status": "in_build",
+      "px": [
+        [
+          652,
+          816
+        ],
+        [
+          645,
+          868
+        ],
+        [
+          635,
+          915
+        ]
+      ]
+    },
+    {
+      "id": "mp25-v3-north-east-link",
+      "source": "masterplan_2025",
+      "plan": "masterplan_2025",
+      "cls": "residential",
+      "status": "in_build",
+      "px": [
+        [
+          755,
+          515
+        ],
+        [
+          798,
+          525
+        ],
+        [
+          842,
+          545
+        ],
+        [
+          862,
+          608
+        ],
+        [
+          872,
+          672
+        ],
+        [
+          878,
+          738
+        ]
+      ]
+    },
+    {
+      "id": "mp25-v3-north-mid-cross",
+      "source": "masterplan_2025",
+      "plan": "masterplan_2025",
+      "cls": "residential",
+      "status": "in_build",
+      "px": [
+        [
+          792,
+          588
+        ],
+        [
+          835,
+          595
+        ],
+        [
+          862,
+          608
+        ]
+      ]
+    },
+    {
+      "id": "mp25-v3-north-low-cross",
+      "source": "masterplan_2025",
+      "plan": "masterplan_2025",
+      "cls": "residential",
+      "status": "in_build",
+      "px": [
+        [
+          780,
+          648
+        ],
+        [
+          828,
+          655
+        ],
+        [
+          870,
+          668
+        ]
+      ]
+    },
+    {
+      "id": "mp25-v3-north-south-spur",
+      "source": "masterplan_2025",
+      "plan": "masterplan_2025",
+      "cls": "residential",
+      "status": "in_build",
+      "px": [
+        [
+          822,
+          535
+        ],
+        [
+          818,
+          608
+        ],
+        [
+          814,
+          678
+        ],
+        [
+          802,
+          725
+        ]
+      ]
+    },
+    {
+      "id": "mp25-v3-south-west-dwh",
+      "source": "masterplan_2025",
+      "plan": "masterplan_2025",
+      "cls": "residential",
+      "status": "in_build",
+      "px": [
+        [
+          748,
+          1102
+        ],
+        [
+          778,
+          1152
+        ],
+        [
+          792,
+          1208
+        ],
+        [
+          842,
+          1235
+        ],
+        [
+          905,
+          1238
+        ],
+        [
+          978,
+          1232
+        ],
+        [
+          1038,
+          1205
+        ],
+        [
+          1072,
+          1162
+        ]
+      ]
+    },
+    {
+      "id": "mp25-tc-boulevard",
+      "source": "masterplan_2025",
+      "plan": "masterplan_2025",
+      "cls": "planned_primary",
+      "status": "planned",
+      "name": "Town Centre Boulevard (Proposed)",
+      "px": [
+        [
+          748,
+          786
+        ],
+        [
+          735,
+          832
+        ],
+        [
+          795,
+          858
+        ],
+        [
+          865,
+          882
+        ],
+        [
+          902,
+          852
+        ],
+        [
+          928,
+          818
+        ],
+        [
+          952,
+          845
+        ]
+      ]
+    },
+    {
+      "id": "mp25-tc-loop-south",
+      "source": "masterplan_2025",
+      "plan": "masterplan_2025",
+      "cls": "planned_primary",
+      "status": "planned",
+      "px": [
+        [
+          735,
+          832
+        ],
+        [
+          712,
+          875
+        ],
+        [
+          718,
+          912
+        ],
+        [
+          785,
+          938
+        ],
+        [
+          868,
+          962
+        ],
+        [
+          932,
+          922
+        ],
+        [
+          945,
+          875
+        ],
+        [
+          928,
+          818
+        ]
+      ]
+    },
+    {
+      "id": "mp25-tc-park-link",
+      "source": "masterplan_2025",
+      "plan": "masterplan_2025",
+      "cls": "planned_primary",
+      "status": "planned",
+      "px": [
+        [
+          932,
+          922
+        ],
+        [
+          972,
+          968
+        ],
+        [
+          1018,
+          978
+        ]
+      ]
+    },
+    {
+      "id": "mp25-unalloc-spine-1",
+      "source": "masterplan_2025",
+      "plan": "masterplan_2025",
+      "cls": "planned_residential",
+      "status": "planned",
+      "px": [
+        [
+          718,
+          912
+        ],
+        [
+          748,
+          965
+        ],
+        [
+          788,
+          1025
+        ],
+        [
+          848,
+          1018
+        ],
+        [
+          912,
+          988
+        ],
+        [
+          972,
+          968
+        ]
+      ]
+    },
+    {
+      "id": "mp25-unalloc-spine-2",
+      "source": "masterplan_2025",
+      "plan": "masterplan_2025",
+      "cls": "planned_residential",
+      "status": "planned",
+      "px": [
+        [
+          788,
+          1025
+        ],
+        [
+          768,
+          1075
+        ],
+        [
+          748,
+          1102
+        ]
+      ]
+    },
+    {
+      "id": "mp25-unalloc-cross-1",
+      "source": "masterplan_2025",
+      "plan": "masterplan_2025",
+      "cls": "planned_residential",
+      "status": "planned",
+      "px": [
+        [
+          752,
+          955
+        ],
+        [
+          828,
+          928
+        ],
+        [
+          898,
+          902
+        ]
+      ]
+    },
+    {
+      "id": "mp25-unalloc-cross-2",
+      "source": "masterplan_2025",
+      "plan": "masterplan_2025",
+      "cls": "planned_residential",
+      "status": "planned",
+      "px": [
+        [
+          815,
+          932
+        ],
+        [
+          840,
+          976
+        ],
+        [
+          858,
+          1012
+        ]
+      ]
+    },
+    {
+      "id": "mp25-unalloc-east-arc",
+      "source": "masterplan_2025",
+      "plan": "masterplan_2025",
+      "cls": "planned_residential",
+      "status": "planned",
+      "px": [
+        [
+          868,
+          962
+        ],
+        [
+          892,
+          982
+        ],
+        [
+          912,
+          995
+        ]
+      ]
+    },
+    {
+      "id": "mp25-station-approach",
+      "source": "masterplan_2025",
+      "plan": "masterplan_2025",
+      "cls": "planned_primary",
+      "status": "planned",
+      "name": "Station Approach (Planned 2030)",
+      "px": [
+        [
+          548,
+          693
+        ],
+        [
+          492,
+          682
+        ],
+        [
+          448,
+          672
+        ],
+        [
+          435,
+          718
+        ],
+        [
+          432,
+          765
+        ],
+        [
+          472,
+          782
+        ],
+        [
+          518,
+          762
+        ],
+        [
+          548,
+          693
+        ]
+      ]
+    },
+    {
+      "id": "mp25-v4-brook-meadows-spine",
+      "source": "masterplan_2025",
+      "plan": "masterplan_2025",
+      "cls": "residential",
+      "status": "in_build",
+      "px": [
+        [
+          432,
+          785
+        ],
+        [
+          422,
+          845
+        ],
+        [
+          412,
+          912
+        ],
+        [
+          418,
+          968
+        ],
+        [
+          445,
+          1002
+        ],
+        [
+          488,
+          1012
+        ]
+      ]
+    },
+    {
+      "id": "mp25-v4-brook-meadows-loop",
+      "source": "masterplan_2025",
+      "plan": "masterplan_2025",
+      "cls": "residential",
+      "status": "in_build",
+      "px": [
+        [
+          422,
+          845
+        ],
+        [
+          468,
+          855
+        ],
+        [
+          475,
+          918
+        ],
+        [
+          468,
+          975
+        ],
+        [
+          445,
+          1002
+        ]
+      ]
+    },
+    {
+      "id": "mp25-v4-brook-meadows-cross",
+      "source": "masterplan_2025",
+      "plan": "masterplan_2025",
+      "cls": "residential",
+      "status": "in_build",
+      "px": [
+        [
+          412,
+          912
+        ],
+        [
+          452,
+          922
+        ],
+        [
+          475,
+          918
+        ]
+      ]
+    },
+    {
+      "id": "mp25-v2-east-park-parcel",
+      "source": "masterplan_2025",
+      "plan": "masterplan_2025",
+      "cls": "residential",
+      "status": "in_build",
+      "px": [
+        [
+          1088,
+          845
+        ],
+        [
+          1108,
+          895
+        ],
+        [
+          1128,
+          938
+        ],
+        [
+          1155,
+          955
+        ]
+      ]
+    },
+    {
+      "id": "mp25-v2-south-spine",
+      "source": "masterplan_2025",
+      "plan": "masterplan_2025",
+      "cls": "tertiary",
+      "status": "planned",
+      "px": [
+        [
+          1015,
+          1015
+        ],
+        [
+          1072,
+          995
+        ],
+        [
+          1120,
+          978
+        ],
+        [
+          1165,
+          965
+        ]
+      ]
+    }
+  ],
+  "greens": [
+    {
+      "id": "wg32b-play-area-pos",
+      "source": "developer_site_plan",
+      "plan": "barratt_31_2b",
+      "kind": "park",
+      "name": "Parcel 3.1 Play Area & Public Open Space",
+      "px": [
+        [
+          1625,
+          595
+        ],
+        [
+          1725,
+          585
+        ],
+        [
+          1835,
+          618
+        ],
+        [
+          1935,
+          682
+        ],
+        [
+          2015,
+          775
+        ],
+        [
+          2052,
+          882
+        ],
+        [
+          2045,
+          992
+        ],
+        [
+          1985,
+          1075
+        ],
+        [
+          1885,
+          1142
+        ],
+        [
+          1775,
+          1205
+        ],
+        [
+          1668,
+          1248
+        ],
+        [
+          1595,
+          1068
+        ],
+        [
+          1558,
+          918
+        ],
+        [
+          1585,
+          745
+        ]
+      ]
+    }
+  ]
+}

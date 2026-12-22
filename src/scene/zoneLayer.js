@@ -83,11 +83,11 @@ export function buildZoneLayer(zonesGeoJson) {
       opacity: baseOpacity,
       depthWrite: false,
       polygonOffset: true,
-      polygonOffsetFactor: -4,
-      polygonOffsetUnits: -4,
+      polygonOffsetFactor: -1,
+      polygonOffsetUnits: -1,
     });
     const fill = new THREE.Mesh(fillGeo, fillMat);
-    fill.position.y = isProposed ? 0.38 : 0.25;
+    fill.position.y = isProposed ? 0.12 : 0.10;
     fill.userData = { zoneFeature: feature, zoneId: props.id };
     if (!isLA && cat !== 'open_space') {
       pickables.push(fill);

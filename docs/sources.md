@@ -13,7 +13,7 @@ Planning permission, physical construction, and marketing sales availability are
 ### 1. OpenStreetMap (Base Geography & Building Footprints)
 - **Attribution:** © OpenStreetMap contributors, licensed under the [Open Database License (ODbL)](https://www.openstreetmap.org/copyright/en).
 - **Extract:** Two adjacent API v0.6 tiles covering `52.075–52.099°N, 0.490–0.454°W`, retrieved `2026-12-22`.
-- **Contents:** 4,406 buildings (115 upgraded 1:1 into interactive Willow Grove plots), 1,318 road/path segments, 14 water bodies, Midland Main Line railway corridor, and 103 green/woodland/pitch polygons.
+- **Contents:** 4,406 buildings (115 upgraded 1:1 into interactive Willow Grove plots), 1,317 retained road/path segments (rough construction way `1388880379` superseded by Barratt Parcel 3.1 site-plan carriageways), 14 water bodies, Midland Main Line railway corridor, and 103 green/woodland/pitch polygons.
 - **Caveats:** Newer estate phases (especially Parcel 3.1 south of Hazel Road) are incomplete or tagged `building=construction`. Building heights are inferred from `height` / `building:levels` where present, or architectural defaults otherwise.
 
 ### 2. Wixams Residents Interactive Map (Village & Proposed Zone Boundaries)
@@ -27,7 +27,16 @@ Planning permission, physical construction, and marketing sales availability are
 - **Privacy:** Only public developer listing fields (plot number, house type, bedroom count, public marketing status, listing URL) are included. No private reservation, buyer, or conveyance records are stored or published.
 - **R8/R9 Planning Reference:** Drawing `WIXRP-MCB-ZZ-ZZ-DR-A-0233` (2021 revised planning layout, see `wixams_source_manifest_2026-12-22.json`).
 
-### 4. Curated 71-Source Research Inventory
+### 4. Developer Site-Plan & 2025 Illustrative Masterplan Roads
+- **Sources:** Barratt Homes Willow Grove Parcel 3.1 (`1B` & `2B`) site plans and the [Wixams 2025 Illustrative Masterplan](https://www.wixams.town/wp-content/uploads/2026/06/Wixams-2025-Illustrative-Masterplan.jpeg) (Stantec / Urban&Civic), digitized in [`scripts/masterplan_roads.json`](../scripts/masterplan_roads.json) (`2026-12-22`).
+- **Contents:** 26 `developer_site_plan` road/path polylines (Hazel Road, Larch Drive, Alder Street, Parcel 3.1 2B streets, courts, and footpaths) + 1 Parcel 3.1 Play Area & Public Open Space polygon, and 25 `masterplan_2025` road polylines covering Village 3 (Cromwell Place), Town Centre (proposed), Station Quarter (planned 2030), Village 4 (Brook Meadows), and Village 2 eastern/southern edges.
+- **Pixel-to-scene alignment (2D similarity):**
+  - `barratt_31_1b`: 6 OSM building footprints + Rowan Road SW bend — **RMSE 2.78 m** (`scale=0.14972 m/px`, `rot=-6.99°`).
+  - `barratt_31_2b`: 10 Barratt Parcel 3.1 (2B) plot GCPs — **RMSE 4.77 m** (`scale=0.12072 m/px`, `rot=-10.66°`), with Alder Street tied cleanly to Parcel 3.1 (1B) at `(-119.9, 347.6)`.
+  - `masterplan_2025`: 5 exact OSM roundabout centroids (`A6 N`, `A6/Southern Cross`, `Lakeview S`, `Primrose/Green`, `Emp/Bedford`) — **RMSE 14.75 m** (`scale=1.64724 m/px`, `rot=0.99°`).
+- **Supersession & separation:** Rough OSM `highway=construction` way `1388880379` is suppressed in favour of the exact Barratt Parcel 3.1 carriageways. `masterplan_2025` unallocated-parcel roads are clipped outside Parcel 3.1 so developer plans always take precedence there. Unbuilt Town Centre, Station Quarter, and unallocated-parcel roads are tagged `status: "planned"` (`planned_primary` / `planned_residential`) and rendered distinctly with dashed centrelines.
+
+### 5. Curated 71-Source Research Inventory
 See [`wixams_source_manifest_2026-12-22.json`](../wixams_source_manifest_2026-12-22.json) and [`README_Wixams_Sources.md`](../README_Wixams_Sources.md) for the complete 71-source bibliography across all Wixams villages, Town Centre (`26/00991/REM`), Station Quarter (Network Rail Dec 2026 update, planned 2030 opening), and wider proposals.
 
 ---

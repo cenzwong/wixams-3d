@@ -65,7 +65,7 @@ export function mountAppUI({
     selectedPlotId: null,
     selectedZoneId: null,
     filters: { planning: 'all', construction: 'all', sales: 'all', houseType: 'all', parcel: 'all' },
-    layers: { boundaries: true, proposed: true, authority: false, labels: true },
+    layers: { boundaries: true, proposed: true, authority: false, labels: true, masterplanRoads: true },
     sunHour: engine.getSunHour(),
   };
 
@@ -178,6 +178,7 @@ export function mountAppUI({
       <div class="toggle-list">
         <label><input type="checkbox" id="lyr-boundaries" checked /> Village boundaries</label>
         <label><input type="checkbox" id="lyr-proposed" checked /> Proposed / unbuilt zones</label>
+        <label><input type="checkbox" id="lyr-masterplan-roads" checked /> Masterplan &amp; developer roads</label>
         <label><input type="checkbox" id="lyr-authority" /> Council boundary (Bedford / CBC)</label>
         <label><input type="checkbox" id="lyr-labels" checked /> Map labels</label>
       </div>
@@ -431,10 +432,12 @@ export function mountAppUI({
       proposed: state.layers.proposed,
       authority: state.layers.authority,
     });
+    townLayer.setMasterplanRoadsVisible(state.layers.masterplanRoads);
     labels.setVisible(state.layers.labels);
   }
   sidebar.querySelector('#lyr-boundaries').onchange = (e) => { state.layers.boundaries = e.target.checked; updateLayers(); };
   sidebar.querySelector('#lyr-proposed').onchange = (e) => { state.layers.proposed = e.target.checked; updateLayers(); };
+  sidebar.querySelector('#lyr-masterplan-roads').onchange = (e) => { state.layers.masterplanRoads = e.target.checked; updateLayers(); };
   sidebar.querySelector('#lyr-authority').onchange = (e) => { state.layers.authority = e.target.checked; updateLayers(); };
   sidebar.querySelector('#lyr-labels').onchange = (e) => { state.layers.labels = e.target.checked; updateLayers(); };
 

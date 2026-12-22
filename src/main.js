@@ -49,6 +49,7 @@ async function boot() {
         if (!uiRef || !payload) return;
         if (payload.type === 'plot') uiRef.selectPlot(payload.plot, { fly: true, close: true });
         else if (payload.type === 'zone') uiRef.selectZone(payload.feature, { fly: true });
+        else if (payload.type === 'street') cameraRig.flyTo({ target: [payload.x, 0, payload.z], offset: [55, 110, 120] });
       },
     });
     labels.populate({ zones: data.zones, plots: data.plots?.plots || [], context: data.context });

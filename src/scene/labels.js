@@ -81,8 +81,12 @@ export function createLabelsOverlay(container, { onSelect } = {}) {
       });
     }
 
-    // 3. Key Willow Grove street labels (shown when zoomed in)
+    // 3. Key town & Willow Grove street labels (shown when zoomed in)
     const wantStreets = new Set([
+      'Alder Street',
+      'Hazel Road',
+      'Larch Drive',
+      'Four Acre Drive',
       'Rowan Road',
       'Primrose Drive',
       'Bellflower Road',
@@ -91,6 +95,9 @@ export function createLabelsOverlay(container, { onSelect } = {}) {
       'Magnolia Way',
       'Orchid Way',
       'Southern Cross',
+      'Bedford Road',
+      'Green Lane',
+      'Brooklands Avenue',
     ]);
     const streetBuckets = new Map();
     for (const rd of context?.roads || []) {

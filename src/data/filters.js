@@ -58,6 +58,8 @@ export function getLegendForMode(mode) {
       { label: 'Willow Grove Interactive Plots', color: '#b97b5f' },
       { label: 'Plot 476 · Norbury', color: '#23493f' },
       { label: 'OSM Construction Footprint', color: '#d89b49' },
+      { label: 'Built & Estate Roads (OSM / Developer Plan)', color: '#646c74' },
+      { label: 'Proposed Masterplan Roads (2025)', color: '#9c8c74', dashed: true },
       { label: 'Proposed / Unbuilt Zone', color: '#c4832b', dashed: true },
     ];
   }
