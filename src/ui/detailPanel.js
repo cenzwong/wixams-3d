@@ -3,6 +3,7 @@ import {
   CONSTRUCTION_STYLES,
   SALES_STYLES,
   ACCURACY_STYLES,
+  CONFIDENCE_STYLES,
 } from '../data/filters.js';
 import { formatCoords } from '../data/projection.js';
 
@@ -12,6 +13,28 @@ function esc(s) {
     .replaceAll('<', '&lt;')
     .replaceAll('>', '&gt;')
     .replaceAll('"', '&quot;');
+}
+
+function compassDir(dx, dz) {
+  // +X = East, -Z = North
+  const deg = (Math.atan2(dx, -dz) * 180) / Math.PI;
+  const dirs = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'];
+  return dirs[Math.round(((deg + 360) % 360) / 45) % 8];
+}
+
+function distToPolyline(px, pz, pts) {
+  let best = Infinity;
+  for (let i = 0; i < pts.length - 1; i++) {
+    const [x0, z0] = pts[i];
+    const [x1, z1] = pts[i + 1];
+    const dx = x1 - x0;
+    const dz = z1 - z0;
+    const len2 = dx * dx + dz * dz;
+    const t = len2 > 1e-4 ? Math.max(0, Math.min(1, ((px - x0) * dx + (pz - z0) * dz) / len2)) : 0;
+    const d = Math.hypot(px - (x0 + t * dx), pz - (z0 + t * dz));
+    if (d < best) best = d;
+  }
+  return best;
 }
 
 function statusCard(title, styleObj, observedAt, note, warning = false) {
@@ -32,27 +55,123 @@ function statusCard(title, styleObj, observedAt, note, warning = false) {
 }
 
 /**
- * Right-hand inspector panel for either an individual plot or a village/zone.
+ * Right-hand buyer-centred inspector panel for either an individual plot
+ * (including Future Surroundings: neighbours, streets, parks & proposed land)
+ * or a village / planning zone.
  */
-export function createDetailPanel(container, { onClose, onFocusPlot, onOpenNorbury, sourcesIndex }) {
+export function createDetailPanel(container, {
+  onClose,
+  onFocusPlot,
+  onSelectPlot,
+  onOpenNorbury,
+  sourcesIndex,
+  allPlots = [],
+  context = null,
+  zones = null,
+  inventoryIndex = new Map(),
+}) {
   const panel = document.createElement('aside');
   panel.className = 'detail-panel';
   panel.hidden = true;
   panel.setAttribute('aria-label', 'Selection details');
   container.appendChild(panel);
 
+  function computeSurroundings(plot) {
+    // 1. Nearest neighbouring plots within 60 m
+    const neighbours = allPlots
+      .filter((p) => p.id !== plot.id)
+      .map((p) => {
+        const dx = p.x - plot.x;
+        const dz = p.z - plot.z;
+        const d = Math.hypot(dx, dz);
+        return { plot: p, dist: d, dir: compassDir(dx, dz) };
+      })
+      .filter((item) => item.dist <= 60)
+      .sort((a, b) => a.dist - b.dist)
+      .slice(0, 4);
+
+    // 2. Nearest named streets within 90 m
+    const streetBest = new Map();
+    for (const rd of context?.roads || []) {
+      if (!rd.name || !rd.pts?.length || rd.cls === 'path') continue;
+      const d = distToPolyline(plot.x, plot.z, rd.pts);
+      if (d <= 90 && (!streetBest.has(rd.name) || d < streetBest.get(rd.name))) {
+        streetBest.set(rd.name, d);
+      }
+    }
+    const streets = Array.from(streetBest.entries())
+      .map(([name, dist]) => ({ name, dist }))
+      .sort((a, b) => a.dist - b.dist)
+      .slice(0, 3);
+
+    // 3. Nearby open spaces & proposed zones
+    const nearbyZones = [];
+    for (const f of zones?.features || []) {
+      const pr = f.properties;
+      if (pr.category === 'local_authority' || pr.category === 'village') continue;
+      const [zx, zz] = pr.centroidXZ || [0, 0];
+      const d = Math.hypot(zx - plot.x, zz - plot.z);
+      const maxD = pr.isProposed ? 900 : 520;
+      if (d <= maxD) {
+        nearbyZones.push({
+          name: pr.name,
+          isProposed: Boolean(pr.isProposed),
+          category: pr.category,
+          dist: d,
+          dir: compassDir(zx - plot.x, zz - plot.z),
+        });
+      }
+    }
+    nearbyZones.sort((a, b) => a.dist - b.dist);
+
+    return { neighbours, streets, nearbyZones: nearbyZones.slice(0, 4) };
+  }
+
   function showPlot(plot) {
     panel.hidden = false;
     const planSt = PLANNING_STYLES[plot.planningStatus] || PLANNING_STYLES.unknown_revision;
     const conSt = CONSTRUCTION_STYLES[plot.constructionStatus] || CONSTRUCTION_STYLES.unknown;
     const salSt = SALES_STYLES[plot.salesStatus] || SALES_STYLES.unknown;
+    const confSt = CONFIDENCE_STYLES[plot.geometryConfidence] || CONFIDENCE_STYLES.developer_illustrative;
     const accSt = ACCURACY_STYLES[plot.geometryAccuracy] || ACCURACY_STYLES.site_plan_gcp_aligned;
+
+    const linkedPlan = plot.sitePlanId ? inventoryIndex.get(plot.sitePlanId) : null;
+    const alignWarning = plot.alignmentWarning || null;
 
     const specs = [
       plot.bedrooms ? `${plot.bedrooms} bed` : null,
       plot.storeys ? `${plot.storeys} storey` : null,
+      plot.heightM ? `~${plot.heightM} m high` : null,
       plot.propertyType || null,
     ].filter(Boolean);
+
+    const { neighbours, streets, nearbyZones } = computeSurroundings(plot);
+
+    const neighboursHtml = neighbours.length
+      ? neighbours
+          .map(
+            (n) => `
+            <button type="button" class="surrounding-row" data-neighbour-id="${esc(n.plot.id)}">
+              <span><strong>Plot ${esc(n.plot.plotNumber)}</strong> · ${esc(n.plot.houseType)}<br><small>${n.plot.storeys ? `${n.plot.storeys}st` : ''}${n.plot.heightM ? ` · ~${n.plot.heightM} m` : ''}</small></span>
+              <span class="surrounding-dist">${n.dist.toFixed(0)} m ${esc(n.dir)}</span>
+            </button>`
+          )
+          .join('')
+      : `<div class="small-note">No mapped neighbouring plots within 60 m.</div>`;
+
+    const streetsHtml = streets.length
+      ? streets
+          .map((s) => `<div class="surrounding-item"><span>${esc(s.name)}</span><code>${s.dist.toFixed(0)} m</code></div>`)
+          .join('')
+      : `<div class="small-note">No named street within 90 m.</div>`;
+
+    const zonesHtml = nearbyZones.length
+      ? nearbyZones
+          .map(
+            (z) => `<div class="surrounding-item"><span>${esc(z.name)} ${z.isProposed ? '<em class="tag-proposed">Proposed</em>' : ''}</span><code>${z.dist.toFixed(0)} m ${esc(z.dir)}</code></div>`
+          )
+          .join('')
+      : '';
 
     const sourcesHtml = (plot.sources || [])
       .map(
@@ -78,15 +197,30 @@ export function createDetailPanel(container, { onClose, onFocusPlot, onOpenNorbu
       `
       : '';
 
+    const titleLine = plot.isProposed
+      ? esc(plot.houseType)
+      : `Plot ${esc(plot.plotNumber)} · ${esc(plot.houseType)}`;
+    const eyebrowLine = plot.developmentName
+      ? `${esc(plot.developmentName)} · ${esc(plot.developer)}`
+      : `${esc(plot.parcelName)} · ${esc(plot.developer)}`;
+
     panel.innerHTML = `
       <div class="detail-head">
         <div>
-          <div class="eyebrow">${esc(plot.parcelName)} · ${esc(plot.developer)}</div>
-          <h2>Plot ${esc(plot.plotNumber)} · ${esc(plot.houseType)}</h2>
+          <div class="eyebrow">${eyebrowLine}</div>
+          <h2>${titleLine}</h2>
           <div class="mono-id">${esc(plot.id)}${plot.altId ? ` · ${esc(plot.altId)}` : ''}</div>
         </div>
         <button type="button" class="icon-btn" id="btn-close-detail" aria-label="Close panel">✕</button>
       </div>
+
+      <div class="confidence-strip">
+        <span class="status-pill" style="--pill-color:${confSt.color}">${esc(confSt.label)}</span>
+        <span class="confidence-strip__basis">${esc(accSt.label)}</span>
+      </div>
+
+      ${alignWarning ? `<div class="callout-warn">${esc(alignWarning)}</div>` : ''}
+      ${plot.isProposed ? `<div class="callout-proposed">Proposed / unbuilt — conceptual representation subject to planning determination.</div>` : ''}
 
       ${specs.length ? `<div class="spec-row">${specs.map((x) => `<span class="spec-chip">${esc(x)}</span>`).join('')}</div>` : ''}
       ${plot.streetContext ? `<p class="detail-context">${esc(plot.streetContext)}</p>` : ''}
@@ -96,49 +230,63 @@ export function createDetailPanel(container, { onClose, onFocusPlot, onOpenNorbu
         <button type="button" class="btn-secondary" id="btn-focus-plot">Zoom to Plot</button>
       </div>
 
-      <div class="section-heading">Independent Status Layers</div>
-      <div class="status-stack">
-        ${statusCard('Planning', planSt, plot.planningObservedAt, plot.planningNote)}
-        ${statusCard(
-          'Construction',
-          conSt,
-          plot.constructionObservedAt,
-          plot.constructionNote,
-          plot.constructionStatus === 'unknown'
-        )}
-        ${statusCard(
-          'Sales',
-          salSt,
-          plot.salesObservedAt,
-          plot.salesStatusRaw
-            ? `Developer listing status: "${plot.salesStatusRaw}". Sales status is NOT construction evidence.`
-            : 'No current public retail status matched in snapshot.'
-        )}
+      <div class="section-heading">Future Surroundings</div>
+      <div class="surroundings-box">
+        <div class="surroundings-sub">Nearest Neighbouring Plots</div>
+        ${neighboursHtml}
+        <div class="surroundings-sub">Nearest Streets &amp; Access</div>
+        ${streetsHtml}
+        ${zonesHtml ? `<div class="surroundings-sub">Nearby Open Space &amp; Proposed Land</div>${zonesHtml}` : ''}
       </div>
 
-      <div class="section-heading">Geometry Provenance</div>
-      <div class="prov-box">
-        <div class="status-card__top">
-          <span>Footprint Basis</span>
-          <span class="status-pill" style="--pill-color:${accSt.color}">${esc(accSt.label)}</span>
+      <details class="detail-disclosure" open>
+        <summary>Planning, Construction &amp; Sales Status</summary>
+        <div class="status-stack">
+          ${statusCard('Planning', planSt, plot.planningObservedAt, plot.planningNote)}
+          ${statusCard(
+            'Construction',
+            conSt,
+            plot.constructionObservedAt,
+            plot.constructionNote,
+            plot.constructionStatus === 'unknown'
+          )}
+          ${statusCard(
+            'Sales (supplementary)',
+            salSt,
+            plot.salesObservedAt,
+            plot.salesStatusRaw
+              ? `Developer listing status: "${plot.salesStatusRaw}". Sales status is NOT construction evidence.`
+              : 'No current public retail status matched in snapshot.'
+          )}
         </div>
-        <dl class="kv-grid">
-          <dt>Coordinates</dt><dd><code>${esc(formatCoords(plot.lat, plot.lon, 5))}</code></dd>
-          <dt>Footprint</dt><dd><code>${esc(plot.widthM)} × ${esc(plot.depthM)} m</code> (${esc(plot.orientationDeg)}°)</dd>
-          ${plot.postcode ? `<dt>Postcode</dt><dd><code>${esc(plot.postcode)}</code></dd>` : ''}
-          ${plot.uprn ? `<dt>UPRN</dt><dd><code>${esc(plot.uprn)}</code></dd>` : ''}
-          ${plot.osmBuildingId ? `<dt>OSM Way</dt><dd><code>${esc(plot.osmBuildingId)}</code></dd>` : ''}
-        </dl>
-      </div>
+      </details>
 
-      <div class="section-heading">Sources</div>
-      <ul class="source-list">${sourcesHtml}</ul>
+      <details class="detail-disclosure">
+        <summary>Technical Provenance &amp; Sources</summary>
+        <div class="prov-box">
+          <dl class="kv-grid">
+            <dt>Coordinates</dt><dd><code>${esc(formatCoords(plot.lat, plot.lon, 5))}</code></dd>
+            <dt>Footprint</dt><dd><code>${esc(plot.widthM)} × ${esc(plot.depthM)} m</code> (${esc(plot.orientationDeg)}°)</dd>
+            ${linkedPlan ? `<dt>Source Plan</dt><dd><code>${esc(linkedPlan.drawingRef || linkedPlan.id)}</code></dd>` : ''}
+            ${plot.postcode ? `<dt>Postcode</dt><dd><code>${esc(plot.postcode)}</code></dd>` : ''}
+            ${plot.uprn ? `<dt>UPRN</dt><dd><code>${esc(plot.uprn)}</code></dd>` : ''}
+            ${plot.osmBuildingId ? `<dt>OSM Way</dt><dd><code>${esc(plot.osmBuildingId)}</code></dd>` : ''}
+          </dl>
+        </div>
+        <ul class="source-list">${sourcesHtml}</ul>
+      </details>
     `;
 
     panel.querySelector('#btn-close-detail').onclick = () => onClose?.();
     panel.querySelector('#btn-focus-plot').onclick = () => onFocusPlot?.(plot);
     const norbBtn = panel.querySelector('#btn-open-norbury');
     if (norbBtn) norbBtn.onclick = () => onOpenNorbury?.(plot);
+    panel.querySelectorAll('[data-neighbour-id]').forEach((btn) => {
+      btn.onclick = () => {
+        const target = allPlots.find((p) => p.id === btn.dataset.neighbourId);
+        if (target && onSelectPlot) onSelectPlot(target);
+      };
+    });
   }
 
   function showZone(feature) {

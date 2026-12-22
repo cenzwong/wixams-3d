@@ -1,4 +1,5 @@
 node_modules/
 dist/
+public/site-plans/
 .DS_Store
 *.log

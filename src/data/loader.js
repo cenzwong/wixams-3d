@@ -7,6 +7,8 @@ export async function loadWixamsData(onProgress) {
     ['zones', './data/town-zones.geojson', 'Village & planning zones'],
     ['context', './data/town-context.json', 'Buildings, roads & landscape'],
     ['plots', './data/willow-grove-plots.json', 'Willow Grove plots'],
+    ['developerPlans', './data/developer-plans.json', 'Developer parcels & Town Centre'],
+    ['sitePlanInventory', './data/site-plan-inventory.json', 'Site plan inventory'],
     ['sources', './data/sources-summary.json', 'Source inventory'],
   ];
 

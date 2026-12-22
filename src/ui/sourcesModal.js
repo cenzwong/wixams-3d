@@ -6,10 +6,21 @@ function esc(s) {
     .replaceAll('"', '&quot;');
 }
 
+function formatAlignCell(v) {
+  if (v.rmseM != null) {
+    return `${v.rmseM} m`;
+  }
+  if (v.independentCheckRmseM != null) {
+    return `Unverified (2-pt stitch; ${v.independentCheckRmseM} m loop check)`;
+  }
+  return 'Unverified';
+}
+
 /**
- * Sources, licensing, GCP alignment residuals, and known data-gaps modal.
+ * Sources, Developer Site Plan Inventory, Planning Conflicts, Alignment Residuals,
+ * and Known Data-Gaps modal.
  */
-export function createSourcesModal(summary) {
+export function createSourcesModal(summary, sitePlanInventory = null) {
   const dialog = document.createElement('dialog');
   dialog.className = 'sources-dialog';
   dialog.setAttribute('aria-labelledby', 'sources-title');
@@ -22,7 +33,7 @@ export function createSourcesModal(summary) {
       <tr>
         <td><code>${esc(k)}</code></td>
         <td>${esc(v.method)}</td>
-        <td><code>${v.rmseM != null ? `${v.rmseM} m` : '—'}</code></td>
+        <td><code>${esc(formatAlignCell(v))}</code></td>
         <td><code>${esc(v.rotationDeg)}°</code></td>
       </tr>`
     )
@@ -36,9 +47,42 @@ export function createSourcesModal(summary) {
       <tr>
         <td><code>${esc(k)}</code></td>
         <td>${esc(v.method)}</td>
-        <td><code>${v.rmseM != null ? `${v.rmseM} m` : '—'}</code></td>
+        <td><code>${esc(formatAlignCell(v))}</code></td>
         <td><code>${esc(v.rotationDeg)}°</code></td>
       </tr>`
+    )
+    .join('');
+
+  const invPlans = sitePlanInventory?.plans || [];
+  const invSummary = sitePlanInventory?.metadata?.summary || {};
+  const invConflicts = sitePlanInventory?.conflicts || [];
+  const invRows = invPlans
+    .map((p) => {
+      const al = p.alignment || {};
+      const rmseStr = al.rmseM != null
+        ? `${al.rmseM} m${al.independentCheckRmseM != null ? ` (indep. ${al.independentCheckRmseM} m)` : ''}`
+        : '—';
+      return `
+        <tr>
+          <td>
+            <a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.title)} ↗</a>
+            <div class="tbl-sub">${esc(p.developer)} · ${esc(p.villageName)}</div>
+          </td>
+          <td><code>${esc(p.sourceTier)}</code></td>
+          <td><code>${esc(p.drawingRef || '—')}</code>${p.revision ? `<div class="tbl-sub">${esc(p.revision)}</div>` : ''}</td>
+          <td><span class="prio-badge prio-${esc(p.coverageStatus === 'georeferenced_overlay' ? 'low' : p.coverageStatus === 'missing_plan' ? 'critical' : 'high')}">${esc(p.coverageStatus.replaceAll('_', ' '))}</span></td>
+          <td><code>${esc(rmseStr)}</code>${al.warning ? `<div class="tbl-sub">${esc(al.warning)}</div>` : ''}</td>
+        </tr>`;
+    })
+    .join('');
+
+  const conflictItems = invConflicts
+    .map(
+      (c) => `
+      <li class="conflict-item conflict-${esc(c.severity)}">
+        <strong>${esc(c.id)}</strong> <span class="prio-badge prio-${esc(c.severity === 'high' ? 'critical' : c.severity === 'medium' ? 'high' : 'low')}">${esc(c.severity)}</span> · <code>${esc(c.resolutionStatus)}</code>
+        <div class="tbl-sub">${esc(c.summary)}</div>
+      </li>`
     )
     .join('');
 
@@ -51,8 +95,8 @@ export function createSourcesModal(summary) {
   dialog.innerHTML = `
     <div class="dialog-head">
       <div>
-        <div class="eyebrow">DATA PROVENANCE &amp; LICENSING</div>
-        <h2 id="sources-title">Sources, Alignment &amp; Limitations</h2>
+        <div class="eyebrow">DATA PROVENANCE, INVENTORY &amp; CONFLICTS</div>
+        <h2 id="sources-title">Sources, Site Plan Inventory &amp; Limitations</h2>
       </div>
       <button type="button" class="icon-btn" id="sources-close" aria-label="Close">✕</button>
     </div>
@@ -60,28 +104,41 @@ export function createSourcesModal(summary) {
     <div class="dialog-body">
       <div class="dialog-cards">
         <div class="prov-box">
-          <strong>Base Geography</strong>
-          <p>© <a href="https://www.openstreetmap.org/copyright/en" target="_blank" rel="noopener">OpenStreetMap contributors</a> (ODbL). Snapshot: <code>${esc(summary?.asOf)}</code>.</p>
+          <strong>Source Hierarchy</strong>
+          <p>1. Approved planning drawings → 2. Developer site plans → 3. Brochures/elevations → 4. Masterplans → 5. OS / OpenStreetMap.</p>
         </div>
         <div class="prov-box">
-          <strong>Zone Boundaries</strong>
-          <p><a href="https://www.wixams.town/maps-plans/interactive-map/" target="_blank" rel="noopener">Wixams Residents Interactive Map</a> (community-curated KML, non-binding).</p>
+          <strong>Site Plan Coverage</strong>
+          <p><code>${esc(invSummary.georeferencedOverlays ?? 0)}</code> georeferenced overlays · <code>${esc(invSummary.cataloguedNotGeoreferenced ?? 0)}</code> pending georef · <code>${esc(invSummary.missingPlans ?? 0)}</code> missing · <code>${esc(invSummary.recordedConflicts ?? 0)}</code> conflicts.</p>
         </div>
         <div class="prov-box">
-          <strong>Plot Metadata</strong>
-          <p><a href="https://www.barratthomes.co.uk/new-homes/dev001355-willow-grove/" target="_blank" rel="noopener">Barratt Homes Willow Grove</a> public snapshot (<code>${esc(summary?.asOf)}</code>). No private buyer records.</p>
+          <strong>Base Geography &amp; Plots</strong>
+          <p>© <a href="https://www.openstreetmap.org/copyright/en" target="_blank" rel="noopener">OpenStreetMap contributors</a> (ODbL). Snapshot: <code>${esc(summary?.asOf)}</code>. No private buyer records.</p>
         </div>
       </div>
 
+      ${conflictItems ? `
+        <h3>Recorded Planning vs. Marketing Conflicts &amp; Alignment Warnings</h3>
+        <ul class="conflict-list">${conflictItems}</ul>
+      ` : ''}
+
+      <h3>Developer Site Plan Inventory (${invPlans.length})</h3>
+      <div class="sources-table-wrap">
+        <table class="data-table">
+          <thead><tr><th>Plan / Developer</th><th>Tier</th><th>Drawing / Rev</th><th>Coverage</th><th>Alignment / Warning</th></tr></thead>
+          <tbody>${invRows}</tbody>
+        </table>
+      </div>
+
       <h3>Willow Grove Ground-Control Alignment</h3>
-      <p class="small-note">Barratt's web site-plan viewer uses arbitrary image-overlay coordinates. Each parcel is fitted with a 2D similarity transform against verified OpenStreetMap features:</p>
+      <p class="small-note">Barratt's web site-plan viewer uses arbitrary image-overlay coordinates. Each parcel is fitted with a 2D similarity transform against verified OpenStreetMap features. Zero-DoF stitches never report <code>0 m</code> error:</p>
       <table class="data-table">
-        <thead><tr><th>Parcel</th><th>Method</th><th>RMSE</th><th>Rotation</th></tr></thead>
+        <thead><tr><th>Parcel</th><th>Method</th><th>Error / Check</th><th>Rotation</th></tr></thead>
         <tbody>${alignRows}</tbody>
       </table>
 
-      <h3>Masterplan &amp; Developer Site-Plan Roads</h3>
-      <p class="small-note">Because OpenStreetMap lags behind active housebuilding, <code>${esc(roadBySrc.developer_site_plan ?? 0)}</code> estate road/path polylines were digitized from Barratt Willow Grove Parcel 3.1 (1B &amp; 2B) site plans and <code>${esc(roadBySrc.masterplan_2025 ?? 0)}</code> roads from the Wixams 2025 Illustrative Masterplan (Stantec / Urban&amp;Civic). ${esc(roadInfo.supersededNote || '')}</p>
+      <h3>Masterplan &amp; Verified GCP-Aligned Roads</h3>
+      <p class="small-note"><code>${esc(roadBySrc.developer_site_plan ?? 0)}</code> road/path polylines come from GCP-transformed developer site plans (Barratt 3.1, Bellway Brook Meadows, Proposed Town Centre) and <code>${esc(roadBySrc.masterplan_2025 ?? 0)}</code> from the Wixams 2025 Illustrative Masterplan. Synthetic unverified house rows were intentionally removed.</p>
       ${roadAlignRows ? `<table class="data-table"><thead><tr><th>Plan</th><th>Method</th><th>RMSE</th><th>Rotation</th></tr></thead><tbody>${roadAlignRows}</tbody></table>` : ''}
 
       <h3>Known Data Gaps</h3>

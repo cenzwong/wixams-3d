@@ -14,6 +14,10 @@ function copyStatic() {
   if (existsSync(join(root, 'public', 'data'))) {
     cpSync(join(root, 'public', 'data'), join(dist, 'data'), { recursive: true });
   }
+  if (existsSync(join(root, 'public', 'site-plans'))) {
+    mkdirSync(join(dist, 'site-plans'), { recursive: true });
+    cpSync(join(root, 'public', 'site-plans'), join(dist, 'site-plans'), { recursive: true });
+  }
 }
 
 if (!watch) {

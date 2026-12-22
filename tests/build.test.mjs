@@ -15,6 +15,8 @@ test('dist build contains all expected static assets and datasets', () => {
     'data/town-zones.geojson',
     'data/town-context.json',
     'data/willow-grove-plots.json',
+    'data/developer-plans.json',
+    'data/site-plan-inventory.json',
     'data/sources-summary.json',
   ];
   for (const rel of required) {

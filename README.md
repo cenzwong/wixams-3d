@@ -1,30 +1,39 @@
-# Wixams 3D Digital Twin
+# Wixams 3D — Future Town Explorer
 
-Interactive, semi-realistic Three.js 3D Digital Twin and planning explorer for **Wixams, Bedfordshire**.
+Interactive, geographically aligned, semi-realistic Three.js 3D model of **Wixams, Bedfordshire**, designed for prospective homebuyers to understand the **expected completed town** — grounded in approved planning drawings and developer site plans, with transparent treatment of uncertainty.
 
 - **Live site (GitHub Pages):** https://cenzwong.github.io/wixams-3d/
 - **Repository:** https://github.com/cenzwong/wixams-3d
 - **Detailed House Viewer (Plot 476 Norbury):** https://cenzwong.github.io/web/norbury/
+- **Developer Site Plan Inventory & Conflicts:** [`docs/site-plan-inventory.md`](docs/site-plan-inventory.md)
 
-## What's Included
+## Key Capabilities
 
-- **Town Viewer (Phase 1):** Lightweight Three.js architectural masterplan rendering 4,291+ real OpenStreetMap building footprints (merged into < 12 draw calls with pitched residential roof relief), high-contrast road hierarchy (OSM + Barratt Parcel 3.1 site-plan + 2025 Illustrative Masterplan roads with kerbs and centrelines), Midland Main Line railway, lakes, greenways, instanced woodland/park trees, and SunCalc-driven June daylight shadows.
-- **Source-Grounded Zones:** Village 1–4 boundaries, Town Centre (`26/00991/REM`, marked *Proposed / Not built*), Station Quarter (planned 2030 opening), wider proposed schemes (dashed outlines), and toggleable Bedford Borough / Central Bedfordshire council boundary.
-- **Willow Grove Plot Explorer (Phase 2):** 341 aligned Barratt Homes plots across `R8/R9`, `Parcel 3.1 (1B)`, and `Parcel 3.1 (2B)` with:
-  - Click-to-select & hover highlight + tooltip.
-  - Strictly **independent Planning, Construction, Sales, and Geometry Accuracy** overlays & filters.
-  - Unified search by plot number, house type, village/zone, or street name.
-  - **Plot 476 · Norbury** hero model with exact `4.06 × 9.00 m` 3-storey exterior, driveway/garden context, and seamless in-app **Norbury 3D Interior** overlay (preserves Wixams camera & selection on return, plus standalone link).
-- **Traceable Provenance:** In-app *Sources & Accuracy* modal featuring ODbL attribution, GCP alignment residuals, known data gaps, and all 71 curated research sources.
-- **Subpath-Safe Static Build:** Uses relative `./` paths for seamless hosting under `/wixams-3d/`.
+- **Three Conceptual Views:**
+  - **Future Build-out (Default):** Combines verified built geography, aligned developer site-plan roads/plots (Barratt Willow Grove, Bellway Brook Meadows), and clearly differentiated proposed conceptual massing (`Town Centre 26/00991/REM`).
+  - **Present Day:** Shows existing OpenStreetMap buildings and roads only for direct comparison.
+  - **Source Site Plans:** Inspect georeferenced site-plan overlays, extent frames, transparency sliders, drawing metadata, alignment warnings, and **fade-3D-geometry comparison** (with local-file drop-in on GitHub Pages so copyrighted third-party images never need to be committed).
+- **2D / 3D Camera Switching:** Seamless switch between 3D perspective orbit and North-up 2D orthographic plan view (persisted in URL hash `#dim=2d`).
+- **Buyer-Centred Plot Inspection:** Selecting any plot displays **Future Surroundings** (nearest neighbouring plots with heights/distances/compass direction, nearest streets, nearby parks & proposed land), plus the **5-tier Geometry Confidence** badge (`Verified / Approved`, `Developer Illustrative`, `Masterplan Conceptual`, `Inferred / Schematic`, `Missing Data`).
+- **Plot 476 · Barratt Norbury Reference:** Exact `4.06 × 9.00 m` 3-storey exterior with driveway/garden context and seamless in-app **Norbury 3D Interior** overlay.
+- **Honest Provenance & Progressive Disclosure:** Sales, planning, and construction statuses remain independent and progressively disclosed. Synthetic placeholder house rows (`row_plots`) are intentionally excluded rather than inventing unverified geometry. Zero-DoF stitches never report `0 m` error.
 
 ## Quick Start
 
 ```bash
 npm install
 npm run build      # builds static bundle into dist/
-npm test           # runs data, projection, filter, and subpath build tests
+npm test           # runs data, inventory, projection, filter & subpath build tests
 npm run dev        # watches src/ and rebuilds dist/
+```
+
+To regenerate datasets and local-only georeferenced site-plan overlays (gitignored under `public/site-plans/`):
+
+```bash
+python3 scripts/extract_developer_plans.py
+python3 scripts/build_data.py
+python3 scripts/build_site_plan_inventory.py
+python3 scripts/prepare_site_plan_overlays.py
 ```
 
 To preview locally at the exact GitHub Pages subpath (`/wixams-3d/`):
@@ -43,21 +52,25 @@ wixams-3d/
 ├── src/
 │   ├── main.js                 # Boot sequence & layer wiring
 │   ├── styles.css              # Responsive architectural UI styles
-│   ├── data/                   # Projection, parallel loader, independent filters & search
-│   ├── scene/                  # Three.js engine, town, zones, plots, camera rig & labels
-│   └── ui/                     # App UI, plot/zone inspector, sources & accuracy modal
-├── public/data/                # Compact source-backed JSON & GeoJSON datasets
+│   ├── data/                   # Projection, loader, 5-tier confidence, filters & search
+│   ├── scene/                  # Engine (2D/3D), town, zones, plots, site plans, camera rig & labels
+│   └── ui/                     # Conceptual views UI, Future Surroundings panel, inventory modal
+├── public/data/                # Source-backed JSON & GeoJSON datasets (incl. site-plan-inventory.json)
+├── public/site-plans/          # Local-only gitignored raster overlays (copied to dist/ if present)
 ├── scripts/
 │   ├── build.mjs               # esbuild static bundler -> dist/
 │   ├── build_data.py           # Reproducible KML + OSM + Barratt GCP alignment pipeline
-│   └── masterplan_roads.json   # Digitized Barratt 3.1 & 2025 Masterplan roads/open space
+│   ├── extract_developer_plans.py
+│   ├── build_site_plan_inventory.py
+│   ├── prepare_site_plan_overlays.py
+│   └── masterplan_roads.json   # Verified GCP-aligned Barratt 3.1 & 2025 Masterplan roads
 ├── docs/
+│   ├── site-plan-inventory.md  # Priority 1 developer plan coverage & conflict log
 │   ├── sources.md              # Licensing, projection, RMSE residuals & data gaps
-│   ├── handoff.md              # Implementation handoff notes
+│   ├── handoff.md
 │   ├── README_Wixams_Sources.md
 │   └── wixams_source_manifest_2026-12-22.json
-├── tests/                      # Node test runner suite
-└── .github/workflows/deploy-pages.yml
+└── tests/                      # Node test runner suite
 ```
 
 ## Attribution & Data Integrity
@@ -65,4 +78,4 @@ wixams-3d/
 - Base map & building footprints: © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright/en) (ODbL).
 - Zone boundaries: [Wixams Residents Interactive Map](https://www.wixams.town/maps-plans/interactive-map/).
 - Willow Grove plot metadata: public snapshot (`2026-12-22`) from [Barratt Homes Willow Grove](https://www.barratthomes.co.uk/new-homes/dev001355-willow-grove/).
-- See [`docs/sources.md`](docs/sources.md) for alignment residuals and known gaps.
+- See [`docs/sources.md`](docs/sources.md) and [`docs/site-plan-inventory.md`](docs/site-plan-inventory.md) for alignment residuals, recorded conflicts, and known gaps.

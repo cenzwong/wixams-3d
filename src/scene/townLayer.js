@@ -164,12 +164,40 @@ function makeDashedRibbon(pts, width, y, dashLen = 4.0, gapLen = 5.0) {
   return geo;
 }
 
+function isConvexRing(pts) {
+  if (!pts || pts.length < 3 || pts.length > 6) return false;
+  let sign = 0;
+  const n = pts.length;
+  for (let i = 0; i < n; i++) {
+    const a = pts[i];
+    const b = pts[(i + 1) % n];
+    const c = pts[(i + 2) % n];
+    const cross = (b[0] - a[0]) * (c[1] - b[1]) - (b[1] - a[1]) * (c[0] - b[0]);
+    if (Math.abs(cross) < 1e-4) continue;
+    const s = cross > 0 ? 1 : -1;
+    if (sign === 0) sign = s;
+    else if (sign !== s) return false;
+  }
+  return sign !== 0;
+}
+
+function ringArea(pts) {
+  if (!pts || pts.length < 3) return 0;
+  let sum = 0;
+  for (let i = 0; i < pts.length; i++) {
+    const [x0, z0] = pts[i];
+    const [x1, z1] = pts[(i + 1) % pts.length];
+    sum += x0 * z1 - x1 * z0;
+  }
+  return Math.abs(sum) * 0.5;
+}
+
 /**
- * Builds the pitched hip/gable cap on a residential building by extruding the
- * footprint with slight inward taper (creates convincing roof relief at town scale!).
+ * Builds the pitched hip/gable cap on simple convex residential footprints.
+ * Complex L/T/U footprints receive clean flat roofs to avoid twisted triangles.
  */
 function makeRoofCap(pts, eaveY, capH = 1.45) {
-  if (!pts || pts.length < 3) return null;
+  if (!isConvexRing(pts)) return null;
   let cx = 0;
   let cz = 0;
   for (const [x, z] of pts) {
@@ -181,7 +209,7 @@ function makeRoofCap(pts, eaveY, capH = 1.45) {
 
   const n = pts.length;
   const pos = [];
-  const shrink = 0.58;
+  const shrink = 0.56;
   const inset = pts.map(([x, z]) => [cx + (x - cx) * shrink, cz + (z - cz) * shrink]);
 
   // Sloped roof skirt quads
@@ -257,11 +285,11 @@ export function buildTownLayer(context) {
   const group = new THREE.Group();
   group.name = 'TownContextLayer';
 
-  // 1) Base countryside terrain
+  // 1) Base countryside terrain (clean architectural plinth, no drafting grid clutter)
   const groundGeo = new THREE.PlaneGeometry(7600, 7600);
   groundGeo.rotateX(-Math.PI / 2);
   const groundMat = new THREE.MeshStandardMaterial({
-    color: 0xdce3d2,
+    color: 0xe3e8dc,
     roughness: 0.96,
     metalness: 0.0,
   });
@@ -269,13 +297,6 @@ export function buildTownLayer(context) {
   ground.position.y = -0.15;
   ground.receiveShadow = true;
   group.add(ground);
-
-  // Subtle architectural drafting grid on far outer ground
-  const grid = new THREE.GridHelper(4800, 48, 0xc3ccb7, 0xcfd7c4);
-  grid.position.y = -0.05;
-  grid.material.opacity = 0.28;
-  grid.material.transparent = true;
-  group.add(grid);
 
   // 2) Green spaces (grass, park, pitch, wood)
   const greenBuckets = { grass: [], park: [], pitch: [], wood: [] };
@@ -285,10 +306,10 @@ export function buildTownLayer(context) {
     if (geo && greenBuckets[g.kind]) greenBuckets[g.kind].push(geo);
   }
   const greenColors = {
-    grass: 0xc2d4ae,
-    park: 0xb1c999,
-    pitch: 0x99bc80,
-    wood: 0x93ad81,
+    grass: 0xccdab8,
+    park: 0xbad0a4,
+    pitch: 0xa4c48c,
+    wood: 0x9cb48a,
   };
   for (const [kind, list] of Object.entries(greenBuckets)) {
     if (!list.length) continue;
@@ -479,7 +500,9 @@ export function buildTownLayer(context) {
       continue;
     }
     if (b.k === 'garage') {
-      const geo = makeExtrudedPoly(b.pts, b.h);
+      // Skip tiny garden sheds / micro-garages (< 18 m²) for a cleaner streetscape
+      if (ringArea(b.pts) < 18.0) continue;
+      const geo = makeExtrudedPoly(b.pts, Math.min(3.1, b.h));
       if (geo) buckets.garage.push(geo);
       continue;
     }
@@ -499,16 +522,17 @@ export function buildTownLayer(context) {
       continue;
     }
 
-    // Residential / apartments / other: wall extrusion + subtle pitched roof cap
-    const eave = Math.max(3.2, b.h - 1.55);
-    const wallGeo = makeExtrudedPoly(b.pts, eave);
+    // Residential / apartments / other: convex footprints get crisp hipped roofs,
+    // complex L/T/U footprints get clean flat/parapet roofs at full height.
+    const rCap = makeRoofCap(b.pts, Math.max(3.2, b.h - 1.55), Math.min(2.0, 1.35 + (hashId(b.id) % 5) * 0.12));
+    const wallH = rCap ? Math.max(3.2, b.h - 1.55) : b.h;
+    const wallGeo = makeExtrudedPoly(b.pts, wallH);
     const hVal = hashId(b.id) % 3;
     if (wallGeo) {
       if (hVal === 0) buckets.resWarm.push(wallGeo);
       else if (hVal === 1) buckets.resLight.push(wallGeo);
       else buckets.resBrick.push(wallGeo);
     }
-    const rCap = makeRoofCap(b.pts, eave, Math.min(2.1, 1.4 + (hashId(b.id) % 5) * 0.14));
     if (rCap) {
       if ((hashId(b.id) & 1) === 0) buckets.roofSlate.push(rCap);
       else buckets.roofClay.push(rCap);
@@ -516,16 +540,16 @@ export function buildTownLayer(context) {
   }
 
   const matDefs = {
-    resWarm: { color: 0xe6dac4, roughness: 0.86 },
-    resLight: { color: 0xf1ebe0, roughness: 0.84 },
-    resBrick: { color: 0xd1b198, roughness: 0.88 },
-    roofSlate: { color: 0x565c64, roughness: 0.78 },
-    roofClay: { color: 0x8f6653, roughness: 0.82 },
-    school: { color: 0xdcd2be, roughness: 0.80 },
-    industrial: { color: 0xd3dae0, roughness: 0.72 },
-    commercial: { color: 0xc9ced1, roughness: 0.76 },
-    garage: { color: 0xd8d2c7, roughness: 0.90 },
-    construction: { color: 0xd99a4e, roughness: 0.75, transparent: true, opacity: 0.78 },
+    resWarm: { color: 0xede6d9, roughness: 0.86 },
+    resLight: { color: 0xf4f0e8, roughness: 0.84 },
+    resBrick: { color: 0xe0cbb8, roughness: 0.88 },
+    roofSlate: { color: 0x5d646c, roughness: 0.78 },
+    roofClay: { color: 0x8f6f5e, roughness: 0.82 },
+    school: { color: 0xdfd7c6, roughness: 0.80 },
+    industrial: { color: 0xd9dfe4, roughness: 0.72 },
+    commercial: { color: 0xd2d6d8, roughness: 0.76 },
+    garage: { color: 0xe5e1d9, roughness: 0.92 },
+    construction: { color: 0xd99a4e, roughness: 0.75, transparent: true, opacity: 0.72 },
   };
 
   const naturalColors = {};
@@ -623,7 +647,7 @@ export function buildTownLayer(context) {
    * Willow Grove plots pop crisply against town massing.
    */
   function setVisualMode(mode) {
-    const muted = mode !== 'natural';
+    const muted = mode !== 'natural' && mode !== 'developer';
     for (const [key, mesh] of Object.entries(buildingMeshes)) {
       if (key === 'construction') {
         mesh.material.color.setHex(mode === 'construction' ? 0xd97724 : mode === 'planning' ? 0x7d868c : naturalColors[key]);
@@ -633,7 +657,7 @@ export function buildTownLayer(context) {
         mesh.material.color.setHex(naturalColors[key]);
         mesh.material.opacity = matDefs[key].opacity ?? 1.0;
       } else {
-        const tint = key.startsWith('roof') ? 0xb5bab8 : 0xe4e6e2;
+        const tint = key.startsWith('roof') ? 0xbcc1bf : 0xe8eae6;
         mesh.material.color.setHex(tint);
       }
     }
@@ -651,9 +675,35 @@ export function buildTownLayer(context) {
     }
   }
 
-  function setMasterplanRoadsVisible(visible) {
-    masterplanRoadsGroup.visible = Boolean(visible);
+  let isPresentDay = false;
+  let buildingsFaded = false;
+  let masterplanToggle = true;
+
+  function applyRoadVisibility() {
+    masterplanRoadsGroup.visible = masterplanToggle && !isPresentDay;
   }
 
-  return { group, setVisualMode, setMasterplanRoadsVisible };
+  function setMasterplanRoadsVisible(visible) {
+    masterplanToggle = Boolean(visible);
+    applyRoadVisibility();
+  }
+
+  function setPresentDayMode(present) {
+    isPresentDay = Boolean(present);
+    applyRoadVisibility();
+  }
+
+  function setBuildingFade(faded) {
+    buildingsFaded = Boolean(faded);
+    for (const [key, mesh] of Object.entries(buildingMeshes)) {
+      const baseOp = matDefs[key].opacity ?? 1.0;
+      const targetOp = buildingsFaded ? Math.min(baseOp, 0.28) : baseOp;
+      mesh.material.transparent = targetOp < 1.0;
+      mesh.material.opacity = targetOp;
+      mesh.material.depthWrite = !buildingsFaded;
+      mesh.material.needsUpdate = true;
+    }
+  }
+
+  return { group, setVisualMode, setMasterplanRoadsVisible, setPresentDayMode, setBuildingFade };
 }

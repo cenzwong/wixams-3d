@@ -32,17 +32,17 @@ export function createLabelsOverlay(container, { onSelect } = {}) {
     layer.replaceChildren();
     items.length = 0;
 
-    // 1. Key village / infrastructure / proposed labels
+    // 1. Key village / infrastructure / proposed labels (far view)
     const zoneLabels = new Map([
-      ['v1-lakeview', { text: 'Lakeview', sub: 'Village 1', maxDist: 3200 }],
-      ['v2-willow-grove', { text: 'Willow Grove', sub: 'Village 2 · Plots', maxDist: 3200 }],
-      ['v3-cromwell-place', { text: 'Cromwell Place', sub: 'Village 3', maxDist: 3200 }],
-      ['v4-harrowden-green', { text: 'Harrowden Green', sub: 'Village 4', maxDist: 3200 }],
-      ['town-centre', { text: 'Town Centre', sub: 'Proposed · Not built', kind: 'proposed', maxDist: 2800 }],
-      ['station-quarter', { text: 'Wixams Station', sub: 'Planned 2030', kind: 'proposed', maxDist: 3000 }],
-      ['wixams-town-park', { text: 'Town Park', kind: 'park', maxDist: 1800 }],
-      ['land-south-of-wixams', { text: 'Land South of Wixams', sub: 'Appeal · Proposed', kind: 'proposed', maxDist: 2800 }],
-      ['wixam-park', { text: 'Wixam Park', sub: 'Proposed', kind: 'proposed', maxDist: 2800 }],
+      ['v1-lakeview', { text: 'Lakeview', sub: 'Village 1', minDist: 750, maxDist: 3400 }],
+      ['v2-willow-grove', { text: 'Willow Grove', sub: 'Village 2 · Barratt & DWH', minDist: 820, maxDist: 3400 }],
+      ['v3-cromwell-place', { text: 'Cromwell Place', sub: 'Village 3', minDist: 880, maxDist: 3400 }],
+      ['v4-harrowden-green', { text: 'Harrowden Green', sub: 'Village 4', minDist: 820, maxDist: 3400 }],
+      ['town-centre', { text: 'Town Centre', sub: 'Proposed · 26/00991/REM', kind: 'proposed', minDist: 0, maxDist: 2400 }],
+      ['station-quarter', { text: 'Wixams Station', sub: 'Planned 2030', kind: 'proposed', minDist: 280, maxDist: 3000 }],
+      ['wixams-town-park', { text: 'Town Park', kind: 'park', minDist: 0, maxDist: 1400 }],
+      ['land-south-of-wixams', { text: 'Land South of Wixams', sub: 'Appeal · Proposed', kind: 'proposed', minDist: 450, maxDist: 2800 }],
+      ['wixam-park', { text: 'Wixam Park', sub: 'Proposed', kind: 'proposed', minDist: 450, maxDist: 2800 }],
     ]);
 
     for (const f of zones?.features || []) {
@@ -55,12 +55,37 @@ export function createLabelsOverlay(container, { onSelect } = {}) {
         text: cfg.text,
         sub: cfg.sub,
         x,
-        y: cfg.kind === 'park' ? 10 : 22,
+        y: cfg.kind === 'park' ? 10 : 24,
         z,
         kind: cfg.kind || 'village',
-        minDist: cfg.kind === 'park' ? 0 : 280,
+        minDist: cfg.minDist ?? 280,
         maxDist: cfg.maxDist,
         payload: { type: 'zone', feature: f },
+      });
+    }
+
+    // 1b. Developer parcel badges (clearly marks Tilia, Hopkins, Abbey, Taylor Wimpey, Vistry, Bellway, Barratt)
+    const devBadges = [
+      { id: 'dev-gw', text: 'Greenway View', sub: 'Tilia & Hopkins Homes', x: -600, z: 78, view: 'greenway-view' },
+      { id: 'dev-ab', text: 'Royal Gardens', sub: 'Abbey New Homes', x: -492, z: -322, view: 'royal-gardens' },
+      { id: 'dev-v32', text: 'Parcel 3.2 North', sub: 'Vistry / Amplius', x: -428, z: -540, view: 'parcel-32' },
+      { id: 'dev-tw', text: 'Cromwell Place', sub: 'Taylor Wimpey', x: -285, z: -458, view: 'cromwell-place-tw' },
+      { id: 'dev-bm', text: 'Brook Meadows', sub: 'Bellway Homes', x: -935, z: -20, view: 'brook-meadows' },
+      { id: 'dev-dwh', text: 'East Crescent', sub: 'David Wilson Homes', x: 96, z: 54, view: 'v2-willow-grove' },
+      { id: 'dev-wg31', text: 'Parcel 3.1', sub: 'Barratt Homes', x: -190, z: 365, view: 'willow-grove-31' },
+    ];
+    for (const db of devBadges) {
+      addLabel({
+        id: db.id,
+        text: db.text,
+        sub: db.sub,
+        x: db.x,
+        y: 19,
+        z: db.z,
+        kind: 'developer',
+        minDist: 160,
+        maxDist: 1750,
+        payload: { type: 'view', viewId: db.view },
       });
     }
 
@@ -76,12 +101,12 @@ export function createLabelsOverlay(container, { onSelect } = {}) {
         z: hero.z,
         kind: 'hero',
         minDist: 0,
-        maxDist: 1950,
+        maxDist: 1650,
         payload: { type: 'plot', plot: hero },
       });
     }
 
-    // 3. Key town & Willow Grove street labels (shown when zoomed in)
+    // 3. Key town & developer street labels (shown when zoomed in)
     const wantStreets = new Set([
       'Alder Street',
       'Hazel Road',
@@ -94,6 +119,19 @@ export function createLabelsOverlay(container, { onSelect } = {}) {
       'Rosemary Lane',
       'Magnolia Way',
       'Orchid Way',
+      'Verde Avenue',
+      'Mahogany Road',
+      'Emmer Drive',
+      'Harvest Grove',
+      'Redwinter Road',
+      'Sorrel Lane',
+      'Lovage Drive',
+      'Parsley Lane',
+      'Oregano Way',
+      'Kendal Drive',
+      'Beeston Way',
+      'Middleham Road',
+      'Greenway View Avenue',
       'Southern Cross',
       'Bedford Road',
       'Green Lane',
@@ -123,7 +161,7 @@ export function createLabelsOverlay(container, { onSelect } = {}) {
     }
   }
 
-  function update(camera, controls) {
+  function update(camera, controls, effectiveDist = null) {
     if (!visible) {
       layer.style.display = 'none';
       return;
@@ -131,7 +169,7 @@ export function createLabelsOverlay(container, { onSelect } = {}) {
     layer.style.display = '';
     const w = container.clientWidth || window.innerWidth;
     const h = container.clientHeight || window.innerHeight;
-    const camDist = camera.position.distanceTo(controls.target);
+    const camDist = effectiveDist != null ? effectiveDist : camera.position.distanceTo(controls.target);
 
     for (const it of items) {
       if (camDist < it.minDist || camDist > it.maxDist) {

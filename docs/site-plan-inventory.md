@@ -1,0 +1,59 @@
+# Wixams 3D — Developer Site Plan Inventory & Conflict Registry
+
+Snapshot date: **2026-12-22** | Version `1.0`
+
+## Coverage Summary
+
+- **Total catalogued plans / gaps:** 21
+- **Georeferenced raster overlays:** 3 (`barratt_31_1b`, `barratt_31_2b`, `wixams_masterplan_2025`)
+- **Partially georeferenced (roads / conceptual blocks):** 2
+- **Catalogued, not yet georeferenced:** 11
+- **Missing site plans (Priority 1 gaps):** 3
+- **Superseded historic plans:** 2
+- **Recorded conflicts / discrepancies:** 4
+
+> **Source Hierarchy:** (1) Current approved detailed planning drawings → (2) Latest developer site plans → (3) Developer brochures & elevations → (4) Wixams masterplans → (5) OS / OpenStreetMap. Newer marketing plans never silently override approved planning drawings.
+
+## Master Inventory
+
+| Village | Developer | Phase / Drawing | Tier | Ref / Rev | Coverage | Confidence | Alignment | Source |
+|---|---|---|---|---|---|---|---|---|
+| Willow Grove (Village 2) | Barratt Homes / McBains | Willow Grove Parcels R8–R9 Revised Site Layout Plan | `1_approved_planning` | WIXRP-MCB-ZZ-ZZ-DR-A-0233 (D5-P4 (PP3 SV)) | `catalogued_not_georeferenced` | `verified_approved` | Not fitted | [Link](https://cms-centralbedfordshire-uk.azeusconvene.com/data/9bfdfb98-2f5d-4a26-b594-e0f1d628e014/parts/6.5%20WIXRP-MCB-ZZ-ZZ-DR-A-0233-D5-P4-Site%20layout%20Plan-Parcels%20R8-R9%20Revised%20-%2009.08.2021%20PP3%20%20SV.pdf) |
+| Willow Grove (Village 2) | Barratt Homes | Barratt Homes R8/R9 Interactive Sales Site Plan | `2_developer_site_plan` | dev001355-r8-r9 (web snapshot) (Snapshot 2026-12-22) | `catalogued_not_georeferenced` | `developer_illustrative` | RMSE 1.6 m | [Link](https://www.barratthomes.co.uk/new-homes/dev001355-willow-grove/) |
+| Willow Grove (Village 2) | Barratt Homes | Barratt Homes Parcel 3.1 (1B) Site Plan | `2_developer_site_plan` | dev001355-3.1-1b (Snapshot 2026-12-22) | `georeferenced_overlay` | `developer_illustrative` | RMSE 2.78 m | [Link](https://www.barratthomes.co.uk/new-homes/dev001355-willow-grove/) |
+| Willow Grove (Village 2) | Barratt Homes | Barratt Homes Parcel 3.1 (2B) Site Plan | `2_developer_site_plan` | dev001355-3.1-2b (Snapshot 2026-12-22) | `georeferenced_overlay` | `developer_illustrative` | RMSE 4.77 m (indep. check 27.18 m) | [Link](https://www.barratthomes.co.uk/new-homes/dev001355-willow-grove/) |
+| Willow Grove (Village 2) | David Wilson Homes | David Wilson Homes Willow Grove Site Plan & Plot Schedule | `2_developer_site_plan` | dev001897 (pending capture) | `missing_plan` | `missing` | Not fitted | [Link](https://www.dwh.co.uk/new-homes/dev001897-willow-grove/) |
+| Willow Grove (Village 2) | L&Q | L&Q Willow Grove Historic Brochure | `3_brochure_elevation` | 9145-LQ-Willow-Grove (2019-11) | `superseded` | `inferred_schematic` | Not fitted | [Link](https://lqhomes.com/brookview/wp-content/uploads/sites/226/2019/11/9145-LQ-Willow-Grove-brochure_LR.pdf) |
+| Cromwell Place (Village 3) | Tilia Homes & Hopkins Homes | Greenway View Joint Site Plan (Tilia & Hopkins Homes) | `2_developer_site_plan` | 62482 / greenway-view-site-map-clean-2 (v3_2 (Apr–Oct 2025)) | `catalogued_not_georeferenced` | `inferred_schematic` | Not fitted | [Link](https://www.hopkinshomes.co.uk/media/kbch2doy/greenway-view-site-map-clean-2.jpg) |
+| Cromwell Place (Village 3) | Abbey New Homes | Abbey Royal Gardens Phase 1 & 2 Vector Site Layout | `2_developer_site_plan` | 06253-03 (2021-12) | `catalogued_not_georeferenced` | `inferred_schematic` | Not fitted | [Link](https://www.abbeynewhomes.co.uk/wp-content/uploads/2021/12/06253-03-Abbey-Homes-Royal-Gardens-Ph1_2-SVG-1.svg) |
+| Cromwell Place (Village 3) | Taylor Wimpey | Taylor Wimpey Cromwell Place Phase 1 Site Plan | `2_developer_site_plan` | Cromwell-Place-web_siteplan (Web snapshot) | `catalogued_not_georeferenced` | `inferred_schematic` | Not fitted | [Link](https://www.taylorwimpey.co.uk/-/twdxmedia/Images/Business-Units/South-Midlands/Sales/Cromwell-Place/Cromwell-Place-web_siteplan.jpg) |
+| Cromwell Place (Village 3) | Taylor Wimpey | Taylor Wimpey Cromwell Place Phase 2 Site Plan & Brochure | `2_developer_site_plan` | Cromwel-Place-Phase-2-Siteplan-WEB-(1) (2026 Essential Info) | `catalogued_not_georeferenced` | `inferred_schematic` | Not fitted | [Link](https://www.taylorwimpey.co.uk/-/twdxmedia/Images/Business-Units/South-Midlands/Sales/Cromwell-Place/Cromwel-Place-Phase-2-Siteplan-WEB-%281%29.png) |
+| Cromwell Place (Village 3) | Vistry / Amplius / McBains | Parcel 3.2 North Official Plot & Postal Schedule (Vistry / Amplius) | `1_approved_planning` | BorBPC65/4/20 (a–d) (2025-11-21) | `catalogued_not_georeferenced` | `inferred_schematic` | Not fitted | [Link](https://bedsarchivescat.bedford.gov.uk/Details/archive/110813735) |
+| Harrowden Green (Village 4) | Bellway Homes | Bellway Homes Brook Meadows Official Site Plan | `2_developer_site_plan` | Brook_Meadows_Site_Plan_2026-05-01 (2026-05-01) | `georeferenced_partial` | `developer_illustrative` | RMSE 9.14 m | [Link](https://cms.bellway.co.uk/media/resized-images/division/northern-home-counties/brook-meadows/siteplans/_huge/3213670/Brook_Meadows_Site_Plan_2026-05-01-144111_pfcj.webp) |
+| Harrowden Green (Village 4) | Bellway Homes / L&Q | L&Q / Bellway Brook View Historic Phase Brochure | `3_brochure_elevation` | FC-LQ-Brook-View (2020-11) | `catalogued_not_georeferenced` | `inferred_schematic` | Not fitted | [Link](https://lqhomes.com/brookview/wp-content/uploads/sites/226/2020/11/FC-LQ-Brook-View-brochure-Low-Res.pdf) |
+| Harrowden Green (Village 4) | TBD (multiple parcels) | Remaining Village 4 (Harrowden Green) Developer Site Plans | `2_developer_site_plan` | — | `missing_plan` | `missing` | Not fitted | [Link](https://www.wixams.town/maps-plans/) |
+| Lakeview (Village 1) | Bloor, Careys, Lagan, Leech, Miller (Pilgrims Gate), Taylor Wimpey (Heritage Park) | Village 1 (Lakeview) Historical Developer Site Plans | `2_developer_site_plan` | Archival refs pending collection | `missing_plan` | `missing` | Not fitted | [Link](https://democracy.eastherts.gov.uk/documents/g2419/Public%20reports%20pack%2016th-Jan-2014%2019.00%20District%20Planning%20Executive%20Panel.pdf?J=1&T=10#page=132) |
+| Town Centre (Proposed) | Urban&Civic (Proposed) | Wixams Town Centre Reserved Matters (DAS Parts 1–6) | `1_approved_planning` | 26/00991/REM (V23–V28) (May 2026 submission) | `georeferenced_partial` | `masterplan_conceptual` | RMSE 10.34 m | [Link](https://www.wixams.town/2026/07/town-centre-open-spaces-applications-details/) |
+| Station Quarter (Proposed) | Network Rail / Bedford Borough | Wixams Station Quarter (4-Platform Station Update) | `4_masterplan` | Network Rail Dec 2026 update (2026-12-18) | `catalogued_not_georeferenced` | `masterplan_conceptual` | Not fitted | [Link](https://www.networkrailmediacentre.co.uk/news/preparatory-work-starts-for-new-wixams-station) |
+| Town-Wide | Urban&Civic / Stantec | Wixams 2025 Illustrative Masterplan | `4_masterplan` | Wixams-2025-Illustrative-Masterplan (2025 (uploaded 2026-06)) | `georeferenced_overlay` | `masterplan_conceptual` | RMSE 14.75 m | [Link](https://www.wixams.town/wp-content/uploads/2026/06/Wixams-2025-Illustrative-Masterplan.jpeg) |
+| Town-Wide | Gallagher Estates (Historic) | Wixams Masterplan Map 2016 | `4_masterplan` | Wixams-Masterplan-Map-2016 (2016) | `superseded` | `masterplan_conceptual` | Not fitted | [Link](https://www.wixams.town/wp-content/uploads/2026/06/Wixams-Masterplan-Map-2016.pdf) |
+| Town-Wide | Urban&Civic / Councils | Wixams S106 Renegotiation Sports & Pitch Provision Map | `4_masterplan` | S106-Sports-Pitch-2025 (2025) | `catalogued_not_georeferenced` | `masterplan_conceptual` | Not fitted | [Link](https://www.wixams.town/wp-content/uploads/2026/06/S106-Renegotiation-Sports-and-Pitch-Provision-Map.pdf) |
+| Wider Proposals | O&H / Present Made / Wates / Medbury | Wider Proposed Developments (Wixam Park/MA3, Mill View, Land South, Medbury) | `4_masterplan` | Multiple consultation documents (2026) | `catalogued_not_georeferenced` | `masterplan_conceptual` | Not fitted | [Link](https://oandh.com/wixam-park/assets/files/pdf/exhibition-boards/WIXAM_EXHIBITIONBOARDS_V7.pdf) |
+
+## Recorded Planning vs. Marketing Conflicts & Alignment Warnings
+
+### `conflict-r8r9-2021-vs-2025` — v2-willow-grove (Severity: **medium**, Status: `open_investigation`)
+- **Plans:** `v2-barratt-r8r9-2021-planning`, `v2-barratt-r8r9-2025-sales`
+- **Summary:** 2021 approved R8/R9 planning layout (WIXRP-MCB-ZZ-ZZ-DR-A-0233 Rev P4) vs 2025 Barratt sales site plan — later planning amendments have not yet been verified on the council portal. Marketing site plans must not silently override approved planning drawings.
+
+### `conflict-31-2b-stitch-vs-loop` — v2-willow-grove (Severity: **high**, Status: `open_investigation`)
+- **Plans:** `v2-barratt-31-1b-sales`, `v2-barratt-31-2b-sales`
+- **Summary:** Parcel 3.1 (2B) plot-pin 2-point boundary stitch against Parcel 3.1 (1B) has zero degrees of freedom; an independent 5-point check against the OSM southern construction loop yields 27.18 m RMSE. Requires official planning drawing georeferencing or OS/survey check.
+
+### `conflict-masterplan-2016-vs-2025` — town-wide (Severity: **low**, Status: `superseded_documented`)
+- **Plans:** `town-wixams-masterplan-2016`, `town-wixams-masterplan-2025`
+- **Summary:** School and retail locations changed substantially between the 2016 historic masterplan and the 2025 illustrative masterplan; 2016 plan is retained strictly as superseded context.
+
+### `conflict-station-2026-vs-2030` — station-quarter (Severity: **medium**, Status: `resolved_date_updated`)
+- **Plans:** `sq-network-rail-2030`
+- **Summary:** Older web sources cite a 2026 station opening date, conflicting with Network Rail's 18 Dec 2026 update reporting a planned 4-platform opening in 2030.

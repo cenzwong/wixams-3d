@@ -28,18 +28,43 @@ export const CAMERA_PRESETS = {
   },
   'v3-cromwell-place': {
     label: 'Cromwell Place (V3)',
-    target: [-410, 0, -20],
-    offset: [-260, 480, 540],
+    target: [-430, 0, -140],
+    offset: [-260, 560, 620],
+  },
+  'greenway-view': {
+    label: 'Greenway View (Tilia & Hopkins)',
+    target: [-590, 0, 80],
+    offset: [-200, 320, 360],
+  },
+  'royal-gardens': {
+    label: 'Royal Gardens (Abbey Homes)',
+    target: [-480, 0, -325],
+    offset: [-160, 260, 290],
+  },
+  'parcel-32': {
+    label: 'Parcel 3.2 (Vistry / Amplius)',
+    target: [-430, 0, -540],
+    offset: [-160, 220, 260],
+  },
+  'cromwell-place-tw': {
+    label: 'Cromwell Place (Taylor Wimpey)',
+    target: [-285, 0, -455],
+    offset: [170, 300, 340],
+  },
+  'brook-meadows': {
+    label: 'Brook Meadows (Bellway)',
+    target: [-935, 0, -15],
+    offset: [-190, 250, 290],
   },
   'v4-harrowden-green': {
     label: 'Harrowden Green (V4)',
-    target: [-760, 0, 210],
-    offset: [-320, 420, 460],
+    target: [-820, 0, 140],
+    offset: [-320, 460, 500],
   },
   'town-centre': {
     label: 'Town Centre (Proposed)',
-    target: [-325, 0, -25],
-    offset: [140, 290, 320],
+    target: [-310, 0, -50],
+    offset: [120, 260, 290],
   },
   'station-quarter': {
     label: 'Station Quarter (2030)',
@@ -54,18 +79,41 @@ export const CAMERA_PRESETS = {
 };
 
 /**
- * Smooth cubic-eased camera flight controller + North-alignment & compass azimuth.
+ * Smooth cubic-eased camera flight controller supporting both 3D Perspective
+ * and 2D Orthographic top-down camera modes.
  */
-export function createCameraRig(camera, controls) {
+export function createCameraRig(engine) {
+  const { controls, perspCamera, orthoCamera } = engine;
   let anim = null;
 
-  function flyTo({ target, offset, duration = 0.85 }) {
+  function flyTo({ target, offset, duration = 0.85, orthoHalfH = null }) {
     const startTarget = controls.target.clone();
-    const startPos = camera.position.clone();
     const endTarget = new THREE.Vector3(target[0], 0, target[2] ?? target[1]);
-    const endPos = endTarget.clone().add(new THREE.Vector3(offset[0], offset[1], offset[2]));
 
+    if (engine.getCameraMode() === '2d') {
+      const fovTan = Math.tan(THREE.MathUtils.degToRad(perspCamera.fov * 0.5));
+      const offsetVec = new THREE.Vector3(offset[0], offset[1], offset[2]);
+      const targetHalfH = orthoHalfH != null
+        ? orthoHalfH
+        : Math.max(28, Math.min(1700, offsetVec.length() * fovTan * 0.92));
+      const curHalfH = (orthoCamera.top - orthoCamera.bottom) * 0.5;
+      const endZoom = Math.max(controls.minZoom || 0.25, Math.min(controls.maxZoom || 18, curHalfH / targetHalfH));
+      anim = {
+        mode: '2d',
+        startTarget,
+        endTarget,
+        startZoom: orthoCamera.zoom,
+        endZoom,
+        elapsed: 0,
+        duration,
+      };
+      return;
+    }
+
+    const startPos = perspCamera.position.clone();
+    const endPos = endTarget.clone().add(new THREE.Vector3(offset[0], offset[1], offset[2]));
     anim = {
+      mode: '3d',
       startTarget,
       startPos,
       endTarget,
@@ -90,6 +138,7 @@ export function createCameraRig(camera, controls) {
     flyTo({
       target: [plot.x, 0, plot.z],
       offset: [fx * d + 16, elev, fz * d + 14],
+      orthoHalfH: close ? 36 : 55,
       duration: 0.78,
     });
   }
@@ -106,12 +155,28 @@ export function createCameraRig(camera, controls) {
     flyTo({
       target: [cx, 0, cz],
       offset: [span * 0.35, span * 0.72, span * 0.82],
+      orthoHalfH: span * 0.55,
       duration: 0.85,
     });
   }
 
+  function focusExtent({ center, spanM }, duration = 0.8) {
+    const span = Math.max(120, Math.min(3400, spanM || 400));
+    flyTo({
+      target: [center[0], 0, center[1]],
+      offset: [span * 0.16, span * 1.15, span * 0.72],
+      orthoHalfH: span * 0.62,
+      duration,
+    });
+  }
+
   function alignNorth() {
-    const dist = camera.position.distanceTo(controls.target);
+    if (engine.getCameraMode() === '2d') {
+      orthoCamera.up.set(0, 0, -1);
+      orthoCamera.lookAt(controls.target.x, 0, controls.target.z);
+      return;
+    }
+    const dist = perspCamera.position.distanceTo(controls.target);
     const polar = controls.getPolarAngle();
     const sinP = Math.sin(polar);
     const cosP = Math.cos(polar);
@@ -130,21 +195,25 @@ export function createCameraRig(camera, controls) {
     if (!anim) return false;
     anim.elapsed += dt;
     const t = Math.min(1, anim.elapsed / anim.duration);
-    // Ease out cubic
     const e = 1 - Math.pow(1 - t, 3);
     controls.target.lerpVectors(anim.startTarget, anim.endTarget, e);
-    camera.position.lerpVectors(anim.startPos, anim.endPos, e);
+    if (anim.mode === '2d') {
+      orthoCamera.position.x = controls.target.x;
+      orthoCamera.position.z = controls.target.z;
+      orthoCamera.zoom = anim.startZoom + (anim.endZoom - anim.startZoom) * e;
+      orthoCamera.updateProjectionMatrix();
+    } else {
+      perspCamera.position.lerpVectors(anim.startPos, anim.endPos, e);
+    }
     if (t >= 1) anim = null;
     return true;
   }
 
-  /**
-   * Returns clockwise rotation angle in degrees to point the compass needle North (-Z).
-   */
   function getCompassDegrees() {
-    const dx = camera.position.x - controls.target.x;
-    const dz = camera.position.z - controls.target.z;
-    const az = Math.atan2(dx, dz); // 0 when camera is South looking North
+    if (engine.getCameraMode() === '2d') return 0;
+    const dx = perspCamera.position.x - controls.target.x;
+    const dz = perspCamera.position.z - controls.target.z;
+    const az = Math.atan2(dx, dz);
     return (-az * 180) / Math.PI;
   }
 
@@ -153,6 +222,7 @@ export function createCameraRig(camera, controls) {
     flyToPreset,
     focusPlot,
     focusZone,
+    focusExtent,
     alignNorth,
     cancel,
     tick,

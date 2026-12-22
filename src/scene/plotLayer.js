@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { getPlotStyleForMode } from '../data/filters.js';
+import { getPlotStyleForMode, DEVELOPER_STYLES } from '../data/filters.js';
 
 function makeFootprintExtrusion(pts, height, yBase = 0) {
   const shape = new THREE.Shape();
@@ -14,7 +14,25 @@ function makeFootprintExtrusion(pts, height, yBase = 0) {
   return geo;
 }
 
+function isConvexRing(pts) {
+  if (!pts || pts.length < 3 || pts.length > 6) return false;
+  let sign = 0;
+  const n = pts.length;
+  for (let i = 0; i < n; i++) {
+    const a = pts[i];
+    const b = pts[(i + 1) % n];
+    const c = pts[(i + 2) % n];
+    const cross = (b[0] - a[0]) * (c[1] - b[1]) - (b[1] - a[1]) * (c[0] - b[0]);
+    if (Math.abs(cross) < 1e-4) continue;
+    const s = cross > 0 ? 1 : -1;
+    if (sign === 0) sign = s;
+    else if (sign !== s) return false;
+  }
+  return sign !== 0;
+}
+
 function makeFootprintRoof(pts, eaveY, capH = 1.65) {
+  if (!isConvexRing(pts)) return null;
   let cx = 0;
   let cz = 0;
   for (const [x, z] of pts) {
@@ -60,9 +78,7 @@ function makeFootprintRoof(pts, eaveY, capH = 1.65) {
 function buildNorburyHero(plot) {
   const g = new THREE.Group();
   g.position.set(plot.x, 0, plot.z);
-  // Rotate so local +Z points along plot.orientationDeg (clockwise from North -Z)
   const rad = ((plot.orientationDeg ?? 107) * Math.PI) / 180;
-  // Local +Z = (sin(theta), cos(theta)) -> to map to (sin(rad), -cos(rad)) use rotation.y = PI - rad
   g.rotation.y = Math.PI - rad;
 
   const W = 4.06;
@@ -76,14 +92,12 @@ function buildNorburyHero(plot) {
   const glassMat = new THREE.MeshStandardMaterial({ color: 0x628094, roughness: 0.2, metalness: 0.25 });
   const doorMat = new THREE.MeshStandardMaterial({ color: 0x23493f, roughness: 0.55 });
 
-  // Main house body
   const body = new THREE.Mesh(new THREE.BoxGeometry(W, eaveH, D), wallMat);
   body.position.y = eaveH * 0.5;
   body.castShadow = true;
   body.receiveShadow = true;
   g.add(body);
 
-  // Pitched gable roof along X (ridge runs parallel to street, front slope faces +Z)
   const shape = new THREE.Shape();
   shape.moveTo(-D / 2 - 0.2, 0);
   shape.lineTo(0, ridgeH);
@@ -97,7 +111,6 @@ function buildNorburyHero(plot) {
   roof.receiveShadow = true;
   g.add(roof);
 
-  // Small front dormer + gable window hint (aligned to Norbury 3D model, -X side)
   const dormer = new THREE.Mesh(new THREE.BoxGeometry(1.35, 1.45, 1.6), wallMat);
   dormer.position.set(-0.90, eaveH + 1.05, D * 0.22);
   dormer.castShadow = true;
@@ -106,7 +119,6 @@ function buildNorburyHero(plot) {
   dormerCap.position.set(-0.90, eaveH + 1.82, D * 0.22);
   g.add(dormerCap);
 
-  // Front entrance door + canopy (+Z street facade, x=+0.60 matches norbury_model.js)
   const door = new THREE.Mesh(new THREE.BoxGeometry(0.95, 2.08, 0.14), doorMat);
   door.position.set(0.60, 1.04, D / 2 + 0.04);
   g.add(door);
@@ -114,7 +126,6 @@ function buildNorburyHero(plot) {
   canopy.position.set(0.60, 2.25, D / 2 + 0.34);
   g.add(canopy);
 
-  // Front windows (ground + first + dormer)
   const winPositions = [
     [-0.90, 1.35, D / 2 + 0.04, 1.35, 1.3],
     [-0.90, 4.15, D / 2 + 0.04, 1.05, 1.25],
@@ -130,23 +141,20 @@ function buildNorburyHero(plot) {
     g.add(pane);
   }
 
-  // Ground context: Rear garden (-Z, slightly wrapping -X) & Tandem driveway on SSW (-X) side
-  // between Plot 476 and Plot 477, matching norbury_model.js and Barratt 3.1 (1B) site plan.
-  const gardenMat = new THREE.MeshStandardMaterial({ color: 0x99bd7c, roughness: 0.96, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1 });
+  const gardenMat = new THREE.MeshStandardMaterial({ color: 0xa2c286, roughness: 0.96, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1 });
   const garden = new THREE.Mesh(new THREE.PlaneGeometry(W + 3.2, 9.0), gardenMat);
   garden.rotation.x = -Math.PI / 2;
   garden.position.set(-0.35, 0.11, -D / 2 - 4.5);
   garden.receiveShadow = true;
   g.add(garden);
 
-  const driveMat = new THREE.MeshStandardMaterial({ color: 0x8f9294, roughness: 0.94, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1 });
+  const driveMat = new THREE.MeshStandardMaterial({ color: 0x999d9f, roughness: 0.94, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1 });
   const drive = new THREE.Mesh(new THREE.PlaneGeometry(2.7, 11.0), driveMat);
   drive.rotation.x = -Math.PI / 2;
   drive.position.set(-(W / 2 + 1.45), 0.14, 0.8);
   drive.receiveShadow = true;
   g.add(drive);
 
-  // Subtle tandem parking bay dividing lines matching norbury_model.js
   const stripeMat = new THREE.MeshBasicMaterial({ color: 0xe4dccb, polygonOffset: true, polygonOffsetFactor: -2 });
   const bayLines = [];
   for (const bz of [-4.4, 0.85, 6.1]) {
@@ -157,7 +165,6 @@ function buildNorburyHero(plot) {
     bayLines.push(line);
   }
 
-  // Front paved walkway (+Z side) from front door toward Alder Street kerb
   const walkMat = new THREE.MeshStandardMaterial({ color: 0xd5cec0, roughness: 0.95, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1 });
   const walk = new THREE.Mesh(new THREE.PlaneGeometry(1.15, 3.8), walkMat);
   walk.rotation.x = -Math.PI / 2;
@@ -165,7 +172,6 @@ function buildNorburyHero(plot) {
   walk.receiveShadow = true;
   g.add(walk);
 
-  // Subtle architectural beacon ring around Plot 476 (stays above road layer)
   const beaconGeo = new THREE.RingGeometry(6.8, 7.6, 40);
   beaconGeo.rotateX(-Math.PI / 2);
   const beaconMat = new THREE.MeshBasicMaterial({
@@ -183,19 +189,36 @@ function buildNorburyHero(plot) {
 }
 
 /**
- * Renders all interactive Barratt Willow Grove plots with instant status-mode
- * recolouring, independent filtering fade, hover/selection highlights, and LOD.
+ * Renders all interactive Wixams plots across ALL developers (Barratt, David Wilson,
+ * Tilia, Hopkins, Abbey, Taylor Wimpey, Vistry/Amplius, Bellway, Proposed Town Centre).
+ * Uses shared pooled materials for crisp, fast rendering (~890+ plots) with clean
+ * alabaster massing for planned/not-yet-built houses and zero messy ground pads.
  */
-export function buildPlotLayer(plotsData) {
+export function buildPlotLayer(allPlots = []) {
   const group = new THREE.Group();
-  group.name = 'WillowGrovePlotLayer';
+  group.name = 'WixamsPlotLayer';
 
-  const plots = plotsData?.plots || [];
   const entries = new Map();
   const pickables = [];
-  const detailPads = [];
+  const heroPads = [];
 
-  // Shared plot-selection and hover rings
+  // Shared material pool keyed by (hex, roughness, transparent, opacity, emissive)
+  const matPool = new Map();
+  function getMat(hex, roughness = 0.82, opacity = 1.0, emissive = 0x000000, emIntensity = 0) {
+    const key = `${hex}_${roughness}_${opacity}_${emissive}_${emIntensity}`;
+    if (!matPool.has(key)) {
+      matPool.set(key, new THREE.MeshStandardMaterial({
+        color: hex,
+        roughness,
+        transparent: opacity < 1.0,
+        opacity,
+        emissive,
+        emissiveIntensity: emIntensity,
+      }));
+    }
+    return matPool.get(key);
+  }
+
   const selRingGeo = new THREE.RingGeometry(6.0, 6.8, 36);
   selRingGeo.rotateX(-Math.PI / 2);
   const selRing = new THREE.Mesh(
@@ -216,98 +239,74 @@ export function buildPlotLayer(plotsData) {
   hoverRing.visible = false;
   group.add(hoverRing);
 
-  for (const plot of plots) {
+  for (const plot of allPlots) {
     const isHero = Boolean(plot.isHero || plot.id === 'V2-BARRATT-476');
     const isOsm = plot.geometryAccuracy === 'osm_footprint_matched';
+    const isProposed = Boolean(plot.isProposed);
+    const isPlanned = plot.constructionStatus === 'planned' || isProposed;
 
-    let wallMat;
-    let roofMat;
     let bodyMesh;
-    let roofMesh;
+    let roofMesh = null;
     let baseWall;
     let baseRoof;
+    let baseOpacity = 1.0;
 
     if (isHero) {
       const hero = buildNorburyHero(plot);
       group.add(hero.group);
       bodyMesh = hero.body;
       roofMesh = hero.roof;
-      wallMat = hero.wallMat;
-      roofMat = hero.roofMat;
       baseWall = hero.baseWall;
       baseRoof = hero.baseRoof;
-      detailPads.push(...hero.padMeshes);
+      heroPads.push(...hero.padMeshes);
       hero.body.userData = { plotId: plot.id, plot };
       hero.roof.userData = { plotId: plot.id, plot };
       pickables.push(hero.body, hero.roof);
     } else {
       const pts = plot.footprint;
       if (!pts || pts.length < 3) continue;
-      const eaveH = Math.max(3.6, (plot.heightM || 7.6) - 1.65);
-      const wallGeo = makeFootprintExtrusion(pts, eaveH, 0.05);
-      const roofGeo = makeFootprintRoof(pts, eaveH + 0.05, 1.65);
+      const eaveH = isProposed ? (plot.heightM || 7.0) : Math.max(3.6, (plot.heightM || 7.6) - 1.65);
+      const roofGeo = isProposed ? null : makeFootprintRoof(pts, eaveH + 0.05, 1.55);
+      const wallH = roofGeo ? eaveH : (plot.heightM || 7.6);
+      const wallGeo = makeFootprintExtrusion(pts, wallH, 0.05);
 
-      baseWall = isOsm ? 0xe5d4bc : 0xdccbb4;
-      baseRoof = isOsm ? 0x625852 : 0x8d5e4c;
-      wallMat = new THREE.MeshStandardMaterial({ color: baseWall, roughness: 0.82 });
-      roofMat = new THREE.MeshStandardMaterial({ color: baseRoof, roughness: 0.78 });
+      if (isProposed) {
+        // Town Centre (26/00991/REM): refined warm amber conceptual massing
+        baseWall = 0xf4e4cb;
+        baseRoof = 0xd48224;
+        baseOpacity = 0.86;
+      } else if (plot.geometryConfidence === 'inferred_schematic') {
+        baseWall = 0xdce1e4;
+        baseRoof = 0x8a9196;
+        baseOpacity = 0.82;
+      } else if (isPlanned) {
+        const devHex = DEVELOPER_STYLES[plot.developer]?.hex || 0x7892a8;
+        baseWall = 0xf4f6f8;
+        baseRoof = new THREE.Color(devHex).lerp(new THREE.Color(0x6d7c89), 0.55).getHex();
+        baseOpacity = 0.90;
+      } else if (isOsm) {
+        baseWall = 0xe8dcc8;
+        baseRoof = 0x5c626a;
+      } else {
+        // Barratt Parcel 3.1 unverified (honest warm sandstone + clay)
+        baseWall = 0xe3d6c1;
+        baseRoof = 0x8d6756;
+      }
 
-      bodyMesh = new THREE.Mesh(wallGeo, wallMat);
-      bodyMesh.castShadow = true;
+      bodyMesh = new THREE.Mesh(wallGeo, getMat(baseWall, isPlanned ? 0.78 : 0.84, baseOpacity));
+      bodyMesh.castShadow = !isProposed;
       bodyMesh.receiveShadow = true;
       bodyMesh.userData = { plotId: plot.id, plot };
+      group.add(bodyMesh);
+      pickables.push(bodyMesh);
 
-      roofMesh = new THREE.Mesh(roofGeo, roofMat);
-      roofMesh.castShadow = true;
-      roofMesh.receiveShadow = true;
-      roofMesh.userData = { plotId: plot.id, plot };
-
-      group.add(bodyMesh, roofMesh);
-      pickables.push(bodyMesh, roofMesh);
-
-      // Lightweight parcel pad shown at closer zoom (LOD) — strictly below road pavements (>= 0.19)
-      const padGeo = makeFootprintExtrusion(
-        pts.map(([x, z]) => [plot.x + (x - plot.x) * 1.30, plot.z + (z - plot.z) * 1.30]),
-        0.03,
-        0.08
-      );
-      const padMat = new THREE.MeshStandardMaterial({
-        color: isOsm ? 0xc2d1ae : 0xd8c9ae,
-        roughness: 0.96,
-        transparent: true,
-        opacity: 0.55,
-        polygonOffset: true,
-        polygonOffsetFactor: -1,
-        polygonOffsetUnits: -1,
-      });
-      const pad = new THREE.Mesh(padGeo, padMat);
-      pad.receiveShadow = true;
-      group.add(pad);
-      detailPads.push(pad);
-
-      // Subtle front driveway/access strip for non-OSM Parcel 3.1 plots oriented toward fronting street
-      if (!isOsm && (plot.parcel === '3-1-1b' || plot.parcel === '3-1-2b')) {
-        const rad = ((plot.orientationDeg ?? 107) * Math.PI) / 180;
-        const fx = Math.sin(rad);
-        const fz = -Math.cos(rad);
-        const halfD = (plot.depthM || 8.6) * 0.5;
-        const stripGeo = new THREE.PlaneGeometry(2.2, 4.2);
-        stripGeo.rotateX(-Math.PI / 2);
-        const stripMat = new THREE.MeshStandardMaterial({
-          color: 0xaeb0ab,
-          roughness: 0.94,
-          transparent: true,
-          opacity: 0.72,
-          polygonOffset: true,
-          polygonOffsetFactor: -1,
-          polygonOffsetUnits: -1,
-        });
-        const strip = new THREE.Mesh(stripGeo, stripMat);
-        strip.position.set(plot.x + fx * (halfD + 2.0), 0.115, plot.z + fz * (halfD + 2.0));
-        strip.rotation.y = Math.PI - rad;
-        strip.receiveShadow = true;
-        group.add(strip);
-        detailPads.push(strip);
+      if (roofGeo) {
+        roofMesh = new THREE.Mesh(roofGeo, getMat(baseRoof, 0.78, baseOpacity));
+        roofMesh.castShadow = true;
+        roofMesh.receiveShadow = true;
+        roofMesh.userData = { plotId: plot.id, plot };
+        group.add(roofMesh);
+        pickables.push(roofMesh);
       }
     }
 
@@ -315,11 +314,12 @@ export function buildPlotLayer(plotsData) {
       plot,
       bodyMesh,
       roofMesh,
-      wallMat,
-      roofMat,
       baseWall,
       baseRoof,
+      baseOpacity,
       isHero,
+      isPlanned,
+      isProposed,
       matched: true,
     });
   }
@@ -327,51 +327,66 @@ export function buildPlotLayer(plotsData) {
   let currentMode = 'natural';
   let selectedId = null;
   let hoveredId = null;
+  let plannedVisible = true;
+  let isPresentDay = false;
+  let buildingsFaded = false;
 
   function applyEntryAppearance(e) {
     const isSel = e.plot.id === selectedId;
     const isHov = e.plot.id === hoveredId;
+    const isOsmPlot = e.plot.geometryAccuracy === 'osm_footprint_matched';
+    const hiddenByPresentDay = isPresentDay && !isOsmPlot;
+    const vis = !hiddenByPresentDay && (plannedVisible || !e.isPlanned || isSel);
+    e.bodyMesh.visible = vis;
+    if (e.roofMesh) e.roofMesh.visible = vis;
+    if (!vis) return;
 
     if (!e.matched && !isSel) {
-      e.wallMat.color.setHex(0xc9cccb);
-      e.roofMat.color.setHex(0xb4b8b8);
-      e.wallMat.transparent = true;
-      e.roofMat.transparent = true;
-      e.wallMat.opacity = 0.28;
-      e.roofMat.opacity = 0.28;
-      e.wallMat.emissive.setHex(0x000000);
-      e.roofMat.emissive.setHex(0x000000);
+      e.bodyMesh.material = getMat(0xcfd3d2, 0.88, 0.24);
+      if (e.roofMesh) e.roofMesh.material = getMat(0xbac0bf, 0.88, 0.24);
       return;
     }
 
-    e.wallMat.transparent = false;
-    e.roofMat.transparent = false;
-    e.wallMat.opacity = 1.0;
-    e.roofMat.opacity = 1.0;
+    let wHex = e.baseWall;
+    let rHex = e.baseRoof;
+    let op = e.baseOpacity;
 
-    if (currentMode === 'natural') {
-      e.wallMat.color.setHex(e.baseWall);
-      e.roofMat.color.setHex(e.baseRoof);
-    } else {
+    if (currentMode !== 'natural') {
       const style = getPlotStyleForMode(e.plot, currentMode);
       const col = new THREE.Color(style ? style.hex : 0x8d9196);
-      e.wallMat.color.copy(col).lerp(new THREE.Color(0xffffff), 0.14);
-      e.roofMat.color.copy(col).lerp(new THREE.Color(0x1f2422), 0.16);
+      wHex = col.clone().lerp(new THREE.Color(0xffffff), 0.16).getHex();
+      rHex = col.clone().lerp(new THREE.Color(0x1f2422), 0.18).getHex();
+      op = 1.0;
     }
 
-    if (isSel) {
-      e.wallMat.emissive.setHex(0x144734);
-      e.roofMat.emissive.setHex(0x144734);
-      e.wallMat.emissiveIntensity = 0.35;
-      e.roofMat.emissiveIntensity = 0.28;
-    } else if (isHov) {
-      e.wallMat.emissive.setHex(0x6b4510);
-      e.roofMat.emissive.setHex(0x6b4510);
-      e.wallMat.emissiveIntensity = 0.28;
-      e.roofMat.emissiveIntensity = 0.22;
-    } else {
-      e.wallMat.emissive.setHex(0x000000);
-      e.roofMat.emissive.setHex(0x000000);
+    if (buildingsFaded && !isSel) {
+      op = Math.min(op, 0.32);
+    }
+
+    const em = isSel ? 0x144734 : isHov ? 0x6b4510 : 0x000000;
+    const emI = isSel ? 0.35 : isHov ? 0.28 : 0;
+
+    if (e.isHero) {
+      e.bodyMesh.material.color.setHex(wHex);
+      e.bodyMesh.material.transparent = op < 1.0;
+      e.bodyMesh.material.opacity = op;
+      e.bodyMesh.material.emissive.setHex(em);
+      e.bodyMesh.material.emissiveIntensity = emI;
+      e.bodyMesh.material.needsUpdate = true;
+      if (e.roofMesh) {
+        e.roofMesh.material.color.setHex(rHex);
+        e.roofMesh.material.transparent = op < 1.0;
+        e.roofMesh.material.opacity = op;
+        e.roofMesh.material.emissive.setHex(em);
+        e.roofMesh.material.emissiveIntensity = emI * 0.8;
+        e.roofMesh.material.needsUpdate = true;
+      }
+      return;
+    }
+
+    e.bodyMesh.material = getMat(wHex, 0.82, op, em, emI);
+    if (e.roofMesh) {
+      e.roofMesh.material = getMat(rHex, 0.78, op, em, emI * 0.8);
     }
   }
 
@@ -386,12 +401,12 @@ export function buildPlotLayer(plotsData) {
     }
     const e = entries.get(id);
     if (ring === selRing && e.isHero) {
-      ring.visible = false; // Hero Plot 476 already has its dedicated emerald beacon ring
+      ring.visible = false;
       return;
     }
     const p = e.plot;
     ring.position.set(p.x, 0.58, p.z);
-    const sc = Math.max(0.95, Math.min(2.1, Math.max(p.widthM || 6, p.depthM || 8) / 8.5));
+    const sc = Math.max(0.95, Math.min(2.6, Math.max(p.widthM || 6, p.depthM || 8) / 8.5));
     ring.scale.set(sc, sc, 1);
     ring.visible = true;
   }
@@ -402,6 +417,18 @@ export function buildPlotLayer(plotsData) {
     entries,
     setVisualMode(mode) {
       currentMode = mode;
+      refreshAll();
+    },
+    setPlannedVisible(v) {
+      plannedVisible = Boolean(v);
+      refreshAll();
+    },
+    setPresentDayMode(present) {
+      isPresentDay = Boolean(present);
+      refreshAll();
+    },
+    setBuildingFade(faded) {
+      buildingsFaded = Boolean(faded);
       refreshAll();
     },
     setMatchedIds(matchedSet) {
@@ -426,10 +453,8 @@ export function buildPlotLayer(plotsData) {
       updateRing(hoverRing, id);
     },
     updateLOD(cameraDist) {
-      const showPads = cameraDist < 480;
-      for (const pad of detailPads) {
-        pad.visible = showPads;
-      }
+      const showHeroPads = cameraDist < 420;
+      for (const pad of heroPads) pad.visible = showHeroPads;
     },
   };
 }

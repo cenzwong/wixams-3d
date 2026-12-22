@@ -944,6 +944,11 @@ def build_willow_grove_plots(
                 "villageName": "Willow Grove (Village 2)",
                 "parcel": pslug,
                 "parcelName": plabel,
+                "sitePlanId": {
+                    "r8-r9": "v2-barratt-r8r9-2025-sales",
+                    "3-1-1b": "v2-barratt-31-1b-sales",
+                    "3-1-2b": "v2-barratt-31-2b-sales",
+                }[pslug],
                 "developer": "Barratt Homes",
                 "houseType": house_type,
                 "propertyType": prop_type,
@@ -959,6 +964,11 @@ def build_willow_grove_plots(
                 "lon": round(lon, 6),
                 "footprint": footprint,
                 "geometryAccuracy": geom_acc,
+                "geometryConfidence": (
+                    "verified_approved"
+                    if (geom_acc == "osm_footprint_matched" and pslug == "r8-r9")
+                    else "developer_illustrative"
+                ),
                 "osmBuildingId": osm_id,
                 "postcode": postcode,
                 "uprn": uprn,
@@ -975,6 +985,11 @@ def build_willow_grove_plots(
                 "lastVerified": OBSERVED_DATE,
                 "isHero": is_plot_476,
             }
+            if pslug == "3-1-2b" and chosen_tf_2b is tf_2b_line:
+                rec["alignmentWarning"] = (
+                    f"2-point boundary stitch has zero degrees of freedom; independent 5-point OSM "
+                    f"construction loop check RMSE is {tf_2b['rmseM']:.1f} m. Treat position as approximate."
+                )
             if is_plot_476:
                 rec["detailViewerUrl"] = "https://cenzwong.github.io/web/norbury/"
                 rec["streetContext"] = "Alder Street / Hazel Road corner (Plot 475 Brentford attached to north; tandem driveway south)"
@@ -1023,7 +1038,15 @@ def build_willow_grove_plots(
                         "method": chosen_tf_2b_note,
                         "scale": round(chosen_tf_2b["scale"], 4),
                         "rotationDeg": round(chosen_tf_2b["rotationDeg"], 2),
-                        "rmseM": round(chosen_tf_2b["rmseM"], 2),
+                        "rmseM": None if chosen_tf_2b is tf_2b_line else round(chosen_tf_2b["rmseM"], 2),
+                        "independentCheckRmseM": round(tf_2b["rmseM"], 2),
+                        "alignmentWarning": (
+                            f"2-point boundary stitch has zero degrees of freedom; independent 5-point OSM "
+                            f"construction loop check RMSE is {tf_2b['rmseM']:.1f} m. Treat Parcel 3.1 (2B) "
+                            f"plot positions as approximate pending official survey or planning drawing check."
+                            if chosen_tf_2b is tf_2b_line
+                            else None
+                        ),
                         "plot476To477GapM": round(d476_477_stitch if chosen_tf_2b is tf_2b_line else d476_477_5pt, 1),
                     },
                 },
@@ -1235,6 +1258,174 @@ def apply_plan_roads(
     }
 
 
+def build_developer_plans(
+    dp_path: Path,
+    ctx: dict,
+    osm_buildings: list[dict],
+    used_osm_ids: set[int],
+    road_segs: list[tuple[float, float, float, float, str]],
+) -> dict:
+    """Merge aligned developer site-plan roads, greens, parcels, and planned/OSM-matched plots."""
+    dp = json.load(open(dp_path, encoding="utf-8"))
+    added_roads = 0
+    for rd in dp.get("roads", []):
+        rec = {
+            "id": rd["id"],
+            "pts": rd["pts"],
+            "cls": rd["cls"],
+            "source": rd.get("source", "developer_site_plan"),
+            "status": rd.get("status", "planned"),
+            "sourceLabel": rd.get("sourceLabel"),
+            "sourceUrl": rd.get("sourceUrl"),
+        }
+        if rd.get("name"):
+            rec["name"] = rd["name"]
+        ctx["roads"].append(rec)
+        added_roads += 1
+        pts = rd["pts"]
+        for i in range(len(pts) - 1):
+            road_segs.append((pts[i][0], pts[i][1], pts[i + 1][0], pts[i + 1][1], rd["cls"]))
+
+    for gr in dp.get("greens", []):
+        ctx["greens"].append(gr)
+
+    # Match planned developer plots against real OSM footprints (within 6.0 m) so
+    # built/in-build homes automatically adopt surveyed geometry while unbuilt homes stay planned.
+    matchable_osm = [
+        b for b in osm_buildings
+        if b["id"] not in used_osm_ids and b["kind"] in ("residential", "apartments", "construction", "other") and b["area"] < 650
+    ]
+    out_plots: list[dict] = []
+    seen_ids: set[str] = set()
+    matched_count = 0
+    planned_count = 0
+
+    for raw in dp.get("plots", []):
+        pid = raw["id"]
+        if pid in seen_ids:
+            continue
+        seen_ids.add(pid)
+        px, pz = float(raw["x"]), float(raw["z"])
+        is_prop = bool(raw.get("isProposed"))
+
+        best_osm = None
+        best_d = 6.2
+        if not is_prop and raw.get("propertyType") != "Apartments":
+            for b in matchable_osm:
+                if b["id"] in used_osm_ids:
+                    continue
+                d = math.hypot(px - b["cx"], pz - b["cz"])
+                if d < best_d:
+                    best_d = d
+                    best_osm = b
+
+        if best_osm is not None:
+            used_osm_ids.add(best_osm["id"])
+            matched_count += 1
+            cx, cz = best_osm["cx"], best_osm["cz"]
+            footprint = best_osm["pts"]
+            geom_acc = "osm_footprint_matched"
+            osm_id = best_osm["id"]
+            if best_osm["kind"] == "construction":
+                constr_status = "under_construction"
+                constr_note = f"OpenStreetMap building=construction footprint matched ({best_d:.1f} m), observed {OBSERVED_DATE}."
+            else:
+                constr_status = "completed"
+                constr_note = f"OpenStreetMap building footprint matched ({best_d:.1f} m), observed {OBSERVED_DATE}."
+            h_m = best_osm["h"]
+        else:
+            planned_count += 1
+            cx, cz = px, pz
+            footprint = raw["footprint"]
+            geom_acc = raw.get("geometryAccuracy") or ("masterplan_conceptual" if is_prop else "site_plan_gcp_aligned")
+            osm_id = None
+            constr_status = "planned"
+            constr_note = (
+                "PROPOSED — not yet built (2026 reserved-matters application 26/00991/REM)."
+                if is_prop
+                else "Planned / not yet mapped in OpenStreetMap — placed from aligned developer site plan."
+            )
+            h_m = float(raw.get("heightM", 7.6))
+
+        geom_conf = raw.get("geometryConfidence") or (
+            "masterplan_conceptual" if is_prop else "developer_illustrative"
+        )
+        lat, lon = xz_to_ll(cx, cz)
+        sources = [{
+            "label": raw.get("sourceLabel") or f"{raw['developer']} site plan",
+            "url": raw.get("sourceUrl") or "https://www.wixams.co.uk/buy-a-home/",
+            "quality": "developer_first_party" if not is_prop else "official_planning",
+            "observedAt": OBSERVED_DATE,
+        }]
+        if osm_id:
+            sources.append({
+                "label": "OpenStreetMap building footprint",
+                "url": f"https://www.openstreetmap.org/way/{osm_id}",
+                "quality": "official_residents",
+                "observedAt": OBSERVED_DATE,
+            })
+
+        out_plots.append({
+            "id": pid,
+            "plotNumber": raw["plotNumber"],
+            "village": raw["village"],
+            "villageName": raw["villageName"],
+            "parcel": raw["parcel"],
+            "parcelName": raw["parcelName"],
+            "sitePlanId": raw.get("sitePlanId"),
+            "developer": raw["developer"],
+            "developmentName": raw["developmentName"],
+            "houseType": raw["houseType"],
+            "propertyType": raw.get("propertyType", "House"),
+            "bedrooms": raw.get("bedrooms"),
+            "storeys": raw.get("storeys", 2),
+            "heightM": round(h_m, 1),
+            "widthM": raw["widthM"],
+            "depthM": raw["depthM"],
+            "orientationDeg": raw["orientationDeg"],
+            "x": round(cx, 2),
+            "z": round(cz, 2),
+            "lat": round(lat, 6),
+            "lon": round(lon, 6),
+            "footprint": footprint,
+            "geometryAccuracy": geom_acc,
+            "geometryConfidence": geom_conf,
+            "osmBuildingId": osm_id,
+            "planningStatus": raw.get("planningStatus", "reserved_matters_approved"),
+            "planningNote": raw.get("planningNote", ""),
+            "planningObservedAt": OBSERVED_DATE,
+            "constructionStatus": constr_status,
+            "constructionNote": constr_note,
+            "constructionObservedAt": OBSERVED_DATE if osm_id else None,
+            "salesStatus": "unknown",
+            "salesStatusRaw": None,
+            "salesObservedAt": None,
+            "sources": sources,
+            "lastVerified": OBSERVED_DATE,
+            "isProposed": is_prop,
+            "isHero": False,
+        })
+
+    by_dev: dict[str, int] = {}
+    for p in out_plots:
+        by_dev[p["developer"]] = by_dev.get(p["developer"], 0) + 1
+
+    return {
+        "metadata": {
+            "title": "Wixams Developer Site Plans — Parcels & Proposed Conceptual Massing",
+            "observedAt": OBSERVED_DATE,
+            "totalPlots": len(out_plots),
+            "osmMatchedCount": matched_count,
+            "plannedOnlyCount": planned_count,
+            "addedRoads": added_roads,
+            "plotsByDeveloper": by_dev,
+            "transforms": dp.get("meta", {}).get("transforms", {}),
+        },
+        "parcels": dp.get("parcels", []),
+        "plots": out_plots,
+    }
+
+
 def build_sources_summary(manifest_path: Path, wg_meta: dict, osm_meta: dict) -> dict:
     manifest = json.load(open(manifest_path, encoding="utf-8"))
     return {
@@ -1260,10 +1451,13 @@ def build_sources_summary(manifest_path: Path, wg_meta: dict, osm_meta: dict) ->
         },
         "sources": manifest["sources"],
         "knownGaps": [
-            "David Wilson Homes Willow Grove listings could not be fetched automatically on 2026-12-22; only Barratt Homes plots are interactive at plot scale.",
-            "Parcel 3.1 (Plots 474–476, etc.) lacks verified OSM building footprints for unbuilt/recent plots; construction status is honestly shown as Unknown rather than inferred from sales status.",
-            "Town Centre (26/00991/REM), Station Quarter (planned 2030 opening), Wixam Park / MA3, Mill View, and Land South of Wixams are rendered as proposed / unbuilt zones.",
-            "Other villages (Lakeview, Cromwell Place, Harrowden Green) display real OpenStreetMap building massing and road geometry, with plot-level interactivity reserved for Phase 3.",
+            "Village 1 (Lakeview) historical developer site plans (Bloor, Careys, Lagan, Leech, Miller Pilgrims Gate, Taylor Wimpey Heritage Park) are not yet collected; existing buildings are rendered from OpenStreetMap only.",
+            "David Wilson Homes Willow Grove (dev001897) site plan & plot schedule could not be retrieved automatically on 2026-12-22.",
+            "Village 3 & Village 4 plot-level footprints (Greenway View, Royal Gardens SVG 06253-03, Cromwell Place Ph 1 & 2, Vistry Parcel 3.2, Bellway Brook Meadows) are pending georeferencing & digitisation; synthetic row_plots were intentionally removed rather than fabricating unverified houses.",
+            "Barratt Parcel 3.1 (2B) uses a 2-point boundary stitch (zero degrees of freedom); an independent 5-point OSM construction-loop check shows 27.2 m RMSE, so those plot positions must be treated as approximate.",
+            "Parcel 3.1 construction status is unverified outside OSM building=construction footprints; sales availability is never treated as construction evidence.",
+            "Barratt R8/R9 2025 sales plan conflicts/needs reconciliation against the 2021 approved planning drawing (WIXRP-MCB-ZZ-ZZ-DR-A-0233 Rev P4) on the council portal.",
+            "Town Centre (26/00991/REM), Station Quarter (planned 2030 opening), Wixam Park / MA3, Mill View, Land South of Wixams, and Medbury Village are proposed / unbuilt.",
             "Official Bedford Borough Housing Monitoring Report figures are borough-level aggregates as of 31 March 2025, not live 2026 plot-level completion counts.",
         ],
     }
@@ -1301,6 +1495,21 @@ def main() -> None:
 
     print("3/4 Aligning Barratt Willow Grove plots (R8/R9, 3.1 1B, 3.1 2B)...")
     wg, matched_osm_ids = build_willow_grove_plots(scratch, nodes, ways, osm_buildings, road_segs)
+
+    dp_path = REPO_ROOT / "scripts" / "developer_plans.json"
+    dp_out = {"metadata": {"totalPlots": 0, "plotsByDeveloper": {}, "transforms": {}}, "parcels": [], "plots": []}
+    if dp_path.exists():
+        print("3b/4 Merging Tilia, Hopkins, Abbey, Taylor Wimpey, Vistry, Bellway, DWH & Town Centre plans...")
+        dp_out = build_developer_plans(dp_path, ctx, osm_buildings, matched_osm_ids, road_segs)
+        dp_out_path = OUT_DIR / "developer-plans.json"
+        dp_out_path.write_text(json.dumps(dp_out, separators=(",", ":")), encoding="utf-8")
+        print(
+            f"    -> {dp_out['metadata']['totalPlots']} developer plots "
+            f"({dp_out['metadata']['osmMatchedCount']} OSM-matched, {dp_out['metadata']['plannedOnlyCount']} planned/unbuilt), "
+            f"{dp_out['metadata']['addedRoads']} roads, {len(dp_out['parcels'])} parcels "
+            f"({dp_out_path.stat().st_size / 1024:.1f} KB)"
+        )
+        print(f"       by developer: {dp_out['metadata']['plotsByDeveloper']}")
 
     # Strip heavy internal helper keys from town-context buildings & drop duplicates matched to interactive plots
     compact_buildings = []
@@ -1355,14 +1564,18 @@ def main() -> None:
         osm_counts,
     )
     summary["datasets"]["masterplanAndDeveloperRoads"] = {
-        "title": "Barratt Willow Grove site plans (3.1 1B/2B) & Wixams 2025 Illustrative Masterplan roads",
+        "title": "Verified GCP-aligned site-plan roads (Barratt 3.1, Bellway Brook Meadows, Town Centre 26/00991/REM) & Wixams 2025 Masterplan",
         "observedAt": OBSERVED_DATE,
-        "roadsBySource": plan_roads_stats.get("roadsBySource", {}),
+        "roadsBySource": road_source_counts,
         "addedOpenSpaces": plan_roads_stats.get("addedGreens", 0),
         "supersededOsmWayIds": plan_roads_stats.get("supersededOsmWayIds", []),
         "supersededNote": plan_roads_stats.get("supersededNote", ""),
-        "transforms": plan_roads_stats.get("transforms", {}),
+        "transforms": {
+            **plan_roads_stats.get("transforms", {}),
+            **dp_out["metadata"].get("transforms", {}),
+        },
     }
+    summary["datasets"]["developerPlans"] = dp_out["metadata"]
     sum_path = OUT_DIR / "sources-summary.json"
     sum_path.write_text(json.dumps(summary, separators=(",", ":")), encoding="utf-8")
     print(f"    -> {summary['sourceCount']} curated sources ({sum_path.stat().st_size / 1024:.1f} KB)")
@@ -1377,6 +1590,12 @@ def main() -> None:
     print(f"  476 <-> 475 distance: {math.hypot(p476['x']-p475['x'], p476['z']-p475['z']):.2f} m")
     print(f"  476 <-> 477 distance: {math.hypot(p476['x']-p477['x'], p476['z']-p477['z']):.2f} m")
     print(f"  Unique IDs check: {len(set(p['id'] for p in wg['plots']))} == {len(wg['plots'])}")
+
+    inv_script = REPO_ROOT / "scripts" / "build_site_plan_inventory.py"
+    if inv_script.exists():
+        import subprocess, sys
+        print("5/5 Refreshing site-plan-inventory.json & docs/site-plan-inventory.md...")
+        subprocess.run([sys.executable, str(inv_script)], check=True)
 
 
 if __name__ == "__main__":

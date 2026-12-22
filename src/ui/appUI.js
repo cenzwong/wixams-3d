@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import {
   VISUAL_MODES,
+  CONFIDENCE_STYLES,
   PLANNING_STYLES,
   CONSTRUCTION_STYLES,
   SALES_STYLES,
@@ -8,6 +9,7 @@ import {
   getPlotStyleForMode,
   filterPlots,
   getHouseTypes,
+  getDevelopers,
   searchAll,
 } from '../data/filters.js';
 import { sceneToLatLon, formatCoords } from '../data/projection.js';
@@ -29,23 +31,28 @@ function formatHour(h) {
 }
 
 /**
- * Wires UI controls, search, filtering, overlays, raycast picking, hover tooltip,
- * compass, URL hash state, and in-app Norbury 3D House Viewer overlay.
+ * Wires buyer-centred conceptual views (Future Build-out default, Present Day,
+ * Source Site Plans), 2D/3D camera switching, source-plan overlay controls,
+ * unified search, progressive-disclosure filters, picking, tooltip, compass,
+ * URL hash state, and in-app Norbury 3D House Viewer overlay.
  */
 export function mountAppUI({
   engine,
   cameraRig,
   townLayer,
   zoneLayer,
+  sitePlanLayer,
   plotLayer,
   labels,
   data,
 }) {
-  const plots = data.plots?.plots || [];
+  const plots = data.allPlots || data.plots?.plots || [];
   const zones = data.zones;
+  const inventory = data.sitePlanInventory || { plans: [], conflicts: [], metadata: { summary: {} } };
   const sourcesIndex = new Map((data.sources?.sources || []).map((s) => [s.id, s]));
+  const inventoryIndex = new Map((inventory.plans || []).map((p) => [p.id, p]));
 
-  // Extract unique street anchors for search
+  // Unique street anchors for search
   const streetMap = new Map();
   for (const rd of data.context?.roads || []) {
     if (!rd.name || !rd.pts?.length) continue;
@@ -60,139 +67,202 @@ export function mountAppUI({
   }));
 
   const state = {
+    conceptualView: 'future', // 'future' (default) | 'present' | 'source-plans'
+    cameraDim: '3d', // '3d' | '2d'
+    compareFade: false,
+    planVillageFilter: 'all',
     view: 'town',
     mode: 'natural',
+    cleanView: false,
     selectedPlotId: null,
     selectedZoneId: null,
-    filters: { planning: 'all', construction: 'all', sales: 'all', houseType: 'all', parcel: 'all' },
-    layers: { boundaries: true, proposed: true, authority: false, labels: true, masterplanRoads: true },
+    filters: { confidence: 'all', planning: 'all', construction: 'all', sales: 'all', developer: 'all', houseType: 'all', parcel: 'all' },
+    layers: { boundaries: true, proposed: true, parcels: true, plannedHouses: true, authority: false, labels: true, masterplanRoads: true },
     sunHour: engine.getSunHour(),
   };
 
-  // --- DOM Mount References ---
   const uiRoot = document.getElementById('ui-root');
   const canvas = engine.renderer.domElement;
 
-  const sourcesModal = createSourcesModal(data.sources);
+  const sourcesModal = createSourcesModal(data.sources, inventory);
 
-  // Header quick view buttons
+  // --- Top Bar ---
   const header = document.createElement('header');
   header.className = 'topbar';
   header.innerHTML = `
     <div class="topbar__brand">
       <button type="button" class="icon-btn mobile-menu-btn" id="btn-toggle-sidebar" aria-label="Toggle explorer panel">☰</button>
       <div>
-        <div class="topbar__eyebrow">BEDFORDSHIRE · 3D DIGITAL TWIN</div>
-        <h1 class="topbar__title">Wixams <span>Explorer</span></h1>
+        <div class="topbar__eyebrow">BEDFORDSHIRE · FUTURE TOWN MODEL</div>
+        <h1 class="topbar__title">Wixams <span>3D</span></h1>
       </div>
     </div>
-    <nav class="topbar__views" aria-label="Quick views">
-      <button type="button" class="view-pill is-active" data-view="town">Town View</button>
-      <button type="button" class="view-pill" data-view="v2-willow-grove">Willow Grove</button>
-      <button type="button" class="view-pill view-pill--hero" data-view="plot-476">Plot 476 ★</button>
+    <nav class="topbar__views" id="conceptual-views" aria-label="Conceptual views">
+      <button type="button" class="view-pill is-active" data-cv="future">Future Build-out</button>
+      <button type="button" class="view-pill" data-cv="present">Present Day</button>
+      <button type="button" class="view-pill" data-cv="source-plans">Source Site Plans</button>
     </nav>
     <div class="topbar__meta">
-      <button type="button" class="btn-ghost" id="btn-open-sources">Sources &amp; Accuracy</button>
+      <div class="dim-toggle" id="dim-toggle" role="group" aria-label="2D or 3D camera">
+        <button type="button" data-dim="3d" class="is-active">3D</button>
+        <button type="button" data-dim="2d">2D</button>
+      </div>
+      <button type="button" class="btn-ghost btn-hero-shortcut" id="btn-plot-476" title="Jump to Plot 476 · Norbury">Plot 476 ★</button>
+      <button type="button" class="btn-ghost" id="btn-clean-view" title="Toggle unobstructed 3D view (H)">Clean</button>
+      <button type="button" class="btn-ghost" id="btn-open-sources">Sources &amp; Inventory</button>
     </div>
   `;
   uiRoot.appendChild(header);
 
-  // Left Explorer Sidebar
+  // Contextual banner under topbar (shown for Present Day / Source Site Plans)
+  const viewBanner = document.createElement('div');
+  viewBanner.className = 'view-banner';
+  viewBanner.hidden = true;
+  uiRoot.appendChild(viewBanner);
+
+  // --- Left Explorer Sidebar ---
   const houseTypes = getHouseTypes(plots);
+  const developers = getDevelopers(plots);
+  const planVillages = ['all', ...new Set((inventory.plans || []).map((p) => p.village))];
+
   const sidebar = document.createElement('aside');
   sidebar.className = 'sidebar';
   sidebar.id = 'sidebar';
   sidebar.setAttribute('aria-label', 'Explorer controls');
   sidebar.innerHTML = `
     <div class="search-wrap">
-      <input type="search" id="search-input" placeholder="Search plot #, house type, zone…" autocomplete="off" />
+      <input type="search" id="search-input" placeholder="Search plot #, house type, street, village…" autocomplete="off" />
       <div class="search-results" id="search-results" hidden></div>
     </div>
 
-    <div class="panel-section">
-      <div class="panel-label">Villages &amp; Developments</div>
-      <div class="zone-group-label">Original Villages</div>
-      <div class="nav-list">
-        <button type="button" class="nav-item" data-view="v1-lakeview"><span>Lakeview</span><small>V1</small></button>
-        <button type="button" class="nav-item" data-view="v2-willow-grove"><span>Willow Grove</span><small>V2 · 341 plots</small></button>
-        <button type="button" class="nav-item" data-view="willow-grove-31"><span>↳ Parcel 3.1 (Barratt)</span><small>Norbury 476</small></button>
-        <button type="button" class="nav-item" data-view="v3-cromwell-place"><span>Cromwell Place</span><small>V3</small></button>
-        <button type="button" class="nav-item" data-view="v4-harrowden-green"><span>Harrowden Green</span><small>V4</small></button>
-      </div>
-      <div class="zone-group-label">Infrastructure &amp; Proposals</div>
-      <div class="nav-list">
-        <button type="button" class="nav-item" data-view="town-centre"><span>Town Centre</span><em class="tag-proposed">Proposed</em></button>
-        <button type="button" class="nav-item" data-view="station-quarter"><span>Station Quarter</span><em class="tag-proposed">2030</em></button>
-        <button type="button" class="nav-item" data-view="wider-proposals"><span>Wider Proposals</span><em class="tag-proposed">Unbuilt</em></button>
-      </div>
-    </div>
-
-    <div class="panel-section">
-      <div class="panel-label">Visual Mode</div>
-      <div class="segmented" id="mode-selector" role="group" aria-label="Visual overlay mode">
-        ${VISUAL_MODES.map((m) => `<button type="button" data-mode="${m.id}" class="${m.id === 'natural' ? 'is-active' : ''}">${m.label}</button>`).join('')}
-      </div>
-      <div class="legend" id="legend"></div>
-    </div>
-
-    <div class="panel-section">
+    <div class="panel-section" id="source-plans-panel" hidden>
       <div class="panel-label-row">
-        <span class="panel-label">Plot Filters</span>
-        <button type="button" class="link-btn" id="btn-reset-filters">Reset</button>
+        <span class="panel-label">Source Site Plans Inspector</span>
+        <button type="button" class="link-btn" id="btn-sp-quick-2d">2D Top-Down</button>
       </div>
-      <div class="filter-grid">
-        <label>
-          <span>Planning</span>
-          <select id="filter-planning">
-            <option value="all">All statuses</option>
-            ${Object.entries(PLANNING_STYLES).map(([k, v]) => `<option value="${k}">${esc(v.label)}</option>`).join('')}
-          </select>
+      <div class="sp-toolbar">
+        <select id="sp-village-filter" aria-label="Filter plans by area">
+          ${planVillages.map((v) => `<option value="${esc(v)}">${v === 'all' ? 'All Wixams areas' : esc(v.replaceAll('-', ' '))}</option>`).join('')}
+        </select>
+        <label class="sp-compare-toggle">
+          <input type="checkbox" id="sp-compare-fade" />
+          Compare against 3D geometry (fade buildings)
         </label>
-        <label>
-          <span>Construction</span>
-          <select id="filter-construction">
-            <option value="all">All statuses</option>
-            ${Object.entries(CONSTRUCTION_STYLES).map(([k, v]) => `<option value="${k}">${esc(v.label)}</option>`).join('')}
-          </select>
-        </label>
-        <label>
-          <span>Sales</span>
-          <select id="filter-sales">
-            <option value="all">All statuses</option>
-            ${Object.entries(SALES_STYLES).map(([k, v]) => `<option value="${k}">${esc(v.label)}</option>`).join('')}
-          </select>
-        </label>
-        <label>
-          <span>House Type</span>
-          <select id="filter-house">
-            <option value="all">All types</option>
-            ${houseTypes.map((ht) => `<option value="${esc(ht)}">${esc(ht)}</option>`).join('')}
-          </select>
+        <label class="sp-compare-toggle">
+          <input type="checkbox" id="sp-show-frames" checked />
+          Show alignment extent frames
         </label>
       </div>
-      <div class="filter-count" id="filter-count"></div>
+      <div class="sp-list" id="sp-list"></div>
     </div>
 
-    <div class="panel-section">
-      <div class="panel-label">Layers &amp; Daylight</div>
-      <div class="toggle-list">
-        <label><input type="checkbox" id="lyr-boundaries" checked /> Village boundaries</label>
-        <label><input type="checkbox" id="lyr-proposed" checked /> Proposed / unbuilt zones</label>
-        <label><input type="checkbox" id="lyr-masterplan-roads" checked /> Masterplan &amp; developer roads</label>
-        <label><input type="checkbox" id="lyr-authority" /> Council boundary (Bedford / CBC)</label>
-        <label><input type="checkbox" id="lyr-labels" checked /> Map labels</label>
-      </div>
-      <div class="sun-slider">
-        <div class="sun-slider__row">
-          <span>June 21 Sunlight</span>
-          <code id="sun-readout">${formatHour(state.sunHour)}</code>
+    <div id="explore-sections">
+      <div class="panel-section">
+        <div class="panel-label">Explore Town</div>
+        <div class="zone-group-label">Villages</div>
+        <div class="nav-list">
+          <button type="button" class="nav-item" data-view="v1-lakeview"><span>Lakeview</span><small>V1 · OSM</small></button>
+          <button type="button" class="nav-item" data-view="v2-willow-grove"><span>Willow Grove</span><small>V2 · Barratt &amp; DWH</small></button>
+          <button type="button" class="nav-item" data-view="v3-cromwell-place"><span>Cromwell Place</span><small>V3</small></button>
+          <button type="button" class="nav-item" data-view="v4-harrowden-green"><span>Harrowden Green</span><small>V4</small></button>
         </div>
-        <input type="range" id="sun-hour" min="6" max="20.5" step="0.25" value="${state.sunHour}" />
+        <div class="zone-group-label">Key Developments</div>
+        <div class="nav-list">
+          <button type="button" class="nav-item" data-view="willow-grove-31"><span>Parcel 3.1 · Barratt</span><small>Norbury 476</small></button>
+          <button type="button" class="nav-item" data-view="greenway-view"><span>Greenway View</span><small>Tilia &amp; Hopkins</small></button>
+          <button type="button" class="nav-item" data-view="royal-gardens"><span>Royal Gardens</span><small>Abbey Homes</small></button>
+          <button type="button" class="nav-item" data-view="parcel-32"><span>Parcel 3.2 North</span><small>Vistry / Amplius</small></button>
+          <button type="button" class="nav-item" data-view="cromwell-place-tw"><span>Cromwell Place</span><small>Taylor Wimpey</small></button>
+          <button type="button" class="nav-item" data-view="brook-meadows"><span>Brook Meadows</span><small>Bellway Homes</small></button>
+        </div>
+        <div class="zone-group-label">Infrastructure &amp; Proposed</div>
+        <div class="nav-list">
+          <button type="button" class="nav-item" data-view="town-centre"><span>Town Centre</span><em class="tag-proposed">Proposed</em></button>
+          <button type="button" class="nav-item" data-view="station-quarter"><span>Station Quarter</span><em class="tag-proposed">2030</em></button>
+          <button type="button" class="nav-item" data-view="wider-proposals"><span>Wider Proposals</span><em class="tag-proposed">Unbuilt</em></button>
+        </div>
       </div>
+
+      <details class="panel-section sidebar-disclosure" open>
+        <summary class="panel-label">Layers &amp; Sunlight</summary>
+        <div class="toggle-list">
+          <label><input type="checkbox" id="lyr-planned" checked /> Proposed / conceptual massing</label>
+          <label><input type="checkbox" id="lyr-parcels" checked /> Developer parcel outlines</label>
+          <label><input type="checkbox" id="lyr-boundaries" checked /> Village boundaries</label>
+          <label><input type="checkbox" id="lyr-proposed" checked /> Proposed / unbuilt zones</label>
+          <label><input type="checkbox" id="lyr-masterplan-roads" checked /> Developer &amp; masterplan roads</label>
+          <label><input type="checkbox" id="lyr-authority" /> Council boundary (Bedford / CBC)</label>
+          <label><input type="checkbox" id="lyr-labels" checked /> Map labels</label>
+        </div>
+        <div class="sun-slider">
+          <div class="sun-slider__row">
+            <span>June 21 Sunlight</span>
+            <code id="sun-readout">${formatHour(state.sunHour)}</code>
+          </div>
+          <input type="range" id="sun-hour" min="6" max="20.5" step="0.25" value="${state.sunHour}" />
+        </div>
+      </details>
+
+      <details class="panel-section sidebar-disclosure">
+        <summary class="panel-label">Data Confidence &amp; Status Filters</summary>
+        <div class="segmented" id="mode-selector" role="group" aria-label="Visual overlay mode">
+          ${VISUAL_MODES.map((m) => `<button type="button" data-mode="${m.id}" class="${m.id === 'natural' ? 'is-active' : ''}">${m.label}</button>`).join('')}
+        </div>
+        <div class="legend" id="legend"></div>
+        <div class="panel-label-row" style="margin-top:10px;">
+          <span class="panel-label">Plot Filters</span>
+          <button type="button" class="link-btn" id="btn-reset-filters">Reset</button>
+        </div>
+        <div class="filter-grid">
+          <label class="span-2">
+            <span>Confidence</span>
+            <select id="filter-confidence">
+              <option value="all">All tiers</option>
+              ${Object.entries(CONFIDENCE_STYLES).map(([k, v]) => `<option value="${k}">${esc(v.label)}</option>`).join('')}
+            </select>
+          </label>
+          <label class="span-2">
+            <span>Developer</span>
+            <select id="filter-developer">
+              <option value="all">All developers</option>
+              ${developers.map((d) => `<option value="${esc(d)}">${esc(d)}</option>`).join('')}
+            </select>
+          </label>
+          <label>
+            <span>Planning</span>
+            <select id="filter-planning">
+              <option value="all">All statuses</option>
+              ${Object.entries(PLANNING_STYLES).map(([k, v]) => `<option value="${k}">${esc(v.label)}</option>`).join('')}
+            </select>
+          </label>
+          <label>
+            <span>Construction</span>
+            <select id="filter-construction">
+              <option value="all">All statuses</option>
+              ${Object.entries(CONSTRUCTION_STYLES).map(([k, v]) => `<option value="${k}">${esc(v.label)}</option>`).join('')}
+            </select>
+          </label>
+          <label>
+            <span>Sales</span>
+            <select id="filter-sales">
+              <option value="all">All statuses</option>
+              ${Object.entries(SALES_STYLES).map(([k, v]) => `<option value="${k}">${esc(v.label)}</option>`).join('')}
+            </select>
+          </label>
+          <label>
+            <span>House Type</span>
+            <select id="filter-house">
+              <option value="all">All types</option>
+              ${houseTypes.map((ht) => `<option value="${esc(ht)}">${esc(ht)}</option>`).join('')}
+            </select>
+          </label>
+        </div>
+        <div class="filter-count" id="filter-count"></div>
+      </details>
     </div>
 
     <div class="sidebar-footer">
-      <button type="button" class="btn-secondary btn-block mobile-sources-btn" id="btn-open-sources-m">Sources &amp; Accuracy</button>
+      <button type="button" class="btn-secondary btn-block mobile-sources-btn" id="btn-open-sources-m">Sources &amp; Inventory</button>
       <div class="attribution">
         © <a href="https://www.openstreetmap.org/copyright/en" target="_blank" rel="noopener">OpenStreetMap</a> (ODbL) · Snapshot 2026-12-22
       </div>
@@ -200,7 +270,27 @@ export function mountAppUI({
   `;
   uiRoot.appendChild(sidebar);
 
-  // Bottom-Right HUD: Compass, Reset, Coord Readout
+  // Hidden file input for dropping/loading local official site-plan images
+  const filePicker = document.createElement('input');
+  filePicker.type = 'file';
+  filePicker.accept = 'image/png,image/jpeg,image/webp,image/svg+xml';
+  filePicker.hidden = true;
+  document.body.appendChild(filePicker);
+  let pendingFilePlanId = null;
+  filePicker.addEventListener('change', async () => {
+    const file = filePicker.files?.[0];
+    const pid = pendingFilePlanId;
+    filePicker.value = '';
+    pendingFilePlanId = null;
+    if (!file || !pid) return;
+    try {
+      await sitePlanLayer.loadLocalFileForPlan(pid, file);
+    } catch (err) {
+      console.error('Failed to load local site-plan image:', err);
+    }
+  });
+
+  // --- Bottom-Right HUD ---
   const hud = document.createElement('div');
   hud.className = 'hud-br';
   hud.innerHTML = `
@@ -214,13 +304,12 @@ export function mountAppUI({
   `;
   uiRoot.appendChild(hud);
 
-  // Hover Tooltip
   const tooltip = document.createElement('div');
   tooltip.className = 'hover-tooltip';
   tooltip.hidden = true;
   uiRoot.appendChild(tooltip);
 
-  // In-App Norbury 3D House Viewer Overlay (keeps Wixams WebGL mounted underneath!)
+  // In-App Norbury 3D House Viewer Overlay
   const norburyOverlay = document.createElement('div');
   norburyOverlay.className = 'norbury-overlay';
   norburyOverlay.hidden = true;
@@ -236,6 +325,10 @@ export function mountAppUI({
 
   const detailPanel = createDetailPanel(uiRoot, {
     sourcesIndex,
+    inventoryIndex,
+    allPlots: plots,
+    context: data.context,
+    zones,
     onClose: () => {
       state.selectedPlotId = null;
       state.selectedZoneId = null;
@@ -245,15 +338,14 @@ export function mountAppUI({
       syncHash();
     },
     onFocusPlot: (plot) => cameraRig.focusPlot(plot, { close: true }),
+    onSelectPlot: (plot) => selectPlot(plot, { fly: true, close: true }),
     onOpenNorbury: (plot) => openNorburyViewer(plot),
   });
 
   function openNorburyViewer(plot) {
     const url = plot?.detailViewerUrl || 'https://cenzwong.github.io/web/norbury/';
     const frame = norburyOverlay.querySelector('#norbury-frame');
-    if (frame.getAttribute('src') !== url) {
-      frame.setAttribute('src', url);
-    }
+    if (frame.getAttribute('src') !== url) frame.setAttribute('src', url);
     norburyOverlay.querySelector('#norbury-standalone').setAttribute('href', url);
     norburyOverlay.hidden = false;
   }
@@ -262,7 +354,108 @@ export function mountAppUI({
     norburyOverlay.hidden = true;
   };
 
-  // --- State Sync & Legend ---
+  // --- Source Site Plans Inspector Renderer ---
+  const spListEl = sidebar.querySelector('#sp-list');
+  function renderSourcePlansList() {
+    const states = sitePlanLayer.getPlanStates();
+    const filterVillage = state.planVillageFilter;
+    const filtered = (inventory.plans || []).filter((p) => filterVillage === 'all' || p.village === filterVillage);
+
+    // Order: georeferenced overlays first, then partial, then pending, superseded, missing
+    const rank = {
+      georeferenced_overlay: 0,
+      georeferenced_partial: 1,
+      catalogued_not_georeferenced: 2,
+      superseded: 3,
+      missing_plan: 4,
+    };
+    filtered.sort((a, b) => (rank[a.coverageStatus] ?? 9) - (rank[b.coverageStatus] ?? 9));
+
+    spListEl.innerHTML = filtered
+      .map((p) => {
+        const st = states[p.id];
+        const hasOverlay = Boolean(st?.hasCorners);
+        const al = p.alignment || {};
+        const rmseBadge = al.rmseM != null
+          ? `RMSE ${al.rmseM} m${al.independentCheckRmseM != null ? ` · check ${al.independentCheckRmseM} m` : ''}`
+          : p.coverageStatus.replaceAll('_', ' ');
+        const isWarn = Boolean(al.warning) || p.coverageStatus === 'superseded' || p.coverageStatus === 'missing_plan';
+        const statusLabel = st?.textureStatus === 'loaded'
+          ? 'Loaded'
+          : st?.textureStatus === 'unavailable'
+            ? 'Local image missing'
+            : st?.textureStatus === 'loading'
+              ? 'Loading…'
+              : st?.textureStatus === 'no_asset'
+                ? 'Extent frame only'
+                : '';
+
+        return `
+          <div class="sp-card sp-status-${esc(p.coverageStatus)}" data-plan-id="${esc(p.id)}">
+            <div class="sp-card__head">
+              ${hasOverlay
+                ? `<label class="sp-card__check"><input type="checkbox" data-sp-toggle="${esc(p.id)}" ${st.visible ? 'checked' : ''} /> <strong>${esc(p.title)}</strong></label>`
+                : `<strong>${esc(p.title)}</strong>`
+              }
+            </div>
+            <div class="sp-card__meta">
+              <span>${esc(p.developer)}</span>
+              <code>${esc(p.drawingRef || 'No ref')}</code>
+            </div>
+            <div class="sp-card__badges">
+              <span class="sp-badge ${p.coverageStatus === 'georeferenced_overlay' ? 'is-good' : p.coverageStatus === 'missing_plan' ? 'is-miss' : p.coverageStatus === 'superseded' ? 'is-sup' : ''}">${esc(rmseBadge)}</span>
+              ${statusLabel ? `<span class="sp-tex-note">${esc(statusLabel)}</span>` : ''}
+            </div>
+            ${isWarn && al.warning ? `<div class="sp-warn">${esc(al.warning)}</div>` : ''}
+            ${p.supersededBy ? `<div class="sp-warn">Superseded by <code>${esc(p.supersededBy)}</code></div>` : ''}
+            ${hasOverlay ? `
+              <div class="sp-card__controls">
+                <label class="sp-opacity">
+                  <span>Opacity</span>
+                  <input type="range" min="0" max="1" step="0.05" value="${st.opacity}" data-sp-opacity="${esc(p.id)}" />
+                </label>
+                <div class="sp-card__btns">
+                  <button type="button" class="link-btn" data-sp-zoom="${esc(p.id)}">Zoom to plan</button>
+                  <button type="button" class="link-btn" data-sp-load="${esc(p.id)}">Load local image…</button>
+                </div>
+              </div>
+            ` : ''}
+            <div class="sp-card__links">
+              <a href="${esc(p.url)}" target="_blank" rel="noopener">Official source ↗</a>
+            </div>
+          </div>`;
+      })
+      .join('');
+
+    spListEl.querySelectorAll('[data-sp-toggle]').forEach((cb) => {
+      cb.addEventListener('change', (ev) => {
+        sitePlanLayer.setPlanVisible(ev.target.dataset.spToggle, ev.target.checked);
+      });
+    });
+    spListEl.querySelectorAll('[data-sp-opacity]').forEach((rng) => {
+      rng.addEventListener('input', (ev) => {
+        sitePlanLayer.setPlanOpacity(ev.target.dataset.spOpacity, ev.target.value);
+      });
+    });
+    spListEl.querySelectorAll('[data-sp-zoom]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const b = sitePlanLayer.focusPlanBounds(btn.dataset.spZoom);
+        if (b) {
+          sitePlanLayer.setPlanVisible(btn.dataset.spZoom, true);
+          cameraRig.focusExtent(b);
+        }
+      });
+    });
+    spListEl.querySelectorAll('[data-sp-load]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        pendingFilePlanId = btn.dataset.spLoad;
+        filePicker.click();
+      });
+    });
+  }
+  sitePlanLayer.onStateChange(renderSourcePlansList);
+
+  // --- State Sync & Conceptual Views ---
   function renderLegend() {
     const legEl = sidebar.querySelector('#legend');
     const items = getLegendForMode(state.mode);
@@ -279,10 +472,8 @@ export function mountAppUI({
 
   function applyFilters() {
     const matched = filterPlots(plots, state.filters);
-    const idSet = new Set(matched.map((p) => p.id));
-    plotLayer.setMatchedIds(idSet);
-    const countEl = sidebar.querySelector('#filter-count');
-    countEl.textContent = `Showing ${matched.length} of ${plots.length} Willow Grove plots`;
+    plotLayer.setMatchedIds(new Set(matched.map((p) => p.id)));
+    sidebar.querySelector('#filter-count').textContent = `Showing ${matched.length} of ${plots.length} interactive plots / blocks`;
   }
 
   function setVisualMode(mode) {
@@ -296,16 +487,59 @@ export function mountAppUI({
     syncHash();
   }
 
-  function setActiveViewPill(viewId) {
-    header.querySelectorAll('.view-pill').forEach((b) => b.classList.toggle('is-active', b.dataset.view === viewId));
+  function setCameraDim(dim) {
+    const next = engine.setCameraMode(dim);
+    state.cameraDim = next;
+    header.querySelectorAll('#dim-toggle button').forEach((b) => {
+      b.classList.toggle('is-active', b.dataset.dim === next);
+    });
+    syncHash();
+  }
+
+  function setConceptualView(cv) {
+    state.conceptualView = ['future', 'present', 'source-plans'].includes(cv) ? cv : 'future';
+    header.querySelectorAll('#conceptual-views button').forEach((b) => {
+      b.classList.toggle('is-active', b.dataset.cv === state.conceptualView);
+    });
+
+    const isPresent = state.conceptualView === 'present';
+    const isSource = state.conceptualView === 'source-plans';
+
+    sidebar.querySelector('#source-plans-panel').hidden = !isSource;
+    sidebar.querySelector('#explore-sections').hidden = isSource;
+
+    townLayer.setPresentDayMode(isPresent);
+    plotLayer.setPresentDayMode(isPresent);
+    sitePlanLayer.setLayerVisible(isSource);
+
+    const shouldFade = isSource && state.compareFade;
+    townLayer.setBuildingFade(shouldFade);
+    plotLayer.setBuildingFade(shouldFade);
+
+    updateLayers();
+
+    if (isPresent) {
+      viewBanner.hidden = false;
+      viewBanner.innerHTML = '<strong>Present Day</strong> — Showing existing OpenStreetMap buildings &amp; roads only.';
+    } else if (isSource) {
+      viewBanner.hidden = false;
+      viewBanner.innerHTML = '<strong>Source Site Plans</strong> — Georeferenced drawings over town geometry. Local rasters are gitignored; use “Load local image…” if unavailable.';
+      renderSourcePlansList();
+    } else {
+      viewBanner.hidden = true;
+    }
+
+    syncHash();
+  }
+
+  function setActiveNavItem(viewId) {
     sidebar.querySelectorAll('.nav-item').forEach((b) => b.classList.toggle('is-active', b.dataset.view === viewId));
   }
 
   function selectPlot(plot, { fly = true, close = false } = {}) {
     state.selectedPlotId = plot.id;
     state.selectedZoneId = null;
-    if (plot.isHero) setActiveViewPill('plot-476');
-    else setActiveViewPill('v2-willow-grove');
+    setActiveNavItem(plot.isHero ? 'willow-grove-31' : plot.village);
     plotLayer.setSelected(plot.id);
     zoneLayer.setSelected(null);
     detailPanel.showPlot(plot);
@@ -327,7 +561,7 @@ export function mountAppUI({
 
   function goToView(viewId) {
     state.view = viewId;
-    setActiveViewPill(viewId);
+    setActiveNavItem(viewId);
 
     if (viewId === 'plot-476') {
       const hero = plots.find((p) => p.id === 'V2-BARRATT-476');
@@ -352,6 +586,8 @@ export function mountAppUI({
 
   function syncHash() {
     const params = new URLSearchParams();
+    if (state.conceptualView && state.conceptualView !== 'future') params.set('cv', state.conceptualView);
+    if (state.cameraDim && state.cameraDim !== '3d') params.set('dim', state.cameraDim);
     if (state.view && state.view !== 'town') params.set('view', state.view);
     if (state.mode && state.mode !== 'natural') params.set('mode', state.mode);
     if (state.selectedPlotId) params.set('plot', state.selectedPlotId);
@@ -369,6 +605,10 @@ export function mountAppUI({
     const raw = window.location.hash.replace(/^#/, '');
     if (!raw) return;
     const params = new URLSearchParams(raw);
+    const cv = params.get('cv');
+    if (cv) setConceptualView(cv);
+    const dim = params.get('dim');
+    if (dim === '2d' || dim === '3d') setCameraDim(dim);
     const mode = params.get('mode');
     if (mode && VISUAL_MODES.some((m) => m.id === mode)) setVisualMode(mode);
     const plotId = params.get('plot');
@@ -376,25 +616,23 @@ export function mountAppUI({
     const view = params.get('view');
     if (plotId) {
       const p = plots.find((x) => x.id === plotId);
-      if (p) {
-        selectPlot(p, { fly: true, close: true });
-        return;
-      }
+      if (p) { selectPlot(p, { fly: true, close: true }); return; }
     }
     if (zoneId) {
       const z = (zones?.features || []).find((f) => f.properties.id === zoneId);
-      if (z) {
-        selectZone(z, { fly: true });
-        return;
-      }
+      if (z) { selectZone(z, { fly: true }); return; }
     }
     if (view) goToView(view);
   }
 
   // --- Event Listeners ---
-  header.querySelectorAll('[data-view]').forEach((b) => {
-    b.addEventListener('click', () => goToView(b.dataset.view));
+  header.querySelectorAll('#conceptual-views button').forEach((b) => {
+    b.addEventListener('click', () => setConceptualView(b.dataset.cv));
   });
+  header.querySelectorAll('#dim-toggle button').forEach((b) => {
+    b.addEventListener('click', () => setCameraDim(b.dataset.dim));
+  });
+  header.querySelector('#btn-plot-476').onclick = () => goToView('plot-476');
   sidebar.querySelectorAll('[data-view]').forEach((b) => {
     b.addEventListener('click', () => goToView(b.dataset.view));
   });
@@ -402,13 +640,61 @@ export function mountAppUI({
     b.addEventListener('click', () => setVisualMode(b.dataset.mode));
   });
 
-  header.querySelector('#btn-toggle-sidebar').onclick = () => sidebar.classList.toggle('is-open');
+  sidebar.querySelector('#sp-village-filter').addEventListener('change', (ev) => {
+    state.planVillageFilter = ev.target.value;
+    renderSourcePlansList();
+  });
+  sidebar.querySelector('#sp-compare-fade').addEventListener('change', (ev) => {
+    state.compareFade = ev.target.checked;
+    const faded = state.conceptualView === 'source-plans' && state.compareFade;
+    townLayer.setBuildingFade(faded);
+    plotLayer.setBuildingFade(faded);
+  });
+  sidebar.querySelector('#sp-show-frames').addEventListener('change', (ev) => {
+    sitePlanLayer.setShowFrames(ev.target.checked);
+  });
+  sidebar.querySelector('#btn-sp-quick-2d').onclick = () => setCameraDim('2d');
+
+  function setCleanView(enabled) {
+    state.cleanView = Boolean(enabled);
+    document.body.classList.toggle('is-clean-view', state.cleanView);
+    const btn = header.querySelector('#btn-clean-view');
+    if (btn) {
+      btn.textContent = state.cleanView ? 'Show UI' : 'Clean';
+      btn.classList.toggle('is-active', state.cleanView);
+    }
+  }
+
+  header.querySelector('#btn-clean-view').onclick = () => setCleanView(!state.cleanView);
+  header.querySelector('#btn-toggle-sidebar').onclick = () => {
+    if (state.cleanView) setCleanView(false);
+    sidebar.classList.toggle('is-open');
+  };
   header.querySelector('#btn-open-sources').onclick = () => sourcesModal.open();
   sidebar.querySelector('#btn-open-sources-m').onclick = () => sourcesModal.open();
   hud.querySelector('#btn-reset-view').onclick = () => goToView('town');
   hud.querySelector('#btn-compass').onclick = () => cameraRig.alignNorth();
 
+  document.addEventListener('keydown', (ev) => {
+    if (ev.target.tagName === 'INPUT' || ev.target.tagName === 'SELECT' || ev.target.tagName === 'TEXTAREA') return;
+    if (ev.key === 'h' || ev.key === 'H') {
+      setCleanView(!state.cleanView);
+    } else if (ev.key === 'Escape') {
+      if (state.cleanView) setCleanView(false);
+      else if (state.selectedPlotId || state.selectedZoneId) {
+        state.selectedPlotId = null;
+        state.selectedZoneId = null;
+        plotLayer.setSelected(null);
+        zoneLayer.setSelected(null);
+        detailPanel.hide();
+        syncHash();
+      }
+    }
+  });
+
   const filterBindings = [
+    ['#filter-confidence', 'confidence'],
+    ['#filter-developer', 'developer'],
     ['#filter-planning', 'planning'],
     ['#filter-construction', 'construction'],
     ['#filter-sales', 'sales'],
@@ -421,20 +707,25 @@ export function mountAppUI({
     });
   }
   sidebar.querySelector('#btn-reset-filters').onclick = () => {
-    state.filters = { planning: 'all', construction: 'all', sales: 'all', houseType: 'all', parcel: 'all' };
+    state.filters = { confidence: 'all', planning: 'all', construction: 'all', sales: 'all', developer: 'all', houseType: 'all', parcel: 'all' };
     for (const [sel] of filterBindings) sidebar.querySelector(sel).value = 'all';
     applyFilters();
   };
 
   function updateLayers() {
+    const isPresent = state.conceptualView === 'present';
     zoneLayer.setVisibility({
       boundaries: state.layers.boundaries,
-      proposed: state.layers.proposed,
+      proposed: state.layers.proposed && !isPresent,
+      parcels: state.layers.parcels && !isPresent,
       authority: state.layers.authority,
     });
+    plotLayer.setPlannedVisible(state.layers.plannedHouses && !isPresent);
     townLayer.setMasterplanRoadsVisible(state.layers.masterplanRoads);
     labels.setVisible(state.layers.labels);
   }
+  sidebar.querySelector('#lyr-planned').onchange = (e) => { state.layers.plannedHouses = e.target.checked; updateLayers(); };
+  sidebar.querySelector('#lyr-parcels').onchange = (e) => { state.layers.parcels = e.target.checked; updateLayers(); };
   sidebar.querySelector('#lyr-boundaries').onchange = (e) => { state.layers.boundaries = e.target.checked; updateLayers(); };
   sidebar.querySelector('#lyr-proposed').onchange = (e) => { state.layers.proposed = e.target.checked; updateLayers(); };
   sidebar.querySelector('#lyr-masterplan-roads').onchange = (e) => { state.layers.masterplanRoads = e.target.checked; updateLayers(); };
@@ -481,9 +772,7 @@ export function mountAppUI({
         searchInput.value = hit.label;
         if (hit.type === 'plot') selectPlot(hit.item, { fly: true, close: true });
         else if (hit.type === 'zone') selectZone(hit.item, { fly: true });
-        else if (hit.type === 'street') {
-          cameraRig.flyTo({ target: [hit.item.x, 0, hit.item.z], offset: [55, 110, 120] });
-        }
+        else if (hit.type === 'street') cameraRig.flyTo({ target: [hit.item.x, 0, hit.item.z], offset: [55, 110, 120] });
       });
     });
   }
@@ -493,7 +782,7 @@ export function mountAppUI({
     if (!ev.target.closest('.search-wrap')) searchResults.hidden = true;
   });
 
-  // --- Raycast Picking & Hover ---
+  // --- Raycast Picking & Hover (always uses active camera) ---
   const raycaster = new THREE.Raycaster();
   const pointer = new THREE.Vector2();
   const groundPlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
@@ -513,16 +802,14 @@ export function mountAppUI({
 
   canvas.addEventListener('pointermove', (ev) => {
     setPointerFromEvent(ev);
-    raycaster.setFromCamera(pointer, engine.camera);
+    raycaster.setFromCamera(pointer, engine.getActiveCamera());
 
-    // Live ground lat/lon readout
     if (raycaster.ray.intersectPlane(groundPlane, groundPt)) {
       const { lat, lon } = sceneToLatLon(groundPt.x, groundPt.z);
       hud.querySelector('#hud-coords').textContent = formatCoords(lat, lon, 5);
     }
 
-    // Hover plots first (higher specificity)
-    const pHits = raycaster.intersectObjects(plotLayer.pickables, false);
+    const pHits = raycaster.intersectObjects(plotLayer.pickables.filter((o) => o.visible), false);
     if (pHits.length) {
       const plot = pHits[0].object.userData.plot;
       plotLayer.setHovered(plot.id);
@@ -538,7 +825,7 @@ export function mountAppUI({
     plotLayer.setHovered(null);
     tooltip.hidden = true;
 
-    const zHits = raycaster.intersectObjects(zoneLayer.pickables, false);
+    const zHits = raycaster.intersectObjects(zoneLayer.pickables.filter((o) => o.visible), false);
     if (zHits.length) {
       const zFeature = zHits[0].object.userData.zoneFeature;
       zoneLayer.setHovered(zFeature.properties.id);
@@ -559,26 +846,27 @@ export function mountAppUI({
     if (!downPos) return;
     const moved = Math.hypot(ev.clientX - downPos[0], ev.clientY - downPos[1]);
     downPos = null;
-    if (moved > 6) return; // drag/orbit, not click
+    if (moved > 6) return;
 
     setPointerFromEvent(ev);
-    raycaster.setFromCamera(pointer, engine.camera);
+    raycaster.setFromCamera(pointer, engine.getActiveCamera());
 
-    const pHits = raycaster.intersectObjects(plotLayer.pickables, false);
+    const pHits = raycaster.intersectObjects(plotLayer.pickables.filter((o) => o.visible), false);
     if (pHits.length) {
       selectPlot(pHits[0].object.userData.plot, { fly: false });
       return;
     }
-    const zHits = raycaster.intersectObjects(zoneLayer.pickables, false);
+    const zHits = raycaster.intersectObjects(zoneLayer.pickables.filter((o) => o.visible), false);
     if (zHits.length) {
       selectZone(zHits[0].object.userData.zoneFeature, { fly: false });
     }
   });
 
-  // Expose light inspection handle for automated QA / debugging
   window.__wixams = {
     engine,
     goToView,
+    setConceptualView,
+    setCameraDim,
     setVisualMode,
     selectPlotById: (id) => {
       const p = plots.find((x) => x.id === id);
@@ -590,21 +878,22 @@ export function mountAppUI({
       plotCount: plots.length,
       selectedPlotId: state.selectedPlotId,
       mode: state.mode,
+      conceptualView: state.conceptualView,
+      cameraDim: state.cameraDim,
     }),
   };
 
-  // Compass update hook called from engine loop
   const compassRose = hud.querySelector('#compass-rose');
   function updateHud(camera, controls) {
+    const effDist = engine.getEffectiveViewDistance();
     compassRose.style.transform = `rotate(${cameraRig.getCompassDegrees().toFixed(1)}deg)`;
-    plotLayer.updateLOD(camera.position.distanceTo(controls.target));
-    labels.update(camera, controls);
+    plotLayer.updateLOD(effDist);
+    labels.update(camera, controls, effDist);
   }
 
-  // Initial state render
   renderLegend();
   applyFilters();
-  updateLayers();
+  setConceptualView('future');
   restoreFromHash();
 
   return { updateHud, selectPlot, selectZone, goToView };

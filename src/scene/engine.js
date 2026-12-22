@@ -5,7 +5,7 @@ import { ORIGIN_LAT, ORIGIN_LON } from '../data/projection.js';
 
 /**
  * Creates the core Three.js renderer, scene, sky atmosphere, SunCalc lighting,
- * OrbitControls, and animation loop.
+ * OrbitControls, 3D Perspective + 2D Orthographic camera switching, and render loop.
  */
 export function createEngine(container, { onTick, onCameraMove } = {}) {
   const renderer = new THREE.WebGLRenderer({
@@ -14,7 +14,9 @@ export function createEngine(container, { onTick, onCameraMove } = {}) {
     alpha: false,
   });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-  renderer.setSize(container.clientWidth || window.innerWidth, container.clientHeight || window.innerHeight);
+  const initW = container.clientWidth || window.innerWidth;
+  const initH = container.clientHeight || window.innerHeight;
+  renderer.setSize(initW, initH);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.04;
@@ -24,17 +26,31 @@ export function createEngine(container, { onTick, onCameraMove } = {}) {
 
   const scene = new THREE.Scene();
   scene.background = new THREE.Color(0xedf1ea);
-  scene.fog = new THREE.Fog(0xedf1ea, 1650, 4800);
+  const sceneFog = new THREE.Fog(0xedf1ea, 1650, 4800);
+  scene.fog = sceneFog;
 
-  const camera = new THREE.PerspectiveCamera(
-    44,
-    (container.clientWidth || window.innerWidth) / (container.clientHeight || window.innerHeight),
-    1.5,
-    9000
+  const perspCamera = new THREE.PerspectiveCamera(44, initW / initH, 1.5, 9000);
+  perspCamera.position.set(40, 1280, 1480);
+
+  const initHalfH = 760;
+  const initAspect = initW / initH;
+  const orthoCamera = new THREE.OrthographicCamera(
+    -initHalfH * initAspect,
+    initHalfH * initAspect,
+    initHalfH,
+    -initHalfH,
+    1,
+    6000
   );
-  camera.position.set(160, 1080, 1280);
+  orthoCamera.position.set(-170, 1800, 20);
+  orthoCamera.up.set(0, 0, -1); // North up in 2D
+  orthoCamera.lookAt(-170, 0, 20);
 
-  const controls = new OrbitControls(camera, renderer.domElement);
+  let cameraMode = '3d';
+  let activeCamera = perspCamera;
+  let saved3DOffset = new THREE.Vector3(210, 1280, 1460);
+
+  const controls = new OrbitControls(perspCamera, renderer.domElement);
   controls.enableDamping = true;
   controls.dampingFactor = 0.075;
   controls.maxPolarAngle = Math.PI * 0.472;
@@ -43,7 +59,6 @@ export function createEngine(container, { onTick, onCameraMove } = {}) {
   controls.maxDistance = 3000;
   controls.screenSpacePanning = false;
   controls.target.set(-170, 0, 20);
-  camera.position.set(40, 1280, 1480);
   controls.update();
 
   // Lighting: soft semi-realistic architectural daylight driven by SunCalc
@@ -116,7 +131,6 @@ export function createEngine(container, { onTick, onCameraMove } = {}) {
     const d = new Date(Date.UTC(2026, 5, 21, hrs - 1, mins, 0));
     const pos = SunCalc.getPosition(d, ORIGIN_LAT, ORIGIN_LON);
     const alt = Math.max(0.08, pos.altitude);
-    // SunCalc azimuth is from South clockwise; convert to Three.js (+X East, +Z South)
     const dist = 1900;
     const sx = -dist * Math.cos(alt) * Math.sin(pos.azimuth);
     const sy = dist * Math.sin(alt);
@@ -124,14 +138,13 @@ export function createEngine(container, { onTick, onCameraMove } = {}) {
     sun.position.set(controls.target.x + sx, sy, controls.target.z + sz);
     sun.target.position.set(controls.target.x, 0, controls.target.z);
 
-    // Warm golden tint at low sun angles
     const dayFactor = Math.min(1, Math.max(0, (pos.altitude - 0.02) / 0.45));
     sun.color.setHex(0xfff4de).lerp(new THREE.Color(0xffb878), (1 - dayFactor) * 0.72);
     sun.intensity = 0.65 + dayFactor * 1.45;
     hemi.intensity = 0.6 + dayFactor * 0.72;
     const bgHex = new THREE.Color(0xdbe3e4).lerp(new THREE.Color(0xedf1ea), dayFactor);
     scene.background.copy(bgHex);
-    scene.fog.color.copy(bgHex);
+    sceneFog.color.copy(bgHex);
     skyMat.uniforms.horizonColor.value.copy(bgHex);
     skyMat.uniforms.topColor.value.setHex(0x7d99b8).lerp(new THREE.Color(0xc2d6e4), dayFactor);
     return {
@@ -141,13 +154,76 @@ export function createEngine(container, { onTick, onCameraMove } = {}) {
     };
   }
 
-  // Keep shadow frustum fitted tightly to camera distance for crisp shadows at plot scale
+  function setCameraMode(mode) {
+    const next = mode === '2d' ? '2d' : '3d';
+    if (next === cameraMode) return cameraMode;
+    const w = container.clientWidth || window.innerWidth;
+    const h = container.clientHeight || window.innerHeight;
+    const aspect = w / h;
+    const fovTan = Math.tan(THREE.MathUtils.degToRad(perspCamera.fov * 0.5));
+
+    if (next === '2d') {
+      saved3DOffset = perspCamera.position.clone().sub(controls.target);
+      if (saved3DOffset.lengthSq() < 1) saved3DOffset.set(210, 1280, 1460);
+      const dist = saved3DOffset.length();
+      const halfH = Math.max(25, Math.min(1800, dist * fovTan));
+      orthoCamera.left = -halfH * aspect;
+      orthoCamera.right = halfH * aspect;
+      orthoCamera.top = halfH;
+      orthoCamera.bottom = -halfH;
+      orthoCamera.zoom = 1;
+      orthoCamera.position.set(controls.target.x, 1800, controls.target.z);
+      orthoCamera.up.set(0, 0, -1);
+      orthoCamera.lookAt(controls.target.x, 0, controls.target.z);
+      orthoCamera.updateProjectionMatrix();
+
+      activeCamera = orthoCamera;
+      cameraMode = '2d';
+      controls.object = orthoCamera;
+      controls.enableRotate = false;
+      controls.screenSpacePanning = true;
+      controls.minZoom = 0.25;
+      controls.maxZoom = 18;
+      scene.fog = null;
+      skyDome.visible = false;
+      controls.update();
+    } else {
+      const effHalfH = ((orthoCamera.top - orthoCamera.bottom) * 0.5) / Math.max(0.1, orthoCamera.zoom);
+      const effDist = Math.max(40, Math.min(2600, effHalfH / fovTan));
+      const dir = saved3DOffset.clone().normalize();
+      perspCamera.aspect = aspect;
+      perspCamera.updateProjectionMatrix();
+      perspCamera.position.copy(controls.target).addScaledVector(dir, effDist);
+
+      activeCamera = perspCamera;
+      cameraMode = '3d';
+      controls.object = perspCamera;
+      controls.enableRotate = true;
+      controls.screenSpacePanning = false;
+      scene.fog = sceneFog;
+      skyDome.visible = true;
+      controls.update();
+    }
+    return cameraMode;
+  }
+
+  function getEffectiveViewDistance() {
+    if (cameraMode === '2d') {
+      const effHalfH = ((orthoCamera.top - orthoCamera.bottom) * 0.5) / Math.max(0.1, orthoCamera.zoom);
+      const fovTan = Math.tan(THREE.MathUtils.degToRad(perspCamera.fov * 0.5));
+      return effHalfH / fovTan;
+    }
+    return perspCamera.position.distanceTo(controls.target);
+  }
+
+  // Keep shadow frustum fitted tightly to view span for crisp shadows at plot scale
   let shadowCenterX = 0;
   let shadowCenterZ = 0;
   let shadowHalf = 1200;
   function updateShadowBounds() {
-    const d = camera.position.distanceTo(controls.target);
-    const targetHalf = Math.min(1600, Math.max(110, d * 0.85));
+    const targetHalf = cameraMode === '2d'
+      ? Math.min(1600, Math.max(110, (((orthoCamera.top - orthoCamera.bottom) * 0.5) / Math.max(0.1, orthoCamera.zoom)) * 1.4))
+      : Math.min(1600, Math.max(110, perspCamera.position.distanceTo(controls.target) * 0.85));
     const dx = Math.abs(controls.target.x - shadowCenterX);
     const dz = Math.abs(controls.target.z - shadowCenterZ);
     if (Math.abs(targetHalf - shadowHalf) > shadowHalf * 0.25 || dx > shadowHalf * 0.35 || dz > shadowHalf * 0.35) {
@@ -163,8 +239,7 @@ export function createEngine(container, { onTick, onCameraMove } = {}) {
     }
   }
 
-  // Clamp panning target within reasonable Wixams bounds
-  const PAN_LIMIT = { minX: -1450, maxX: 1350, minZ: -1450, maxZ: 1450 };
+  const PAN_LIMIT = { minX: -1550, maxX: 1450, minZ: -1550, maxZ: 1550 };
   function clampTarget() {
     const t = controls.target;
     const ox = t.x;
@@ -172,10 +247,15 @@ export function createEngine(container, { onTick, onCameraMove } = {}) {
     t.x = Math.max(PAN_LIMIT.minX, Math.min(PAN_LIMIT.maxX, t.x));
     t.z = Math.max(PAN_LIMIT.minZ, Math.min(PAN_LIMIT.maxZ, t.z));
     if (t.x !== ox || t.z !== oz) {
-      camera.position.x += t.x - ox;
-      camera.position.z += t.z - oz;
+      activeCamera.position.x += t.x - ox;
+      activeCamera.position.z += t.z - oz;
     }
     t.y = 0;
+    if (cameraMode === '2d') {
+      orthoCamera.position.x = t.x;
+      orthoCamera.position.z = t.z;
+      orthoCamera.position.y = 1800;
+    }
   }
 
   setSunHour(sunHour);
@@ -183,8 +263,14 @@ export function createEngine(container, { onTick, onCameraMove } = {}) {
   function resize() {
     const w = container.clientWidth || window.innerWidth;
     const h = container.clientHeight || window.innerHeight;
-    camera.aspect = w / h;
-    camera.updateProjectionMatrix();
+    const aspect = w / h;
+    perspCamera.aspect = aspect;
+    perspCamera.updateProjectionMatrix();
+
+    const curHalfH = (orthoCamera.top - orthoCamera.bottom) * 0.5;
+    orthoCamera.left = -curHalfH * aspect;
+    orthoCamera.right = curHalfH * aspect;
+    orthoCamera.updateProjectionMatrix();
     renderer.setSize(w, h);
   }
   window.addEventListener('resize', resize);
@@ -200,9 +286,7 @@ export function createEngine(container, { onTick, onCameraMove } = {}) {
     rafId = requestAnimationFrame(animate);
     const dt = Math.min(0.1, (ts - lastTs) / 1000);
     lastTs = ts;
-    if (dt > 0) {
-      fpsSmooth = fpsSmooth * 0.92 + (1 / dt) * 0.08;
-    }
+    if (dt > 0) fpsSmooth = fpsSmooth * 0.92 + (1 / dt) * 0.08;
     frameCount += 1;
 
     if (onTick) onTick(dt, ts);
@@ -210,19 +294,25 @@ export function createEngine(container, { onTick, onCameraMove } = {}) {
     clampTarget();
     updateShadowBounds();
 
-    if (onCameraMove) onCameraMove(camera, controls);
-    renderer.render(scene, camera);
+    if (onCameraMove) onCameraMove(activeCamera, controls);
+    renderer.render(scene, activeCamera);
   }
   rafId = requestAnimationFrame(animate);
 
   return {
     scene,
-    camera,
+    get camera() { return activeCamera; },
+    perspCamera,
+    orthoCamera,
     controls,
     renderer,
     sun,
     setSunHour,
     getSunHour: () => sunHour,
+    getCameraMode: () => cameraMode,
+    getActiveCamera: () => activeCamera,
+    getEffectiveViewDistance,
+    setCameraMode,
     getFps: () => Math.round(fpsSmooth),
     getDrawCalls: () => renderer.info.render.calls,
     getFrameCount: () => frameCount,

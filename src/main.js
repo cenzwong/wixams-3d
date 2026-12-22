@@ -3,6 +3,7 @@ import { createEngine } from './scene/engine.js';
 import { buildTownLayer } from './scene/townLayer.js';
 import { buildZoneLayer } from './scene/zoneLayer.js';
 import { buildPlotLayer } from './scene/plotLayer.js';
+import { buildSitePlanLayer } from './scene/sitePlanLayer.js';
 import { createCameraRig } from './scene/cameraRig.js';
 import { createLabelsOverlay } from './scene/labels.js';
 import { mountAppUI } from './ui/appUI.js';
@@ -33,15 +34,24 @@ async function boot() {
       },
     });
 
-    cameraRig = createCameraRig(engine.camera, engine.controls);
+    cameraRig = createCameraRig(engine);
 
     const townLayer = buildTownLayer(data.context);
     engine.scene.add(townLayer.group);
 
-    const zoneLayer = buildZoneLayer(data.zones);
+    const allPlots = [
+      ...(data.plots?.plots || []),
+      ...(data.developerPlans?.plots || []),
+    ];
+    const developerParcels = data.developerPlans?.parcels || [];
+
+    const zoneLayer = buildZoneLayer(data.zones, developerParcels);
     engine.scene.add(zoneLayer.group);
 
-    const plotLayer = buildPlotLayer(data.plots);
+    const sitePlanLayer = buildSitePlanLayer(data.sitePlanInventory);
+    engine.scene.add(sitePlanLayer.group);
+
+    const plotLayer = buildPlotLayer(allPlots);
     engine.scene.add(plotLayer.group);
 
     const labels = createLabelsOverlay(stage, {
@@ -49,19 +59,21 @@ async function boot() {
         if (!uiRef || !payload) return;
         if (payload.type === 'plot') uiRef.selectPlot(payload.plot, { fly: true, close: true });
         else if (payload.type === 'zone') uiRef.selectZone(payload.feature, { fly: true });
+        else if (payload.type === 'view') uiRef.goToView(payload.viewId);
         else if (payload.type === 'street') cameraRig.flyTo({ target: [payload.x, 0, payload.z], offset: [55, 110, 120] });
       },
     });
-    labels.populate({ zones: data.zones, plots: data.plots?.plots || [], context: data.context });
+    labels.populate({ zones: data.zones, plots: allPlots, context: data.context });
 
     uiRef = mountAppUI({
       engine,
       cameraRig,
       townLayer,
       zoneLayer,
+      sitePlanLayer,
       plotLayer,
       labels,
-      data,
+      data: { ...data, allPlots, developerParcels },
     });
 
     loaderEl.classList.add('is-hidden');
