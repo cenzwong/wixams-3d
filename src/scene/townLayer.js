@@ -1,0 +1,502 @@
+import * as THREE from 'three';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+
+/**
+ * Normalizes a BufferGeometry so mergeGeometries never fails on mismatched attributes/indexing.
+ */
+function prepForMerge(geo) {
+  const g = geo.index ? geo.toNonIndexed() : geo.clone();
+  if (!g.attributes.normal) g.computeVertexNormals();
+  // Strip uv / uv1 so all geometries share identical attribute keys
+  for (const key of Object.keys(g.attributes)) {
+    if (key !== 'position' && key !== 'normal') {
+      g.deleteAttribute(key);
+    }
+  }
+  return g;
+}
+
+/**
+ * Builds a flat ground polygon lying in XZ plane from [[x, z], ...]
+ * Maps scene (x, z) -> Shape (x, -z), then rotateX(-PI/2) -> world (x, y, z).
+ */
+function makeFlatPoly(pts, y = 0) {
+  if (!pts || pts.length < 3) return null;
+  const shape = new THREE.Shape();
+  shape.moveTo(pts[0][0], -pts[0][1]);
+  for (let i = 1; i < pts.length; i++) {
+    shape.lineTo(pts[i][0], -pts[i][1]);
+  }
+  shape.closePath();
+  const geo = new THREE.ShapeGeometry(shape);
+  geo.rotateX(-Math.PI / 2);
+  if (y) geo.translate(0, y, 0);
+  return prepForMerge(geo);
+}
+
+/**
+ * Extrudes a building footprint [[x, z], ...] cleanly upward from y=0 to height h.
+ */
+function makeExtrudedPoly(pts, h, yBase = 0) {
+  if (!pts || pts.length < 3) return null;
+  const shape = new THREE.Shape();
+  shape.moveTo(pts[0][0], -pts[0][1]);
+  for (let i = 1; i < pts.length; i++) {
+    shape.lineTo(pts[i][0], -pts[i][1]);
+  }
+  shape.closePath();
+  const geo = new THREE.ExtrudeGeometry(shape, { depth: h, bevelEnabled: false, curveSegments: 1 });
+  geo.rotateX(-Math.PI / 2);
+  if (yBase) geo.translate(0, yBase, 0);
+  return prepForMerge(geo);
+}
+
+/**
+ * Creates a thick ribbon strip on the ground following a polyline [[x, z], ...].
+ */
+function makeRibbon(pts, width, y = 0.08) {
+  if (!pts || pts.length < 2) return null;
+  const hw = width * 0.5;
+  const positions = [];
+  const normals = [];
+  const up = [0, 1, 0];
+
+  for (let i = 0; i < pts.length - 1; i++) {
+    const [x0, z0] = pts[i];
+    const [x1, z1] = pts[i + 1];
+    const dx = x1 - x0;
+    const dz = z1 - z0;
+    const len = Math.hypot(dx, dz);
+    if (len < 0.05) continue;
+    const nx = (-dz / len) * hw;
+    const nz = (dx / len) * hw;
+
+    // Quad as two CCW triangles facing +Y
+    const ax = x0 + nx, az = z0 + nz;
+    const bx = x0 - nx, bz = z0 - nz;
+    const cx = x1 - nx, cz = z1 - nz;
+    const ex = x1 + nx, ez = z1 + nz;
+
+    positions.push(
+      ax, y, az,  ex, y, ez,  bx, y, bz,
+      bx, y, bz,  ex, y, ez,  cx, y, cz
+    );
+    for (let k = 0; k < 6; k++) normals.push(...up);
+  }
+  if (!positions.length) return null;
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+  geo.setAttribute('normal', new THREE.Float32BufferAttribute(normals, 3));
+  return geo;
+}
+
+/**
+ * Builds the pitched hip/gable cap on a residential building by extruding the
+ * footprint with slight inward taper (creates convincing roof relief at town scale!).
+ */
+function makeRoofCap(pts, eaveY, capH = 1.45) {
+  if (!pts || pts.length < 3) return null;
+  let cx = 0;
+  let cz = 0;
+  for (const [x, z] of pts) {
+    cx += x;
+    cz += z;
+  }
+  cx /= pts.length;
+  cz /= pts.length;
+
+  const n = pts.length;
+  const pos = [];
+  const shrink = 0.58;
+  const inset = pts.map(([x, z]) => [cx + (x - cx) * shrink, cz + (z - cz) * shrink]);
+
+  // Sloped roof skirt quads
+  for (let i = 0; i < n; i++) {
+    const j = (i + 1) % n;
+    const [x0, z0] = pts[i];
+    const [x1, z1] = pts[j];
+    const [ix0, iz0] = inset[i];
+    const [ix1, iz1] = inset[j];
+    pos.push(
+      x0, eaveY, z0,  x1, eaveY, z1,  ix1, eaveY + capH, iz1,
+      x0, eaveY, z0,  ix1, eaveY + capH, iz1,  ix0, eaveY + capH, iz0
+    );
+  }
+  // Flat ridge cap fan
+  for (let i = 1; i < n - 1; i++) {
+    pos.push(
+      inset[0][0], eaveY + capH, inset[0][1],
+      inset[i][0], eaveY + capH, inset[i][1],
+      inset[i + 1][0], eaveY + capH, inset[i + 1][1]
+    );
+  }
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  geo.computeVertexNormals();
+  return prepForMerge(geo);
+}
+
+function pointInPoly(px, pz, pts) {
+  let inside = false;
+  for (let i = 0, j = pts.length - 1; i < pts.length; j = i++) {
+    const [xi, zi] = pts[i];
+    const [xj, zj] = pts[j];
+    if ((zi > pz) !== (zj > pz) && px < ((xj - xi) * (pz - zi)) / ((zj - zi) || 1e-12) + xi) {
+      inside = !inside;
+    }
+  }
+  return inside;
+}
+
+// Deterministic PRNG for reproducible tree placement
+function mulberry32(seed) {
+  let a = seed >>> 0;
+  return () => {
+    a |= 0;
+    a = (a + 0x6d2b79f5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+function hashId(id) {
+  let h = 2166136261;
+  const s = String(id);
+  for (let i = 0; i < s.length; i++) {
+    h ^= s.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return h >>> 0;
+}
+
+/**
+ * Constructs the entire Wixams town context layer:
+ * - Architectural ground plinth & countryside
+ * - Greenways, parks, woodland, sports pitches
+ * - Lakes & Elstow Brook
+ * - Hierarchical road network & Midland Main Line railway
+ * - 4,200+ real OSM buildings merged into < 10 draw calls
+ * - Instanced low-poly trees inside real woodland / park polygons
+ */
+export function buildTownLayer(context) {
+  const group = new THREE.Group();
+  group.name = 'TownContextLayer';
+
+  // 1) Base countryside terrain
+  const groundGeo = new THREE.PlaneGeometry(7600, 7600);
+  groundGeo.rotateX(-Math.PI / 2);
+  const groundMat = new THREE.MeshStandardMaterial({
+    color: 0xdce3d2,
+    roughness: 0.96,
+    metalness: 0.0,
+  });
+  const ground = new THREE.Mesh(groundGeo, groundMat);
+  ground.position.y = -0.15;
+  ground.receiveShadow = true;
+  group.add(ground);
+
+  // Subtle architectural drafting grid on far outer ground
+  const grid = new THREE.GridHelper(4800, 48, 0xc3ccb7, 0xcfd7c4);
+  grid.position.y = -0.05;
+  grid.material.opacity = 0.28;
+  grid.material.transparent = true;
+  group.add(grid);
+
+  // 2) Green spaces (grass, park, pitch, wood)
+  const greenBuckets = { grass: [], park: [], pitch: [], wood: [] };
+  const greenY = { grass: 0.02, park: 0.035, pitch: 0.05, wood: 0.045 };
+  for (const g of context.greens || []) {
+    const geo = makeFlatPoly(g.pts, greenY[g.kind] || 0.02);
+    if (geo && greenBuckets[g.kind]) greenBuckets[g.kind].push(geo);
+  }
+  const greenColors = {
+    grass: 0xc2d4ae,
+    park: 0xb1c999,
+    pitch: 0x99bc80,
+    wood: 0x93ad81,
+  };
+  for (const [kind, list] of Object.entries(greenBuckets)) {
+    if (!list.length) continue;
+    const merged = mergeGeometries(list, false);
+    const mat = new THREE.MeshStandardMaterial({
+      color: greenColors[kind],
+      roughness: 0.95,
+      polygonOffset: true,
+      polygonOffsetFactor: -1,
+      polygonOffsetUnits: -1,
+    });
+    const mesh = new THREE.Mesh(merged, mat);
+    mesh.receiveShadow = true;
+    group.add(mesh);
+  }
+
+  // 3) Water bodies & streams
+  const waterGeos = [];
+  for (const wp of context.waterPolys || []) {
+    const geo = makeFlatPoly(wp.pts, 0.08);
+    if (geo) waterGeos.push(geo);
+  }
+  for (const wl of context.waterLines || []) {
+    const geo = makeRibbon(wl.pts, wl.cls === 'river' ? 6.0 : 2.6, 0.075);
+    if (geo) waterGeos.push(geo);
+  }
+  if (waterGeos.length) {
+    const waterMesh = new THREE.Mesh(
+      mergeGeometries(waterGeos, false),
+      new THREE.MeshStandardMaterial({
+        color: 0x86b4c4,
+        roughness: 0.28,
+        metalness: 0.08,
+        polygonOffset: true,
+        polygonOffsetFactor: -2,
+        polygonOffsetUnits: -2,
+      })
+    );
+    waterMesh.receiveShadow = true;
+    group.add(waterMesh);
+  }
+
+  // 4) Road hierarchy
+  const roadStyles = {
+    trunk: { width: 12.0, color: 0x767c80, y: 0.16 },
+    primary: { width: 9.5, color: 0x80868a, y: 0.15 },
+    secondary: { width: 8.2, color: 0x8b9094, y: 0.14 },
+    tertiary: { width: 7.0, color: 0x9aa0a2, y: 0.13 },
+    residential: { width: 5.4, color: 0xaab0af, y: 0.12 },
+    service: { width: 3.4, color: 0xbac0bc, y: 0.105 },
+    construction: { width: 5.2, color: 0xd4b68c, y: 0.115 },
+    path: { width: 1.9, color: 0xd5cdb9, y: 0.095 },
+  };
+  const roadBuckets = Object.fromEntries(Object.keys(roadStyles).map((k) => [k, []]));
+  for (const rd of context.roads || []) {
+    const st = roadStyles[rd.cls];
+    if (!st) continue;
+    const geo = makeRibbon(rd.pts, st.width, st.y);
+    if (geo) roadBuckets[rd.cls].push(geo);
+  }
+  for (const [cls, list] of Object.entries(roadBuckets)) {
+    if (!list.length) continue;
+    const mesh = new THREE.Mesh(
+      mergeGeometries(list, false),
+      new THREE.MeshStandardMaterial({
+        color: roadStyles[cls].color,
+        roughness: 0.92,
+        polygonOffset: true,
+        polygonOffsetFactor: -3,
+        polygonOffsetUnits: -3,
+      })
+    );
+    mesh.receiveShadow = true;
+    group.add(mesh);
+  }
+
+  // 5) Midland Main Line railway corridor
+  const railBallast = [];
+  const railTrack = [];
+  for (const rw of context.railways || []) {
+    const b = makeRibbon(rw.pts, 8.8, 0.22);
+    if (b) railBallast.push(b);
+    const t = makeRibbon(rw.pts, 1.8, 0.30);
+    if (t) railTrack.push(t);
+  }
+  if (railBallast.length) {
+    const bm = new THREE.Mesh(
+      mergeGeometries(railBallast, false),
+      new THREE.MeshStandardMaterial({ color: 0x9b948b, roughness: 0.96 })
+    );
+    bm.receiveShadow = true;
+    group.add(bm);
+  }
+  if (railTrack.length) {
+    const tm = new THREE.Mesh(
+      mergeGeometries(railTrack, false),
+      new THREE.MeshStandardMaterial({ color: 0x4b5156, roughness: 0.65, metalness: 0.45 })
+    );
+    group.add(tm);
+  }
+
+  // 6) Merged OSM Buildings by natural architectural palette
+  const buckets = {
+    resWarm: [],
+    resLight: [],
+    resBrick: [],
+    roofSlate: [],
+    roofClay: [],
+    school: [],
+    industrial: [],
+    commercial: [],
+    garage: [],
+    construction: [],
+  };
+  const roofBuckets = []; // keep track for visual mode toggling
+
+  for (const b of context.buildings || []) {
+    if (b.k === 'construction') {
+      const geo = makeExtrudedPoly(b.pts, Math.max(3.6, b.h));
+      if (geo) buckets.construction.push(geo);
+      continue;
+    }
+    if (b.k === 'garage') {
+      const geo = makeExtrudedPoly(b.pts, b.h);
+      if (geo) buckets.garage.push(geo);
+      continue;
+    }
+    if (b.k === 'industrial') {
+      const geo = makeExtrudedPoly(b.pts, b.h);
+      if (geo) buckets.industrial.push(geo);
+      continue;
+    }
+    if (b.k === 'school') {
+      const geo = makeExtrudedPoly(b.pts, b.h);
+      if (geo) buckets.school.push(geo);
+      continue;
+    }
+    if (b.k === 'commercial' || b.k === 'retail') {
+      const geo = makeExtrudedPoly(b.pts, b.h);
+      if (geo) buckets.commercial.push(geo);
+      continue;
+    }
+
+    // Residential / apartments / other: wall extrusion + subtle pitched roof cap
+    const eave = Math.max(3.2, b.h - 1.55);
+    const wallGeo = makeExtrudedPoly(b.pts, eave);
+    const hVal = hashId(b.id) % 3;
+    if (wallGeo) {
+      if (hVal === 0) buckets.resWarm.push(wallGeo);
+      else if (hVal === 1) buckets.resLight.push(wallGeo);
+      else buckets.resBrick.push(wallGeo);
+    }
+    const rCap = makeRoofCap(b.pts, eave, Math.min(2.1, 1.4 + (hashId(b.id) % 5) * 0.14));
+    if (rCap) {
+      if ((hashId(b.id) & 1) === 0) buckets.roofSlate.push(rCap);
+      else buckets.roofClay.push(rCap);
+    }
+  }
+
+  const matDefs = {
+    resWarm: { color: 0xe6dac4, roughness: 0.86 },
+    resLight: { color: 0xf1ebe0, roughness: 0.84 },
+    resBrick: { color: 0xd1b198, roughness: 0.88 },
+    roofSlate: { color: 0x565c64, roughness: 0.78 },
+    roofClay: { color: 0x8f6653, roughness: 0.82 },
+    school: { color: 0xdcd2be, roughness: 0.80 },
+    industrial: { color: 0xd3dae0, roughness: 0.72 },
+    commercial: { color: 0xc9ced1, roughness: 0.76 },
+    garage: { color: 0xd8d2c7, roughness: 0.90 },
+    construction: { color: 0xd99a4e, roughness: 0.75, transparent: true, opacity: 0.78 },
+  };
+
+  const naturalColors = {};
+  const buildingMeshes = {};
+
+  for (const [key, list] of Object.entries(buckets)) {
+    if (!list.length) continue;
+    const def = matDefs[key];
+    const mat = new THREE.MeshStandardMaterial({
+      color: def.color,
+      roughness: def.roughness,
+      transparent: Boolean(def.transparent),
+      opacity: def.opacity ?? 1.0,
+    });
+    const mesh = new THREE.Mesh(mergeGeometries(list, false), mat);
+    mesh.castShadow = key !== 'garage';
+    mesh.receiveShadow = true;
+    mesh.name = `TownBuildings_${key}`;
+    group.add(mesh);
+    buildingMeshes[key] = mesh;
+    naturalColors[key] = def.color;
+    if (key.startsWith('roof')) roofBuckets.push(mesh);
+  }
+
+  // 7) Instanced architectural trees placed strictly inside OSM wood/park polygons
+  const rng = mulberry32(20261222);
+  const treeMatrices = [];
+  const trunkMatrices = [];
+  const dummy = new THREE.Object3D();
+
+  const treeZones = (context.greens || []).filter((g) => g.kind === 'wood' || g.kind === 'park');
+  const MAX_TREES = 680;
+  for (const z of treeZones) {
+    if (treeMatrices.length >= MAX_TREES) break;
+    let minX = Infinity, maxX = -Infinity, minZ = Infinity, maxZ = -Infinity;
+    for (const [x, zp] of z.pts) {
+      if (x < minX) minX = x;
+      if (x > maxX) maxX = x;
+      if (zp < minZ) minZ = zp;
+      if (zp > maxZ) maxZ = zp;
+    }
+    const approxArea = (maxX - minX) * (maxZ - minZ);
+    const density = z.kind === 'wood' ? 0.0018 : 0.00045;
+    const target = Math.min(z.kind === 'wood' ? 55 : 22, Math.max(2, Math.round(approxArea * density)));
+    let placed = 0;
+    let tries = 0;
+    while (placed < target && tries < target * 6 && treeMatrices.length < MAX_TREES) {
+      tries += 1;
+      const x = minX + rng() * (maxX - minX);
+      const zp = minZ + rng() * (maxZ - minZ);
+      if (!pointInPoly(x, zp, z.pts)) continue;
+      const scale = 0.72 + rng() * 0.75;
+      const rot = rng() * Math.PI * 2;
+      dummy.position.set(x, 3.6 * scale, zp);
+      dummy.rotation.set(0, rot, 0);
+      dummy.scale.set(scale * 2.5, scale * 3.1, scale * 2.5);
+      dummy.updateMatrix();
+      treeMatrices.push(dummy.matrix.clone());
+
+      dummy.position.set(x, 1.3 * scale, zp);
+      dummy.scale.set(scale * 0.36, scale * 2.6, scale * 0.36);
+      dummy.updateMatrix();
+      trunkMatrices.push(dummy.matrix.clone());
+      placed += 1;
+    }
+  }
+
+  if (treeMatrices.length) {
+    const canopyGeo = new THREE.IcosahedronGeometry(1, 1);
+    const canopyMat = new THREE.MeshStandardMaterial({ color: 0x6f8f66, roughness: 0.92 });
+    const canopies = new THREE.InstancedMesh(canopyGeo, canopyMat, treeMatrices.length);
+    canopies.castShadow = true;
+    canopies.receiveShadow = true;
+    const palette = [0x6d8e63, 0x7b9a6d, 0x5f7f58, 0x869e6d];
+    const tmpCol = new THREE.Color();
+    treeMatrices.forEach((m, i) => {
+      canopies.setMatrixAt(i, m);
+      tmpCol.setHex(palette[i % palette.length]);
+      canopies.setColorAt(i, tmpCol);
+    });
+    canopies.instanceMatrix.needsUpdate = true;
+    if (canopies.instanceColor) canopies.instanceColor.needsUpdate = true;
+    group.add(canopies);
+
+    const trunkGeo = new THREE.CylinderGeometry(0.65, 1, 1, 6);
+    const trunkMat = new THREE.MeshStandardMaterial({ color: 0x6d5846, roughness: 0.95 });
+    const trunks = new THREE.InstancedMesh(trunkGeo, trunkMat, trunkMatrices.length);
+    trunkMatrices.forEach((m, i) => trunks.setMatrixAt(i, m));
+    trunks.instanceMatrix.needsUpdate = true;
+    group.add(trunks);
+  }
+
+  /**
+   * Subtle contextual dimming in analytical overlay modes so interactive
+   * Willow Grove plots pop crisply against town massing.
+   */
+  function setVisualMode(mode) {
+    const muted = mode !== 'natural';
+    for (const [key, mesh] of Object.entries(buildingMeshes)) {
+      if (key === 'construction') {
+        mesh.material.color.setHex(mode === 'construction' ? 0xd97724 : mode === 'planning' ? 0x7d868c : naturalColors[key]);
+        continue;
+      }
+      if (!muted) {
+        mesh.material.color.setHex(naturalColors[key]);
+        mesh.material.opacity = matDefs[key].opacity ?? 1.0;
+      } else {
+        const tint = key.startsWith('roof') ? 0xb5bab8 : 0xe4e6e2;
+        mesh.material.color.setHex(tint);
+      }
+    }
+  }
+
+  return { group, setVisualMode };
+}
