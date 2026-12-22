@@ -1350,7 +1350,7 @@ def main() -> None:
         "greens": len(ctx["greens"]),
     }
     summary = build_sources_summary(
-        REPO_ROOT / "wixams_source_manifest_2026-12-22.json",
+        REPO_ROOT / "docs" / "wixams_source_manifest_2026-12-22.json",
         wg["metadata"],
         osm_counts,
     )

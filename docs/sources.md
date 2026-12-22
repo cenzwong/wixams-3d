@@ -37,7 +37,7 @@ Planning permission, physical construction, and marketing sales availability are
 - **Supersession & separation:** Rough OSM `highway=construction` way `1388880379` is suppressed in favour of the exact Barratt Parcel 3.1 carriageways. `masterplan_2025` unallocated-parcel roads are clipped outside Parcel 3.1 so developer plans always take precedence there. Unbuilt Town Centre, Station Quarter, and unallocated-parcel roads are tagged `status: "planned"` (`planned_primary` / `planned_residential`) and rendered distinctly with dashed centrelines.
 
 ### 5. Curated 71-Source Research Inventory
-See [`wixams_source_manifest_2026-12-22.json`](../wixams_source_manifest_2026-12-22.json) and [`README_Wixams_Sources.md`](../README_Wixams_Sources.md) for the complete 71-source bibliography across all Wixams villages, Town Centre (`26/00991/REM`), Station Quarter (Network Rail Dec 2026 update, planned 2030 opening), and wider proposals.
+See [`wixams_source_manifest_2026-12-22.json`](./wixams_source_manifest_2026-12-22.json) and [`README_Wixams_Sources.md`](./README_Wixams_Sources.md) for the complete 71-source bibliography across all Wixams villages, Town Centre (`26/00991/REM`), Station Quarter (Network Rail Dec 2026 update, planned 2030 opening), and wider proposals.
 
 ---
 

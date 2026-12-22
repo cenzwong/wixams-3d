@@ -8,7 +8,7 @@ Interactive, semi-realistic Three.js 3D Digital Twin and planning explorer for *
 
 ## What's Included
 
-- **Town Viewer (Phase 1):** Lightweight Three.js architectural masterplan rendering 4,291+ real OpenStreetMap building footprints (merged into < 12 draw calls with pitched residential roof relief), full road hierarchy, Midland Main Line railway, lakes, greenways, instanced woodland/park trees, and SunCalc-driven June daylight shadows.
+- **Town Viewer (Phase 1):** Lightweight Three.js architectural masterplan rendering 4,291+ real OpenStreetMap building footprints (merged into < 12 draw calls with pitched residential roof relief), high-contrast road hierarchy (OSM + Barratt Parcel 3.1 site-plan + 2025 Illustrative Masterplan roads with kerbs and centrelines), Midland Main Line railway, lakes, greenways, instanced woodland/park trees, and SunCalc-driven June daylight shadows.
 - **Source-Grounded Zones:** Village 1–4 boundaries, Town Centre (`26/00991/REM`, marked *Proposed / Not built*), Station Quarter (planned 2030 opening), wider proposed schemes (dashed outlines), and toggleable Bedford Borough / Central Bedfordshire council boundary.
 - **Willow Grove Plot Explorer (Phase 2):** 341 aligned Barratt Homes plots across `R8/R9`, `Parcel 3.1 (1B)`, and `Parcel 3.1 (2B)` with:
   - Click-to-select & hover highlight + tooltip.
@@ -49,8 +49,13 @@ wixams-3d/
 ├── public/data/                # Compact source-backed JSON & GeoJSON datasets
 ├── scripts/
 │   ├── build.mjs               # esbuild static bundler -> dist/
-│   └── build_data.py           # Reproducible KML + OSM + Barratt GCP alignment pipeline
-├── docs/sources.md             # Licensing, projection, RMSE residuals & data gaps
+│   ├── build_data.py           # Reproducible KML + OSM + Barratt GCP alignment pipeline
+│   └── masterplan_roads.json   # Digitized Barratt 3.1 & 2025 Masterplan roads/open space
+├── docs/
+│   ├── sources.md              # Licensing, projection, RMSE residuals & data gaps
+│   ├── handoff.md              # Implementation handoff notes
+│   ├── README_Wixams_Sources.md
+│   └── wixams_source_manifest_2026-12-22.json
 ├── tests/                      # Node test runner suite
 └── .github/workflows/deploy-pages.yml
 ```
