@@ -485,6 +485,139 @@
           ]
         }
       ]
+    },
+    "dwh_willow_grove_r6_r7": {
+      "a": 0.2876643,
+      "b": 0.0106858,
+      "tx": -105.653,
+      "ty": -184.249,
+      "scale": 0.287863,
+      "rotationDeg": 2.127,
+      "rmseM": 1.96,
+      "maxFitResidualM": 2.37,
+      "fitResidualsM": [
+        1.44,
+        2.37,
+        1.7,
+        2.17
+      ],
+      "gcpCount": 4,
+      "dof": 4,
+      "fitLabels": [
+        "RB_PRIM",
+        "K123",
+        "K125",
+        "K126"
+      ],
+      "checkCount": 3,
+      "independentCheckRmseM": 3.71,
+      "maxCheckResidualM": 6.18,
+      "checkDetails": [
+        {
+          "label": "K128",
+          "errM": 1.05,
+          "pred": [
+            52.3,
+            -141.5
+          ],
+          "obs": [
+            52.7,
+            -140.5
+          ]
+        },
+        {
+          "label": "K130",
+          "errM": 1.43,
+          "pred": [
+            41.1,
+            -147.7
+          ],
+          "obs": [
+            40.6,
+            -146.3
+          ]
+        },
+        {
+          "label": "K127",
+          "errM": 6.18,
+          "pred": [
+            58.9,
+            -139.5
+          ],
+          "obs": [
+            63.9,
+            -135.8
+          ]
+        }
+      ]
+    },
+    "dwh_willow_grove_2024": {
+      "a": -0.0194811,
+      "b": 0.5828787,
+      "tx": 629.052,
+      "ty": -589.934,
+      "scale": 0.583204,
+      "rotationDeg": 91.914,
+      "rmseM": 7.5,
+      "maxFitResidualM": 11.3,
+      "fitResidualsM": [
+        5.72,
+        6.16,
+        11.3,
+        5.15
+      ],
+      "gcpCount": 4,
+      "dof": 4,
+      "checkCount": 1,
+      "independentCheckRmseM": 11.45,
+      "checkDetails": [
+        {
+          "label": "TOWN_PARK",
+          "errM": 11.45,
+          "pred": [
+            -65.4,
+            38.9
+          ],
+          "obs": [
+            -63.6,
+            50.2
+          ]
+        }
+      ]
+    },
+    "dwh_willow_grove_overall": {
+      "a": -0.0194811,
+      "b": 0.5828787,
+      "tx": 629.052,
+      "ty": -589.934,
+      "scale": 0.583204,
+      "rotationDeg": 91.914,
+      "rmseM": 7.5,
+      "maxFitResidualM": 11.3,
+      "fitResidualsM": [
+        5.72,
+        6.16,
+        11.3,
+        5.15
+      ],
+      "gcpCount": 4,
+      "dof": 4,
+      "checkCount": 1,
+      "independentCheckRmseM": 11.45,
+      "checkDetails": [
+        {
+          "label": "TOWN_PARK",
+          "errM": 11.45,
+          "pred": [
+            -65.4,
+            38.9
+          ],
+          "obs": [
+            -63.6,
+            50.2
+          ]
+        }
+      ]
     }
   },
   "countsByPlan": {
@@ -512,6 +645,10 @@
       "buildings": 46,
       "units": 95
     },
+    "v2-dwh-willow-grove": {
+      "buildings": 43,
+      "units": 177
+    },
     "tc-urban-civic-26-00991-rem": {
       "buildings": 6,
       "units": 6
@@ -523,6 +660,7 @@
     "v3-taylor-wimpey-ph1": 27,
     "v3-taylor-wimpey-ph2": 8,
     "v4-bellway-brook-meadows-2026": 14,
-    "v2-barratt-31-1b-sales": 2
+    "v2-barratt-31-1b-sales": 2,
+    "v2-dwh-willow-grove": 2
   }
 }

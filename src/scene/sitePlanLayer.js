@@ -124,8 +124,12 @@ export function buildSitePlanLayer(inventory) {
     ];
     const spanM = Math.max(Math.max(...xs) - Math.min(...xs), Math.max(...zs) - Math.min(...zs));
 
-    // Default visible: Barratt 3.1 overlays on, town-wide masterplan off initially so detailed plans stand out
-    const defaultVisible = plan.coverageStatus === 'georeferenced_overlay' && plan.village !== 'town-wide';
+    // Default visible: detailed parcel overlays on; town-wide & 1.2 km overall S73 sheet off initially
+    const defaultVisible = (
+      plan.coverageStatus === 'georeferenced_overlay'
+      && plan.village !== 'town-wide'
+      && plan.id !== 'v2-dwh-barratt-willow-grove-2024'
+    );
     const defaultOpacity = plan.village === 'town-wide' ? 0.55 : 0.78;
 
     const entry = {

@@ -555,7 +555,7 @@ def main() -> None:
 
     ctx = json.load(open(Path(__file__).resolve().parent.parent / "public" / "data" / "town-context.json"))
     gu.render_alignment_crosscheck(
-        PLAN_DIR / "greenway_view_hopkins_tilia.jpg",
+        PLAN_DIR / "tilia_hopkins_greenway_view_joint.jpg",
         tf_jpg,
         SCRATCH / "verify" / "gw_footprints.png",
         osm_roads=ctx["roads"],

@@ -88,6 +88,11 @@ def main() -> None:
     gw = json.load(open(SCRATCH / "gw_digitised.json", encoding="utf-8"))
     other = json.load(open(SCRATCH / "other_developers_digitised.json", encoding="utf-8"))
     all_tfs = json.load(open(SCRATCH / "tf_all_locked.json", encoding="utf-8"))
+    dwh_path = SCRATCH / "dwh_digitised.json"
+    dwh = json.load(open(dwh_path, encoding="utf-8")) if dwh_path.exists() else {"buildings": []}
+    dwh_tf_path = SCRATCH / "tf_dwh_locked.json"
+    if dwh_tf_path.exists():
+        all_tfs.update(json.load(open(dwh_tf_path, encoding="utf-8")))
 
     # 1) Build unified developer-plans.json (preserve Town Centre 6 conceptual blocks + all 6 parcels)
     tc_blocks = [p for p in dp_existing["plots"] if p.get("village") == "town-centre"]
@@ -114,8 +119,17 @@ def main() -> None:
             p["plotDigitisationStatus"] = "partial_footprints"
             p["geometryConfidence"] = "developer_illustrative"
             p["note"] = "Official McBains / Vistry 133-home Parcel 3.2 layout (BorBPC65/4/20) with 9 named roads & 125 building footprints (approximate alignment: check RMSE 16.35 m pending council survey)."
+        elif sid == "v2-dwh-willow-grove":
+            p["plotDigitisationStatus"] = "partial_footprints"
+            p["geometryConfidence"] = "verified_approved"
+            p["sourceUrl"] = "https://edrms.bedford.gov.uk/OpenDocument.aspx?id=8aC4w938zp7vfLUxnRgbbg%3d%3d&name=20+02603+MAR+V010B.pdf"
+            p["note"] = "Official Bedford Borough Council approved planning layouts (20/02603/MAR 0232 D5-P4 R6–R7, 0231 D5-P4 R1a & 23/01616/M73 S73 Overall). R6–R7 fit RMSE 1.96 m, indep. check RMSE 3.71 m; 43 DWH building blocks extracted. Live retail availability on dwh.co.uk remains Incapsula-gated."
 
-    new_dev_buildings = [ensure_fields(b) for b in gw["buildings"]] + [ensure_fields(b) for b in other["buildings"]]
+    new_dev_buildings = (
+        [ensure_fields(b) for b in gw["buildings"]]
+        + [ensure_fields(b) for b in other["buildings"]]
+        + [ensure_fields(b) for b in dwh.get("buildings", [])]
+    )
     # Re-classify Vistry Parcel 3.2 small terracotta roofs (12..24 m² single-plot halves on 1:500 sheet) as Houses
     for b in new_dev_buildings:
         if b.get("sitePlanId") == "v3-vistry-parcel32-archives-2025" and b.get("propertyType") == "Garage":

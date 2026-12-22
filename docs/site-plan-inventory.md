@@ -4,14 +4,14 @@ Snapshot date: **2026-12-22** | Version `1.0`
 
 ## Coverage Summary
 
-- **Total catalogued plans / gaps:** 21
-- **Georeferenced raster overlays:** 10 (committed under `public/site-plans/`)
-- **Plan Coverage:** saved+georef=10, saved_only=1, url_only=5, missing=3, superseded=2
-- **Model Coverage:** complete=4, partial=5, roads/parcel=1, outline=1, conceptual=1, none=9
-- **Superseded OSM buildings (hidden in Future Build-out, preserved for Present Day):** 98
+- **Total catalogued plans / gaps:** 25
+- **Georeferenced raster overlays:** 12 (committed under `public/site-plans/`)
+- **Plan Coverage:** saved+georef=12, saved_only=5, url_only=4, missing=2, superseded=2
+- **Model Coverage:** complete=6, partial=6, roads/parcel=2, outline=1, conceptual=1, none=9
+- **Superseded OSM buildings (hidden in Future Build-out, preserved for Present Day):** 100
 - **Partially georeferenced (roads / conceptual blocks):** 1
-- **Catalogued, not yet georeferenced:** 5
-- **Missing site plans (Priority 1 gaps):** 3
+- **Catalogued, not yet georeferenced:** 8
+- **Missing site plans (Priority 1 gaps):** 2
 - **Superseded historic plans:** 2
 - **Recorded conflicts / discrepancies:** 4
 
@@ -21,13 +21,17 @@ Snapshot date: **2026-12-22** | Version `1.0`
 
 | Village | Developer | Phase / Drawing | Tier | Ref / Rev | Coverage | Confidence | Alignment | Source |
 |---|---|---|---|---|---|---|---|---|
-| Willow Grove (Village 2) | Barratt Homes / McBains | Willow Grove Parcels R8–R9 Revised Site Layout Plan | `1_approved_planning` | WIXRP-MCB-ZZ-ZZ-DR-A-0233 (D5-P4 (PP3 SV)) | `catalogued_not_georeferenced` | `verified_approved` | Not fitted | [Link](https://cms-centralbedfordshire-uk.azeusconvene.com/data/9bfdfb98-2f5d-4a26-b594-e0f1d628e014/parts/6.5%20WIXRP-MCB-ZZ-ZZ-DR-A-0233-D5-P4-Site%20layout%20Plan-Parcels%20R8-R9%20Revised%20-%2009.08.2021%20PP3%20%20SV.pdf) |
+| Willow Grove (Village 2) | Barratt Homes / David Wilson Homes / McBains | Willow Grove Parcels R8–R9 Approved Site Layout (Barratt & DWH) | `1_approved_planning` | WIXRP-MCB-ZZ-ZZ-DR-A-0233 (D5-P4 (20/02603/MAR)) | `catalogued_not_georeferenced` | `verified_approved` | Not fitted | [Link](https://edrms.bedford.gov.uk/OpenDocument.aspx?id=E9brRnmhH7xnXvwU3rHhuQ%3d%3d&name=20+02603+MAR+V011B.pdf) |
 | Willow Grove (Village 2) | Barratt Homes | Barratt Homes R8/R9 Interactive Sales Site Plan | `2_developer_site_plan` | 3dsp_wixams_r8-r9_site-may25 (May 2025 (archived 2026-12-22)) | `georeferenced_overlay` | `developer_illustrative` | RMSE 5.92 m (indep. check 5.14 m) | [Link](https://www.barratthomes.co.uk/new-homes/dev001355-willow-grove/) |
 | Willow Grove (Village 2) | Barratt Homes | Barratt Homes Parcel 3.1 (1B) Site Plan | `2_developer_site_plan` | dev001355-3.1-1b (Snapshot 2026-12-22) | `georeferenced_overlay` | `developer_illustrative` | RMSE 2.78 m | [Link](https://www.barratthomes.co.uk/new-homes/dev001355-willow-grove/) |
 | Willow Grove (Village 2) | Barratt Homes | Barratt Homes Parcel 3.1 (2B) Site Plan | `2_developer_site_plan` | dev001355-3.1-2b (Snapshot 2026-12-22) | `georeferenced_overlay` | `developer_illustrative` | RMSE 4.77 m (indep. check 16.78 m) | [Link](https://www.barratthomes.co.uk/new-homes/dev001355-willow-grove/) |
-| Willow Grove (Village 2) | David Wilson Homes | David Wilson Homes Willow Grove Site Plan & Plot Schedule | `2_developer_site_plan` | dev001897 (pending capture) | `missing_plan` | `missing` | Not fitted | [Link](https://www.dwh.co.uk/new-homes/dev001897-willow-grove/) |
+| Willow Grove (Village 2) | David Wilson Homes | David Wilson Homes — Willow Grove Parcels R6–R7 Approved Site Layout | `1_approved_planning` | WIXRP-MCB-ZZ-ZZ-DR-A-0232 (D5-P4 (archived 2026-12-22)) | `georeferenced_overlay` | `verified_approved` | RMSE 1.96 m (indep. check 3.71 m) | [Link](https://edrms.bedford.gov.uk/OpenDocument.aspx?id=8aC4w938zp7vfLUxnRgbbg%3d%3d&name=20+02603+MAR+V010B.pdf) |
+| Willow Grove (Village 2) | David Wilson Homes & Barratt Homes | David Wilson & Barratt Homes — Willow Grove 2024 Approved S73 Overall (R1a–R9) | `1_approved_planning` | H7519-PL-BBC-102 (REV A (Dec 2023 / approved Jan 2024)) | `georeferenced_overlay` | `verified_approved` | RMSE 7.5 m (indep. check 11.45 m) | [Link](https://edrms.bedford.gov.uk/OpenDocument.aspx?id=%2fblkFZi1%2fmwZs6PS1fBYcA%3d%3d&name=23+01616+M73+V02A..pdf) |
+| Willow Grove (Village 2) | David Wilson Homes | David Wilson Homes — Willow Grove Parcel R1a Approved Site Layout | `1_approved_planning` | WIXRP-MCB-ZZ-ZZ-DR-A-0231 (D5-P4 (archived 2026-12-22)) | `catalogued_not_georeferenced` | `verified_approved` | Not fitted | [Link](https://edrms.bedford.gov.uk/OpenDocument.aspx?id=gUlHU29cw%2ftXzC1afrMi6w%3d%3d&name=20+02603+MAR+V009B.pdf) |
 | Willow Grove (Village 2) | L&Q | L&Q Willow Grove Historic Brochure | `3_brochure_elevation` | 9145-LQ-Willow-Grove (2019-11) | `superseded` | `inferred_schematic` | Not fitted | [Link](https://lqhomes.com/brookview/wp-content/uploads/sites/226/2019/11/9145-LQ-Willow-Grove-brochure_LR.pdf) |
-| Cromwell Place (Village 3) | Tilia Homes & Hopkins Homes | Greenway View Joint Site Plan (Tilia & Hopkins Homes) | `2_developer_site_plan` | greenway-view-site-map-clean-2 / brochures p.24–25 (Oct 2025 (archived 2026-12-22)) | `georeferenced_overlay` | `developer_illustrative` | RMSE 2.94 m (indep. check 2.16 m) | [Link](https://www.hopkinshomes.co.uk/media/kbch2doy/greenway-view-site-map-clean-2.jpg) |
+| Cromwell Place (Village 3) | Tilia Homes & Hopkins Homes | Tilia & Hopkins Homes — Greenway View (Joint Site Plan, 168 Homes) | `2_developer_site_plan` | greenway-view-site-map-clean-2 / brochures p.24–25 (Oct 2025 (archived 2026-12-22)) | `georeferenced_overlay` | `developer_illustrative` | RMSE 2.94 m (indep. check 2.16 m) | [Link](https://www.hopkinshomes.co.uk/media/kbch2doy/greenway-view-site-map-clean-2.jpg) |
+| Cromwell Place (Village 3) | Tilia Homes | Tilia Homes — Greenway View Site Plan (Tilia Brochure Key) | `3_brochure_elevation` | 149600053-tilia-split-brochure p.25 (Oct 2025 (archived 2026-12-22)) | `catalogued_not_georeferenced` | `developer_illustrative` | Not fitted | [Link](https://www.tiliahomes.co.uk/media/fgrexemy/149600053-tilia-split-brouchure-web-only_organized.pdf) |
+| Cromwell Place (Village 3) | Hopkins Homes | Hopkins Homes — Greenway View Site Plan (Hopkins Brochure Key) | `3_brochure_elevation` | tilia-homes-at-hopkins-brochure p.24 (Oct 2025 (archived 2026-12-22)) | `catalogued_not_georeferenced` | `developer_illustrative` | Not fitted | [Link](https://www.hopkinshomes.co.uk/media/wywe3c4k/tilia-homes-at-hopkins-brochure.pdf) |
 | Cromwell Place (Village 3) | Abbey New Homes | Abbey Royal Gardens Phase 1 & 2 Vector Site Layout | `2_developer_site_plan` | 06253-03 (2021-12 (archived 2026-12-22)) | `georeferenced_overlay` | `developer_illustrative` | RMSE 5.42 m (indep. check 6.58 m) | [Link](https://www.abbeynewhomes.co.uk/wp-content/uploads/2021/12/06253-03-Abbey-Homes-Royal-Gardens-Ph1_2-SVG-1.svg) |
 | Cromwell Place (Village 3) | Taylor Wimpey | Taylor Wimpey Cromwell Place Phase 1 Site Plan | `2_developer_site_plan` | Cromwell-Place-web_siteplan (Archived 2026-12-22) | `georeferenced_overlay` | `developer_illustrative` | RMSE 6.42 m (indep. check 4.11 m) | [Link](https://www.taylorwimpey.co.uk/-/twdxmedia/Images/Business-Units/South-Midlands/Sales/Cromwell-Place/Cromwell-Place-web_siteplan.jpg) |
 | Cromwell Place (Village 3) | Taylor Wimpey | Taylor Wimpey Cromwell Place Phase 2 Site Plan | `2_developer_site_plan` | Cromwel-Place-Phase-2-Siteplan-WEB-(1) (Archived 2026-12-22) | `georeferenced_overlay` | `developer_illustrative` | RMSE 0.32 m (indep. check 0.6 m) | [Link](https://www.taylorwimpey.co.uk/-/twdxmedia/Images/Business-Units/South-Midlands/Sales/Cromwell-Place/Cromwel-Place-Phase-2-Siteplan-WEB-%281%29.png) |

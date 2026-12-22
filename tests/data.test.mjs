@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, existsSync } from 'node:fs';
+import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { latLonToScene, sceneToLatLon } from '../src/data/projection.js';
@@ -259,5 +259,21 @@ test('site-plan-inventory.json has dual coverage metrics, valid enums, and repo-
       assert.ok(Array.isArray(p.alignment?.cornersXZ) && p.alignment.cornersXZ.length === 4, `missing cornersXZ for ${p.id}`);
       assert.ok(typeof p.alignment?.rmseM === 'number' && p.alignment.rmseM > 0, `expected numeric rmseM > 0 for ${p.id}`);
     }
+  }
+});
+
+test('Every major Wixams developer has committed site-plans and at least one georeferenced overlay', () => {
+  const inv = readJson('public/data/site-plan-inventory.json');
+  const files = readdirSync(join(root, 'public', 'site-plans'));
+  const requiredPrefixes = ['abbey_', 'barratt_', 'bellway_', 'david_wilson_', 'hopkins_', 'taylor_wimpey_', 'tilia_', 'vistry_'];
+  for (const prefix of requiredPrefixes) {
+    assert.ok(files.some((f) => f.startsWith(prefix)), `missing public/site-plans/ file for developer prefix: ${prefix}`);
+  }
+  const requiredDevTerms = ['abbey', 'barratt', 'bellway', 'david wilson', 'hopkins', 'taylor wimpey', 'tilia', 'vistry'];
+  for (const term of requiredDevTerms) {
+    assert.ok(
+      inv.plans.some((p) => p.coverageStatus === 'georeferenced_overlay' && p.developer.toLowerCase().includes(term)),
+      `missing georeferenced_overlay in inventory for developer: ${term}`
+    );
   }
 });
