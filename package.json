@@ -1,0 +1,19 @@
+{
+  "name": "wixams-3d",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Interactive Three.js 3D Digital Twin and planning explorer for Wixams, Bedfordshire.",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "dev": "node scripts/build.mjs --watch",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "dependencies": {
+    "suncalc": "^1.9.0",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  }
+}
