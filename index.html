@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Wixams 3D Digital Twin · Planning &amp; Plot Explorer</title>
+  <meta name="description" content="Interactive semi-realistic 3D Digital Twin of Wixams, Bedfordshire with source-backed village boundaries, OpenStreetMap massing, Willow Grove plots, and Plot 476 Norbury integration." />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div id="stage" role="application" aria-label="Interactive 3D map of Wixams, Bedfordshire"></div>
+  <div id="ui-root"></div>
+
+  <div id="loader" class="loader" aria-live="polite">
+    <div class="loader__card">
+      <div class="loader__eyebrow">BEDFORDSHIRE · 3D DIGITAL TWIN</div>
+      <div class="loader__title">Wixams Explorer</div>
+      <div class="loader__track"><div id="loader-bar" class="loader__bar"></div></div>
+      <p id="loader-text" class="loader__text">Initializing…</p>
+    </div>
+  </div>
+
+  <script type="module" src="./main.js"></script>
+</body>
+</html>

@@ -1,0 +1,76 @@
+import { loadWixamsData } from './data/loader.js';
+import { createEngine } from './scene/engine.js';
+import { buildTownLayer } from './scene/townLayer.js';
+import { buildZoneLayer } from './scene/zoneLayer.js';
+import { buildPlotLayer } from './scene/plotLayer.js';
+import { createCameraRig } from './scene/cameraRig.js';
+import { createLabelsOverlay } from './scene/labels.js';
+import { mountAppUI } from './ui/appUI.js';
+
+const stage = document.getElementById('stage');
+const loaderEl = document.getElementById('loader');
+const loaderText = document.getElementById('loader-text');
+const loaderBar = document.getElementById('loader-bar');
+
+async function boot() {
+  try {
+    const data = await loadWixamsData((progress, label) => {
+      loaderBar.style.width = `${Math.round(progress * 100)}%`;
+      loaderText.textContent = `Loading ${label}…`;
+    });
+
+    loaderText.textContent = 'Building 3D town geometry…';
+
+    let uiRef = null;
+    let cameraRig = null;
+
+    const engine = createEngine(stage, {
+      onTick(dt) {
+        if (cameraRig) cameraRig.tick(dt);
+      },
+      onCameraMove(camera, controls) {
+        if (uiRef) uiRef.updateHud(camera, controls);
+      },
+    });
+
+    cameraRig = createCameraRig(engine.camera, engine.controls);
+
+    const townLayer = buildTownLayer(data.context);
+    engine.scene.add(townLayer.group);
+
+    const zoneLayer = buildZoneLayer(data.zones);
+    engine.scene.add(zoneLayer.group);
+
+    const plotLayer = buildPlotLayer(data.plots);
+    engine.scene.add(plotLayer.group);
+
+    const labels = createLabelsOverlay(stage, {
+      onSelect({ payload }) {
+        if (!uiRef || !payload) return;
+        if (payload.type === 'plot') uiRef.selectPlot(payload.plot, { fly: true, close: true });
+        else if (payload.type === 'zone') uiRef.selectZone(payload.feature, { fly: true });
+      },
+    });
+    labels.populate({ zones: data.zones, plots: data.plots?.plots || [], context: data.context });
+
+    uiRef = mountAppUI({
+      engine,
+      cameraRig,
+      townLayer,
+      zoneLayer,
+      plotLayer,
+      labels,
+      data,
+    });
+
+    loaderEl.classList.add('is-hidden');
+    setTimeout(() => loaderEl.remove(), 450);
+  } catch (err) {
+    console.error('Wixams 3D failed to initialize:', err);
+    loaderText.textContent = `Error loading viewer: ${err.message}`;
+    loaderText.style.color = '#9e3226';
+    loaderBar.style.background = '#9e3226';
+  }
+}
+
+boot();
