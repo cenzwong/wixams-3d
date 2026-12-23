@@ -137,7 +137,7 @@ export function createDetailPanel(container, {
     const accSt = ACCURACY_STYLES[plot.geometryAccuracy] || ACCURACY_STYLES.site_plan_gcp_aligned;
 
     const linkedPlan = plot.sitePlanId ? inventoryIndex.get(plot.sitePlanId) : null;
-    const alignWarning = plot.alignmentWarning || null;
+    const alignWarning = plot.alignmentWarning || linkedPlan?.alignment?.uncertaintyNote || null;
 
     const specs = [
       plot.unitCount > 1 ? `${plot.unitCount} units` : null,

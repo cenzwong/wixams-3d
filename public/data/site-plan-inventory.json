@@ -171,7 +171,47 @@
             -441.77
           ]
         ],
-        "warning": "Marketing plan does not override approved planning drawing WIXRP-MCB-ZZ-ZZ-DR-A-0233."
+        "checkDetails": [
+          {
+            "label": "318",
+            "errM": 3.71,
+            "pred": [
+              -45.4,
+              -234.4
+            ],
+            "obs": [
+              -47.5,
+              -237.4
+            ]
+          },
+          {
+            "label": "146",
+            "errM": 6.38,
+            "pred": [
+              -72.4,
+              -156.2
+            ],
+            "obs": [
+              -78.7,
+              -155.2
+            ]
+          },
+          {
+            "label": "168",
+            "errM": 4.99,
+            "pred": [
+              -98.2,
+              -203.8
+            ],
+            "obs": [
+              -101.4,
+              -207.7
+            ]
+          }
+        ],
+        "checkMedianM": 4.99,
+        "warning": "Marketing plan does not override approved planning drawing WIXRP-MCB-ZZ-ZZ-DR-A-0233.",
+        "uncertaintyNote": null
       },
       "notes": "142 plot records extracted from Barratt public snapshot; 108+ match existing OSM buildings. Saved & georeferenced in repository.",
       "planCoverage": "saved_georeferenced",
@@ -234,7 +274,8 @@
             418.32
           ]
         ],
-        "warning": "Approved reserved-matters revision not yet verified on council portal; treat house orientations/gardens as developer-illustrative."
+        "warning": "Approved reserved-matters revision not yet verified on council portal; treat house orientations/gardens as developer-illustrative.",
+        "uncertaintyNote": "Fit-only alignment (no independent checkpoints) \u2014 treat positions as approximate."
       },
       "notes": "Contains Plot 476 (Barratt Norbury) at Alder Street / Hazel Road corner. 61 plot pins aligned; 5 OSM construction footprints matched.",
       "planCoverage": "saved_georeferenced",
@@ -299,7 +340,43 @@
             531.87
           ]
         ],
-        "warning": "Re-aligned from 2-point boundary stitch (old 27.18 m check error) to validated 10-GCP fit (RMSE 4.77 m; 8-plot 1B ghost-house check RMSE 16.78 m). Check Plot 467 NW anchor when official OS/survey data is published."
+        "checkDetails": [
+          {
+            "label": "476_GH",
+            "errM": 3.87
+          },
+          {
+            "label": "475_GH",
+            "errM": 11.56
+          },
+          {
+            "label": "474_GH",
+            "errM": 10.4
+          },
+          {
+            "label": "473_GH",
+            "errM": 13.6
+          },
+          {
+            "label": "472_GH",
+            "errM": 10.76
+          },
+          {
+            "label": "471_GH",
+            "errM": 15.09
+          },
+          {
+            "label": "470_GH",
+            "errM": 13.58
+          },
+          {
+            "label": "467_GH",
+            "errM": 35.82
+          }
+        ],
+        "checkMedianM": 12.57,
+        "warning": "Re-aligned from 2-point boundary stitch (old 27.18 m check error) to validated 10-GCP fit (RMSE 4.77 m; 8-plot 1B ghost-house check RMSE 16.78 m). Check Plot 467 NW anchor when official OS/survey data is published.",
+        "uncertaintyNote": "Independent check RMSE 16.78 m \u2014 positions approximate, not survey accurate."
       },
       "notes": "South of Hazel Road along Alder Street. Requires independent ground-control validation once OSM or official planning drawings cover the southern loop.",
       "planCoverage": "saved_georeferenced",
@@ -374,7 +451,47 @@
             232.58
           ]
         ],
-        "warning": "Approved council planning layout georeferenced cleanly (fit 1.96 m, check 3.71 m). Live retail sales status on dwh.co.uk remains Incapsula-gated (sales status unknown)."
+        "checkDetails": [
+          {
+            "label": "K128",
+            "errM": 1.05,
+            "pred": [
+              52.3,
+              -141.5
+            ],
+            "obs": [
+              52.7,
+              -140.5
+            ]
+          },
+          {
+            "label": "K130",
+            "errM": 1.43,
+            "pred": [
+              41.1,
+              -147.7
+            ],
+            "obs": [
+              40.6,
+              -146.3
+            ]
+          },
+          {
+            "label": "K127",
+            "errM": 6.18,
+            "pred": [
+              58.9,
+              -139.5
+            ],
+            "obs": [
+              63.9,
+              -135.8
+            ]
+          }
+        ],
+        "checkMedianM": 1.43,
+        "warning": "Approved council planning layout georeferenced cleanly (fit 1.96 m, check 3.71 m). Live retail sales status on dwh.co.uk remains Incapsula-gated (sales status unknown).",
+        "uncertaintyNote": null
       },
       "notes": "Official Bedford Borough Council approved David Wilson Homes Parcels R6\u2013R7 layout (DWH logo on schedule). 43 building blocks extracted over previously empty OSM area.",
       "planCoverage": "saved_georeferenced",
@@ -445,7 +562,23 @@
             -618.14
           ]
         ],
-        "warning": "1.2 km overall S73 sheet (off by default so sharper parcel sheets stay unobstructed; toggle on to compare all 5 Willow Grove parcels)."
+        "checkDetails": [
+          {
+            "label": "TOWN_PARK",
+            "errM": 11.45,
+            "pred": [
+              -65.4,
+              38.9
+            ],
+            "obs": [
+              -63.6,
+              50.2
+            ]
+          }
+        ],
+        "checkMedianM": 11.45,
+        "warning": "1.2 km overall S73 sheet (off by default so sharper parcel sheets stay unobstructed; toggle on to compare all 5 Willow Grove parcels).",
+        "uncertaintyNote": "Independent check RMSE 11.45 m \u2014 positions approximate, not survey accurate."
       },
       "notes": "Latest approved overall layout covering 495 dwellings across both David Wilson Homes (R1a, R6, R7) and Barratt Homes (R8, R9).",
       "planCoverage": "saved_georeferenced",
@@ -582,7 +715,47 @@
             364.31
           ]
         ],
-        "warning": "All 168 residential units (63 Hopkins, 63 Tilia, 42 Affordable) digitised from vector PDFs; roofs/elevations are illustrative."
+        "checkDetails": [
+          {
+            "label": "R107_CHK1",
+            "errM": 0.52,
+            "pred": [
+              -522.7,
+              101.6
+            ],
+            "obs": [
+              -522.2,
+              101.4
+            ]
+          },
+          {
+            "label": "R232_CHK2",
+            "errM": 1.26,
+            "pred": [
+              -522.2,
+              170.2
+            ],
+            "obs": [
+              -522.6,
+              169.0
+            ]
+          },
+          {
+            "label": "FAD_CHK3",
+            "errM": 3.49,
+            "pred": [
+              -425.1,
+              303.2
+            ],
+            "obs": [
+              -427.3,
+              300.5
+            ]
+          }
+        ],
+        "checkMedianM": 1.26,
+        "warning": "All 168 residential units (63 Hopkins, 63 Tilia, 42 Affordable) digitised from vector PDFs; roofs/elevations are illustrative.",
+        "uncertaintyNote": null
       },
       "notes": "End-to-end gold-standard parcel: 168 residential units across 153 buildings (incl. Hollingford House 130\u2013138 & Affordable 156\u2013163), 13 roads/private drives, Central Garden Square & Western Greenway park.",
       "planCoverage": "saved_georeferenced",
@@ -719,7 +892,47 @@
             -107.78
           ]
         ],
-        "warning": "151 exact vector building polygons extracted from #landmark-plots (46 overlapping OSM buildings suppressed in Future Build-out). Roofs/heights are schematic."
+        "checkDetails": [
+          {
+            "label": "GR_EM",
+            "errM": 3.36,
+            "pred": [
+              -484.3,
+              -262.1
+            ],
+            "obs": [
+              -483.3,
+              -258.9
+            ]
+          },
+          {
+            "label": "GR_M",
+            "errM": 6.76,
+            "pred": [
+              -504.9,
+              -207.0
+            ],
+            "obs": [
+              -505.1,
+              -200.2
+            ]
+          },
+          {
+            "label": "HG_RW",
+            "errM": 8.53,
+            "pred": [
+              -505.8,
+              -332.3
+            ],
+            "obs": [
+              -510.7,
+              -339.3
+            ]
+          }
+        ],
+        "checkMedianM": 6.76,
+        "warning": "151 exact vector building polygons extracted from #landmark-plots (46 overlapping OSM buildings suppressed in Future Build-out). Roofs/heights are schematic.",
+        "uncertaintyNote": null
       },
       "notes": "Original vector SVG 06253-03 committed in public/site-plans/ alongside rasterised overlay.",
       "planCoverage": "saved_georeferenced",
@@ -784,7 +997,35 @@
             -89.35
           ]
         ],
-        "warning": "37 coloured building footprints extracted via raster segmentation (27 overlapping OSM buildings suppressed in Future Build-out)."
+        "checkDetails": [
+          {
+            "label": "VA_SG",
+            "errM": 4.95,
+            "pred": [
+              -263.8,
+              -466.6
+            ],
+            "obs": [
+              -268.8,
+              -466.7
+            ]
+          },
+          {
+            "label": "COPPER",
+            "errM": 3.05,
+            "pred": [
+              -305.7,
+              -313.0
+            ],
+            "obs": [
+              -308.6,
+              -314.1
+            ]
+          }
+        ],
+        "checkMedianM": 4.0,
+        "warning": "37 coloured building footprints extracted via raster segmentation (27 overlapping OSM buildings suppressed in Future Build-out).",
+        "uncertaintyNote": null
       },
       "notes": "Covers Orchid Way, Violet Road and Copper Close area.",
       "planCoverage": "saved_georeferenced",
@@ -855,7 +1096,35 @@
             -321.19
           ]
         ],
-        "warning": "77 building footprints & 3 estate roads extracted from raster site plan. Heights/roofs are illustrative."
+        "checkDetails": [
+          {
+            "label": "CRIM",
+            "errM": 0.28,
+            "pred": [
+              -249.0,
+              -552.6
+            ],
+            "obs": [
+              -249.1,
+              -552.9
+            ]
+          },
+          {
+            "label": "VL_SP",
+            "errM": 0.81,
+            "pred": [
+              -251.2,
+              -342.5
+            ],
+            "obs": [
+              -250.6,
+              -343.0
+            ]
+          }
+        ],
+        "checkMedianM": 0.55,
+        "warning": "77 building footprints & 3 estate roads extracted from raster site plan. Heights/roofs are illustrative.",
+        "uncertaintyNote": null
       },
       "notes": "Sub-metre alignment across Sage Rd, Mahogany Rd, Verde Ave & Crimson Close (fit RMSE 0.32 m, check RMSE 0.60 m).",
       "planCoverage": "saved_georeferenced",
@@ -938,7 +1207,35 @@
             -359.61
           ]
         ],
-        "warning": "Approximate alignment (fit RMSE 13.51 m, check RMSE 16.35 m) pending exact OS/survey red-line boundary tie; 9 named roads & 125 terracotta footprints extracted."
+        "checkDetails": [
+          {
+            "label": "SOR_W",
+            "errM": 19.94,
+            "pred": [
+              -499.0,
+              -463.3
+            ],
+            "obs": [
+              -492.0,
+              -482.0
+            ]
+          },
+          {
+            "label": "PAR_M",
+            "errM": 11.7,
+            "pred": [
+              -429.1,
+              -548.7
+            ],
+            "obs": [
+              -422.0,
+              -558.0
+            ]
+          }
+        ],
+        "checkMedianM": 15.82,
+        "warning": "Approximate alignment (fit RMSE 13.51 m, check RMSE 16.35 m) pending exact OS/survey red-line boundary tie; 9 named roads & 125 terracotta footprints extracted.",
+        "uncertaintyNote": "Independent check RMSE 16.35 m \u2014 positions approximate, not survey accurate."
       },
       "notes": "Both sheets a & b committed to public/site-plans/. Amplius handover confirms first 6 homes completed.",
       "planCoverage": "saved_georeferenced",
@@ -1009,7 +1306,47 @@
             153.13
           ]
         ],
-        "warning": "43 building footprints extracted via raster segmentation (15 overlapping OSM buildings suppressed in Future Build-out); affordable & uncoloured plots pending digitisation."
+        "checkDetails": [
+          {
+            "label": "BW_W",
+            "errM": 1.57,
+            "pred": [
+              -1003.6,
+              40.7
+            ],
+            "obs": [
+              -1005.2,
+              40.5
+            ]
+          },
+          {
+            "label": "BW_B1",
+            "errM": 0.95,
+            "pred": [
+              -946.9,
+              -4.7
+            ],
+            "obs": [
+              -947.8,
+              -4.5
+            ]
+          },
+          {
+            "label": "BW_B2",
+            "errM": 0.88,
+            "pred": [
+              -949.8,
+              -70.3
+            ],
+            "obs": [
+              -950.7,
+              -70.5
+            ]
+          }
+        ],
+        "checkMedianM": 0.95,
+        "warning": "43 building footprints extracted via raster segmentation (15 overlapping OSM buildings suppressed in Future Build-out); affordable & uncoloured plots pending digitisation.",
+        "uncertaintyNote": null
       },
       "notes": "Roads Kendal Drive, Beeston Way, and Middleham Road included from similarity fit without manual offset.",
       "planCoverage": "saved_georeferenced",
@@ -1157,7 +1494,8 @@
         "rotationDeg": 16.63,
         "scale": 0.538638,
         "gcpCount": 4,
-        "warning": "PROPOSED \u2014 NOT BUILT. Conceptual 6-block massing (GP, Nursery, Retail A/B, Community Centre, Food Store) aligned with 10.34 m RMSE; subject to planning determination."
+        "warning": "PROPOSED \u2014 NOT BUILT. Conceptual 6-block massing (GP, Nursery, Retail A/B, Community Centre, Food Store) aligned with 10.34 m RMSE; subject to planning determination.",
+        "uncertaintyNote": "Fit-only alignment (no independent checkpoints) \u2014 treat positions as approximate."
       },
       "notes": "Cross-boundary application spanning Bedford Borough and Central Bedfordshire.",
       "planCoverage": "catalogued_url_only",
@@ -1255,7 +1593,8 @@
             929.77
           ]
         ],
-        "warning": "Illustrative masterplan ONLY \u2014 not legally binding and superseded locally wherever detailed developer/planning drawings exist. 14.75 m RMSE across 5 roundabouts."
+        "warning": "Illustrative masterplan ONLY \u2014 not legally binding and superseded locally wherever detailed developer/planning drawings exist. 14.75 m RMSE across 5 roundabouts.",
+        "uncertaintyNote": "Fit-only alignment (no independent checkpoints) \u2014 treat positions as approximate."
       },
       "notes": "Used for high-level town context and Station Quarter approach road where no detailed drawing is available.",
       "planCoverage": "saved_georeferenced",

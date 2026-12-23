@@ -70,7 +70,7 @@ Every feature is classified using the 5-tier **Geometry Confidence** taxonomy:
 |---|---|---|---|---|---|
 | `R8/R9` | Coarse search + ICP refinement against real OSM buildings | `0.2048` | `69.11°` | **1.60 m RMSE** | 109 matched OSM building GCPs |
 | `3.1 1B` | Least-squares fit to 5 OSM `building=construction` footprints (Plots 289, 293, 297, 299, 300) | `0.2801` | `-9.70°` | **3.17 m RMSE** | Places Plot 476 at `52.082172°N, 0.473786°W` west of Alder Street |
-| `3.1 2B` | 2-point boundary stitch with `3.1 1B` along Hazel Road / Alder Street | `0.2788` | `-10.58°` | **Unverified (`rmseM: null`)** | Zero DoF stitch; **independent 5-point OSM loop check RMSE: `27.18 m`** — treat positions as approximate |
+| `3.1 2B` | 10-GCP 2D similarity fit anchored to Hazel Rd / Alder St continuity with `3.1 1B` | `0.148543` | `-10.66°` | **4.77 m fit RMSE · 16.78 m check RMSE** (median `12.57 m`) | 8-point 1B ghost-house check includes Plot 467 outlier (`35.82 m`). Old zero-DoF 2-point stitch (`27.18 m` check) is superseded; no cross-seam auto-snapping until independent control points validate it. |
 
 ### Georeferenced Raster Overlays (Local-Only, Gitignored)
 Prepared into `public/site-plans/` (gitignored via `.gitignore` so copyrighted third-party images are never committed) by `scripts/prepare_site_plan_overlays.py`:
@@ -88,7 +88,7 @@ On GitHub Pages (without local rasters), the **Source Site Plans** view displays
 2. **David Wilson Homes Willow Grove** (`dev001897`) site plan and plot schedule could not be retrieved automatically on `2026-12-22`.
 3. **Village 3 & Village 4 plot-level footprints** (Greenway View, Royal Gardens SVG `06253-03`, Cromwell Place Ph 1 & 2, Vistry Parcel 3.2 `BorBPC65/4/20`, Bellway Brook Meadows) are pending georeferencing & digitisation.
 4. **Barratt R8/R9 raster image** (`barratt_r8r9_siteplan.png`) is not yet pixel-georeferenced (plot pins are ICP-aligned to OSM); `Config 0` lat/lon bounds are distorted and intentionally unused.
-5. **Barratt Parcel 3.1 (2B)** alignment uses a zero-DoF 2-point stitch (`27.18 m` independent loop check RMSE).
+5. **Barratt Parcel 3.1 (2B)** was re-aligned from the superseded zero-DoF 2-point stitch (`27.18 m` old loop check) onto a 10-GCP fit (`4.77 m` fitted RMSE; 8-point 1B ghost-house check RMSE `16.78 m`, median `12.57 m`, Plot 467 outlier `35.82 m`). Positions remain approximate and are flagged in the UI; no cross-seam auto-snapping is performed until independent control points validate the seam.
 6. **Parcel 3.1 construction status** is unverified outside the 7 footprints tagged `building=construction` in OpenStreetMap. Plot 476 is explicitly displayed as `Construction: Unknown / Unverified` while `Sales: Reserved`.
 7. **Town Centre (`26/00991/REM`), Station Quarter (2030), Wixam Park / MA3, Mill View, Land South of Wixams, and Medbury Village** are proposed / unbuilt.
 8. **Licensing reminder:** Copyrighted PDFs, marketing brochures, and CGI renders from third-party developers are linked directly (or loaded locally) rather than redistributed inside this repository.

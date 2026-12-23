@@ -74,6 +74,21 @@ def build_inventory() -> dict:
     counts_by_plan = dp_locked.get("countsByPlan", {})
     sup_by_plan = dp_locked.get("supersededOsmByPlan", {})
 
+    def _attach_check_details_dict(tf: dict) -> dict:
+        extra: dict = {}
+        _attach_check_details(extra, tf)
+        return extra
+
+    def _attach_check_details(out: dict, tf: dict) -> None:
+        details = tf.get("checkDetails")
+        if details:
+            out["checkDetails"] = details
+            errs = sorted(float(d["errM"]) for d in details if d.get("errM") is not None)
+            if errs:
+                mid = len(errs) // 2
+                med = errs[mid] if len(errs) % 2 == 1 else (errs[mid - 1] + errs[mid]) * 0.5
+                out["checkMedianM"] = round(med, 2)
+
     def overlay_align(tf_key: str, img_w: int, img_h: int, method: str, warning: str | None = None) -> dict:
         tf = locked_tfs[tf_key]
         out = {
@@ -86,6 +101,7 @@ def build_inventory() -> dict:
             "checkCount": tf.get("checkCount"),
             "cornersXZ": corners_from_transform(tf, img_w, img_h),
         }
+        _attach_check_details(out, tf)
         if warning:
             out["warning"] = warning
         return out
@@ -226,6 +242,7 @@ def build_inventory() -> dict:
                 "gcpCount": 10,
                 "checkCount": 8,
                 "cornersXZ": corners_from_transform(tf_2b, w2b, h2b),
+                **_attach_check_details_dict(locked_tfs.get("barratt_31_2b", {})),
                 "warning": (
                     f"Re-aligned from 2-point boundary stitch (old 27.18 m check error) to validated 10-GCP fit "
                     f"(RMSE {wg_2b_check['rmseM']} m; 8-plot 1B ghost-house check RMSE {wg_2b_check['independentCheckRmseM']} m). "
@@ -1043,6 +1060,19 @@ def build_inventory() -> dict:
         "totalSupersededOsmBuildings": sum(sup_by_plan.values()),
     }
 
+    for p in plans:
+        al = p.get("alignment")
+        if not isinstance(al, dict):
+            continue
+        if p.get("coverageStatus") in ("georeferenced_overlay", "georeferenced_partial"):
+            chk = al.get("independentCheckRmseM")
+            if chk is None:
+                al["uncertaintyNote"] = "Fit-only alignment (no independent checkpoints) — treat positions as approximate."
+            elif chk > 8:
+                al["uncertaintyNote"] = f"Independent check RMSE {chk} m — positions approximate, not survey accurate."
+            else:
+                al["uncertaintyNote"] = None
+
     return {
         "metadata": {
             "observedAt": OBSERVED_DATE,
@@ -1093,9 +1123,14 @@ def write_markdown(inv: dict) -> str:
         if al.get("rmseM") is not None:
             al_str = f"RMSE {al['rmseM']} m"
             if al.get("independentCheckRmseM") is not None:
-                al_str += f" (indep. check {al['independentCheckRmseM']} m)"
+                al_str += f" (indep. check {al['independentCheckRmseM']} m"
+                if al.get("checkMedianM") is not None:
+                    al_str += f", median {al['checkMedianM']} m"
+                al_str += ")"
         else:
             al_str = "Not fitted"
+        if al.get("uncertaintyNote"):
+            al_str += f" — *{al['uncertaintyNote']}*"
         ref = p.get("drawingRef") or "—"
         if p.get("revision"):
             ref += f" ({p['revision']})"
