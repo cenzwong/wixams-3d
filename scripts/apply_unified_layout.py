@@ -191,6 +191,93 @@ def main() -> None:
     new_roads = list(gw["roads"]) + list(other["roads"])
     ctx["roads"] = kept_roads + new_roads
 
+    # 2b) Idempotently flag OSM vehicular roads superseded by aligned developer/masterplan roads
+    #     (NEVER delete OSM roads — Present Day mode shows them again via osmSupersededRoadsGroup).
+    VEH = {
+        "trunk", "primary", "secondary", "tertiary", "residential",
+        "service", "construction", "planned_primary", "planned_residential",
+    }
+    CAND_CLS = {"residential", "service", "construction", "tertiary"}
+
+    def _dist_pt_seg(p: tuple[float, float], a: list[float], b: list[float]) -> float:
+        ax, az = a[0], a[1]
+        bx, bz = b[0], b[1]
+        px, pz = p
+        dx, dz = bx - ax, bz - az
+        l2 = dx * dx + dz * dz
+        t = 0.0 if l2 == 0.0 else max(0.0, min(1.0, ((px - ax) * dx + (pz - az) * dz) / l2))
+        return math.hypot(px - (ax + t * dx), pz - (az + t * dz))
+
+    def _road_len(pts: list[list[float]]) -> float:
+        return sum(math.hypot(pts[i + 1][0] - pts[i][0], pts[i + 1][1] - pts[i][1]) for i in range(len(pts) - 1))
+
+    def _sample_pts(pts: list[list[float]], step: float = 2.0) -> list[tuple[float, float]]:
+        out: list[tuple[float, float]] = []
+        for i in range(len(pts) - 1):
+            a, b = pts[i], pts[i + 1]
+            seg_len = math.hypot(b[0] - a[0], b[1] - a[1])
+            n = max(1, int(seg_len / step))
+            for k in range(n):
+                out.append((a[0] + (b[0] - a[0]) * k / n, a[1] + (b[1] - a[1]) * k / n))
+        out.append((pts[-1][0], pts[-1][1]))
+        return out
+
+    def _bbox(pts: list[list[float]], pad: float = 0.0) -> tuple[float, float, float, float]:
+        xs = [p[0] for p in pts]
+        zs = [p[1] for p in pts]
+        return (min(xs) - pad, max(xs) + pad, min(zs) - pad, max(zs) + pad)
+
+    for r in ctx["roads"]:
+        if r.get("source", "osm") == "osm":
+            r.pop("sup", None)
+
+    plan_roads_bb = [
+        (r, _bbox(r["pts"], 10.0))
+        for r in ctx["roads"]
+        if r.get("source") in ("developer_site_plan", "masterplan_2025")
+        and r.get("cls") in VEH
+        and len(r.get("pts", [])) >= 2
+    ]
+
+    sup_roads_count = 0
+    sup_roads_by_plan: dict[str, int] = {}
+    for r in ctx["roads"]:
+        if r.get("source", "osm") != "osm" or r.get("cls") not in CAND_CLS:
+            continue
+        pts = r.get("pts") or []
+        if len(pts) < 2 or _road_len(pts) < 8.0:
+            continue
+        bb = _bbox(pts)
+        cands = [
+            pr for pr, pbb in plan_roads_bb
+            if not (bb[1] < pbb[0] or pbb[1] < bb[0] or bb[3] < pbb[2] or pbb[3] < bb[2])
+        ]
+        if not cands:
+            continue
+        samples = _sample_pts(pts, 2.0)
+        hits = 0
+        plan_hits: dict[str, int] = {}
+        for sp in samples:
+            best_d = 1e9
+            best_pr = None
+            for pr in cands:
+                ppts = pr["pts"]
+                d = min(_dist_pt_seg(sp, ppts[i], ppts[i + 1]) for i in range(len(ppts) - 1))
+                if d < best_d:
+                    best_d = d
+                    best_pr = pr
+            if best_d <= 6.0 and best_pr is not None:
+                hits += 1
+                pid = best_pr.get("sitePlanId") or best_pr.get("source") or "masterplan_2025"
+                plan_hits[pid] = plan_hits.get(pid, 0) + 1
+        if hits / len(samples) >= 0.60 and plan_hits:
+            top_pid = sorted(plan_hits.items(), key=lambda kv: (-kv[1], kv[0]))[0][0]
+            r["sup"] = top_pid
+            sup_roads_count += 1
+            sup_roads_by_plan[top_pid] = sup_roads_by_plan.get(top_pid, 0) + 1
+
+    print(f"OSM road deduplication: {sup_roads_count} OSM roads tagged `sup` (retained for Present Day); by plan: {sup_roads_by_plan}")
+
     kept_greens = [
         g for g in ctx["greens"]
         if not (g.get("source") == "developer_site_plan" and g.get("sitePlanId") in MANAGED_PLAN_IDS)

@@ -370,10 +370,14 @@ export function buildTownLayer(context) {
   //    developer site-plan / 2025 masterplan groups so supplemental roads can be toggled.
   const osmRoadsGroup = new THREE.Group();
   osmRoadsGroup.name = 'OsmRoads';
+  const osmSupersededRoadsGroup = new THREE.Group();
+  osmSupersededRoadsGroup.name = 'OsmSupersededRoads';
+  osmSupersededRoadsGroup.visible = false;
   const masterplanRoadsGroup = new THREE.Group();
   masterplanRoadsGroup.name = 'MasterplanAndDeveloperRoads';
-  group.add(osmRoadsGroup, masterplanRoadsGroup);
+  group.add(osmRoadsGroup, osmSupersededRoadsGroup, masterplanRoadsGroup);
 
+  const MINOR_SERVICE_TYPES = new Set(['driveway', 'parking_aisle', 'drive-through']);
   const roadStyles = {
     trunk: { width: 11.5, color: 0x4d545c, y: 0.35, kerb: 2.4, kerbColor: 0xd2d0c8, dash: [4.0, 5.0, 0.25, 0xdde0de] },
     primary: { width: 9.2, color: 0x555d65, y: 0.34, kerb: 2.4, kerbColor: 0xd2d0c8, dash: [4.0, 5.0, 0.25, 0xdde0de] },
@@ -381,6 +385,7 @@ export function buildTownLayer(context) {
     tertiary: { width: 6.8, color: 0x687078, y: 0.30, kerb: 2.4, kerbColor: 0xd2d0c8 },
     residential: { width: 5.5, color: 0x727a82, devColor: 0x6c747c, y: 0.28, kerb: 2.4, kerbColor: 0xd2d0c8 },
     service: { width: 3.5, color: 0x8c9296, y: 0.26 },
+    service_minor: { width: 2.6, color: 0xa7acae, y: 0.25 },
     construction: { width: 5.0, color: 0xb89668, y: 0.265 },
     planned_primary: { width: 7.4, color: 0x9c8c74, y: 0.27, kerb: 2.4, kerbColor: 0xdfd5c2, dash: [3.5, 4.5, 0.30, 0xf2eadc] },
     planned_residential: { width: 5.2, color: 0xa89a84, y: 0.255, kerb: 2.4, kerbColor: 0xdfd5c2, dash: [3.5, 4.5, 0.30, 0xf2eadc] },
@@ -393,13 +398,16 @@ export function buildTownLayer(context) {
     );
   }
   const osmBuckets = makeRoadBuckets();
+  const osmSupersededBuckets = makeRoadBuckets();
   const planBuckets = makeRoadBuckets();
 
   for (const rd of context.roads || []) {
-    const st = roadStyles[rd.cls];
+    const styleKey = (rd.cls === 'service' && MINOR_SERVICE_TYPES.has(rd.svc)) ? 'service_minor' : rd.cls;
+    const st = roadStyles[styleKey];
     if (!st) continue;
     const isPlan = rd.source === 'developer_site_plan' || rd.source === 'masterplan_2025';
-    const b = (isPlan ? planBuckets : osmBuckets)[rd.cls];
+    const target = isPlan ? planBuckets : (rd.sup ? osmSupersededBuckets : osmBuckets);
+    const b = target[styleKey];
     if (st.kerb) {
       const kg = makeRibbon(rd.pts, st.width + st.kerb, st.y - 0.055, true);
       if (kg) b.kerb.push(kg);
@@ -468,6 +476,7 @@ export function buildTownLayer(context) {
     }
   }
   flushRoadBuckets(osmBuckets, osmRoadsGroup, false);
+  flushRoadBuckets(osmSupersededBuckets, osmSupersededRoadsGroup, false);
   flushRoadBuckets(planBuckets, masterplanRoadsGroup, true);
 
   // 5) Midland Main Line railway corridor
@@ -724,6 +733,7 @@ export function buildTownLayer(context) {
   function setPresentDayMode(present) {
     isPresentDay = Boolean(present);
     osmSupersededGroup.visible = isPresentDay;
+    osmSupersededRoadsGroup.visible = isPresentDay;
     devGreensGroup.visible = !isPresentDay;
     applyRoadVisibility();
   }

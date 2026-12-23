@@ -1148,6 +1148,8 @@ def build_town_context(
             }
             if name:
                 rec["name"] = name
+            if cls == "service" and tags.get("service"):
+                rec["svc"] = str(tags["service"])
             roads.append(rec)
             for i in range(len(simp) - 1):
                 road_segs.append((simp[i][0], simp[i][1], simp[i + 1][0], simp[i + 1][1], cls))
