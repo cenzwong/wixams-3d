@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { RENDER_ORDER } from './layerStack.js';
 
 /**
  * Normalizes a BufferGeometry so mergeGeometries never fails on mismatched attributes/indexing.
@@ -413,6 +414,7 @@ export function buildTownLayer(context) {
   }
 
   const roadMeshes = [];
+  const allRoadMeshes = [];
   function flushRoadBuckets(buckets, targetGroup, isPlanGroup) {
     for (const [cls, lists] of Object.entries(buckets)) {
       const st = roadStyles[cls];
@@ -429,6 +431,7 @@ export function buildTownLayer(context) {
         );
         km.receiveShadow = true;
         targetGroup.add(km);
+        allRoadMeshes.push({ mesh: km, layerIndex: 0 });
       }
       if (lists.asphalt.length) {
         const col = isPlanGroup && st.devColor ? st.devColor : st.color;
@@ -445,6 +448,7 @@ export function buildTownLayer(context) {
         am.receiveShadow = true;
         targetGroup.add(am);
         roadMeshes.push({ mesh: am, cls, baseColor: col });
+        allRoadMeshes.push({ mesh: am, layerIndex: 1 });
       }
       if (lists.dash.length) {
         const dm = new THREE.Mesh(
@@ -459,6 +463,7 @@ export function buildTownLayer(context) {
         );
         dm.receiveShadow = true;
         targetGroup.add(dm);
+        allRoadMeshes.push({ mesh: dm, layerIndex: 2 });
       }
     }
   }
@@ -723,17 +728,29 @@ export function buildTownLayer(context) {
     applyRoadVisibility();
   }
 
+  function setRoadsOnTop(on) {
+    const enabled = Boolean(on);
+    for (const { mesh, layerIndex } of allRoadMeshes) {
+      mesh.material.transparent = enabled;
+      mesh.material.opacity = 1.0;
+      mesh.material.depthWrite = true;
+      mesh.renderOrder = enabled ? RENDER_ORDER.roadsOnTop + layerIndex : 0;
+      mesh.material.needsUpdate = true;
+    }
+  }
+
   function setBuildingFade(faded) {
     buildingsFaded = Boolean(faded);
-    for (const { key, mesh } of allBuildingEntries) {
+    allBuildingEntries.forEach(({ key, mesh }, i) => {
       const baseOp = matDefs[key].opacity ?? 1.0;
       const targetOp = buildingsFaded ? Math.min(baseOp, 0.28) : baseOp;
       mesh.material.transparent = targetOp < 1.0;
       mesh.material.opacity = targetOp;
       mesh.material.depthWrite = !buildingsFaded;
+      mesh.renderOrder = buildingsFaded ? RENDER_ORDER.fadedBuildingsBase + i : 0;
       mesh.material.needsUpdate = true;
-    }
+    });
   }
 
-  return { group, setVisualMode, setMasterplanRoadsVisible, setPresentDayMode, setBuildingFade };
+  return { group, setVisualMode, setMasterplanRoadsVisible, setPresentDayMode, setBuildingFade, setRoadsOnTop };
 }

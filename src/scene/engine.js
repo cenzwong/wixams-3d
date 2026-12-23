@@ -295,6 +295,14 @@ export function createEngine(container, { onTick, onCameraMove } = {}) {
     updateShadowBounds();
 
     if (onCameraMove) onCameraMove(activeCamera, controls);
+    if (cameraMode === '3d') {
+      const d = perspCamera.position.distanceTo(controls.target);
+      const near = THREE.MathUtils.clamp(d * 0.01, 1.5, 25);
+      if (Math.abs(near - perspCamera.near) > near * 0.1) {
+        perspCamera.near = near;
+        perspCamera.updateProjectionMatrix();
+      }
+    }
     renderer.render(scene, activeCamera);
   }
   rafId = requestAnimationFrame(animate);

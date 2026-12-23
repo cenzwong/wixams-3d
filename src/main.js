@@ -48,7 +48,9 @@ async function boot() {
     const zoneLayer = buildZoneLayer(data.zones, developerParcels);
     engine.scene.add(zoneLayer.group);
 
-    const sitePlanLayer = buildSitePlanLayer(data.sitePlanInventory);
+    const sitePlanLayer = buildSitePlanLayer(data.sitePlanInventory, {
+      maxAnisotropy: engine.renderer.capabilities.getMaxAnisotropy(),
+    });
     engine.scene.add(sitePlanLayer.group);
 
     const plotLayer = buildPlotLayer(allPlots);

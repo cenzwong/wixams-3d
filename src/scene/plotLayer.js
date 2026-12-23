@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { getPlotStyleForMode, DEVELOPER_STYLES } from '../data/filters.js';
+import { RENDER_ORDER } from './layerStack.js';
 
 function makeFootprintExtrusion(pts, height, yBase = 0) {
   const shape = new THREE.Shape();
@@ -201,6 +202,7 @@ export function buildPlotLayer(allPlots = []) {
   const entries = new Map();
   const pickables = [];
   const heroPads = [];
+  let plotOrderIdx = 0;
 
   // Shared material pool keyed by (hex, roughness, transparent, opacity, emissive)
   const matPool = new Map();
@@ -329,6 +331,7 @@ export function buildPlotLayer(allPlots = []) {
       isPlanned,
       isProposed,
       matched: true,
+      orderIdx: plotOrderIdx++,
     });
   }
 
@@ -367,9 +370,13 @@ export function buildPlotLayer(allPlots = []) {
       op = 1.0;
     }
 
-    if (buildingsFaded && !isSel) {
+    const isFadedNow = buildingsFaded && !isSel;
+    if (isFadedNow) {
       op = Math.min(op, 0.32);
     }
+    const meshOrder = isFadedNow ? RENDER_ORDER.fadedBuildingsBase + e.orderIdx : 0;
+    e.bodyMesh.renderOrder = meshOrder;
+    if (e.roofMesh) e.roofMesh.renderOrder = meshOrder;
 
     const em = isSel ? 0x144734 : isHov ? 0x6b4510 : 0x000000;
     const emI = isSel ? 0.35 : isHov ? 0.28 : 0;

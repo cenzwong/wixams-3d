@@ -12,7 +12,7 @@ import {
   getDevelopers,
   searchAll,
 } from '../data/filters.js';
-import { sceneToLatLon, formatCoords } from '../data/projection.js';
+import { latLonToScene, sceneToLatLon, formatCoords } from '../data/projection.js';
 import { createDetailPanel } from './detailPanel.js';
 import { createSourcesModal } from './sourcesModal.js';
 
@@ -69,7 +69,10 @@ export function mountAppUI({
   const state = {
     conceptualView: 'future', // 'future' (default) | 'present' | 'source-plans'
     cameraDim: '3d', // '3d' | '2d'
+    dimBeforeSource: '3d',
     compareFade: false,
+    multiPlans: false,
+    roadsOnTop: false,
     planVillageFilter: 'all',
     view: 'town',
     mode: 'natural',
@@ -151,6 +154,14 @@ export function mountAppUI({
         <label class="sp-compare-toggle">
           <input type="checkbox" id="sp-show-frames" checked />
           Show alignment extent frames
+        </label>
+        <label class="sp-compare-toggle">
+          <input type="checkbox" id="sp-multi" />
+          Allow multiple overlapping plans
+        </label>
+        <label class="sp-compare-toggle">
+          <input type="checkbox" id="sp-roads-on-top" />
+          Draw 3D model roads over the plan (alignment check)
         </label>
       </div>
       <div class="sp-list" id="sp-list"></div>
@@ -518,6 +529,7 @@ export function mountAppUI({
   }
 
   function setConceptualView(cv) {
+    const prevCv = state.conceptualView;
     state.conceptualView = ['future', 'present', 'source-plans'].includes(cv) ? cv : 'future';
     header.querySelectorAll('#conceptual-views button').forEach((b) => {
       b.classList.toggle('is-active', b.dataset.cv === state.conceptualView);
@@ -533,6 +545,20 @@ export function mountAppUI({
     plotLayer.setPresentDayMode(isPresent);
     sitePlanLayer.setLayerVisible(isSource);
 
+    if (isSource && prevCv !== 'source-plans') {
+      state.dimBeforeSource = state.cameraDim;
+      setCameraDim('2d');
+      if (sitePlanLayer.getVisibleIds().length === 0) {
+        sitePlanLayer.showNearest(engine.controls.target.x, engine.controls.target.z);
+      }
+      townLayer.setRoadsOnTop(state.roadsOnTop);
+    } else if (!isSource && prevCv === 'source-plans') {
+      townLayer.setRoadsOnTop(false);
+      setCameraDim(state.dimBeforeSource || '3d');
+    } else if (isSource) {
+      townLayer.setRoadsOnTop(state.roadsOnTop);
+    }
+
     const shouldFade = isSource && state.compareFade;
     townLayer.setBuildingFade(shouldFade);
     plotLayer.setBuildingFade(shouldFade);
@@ -544,7 +570,7 @@ export function mountAppUI({
       viewBanner.innerHTML = '<strong>Present Day</strong> — Showing existing OpenStreetMap buildings &amp; roads only.';
     } else if (isSource) {
       viewBanner.hidden = false;
-      viewBanner.innerHTML = '<strong>Source Site Plans</strong> — Georeferenced official developer site plans bundled in repo. Toggle overlays, adjust opacity, or fade 3D buildings to verify alignment.';
+      viewBanner.innerHTML = '<strong>Source Site Plans</strong> — Defaults to 2D North-up with a single active plan to avoid overlap flicker. Toggle multiple plans, roads-on-top, or fade 3D buildings to verify alignment.';
       renderSourcePlansList();
     } else {
       viewBanner.hidden = true;
@@ -605,7 +631,9 @@ export function mountAppUI({
     syncHash();
   }
 
+  let suppressSyncHash = false;
   function syncHash() {
+    if (suppressSyncHash) return;
     const params = new URLSearchParams();
     if (state.conceptualView && state.conceptualView !== 'future') params.set('cv', state.conceptualView);
     if (state.cameraDim && state.cameraDim !== '3d') params.set('dim', state.cameraDim);
@@ -622,26 +650,59 @@ export function mountAppUI({
     }
   }
 
+  function featureCenterXZ(feature) {
+    const geom = feature?.geometry;
+    if (!geom) return null;
+    let minLat = Infinity, maxLat = -Infinity, minLon = Infinity, maxLon = -Infinity;
+    const visit = (c) => {
+      if (!Array.isArray(c) || !c.length) return;
+      if (typeof c[0] === 'number' && typeof c[1] === 'number') {
+        const [lon, lat] = c;
+        if (lon < minLon) minLon = lon;
+        if (lon > maxLon) maxLon = lon;
+        if (lat < minLat) minLat = lat;
+        if (lat > maxLat) maxLat = lat;
+      } else {
+        for (const sub of c) visit(sub);
+      }
+    };
+    visit(geom.coordinates);
+    if (!Number.isFinite(minLat)) return null;
+    return latLonToScene((minLat + maxLat) * 0.5, (minLon + maxLon) * 0.5);
+  }
+
   function restoreFromHash() {
     const raw = window.location.hash.replace(/^#/, '');
     if (!raw) return;
     const params = new URLSearchParams(raw);
     const cv = params.get('cv');
-    if (cv) setConceptualView(cv);
     const dim = params.get('dim');
-    if (dim === '2d' || dim === '3d') setCameraDim(dim);
     const mode = params.get('mode');
-    if (mode && VISUAL_MODES.some((m) => m.id === mode)) setVisualMode(mode);
     const plotId = params.get('plot');
     const zoneId = params.get('zone');
     const view = params.get('view');
+
+    if (cv) setConceptualView(cv);
+    if (dim === '2d' || dim === '3d') setCameraDim(dim);
+    if (mode && VISUAL_MODES.some((m) => m.id === mode)) setVisualMode(mode);
     if (plotId) {
       const p = plots.find((x) => x.id === plotId);
-      if (p) { selectPlot(p, { fly: true, close: true }); return; }
+      if (p) {
+        if (cv === 'source-plans') sitePlanLayer.showNearest(p.x, p.z);
+        selectPlot(p, { fly: true, close: true });
+        return;
+      }
     }
     if (zoneId) {
       const z = (zones?.features || []).find((f) => f.properties.id === zoneId);
-      if (z) { selectZone(z, { fly: true }); return; }
+      if (z) {
+        if (cv === 'source-plans') {
+          const c = featureCenterXZ(z);
+          if (c) sitePlanLayer.showNearest(c.x, c.z);
+        }
+        selectZone(z, { fly: true });
+        return;
+      }
     }
     if (view) goToView(view);
   }
@@ -673,6 +734,14 @@ export function mountAppUI({
   });
   sidebar.querySelector('#sp-show-frames').addEventListener('change', (ev) => {
     sitePlanLayer.setShowFrames(ev.target.checked);
+  });
+  sidebar.querySelector('#sp-multi').addEventListener('change', (ev) => {
+    state.multiPlans = ev.target.checked;
+    sitePlanLayer.setMultiMode(state.multiPlans);
+  });
+  sidebar.querySelector('#sp-roads-on-top').addEventListener('change', (ev) => {
+    state.roadsOnTop = ev.target.checked;
+    townLayer.setRoadsOnTop(state.conceptualView === 'source-plans' && state.roadsOnTop);
   });
   sidebar.querySelector('#btn-sp-quick-2d').onclick = () => setCameraDim('2d');
 
@@ -914,7 +983,9 @@ export function mountAppUI({
 
   renderLegend();
   applyFilters();
+  suppressSyncHash = true;
   setConceptualView('future');
+  suppressSyncHash = false;
   restoreFromHash();
 
   return { updateHud, selectPlot, selectZone, goToView };

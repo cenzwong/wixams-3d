@@ -1,12 +1,26 @@
 import * as THREE from 'three';
+import { LAYER_Y, RENDER_ORDER } from './layerStack.js';
+
+function pointInQuadXZ(x, z, corners) {
+  let inside = false;
+  for (let i = 0, j = corners.length - 1; i < corners.length; j = i++) {
+    const [xi, zi] = corners[i];
+    const [xj, zj] = corners[j];
+    if ((zi > z) !== (zj > z) && x < ((xj - xi) * (z - zi)) / ((zj - zi) || 1e-12) + xi) {
+      inside = !inside;
+    }
+  }
+  return inside;
+}
 
 /**
  * Renders georeferenced source site-plan raster overlays and plan-extent frames
- * directly on the 3D ground plane using exact similarity-transformed cornersXZ
- * ([TL, TR, BR, BL]). Supports lazy texture loading, local-file drop-in on
- * GitHub Pages, per-plan visibility/opacity sliders, and extent focus.
+ * on a single deterministic plane (LAYER_Y.sitePlan) above roads/rings using
+ * exact similarity-transformed cornersXZ ([TL, TR, BR, BL]). Defaults to
+ * single-plan mode (multiMode = false) with all plans initially hidden so
+ * overlapping transparent quads do not shimmer or sort ambiguously.
  */
-export function buildSitePlanLayer(inventory) {
+export function buildSitePlanLayer(inventory, { maxAnisotropy = 4 } = {}) {
   const group = new THREE.Group();
   group.name = 'SitePlanOverlayLayer';
   group.visible = false;
@@ -24,6 +38,8 @@ export function buildSitePlanLayer(inventory) {
   const listeners = new Set();
   let layerVisible = false;
   let showFrames = true;
+  let multiMode = false;
+  let lastShownId = null;
 
   function emitChange() {
     const snap = getPlanStates();
@@ -78,26 +94,22 @@ export function buildSitePlanLayer(inventory) {
     if (!Array.isArray(corners) || corners.length !== 4) return;
 
     const hasLocalAsset = Boolean(plan.overlayAsset?.localPath);
-    const yQuad = 0.225 + idx * 0.015;
-    const quadGeo = makeCornerQuadGeo(corners, yQuad);
+    const quadGeo = makeCornerQuadGeo(corners, LAYER_Y.sitePlan);
     const mat = new THREE.MeshBasicMaterial({
       color: hasLocalAsset ? 0xd9e0d7 : 0xc4832b,
       transparent: true,
       opacity: hasLocalAsset ? 0.14 : 0.10,
       depthWrite: false,
-      polygonOffset: true,
-      polygonOffsetFactor: -2,
-      polygonOffsetUnits: -2,
       side: THREE.DoubleSide,
     });
     const mesh = new THREE.Mesh(quadGeo, mat);
-    mesh.renderOrder = 2 + idx;
+    mesh.renderOrder = RENDER_ORDER.sitePlanBase + idx;
     mesh.name = `SitePlan_${plan.id}`;
     quadsGroup.add(mesh);
 
     // Extent border frame
     const fStyle = frameStyleForPlan(plan);
-    const framePts = [...corners, corners[0]].map(([x, z]) => new THREE.Vector3(x, yQuad + 0.35, z));
+    const framePts = [...corners, corners[0]].map(([x, z]) => new THREE.Vector3(x, LAYER_Y.sitePlanFrame, z));
     const frameGeo = new THREE.BufferGeometry().setFromPoints(framePts);
     const frameMat = fStyle.dashed
       ? new THREE.LineDashedMaterial({
@@ -114,6 +126,7 @@ export function buildSitePlanLayer(inventory) {
         });
     const frame = new THREE.Line(frameGeo, frameMat);
     if (fStyle.dashed) frame.computeLineDistances();
+    frame.renderOrder = RENDER_ORDER.sitePlanFrames;
     framesGroup.add(frame);
 
     const xs = corners.map((c) => c[0]);
@@ -124,12 +137,8 @@ export function buildSitePlanLayer(inventory) {
     ];
     const spanM = Math.max(Math.max(...xs) - Math.min(...xs), Math.max(...zs) - Math.min(...zs));
 
-    // Default visible: detailed parcel overlays on; town-wide & 1.2 km overall S73 sheet off initially
-    const defaultVisible = (
-      plan.coverageStatus === 'georeferenced_overlay'
-      && plan.village !== 'town-wide'
-      && plan.id !== 'v2-dwh-barratt-willow-grove-2024'
-    );
+    // All plans start hidden; Source Plans view activates one nearest plan by default
+    const defaultVisible = false;
     const defaultOpacity = plan.village === 'town-wide' ? 0.55 : 0.78;
 
     const entry = {
@@ -153,7 +162,7 @@ export function buildSitePlanLayer(inventory) {
   function applyTextureToEntry(entry, tex, status = 'loaded') {
     if (entry.texture && entry.texture !== tex) entry.texture.dispose();
     tex.colorSpace = THREE.SRGBColorSpace;
-    tex.anisotropy = 4;
+    tex.anisotropy = maxAnisotropy;
     tex.needsUpdate = true;
     entry.texture = tex;
     entry.textureStatus = status;
@@ -195,6 +204,15 @@ export function buildSitePlanLayer(inventory) {
     }
   }
 
+  function hideAllExcept(keepId) {
+    for (const [eid, e] of entries.entries()) {
+      if (eid === keepId) continue;
+      e.visible = false;
+      e.mesh.visible = false;
+      e.frame.visible = false;
+    }
+  }
+
   function setLayerVisible(vis) {
     layerVisible = Boolean(vis);
     group.visible = layerVisible;
@@ -205,11 +223,70 @@ export function buildSitePlanLayer(inventory) {
   function setPlanVisible(id, vis) {
     const entry = entries.get(id);
     if (!entry) return;
-    entry.visible = Boolean(vis);
-    entry.mesh.visible = entry.visible;
-    entry.frame.visible = entry.visible && showFrames;
-    if (entry.visible && layerVisible) ensureLoaded(entry);
+    const next = Boolean(vis);
+    if (next && !multiMode) {
+      hideAllExcept(id);
+    }
+    entry.visible = next;
+    entry.mesh.visible = next;
+    entry.frame.visible = next && showFrames;
+    if (next) {
+      lastShownId = id;
+      if (layerVisible) ensureLoaded(entry);
+    }
     emitChange();
+  }
+
+  function setMultiMode(enabled) {
+    multiMode = Boolean(enabled);
+    if (!multiMode) {
+      const visibleIds = getVisibleIds();
+      if (visibleIds.length > 1) {
+        const keep = lastShownId && entries.get(lastShownId)?.visible ? lastShownId : visibleIds[0];
+        hideAllExcept(keep);
+        lastShownId = keep;
+      }
+    }
+    emitChange();
+  }
+
+  function getVisibleIds() {
+    const out = [];
+    for (const [id, e] of entries.entries()) {
+      if (e.visible) out.push(id);
+    }
+    return out;
+  }
+
+  function showNearest(x, z) {
+    const candidates = [];
+    for (const entry of entries.values()) {
+      const p = entry.plan;
+      if (
+        p.coverageStatus === 'georeferenced_overlay'
+        && p.village !== 'town-wide'
+        && p.id !== 'v2-dwh-barratt-willow-grove-2024'
+      ) {
+        candidates.push(entry);
+      }
+    }
+    if (!candidates.length) return null;
+
+    // Prefer a quad whose corners contain (x, z); among multiple, pick the smallest span
+    const containing = candidates
+      .filter((e) => pointInQuadXZ(x, z, e.corners))
+      .sort((a, b) => a.spanM - b.spanM);
+
+    let chosen = containing[0];
+    if (!chosen) {
+      chosen = candidates.reduce((best, cur) => {
+        const dCur = Math.hypot(cur.center[0] - x, cur.center[1] - z);
+        const dBest = Math.hypot(best.center[0] - x, best.center[1] - z);
+        return dCur < dBest ? cur : best;
+      });
+    }
+    setPlanVisible(chosen.plan.id, true);
+    return chosen.plan.id;
   }
 
   function setPlanOpacity(id, value) {
@@ -246,9 +323,11 @@ export function buildSitePlanLayer(inventory) {
         url,
         (tex) => {
           if (!entry.visible) {
+            if (!multiMode) hideAllExcept(id);
             entry.visible = true;
             entry.mesh.visible = true;
             entry.frame.visible = showFrames;
+            lastShownId = id;
           }
           applyTextureToEntry(entry, tex, 'loaded');
           resolve(tex);
@@ -293,6 +372,9 @@ export function buildSitePlanLayer(inventory) {
     entries,
     setLayerVisible,
     setPlanVisible,
+    setMultiMode,
+    getVisibleIds,
+    showNearest,
     setPlanOpacity,
     setShowFrames,
     loadLocalFileForPlan,
