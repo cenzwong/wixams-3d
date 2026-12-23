@@ -258,7 +258,7 @@ export function buildSitePlanLayer(inventory, { maxAnisotropy = 4 } = {}) {
     return out;
   }
 
-  function showNearest(x, z) {
+  function showNearest(x, z, { village } = {}) {
     const candidates = [];
     for (const entry of entries.values()) {
       const p = entry.plan;
@@ -272,14 +272,17 @@ export function buildSitePlanLayer(inventory, { maxAnisotropy = 4 } = {}) {
     }
     if (!candidates.length) return null;
 
+    const villageMatches = village ? candidates.filter((e) => e.plan.village === village) : [];
+    const pool = villageMatches.length ? villageMatches : candidates;
+
     // Prefer a quad whose corners contain (x, z); among multiple, pick the smallest span
-    const containing = candidates
+    const containing = pool
       .filter((e) => pointInQuadXZ(x, z, e.corners))
       .sort((a, b) => a.spanM - b.spanM);
 
     let chosen = containing[0];
     if (!chosen) {
-      chosen = candidates.reduce((best, cur) => {
+      chosen = pool.reduce((best, cur) => {
         const dCur = Math.hypot(cur.center[0] - x, cur.center[1] - z);
         const dBest = Math.hypot(best.center[0] - x, best.center[1] - z);
         return dCur < dBest ? cur : best;

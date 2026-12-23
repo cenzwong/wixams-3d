@@ -570,7 +570,7 @@ export function mountAppUI({
       viewBanner.innerHTML = '<strong>Present Day</strong> — Showing existing OpenStreetMap buildings &amp; roads only.';
     } else if (isSource) {
       viewBanner.hidden = false;
-      viewBanner.innerHTML = '<strong>Source Site Plans</strong> — Defaults to 2D North-up with a single active plan to avoid overlap flicker. Toggle multiple plans, roads-on-top, or fade 3D buildings to verify alignment.';
+      viewBanner.innerHTML = '<strong>Source Site Plans</strong> — 2D North-up, single active plan (toggle overlays in sidebar).';
       renderSourcePlansList();
     } else {
       viewBanner.hidden = true;
@@ -688,7 +688,7 @@ export function mountAppUI({
     if (plotId) {
       const p = plots.find((x) => x.id === plotId);
       if (p) {
-        if (cv === 'source-plans') sitePlanLayer.showNearest(p.x, p.z);
+        if (cv === 'source-plans') sitePlanLayer.showNearest(p.x, p.z, { village: p.village });
         selectPlot(p, { fly: true, close: true });
         return;
       }
@@ -698,7 +698,7 @@ export function mountAppUI({
       if (z) {
         if (cv === 'source-plans') {
           const c = featureCenterXZ(z);
-          if (c) sitePlanLayer.showNearest(c.x, c.z);
+          if (c) sitePlanLayer.showNearest(c.x, c.z, { village: z.properties.id });
         }
         selectZone(z, { fly: true });
         return;

@@ -72,22 +72,22 @@ Every feature is classified using the 5-tier **Geometry Confidence** taxonomy:
 | `3.1 1B` | Least-squares fit to 5 OSM `building=construction` footprints (Plots 289, 293, 297, 299, 300) | `0.2801` | `-9.70°` | **3.17 m RMSE** | Places Plot 476 at `52.082172°N, 0.473786°W` west of Alder Street |
 | `3.1 2B` | 10-GCP 2D similarity fit anchored to Hazel Rd / Alder St continuity with `3.1 1B` | `0.148543` | `-10.66°` | **4.77 m fit RMSE · 16.78 m check RMSE** (median `12.57 m`) | 8-point 1B ghost-house check includes Plot 467 outlier (`35.82 m`). Old zero-DoF 2-point stitch (`27.18 m` check) is superseded; no cross-seam auto-snapping until independent control points validate it. |
 
-### Georeferenced Raster Overlays (Local-Only, Gitignored)
-Prepared into `public/site-plans/` (gitignored via `.gitignore` so copyrighted third-party images are never committed) by `scripts/prepare_site_plan_overlays.py`:
-- `barratt_31_1b.jpg` (`2520×1584` source, `RMSE 2.78 m`, 7 GCPs)
-- `barratt_31_2b.jpg` (`2520×1764` source, fitted `RMSE 4.77 m` across 10 stitched GCPs; alignment warning surfaced in UI)
+### Georeferenced Raster Overlays (Bundled in `public/site-plans/`)
+12 georeferenced site-plan overlays are bundled in `public/site-plans/` and served directly on GitHub Pages (full catalogue, transforms, check residuals, and conflicts in `public/data/site-plan-inventory.json` and [`docs/site-plan-inventory.md`](site-plan-inventory.md)). Key examples:
+- `barratt_31_1b.jpg` (`2520×1584` source, `RMSE 2.78 m`, 7 GCPs; fit-only)
+- `barratt_31_2b.jpg` (`2520×1764` source, `RMSE 4.77 m`, 10 GCPs; 8-point check `16.78 m`, median `12.57 m`; uncertainty warning surfaced in UI)
 - `wixams_masterplan_2025.jpg` (`2048×1446` source, `RMSE 14.75 m`, 5 roundabouts; illustrative only)
 
-On GitHub Pages (without local rasters), the **Source Site Plans** view displays exact georeferenced extent frames and lets users drop in any downloaded official drawing via **“Load local image…”**.
+The **Source Site Plans** view defaults to 2D North-up with a single active plan and also lets users drop in any downloaded official drawing via **“Load local image…”**.
 
 ---
 
 ## Known Data Gaps
 
 1. **Village 1 (Lakeview) historical developer site plans** (Bloor, Careys, Lagan, Leech, Miller *Pilgrims Gate*, Taylor Wimpey *Heritage Park*) are missing; existing buildings render from OpenStreetMap only.
-2. **David Wilson Homes Willow Grove** (`dev001897`) site plan and plot schedule could not be retrieved automatically on `2026-12-22`.
-3. **Village 3 & Village 4 plot-level footprints** (Greenway View, Royal Gardens SVG `06253-03`, Cromwell Place Ph 1 & 2, Vistry Parcel 3.2 `BorBPC65/4/20`, Bellway Brook Meadows) are pending georeferencing & digitisation.
-4. **Barratt R8/R9 raster image** (`barratt_r8r9_siteplan.png`) is not yet pixel-georeferenced (plot pins are ICP-aligned to OSM); `Config 0` lat/lon bounds are distorted and intentionally unused.
+2. **David Wilson Homes Willow Grove** (`dev001897`): approved Bedford Borough planning layouts (`20/02603/MAR` R6–R7 & R1a, `23/01616/M73` S73 overall) are archived and georeferenced in `public/site-plans/` with 43 R6–R7 blocks digitised, while live retail sales availability on `dwh.co.uk` remains Incapsula-gated.
+3. **Village 3 & Village 4 plot-level footprints**: Greenway View (Tilia & Hopkins, 168 units), Abbey Royal Gardens SVG `06253-03` (151 buildings), Taylor Wimpey Cromwell Place Ph 1 & 2 (114), Vistry Parcel 3.2 `BorBPC65/4/20` (46 merged blocks, approximate alignment), and Bellway Brook Meadows (35) are now georeferenced and digitised; remaining V3/V4 parcels, individual roof elevations, and Parcel 3.2 survey tie-in remain partial or pending.
+4. **Barratt R8/R9 raster overlay** (`barratt_r8_r9.jpg`) is now georeferenced with 6 GCPs and 3 independent check points (`fit RMSE 5.92 m`, `check RMSE 5.14 m`); `Config 0` lat/lon bounds remain distorted and intentionally unused.
 5. **Barratt Parcel 3.1 (2B)** was re-aligned from the superseded zero-DoF 2-point stitch (`27.18 m` old loop check) onto a 10-GCP fit (`4.77 m` fitted RMSE; 8-point 1B ghost-house check RMSE `16.78 m`, median `12.57 m`, Plot 467 outlier `35.82 m`). Positions remain approximate and are flagged in the UI; no cross-seam auto-snapping is performed until independent control points validate the seam.
 6. **Parcel 3.1 construction status** is unverified outside the 7 footprints tagged `building=construction` in OpenStreetMap. Plot 476 is explicitly displayed as `Construction: Unknown / Unverified` while `Sales: Reserved`.
 7. **Town Centre (`26/00991/REM`), Station Quarter (2030), Wixam Park / MA3, Mill View, Land South of Wixams, and Medbury Village** are proposed / unbuilt.

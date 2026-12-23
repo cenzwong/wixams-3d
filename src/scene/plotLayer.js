@@ -353,8 +353,13 @@ export function buildPlotLayer(allPlots = []) {
     if (!vis) return;
 
     if (!e.matched && !isSel) {
+      const filteredOrder = RENDER_ORDER.fadedBuildingsBase + e.orderIdx;
+      e.bodyMesh.renderOrder = filteredOrder;
       e.bodyMesh.material = getMat(0xcfd3d2, 0.88, 0.24);
-      if (e.roofMesh) e.roofMesh.material = getMat(0xbac0bf, 0.88, 0.24);
+      if (e.roofMesh) {
+        e.roofMesh.renderOrder = filteredOrder;
+        e.roofMesh.material = getMat(0xbac0bf, 0.88, 0.24);
+      }
       return;
     }
 
