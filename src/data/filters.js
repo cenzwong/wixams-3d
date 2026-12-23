@@ -1,6 +1,6 @@
 /**
- * Status metadata, color dictionaries, independent filtering, and unified search.
- * Planning, construction, sales, and geometry accuracy are strictly independent axes.
+ * Status metadata, Developer & Price color dictionaries, independent filtering,
+ * and unified search for Wixams 3D Future Build-out Explorer.
  */
 
 export const PLANNING_STYLES = {
@@ -31,6 +31,16 @@ export const DEVELOPER_STYLES = {
   'Vistry / Amplius': { label: 'Vistry / Amplius', color: '#6a8a3e', hex: 0x6a8a3e },
   'Bellway Homes': { label: 'Bellway Homes', color: '#487ea4', hex: 0x487ea4 },
   'Urban&Civic (Proposed)': { label: 'Town Centre (Proposed)', color: '#d48224', hex: 0xd48224 },
+  'Unallocated (Future)': { label: 'Unallocated (Future)', color: '#b89a56', hex: 0xb89a56 },
+};
+
+export const PRICE_STYLES = {
+  under_300k: { label: 'Under £300k', color: '#2f8a68', hex: 0x2f8a68 },
+  '300k_400k': { label: '£300k – £400k', color: '#3d7da8', hex: 0x3d7da8 },
+  '400k_500k': { label: '£400k – £500k', color: '#d18b2a', hex: 0xd18b2a },
+  over_500k: { label: '£500k+', color: '#a84255', hex: 0xa84255 },
+  guide_only: { label: 'Wide Dev Guide', color: '#7b74a8', hex: 0x7b74a8 },
+  unpriced: { label: 'Affordable / TBC', color: '#8f969a', hex: 0x8f969a },
 };
 
 export const SALES_STYLES = {
@@ -59,17 +69,56 @@ export const ACCURACY_STYLES = {
 };
 
 export const VISUAL_MODES = [
-  { id: 'natural', label: 'Natural' },
-  { id: 'confidence', label: 'Confidence' },
   { id: 'developer', label: 'Developer' },
+  { id: 'price', label: 'Price' },
+  { id: 'natural', label: 'Natural' },
   { id: 'planning', label: 'Planning' },
-  { id: 'construction', label: 'Build' },
   { id: 'sales', label: 'Sales' },
 ];
 
+export function getPriceTier(plot) {
+  if (!plot) return 'unpriced';
+  if (typeof plot.price === 'number' && plot.price > 0) {
+    if (plot.price < 300000) return 'under_300k';
+    if (plot.price < 400000) return '300k_400k';
+    if (plot.price < 500000) return '400k_500k';
+    return 'over_500k';
+  }
+  const lo = plot.priceGuideMin;
+  const hi = plot.priceGuideMax;
+  if (typeof lo === 'number' && lo > 0 && typeof hi === 'number' && hi > 0) {
+    // Tight house-type guide (<= £80k spread): bucket by midpoint
+    if (hi - lo <= 80000) {
+      const mid = (lo + hi) * 0.5;
+      if (mid < 300000) return 'under_300k';
+      if (mid < 400000) return '300k_400k';
+      if (mid < 500000) return '400k_500k';
+      return 'over_500k';
+    }
+    return 'guide_only';
+  }
+  return 'unpriced';
+}
+
+export function formatPlotPrice(plot) {
+  if (!plot) return 'Price TBC';
+  if (plot.priceFormatted) return plot.priceFormatted;
+  if (typeof plot.price === 'number' && plot.price > 0) {
+    return `£${plot.price.toLocaleString('en-GB')}`;
+  }
+  if (typeof plot.priceGuideMin === 'number' && typeof plot.priceGuideMax === 'number') {
+    if (plot.priceGuideMin === plot.priceGuideMax) {
+      return `~£${Math.round(plot.priceGuideMin / 1000)}k (guide)`;
+    }
+    return `£${Math.round(plot.priceGuideMin / 1000)}k – £${Math.round(plot.priceGuideMax / 1000)}k (guide)`;
+  }
+  return 'Price TBC';
+}
+
 export function getPlotStyleForMode(plot, mode) {
-  if (mode === 'confidence') return CONFIDENCE_STYLES[plot.geometryConfidence] || CONFIDENCE_STYLES.developer_illustrative;
   if (mode === 'developer') return DEVELOPER_STYLES[plot.developer] || { label: plot.developer || 'Developer', color: '#6e7b7e', hex: 0x6e7b7e };
+  if (mode === 'price') return PRICE_STYLES[getPriceTier(plot)];
+  if (mode === 'confidence') return CONFIDENCE_STYLES[plot.geometryConfidence] || CONFIDENCE_STYLES.developer_illustrative;
   if (mode === 'planning') return PLANNING_STYLES[plot.planningStatus] || PLANNING_STYLES.unknown_revision;
   if (mode === 'construction') return CONSTRUCTION_STYLES[plot.constructionStatus] || CONSTRUCTION_STYLES.unknown;
   if (mode === 'sales') return SALES_STYLES[plot.salesStatus] || SALES_STYLES.unknown;
@@ -82,15 +131,15 @@ export function getLegendForMode(mode) {
     return [
       { label: 'Verified Built Homes (OSM)', color: '#dfd6c5' },
       { label: 'Developer Illustrative (Barratt 3.1)', color: '#e3d6c1' },
-      { label: 'Plot 476 · Norbury', color: '#23493f' },
+      { label: 'Plot 476 · Norbury (£409,995)', color: '#23493f' },
       { label: 'Proposed Town Centre (26/00991/REM)', color: '#d48224', dashed: true },
       { label: 'Developer / Masterplan Roads', color: '#646c74' },
-      { label: 'Proposed Zone Outline', color: '#c4832b', dashed: true },
     ];
   }
   const map = {
-    confidence: CONFIDENCE_STYLES,
     developer: DEVELOPER_STYLES,
+    price: PRICE_STYLES,
+    confidence: CONFIDENCE_STYLES,
     planning: PLANNING_STYLES,
     construction: CONSTRUCTION_STYLES,
     sales: SALES_STYLES,
@@ -113,6 +162,7 @@ export function filterPlots(plots, criteria = {}) {
     houseType = 'all',
     developer = 'all',
     parcel = 'all',
+    priceTier = 'all',
   } = criteria;
 
   return plots.filter((p) => {
@@ -123,6 +173,7 @@ export function filterPlots(plots, criteria = {}) {
     if (houseType !== 'all' && p.houseType !== houseType) return false;
     if (developer !== 'all' && p.developer !== developer) return false;
     if (parcel !== 'all' && p.parcel !== parcel) return false;
+    if (priceTier !== 'all' && getPriceTier(p) !== priceTier) return false;
     return true;
   });
 }
@@ -157,12 +208,13 @@ export function searchAll(query, plots, zones, streets = []) {
     const id = String(p.id || '').toLowerCase();
     const dev = String(p.developer || '').toLowerCase();
     const devName = String(p.developmentName || '').toLowerCase();
+    const priceStr = formatPlotPrice(p);
     if (pn === qClean) {
-      results.push({ type: 'plot', score: 100, item: p, label: `Plot ${p.plotNumber} · ${p.houseType}`, sub: `${p.parcelName} · ${p.developer}` });
+      results.push({ type: 'plot', score: 100, item: p, label: `Plot ${p.plotNumber} · ${p.houseType}`, sub: `${p.developer} · ${priceStr}` });
     } else if (pn.startsWith(qClean) && /^\d+$/.test(qClean)) {
-      results.push({ type: 'plot', score: 75, item: p, label: `Plot ${p.plotNumber} · ${p.houseType}`, sub: `${p.parcelName} · ${p.developer}` });
+      results.push({ type: 'plot', score: 75, item: p, label: `Plot ${p.plotNumber} · ${p.houseType}`, sub: `${p.developer} · ${priceStr}` });
     } else if (ht.includes(q) || id.includes(q) || dev.includes(q) || devName.includes(q)) {
-      results.push({ type: 'plot', score: p.isHero ? 90 : 55, item: p, label: `Plot ${p.plotNumber} · ${p.houseType}`, sub: `${p.parcelName} · ${p.developer}` });
+      results.push({ type: 'plot', score: p.isHero ? 90 : 55, item: p, label: `Plot ${p.plotNumber} · ${p.houseType}`, sub: `${p.developer} · ${priceStr}` });
     }
   }
 

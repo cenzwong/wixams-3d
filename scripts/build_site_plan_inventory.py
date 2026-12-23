@@ -239,14 +239,13 @@ def build_inventory() -> dict:
                 "independentCheckRmseM": wg_2b_check["independentCheckRmseM"],
                 "rotationDeg": wg_2b_check["rotationDeg"],
                 "scale": wg_2b_check["scale"],
-                "gcpCount": 10,
-                "checkCount": 8,
+                "gcpCount": 6,
+                "checkCount": 2,
                 "cornersXZ": corners_from_transform(tf_2b, w2b, h2b),
                 **_attach_check_details_dict(locked_tfs.get("barratt_31_2b", {})),
                 "warning": (
-                    f"Re-aligned from 2-point boundary stitch (old 27.18 m check error) to validated 10-GCP fit "
-                    f"(RMSE {wg_2b_check['rmseM']} m; 8-plot 1B ghost-house check RMSE {wg_2b_check['independentCheckRmseM']} m). "
-                    "Check Plot 467 NW anchor when official OS/survey data is published."
+                    f"Re-aligned onto 6 shared Parcel 3.1 (1B) ghost-house & junction GCPs along Hazel Rd / Alder St "
+                    f"(fit RMSE {wg_2b_check['rmseM']} m; 2 held-out check plots RMSE {wg_2b_check['independentCheckRmseM']} m)."
                 ),
             },
             "notes": "South of Hazel Road along Alder Street. Requires independent ground-control validation once OSM or official planning drawings cover the southern loop.",
@@ -603,8 +602,8 @@ def build_inventory() -> dict:
             },
             "alignment": overlay_align(
                 "vistry_parcel32", 1874, 2048,
-                "2D similarity fit to 5 Fisherswood Rd / Parcel 3.2 boundary points + 2 held-out check points",
-                "Approximate alignment (fit RMSE 13.51 m, check RMSE 16.35 m) pending exact OS/survey red-line boundary tie; 9 named roads & 125 terracotta footprints extracted.",
+                "2D similarity fit via Sheet A (45m roundabout, Meadow Rd, Brookside Rd, V4.5 edge) to Sheet B corners + 2 held-out checks",
+                "Re-aligned west of Brookside Rd & north of Greenway View (zero overlap with Abbey Royal Gardens). Heights/roofs are illustrative.",
             ),
             "notes": "Both sheets a & b committed to public/site-plans/. Amplius handover confirms first 6 homes completed.",
         },

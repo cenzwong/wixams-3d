@@ -5,6 +5,8 @@ import {
   PLANNING_STYLES,
   CONSTRUCTION_STYLES,
   SALES_STYLES,
+  PRICE_STYLES,
+  formatPlotPrice,
   getLegendForMode,
   getPlotStyleForMode,
   filterPlots,
@@ -67,7 +69,7 @@ export function mountAppUI({
   }));
 
   const state = {
-    conceptualView: 'future', // 'future' (default) | 'present' | 'source-plans'
+    conceptualView: 'future', // 'future' (default) | 'source-plans'
     cameraDim: '3d', // '3d' | '2d'
     dimBeforeSource: '3d',
     compareFade: false,
@@ -75,11 +77,12 @@ export function mountAppUI({
     roadsOnTop: false,
     planVillageFilter: 'all',
     view: 'town',
-    mode: 'natural',
+    mode: 'developer',
     cleanView: false,
     selectedPlotId: null,
     selectedZoneId: null,
-    filters: { confidence: 'all', planning: 'all', construction: 'all', sales: 'all', developer: 'all', houseType: 'all', parcel: 'all' },
+    selectedParcelId: null,
+    filters: { confidence: 'all', planning: 'all', construction: 'all', sales: 'all', developer: 'all', houseType: 'all', priceTier: 'all', parcel: 'all' },
     layers: { boundaries: true, proposed: true, parcels: true, plannedHouses: true, authority: false, labels: true, masterplanRoads: true },
     sunHour: engine.getSunHour(),
   };
@@ -102,7 +105,6 @@ export function mountAppUI({
     </div>
     <nav class="topbar__views" id="conceptual-views" aria-label="Conceptual views">
       <button type="button" class="view-pill is-active" data-cv="future">Future Build-out</button>
-      <button type="button" class="view-pill" data-cv="present">Present Day</button>
       <button type="button" class="view-pill" data-cv="source-plans">Source Site Plans</button>
     </nav>
     <div class="topbar__meta">
@@ -169,17 +171,25 @@ export function mountAppUI({
 
     <div id="explore-sections">
       <div class="panel-section">
+        <div class="panel-label">Color By</div>
+        <div class="segmented" id="mode-selector" role="group" aria-label="Visual overlay mode">
+          ${VISUAL_MODES.map((m) => `<button type="button" data-mode="${m.id}" class="${m.id === state.mode ? 'is-active' : ''}">${m.label}</button>`).join('')}
+        </div>
+        <div class="legend" id="legend"></div>
+      </div>
+
+      <div class="panel-section">
         <div class="panel-label">Explore Town</div>
         <div class="zone-group-label">Villages</div>
         <div class="nav-list">
-          <button type="button" class="nav-item" data-view="v1-lakeview"><span>Lakeview</span><small>V1 · OSM</small></button>
+          <button type="button" class="nav-item" data-view="v1-lakeview"><span>Lakeview</span><small>V1 · Built</small></button>
           <button type="button" class="nav-item" data-view="v2-willow-grove"><span>Willow Grove</span><small>V2 · Barratt &amp; DWH</small></button>
           <button type="button" class="nav-item" data-view="v3-cromwell-place"><span>Cromwell Place</span><small>V3</small></button>
           <button type="button" class="nav-item" data-view="v4-harrowden-green"><span>Harrowden Green</span><small>V4</small></button>
         </div>
         <div class="zone-group-label">Key Developments</div>
         <div class="nav-list">
-          <button type="button" class="nav-item" data-view="willow-grove-31"><span>Parcel 3.1 · Barratt</span><small>Norbury 476</small></button>
+          <button type="button" class="nav-item" data-view="willow-grove-31"><span>Parcel 3.1 · Barratt</span><small>£257k – £539k</small></button>
           <button type="button" class="nav-item" data-view="greenway-view"><span>Greenway View</span><small>Tilia &amp; Hopkins</small></button>
           <button type="button" class="nav-item" data-view="royal-gardens"><span>Royal Gardens</span><small>Abbey Homes</small></button>
           <button type="button" class="nav-item" data-view="parcel-32"><span>Parcel 3.2 North</span><small>Vistry / Amplius</small></button>
@@ -194,11 +204,11 @@ export function mountAppUI({
         </div>
       </div>
 
-      <details class="panel-section sidebar-disclosure" open>
+      <details class="panel-section sidebar-disclosure">
         <summary class="panel-label">Layers &amp; Sunlight</summary>
         <div class="toggle-list">
           <label><input type="checkbox" id="lyr-planned" checked /> Proposed / conceptual massing</label>
-          <label><input type="checkbox" id="lyr-parcels" checked /> Developer parcel outlines</label>
+          <label><input type="checkbox" id="lyr-parcels" checked /> Developer parcel zones</label>
           <label><input type="checkbox" id="lyr-boundaries" checked /> Village boundaries</label>
           <label><input type="checkbox" id="lyr-proposed" checked /> Proposed / unbuilt zones</label>
           <label><input type="checkbox" id="lyr-masterplan-roads" checked /> Developer &amp; masterplan roads</label>
@@ -215,28 +225,38 @@ export function mountAppUI({
       </details>
 
       <details class="panel-section sidebar-disclosure">
-        <summary class="panel-label">Data Confidence &amp; Status Filters</summary>
-        <div class="segmented" id="mode-selector" role="group" aria-label="Visual overlay mode">
-          ${VISUAL_MODES.map((m) => `<button type="button" data-mode="${m.id}" class="${m.id === 'natural' ? 'is-active' : ''}">${m.label}</button>`).join('')}
-        </div>
-        <div class="legend" id="legend"></div>
-        <div class="panel-label-row" style="margin-top:10px;">
-          <span class="panel-label">Plot Filters</span>
+        <summary class="panel-label">Plot Filters</summary>
+        <div class="panel-label-row" style="margin-top:4px;">
+          <span class="panel-label">Filter by Developer, Type or Price</span>
           <button type="button" class="link-btn" id="btn-reset-filters">Reset</button>
         </div>
         <div class="filter-grid">
-          <label class="span-2">
-            <span>Confidence</span>
-            <select id="filter-confidence">
-              <option value="all">All tiers</option>
-              ${Object.entries(CONFIDENCE_STYLES).map(([k, v]) => `<option value="${k}">${esc(v.label)}</option>`).join('')}
-            </select>
-          </label>
           <label class="span-2">
             <span>Developer</span>
             <select id="filter-developer">
               <option value="all">All developers</option>
               ${developers.map((d) => `<option value="${esc(d)}">${esc(d)}</option>`).join('')}
+            </select>
+          </label>
+          <label class="span-2">
+            <span>Price Tier</span>
+            <select id="filter-price">
+              <option value="all">All prices</option>
+              ${Object.entries(PRICE_STYLES).map(([k, v]) => `<option value="${k}">${esc(v.label)}</option>`).join('')}
+            </select>
+          </label>
+          <label class="span-2">
+            <span>House Type</span>
+            <select id="filter-house">
+              <option value="all">All types</option>
+              ${houseTypes.map((ht) => `<option value="${esc(ht)}">${esc(ht)}</option>`).join('')}
+            </select>
+          </label>
+          <label class="span-2">
+            <span>Confidence</span>
+            <select id="filter-confidence">
+              <option value="all">All tiers</option>
+              ${Object.entries(CONFIDENCE_STYLES).map(([k, v]) => `<option value="${k}">${esc(v.label)}</option>`).join('')}
             </select>
           </label>
           <label>
@@ -253,18 +273,11 @@ export function mountAppUI({
               ${Object.entries(CONSTRUCTION_STYLES).map(([k, v]) => `<option value="${k}">${esc(v.label)}</option>`).join('')}
             </select>
           </label>
-          <label>
+          <label class="span-2">
             <span>Sales</span>
             <select id="filter-sales">
               <option value="all">All statuses</option>
               ${Object.entries(SALES_STYLES).map(([k, v]) => `<option value="${k}">${esc(v.label)}</option>`).join('')}
-            </select>
-          </label>
-          <label>
-            <span>House Type</span>
-            <select id="filter-house">
-              <option value="all">All types</option>
-              ${houseTypes.map((ht) => `<option value="${esc(ht)}">${esc(ht)}</option>`).join('')}
             </select>
           </label>
         </div>
@@ -343,14 +356,22 @@ export function mountAppUI({
     onClose: () => {
       state.selectedPlotId = null;
       state.selectedZoneId = null;
+      state.selectedParcelId = null;
       plotLayer.setSelected(null);
       zoneLayer.setSelected(null);
+      zoneLayer.setSelectedParcel(null);
       detailPanel.hide();
       syncHash();
     },
     onFocusPlot: (plot) => cameraRig.focusPlot(plot, { close: true }),
     onSelectPlot: (plot) => selectPlot(plot, { fly: true, close: true }),
     onOpenNorbury: (plot) => openNorburyViewer(plot),
+    onFilterHouseType: (ht) => {
+      state.filters.houseType = ht;
+      const el = sidebar.querySelector('#filter-house');
+      if (el) el.value = ht;
+      applyFilters();
+    },
     onOverlayPlan: (planId) => {
       setConceptualView('source-plans');
       sitePlanLayer.setPlanVisible(planId, true);
@@ -491,21 +512,51 @@ export function mountAppUI({
   function renderLegend() {
     const legEl = sidebar.querySelector('#legend');
     const items = getLegendForMode(state.mode);
+    const activeDev = state.filters.developer;
+    const activePrice = state.filters.priceTier;
     legEl.innerHTML = items
-      .map(
-        (it) => `
+      .map((it) => {
+        const isDev = state.mode === 'developer' && it.key;
+        const isPrice = state.mode === 'price' && it.key;
+        const isAct = (isDev && activeDev === it.key) || (isPrice && activePrice === it.key);
+        if (isDev || isPrice) {
+          return `
+          <button type="button" class="legend-item legend-item--btn ${isAct ? 'is-active' : ''}" data-leg-kind="${isDev ? 'dev' : 'price'}" data-leg-key="${esc(it.key)}">
+            <span class="legend-swatch ${it.dashed ? 'is-dashed' : ''}" style="--sw:${it.color}"></span>
+            <span>${esc(it.label)}</span>
+          </button>`;
+        }
+        return `
         <div class="legend-item">
           <span class="legend-swatch ${it.dashed ? 'is-dashed' : ''}" style="--sw:${it.color}"></span>
           <span>${esc(it.label)}</span>
-        </div>`
-      )
+        </div>`;
+      })
       .join('');
+    legEl.querySelectorAll('[data-leg-key]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const kind = btn.dataset.legKind;
+        const key = btn.dataset.legKey;
+        if (kind === 'dev') {
+          state.filters.developer = state.filters.developer === key ? 'all' : key;
+          const sel = sidebar.querySelector('#filter-developer');
+          if (sel) sel.value = state.filters.developer;
+        } else if (kind === 'price') {
+          state.filters.priceTier = state.filters.priceTier === key ? 'all' : key;
+          const sel = sidebar.querySelector('#filter-price');
+          if (sel) sel.value = state.filters.priceTier;
+        }
+        applyFilters();
+        renderLegend();
+      });
+    });
   }
 
   function applyFilters() {
     const matched = filterPlots(plots, state.filters);
     plotLayer.setMatchedIds(new Set(matched.map((p) => p.id)));
-    sidebar.querySelector('#filter-count').textContent = `Showing ${matched.length} of ${plots.length} interactive plots / blocks`;
+    const fc = sidebar.querySelector('#filter-count');
+    if (fc) fc.textContent = `Showing ${matched.length} of ${plots.length} interactive plots / blocks`;
   }
 
   function setVisualMode(mode) {
@@ -530,19 +581,16 @@ export function mountAppUI({
 
   function setConceptualView(cv) {
     const prevCv = state.conceptualView;
-    state.conceptualView = ['future', 'present', 'source-plans'].includes(cv) ? cv : 'future';
+    state.conceptualView = cv === 'source-plans' ? 'source-plans' : 'future';
     header.querySelectorAll('#conceptual-views button').forEach((b) => {
       b.classList.toggle('is-active', b.dataset.cv === state.conceptualView);
     });
 
-    const isPresent = state.conceptualView === 'present';
     const isSource = state.conceptualView === 'source-plans';
 
     sidebar.querySelector('#source-plans-panel').hidden = !isSource;
     sidebar.querySelector('#explore-sections').hidden = isSource;
 
-    townLayer.setPresentDayMode(isPresent);
-    plotLayer.setPresentDayMode(isPresent);
     sitePlanLayer.setLayerVisible(isSource);
 
     if (isSource && prevCv !== 'source-plans') {
@@ -565,10 +613,7 @@ export function mountAppUI({
 
     updateLayers();
 
-    if (isPresent) {
-      viewBanner.hidden = false;
-      viewBanner.innerHTML = '<strong>Present Day</strong> — Showing existing OpenStreetMap buildings &amp; roads only.';
-    } else if (isSource) {
+    if (isSource) {
       viewBanner.hidden = false;
       viewBanner.innerHTML = '<strong>Source Site Plans</strong> — 2D North-up, single active plan (toggle overlays in sidebar).';
       renderSourcePlansList();
@@ -586,11 +631,33 @@ export function mountAppUI({
   function selectPlot(plot, { fly = true, close = false } = {}) {
     state.selectedPlotId = plot.id;
     state.selectedZoneId = null;
+    state.selectedParcelId = null;
     setActiveNavItem(plot.isHero ? 'willow-grove-31' : plot.village);
     plotLayer.setSelected(plot.id);
     zoneLayer.setSelected(null);
+    zoneLayer.setSelectedParcel(null);
     detailPanel.showPlot(plot);
     if (fly) cameraRig.focusPlot(plot, { close });
+    if (window.innerWidth <= 820) sidebar.classList.remove('is-open');
+    syncHash();
+  }
+
+  function selectParcel(parcel, { fly = true } = {}) {
+    state.selectedParcelId = parcel.id;
+    state.selectedPlotId = null;
+    state.selectedZoneId = null;
+    plotLayer.setSelected(null);
+    zoneLayer.setSelected(null);
+    zoneLayer.setSelectedParcel(parcel.id);
+    detailPanel.showParcel(parcel);
+    if (fly && parcel.pts?.length) {
+      const xs = parcel.pts.map((p) => p[0]);
+      const zs = parcel.pts.map((p) => p[1]);
+      const cx = (Math.min(...xs) + Math.max(...xs)) * 0.5;
+      const cz = (Math.min(...zs) + Math.max(...zs)) * 0.5;
+      const spanM = Math.max(Math.max(...xs) - Math.min(...xs), Math.max(...zs) - Math.min(...zs)) * 1.45;
+      cameraRig.focusExtent({ center: [cx, cz], spanM });
+    }
     if (window.innerWidth <= 820) sidebar.classList.remove('is-open');
     syncHash();
   }
@@ -598,8 +665,10 @@ export function mountAppUI({
   function selectZone(feature, { fly = true } = {}) {
     state.selectedZoneId = feature.properties.id;
     state.selectedPlotId = null;
+    state.selectedParcelId = null;
     plotLayer.setSelected(null);
     zoneLayer.setSelected(feature.properties.id);
+    zoneLayer.setSelectedParcel(null);
     detailPanel.showZone(feature);
     if (fly) cameraRig.focusZone(feature);
     if (window.innerWidth <= 820) sidebar.classList.remove('is-open');
@@ -616,7 +685,10 @@ export function mountAppUI({
       return;
     }
 
-    cameraRig.flyToPreset(viewId);
+    const preset = cameraRig.flyToPreset(viewId);
+    if (state.conceptualView === 'source-plans' && preset?.target) {
+      sitePlanLayer.showNearest(preset.target[0], preset.target[2]);
+    }
     const zoneFeature = (zones?.features || []).find((f) => f.properties.id === viewId);
     if (zoneFeature) {
       selectZone(zoneFeature, { fly: false });
@@ -638,7 +710,7 @@ export function mountAppUI({
     if (state.conceptualView && state.conceptualView !== 'future') params.set('cv', state.conceptualView);
     if (state.cameraDim && state.cameraDim !== '3d') params.set('dim', state.cameraDim);
     if (state.view && state.view !== 'town') params.set('view', state.view);
-    if (state.mode && state.mode !== 'natural') params.set('mode', state.mode);
+    if (state.mode && state.mode !== 'developer') params.set('mode', state.mode);
     if (state.selectedPlotId) params.set('plot', state.selectedPlotId);
     else if (state.selectedZoneId) params.set('zone', state.selectedZoneId);
     const hash = params.toString();
@@ -785,6 +857,7 @@ export function mountAppUI({
   const filterBindings = [
     ['#filter-confidence', 'confidence'],
     ['#filter-developer', 'developer'],
+    ['#filter-price', 'priceTier'],
     ['#filter-planning', 'planning'],
     ['#filter-construction', 'construction'],
     ['#filter-sales', 'sales'],
@@ -794,23 +867,24 @@ export function mountAppUI({
     sidebar.querySelector(sel).addEventListener('change', (ev) => {
       state.filters[key] = ev.target.value;
       applyFilters();
+      if (key === 'developer' || key === 'priceTier') renderLegend();
     });
   }
   sidebar.querySelector('#btn-reset-filters').onclick = () => {
-    state.filters = { confidence: 'all', planning: 'all', construction: 'all', sales: 'all', developer: 'all', houseType: 'all', parcel: 'all' };
+    state.filters = { confidence: 'all', planning: 'all', construction: 'all', sales: 'all', developer: 'all', houseType: 'all', priceTier: 'all', parcel: 'all' };
     for (const [sel] of filterBindings) sidebar.querySelector(sel).value = 'all';
     applyFilters();
+    renderLegend();
   };
 
   function updateLayers() {
-    const isPresent = state.conceptualView === 'present';
     zoneLayer.setVisibility({
       boundaries: state.layers.boundaries,
-      proposed: state.layers.proposed && !isPresent,
-      parcels: state.layers.parcels && !isPresent,
+      proposed: state.layers.proposed,
+      parcels: state.layers.parcels,
       authority: state.layers.authority,
     });
-    plotLayer.setPlannedVisible(state.layers.plannedHouses && !isPresent);
+    plotLayer.setPlannedVisible(state.layers.plannedHouses);
     townLayer.setMasterplanRoadsVisible(state.layers.masterplanRoads);
     labels.setVisible(state.layers.labels);
   }
@@ -904,10 +978,12 @@ export function mountAppUI({
       const plot = pHits[0].object.userData.plot;
       plotLayer.setHovered(plot.id);
       zoneLayer.setHovered(null);
+      zoneLayer.setHoveredParcel(null);
       canvas.style.cursor = 'pointer';
-      const st = getPlotStyleForMode(plot, state.mode);
+      const priceText = formatPlotPrice(plot);
+      const specBits = [plot.developer, plot.bedrooms ? `${plot.bedrooms} bed` : null, plot.plotConfiguration || null].filter(Boolean).join(' · ');
       tooltip.hidden = false;
-      tooltip.innerHTML = `<strong>Plot ${esc(plot.plotNumber)} · ${esc(plot.houseType)}</strong><span>${st ? esc(st.label) : esc(plot.parcelName)}</span>`;
+      tooltip.innerHTML = `<strong>Plot ${esc(plot.plotNumber)} · ${esc(plot.houseType)}</strong><span>${esc(specBits)}</span><em class="tt-price">${esc(priceText)}</em>`;
       tooltip.style.transform = `translate3d(${ev.clientX + 14}px, ${ev.clientY + 14}px, 0)`;
       return;
     }
@@ -917,11 +993,21 @@ export function mountAppUI({
 
     const zHits = raycaster.intersectObjects(zoneLayer.pickables.filter((o) => o.visible), false);
     if (zHits.length) {
-      const zFeature = zHits[0].object.userData.zoneFeature;
-      zoneLayer.setHovered(zFeature.properties.id);
+      const ud = zHits[0].object.userData;
+      if (ud.parcel) {
+        zoneLayer.setHoveredParcel(ud.parcel.id);
+        zoneLayer.setHovered(null);
+        tooltip.hidden = false;
+        tooltip.innerHTML = `<strong>${esc(ud.parcel.name)}</strong><span>${esc(ud.parcel.developer)}</span><em class="tt-price">${esc(ud.parcel.priceRangeLabel || '')}</em>`;
+        tooltip.style.transform = `translate3d(${ev.clientX + 14}px, ${ev.clientY + 14}px, 0)`;
+      } else if (ud.zoneFeature) {
+        zoneLayer.setHovered(ud.zoneFeature.properties.id);
+        zoneLayer.setHoveredParcel(null);
+      }
       canvas.style.cursor = 'pointer';
     } else {
       zoneLayer.setHovered(null);
+      zoneLayer.setHoveredParcel(null);
       canvas.style.cursor = 'grab';
     }
   });
@@ -929,6 +1015,7 @@ export function mountAppUI({
   canvas.addEventListener('pointerleave', () => {
     plotLayer.setHovered(null);
     zoneLayer.setHovered(null);
+    zoneLayer.setHoveredParcel(null);
     tooltip.hidden = true;
   });
 
@@ -948,7 +1035,9 @@ export function mountAppUI({
     }
     const zHits = raycaster.intersectObjects(zoneLayer.pickables.filter((o) => o.visible), false);
     if (zHits.length) {
-      selectZone(zHits[0].object.userData.zoneFeature, { fly: false });
+      const ud = zHits[0].object.userData;
+      if (ud.parcel) selectParcel(ud.parcel, { fly: false });
+      else if (ud.zoneFeature) selectZone(ud.zoneFeature, { fly: false });
     }
   });
 
@@ -984,9 +1073,10 @@ export function mountAppUI({
   renderLegend();
   applyFilters();
   suppressSyncHash = true;
+  setVisualMode(state.mode);
   setConceptualView('future');
   suppressSyncHash = false;
   restoreFromHash();
 
-  return { updateHud, selectPlot, selectZone, goToView };
+  return { updateHud, selectPlot, selectParcel, selectZone, goToView };
 }

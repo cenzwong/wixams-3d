@@ -4,8 +4,18 @@ import {
   SALES_STYLES,
   ACCURACY_STYLES,
   CONFIDENCE_STYLES,
+  DEVELOPER_STYLES,
+  formatPlotPrice,
 } from '../data/filters.js';
 import { formatCoords } from '../data/projection.js';
+
+const PRICE_BASIS_LABELS = {
+  listed_plot_price: 'Listed Plot Price',
+  house_type_guide: 'House-Type Guide',
+  development_guide: 'Development Guide',
+  not_published: 'On Release / Tenure TBC',
+  not_applicable: 'Non-residential',
+};
 
 function esc(s) {
   return String(s ?? '')
@@ -65,6 +75,7 @@ export function createDetailPanel(container, {
   onSelectPlot,
   onOpenNorbury,
   onOverlayPlan,
+  onFilterHouseType,
   sourcesIndex,
   allPlots = [],
   context = null,
@@ -142,10 +153,14 @@ export function createDetailPanel(container, {
     const specs = [
       plot.unitCount > 1 ? `${plot.unitCount} units` : null,
       plot.bedrooms ? `${plot.bedrooms} bed` : null,
+      plot.plotConfiguration || null,
       plot.storeys ? `${plot.storeys} storey` : null,
       plot.heightM ? `~${plot.heightM} m high` : null,
       plot.propertyType || null,
     ].filter(Boolean);
+    const priceLabel = formatPlotPrice(plot);
+    const basisLabel = PRICE_BASIS_LABELS[plot.priceBasis] || 'Guide';
+    const devColor = DEVELOPER_STYLES[plot.developer]?.color || '#23493f';
 
     const { neighbours, streets, nearbyZones } = computeSurroundings(plot);
 
@@ -218,6 +233,15 @@ export function createDetailPanel(container, {
           <div class="mono-id">${esc(plot.id)}${plot.altId ? ` · ${esc(plot.altId)}` : ''}</div>
         </div>
         <button type="button" class="icon-btn" id="btn-close-detail" aria-label="Close panel">✕</button>
+      </div>
+
+      <div class="price-callout" style="--dev-color:${devColor}">
+        <div class="price-callout__top">
+          <span class="price-callout__value">${esc(priceLabel)}</span>
+          <span class="price-callout__badge">${esc(basisLabel)}</span>
+        </div>
+        ${plot.incentiveBanner ? `<div class="price-callout__incentive">${esc(plot.incentiveBanner)}</div>` : ''}
+        ${plot.priceSource ? `<div class="price-callout__src">${esc(plot.priceSource)}</div>` : ''}
       </div>
 
       <div class="confidence-strip">
@@ -357,9 +381,60 @@ export function createDetailPanel(container, {
     panel.querySelector('#btn-close-detail').onclick = () => onClose?.();
   }
 
+  function showParcel(parcel) {
+    panel.hidden = false;
+    const devColor = DEVELOPER_STYLES[parcel.developer]?.color
+      || DEVELOPER_STYLES[parcel.developer === 'Tilia & Hopkins' ? 'Tilia Homes' : parcel.developer]?.color
+      || '#23493f';
+    const linkedPlan = parcel.sitePlanId ? inventoryIndex.get(parcel.sitePlanId) : null;
+    const canOverlayPlan = Boolean(linkedPlan?.alignment?.cornersXZ?.length === 4);
+    const htList = parcel.houseTypesSummary || [];
+
+    const htHtml = htList.length
+      ? `<div class="house-type-chips">${htList.map((ht) => `<button type="button" class="ht-chip" data-ht-filter="${esc(ht)}">${esc(ht)}</button>`).join('')}</div>`
+      : `<div class="small-note">House types not yet released or allocated.</div>`;
+
+    panel.innerHTML = `
+      <div class="detail-head">
+        <div>
+          <div class="eyebrow" style="color:${devColor}">${esc(parcel.developer)}</div>
+          <h2>${esc(parcel.name)}</h2>
+          <div class="mono-id">${esc(parcel.id)}</div>
+        </div>
+        <button type="button" class="icon-btn" id="btn-close-detail" aria-label="Close panel">✕</button>
+      </div>
+
+      <div class="price-callout" style="--dev-color:${devColor}">
+        <div class="price-callout__top">
+          <span class="price-callout__value">${esc(parcel.priceRangeLabel || 'TBC')}</span>
+          <span class="price-callout__badge">Parcel Guide</span>
+        </div>
+        <div class="price-callout__src">${esc(parcel.unitSummary || '')}</div>
+      </div>
+
+      ${parcel.isProposed ? `<div class="callout-proposed">Proposed / future allocation — subject to planning approval.</div>` : ''}
+      ${parcel.note ? `<p class="detail-body">${esc(parcel.note)}</p>` : ''}
+
+      <div class="detail-actions">
+        ${canOverlayPlan ? '<button type="button" class="btn-secondary" id="btn-overlay-plan">Overlay Official Site Plan</button>' : ''}
+        ${parcel.sourceUrl ? `<a class="btn-secondary" href="${esc(parcel.sourceUrl)}" target="_blank" rel="noopener">Official Source ↗</a>` : ''}
+      </div>
+
+      <div class="section-heading">House Types in this Area</div>
+      ${htHtml}
+    `;
+
+    panel.querySelector('#btn-close-detail').onclick = () => onClose?.();
+    const overlayBtn = panel.querySelector('#btn-overlay-plan');
+    if (overlayBtn && linkedPlan) overlayBtn.onclick = () => onOverlayPlan?.(linkedPlan.id);
+    panel.querySelectorAll('[data-ht-filter]').forEach((btn) => {
+      btn.onclick = () => onFilterHouseType?.(btn.dataset.htFilter);
+    });
+  }
+
   function hide() {
     panel.hidden = true;
   }
 
-  return { showPlot, showZone, hide };
+  return { showPlot, showZone, showParcel, hide };
 }

@@ -60,12 +60,13 @@ async function boot() {
       onSelect({ payload }) {
         if (!uiRef || !payload) return;
         if (payload.type === 'plot') uiRef.selectPlot(payload.plot, { fly: true, close: true });
+        else if (payload.type === 'parcel') uiRef.selectParcel(payload.parcel, { fly: true });
         else if (payload.type === 'zone') uiRef.selectZone(payload.feature, { fly: true });
         else if (payload.type === 'view') uiRef.goToView(payload.viewId);
         else if (payload.type === 'street') cameraRig.flyTo({ target: [payload.x, 0, payload.z], offset: [55, 110, 120] });
       },
     });
-    labels.populate({ zones: data.zones, plots: allPlots, context: data.context });
+    labels.populate({ zones: data.zones, plots: allPlots, context: data.context, parcels: developerParcels });
 
     uiRef = mountAppUI({
       engine,

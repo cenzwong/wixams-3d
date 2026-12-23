@@ -3,8 +3,8 @@ import * as THREE from 'three';
 export const CAMERA_PRESETS = {
   town: {
     label: 'Town View',
-    target: [-170, 0, 20],
-    offset: [210, 1280, 1460],
+    target: [-260, 0, -40],
+    offset: [160, 1420, 1520],
   },
   'v1-lakeview': {
     label: 'Lakeview (V1)',
@@ -23,7 +23,7 @@ export const CAMERA_PRESETS = {
   },
   'plot-476': {
     label: 'Plot 476 · Norbury',
-    target: [-135.9, 0, 348.1],
+    target: [-135.9, 0, 343.6],
     offset: [56, 44, 34],
   },
   'v3-cromwell-place': {

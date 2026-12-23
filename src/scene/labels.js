@@ -1,8 +1,19 @@
 import * as THREE from 'three';
 
+function parcelCentroid(pts) {
+  if (!pts || !pts.length) return [0, 0];
+  const ring = pts.length > 2 && pts[0][0] === pts[pts.length - 1][0] && pts[0][1] === pts[pts.length - 1][1]
+    ? pts.slice(0, -1)
+    : pts;
+  const cx = ring.reduce((s, p) => s + p[0], 0) / ring.length;
+  const cz = ring.reduce((s, p) => s + p[1], 0) / ring.length;
+  return [cx, cz];
+}
+
 /**
- * Projects curated 3D anchor points (villages, proposed infrastructure, streets,
- * and Plot 476 hero marker) to lightweight HTML pills with distance-based LOD.
+ * Projects curated 3D anchor points (villages, dynamic developer-parcel badges
+ * with responsible developer & guide price range, proposed infrastructure,
+ * streets, and Plot 476 hero marker) to lightweight HTML pills.
  */
 export function createLabelsOverlay(container, { onSelect } = {}) {
   const layer = document.createElement('div');
@@ -28,21 +39,20 @@ export function createLabelsOverlay(container, { onSelect } = {}) {
     items.push({ el, pos: new THREE.Vector3(x, y, z), minDist, maxDist });
   }
 
-  function populate({ zones, plots, context }) {
+  function populate({ zones, plots, context, parcels = [] }) {
     layer.replaceChildren();
     items.length = 0;
 
     // 1. Key village / infrastructure / proposed labels (far view)
     const zoneLabels = new Map([
-      ['v1-lakeview', { text: 'Lakeview', sub: 'Village 1', minDist: 750, maxDist: 3400 }],
-      ['v2-willow-grove', { text: 'Willow Grove', sub: 'Village 2 · Barratt & DWH', minDist: 820, maxDist: 3400 }],
-      ['v3-cromwell-place', { text: 'Cromwell Place', sub: 'Village 3', minDist: 880, maxDist: 3400 }],
-      ['v4-harrowden-green', { text: 'Harrowden Green', sub: 'Village 4', minDist: 820, maxDist: 3400 }],
-      ['town-centre', { text: 'Town Centre', sub: 'Proposed · 26/00991/REM', kind: 'proposed', minDist: 0, maxDist: 2400 }],
-      ['station-quarter', { text: 'Wixams Station', sub: 'Planned 2030', kind: 'proposed', minDist: 280, maxDist: 3000 }],
+      ['v1-lakeview', { text: 'Lakeview', sub: 'Village 1 · Built', minDist: 920, maxDist: 3800 }],
+      ['v2-willow-grove', { text: 'Willow Grove', sub: 'Village 2 · Barratt & DWH', minDist: 2200, maxDist: 3800 }],
+      ['v3-cromwell-place', { text: 'Cromwell Place', sub: 'Village 3', minDist: 2200, maxDist: 3800 }],
+      ['v4-harrowden-green', { text: 'Harrowden Green', sub: 'Village 4', minDist: 2200, maxDist: 3800 }],
+      ['station-quarter', { text: 'Wixams Station', sub: 'Planned 2030', kind: 'proposed', minDist: 280, maxDist: 3400 }],
       ['wixams-town-park', { text: 'Town Park', kind: 'park', minDist: 0, maxDist: 1400 }],
-      ['land-south-of-wixams', { text: 'Land South of Wixams', sub: 'Appeal · Proposed', kind: 'proposed', minDist: 450, maxDist: 2800 }],
-      ['wixam-park', { text: 'Wixam Park', sub: 'Proposed', kind: 'proposed', minDist: 450, maxDist: 2800 }],
+      ['land-south-of-wixams', { text: 'Land South of Wixams', sub: 'Appeal · Proposed', kind: 'proposed', minDist: 550, maxDist: 3200 }],
+      ['wixam-park', { text: 'Wixam Park', sub: 'Proposed', kind: 'proposed', minDist: 550, maxDist: 3200 }],
     ]);
 
     for (const f of zones?.features || []) {
@@ -64,44 +74,54 @@ export function createLabelsOverlay(container, { onSelect } = {}) {
       });
     }
 
-    // 1b. Developer parcel badges (clearly marks Tilia, Hopkins, Abbey, Taylor Wimpey, Vistry, Bellway, Barratt)
-    const devBadges = [
-      { id: 'dev-gw', text: 'Greenway View', sub: 'Tilia & Hopkins Homes', x: -600, z: 78, view: 'greenway-view' },
-      { id: 'dev-ab', text: 'Royal Gardens', sub: 'Abbey New Homes', x: -492, z: -322, view: 'royal-gardens' },
-      { id: 'dev-v32', text: 'Parcel 3.2 North', sub: 'Vistry / Amplius', x: -428, z: -540, view: 'parcel-32' },
-      { id: 'dev-tw', text: 'Cromwell Place', sub: 'Taylor Wimpey', x: -285, z: -458, view: 'cromwell-place-tw' },
-      { id: 'dev-bm', text: 'Brook Meadows', sub: 'Bellway Homes', x: -935, z: -20, view: 'brook-meadows' },
-      { id: 'dev-dwh', text: 'East Crescent', sub: 'David Wilson Homes', x: 96, z: 54, view: 'v2-willow-grove' },
-      { id: 'dev-wg31', text: 'Parcel 3.1', sub: 'Barratt Homes', x: -190, z: 365, view: 'willow-grove-31' },
-    ];
-    for (const db of devBadges) {
+    // 1b. Dynamic developer parcel badges — compact non-overlapping labels
+    //     positioned at each corrected parcel centroid showing Developer & price.
+    const compactParcelLabels = new Map([
+      ['parcel-barratt-31', (pr) => ['Barratt 3.1', (pr.priceRangeLabel || '').replace(/\s+/g, '') || 'Willow Grove']],
+      ['parcel-barratt-r8r9', (pr) => ['Barratt R8–R9', (pr.priceRangeLabel || '').replace(/\s+/g, '') || 'Willow Grove']],
+      ['parcel-dwh-willow-grove', () => ['DWH R6–R7', '£426k–£835k']],
+      ['parcel-greenway-view', () => ['Tilia & Hopkins', '£420k+']],
+      ['parcel-vistry-32', () => ['Vistry / Amplius', '133 homes']],
+      ['parcel-royal-gardens', () => ['Abbey', '£239k–£635k']],
+      ['parcel-cromwell-place-tw', () => ['Taylor Wimpey', '£445k–£600k+']],
+      ['parcel-brook-meadows', () => ['Bellway', '£365k–£630k']],
+      ['parcel-town-centre', () => ['Town Centre', 'Proposed · 26/00991/REM']],
+      ['parcel-unallocated-v33', () => ['Unallocated V3.3', 'Future housing']],
+    ]);
+    for (const pr of parcels) {
+      if (!pr.pts || pr.pts.length < 3) continue;
+      const [cx, cz] = parcelCentroid(pr.pts);
+      const fmt = compactParcelLabels.get(pr.id);
+      const [text, sub] = fmt
+        ? fmt(pr)
+        : [pr.developer, pr.priceRangeLabel || ''];
       addLabel({
-        id: db.id,
-        text: db.text,
-        sub: db.sub,
-        x: db.x,
-        y: 19,
-        z: db.z,
-        kind: 'developer',
-        minDist: 160,
-        maxDist: 1750,
-        payload: { type: 'view', viewId: db.view },
+        id: `parcel-${pr.id}`,
+        text,
+        sub,
+        x: cx,
+        y: 21,
+        z: cz,
+        kind: pr.isProposed ? 'proposed' : 'developer',
+        minDist: 200,
+        maxDist: 2600,
+        payload: { type: 'parcel', parcel: pr },
       });
     }
 
-    // 2. Plot 476 · Norbury Hero Pin
+    // 2. Plot 476 · Norbury Hero Pin (with exact listed price!)
     const hero = (plots || []).find((p) => p.id === 'V2-BARRATT-476');
     if (hero) {
       addLabel({
         id: 'hero-476',
         text: 'Plot 476 · Norbury',
-        sub: '3D Interior ↗',
+        sub: `${hero.priceFormatted || '£409,995'} · 3D ↗`,
         x: hero.x,
         y: 16.5,
         z: hero.z,
         kind: 'hero',
         minDist: 0,
-        maxDist: 1650,
+        maxDist: 1450,
         payload: { type: 'plot', plot: hero },
       });
     }
@@ -131,7 +151,7 @@ export function createLabelsOverlay(container, { onSelect } = {}) {
       'Kendal Drive',
       'Beeston Way',
       'Middleham Road',
-      'Greenway View Avenue',
+      'Brookside Road',
       'Southern Cross',
       'Bedford Road',
       'Green Lane',
@@ -155,7 +175,7 @@ export function createLabelsOverlay(container, { onSelect } = {}) {
         z: cz,
         kind: 'street',
         minDist: 0,
-        maxDist: 560,
+        maxDist: 520,
         payload: { type: 'street', name, x: cx, z: cz },
       });
     }

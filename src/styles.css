@@ -953,10 +953,13 @@ code {
   border-color: var(--warn);
   background: rgba(253, 242, 227, 0.94);
   color: #7d4c0e;
+  font-size: 10.5px;
+  padding: 3px 7px;
 }
 
 .map-label--proposed span {
   color: #9e6216;
+  font-size: 9.5px;
 }
 
 .map-label--park {
@@ -989,11 +992,12 @@ code {
   border-color: rgba(46, 106, 134, 0.38);
   color: #1f3c48;
   font-size: 10.5px;
-  padding: 3px 9px;
+  padding: 3px 7px;
 }
 
 .map-label--developer span {
   color: #466572;
+  font-size: 9.5px;
 }
 
 /* Clean View Mode: unobstructed 3D model */
@@ -1678,3 +1682,108 @@ body.is-clean-view .detail-panel {
     text-align: center;
   }
 }
+
+/* --- Price callout, interactive legend & house-type chips --- */
+.price-callout {
+  margin: 10px 0 8px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(247, 249, 245, 0.96);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--dev-color, #23493f);
+}
+
+.price-callout__top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.price-callout__value {
+  font-size: 16px;
+  font-weight: 700;
+  color: #17211d;
+  letter-spacing: -0.01em;
+}
+
+.price-callout__badge {
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(35, 73, 63, 0.1);
+  color: #23493f;
+}
+
+.price-callout__incentive {
+  margin-top: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #a64b2a;
+}
+
+.price-callout__src {
+  margin-top: 3px;
+  font-size: 11px;
+  color: #5b6561;
+}
+
+.legend-item--btn {
+  border: 1px solid transparent;
+  background: transparent;
+  border-radius: 6px;
+  padding: 3px 6px;
+  cursor: pointer;
+  text-align: left;
+  width: 100%;
+  font: inherit;
+  color: inherit;
+  transition: background 0.12s ease, border-color 0.12s ease;
+}
+
+.legend-item--btn:hover {
+  background: rgba(35, 73, 63, 0.06);
+}
+
+.legend-item--btn.is-active {
+  background: rgba(35, 73, 63, 0.12);
+  border-color: rgba(35, 73, 63, 0.35);
+  font-weight: 600;
+}
+
+.house-type-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.ht-chip {
+  font: inherit;
+  font-size: 11px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: #fff;
+  color: #1f2b26;
+  cursor: pointer;
+}
+
+.ht-chip:hover {
+  background: #eef3ef;
+  border-color: #23493f;
+}
+
+.hover-tooltip .tt-price {
+  display: block;
+  font-style: normal;
+  font-weight: 700;
+  font-size: 11.5px;
+  color: #1e624c;
+  margin-top: 2px;
+}
+

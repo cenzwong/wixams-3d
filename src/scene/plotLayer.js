@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { getPlotStyleForMode, DEVELOPER_STYLES } from '../data/filters.js';
-import { RENDER_ORDER } from './layerStack.js';
+import { LAYER_Y, RENDER_ORDER } from './layerStack.js';
 
 function makeFootprintExtrusion(pts, height, yBase = 0) {
   const shape = new THREE.Shape();
@@ -44,12 +44,13 @@ function makeFootprintRoof(pts, eaveY, capH = 1.65) {
   cz /= pts.length;
 
   const n = pts.length;
+  const eave = pts.map(([x, z]) => [cx + (x - cx) * 1.015, cz + (z - cz) * 1.015]);
   const inset = pts.map(([x, z]) => [cx + (x - cx) * 0.56, cz + (z - cz) * 0.56]);
   const pos = [];
   for (let i = 0; i < n; i++) {
     const j = (i + 1) % n;
-    const [x0, z0] = pts[i];
-    const [x1, z1] = pts[j];
+    const [x0, z0] = eave[i];
+    const [x1, z1] = eave[j];
     const [ix0, iz0] = inset[i];
     const [ix1, iz1] = inset[j];
     pos.push(
@@ -142,34 +143,38 @@ function buildNorburyHero(plot) {
     g.add(pane);
   }
 
-  const gardenMat = new THREE.MeshStandardMaterial({ color: 0xa2c286, roughness: 0.96, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1 });
+  const gardenMat = new THREE.MeshStandardMaterial({ color: 0xa2c286, roughness: 0.96, depthTest: false, depthWrite: false });
   const garden = new THREE.Mesh(new THREE.PlaneGeometry(W + 3.2, 9.0), gardenMat);
   garden.rotation.x = -Math.PI / 2;
-  garden.position.set(-0.35, 0.11, -D / 2 - 4.5);
+  garden.position.set(-0.35, 0.0, -D / 2 - 4.5);
+  garden.renderOrder = RENDER_ORDER.heroPads;
   garden.receiveShadow = true;
   g.add(garden);
 
-  const driveMat = new THREE.MeshStandardMaterial({ color: 0x999d9f, roughness: 0.94, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1 });
+  const driveMat = new THREE.MeshStandardMaterial({ color: 0x999d9f, roughness: 0.94, depthTest: false, depthWrite: false });
   const drive = new THREE.Mesh(new THREE.PlaneGeometry(2.7, 11.0), driveMat);
   drive.rotation.x = -Math.PI / 2;
-  drive.position.set(-(W / 2 + 1.45), 0.14, 0.8);
+  drive.position.set(-(W / 2 + 1.45), 0.0, 0.8);
+  drive.renderOrder = RENDER_ORDER.heroPads;
   drive.receiveShadow = true;
   g.add(drive);
 
-  const stripeMat = new THREE.MeshBasicMaterial({ color: 0xe4dccb, polygonOffset: true, polygonOffsetFactor: -2 });
+  const stripeMat = new THREE.MeshBasicMaterial({ color: 0xe4dccb, depthTest: false, depthWrite: false });
   const bayLines = [];
   for (const bz of [-4.4, 0.85, 6.1]) {
     const line = new THREE.Mesh(new THREE.PlaneGeometry(2.55, 0.08), stripeMat);
     line.rotation.x = -Math.PI / 2;
-    line.position.set(-(W / 2 + 1.45), 0.145, bz);
+    line.position.set(-(W / 2 + 1.45), 0.0, bz);
+    line.renderOrder = RENDER_ORDER.heroPads + 0.1;
     g.add(line);
     bayLines.push(line);
   }
 
-  const walkMat = new THREE.MeshStandardMaterial({ color: 0xd5cec0, roughness: 0.95, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1 });
+  const walkMat = new THREE.MeshStandardMaterial({ color: 0xd5cec0, roughness: 0.95, depthTest: false, depthWrite: false });
   const walk = new THREE.Mesh(new THREE.PlaneGeometry(1.15, 3.8), walkMat);
   walk.rotation.x = -Math.PI / 2;
-  walk.position.set(0.60, 0.14, D / 2 + 1.9);
+  walk.position.set(0.60, 0.0, D / 2 + 1.9);
+  walk.renderOrder = RENDER_ORDER.heroPads;
   walk.receiveShadow = true;
   g.add(walk);
 
@@ -178,12 +183,13 @@ function buildNorburyHero(plot) {
   const beaconMat = new THREE.MeshBasicMaterial({
     color: 0x23493f,
     transparent: true,
-    opacity: 0.72,
+    opacity: 0.80,
     depthWrite: false,
     side: THREE.DoubleSide,
   });
   const beacon = new THREE.Mesh(beaconGeo, beaconMat);
-  beacon.position.y = 0.56;
+  beacon.position.y = LAYER_Y.rings;
+  beacon.renderOrder = RENDER_ORDER.rings;
   g.add(beacon);
 
   return { group: g, body, roof, beacon, baseWall: 0xdecbb0, baseRoof: 0x3a3f46, wallMat, roofMat, padMeshes: [garden, drive, walk, ...bayLines] };
@@ -227,7 +233,8 @@ export function buildPlotLayer(allPlots = []) {
     selRingGeo,
     new THREE.MeshBasicMaterial({ color: 0x1d6f56, transparent: true, opacity: 0.95, side: THREE.DoubleSide, depthWrite: false })
   );
-  selRing.position.y = 0.6;
+  selRing.position.y = LAYER_Y.rings + 0.02;
+  selRing.renderOrder = RENDER_ORDER.rings + 0.1;
   selRing.visible = false;
   group.add(selRing);
 
@@ -235,9 +242,10 @@ export function buildPlotLayer(allPlots = []) {
   hoverRingGeo.rotateX(-Math.PI / 2);
   const hoverRing = new THREE.Mesh(
     hoverRingGeo,
-    new THREE.MeshBasicMaterial({ color: 0xd98a22, transparent: true, opacity: 0.85, side: THREE.DoubleSide, depthWrite: false })
+    new THREE.MeshBasicMaterial({ color: 0xd98a22, transparent: true, opacity: 0.88, side: THREE.DoubleSide, depthWrite: false })
   );
-  hoverRing.position.y = 0.56;
+  hoverRing.position.y = LAYER_Y.rings;
+  hoverRing.renderOrder = RENDER_ORDER.rings;
   hoverRing.visible = false;
   group.add(hoverRing);
 
@@ -258,6 +266,8 @@ export function buildPlotLayer(allPlots = []) {
       group.add(hero.group);
       bodyMesh = hero.body;
       roofMesh = hero.roof;
+      bodyMesh.renderOrder = RENDER_ORDER.buildings;
+      roofMesh.renderOrder = RENDER_ORDER.buildings;
       baseWall = hero.baseWall;
       baseRoof = hero.baseRoof;
       heroPads.push(...hero.padMeshes);
@@ -276,29 +286,27 @@ export function buildPlotLayer(allPlots = []) {
           : (plot.heightM || 7.6);
       const roofCapH = isProposed ? 0 : isApt ? 0.55 : isGarage ? 0.65 : 1.55;
       const eaveH = isProposed ? totalH : isApt ? totalH - roofCapH : Math.max(isGarage ? 2.4 : 3.6, totalH - roofCapH);
-      const roofGeo = (isProposed || isApt) ? null : makeFootprintRoof(pts, eaveH + 0.05, roofCapH);
-      const wallH = roofGeo ? eaveH : totalH;
-      const wallGeo = makeFootprintExtrusion(pts, wallH, 0.05);
+      const roofGeo = (isProposed || isApt) ? null : makeFootprintRoof(pts, eaveH, roofCapH);
+      const wallH = roofGeo ? eaveH - 0.04 : totalH;
+      const wallGeo = makeFootprintExtrusion(pts, wallH, 0.0);
 
       if (isProposed) {
-        // Town Centre (26/00991/REM): refined warm amber conceptual massing
         baseWall = 0xf4e4cb;
         baseRoof = 0xd48224;
-        baseOpacity = 0.86;
+        baseOpacity = 0.88;
       } else if (plot.geometryConfidence === 'inferred_schematic') {
         baseWall = 0xdce1e4;
         baseRoof = 0x8a9196;
-        baseOpacity = 0.82;
+        baseOpacity = 1.0;
       } else if (isPlanned) {
         const devHex = DEVELOPER_STYLES[plot.developer]?.hex || 0x7892a8;
         baseWall = isApt ? 0xeef1f3 : isGarage ? 0xe2e3e1 : 0xf4f6f8;
-        baseRoof = new THREE.Color(devHex).lerp(new THREE.Color(0x6d7c89), 0.55).getHex();
-        baseOpacity = isApt ? 0.92 : 0.90;
+        baseRoof = new THREE.Color(devHex).lerp(new THREE.Color(0x6d7c89), 0.45).getHex();
+        baseOpacity = 1.0;
       } else if (isOsm) {
         baseWall = 0xe8dcc8;
         baseRoof = 0x5c626a;
       } else {
-        // Barratt Parcel 3.1 unverified (honest warm sandstone + clay)
         baseWall = 0xe3d6c1;
         baseRoof = 0x8d6756;
       }
@@ -306,6 +314,7 @@ export function buildPlotLayer(allPlots = []) {
       bodyMesh = new THREE.Mesh(wallGeo, getMat(baseWall, isPlanned ? 0.78 : 0.84, baseOpacity));
       bodyMesh.castShadow = !isProposed;
       bodyMesh.receiveShadow = true;
+      bodyMesh.renderOrder = RENDER_ORDER.buildings;
       bodyMesh.userData = { plotId: plot.id, plot };
       group.add(bodyMesh);
       pickables.push(bodyMesh);
@@ -314,6 +323,7 @@ export function buildPlotLayer(allPlots = []) {
         roofMesh = new THREE.Mesh(roofGeo, getMat(baseRoof, 0.78, baseOpacity));
         roofMesh.castShadow = true;
         roofMesh.receiveShadow = true;
+        roofMesh.renderOrder = RENDER_ORDER.buildings;
         roofMesh.userData = { plotId: plot.id, plot };
         group.add(roofMesh);
         pickables.push(roofMesh);
@@ -335,19 +345,16 @@ export function buildPlotLayer(allPlots = []) {
     });
   }
 
-  let currentMode = 'natural';
+  let currentMode = 'developer';
   let selectedId = null;
   let hoveredId = null;
   let plannedVisible = true;
-  let isPresentDay = false;
   let buildingsFaded = false;
 
   function applyEntryAppearance(e) {
     const isSel = e.plot.id === selectedId;
     const isHov = e.plot.id === hoveredId;
-    const isOsmPlot = e.plot.geometryAccuracy === 'osm_footprint_matched';
-    const hiddenByPresentDay = isPresentDay && !isOsmPlot;
-    const vis = !hiddenByPresentDay && (plannedVisible || !e.isPlanned || isSel);
+    const vis = plannedVisible || !e.isPlanned || isSel;
     e.bodyMesh.visible = vis;
     if (e.roofMesh) e.roofMesh.visible = vis;
     if (!vis) return;
@@ -370,16 +377,16 @@ export function buildPlotLayer(allPlots = []) {
     if (currentMode !== 'natural') {
       const style = getPlotStyleForMode(e.plot, currentMode);
       const col = new THREE.Color(style ? style.hex : 0x8d9196);
-      wHex = col.clone().lerp(new THREE.Color(0xffffff), 0.16).getHex();
-      rHex = col.clone().lerp(new THREE.Color(0x1f2422), 0.18).getHex();
-      op = 1.0;
+      wHex = col.clone().lerp(new THREE.Color(0xffffff), 0.14).getHex();
+      rHex = col.clone().lerp(new THREE.Color(0x1f2422), 0.20).getHex();
+      op = e.isProposed ? 0.88 : 1.0;
     }
 
     const isFadedNow = buildingsFaded && !isSel;
     if (isFadedNow) {
       op = Math.min(op, 0.32);
     }
-    const meshOrder = isFadedNow ? RENDER_ORDER.fadedBuildingsBase + e.orderIdx : 0;
+    const meshOrder = isFadedNow ? RENDER_ORDER.fadedBuildingsBase + e.orderIdx : RENDER_ORDER.buildings;
     e.bodyMesh.renderOrder = meshOrder;
     if (e.roofMesh) e.roofMesh.renderOrder = meshOrder;
 
@@ -425,7 +432,7 @@ export function buildPlotLayer(allPlots = []) {
       return;
     }
     const p = e.plot;
-    ring.position.set(p.x, 0.58, p.z);
+    ring.position.set(p.x, LAYER_Y.rings, p.z);
     const sc = Math.max(0.95, Math.min(2.6, Math.max(p.widthM || 6, p.depthM || 8) / 8.5));
     ring.scale.set(sc, sc, 1);
     ring.visible = true;
@@ -441,10 +448,6 @@ export function buildPlotLayer(allPlots = []) {
     },
     setPlannedVisible(v) {
       plannedVisible = Boolean(v);
-      refreshAll();
-    },
-    setPresentDayMode(present) {
-      isPresentDay = Boolean(present);
       refreshAll();
     },
     setBuildingFade(faded) {

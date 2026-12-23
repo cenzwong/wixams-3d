@@ -8220,54 +8220,6 @@
       "name": "Greenway Crescent"
     },
     {
-      "id": "gv-pd-1",
-      "pts": [
-        [
-          -707.7,
-          98.5
-        ],
-        [
-          -717.7,
-          115.0
-        ],
-        [
-          -725.2,
-          132.9
-        ]
-      ],
-      "cls": "service",
-      "source": "developer_site_plan",
-      "status": "in_build",
-      "geometryConfidence": "developer_illustrative",
-      "sitePlanId": "v3-tilia-hopkins-greenway-view-2025",
-      "sourceLabel": "Tilia & Hopkins Homes \u2014 Greenway View Joint Site Plan (Oct 2025)",
-      "sourceUrl": "https://www.hopkinshomes.co.uk/media/kbch2doy/greenway-view-site-map-clean-2.jpg"
-    },
-    {
-      "id": "gv-pd-2",
-      "pts": [
-        [
-          -591.3,
-          84.8
-        ],
-        [
-          -561.7,
-          96.5
-        ],
-        [
-          -541.4,
-          102.3
-        ]
-      ],
-      "cls": "service",
-      "source": "developer_site_plan",
-      "status": "in_build",
-      "geometryConfidence": "developer_illustrative",
-      "sitePlanId": "v3-tilia-hopkins-greenway-view-2025",
-      "sourceLabel": "Tilia & Hopkins Homes \u2014 Greenway View Joint Site Plan (Oct 2025)",
-      "sourceUrl": "https://www.hopkinshomes.co.uk/media/kbch2doy/greenway-view-site-map-clean-2.jpg"
-    },
-    {
       "id": "gv-pd-3",
       "pts": [
         [

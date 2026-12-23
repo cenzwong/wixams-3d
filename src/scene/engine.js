@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import SunCalc from 'suncalc';
 import { ORIGIN_LAT, ORIGIN_LON } from '../data/projection.js';
+import { RENDER_ORDER } from './layerStack.js';
 
 /**
  * Creates the core Three.js renderer, scene, sky atmosphere, SunCalc lighting,
@@ -29,10 +30,10 @@ export function createEngine(container, { onTick, onCameraMove } = {}) {
   const sceneFog = new THREE.Fog(0xedf1ea, 1650, 4800);
   scene.fog = sceneFog;
 
-  const perspCamera = new THREE.PerspectiveCamera(44, initW / initH, 1.5, 9000);
-  perspCamera.position.set(40, 1280, 1480);
+  const perspCamera = new THREE.PerspectiveCamera(44, initW / initH, 2.0, 6500);
+  perspCamera.position.set(-100, 1420, 1480);
 
-  const initHalfH = 760;
+  const initHalfH = 880;
   const initAspect = initW / initH;
   const orthoCamera = new THREE.OrthographicCamera(
     -initHalfH * initAspect,
@@ -42,13 +43,13 @@ export function createEngine(container, { onTick, onCameraMove } = {}) {
     1,
     6000
   );
-  orthoCamera.position.set(-170, 1800, 20);
+  orthoCamera.position.set(-260, 1800, -40);
   orthoCamera.up.set(0, 0, -1); // North up in 2D
-  orthoCamera.lookAt(-170, 0, 20);
+  orthoCamera.lookAt(-260, 0, -40);
 
   let cameraMode = '3d';
   let activeCamera = perspCamera;
-  let saved3DOffset = new THREE.Vector3(210, 1280, 1460);
+  let saved3DOffset = new THREE.Vector3(160, 1420, 1520);
 
   const controls = new OrbitControls(perspCamera, renderer.domElement);
   controls.enableDamping = true;
@@ -58,7 +59,7 @@ export function createEngine(container, { onTick, onCameraMove } = {}) {
   controls.minDistance = 24;
   controls.maxDistance = 3000;
   controls.screenSpacePanning = false;
-  controls.target.set(-170, 0, 20);
+  controls.target.set(-260, 0, -40);
   controls.update();
 
   // Lighting: soft semi-realistic architectural daylight driven by SunCalc
@@ -68,8 +69,8 @@ export function createEngine(container, { onTick, onCameraMove } = {}) {
   const sun = new THREE.DirectionalLight(0xfff2d8, 2.0);
   sun.castShadow = true;
   sun.shadow.mapSize.set(2048, 2048);
-  sun.shadow.bias = -0.0004;
-  sun.shadow.normalBias = 0.04;
+  sun.shadow.bias = -0.0005;
+  sun.shadow.normalBias = 0.06;
   const sc = sun.shadow.camera;
   sc.near = 50;
   sc.far = 4200;
@@ -118,6 +119,7 @@ export function createEngine(container, { onTick, onCameraMove } = {}) {
     `,
   });
   const skyDome = new THREE.Mesh(skyGeo, skyMat);
+  skyDome.renderOrder = RENDER_ORDER.skyDome;
   scene.add(skyDome);
 
   let sunHour = 13.5; // Default pleasant early-afternoon light on June 21
@@ -164,7 +166,7 @@ export function createEngine(container, { onTick, onCameraMove } = {}) {
 
     if (next === '2d') {
       saved3DOffset = perspCamera.position.clone().sub(controls.target);
-      if (saved3DOffset.lengthSq() < 1) saved3DOffset.set(210, 1280, 1460);
+      if (saved3DOffset.lengthSq() < 1) saved3DOffset.set(160, 1420, 1520);
       const dist = saved3DOffset.length();
       const halfH = Math.max(25, Math.min(1800, dist * fovTan));
       orthoCamera.left = -halfH * aspect;
@@ -297,8 +299,8 @@ export function createEngine(container, { onTick, onCameraMove } = {}) {
     if (onCameraMove) onCameraMove(activeCamera, controls);
     if (cameraMode === '3d') {
       const d = perspCamera.position.distanceTo(controls.target);
-      const near = THREE.MathUtils.clamp(d * 0.01, 1.5, 25);
-      if (Math.abs(near - perspCamera.near) > near * 0.1) {
+      const near = THREE.MathUtils.clamp(d * 0.012, 2.0, 18.0);
+      if (Math.abs(near - perspCamera.near) > near * 0.15) {
         perspCamera.near = near;
         perspCamera.updateProjectionMatrix();
       }

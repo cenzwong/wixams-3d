@@ -96,10 +96,16 @@ test('willow-grove-plots.json has unique IDs, honest 3-1-2b alignment, and 5-tie
 
   assert.ok(data.metadata.alignments['r8-r9'].rmseM < 5);
   assert.ok(data.metadata.alignments['3-1-1b'].rmseM < 6);
-  // Parcel 3.1 (2B) is re-aligned onto a validated 10-GCP fit (never zero-DoF 0 m!)
+  // Parcel 3.1 (2B) is re-aligned directly onto 6 shared 1B ghost-house GCPs (+2 held-out check plots)
   const al2b = data.metadata.alignments['3-1-2b'];
-  assert.ok(typeof al2b.rmseM === 'number' && al2b.rmseM > 0 && al2b.rmseM < 6, `unexpected 3-1-2b rmseM: ${al2b.rmseM}`);
-  assert.ok(typeof al2b.independentCheckRmseM === 'number' && al2b.independentCheckRmseM < 20, `unexpected 3-1-2b check RMSE: ${al2b.independentCheckRmseM}`);
+  assert.ok(typeof al2b.rmseM === 'number' && al2b.rmseM > 0 && al2b.rmseM < 5, `unexpected 3-1-2b rmseM: ${al2b.rmseM}`);
+  assert.ok(typeof al2b.independentCheckRmseM === 'number' && al2b.independentCheckRmseM < 5, `unexpected 3-1-2b check RMSE: ${al2b.independentCheckRmseM}`);
+
+  // Listed GBP prices extracted from barratt_isp.json.gz
+  const listed = data.plots.filter((p) => p.priceBasis === 'listed_plot_price' && typeof p.price === 'number' && p.price > 0);
+  assert.ok(listed.length >= 250, `expected >= 250 Barratt plots with exact listed price, got ${listed.length}`);
+  assert.equal(p476.price, 409995, 'Plot 476 Norbury exact listed price should be £409,995');
+  assert.equal(p476.priceBasis, 'listed_plot_price');
 });
 
 test('town-zones.geojson includes villages and explicitly flags proposed zones', () => {
@@ -137,7 +143,7 @@ test('town-context.json includes tagged OSM, developer site-plan, and masterplan
   const plots = readJson('public/data/willow-grove-plots.json').plots;
   const validSources = new Set(['osm', 'developer_site_plan', 'masterplan_2025']);
 
-  assert.ok(ctx.roads.length >= 1340, 'expected >= 1340 total road segments');
+  assert.ok(ctx.roads.length >= 1300, 'expected >= 1300 total road segments');
   for (const r of ctx.roads) {
     assert.ok(validSources.has(r.source), `invalid road source: ${r.source}`);
   }
@@ -161,7 +167,7 @@ test('town-context.json includes tagged OSM, developer site-plan, and masterplan
 test('developer-plans.json unifies all developers with zero synthetic OSM-* plots', () => {
   const dp = readJson('public/data/developer-plans.json');
   assert.ok(dp.plots.length >= 450, `expected >= 450 developer plots/buildings, got ${dp.plots.length}`);
-  assert.equal(dp.parcels.length, 6, 'expected 6 developer parcel outlines');
+  assert.equal(dp.parcels.length, 10, 'expected 10 accurate developer parcel outlines');
 
   const tcBlocks = dp.plots.filter((p) => p.village === 'town-centre');
   assert.equal(tcBlocks.length, 6, 'expected all 6 proposed Town Centre conceptual blocks preserved');
@@ -205,12 +211,115 @@ test('Greenway View (Tilia & Hopkins) passes end-to-end 168-unit acceptance chec
   assert.ok(typeof gwPlan.alignment?.independentCheckRmseM === 'number' && gwPlan.alignment.independentCheckRmseM <= 5);
 });
 
+test('Vistry 3.2 North sits in its true location, zero plot overlaps, and zero overlapping roads', () => {
+  const dp = readJson('public/data/developer-plans.json');
+  const wg = readJson('public/data/willow-grove-plots.json');
+  const ctx = readJson('public/data/town-context.json');
+
+  // 1) Vistry 3.2 North must be west of Brookside Rd & north of Greenway View (NOT on Abbey!)
+  const vistry = dp.plots.filter((p) => p.sitePlanId === 'v3-vistry-parcel32-archives-2025');
+  assert.ok(vistry.length >= 30, `expected >= 30 Vistry buildings, got ${vistry.length}`);
+  for (const p of vistry) {
+    assert.ok(p.x >= -760 && p.x <= -470, `Vistry ${p.id} x=${p.x} out of true V3.2 North bounds`);
+    assert.ok(p.z >= -190 && p.z <= 90, `Vistry ${p.id} z=${p.z} out of true V3.2 North bounds`);
+  }
+
+  // 2) Zero plot-vs-plot polygon overlaps across ALL developers
+  const allPlots = [...wg.plots, ...dp.plots];
+  function segInt(a, b, c, d) {
+    const ccw = (p1, p2, p3) => (p3[1] - p1[1]) * (p2[0] - p1[0]) > (p2[1] - p1[1]) * (p3[0] - p1[0]);
+    return ccw(a, c, d) !== ccw(b, c, d) && ccw(a, b, c) !== ccw(a, b, d);
+  }
+  function polyOverlap(pa, pb) {
+    for (let i = 0; i < pa.length; i++) {
+      const a0 = pa[i], a1 = pa[(i + 1) % pa.length];
+      for (let j = 0; j < pb.length; j++) {
+        const b0 = pb[j], b1 = pb[(j + 1) % pb.length];
+        if (segInt(a0, a1, b0, b1)) return true;
+      }
+    }
+    return pointInPolygon(pa[0][0], pa[0][1], pb) || pointInPolygon(pb[0][0], pb[0][1], pa);
+  }
+  const bbs = allPlots.map((p) => {
+    const xs = p.footprint.map((q) => q[0]);
+    const zs = p.footprint.map((q) => q[1]);
+    return { p, x0: Math.min(...xs), x1: Math.max(...xs), z0: Math.min(...zs), z1: Math.max(...zs) };
+  });
+  let plotOverlaps = 0;
+  for (let i = 0; i < bbs.length; i++) {
+    for (let j = i + 1; j < bbs.length; j++) {
+      if (bbs[i].x1 < bbs[j].x0 || bbs[j].x1 < bbs[i].x0 || bbs[i].z1 < bbs[j].z0 || bbs[j].z1 < bbs[i].z0) continue;
+      if (polyOverlap(bbs[i].p.footprint, bbs[j].p.footprint)) plotOverlaps += 1;
+    }
+  }
+  assert.equal(plotOverlaps, 0, `found ${plotOverlaps} plot-vs-plot polygon overlaps`);
+
+  // 3) Zero active OSM vehicular roads overlapping >=25% within 8 m of dev/masterplan roads
+  //    and zero dev-vs-dev road overlaps >=25% within 5 m
+  const VEH = new Set(['trunk', 'primary', 'secondary', 'tertiary', 'residential', 'service', 'construction', 'planned_primary', 'planned_residential']);
+  const vehRoads = ctx.roads.filter((r) => VEH.has(r.cls) && r.pts.length >= 2);
+  const devRoads = vehRoads.filter((r) => r.source && r.source !== 'osm');
+  const osmRoads = vehRoads.filter((r) => !r.source || r.source === 'osm');
+  const dSeg = (px, pz, a, b) => {
+    const dx = b[0] - a[0], dz = b[1] - a[1];
+    const l2 = dx * dx + dz * dz;
+    const t = l2 === 0 ? 0 : Math.max(0, Math.min(1, ((px - a[0]) * dx + (pz - a[1]) * dz) / l2));
+    return Math.hypot(px - (a[0] + t * dx), pz - (a[1] + t * dz));
+  };
+  const overlapFrac = (r1, r2, thresh) => {
+    const samples = [];
+    for (let i = 0; i < r1.pts.length - 1; i++) {
+      const a = r1.pts[i], b = r1.pts[i + 1];
+      const n = Math.max(1, Math.floor(Math.hypot(b[0] - a[0], b[1] - a[1]) / 3));
+      for (let k = 0; k < n; k++) samples.push([a[0] + ((b[0] - a[0]) * k) / n, a[1] + ((b[1] - a[1]) * k) / n]);
+    }
+    samples.push(r1.pts[r1.pts.length - 1]);
+    let hits = 0;
+    for (const [px, pz] of samples) {
+      let best = Infinity;
+      for (let j = 0; j < r2.pts.length - 1; j++) best = Math.min(best, dSeg(px, pz, r2.pts[j], r2.pts[j + 1]));
+      if (best <= thresh) hits += 1;
+    }
+    return hits / samples.length;
+  };
+  const bbox = (pts, pad = 0) => {
+    const xs = pts.map((p) => p[0]);
+    const zs = pts.map((p) => p[1]);
+    return [Math.min(...xs) - pad, Math.max(...xs) + pad, Math.min(...zs) - pad, Math.max(...zs) + pad];
+  };
+  let osmOv = 0;
+  for (const r of osmRoads) {
+    const bb = bbox(r.pts);
+    for (const dr of devRoads) {
+      const dbb = bbox(dr.pts, 10);
+      if (bb[1] < dbb[0] || dbb[1] < bb[0] || bb[3] < dbb[2] || dbb[3] < bb[2]) continue;
+      if (overlapFrac(r, dr, 8.0) >= 0.25) { osmOv += 1; break; }
+    }
+  }
+  assert.equal(osmOv, 0, `found ${osmOv} active OSM roads overlapping dev roads`);
+  let devOv = 0;
+  for (let i = 0; i < devRoads.length; i++) {
+    const b1 = bbox(devRoads[i].pts);
+    for (let j = i + 1; j < devRoads.length; j++) {
+      const b2 = bbox(devRoads[j].pts, 8);
+      if (b1[1] < b2[0] || b2[1] < b1[0] || b1[3] < b2[2] || b2[3] < b1[2]) continue;
+      if (Math.max(overlapFrac(devRoads[i], devRoads[j], 5.0), overlapFrac(devRoads[j], devRoads[i], 5.0)) >= 0.25) devOv += 1;
+    }
+  }
+  assert.equal(devOv, 0, `found ${devOv} overlapping dev-vs-dev roads`);
+
+  // 4) Every active developer parcel has a priceRangeLabel
+  for (const pr of dp.parcels) {
+    assert.ok(pr.priceRangeLabel && pr.priceRangeLabel.length > 0, `parcel ${pr.id} missing priceRangeLabel`);
+  }
+});
+
 test('Zero active Future Build-out OSM buildings overlap digitised developer footprints', () => {
   const dp = readJson('public/data/developer-plans.json');
   const ctx = readJson('public/data/town-context.json');
 
   const supCount = ctx.buildings.filter((b) => Boolean(b.sup)).length;
-  assert.ok(supCount > 0, 'expected superseded OSM buildings to be tagged `sup`, not deleted');
+  assert.equal(supCount, 0, 'Future-only town-context.json should not ship superseded OSM buildings');
 
   const devBbs = dp.plots.map((p) => {
     const xs = p.footprint.map((pt) => pt[0]);

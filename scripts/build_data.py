@@ -717,6 +717,18 @@ def build_willow_grove_plots(
     with open_text(scratch / "barratt_isp.json") as fh:
         isp_list = json.load(fh)
     isp_by_alt = {p["altId"]: p for p in isp_list if p.get("altId")}
+    price_ranges_by_ht: dict[str, tuple[int, int]] = {}
+    for _item in isp_list:
+        _ht = (_item.get("houseName") or "").strip()
+        _ht = _ht.title() if _ht.isupper() else _ht
+        _pr = _item.get("price")
+        if _ht and isinstance(_pr, (int, float)) and _pr > 0:
+            _ipr = int(round(_pr))
+            if _ht not in price_ranges_by_ht:
+                price_ranges_by_ht[_ht] = (_ipr, _ipr)
+            else:
+                _lo, _hi = price_ranges_by_ht[_ht]
+                price_ranges_by_ht[_ht] = (min(_lo, _ipr), max(_hi, _ipr))
 
     def bldg_center(wid: int) -> tuple[float, float]:
         ps = [ll_to_xz(*nodes[nid]) for nid in ways[wid]["nodes"] if nid in nodes]
@@ -853,6 +865,29 @@ def build_willow_grove_plots(
             raw_sales = isp.get("salesStatus") if isp else None
             sales_status = map_sales_status(raw_sales)
             plot_url = (isp.get("urlToPlotPage") if isp else None) or "https://www.barratthomes.co.uk/new-homes/dev001355-willow-grove/"
+            raw_price = isp.get("price") if isp else None
+            plot_config = (isp.get("plotConfiguration") if isp else None) or None
+            incentive_banner = (isp.get("bannerMessage") if isp else None) or None
+            if isinstance(raw_price, (int, float)) and raw_price > 0:
+                exact_price = int(round(raw_price))
+                price_fmt = f"£{exact_price:,}"
+                price_basis = "listed_plot_price"
+                price_guide_min = exact_price
+                price_guide_max = exact_price
+            elif house_type in price_ranges_by_ht:
+                exact_price = None
+                price_guide_min, price_guide_max = price_ranges_by_ht[house_type]
+                if price_guide_min == price_guide_max:
+                    price_fmt = f"~£{price_guide_min // 1000}k (guide)"
+                else:
+                    price_fmt = f"£{price_guide_min // 1000}k – £{price_guide_max // 1000}k (guide)"
+                price_basis = "house_type_guide"
+            else:
+                exact_price = None
+                price_guide_min = None
+                price_guide_max = None
+                price_fmt = "Price on enquiry"
+                price_basis = "not_published"
 
             # Stable unambiguous plot ID (keep V2-BARRATT-476 exact!)
             if pn == "476" and pslug == "3-1-1b":
@@ -996,6 +1031,13 @@ def build_willow_grove_plots(
                 "salesStatus": sales_status,
                 "salesStatusRaw": raw_sales,
                 "salesObservedAt": OBSERVED_DATE if raw_sales else None,
+                "price": exact_price,
+                "priceGuideMin": price_guide_min,
+                "priceGuideMax": price_guide_max,
+                "priceFormatted": price_fmt,
+                "priceBasis": price_basis,
+                "plotConfiguration": plot_config,
+                "incentiveBanner": incentive_banner,
                 "sources": sources,
                 "lastVerified": OBSERVED_DATE,
                 "isHero": is_plot_476,

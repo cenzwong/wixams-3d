@@ -384,103 +384,114 @@
     ]
   },
   "barratt_31_2b": {
-    "method": "2D similarity fit to 10 Barratt Parcel 3.1 (2B) plot GCPs anchored to Hazel Rd / Alder St continuity with Parcel 3.1 (1B)",
-    "a": 0.1459779,
-    "b": -0.0274874,
-    "tx": -330.127,
-    "ty": 322.599,
-    "scale": 0.148543,
-    "rotationDeg": -10.66,
-    "rmseM": 4.77,
-    "gcpCount": 10,
-    "checkCount": 8,
-    "independentCheckRmseM": 16.78,
+    "a": 0.192852,
+    "b": -0.0257366,
+    "tx": -380.194,
+    "ty": 288.591,
+    "scale": 0.194562,
+    "rotationDeg": -7.601,
+    "rmseM": 2.5,
+    "maxFitResidualM": 4.0,
+    "fitResidualsM": [
+      3.94,
+      1.58,
+      0.88,
+      1.09,
+      1.18,
+      4.0
+    ],
+    "gcpCount": 6,
+    "dof": 8,
+    "fitLabels": [
+      "B476_475",
+      "B473",
+      "B471_470",
+      "B468",
+      "B467",
+      "J_ALDER"
+    ],
+    "checkCount": 2,
+    "independentCheckRmseM": 1.3,
+    "maxCheckResidualM": 1.53,
     "checkDetails": [
       {
-        "label": "476_GH",
-        "errM": 3.87
+        "label": "B472",
+        "errM": 1.02,
+        "pred": [
+          -172.3,
+          331.5
+        ],
+        "obs": [
+          -171.5,
+          332.2
+        ]
       },
       {
-        "label": "475_GH",
-        "errM": 11.56
-      },
-      {
-        "label": "474_GH",
-        "errM": 10.4
-      },
-      {
-        "label": "473_GH",
-        "errM": 13.6
-      },
-      {
-        "label": "472_GH",
-        "errM": 10.76
-      },
-      {
-        "label": "471_GH",
-        "errM": 15.09
-      },
-      {
-        "label": "470_GH",
-        "errM": 13.58
-      },
-      {
-        "label": "467_GH",
-        "errM": 35.82
+        "label": "B469",
+        "errM": 1.53,
+        "pred": [
+          -203.3,
+          325.8
+        ],
+        "obs": [
+          -202.1,
+          324.8
+        ]
       }
-    ]
+    ],
+    "method": "2D similarity fit to 6 shared Parcel 3.1 (1B) ghost-house & junction GCPs along Hazel Rd / Alder St (+2 held-out check plots)"
   },
   "vistry_parcel32": {
-    "a": 0.1253741,
-    "b": -0.0104569,
-    "tx": -555.924,
-    "ty": -616.377,
-    "scale": 0.125809,
-    "rotationDeg": -4.768,
-    "rmseM": 13.51,
-    "maxFitResidualM": 21.13,
+    "a": 0.1374896,
+    "b": 0.00377,
+    "tx": -742.977,
+    "ty": -177.737,
+    "scale": 0.137541,
+    "rotationDeg": 1.571,
+    "rmseM": 4.17,
+    "maxFitResidualM": 6.07,
     "fitResidualsM": [
-      21.13,
-      3.31,
-      17.28,
-      9.87,
-      7.73
+      6.07,
+      3.22,
+      2.15,
+      5.44,
+      2.35
     ],
     "gcpCount": 5,
     "dof": 6,
     "fitLabels": [
-      "BRK_S",
-      "BRK_M",
-      "BRK_N",
-      "P32_NW",
-      "ELD_S"
+      "NW_RED",
+      "NE_RED",
+      "SE_RED",
+      "SW_RED",
+      "S_CROSS"
     ],
     "checkCount": 2,
-    "independentCheckRmseM": 16.35,
-    "maxCheckResidualM": 19.94,
+    "independentCheckRmseM": 5.76,
+    "maxCheckResidualM": 5.89,
     "checkDetails": [
       {
-        "label": "SOR_W",
-        "errM": 19.94,
+        "label": "W_BEND",
+        "errM": 5.89,
         "pred": [
-          -499.0,
-          -463.3
+          -720.8,
+          -38.1
         ],
         "obs": [
-          -492.0,
-          -482.0
+          -720.7,
+          -32.2
         ]
       },
       {
-        "label": "PAR_M",
-        "errM": 11.7,
+        "label": "OREG_W",
+        "errM": 5.62,
         "pred": [
-          -429.1,
-          -548.7
+          -684.6,
+          -114.8
         ],
         "obs": [
-          -422.0,
-          -558.0
+          -685.0,
+          -109.2
         ]
       }
     ]

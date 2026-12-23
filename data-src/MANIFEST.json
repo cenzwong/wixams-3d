@@ -12,8 +12,8 @@
     },
     {
       "path": "data-src/digitised/gw_digitised.json",
-      "sha256": "937a63d03dafef6d4df775a27d8c5227b86acccfc39ee3f382a761444e80521b",
-      "bytes": 255347,
+      "sha256": "a15daac04c1b3157060100cc71ad0adb6ef1b830c33aec3d17477190be38dead",
+      "bytes": 254102,
       "origin": "S2 (740e7403) / digitise_greenway_view.py",
       "description": "Frozen digitised Greenway View buildings, roads & greens (168 units)",
       "licence": "Derivative of Tilia/Hopkins joint brochure PDFs; third-party copyright"
@@ -36,16 +36,16 @@
     },
     {
       "path": "data-src/digitised/other_developers_digitised.json",
-      "sha256": "ffa7916265f68df95d03d0d6ad4a736f6b3e277023ee7101d2f31c10534d8378",
-      "bytes": 560961,
+      "sha256": "a36f9a3f256ca34fc1870f49c603665f27eb2e13f708952c818e265f66b3faef",
+      "bytes": 551548,
       "origin": "S2 (740e7403) / digitise_other_developers.py",
       "description": "Frozen digitised Abbey SVG, Bellway, Taylor Wimpey Ph 1/2 & Vistry Parcel 3.2 vectors",
       "licence": "Derivative of developer/council site plans; third-party copyright"
     },
     {
       "path": "data-src/digitised/tf_all_locked.json",
-      "sha256": "77416dfaf861818010b04041b477a87a733cb2c1edcd16f38541aff82563ce8b",
-      "bytes": 8261,
+      "sha256": "1c8cbb06df69140a626631dd8398d0486bd204251a575865f34190e83b8c6622",
+      "bytes": 8398,
       "origin": "S2 (740e7403) / digitise_other_developers.py",
       "description": "Locked similarity transforms & validation residuals for developer plans",
       "licence": "Original georeferencing parameters derived from GCPs"

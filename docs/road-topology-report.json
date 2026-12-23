@@ -1,29 +1,16 @@
 {
   "disclaimer": "Review candidates only. Nothing is auto-snapped because cul-de-sacs, private drives, parking courts, and future phased connections are legitimate dead ends. Verify against approved site plans and independent georeferencing before changing geometry.",
   "summary": {
-    "totalRoads": 1375,
-    "planVehicularRoads": 56,
-    "planVehicularEndpoints": 112,
-    "endpointsGt10m": 29,
-    "endpoints2_5To10m": 32,
-    "supersededOsmRoads": 8,
-    "partialOverlapOsmRoads30To60Pct": 5,
-    "minorServiceRoads": 361
+    "totalRoads": 1332,
+    "planVehicularRoads": 46,
+    "planVehicularEndpoints": 92,
+    "endpointsGt10m": 27,
+    "endpoints2_5To10m": 19,
+    "supersededOsmRoads": 0,
+    "partialOverlapOsmRoads30To60Pct": 0,
+    "minorServiceRoads": 355
   },
   "endpointsGt10m": [
-    {
-      "id": "tc-west-access",
-      "name": null,
-      "sitePlanId": "developer_site_plan",
-      "cls": "planned_residential",
-      "endpoint": "end",
-      "xz": [
-        -443.3,
-        -32.1
-      ],
-      "gapM": 63.6,
-      "nearestRoad": "osm:residential"
-    },
     {
       "id": "gv-pd-3",
       "name": null,
@@ -60,8 +47,47 @@
         -685.8,
         127.7
       ],
-      "gapM": 33.9,
-      "nearestRoad": "gv-pd-1"
+      "gapM": 36.6,
+      "nearestRoad": "gv-north-loop"
+    },
+    {
+      "id": "tw2-north-ave",
+      "name": null,
+      "sitePlanId": "v3-taylor-wimpey-ph2",
+      "cls": "residential",
+      "endpoint": "end",
+      "xz": [
+        -245.6,
+        -554.7
+      ],
+      "gapM": 35.9,
+      "nearestRoad": "osm:construction"
+    },
+    {
+      "id": "rg-ph2-west",
+      "name": null,
+      "sitePlanId": "v3-abbey-royal-gardens-svg",
+      "cls": "residential",
+      "endpoint": "start",
+      "xz": [
+        -564.4,
+        -449.2
+      ],
+      "gapM": 35.1,
+      "nearestRoad": "Mead View"
+    },
+    {
+      "id": "tw2-mahogany-loop",
+      "name": "Mahogany Road (Ph 2)",
+      "sitePlanId": "v3-taylor-wimpey-ph2",
+      "cls": "residential",
+      "endpoint": "start",
+      "xz": [
+        -283.2,
+        -561.6
+      ],
+      "gapM": 34.0,
+      "nearestRoad": "tw2-north-ave"
     },
     {
       "id": "v32-sorrel-lane",
@@ -70,11 +96,63 @@
       "cls": "residential",
       "endpoint": "start",
       "xz": [
-        -488.8,
-        -599.2
+        -672.2,
+        -151.0
       ],
-      "gapM": 27.9,
+      "gapM": 30.6,
       "nearestRoad": "v32-oregano-way"
+    },
+    {
+      "id": "v32-thyme-walk",
+      "name": "Thyme Walk",
+      "sitePlanId": "v3-vistry-parcel32-archives-2025",
+      "cls": "residential",
+      "endpoint": "end",
+      "xz": [
+        -541.6,
+        -70.4
+      ],
+      "gapM": 27.3,
+      "nearestRoad": "v32-brookside-road"
+    },
+    {
+      "id": "v32-oregano-way",
+      "name": "Oregano Way",
+      "sitePlanId": "v3-vistry-parcel32-archives-2025",
+      "cls": "residential",
+      "endpoint": "end",
+      "xz": [
+        -546.5,
+        -118.0
+      ],
+      "gapM": 26.9,
+      "nearestRoad": "v32-parsley-lane"
+    },
+    {
+      "id": "tc-boulevard",
+      "name": "Town Centre Boulevard (Proposed)",
+      "sitePlanId": "developer_site_plan",
+      "cls": "planned_primary",
+      "endpoint": "start",
+      "xz": [
+        -466.0,
+        -125.4
+      ],
+      "gapM": 25.2,
+      "nearestRoad": "v32-brookside-road"
+    },
+    {
+      "id": "v32-brookside-road",
+      "name": "Brookside Road",
+      "sitePlanId": "v3-vistry-parcel32-archives-2025",
+      "cls": "tertiary",
+      "endpoint": "start",
+      "xz": [
+        -490.3,
+        -118.9
+      ],
+      "gapM": 25.2,
+      "nearestRoad": "tc-boulevard"
     },
     {
       "id": "tc-boulevard",
@@ -94,52 +172,13 @@
       "name": null,
       "sitePlanId": "developer_site_plan",
       "cls": "residential",
-      "endpoint": "end",
-      "xz": [
-        -246.8,
-        509.6
-      ],
-      "gapM": 23.9,
-      "nearestRoad": "wg32b-south-loop"
-    },
-    {
-      "id": "gv-east-spine",
-      "name": "Greenway View Spine Road",
-      "sitePlanId": "v3-tilia-hopkins-greenway-view-2025",
-      "cls": "tertiary",
       "endpoint": "start",
       "xz": [
-        -538.7,
-        -12.3
+        -354.6,
+        370.0
       ],
-      "gapM": 21.8,
-      "nearestRoad": "gv-north-loop"
-    },
-    {
-      "id": "wg32b-court-south-25-37",
-      "name": null,
-      "sitePlanId": "developer_site_plan",
-      "cls": "service",
-      "endpoint": "end",
-      "xz": [
-        -156.1,
-        493.1
-      ],
-      "gapM": 21.3,
-      "nearestRoad": "wg32b-south-loop"
-    },
-    {
-      "id": "wg31b-parking-385-390",
-      "name": null,
-      "sitePlanId": "developer_site_plan",
-      "cls": "service",
-      "endpoint": "end",
-      "xz": [
-        -131.7,
-        278.1
-      ],
-      "gapM": 21.1,
-      "nearestRoad": "wg31b-larch-drive"
+      "gapM": 24.8,
+      "nearestRoad": "Rowan Road"
     },
     {
       "id": "wg31b-court-404-409",
@@ -148,24 +187,37 @@
       "cls": "service",
       "endpoint": "start",
       "xz": [
-        -232.4,
-        231.7
+        -234.2,
+        229.6
       ],
-      "gapM": 20.9,
-      "nearestRoad": "Rowan Road"
+      "gapM": 22.4,
+      "nearestRoad": "wg31b-larch-drive"
     },
     {
-      "id": "wg32b-park-east-parking",
-      "name": null,
+      "id": "wg31b-larch-drive",
+      "name": "Larch Drive",
       "sitePlanId": "developer_site_plan",
-      "cls": "service",
-      "endpoint": "end",
+      "cls": "residential",
+      "endpoint": "start",
       "xz": [
-        -37.9,
-        377.5
+        -215.8,
+        216.8
       ],
-      "gapM": 20.5,
-      "nearestRoad": "wg32b-east-park-road"
+      "gapM": 21.2,
+      "nearestRoad": "wg31b-court-302-305"
+    },
+    {
+      "id": "wg31b-alder-street",
+      "name": "Alder Street",
+      "sitePlanId": "developer_site_plan",
+      "cls": "residential",
+      "endpoint": "start",
+      "xz": [
+        -59.5,
+        189.6
+      ],
+      "gapM": 20.3,
+      "nearestRoad": "osm:residential"
     },
     {
       "id": "gv-cross-mid",
@@ -181,56 +233,56 @@
       "nearestRoad": "gv-sw-frontage"
     },
     {
-      "id": "wg31b-alder-street",
-      "name": "Alder Street",
-      "sitePlanId": "developer_site_plan",
-      "cls": "residential",
-      "endpoint": "start",
-      "xz": [
-        -60.4,
-        189.4
-      ],
-      "gapM": 19.4,
-      "nearestRoad": "osm:residential"
-    },
-    {
       "id": "wg32b-west-perimeter",
       "name": null,
       "sitePlanId": "developer_site_plan",
       "cls": "residential",
-      "endpoint": "start",
+      "endpoint": "end",
       "xz": [
-        -304.5,
-        381.7
+        -288.4,
+        527.6
       ],
-      "gapM": 17.3,
-      "nearestRoad": "wg32b-north-cross-street"
+      "gapM": 19.5,
+      "nearestRoad": "wg32b-south-loop"
     },
     {
-      "id": "wg31b-larch-drive",
-      "name": "Larch Drive",
+      "id": "wg31b-hazel-road",
+      "name": "Hazel Road",
       "sitePlanId": "developer_site_plan",
       "cls": "residential",
       "endpoint": "start",
       "xz": [
-        -209.6,
-        215.3
+        -271.7,
+        259.8
       ],
-      "gapM": 16.4,
-      "nearestRoad": "wg31b-court-302-305"
+      "gapM": 18.2,
+      "nearestRoad": "Rowan Road"
     },
     {
-      "id": "v32-brookside-road",
-      "name": "Brookside Road",
-      "sitePlanId": "v3-vistry-parcel32-archives-2025",
-      "cls": "tertiary",
-      "endpoint": "start",
+      "id": "wg31b-court-302-305",
+      "name": null,
+      "sitePlanId": "developer_site_plan",
+      "cls": "service",
+      "endpoint": "end",
       "xz": [
-        -340.3,
-        -597.1
+        -104.5,
+        213.0
       ],
-      "gapM": 15.8,
-      "nearestRoad": "Fisherswood Road"
+      "gapM": 16.7,
+      "nearestRoad": "wg31b-alder-street"
+    },
+    {
+      "id": "wg32b-south-loop",
+      "name": null,
+      "sitePlanId": "developer_site_plan",
+      "cls": "residential",
+      "endpoint": "end",
+      "xz": [
+        -18.7,
+        401.7
+      ],
+      "gapM": 15.7,
+      "nearestRoad": "wg32b-east-park-road"
     },
     {
       "id": "gv-pd-4",
@@ -259,45 +311,6 @@
       "nearestRoad": "rg-north-loop"
     },
     {
-      "id": "wg31b-hazel-road",
-      "name": "Hazel Road",
-      "sitePlanId": "developer_site_plan",
-      "cls": "residential",
-      "endpoint": "start",
-      "xz": [
-        -265.6,
-        256.9
-      ],
-      "gapM": 13.4,
-      "nearestRoad": "osm:residential"
-    },
-    {
-      "id": "tc-boulevard",
-      "name": "Town Centre Boulevard (Proposed)",
-      "sitePlanId": "developer_site_plan",
-      "cls": "planned_primary",
-      "endpoint": "start",
-      "xz": [
-        -466.0,
-        -125.4
-      ],
-      "gapM": 13.2,
-      "nearestRoad": "osm:tertiary"
-    },
-    {
-      "id": "wg31b-parking-467-473",
-      "name": null,
-      "sitePlanId": "developer_site_plan",
-      "cls": "service",
-      "endpoint": "end",
-      "xz": [
-        -185.0,
-        325.9
-      ],
-      "gapM": 12.6,
-      "nearestRoad": "wg31b-hazel-road"
-    },
-    {
       "id": "gv-se-exit",
       "name": null,
       "sitePlanId": "v3-tilia-hopkins-greenway-view-2025",
@@ -309,19 +322,6 @@
       ],
       "gapM": 12.5,
       "nearestRoad": "Four Acre Drive"
-    },
-    {
-      "id": "v32-oregano-way",
-      "name": "Oregano Way",
-      "sitePlanId": "v3-vistry-parcel32-archives-2025",
-      "cls": "residential",
-      "endpoint": "end",
-      "xz": [
-        -371.3,
-        -581.9
-      ],
-      "gapM": 12.4,
-      "nearestRoad": "tw2-mahogany-loop"
     },
     {
       "id": "tc-service-loop",
@@ -337,17 +337,17 @@
       "nearestRoad": "tc-boulevard"
     },
     {
-      "id": "wg31b-parking-385-390",
-      "name": null,
-      "sitePlanId": "developer_site_plan",
-      "cls": "service",
-      "endpoint": "start",
+      "id": "v32-lovage-drive",
+      "name": "Lovage Drive",
+      "sitePlanId": "v3-vistry-parcel32-archives-2025",
+      "cls": "residential",
+      "endpoint": "end",
       "xz": [
-        -151.6,
-        264.0
+        -670.4,
+        25.8
       ],
       "gapM": 11.9,
-      "nearestRoad": "wg31b-larch-drive"
+      "nearestRoad": "v32-basil-way"
     },
     {
       "id": "wg31b-parking-460-464",
@@ -356,37 +356,11 @@
       "cls": "service",
       "endpoint": "start",
       "xz": [
-        -289.9,
-        279.5
+        -291.0,
+        281.2
       ],
-      "gapM": 11.2,
+      "gapM": 10.3,
       "nearestRoad": "Rowan Road"
-    },
-    {
-      "id": "gv-pd-2",
-      "name": null,
-      "sitePlanId": "v3-tilia-hopkins-greenway-view-2025",
-      "cls": "service",
-      "endpoint": "end",
-      "xz": [
-        -541.4,
-        102.3
-      ],
-      "gapM": 10.6,
-      "nearestRoad": "gv-cross-cgs-s"
-    },
-    {
-      "id": "rg-ph2-west",
-      "name": null,
-      "sitePlanId": "v3-abbey-royal-gardens-svg",
-      "cls": "residential",
-      "endpoint": "start",
-      "xz": [
-        -564.4,
-        -449.2
-      ],
-      "gapM": 10.4,
-      "nearestRoad": "Mead View"
     }
   ],
   "endpoints2_5To10m": [
@@ -404,30 +378,17 @@
       "nearestRoad": "gv-sw-frontage"
     },
     {
-      "id": "wg32b-court-588-619",
-      "name": null,
-      "sitePlanId": "developer_site_plan",
-      "cls": "service",
-      "endpoint": "end",
-      "xz": [
-        -158.8,
-        439.6
-      ],
-      "gapM": 9.7,
-      "nearestRoad": "wg32b-court-603-611"
-    },
-    {
-      "id": "wg32b-south-loop",
-      "name": null,
-      "sitePlanId": "developer_site_plan",
+      "id": "tw2-sage-west",
+      "name": "Sage Road",
+      "sitePlanId": "v3-taylor-wimpey-ph2",
       "cls": "residential",
-      "endpoint": "end",
+      "endpoint": "start",
       "xz": [
-        -48.2,
-        397.5
+        -269.1,
+        -467.0
       ],
-      "gapM": 8.9,
-      "nearestRoad": "wg32b-east-park-road"
+      "gapM": 9.6,
+      "nearestRoad": "osm:construction"
     },
     {
       "id": "wg32b-mews-loop-west",
@@ -436,24 +397,50 @@
       "cls": "residential",
       "endpoint": "start",
       "xz": [
-        -245.0,
-        417.4
+        -276.1,
+        424.3
       ],
-      "gapM": 8.8,
+      "gapM": 9.4,
       "nearestRoad": "wg32b-middle-cross"
     },
     {
-      "id": "gv-pd-1",
-      "name": null,
-      "sitePlanId": "v3-tilia-hopkins-greenway-view-2025",
-      "cls": "service",
-      "endpoint": "start",
+      "id": "wg32b-alder-street",
+      "name": "Alder Street",
+      "sitePlanId": "developer_site_plan",
+      "cls": "residential",
+      "endpoint": "end",
       "xz": [
-        -707.7,
-        98.5
+        -92.2,
+        468.4
       ],
       "gapM": 8.7,
-      "nearestRoad": "gv-north-loop"
+      "nearestRoad": "wg32b-south-loop"
+    },
+    {
+      "id": "mp25-station-approach",
+      "name": "Station Approach (Planned 2030)",
+      "sitePlanId": "masterplan_2025",
+      "cls": "planned_primary",
+      "endpoint": "end",
+      "xz": [
+        -797.3,
+        -294.8
+      ],
+      "gapM": 8.6,
+      "nearestRoad": "Meadow Road"
+    },
+    {
+      "id": "mp25-station-approach",
+      "name": "Station Approach (Planned 2030)",
+      "sitePlanId": "masterplan_2025",
+      "cls": "planned_primary",
+      "endpoint": "start",
+      "xz": [
+        -797.3,
+        -294.8
+      ],
+      "gapM": 8.6,
+      "nearestRoad": "Meadow Road"
     },
     {
       "id": "gv-pd-5",
@@ -467,32 +454,6 @@
       ],
       "gapM": 8.3,
       "nearestRoad": "gv-sw-frontage"
-    },
-    {
-      "id": "mp25-station-approach",
-      "name": "Station Approach (Planned 2030)",
-      "sitePlanId": "masterplan_2025",
-      "cls": "planned_primary",
-      "endpoint": "end",
-      "xz": [
-        -797.3,
-        -294.8
-      ],
-      "gapM": 8.3,
-      "nearestRoad": "osm:tertiary"
-    },
-    {
-      "id": "mp25-station-approach",
-      "name": "Station Approach (Planned 2030)",
-      "sitePlanId": "masterplan_2025",
-      "cls": "planned_primary",
-      "endpoint": "start",
-      "xz": [
-        -797.3,
-        -294.8
-      ],
-      "gapM": 8.3,
-      "nearestRoad": "osm:tertiary"
     },
     {
       "id": "rg-north-loop",
@@ -521,6 +482,19 @@
       "nearestRoad": "Meadow Road"
     },
     {
+      "id": "v32-sorrel-lane",
+      "name": "Sorrel Lane",
+      "sitePlanId": "v3-vistry-parcel32-archives-2025",
+      "cls": "residential",
+      "endpoint": "end",
+      "xz": [
+        -679.2,
+        46.9
+      ],
+      "gapM": 7.8,
+      "nearestRoad": "gv-north-loop"
+    },
+    {
       "id": "gv-pd-5",
       "name": null,
       "sitePlanId": "v3-tilia-hopkins-greenway-view-2025",
@@ -534,56 +508,17 @@
       "nearestRoad": "gv-sw-frontage"
     },
     {
-      "id": "wg32b-court-603-611",
-      "name": null,
-      "sitePlanId": "developer_site_plan",
-      "cls": "service",
-      "endpoint": "end",
-      "xz": [
-        -168.0,
-        436.4
-      ],
-      "gapM": 7.5,
-      "nearestRoad": "wg32b-court-588-619"
-    },
-    {
-      "id": "wg32b-court-south-25-37",
-      "name": null,
-      "sitePlanId": "developer_site_plan",
-      "cls": "service",
-      "endpoint": "start",
-      "xz": [
-        -175.3,
-        469.7
-      ],
-      "gapM": 7.5,
-      "nearestRoad": "wg32b-south-loop"
-    },
-    {
-      "id": "wg32b-mews-loop-west",
+      "id": "wg32b-north-cross-street",
       "name": null,
       "sitePlanId": "developer_site_plan",
       "cls": "residential",
       "endpoint": "end",
       "xz": [
-        -219.4,
-        474.7
+        -332.3,
+        385.8
       ],
-      "gapM": 5.6,
-      "nearestRoad": "wg32b-middle-cross"
-    },
-    {
-      "id": "wg32b-middle-cross",
-      "name": null,
-      "sitePlanId": "developer_site_plan",
-      "cls": "residential",
-      "endpoint": "end",
-      "xz": [
-        -219.9,
-        480.6
-      ],
-      "gapM": 5.6,
-      "nearestRoad": "wg32b-south-loop"
+      "gapM": 6.5,
+      "nearestRoad": "wg32b-west-perimeter"
     },
     {
       "id": "bm-middleham-road",
@@ -599,43 +534,17 @@
       "nearestRoad": "Meadow Road"
     },
     {
-      "id": "wg31b-court-302-305",
-      "name": null,
-      "sitePlanId": "developer_site_plan",
-      "cls": "service",
-      "endpoint": "end",
-      "xz": [
-        -136.8,
-        209.4
-      ],
-      "gapM": 4.7,
-      "nearestRoad": "Rowan Road"
-    },
-    {
-      "id": "wg32b-park-south-spur",
-      "name": null,
-      "sitePlanId": "developer_site_plan",
+      "id": "v32-oregano-way",
+      "name": "Oregano Way",
+      "sitePlanId": "v3-vistry-parcel32-archives-2025",
       "cls": "residential",
-      "endpoint": "end",
-      "xz": [
-        -128.2,
-        413.0
-      ],
-      "gapM": 4.6,
-      "nearestRoad": "wg32b-alder-street"
-    },
-    {
-      "id": "wg31b-parking-467-473",
-      "name": null,
-      "sitePlanId": "developer_site_plan",
-      "cls": "service",
       "endpoint": "start",
       "xz": [
-        -182.6,
-        318.0
+        -684.8,
+        -118.4
       ],
-      "gapM": 4.4,
-      "nearestRoad": "wg31b-hazel-road"
+      "gapM": 4.6,
+      "nearestRoad": "v32-sorrel-lane"
     },
     {
       "id": "rg-north-loop",
@@ -651,82 +560,30 @@
       "nearestRoad": "rg-ph2-west"
     },
     {
-      "id": "v32-oregano-way",
-      "name": "Oregano Way",
-      "sitePlanId": "v3-vistry-parcel32-archives-2025",
-      "cls": "residential",
+      "id": "gv-east-spine",
+      "name": "Greenway View Spine Road",
+      "sitePlanId": "v3-tilia-hopkins-greenway-view-2025",
+      "cls": "tertiary",
       "endpoint": "start",
       "xz": [
-        -497.0,
-        -568.3
+        -538.7,
+        -12.3
       ],
       "gapM": 4.2,
-      "nearestRoad": "v32-sorrel-lane"
+      "nearestRoad": "v32-elderflower-walk"
     },
     {
-      "id": "v32-thyme-walk",
-      "name": "Thyme Walk",
+      "id": "v32-chicory-way",
+      "name": "Chicory Way",
       "sitePlanId": "v3-vistry-parcel32-archives-2025",
       "cls": "residential",
-      "endpoint": "end",
-      "xz": [
-        -362.0,
-        -539.1
-      ],
-      "gapM": 4.0,
-      "nearestRoad": "rg-ph2-west"
-    },
-    {
-      "id": "wg32b-mews-loop-east",
-      "name": null,
-      "sitePlanId": "developer_site_plan",
-      "cls": "residential",
-      "endpoint": "end",
-      "xz": [
-        -134.9,
-        456.0
-      ],
-      "gapM": 4.0,
-      "nearestRoad": "wg32b-south-loop"
-    },
-    {
-      "id": "wg32b-lower-spine",
-      "name": null,
-      "sitePlanId": "developer_site_plan",
-      "cls": "residential",
-      "endpoint": "end",
-      "xz": [
-        -250.5,
-        407.4
-      ],
-      "gapM": 3.9,
-      "nearestRoad": "wg32b-middle-cross"
-    },
-    {
-      "id": "wg32b-park-east-parking",
-      "name": null,
-      "sitePlanId": "developer_site_plan",
-      "cls": "service",
       "endpoint": "start",
       "xz": [
-        -60.9,
-        385.5
+        -646.2,
+        -43.0
       ],
-      "gapM": 3.8,
-      "nearestRoad": "wg32b-east-park-road"
-    },
-    {
-      "id": "wg32b-north-cross-street",
-      "name": null,
-      "sitePlanId": "developer_site_plan",
-      "cls": "residential",
-      "endpoint": "end",
-      "xz": [
-        -291.3,
-        392.9
-      ],
-      "gapM": 3.4,
-      "nearestRoad": "wg32b-west-perimeter"
+      "gapM": 3.5,
+      "nearestRoad": "v32-lovage-drive"
     },
     {
       "id": "gv-cross-south",
@@ -742,221 +599,19 @@
       "nearestRoad": "gv-sw-frontage"
     },
     {
-      "id": "v32-chicory-way",
-      "name": "Chicory Way",
-      "sitePlanId": "v3-vistry-parcel32-archives-2025",
-      "cls": "residential",
-      "endpoint": "start",
-      "xz": [
-        -454.4,
-        -503.7
-      ],
-      "gapM": 3.1,
-      "nearestRoad": "v32-lovage-drive"
-    },
-    {
-      "id": "gv-pd-1",
-      "name": null,
-      "sitePlanId": "v3-tilia-hopkins-greenway-view-2025",
-      "cls": "service",
-      "endpoint": "end",
-      "xz": [
-        -725.2,
-        132.9
-      ],
-      "gapM": 2.9,
-      "nearestRoad": "gv-north-loop"
-    },
-    {
-      "id": "wg31b-court-302-305",
+      "id": "wg32b-lower-spine",
       "name": null,
       "sitePlanId": "developer_site_plan",
-      "cls": "service",
-      "endpoint": "start",
-      "xz": [
-        -196.9,
-        226.3
-      ],
-      "gapM": 2.9,
-      "nearestRoad": "wg31b-larch-drive"
-    },
-    {
-      "id": "gv-north-loop",
-      "name": "Greenway View North Avenue",
-      "sitePlanId": "v3-tilia-hopkins-greenway-view-2025",
       "cls": "residential",
-      "endpoint": "start",
-      "xz": [
-        -538.9,
-        9.5
-      ],
-      "gapM": 2.8,
-      "nearestRoad": "gv-east-spine"
-    },
-    {
-      "id": "wg31b-parking-460-464",
-      "name": null,
-      "sitePlanId": "developer_site_plan",
-      "cls": "service",
       "endpoint": "end",
       "xz": [
-        -271.0,
-        286.2
+        -283.2,
+        409.1
       ],
       "gapM": 2.7,
-      "nearestRoad": "Rowan Road"
+      "nearestRoad": "wg32b-middle-cross"
     }
   ],
-  "supersededOsmRoads": [
-    {
-      "name": null,
-      "cls": "construction",
-      "svc": null,
-      "lengthM": 64.5,
-      "supersededBy": "developer_site_plan",
-      "startXZ": [
-        -881.2,
-        4.2
-      ]
-    },
-    {
-      "name": null,
-      "cls": "construction",
-      "svc": null,
-      "lengthM": 14.3,
-      "supersededBy": "masterplan_2025",
-      "startXZ": [
-        -923.6,
-        -159.6
-      ]
-    },
-    {
-      "name": "Mahogany Road",
-      "cls": "residential",
-      "svc": null,
-      "lengthM": 62.6,
-      "supersededBy": "v3-taylor-wimpey-ph2",
-      "startXZ": [
-        -283.6,
-        -561.7
-      ]
-    },
-    {
-      "name": "Sage Road",
-      "cls": "residential",
-      "svc": null,
-      "lengthM": 60.6,
-      "supersededBy": "v3-taylor-wimpey-ph2",
-      "startXZ": [
-        -268.8,
-        -466.7
-      ]
-    },
-    {
-      "name": null,
-      "cls": "service",
-      "svc": "driveway",
-      "lengthM": 19.9,
-      "supersededBy": "v3-taylor-wimpey-ph2",
-      "startXZ": [
-        -274.4,
-        -630.3
-      ]
-    },
-    {
-      "name": null,
-      "cls": "service",
-      "svc": "driveway",
-      "lengthM": 13.2,
-      "supersededBy": "v3-taylor-wimpey-ph2",
-      "startXZ": [
-        -251.7,
-        -565.8
-      ]
-    },
-    {
-      "name": null,
-      "cls": "residential",
-      "svc": null,
-      "lengthM": 26.0,
-      "supersededBy": "v3-tilia-hopkins-greenway-view-2025",
-      "startXZ": [
-        -522.6,
-        169.0
-      ]
-    },
-    {
-      "name": null,
-      "cls": "residential",
-      "svc": null,
-      "lengthM": 450.5,
-      "supersededBy": "v3-tilia-hopkins-greenway-view-2025",
-      "startXZ": [
-        -415.1,
-        292.7
-      ]
-    }
-  ],
-  "partialOverlapOsmRoads": [
-    {
-      "name": null,
-      "cls": "residential",
-      "svc": null,
-      "lengthM": 12.4,
-      "overlapPct": 57.1,
-      "nearestPlanId": "v3-tilia-hopkins-greenway-view-2025",
-      "startXZ": [
-        -451.6,
-        210.7
-      ]
-    },
-    {
-      "name": null,
-      "cls": "residential",
-      "svc": null,
-      "lengthM": 13.6,
-      "overlapPct": 42.9,
-      "nearestPlanId": "v3-tilia-hopkins-greenway-view-2025",
-      "startXZ": [
-        -510.4,
-        90.1
-      ]
-    },
-    {
-      "name": "Redwinter Road",
-      "cls": "residential",
-      "svc": null,
-      "lengthM": 140.4,
-      "overlapPct": 35.7,
-      "nearestPlanId": "v3-vistry-parcel32-archives-2025",
-      "startXZ": [
-        -510.7,
-        -339.3
-      ]
-    },
-    {
-      "name": "Barley Road",
-      "cls": "service",
-      "svc": "driveway",
-      "lengthM": 74.9,
-      "overlapPct": 32.4,
-      "nearestPlanId": "v3-vistry-parcel32-archives-2025",
-      "startXZ": [
-        -470.4,
-        -431.9
-      ]
-    },
-    {
-      "name": null,
-      "cls": "service",
-      "svc": "parking_aisle",
-      "lengthM": 24.3,
-      "overlapPct": 30.8,
-      "nearestPlanId": "developer_site_plan",
-      "startXZ": [
-        -908.1,
-        -111.1
-      ]
-    }
-  ]
+  "supersededOsmRoads": [],
+  "partialOverlapOsmRoads": []
 }

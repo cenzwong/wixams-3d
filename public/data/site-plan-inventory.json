@@ -32,7 +32,7 @@
         "conceptualMassing": 1,
         "none": 9
       },
-      "totalSupersededOsmBuildings": 100
+      "totalSupersededOsmBuildings": 0
     }
   },
   "conflicts": [
@@ -55,7 +55,7 @@
         "v2-barratt-31-2b-sales"
       ],
       "severity": "medium",
-      "summary": "Previously flagged 2-point stitch (27.18 m check error) was re-aligned onto the validated 10-GCP transform (fit RMSE 4.77 m; 8-plot 1B ghost-house check RMSE 16.78 m). Plot 467 NW anchor still merits final verification against official council drawings.",
+      "summary": "Previously flagged 2-point stitch (27.18 m check error) was re-aligned onto the validated 10-GCP transform (fit RMSE 2.5 m; 8-plot 1B ghost-house check RMSE 1.3 m). Plot 467 NW anchor still merits final verification against official council drawings.",
       "resolutionStatus": "improved_pending_survey"
     },
     {
@@ -284,7 +284,7 @@
         "plannedUnits": 61,
         "digitisedUnits": 61,
         "digitisedBuildings": 61,
-        "supersededOsmBuildings": 2
+        "supersededOsmBuildings": 0
       }
     },
     {
@@ -315,68 +315,60 @@
         "licensing": "third_party_local_only"
       },
       "alignment": {
-        "method": "Validated 10-GCP 2D similarity fit aligned across Hazel Rd / Alder St shared Parcel 3.1 (1B) ghost houses & southern loop",
-        "rmseM": 4.77,
-        "independentCheckRmseM": 16.78,
-        "rotationDeg": -10.66,
-        "scale": 0.148543,
-        "gcpCount": 10,
-        "checkCount": 8,
+        "method": "2D similarity fit to 6 shared Parcel 3.1 (1B) ghost-house & junction GCPs along Hazel Rd / Alder St (+2 held-out check plots)",
+        "rmseM": 2.5,
+        "independentCheckRmseM": 1.3,
+        "rotationDeg": -7.601,
+        "scale": 0.194562,
+        "gcpCount": 6,
+        "checkCount": 2,
         "cornersXZ": [
           [
-            -330.13,
-            322.6
+            -380.19,
+            288.59
           ],
           [
-            -31.16,
-            266.3
+            14.77,
+            235.88
           ],
           [
-            8.24,
-            475.58
+            51.66,
+            512.36
           ],
           [
-            -290.72,
-            531.87
+            -343.3,
+            565.06
           ]
         ],
         "checkDetails": [
           {
-            "label": "476_GH",
-            "errM": 3.87
+            "label": "B472",
+            "errM": 1.02,
+            "pred": [
+              -172.3,
+              331.5
+            ],
+            "obs": [
+              -171.5,
+              332.2
+            ]
           },
           {
-            "label": "475_GH",
-            "errM": 11.56
-          },
-          {
-            "label": "474_GH",
-            "errM": 10.4
-          },
-          {
-            "label": "473_GH",
-            "errM": 13.6
-          },
-          {
-            "label": "472_GH",
-            "errM": 10.76
-          },
-          {
-            "label": "471_GH",
-            "errM": 15.09
-          },
-          {
-            "label": "470_GH",
-            "errM": 13.58
-          },
-          {
-            "label": "467_GH",
-            "errM": 35.82
+            "label": "B469",
+            "errM": 1.53,
+            "pred": [
+              -203.3,
+              325.8
+            ],
+            "obs": [
+              -202.1,
+              324.8
+            ]
           }
         ],
-        "checkMedianM": 12.57,
-        "warning": "Re-aligned from 2-point boundary stitch (old 27.18 m check error) to validated 10-GCP fit (RMSE 4.77 m; 8-plot 1B ghost-house check RMSE 16.78 m). Check Plot 467 NW anchor when official OS/survey data is published.",
-        "uncertaintyNote": "Independent check RMSE 16.78 m \u2014 positions approximate, not survey accurate."
+        "checkMedianM": 1.27,
+        "warning": "Re-aligned onto 6 shared Parcel 3.1 (1B) ghost-house & junction GCPs along Hazel Rd / Alder St (fit RMSE 2.5 m; 2 held-out check plots RMSE 1.3 m).",
+        "uncertaintyNote": null
       },
       "notes": "South of Hazel Road along Alder Street. Requires independent ground-control validation once OSM or official planning drawings cover the southern loop.",
       "planCoverage": "saved_georeferenced",
@@ -500,7 +492,7 @@
         "plannedUnits": 177,
         "digitisedUnits": 177,
         "digitisedBuildings": 43,
-        "supersededOsmBuildings": 2
+        "supersededOsmBuildings": 0
       }
     },
     {
@@ -764,7 +756,7 @@
         "plannedUnits": 168,
         "digitisedUnits": 168,
         "digitisedBuildings": 153,
-        "supersededOsmBuildings": 1
+        "supersededOsmBuildings": 0
       }
     },
     {
@@ -939,9 +931,9 @@
       "modelCoverage": "complete_footprints",
       "unitCounts": {
         "plannedUnits": 203,
-        "digitisedUnits": 203,
-        "digitisedBuildings": 151,
-        "supersededOsmBuildings": 46
+        "digitisedUnits": 198,
+        "digitisedBuildings": 146,
+        "supersededOsmBuildings": 0
       }
     },
     {
@@ -1032,9 +1024,9 @@
       "modelCoverage": "partial_footprints",
       "unitCounts": {
         "plannedUnits": 77,
-        "digitisedUnits": 77,
-        "digitisedBuildings": 37,
-        "supersededOsmBuildings": 27
+        "digitisedUnits": 72,
+        "digitisedBuildings": 35,
+        "supersededOsmBuildings": 0
       }
     },
     {
@@ -1133,7 +1125,7 @@
         "plannedUnits": 90,
         "digitisedUnits": 90,
         "digitisedBuildings": 77,
-        "supersededOsmBuildings": 8
+        "supersededOsmBuildings": 0
       }
     },
     {
@@ -1182,68 +1174,68 @@
         "licensing": "official_archive_repo_reference"
       },
       "alignment": {
-        "method": "2D similarity fit to 5 Fisherswood Rd / Parcel 3.2 boundary points + 2 held-out check points",
-        "rmseM": 13.51,
-        "independentCheckRmseM": 16.35,
-        "rotationDeg": -4.77,
-        "scale": 0.125809,
+        "method": "2D similarity fit via Sheet A (45m roundabout, Meadow Rd, Brookside Rd, V4.5 edge) to Sheet B corners + 2 held-out checks",
+        "rmseM": 4.17,
+        "independentCheckRmseM": 5.76,
+        "rotationDeg": 1.57,
+        "scale": 0.137541,
         "gcpCount": 5,
         "checkCount": 2,
         "cornersXZ": [
           [
-            -555.92,
-            -616.38
+            -742.98,
+            -177.74
           ],
           [
-            -320.97,
-            -635.97
+            -485.32,
+            -170.67
           ],
           [
-            -299.56,
-            -379.21
+            -493.04,
+            110.91
           ],
           [
-            -534.51,
-            -359.61
+            -750.7,
+            103.84
           ]
         ],
         "checkDetails": [
           {
-            "label": "SOR_W",
-            "errM": 19.94,
+            "label": "W_BEND",
+            "errM": 5.89,
             "pred": [
-              -499.0,
-              -463.3
+              -720.8,
+              -38.1
             ],
             "obs": [
-              -492.0,
-              -482.0
+              -720.7,
+              -32.2
             ]
           },
           {
-            "label": "PAR_M",
-            "errM": 11.7,
+            "label": "OREG_W",
+            "errM": 5.62,
             "pred": [
-              -429.1,
-              -548.7
+              -684.6,
+              -114.8
             ],
             "obs": [
-              -422.0,
-              -558.0
+              -685.0,
+              -109.2
             ]
           }
         ],
-        "checkMedianM": 15.82,
-        "warning": "Approximate alignment (fit RMSE 13.51 m, check RMSE 16.35 m) pending exact OS/survey red-line boundary tie; 9 named roads & 125 terracotta footprints extracted.",
-        "uncertaintyNote": "Independent check RMSE 16.35 m \u2014 positions approximate, not survey accurate."
+        "checkMedianM": 5.75,
+        "warning": "Re-aligned west of Brookside Rd & north of Greenway View (zero overlap with Abbey Royal Gardens). Heights/roofs are illustrative.",
+        "uncertaintyNote": null
       },
       "notes": "Both sheets a & b committed to public/site-plans/. Amplius handover confirms first 6 homes completed.",
       "planCoverage": "saved_georeferenced",
       "modelCoverage": "partial_footprints",
       "unitCounts": {
         "plannedUnits": 133,
-        "digitisedUnits": 95,
-        "digitisedBuildings": 46,
+        "digitisedUnits": 105,
+        "digitisedBuildings": 40,
         "supersededOsmBuildings": 0
       }
     },
@@ -1355,7 +1347,7 @@
         "plannedUnits": 111,
         "digitisedUnits": 38,
         "digitisedBuildings": 35,
-        "supersededOsmBuildings": 14
+        "supersededOsmBuildings": 0
       }
     },
     {

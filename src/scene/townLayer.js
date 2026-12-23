@@ -195,7 +195,8 @@ function ringArea(pts) {
 
 /**
  * Builds the pitched hip/gable cap on simple convex residential footprints.
- * Complex L/T/U footprints receive clean flat roofs to avoid twisted triangles.
+ * Slightly overhangs the wall top (1.015x) so roof skirts never share a
+ * coplanar face with wall top caps.
  */
 function makeRoofCap(pts, eaveY, capH = 1.45) {
   if (!isConvexRing(pts)) return null;
@@ -210,14 +211,15 @@ function makeRoofCap(pts, eaveY, capH = 1.45) {
 
   const n = pts.length;
   const pos = [];
+  const eave = pts.map(([x, z]) => [cx + (x - cx) * 1.015, cz + (z - cz) * 1.015]);
   const shrink = 0.56;
   const inset = pts.map(([x, z]) => [cx + (x - cx) * shrink, cz + (z - cz) * shrink]);
 
   // Sloped roof skirt quads
   for (let i = 0; i < n; i++) {
     const j = (i + 1) % n;
-    const [x0, z0] = pts[i];
-    const [x1, z1] = pts[j];
+    const [x0, z0] = eave[i];
+    const [x1, z1] = eave[j];
     const [ix0, iz0] = inset[i];
     const [ix1, iz1] = inset[j];
     pos.push(
@@ -286,7 +288,7 @@ export function buildTownLayer(context) {
   const group = new THREE.Group();
   group.name = 'TownContextLayer';
 
-  // 1) Base countryside terrain (clean architectural plinth, no drafting grid clutter)
+  // 1) Base countryside terrain (writes depth cleanly at y = 0.0)
   const groundGeo = new THREE.PlaneGeometry(7600, 7600);
   groundGeo.rotateX(-Math.PI / 2);
   const groundMat = new THREE.MeshStandardMaterial({
@@ -295,101 +297,110 @@ export function buildTownLayer(context) {
     metalness: 0.0,
   });
   const ground = new THREE.Mesh(groundGeo, groundMat);
-  ground.position.y = -0.15;
+  ground.position.y = 0.0;
+  ground.renderOrder = RENDER_ORDER.ground;
   ground.receiveShadow = true;
   group.add(ground);
 
-  // 2) Green spaces (grass, park, pitch, wood) — split developer site-plan greens so
-  //    Present Day mode shows pure existing OSM greens.
-  const devGreensGroup = new THREE.Group();
-  devGreensGroup.name = 'DeveloperSitePlanGreens';
-  group.add(devGreensGroup);
-
-  const greenY = { grass: 0.02, park: 0.035, pitch: 0.05, wood: 0.045 };
+  // 2) Green spaces (grass, park, pitch, wood) — strict painter's order at y = 0.0
+  //    with depthTest: false, depthWrite: false so overlapping greens NEVER Z-fight.
+  const greenOrder = {
+    grass: RENDER_ORDER.greenGrass,
+    park: RENDER_ORDER.greenPark,
+    wood: RENDER_ORDER.greenWood,
+    pitch: RENDER_ORDER.greenPitch,
+  };
   const greenColors = {
     grass: 0xccdab8,
     park: 0xbad0a4,
     pitch: 0xa4c48c,
     wood: 0x9cb48a,
   };
-  const osmGreenBuckets = { grass: [], park: [], pitch: [], wood: [] };
-  const devGreenBuckets = { grass: [], park: [], pitch: [], wood: [] };
+  const greenBuckets = { grass: [], park: [], pitch: [], wood: [] };
   for (const g of context.greens || []) {
-    const geo = makeFlatPoly(g.pts, greenY[g.kind] || 0.02);
-    if (!geo) continue;
-    const targetBuckets = g.source === 'developer_site_plan' ? devGreenBuckets : osmGreenBuckets;
-    if (targetBuckets[g.kind]) targetBuckets[g.kind].push(geo);
+    const geo = makeFlatPoly(g.pts, 0.0);
+    if (geo && greenBuckets[g.kind]) greenBuckets[g.kind].push(geo);
   }
-  function flushGreenBuckets(buckets, targetGroup) {
-    for (const [kind, list] of Object.entries(buckets)) {
-      if (!list.length) continue;
-      const merged = mergeGeometries(list, false);
-      const mat = new THREE.MeshStandardMaterial({
-        color: greenColors[kind],
-        roughness: 0.95,
-        polygonOffset: true,
-        polygonOffsetFactor: -1,
-        polygonOffsetUnits: -1,
-      });
-      const mesh = new THREE.Mesh(merged, mat);
-      mesh.receiveShadow = true;
-      targetGroup.add(mesh);
-    }
+  for (const [kind, list] of Object.entries(greenBuckets)) {
+    if (!list.length) continue;
+    const merged = mergeGeometries(list, false);
+    const mat = new THREE.MeshStandardMaterial({
+      color: greenColors[kind],
+      roughness: 0.95,
+      depthTest: false,
+      depthWrite: false,
+    });
+    const mesh = new THREE.Mesh(merged, mat);
+    mesh.renderOrder = greenOrder[kind];
+    mesh.receiveShadow = true;
+    group.add(mesh);
   }
-  flushGreenBuckets(osmGreenBuckets, group);
-  flushGreenBuckets(devGreenBuckets, devGreensGroup);
 
-  // 3) Water bodies & streams
-  const waterGeos = [];
-  for (const wp of context.waterPolys || []) {
-    const geo = makeFlatPoly(wp.pts, 0.08);
-    if (geo) waterGeos.push(geo);
-  }
+  // 3) Water bodies & streams — strict painter's order at y = 0.0
+  const waterLineGeos = [];
+  const waterPolyGeos = [];
   for (const wl of context.waterLines || []) {
-    const geo = makeRibbon(wl.pts, wl.cls === 'river' ? 6.0 : 2.6, 0.075);
-    if (geo) waterGeos.push(geo);
+    const geo = makeRibbon(wl.pts, wl.cls === 'river' ? 6.0 : 2.6, 0.0);
+    if (geo) waterLineGeos.push(geo);
   }
-  if (waterGeos.length) {
-    const waterMesh = new THREE.Mesh(
-      mergeGeometries(waterGeos, false),
+  for (const wp of context.waterPolys || []) {
+    const geo = makeFlatPoly(wp.pts, 0.0);
+    if (geo) waterPolyGeos.push(geo);
+  }
+  if (waterLineGeos.length) {
+    const m = new THREE.Mesh(
+      mergeGeometries(waterLineGeos, false),
       new THREE.MeshStandardMaterial({
         color: 0x86b4c4,
         roughness: 0.28,
         metalness: 0.08,
-        polygonOffset: true,
-        polygonOffsetFactor: -2,
-        polygonOffsetUnits: -2,
+        depthTest: false,
+        depthWrite: false,
       })
     );
-    waterMesh.receiveShadow = true;
-    group.add(waterMesh);
+    m.renderOrder = RENDER_ORDER.waterLine;
+    m.receiveShadow = true;
+    group.add(m);
+  }
+  if (waterPolyGeos.length) {
+    const m = new THREE.Mesh(
+      mergeGeometries(waterPolyGeos, false),
+      new THREE.MeshStandardMaterial({
+        color: 0x86b4c4,
+        roughness: 0.28,
+        metalness: 0.08,
+        depthTest: false,
+        depthWrite: false,
+      })
+    );
+    m.renderOrder = RENDER_ORDER.waterPoly;
+    m.receiveShadow = true;
+    group.add(m);
   }
 
-  // 4) Road hierarchy — high-contrast architectural masterplan stack well above
-  //    plot pads (y <= 0.11) and zone fills (y <= 0.12), split into OSM vs
-  //    developer site-plan / 2025 masterplan groups so supplemental roads can be toggled.
+  // 4) Road hierarchy — strict painter's-order stack at y = 0.0 (depthTest: false,
+  //    depthWrite: false). ALL kerbs draw at RENDER_ORDER.roadKerbs BEFORE ALL
+  //    asphalt (13..23), so kerbs never slice across junctions and disc caps never
+  //    Z-fight adjacent quads!
   const osmRoadsGroup = new THREE.Group();
   osmRoadsGroup.name = 'OsmRoads';
-  const osmSupersededRoadsGroup = new THREE.Group();
-  osmSupersededRoadsGroup.name = 'OsmSupersededRoads';
-  osmSupersededRoadsGroup.visible = false;
   const masterplanRoadsGroup = new THREE.Group();
   masterplanRoadsGroup.name = 'MasterplanAndDeveloperRoads';
-  group.add(osmRoadsGroup, osmSupersededRoadsGroup, masterplanRoadsGroup);
+  group.add(osmRoadsGroup, masterplanRoadsGroup);
 
   const MINOR_SERVICE_TYPES = new Set(['driveway', 'parking_aisle', 'drive-through']);
   const roadStyles = {
-    trunk: { width: 11.5, color: 0x4d545c, y: 0.35, kerb: 2.4, kerbColor: 0xd2d0c8, dash: [4.0, 5.0, 0.25, 0xdde0de] },
-    primary: { width: 9.2, color: 0x555d65, y: 0.34, kerb: 2.4, kerbColor: 0xd2d0c8, dash: [4.0, 5.0, 0.25, 0xdde0de] },
-    secondary: { width: 8.0, color: 0x5e666e, y: 0.32, kerb: 2.4, kerbColor: 0xd2d0c8, dash: [4.0, 5.0, 0.25, 0xdde0de] },
-    tertiary: { width: 6.8, color: 0x687078, y: 0.30, kerb: 2.4, kerbColor: 0xd2d0c8 },
-    residential: { width: 5.5, color: 0x727a82, devColor: 0x6c747c, y: 0.28, kerb: 2.4, kerbColor: 0xd2d0c8 },
-    service: { width: 3.5, color: 0x8c9296, y: 0.26 },
-    service_minor: { width: 2.6, color: 0xa7acae, y: 0.25 },
-    construction: { width: 5.0, color: 0xb89668, y: 0.265 },
-    planned_primary: { width: 7.4, color: 0x9c8c74, y: 0.27, kerb: 2.4, kerbColor: 0xdfd5c2, dash: [3.5, 4.5, 0.30, 0xf2eadc] },
-    planned_residential: { width: 5.2, color: 0xa89a84, y: 0.255, kerb: 2.4, kerbColor: 0xdfd5c2, dash: [3.5, 4.5, 0.30, 0xf2eadc] },
-    path: { width: 2.0, color: 0xc7beaa, y: 0.23 },
+    trunk: { width: 11.5, color: 0x4d545c, kerb: 2.4, kerbColor: 0xd2d0c8, dash: [4.0, 5.0, 0.25, 0xdde0de] },
+    primary: { width: 9.2, color: 0x555d65, kerb: 2.4, kerbColor: 0xd2d0c8, dash: [4.0, 5.0, 0.25, 0xdde0de] },
+    secondary: { width: 8.0, color: 0x5e666e, kerb: 2.4, kerbColor: 0xd2d0c8, dash: [4.0, 5.0, 0.25, 0xdde0de] },
+    tertiary: { width: 6.8, color: 0x687078, kerb: 2.4, kerbColor: 0xd2d0c8 },
+    residential: { width: 5.5, color: 0x727a82, devColor: 0x6c747c, kerb: 2.4, kerbColor: 0xd2d0c8 },
+    service: { width: 3.5, color: 0x8c9296 },
+    service_minor: { width: 2.6, color: 0xa7acae },
+    construction: { width: 5.0, color: 0xb89668 },
+    planned_primary: { width: 7.4, color: 0x9c8c74, kerb: 2.4, kerbColor: 0xdfd5c2, dash: [3.5, 4.5, 0.30, 0xf2eadc] },
+    planned_residential: { width: 5.2, color: 0xa89a84, kerb: 2.4, kerbColor: 0xdfd5c2, dash: [3.5, 4.5, 0.30, 0xf2eadc] },
+    path: { width: 2.0, color: 0xc7beaa },
   };
 
   function makeRoadBuckets() {
@@ -398,7 +409,6 @@ export function buildTownLayer(context) {
     );
   }
   const osmBuckets = makeRoadBuckets();
-  const osmSupersededBuckets = makeRoadBuckets();
   const planBuckets = makeRoadBuckets();
 
   for (const rd of context.roads || []) {
@@ -406,17 +416,16 @@ export function buildTownLayer(context) {
     const st = roadStyles[styleKey];
     if (!st) continue;
     const isPlan = rd.source === 'developer_site_plan' || rd.source === 'masterplan_2025';
-    const target = isPlan ? planBuckets : (rd.sup ? osmSupersededBuckets : osmBuckets);
-    const b = target[styleKey];
+    const b = (isPlan ? planBuckets : osmBuckets)[styleKey];
     if (st.kerb) {
-      const kg = makeRibbon(rd.pts, st.width + st.kerb, st.y - 0.055, true);
+      const kg = makeRibbon(rd.pts, st.width + st.kerb, 0.0, true);
       if (kg) b.kerb.push(kg);
     }
-    const ag = makeRibbon(rd.pts, st.width, st.y, true);
+    const ag = makeRibbon(rd.pts, st.width, 0.0, true);
     if (ag) b.asphalt.push(ag);
     if (st.dash) {
       const [dl, gl, dw] = st.dash;
-      const dg = makeDashedRibbon(rd.pts, dw, st.y + 0.015, dl, gl);
+      const dg = makeDashedRibbon(rd.pts, dw, 0.0, dl, gl);
       if (dg) b.dash.push(dg);
     }
   }
@@ -426,20 +435,21 @@ export function buildTownLayer(context) {
   function flushRoadBuckets(buckets, targetGroup, isPlanGroup) {
     for (const [cls, lists] of Object.entries(buckets)) {
       const st = roadStyles[cls];
+      const clsOrder = RENDER_ORDER.roadClass[cls] ?? RENDER_ORDER.roadAsphaltBase;
       if (lists.kerb.length) {
         const km = new THREE.Mesh(
           mergeGeometries(lists.kerb, false),
           new THREE.MeshStandardMaterial({
             color: st.kerbColor,
             roughness: 0.94,
-            polygonOffset: true,
-            polygonOffsetFactor: -2,
-            polygonOffsetUnits: -2,
+            depthTest: false,
+            depthWrite: false,
           })
         );
+        km.renderOrder = RENDER_ORDER.roadKerbs;
         km.receiveShadow = true;
         targetGroup.add(km);
-        allRoadMeshes.push({ mesh: km, layerIndex: 0 });
+        allRoadMeshes.push({ mesh: km, baseOrder: RENDER_ORDER.roadKerbs, onTopOffset: 0 });
       }
       if (lists.asphalt.length) {
         const col = isPlanGroup && st.devColor ? st.devColor : st.color;
@@ -448,15 +458,15 @@ export function buildTownLayer(context) {
           new THREE.MeshStandardMaterial({
             color: col,
             roughness: 0.90,
-            polygonOffset: true,
-            polygonOffsetFactor: -3,
-            polygonOffsetUnits: -3,
+            depthTest: false,
+            depthWrite: false,
           })
         );
+        am.renderOrder = clsOrder;
         am.receiveShadow = true;
         targetGroup.add(am);
         roadMeshes.push({ mesh: am, cls, baseColor: col });
-        allRoadMeshes.push({ mesh: am, layerIndex: 1 });
+        allRoadMeshes.push({ mesh: am, baseOrder: clsOrder, onTopOffset: 1 + (clsOrder - RENDER_ORDER.roadAsphaltBase) * 0.05 });
       }
       if (lists.dash.length) {
         const dm = new THREE.Mesh(
@@ -464,55 +474,51 @@ export function buildTownLayer(context) {
           new THREE.MeshStandardMaterial({
             color: st.dash[3],
             roughness: 0.85,
-            polygonOffset: true,
-            polygonOffsetFactor: -4,
-            polygonOffsetUnits: -4,
+            depthTest: false,
+            depthWrite: false,
           })
         );
+        dm.renderOrder = RENDER_ORDER.roadDash;
         dm.receiveShadow = true;
         targetGroup.add(dm);
-        allRoadMeshes.push({ mesh: dm, layerIndex: 2 });
+        allRoadMeshes.push({ mesh: dm, baseOrder: RENDER_ORDER.roadDash, onTopOffset: 3 });
       }
     }
   }
   flushRoadBuckets(osmBuckets, osmRoadsGroup, false);
-  flushRoadBuckets(osmSupersededBuckets, osmSupersededRoadsGroup, false);
   flushRoadBuckets(planBuckets, masterplanRoadsGroup, true);
 
-  // 5) Midland Main Line railway corridor
+  // 5) Midland Main Line railway corridor (strict painter's order at y = 0.0)
   const railBallast = [];
   const railTrack = [];
   for (const rw of context.railways || []) {
-    const b = makeRibbon(rw.pts, 8.8, 0.38, true);
+    const b = makeRibbon(rw.pts, 8.8, 0.0, true);
     if (b) railBallast.push(b);
-    const t = makeRibbon(rw.pts, 1.8, 0.45, true);
+    const t = makeRibbon(rw.pts, 1.8, 0.0, true);
     if (t) railTrack.push(t);
   }
   if (railBallast.length) {
     const bm = new THREE.Mesh(
       mergeGeometries(railBallast, false),
-      new THREE.MeshStandardMaterial({ color: 0x9b948b, roughness: 0.96 })
+      new THREE.MeshStandardMaterial({ color: 0x9b948b, roughness: 0.96, depthTest: false, depthWrite: false })
     );
+    bm.renderOrder = RENDER_ORDER.railBallast;
     bm.receiveShadow = true;
     group.add(bm);
   }
   if (railTrack.length) {
     const tm = new THREE.Mesh(
       mergeGeometries(railTrack, false),
-      new THREE.MeshStandardMaterial({ color: 0x4b5156, roughness: 0.65, metalness: 0.45 })
+      new THREE.MeshStandardMaterial({ color: 0x4b5156, roughness: 0.65, metalness: 0.45, depthTest: false, depthWrite: false })
     );
+    tm.renderOrder = RENDER_ORDER.railTrack;
     group.add(tm);
   }
 
-  // 6) Merged OSM Buildings split into base (`!b.sup`) and superseded (`Boolean(b.sup)`).
-  //    Superseded OSM buildings are hidden in Future Build-out so developer site-plan
-  //    buildings never overlap/duplicate, and shown again in Present Day mode.
+  // 6) Merged OSM Buildings (Future Build-out only — superseded footprints already dropped in pipeline)
   const osmBaseGroup = new THREE.Group();
   osmBaseGroup.name = 'OsmBuildingsBase';
-  const osmSupersededGroup = new THREE.Group();
-  osmSupersededGroup.name = 'OsmBuildingsSuperseded';
-  osmSupersededGroup.visible = false;
-  group.add(osmBaseGroup, osmSupersededGroup);
+  group.add(osmBaseGroup);
 
   function makeBuildingBuckets() {
     return {
@@ -529,17 +535,15 @@ export function buildTownLayer(context) {
     };
   }
   const baseBuckets = makeBuildingBuckets();
-  const supBuckets = makeBuildingBuckets();
 
   for (const b of context.buildings || []) {
-    const buckets = b.sup ? supBuckets : baseBuckets;
+    const buckets = baseBuckets;
     if (b.k === 'construction') {
       const geo = makeExtrudedPoly(b.pts, Math.max(3.6, b.h));
       if (geo) buckets.construction.push(geo);
       continue;
     }
     if (b.k === 'garage') {
-      // Skip tiny garden sheds / micro-garages (< 18 m²) for a cleaner streetscape
       if (ringArea(b.pts) < 18.0) continue;
       const geo = makeExtrudedPoly(b.pts, Math.min(3.1, b.h));
       if (geo) buckets.garage.push(geo);
@@ -561,10 +565,9 @@ export function buildTownLayer(context) {
       continue;
     }
 
-    // Residential / apartments / other: convex footprints get crisp hipped roofs,
-    // complex L/T/U footprints get clean flat/parapet roofs at full height.
-    const rCap = makeRoofCap(b.pts, Math.max(3.2, b.h - 1.55), Math.min(2.0, 1.35 + (hashId(b.id) % 5) * 0.12));
-    const wallH = rCap ? Math.max(3.2, b.h - 1.55) : b.h;
+    const eaveY = Math.max(3.2, b.h - 1.55);
+    const rCap = makeRoofCap(b.pts, eaveY, Math.min(2.0, 1.35 + (hashId(b.id) % 5) * 0.12));
+    const wallH = rCap ? eaveY - 0.04 : b.h;
     const wallGeo = makeExtrudedPoly(b.pts, wallH);
     const hVal = hashId(b.id) % 3;
     if (wallGeo) {
@@ -607,6 +610,7 @@ export function buildTownLayer(context) {
       const mesh = new THREE.Mesh(mergeGeometries(list, false), mat);
       mesh.castShadow = key !== 'garage';
       mesh.receiveShadow = true;
+      mesh.renderOrder = RENDER_ORDER.buildings;
       mesh.name = `TownBuildings_${key}${suffix}`;
       targetGroup.add(mesh);
       allBuildingEntries.push({ key, mesh });
@@ -614,7 +618,6 @@ export function buildTownLayer(context) {
     }
   }
   flushBuildingBuckets(baseBuckets, osmBaseGroup, '');
-  flushBuildingBuckets(supBuckets, osmSupersededGroup, '_Superseded');
 
   // 7) Instanced architectural trees placed strictly inside OSM wood/park polygons
   const rng = mulberry32(20261222);
@@ -665,6 +668,7 @@ export function buildTownLayer(context) {
     const canopies = new THREE.InstancedMesh(canopyGeo, canopyMat, treeMatrices.length);
     canopies.castShadow = true;
     canopies.receiveShadow = true;
+    canopies.renderOrder = RENDER_ORDER.buildings;
     const palette = [0x6d8e63, 0x7b9a6d, 0x5f7f58, 0x869e6d];
     const tmpCol = new THREE.Color();
     treeMatrices.forEach((m, i) => {
@@ -679,6 +683,7 @@ export function buildTownLayer(context) {
     const trunkGeo = new THREE.CylinderGeometry(0.65, 1, 1, 6);
     const trunkMat = new THREE.MeshStandardMaterial({ color: 0x6d5846, roughness: 0.95 });
     const trunks = new THREE.InstancedMesh(trunkGeo, trunkMat, trunkMatrices.length);
+    trunks.renderOrder = RENDER_ORDER.buildings;
     trunkMatrices.forEach((m, i) => trunks.setMatrixAt(i, m));
     trunks.instanceMatrix.needsUpdate = true;
     group.add(trunks);
@@ -689,7 +694,7 @@ export function buildTownLayer(context) {
    * Willow Grove plots pop crisply against town massing.
    */
   function setVisualMode(mode) {
-    const muted = mode !== 'natural' && mode !== 'developer';
+    const muted = mode !== 'natural' && mode !== 'developer' && mode !== 'price';
     for (const { key, mesh } of allBuildingEntries) {
       if (key === 'construction') {
         mesh.material.color.setHex(mode === 'construction' ? 0xd97724 : mode === 'planning' ? 0x7d868c : naturalColors[key]);
@@ -717,34 +722,22 @@ export function buildTownLayer(context) {
     }
   }
 
-  let isPresentDay = false;
   let buildingsFaded = false;
   let masterplanToggle = true;
 
-  function applyRoadVisibility() {
-    masterplanRoadsGroup.visible = masterplanToggle && !isPresentDay;
-  }
-
   function setMasterplanRoadsVisible(visible) {
     masterplanToggle = Boolean(visible);
-    applyRoadVisibility();
-  }
-
-  function setPresentDayMode(present) {
-    isPresentDay = Boolean(present);
-    osmSupersededGroup.visible = isPresentDay;
-    osmSupersededRoadsGroup.visible = isPresentDay;
-    devGreensGroup.visible = !isPresentDay;
-    applyRoadVisibility();
+    masterplanRoadsGroup.visible = masterplanToggle;
   }
 
   function setRoadsOnTop(on) {
     const enabled = Boolean(on);
-    for (const { mesh, layerIndex } of allRoadMeshes) {
+    for (const { mesh, baseOrder, onTopOffset } of allRoadMeshes) {
       mesh.material.transparent = enabled;
-      mesh.material.opacity = 1.0;
-      mesh.material.depthWrite = true;
-      mesh.renderOrder = enabled ? RENDER_ORDER.roadsOnTop + layerIndex : 0;
+      mesh.material.opacity = enabled ? 0.99 : 1.0;
+      mesh.material.depthTest = false;
+      mesh.material.depthWrite = false;
+      mesh.renderOrder = enabled ? RENDER_ORDER.roadsOnTop + onTopOffset : baseOrder;
       mesh.material.needsUpdate = true;
     }
   }
@@ -757,10 +750,10 @@ export function buildTownLayer(context) {
       mesh.material.transparent = targetOp < 1.0;
       mesh.material.opacity = targetOp;
       mesh.material.depthWrite = !buildingsFaded;
-      mesh.renderOrder = buildingsFaded ? RENDER_ORDER.fadedBuildingsBase + i : 0;
+      mesh.renderOrder = buildingsFaded ? RENDER_ORDER.fadedBuildingsBase + i : RENDER_ORDER.buildings;
       mesh.material.needsUpdate = true;
     });
   }
 
-  return { group, setVisualMode, setMasterplanRoadsVisible, setPresentDayMode, setBuildingFade, setRoadsOnTop };
+  return { group, setVisualMode, setMasterplanRoadsVisible, setBuildingFade, setRoadsOnTop };
 }
