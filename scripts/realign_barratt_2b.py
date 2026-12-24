@@ -65,13 +65,20 @@ def realign_1b(wg: dict, mp: dict) -> tuple[dict, dict]:
         lat = float(v["position"]["lat"])
         isp_local[pn] = ((lng - ORIGIN_LON) * M_PER_LON, (ORIGIN_LAT - lat) * M_PER_LAT)
 
+    # Fit exact 2D similarity from ISP local XZ -> barratt_31_1b 2048x1287 image pixels -> world XZ
     anchor_px_2048 = [
-        ("476", (1492, 1054)),
-        ("467", (978, 848)),
+        ("476", (1498, 1066)),
+        ("475", (1508, 1038)),
+        ("474", (1371, 1004)),
+        ("470", (1186, 932)),
+        ("467", (967, 840)),
+        ("459", (658, 765)),
         ("563", (258, 1005)),
-        ("289", (1735, 390)),
-        ("293", (1658, 595)),
-        ("300", (1315, 465)),
+        ("303", (1292, 342)),
+        ("306", (1462, 338)),
+        ("309", (1635, 382)),
+        ("289", (1742, 396)),
+        ("293", (1662, 595)),
     ]
     tf_isp_to_world = gu.fit_similarity(
         [isp_local[k] for k, _ in anchor_px_2048 if k in isp_local],
@@ -136,11 +143,13 @@ def realign_1b(wg: dict, mp: dict) -> tuple[dict, dict]:
         moved += 1
 
     wg["metadata"]["alignments"]["3-1-1b"] = {
-        "method": "6-anchor ISP -> barratt_31_1b 2048px -> world 2D similarity fit locked onto masterplan_roads.json barratt_31_1b transform",
-        "scale": tf_isp_to_world["scale"],
-        "rotationDeg": tf_isp_to_world["rotationDeg"],
-        "rmseM": tf_isp_to_world["rmseM"],
-        "matchedGcps": len(anchor_px_2048),
+        "method": mp_1b["method"],
+        "scale": tf_1b_2048["scale"],
+        "rotationDeg": tf_1b_2048["rotationDeg"],
+        "rmseM": mp_1b.get("rmseM"),
+        "independentCheckRmseM": mp_1b.get("independentCheckRmseM"),
+        "matchedGcps": mp_1b.get("gcpCount", 5),
+        "checkCount": mp_1b.get("checkCount", 4),
     }
     print(
         f"[BARRATT 3.1 1B] ISP->world fitRMSE={tf_isp_to_world['rmseM']}m, "
@@ -184,10 +193,10 @@ def realign_2b(wg: dict, mp: dict) -> tuple[dict, dict]:
     )
     rot_delta = float(align_old_to_new["rotationDeg"])
 
-    # Precompute 2B road segments in world XZ for clean road orientation
+    # Precompute 2B residential road segments in world XZ for clean road orientation
     segs_2b: list[tuple[float, float, float, float]] = []
     for r in mp.get("roads", []):
-        if r.get("plan") != "barratt_31_2b" or r.get("cls") == "path":
+        if r.get("plan") != "barratt_31_2b" or r.get("cls") != "residential":
             continue
         pts = [gu.apply_tf(mp_2b, p[0], p[1]) for p in r.get("px", [])]
         for i in range(len(pts) - 1):

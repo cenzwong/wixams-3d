@@ -194,12 +194,33 @@ export function getHouseTypes(plots) {
   return Array.from(set).sort();
 }
 
-export function searchAll(query, plots, zones, streets = []) {
+export function searchAll(query, plots, zones, streets = [], parcels = []) {
   const q = String(query || '').trim().toLowerCase();
   if (!q) return [];
 
-  const results = [];
+  const parcelHits = [];
+  const otherHits = [];
   const qClean = q.replace(/^plot\s+/i, '');
+
+  // 0. Developer Parcels & Developments (always grouped ABOVE individual plots)
+  for (const pr of parcels || []) {
+    const name = String(pr.name || '').toLowerCase();
+    const dev = String(pr.developer || '').toLowerCase();
+    const devName = String(pr.developmentName || '').toLowerCase();
+    const id = String(pr.id || '').toLowerCase();
+    const isDwhAlias = (q === 'dwh' || q === 'david wilson') && dev.includes('david wilson');
+    if (isDwhAlias || name.includes(q) || dev.includes(q) || devName.includes(q) || id.includes(q)) {
+      const score = isDwhAlias || dev.startsWith(q) || name.startsWith(q) ? 98 : 92;
+      parcelHits.push({
+        type: 'parcel',
+        score,
+        item: pr,
+        label: pr.name,
+        sub: `${pr.developer} · ${pr.unitSummary || pr.priceRangeLabel || 'Parcel'}`,
+      });
+    }
+  }
+  parcelHits.sort((a, b) => b.score - a.score || a.label.localeCompare(b.label));
 
   // 1. Exact or prefix plot number matches first
   for (const p of plots) {
@@ -210,11 +231,11 @@ export function searchAll(query, plots, zones, streets = []) {
     const devName = String(p.developmentName || '').toLowerCase();
     const priceStr = formatPlotPrice(p);
     if (pn === qClean) {
-      results.push({ type: 'plot', score: 100, item: p, label: `Plot ${p.plotNumber} · ${p.houseType}`, sub: `${p.developer} · ${priceStr}` });
+      otherHits.push({ type: 'plot', score: 100, item: p, label: `Plot ${p.plotNumber} · ${p.houseType}`, sub: `${p.developer} · ${priceStr}` });
     } else if (pn.startsWith(qClean) && /^\d+$/.test(qClean)) {
-      results.push({ type: 'plot', score: 75, item: p, label: `Plot ${p.plotNumber} · ${p.houseType}`, sub: `${p.developer} · ${priceStr}` });
-    } else if (ht.includes(q) || id.includes(q) || dev.includes(q) || devName.includes(q)) {
-      results.push({ type: 'plot', score: p.isHero ? 90 : 55, item: p, label: `Plot ${p.plotNumber} · ${p.houseType}`, sub: `${p.developer} · ${priceStr}` });
+      otherHits.push({ type: 'plot', score: 75, item: p, label: `Plot ${p.plotNumber} · ${p.houseType}`, sub: `${p.developer} · ${priceStr}` });
+    } else if (ht.includes(q) || id.includes(q) || dev.includes(q) || devName.includes(q) || (q === 'dwh' && dev.includes('david wilson'))) {
+      otherHits.push({ type: 'plot', score: p.isHero ? 90 : 55, item: p, label: `Plot ${p.plotNumber} · ${p.houseType}`, sub: `${p.developer} · ${priceStr}` });
     }
   }
 
@@ -224,7 +245,7 @@ export function searchAll(query, plots, zones, streets = []) {
     if (pr.category === 'local_authority') continue;
     const name = String(pr.name || '').toLowerCase();
     if (name.includes(q)) {
-      results.push({
+      otherHits.push({
         type: 'zone',
         score: name.startsWith(q) ? 80 : 60,
         item: f,
@@ -238,7 +259,7 @@ export function searchAll(query, plots, zones, streets = []) {
   for (const st of streets) {
     const name = String(st.name || '').toLowerCase();
     if (name.includes(q)) {
-      results.push({
+      otherHits.push({
         type: 'street',
         score: name.startsWith(q) ? 68 : 48,
         item: st,
@@ -248,6 +269,7 @@ export function searchAll(query, plots, zones, streets = []) {
     }
   }
 
-  results.sort((a, b) => b.score - a.score || a.label.localeCompare(b.label));
-  return results.slice(0, 12);
+  otherHits.sort((a, b) => b.score - a.score || a.label.localeCompare(b.label));
+  // Keep up to 6 matching parcels guaranteed above up to 12 plot/zone/street hits
+  return [...parcelHits.slice(0, 6), ...otherHits.slice(0, 12)];
 }

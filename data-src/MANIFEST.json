@@ -4,16 +4,16 @@
   "files": [
     {
       "path": "data-src/digitised/dwh_digitised.json",
-      "sha256": "9dc2ae76dc61e3d2bb28d034dc3bccf97b83921955f5681f88dfcc9b12db3769",
-      "bytes": 68500,
+      "sha256": "740b886e7599bc60e7acaa3b839123e3aa3852e4473534276fca5ca6001ceb27",
+      "bytes": 134087,
       "origin": "S2 (740e7403) / digitise_dwh_willow_grove.py",
       "description": "Frozen digitised David Wilson Homes R6-R7 building blocks (43 blocks)",
       "licence": "Derivative of Bedford Borough Council approved planning layout 20/02603/MAR"
     },
     {
       "path": "data-src/digitised/gw_digitised.json",
-      "sha256": "a15daac04c1b3157060100cc71ad0adb6ef1b830c33aec3d17477190be38dead",
-      "bytes": 254102,
+      "sha256": "1cef10e221cd3bfb5ef753a5af47b00df78809d6f28513534bad517ad12d544b",
+      "bytes": 251837,
       "origin": "S2 (740e7403) / digitise_greenway_view.py",
       "description": "Frozen digitised Greenway View buildings, roads & greens (168 units)",
       "licence": "Derivative of Tilia/Hopkins joint brochure PDFs; third-party copyright"
@@ -36,8 +36,8 @@
     },
     {
       "path": "data-src/digitised/other_developers_digitised.json",
-      "sha256": "a36f9a3f256ca34fc1870f49c603665f27eb2e13f708952c818e265f66b3faef",
-      "bytes": 551548,
+      "sha256": "1bf7084855e71f97e6b8913c3b65635a88f85a09e7f26602641156bd9a3d5fbe",
+      "bytes": 551405,
       "origin": "S2 (740e7403) / digitise_other_developers.py",
       "description": "Frozen digitised Abbey SVG, Bellway, Taylor Wimpey Ph 1/2 & Vistry Parcel 3.2 vectors",
       "licence": "Derivative of developer/council site plans; third-party copyright"
@@ -52,8 +52,8 @@
     },
     {
       "path": "data-src/digitised/tf_dwh_locked.json",
-      "sha256": "2d28bba6913f0ef4b4165c7c78a94caf6156d78db3400d1dcc72243217ad7025",
-      "bytes": 2272,
+      "sha256": "ca7043a0aa8a3192f698041ca44023181086f0f3733805b4448bfb4f9eeae4ec",
+      "bytes": 5435,
       "origin": "S2 (740e7403) / digitise_dwh_willow_grove.py",
       "description": "Locked similarity transforms for DWH Willow Grove approved layouts",
       "licence": "Original georeferencing parameters derived from GCPs"

@@ -18867,83 +18867,6 @@
   ],
   "roads": [
     {
-      "id": "rg-north-loop",
-      "pts": [
-        [
-          -530.3,
-          -419.5
-        ],
-        [
-          -491.3,
-          -444.1
-        ],
-        [
-          -446.2,
-          -465.6
-        ],
-        [
-          -403.5,
-          -474.6
-        ],
-        [
-          -358.0,
-          -478.7
-        ],
-        [
-          -341.2,
-          -477.6
-        ]
-      ],
-      "cls": "residential",
-      "source": "developer_site_plan",
-      "status": "in_build",
-      "geometryConfidence": "developer_illustrative",
-      "sitePlanId": "v3-abbey-royal-gardens-svg",
-      "sourceLabel": "Abbey New Homes \u2014 Royal Gardens Ph 1 & 2 Vector SVG (06253-03)",
-      "sourceUrl": "https://www.abbeynewhomes.co.uk/developments/royal-gardens/",
-      "name": "Royal Gardens North Loop"
-    },
-    {
-      "id": "rg-ph2-west",
-      "pts": [
-        [
-          -564.4,
-          -449.2
-        ],
-        [
-          -529.5,
-          -474.4
-        ],
-        [
-          -486.6,
-          -507.5
-        ],
-        [
-          -436.1,
-          -543.3
-        ],
-        [
-          -387.9,
-          -570.4
-        ],
-        [
-          -361.4,
-          -556.4
-        ],
-        [
-          -345.5,
-          -477.8
-        ]
-      ],
-      "cls": "residential",
-      "source": "developer_site_plan",
-      "status": "in_build",
-      "geometryConfidence": "developer_illustrative",
-      "sitePlanId": "v3-abbey-royal-gardens-svg",
-      "sourceLabel": "Abbey New Homes \u2014 Royal Gardens Ph 1 & 2 Vector SVG (06253-03)",
-      "sourceUrl": "https://www.abbeynewhomes.co.uk/developments/royal-gardens/"
-    },
-    {
       "id": "tw2-mahogany-loop",
       "pts": [
         [
@@ -19034,34 +18957,112 @@
       "name": "Sage Road"
     },
     {
-      "id": "v32-sorrel-lane",
+      "id": "rg-north-loop",
       "pts": [
         [
-          -672.2,
-          -151.0
+          -543.5,
+          -420.5
         ],
         [
-          -685.4,
-          -96.4
+          -531.2,
+          -427.2
         ],
         [
-          -697.8,
-          -44.4
+          -493.4,
+          -441.7
         ],
         [
-          -708.3,
-          3.5
+          -466.5,
+          -450.9
         ],
         [
-          -679.2,
-          46.9
+          -455.4,
+          -477.5
+        ],
+        [
+          -425.3,
+          -490.8
+        ],
+        [
+          -379.2,
+          -497.8
+        ],
+        [
+          -349.5,
+          -500.6
         ]
       ],
       "cls": "residential",
       "source": "developer_site_plan",
+      "sitePlanId": "v3-abbey-royal-gardens-svg",
       "status": "in_build",
-      "geometryConfidence": "developer_illustrative",
+      "sourceLabel": "Abbey New Homes \u2014 Royal Gardens Ph 1 & 2 Vector SVG (06253-03)",
+      "sourceUrl": "https://www.abbeynewhomes.co.uk/developments/royal-gardens/",
+      "name": "Royal Gardens North Loop"
+    },
+    {
+      "id": "rg-ph2-west",
+      "pts": [
+        [
+          -468.8,
+          -454.6
+        ],
+        [
+          -438.9,
+          -447.5
+        ],
+        [
+          -400.6,
+          -440.0
+        ],
+        [
+          -364.6,
+          -437.5
+        ],
+        [
+          -338.8,
+          -436.6
+        ]
+      ],
+      "cls": "residential",
+      "source": "developer_site_plan",
+      "sitePlanId": "v3-abbey-royal-gardens-svg",
+      "status": "in_build",
+      "sourceLabel": "Abbey New Homes \u2014 Royal Gardens Ph 1 & 2 Vector SVG (06253-03)",
+      "sourceUrl": "https://www.abbeynewhomes.co.uk/developments/royal-gardens/"
+    },
+    {
+      "id": "v32-sorrel-lane",
+      "pts": [
+        [
+          -655.5,
+          -145.1
+        ],
+        [
+          -664.1,
+          -118.5
+        ],
+        [
+          -671.8,
+          -90.5
+        ],
+        [
+          -678.1,
+          -59.7
+        ],
+        [
+          -683.1,
+          -26.8
+        ],
+        [
+          -686.6,
+          0.6
+        ]
+      ],
+      "cls": "residential",
+      "source": "developer_site_plan",
       "sitePlanId": "v3-vistry-parcel32-archives-2025",
+      "status": "planned",
       "sourceLabel": "Vistry / McBains \u2014 Parcel 3.2 Official Site Layout (BorBPC65/4/20)",
       "sourceUrl": "https://bedsarchivescat.bedford.gov.uk/Details/archive/110813735",
       "name": "Sorrel Lane"
@@ -19070,23 +19071,30 @@
       "id": "v32-oregano-way",
       "pts": [
         [
-          -684.8,
-          -118.4
+          -658.2,
+          -132.1
         ],
         [
-          -622.6,
-          -127.0
+          -625.3,
+          -129.1
         ],
         [
-          -546.5,
-          -118.0
+          -588.3,
+          -123.3
+        ],
+        [
+          -552.7,
+          -115.4
+        ],
+        [
+          -529.5,
+          -108.6
         ]
       ],
       "cls": "residential",
       "source": "developer_site_plan",
-      "status": "in_build",
-      "geometryConfidence": "developer_illustrative",
       "sitePlanId": "v3-vistry-parcel32-archives-2025",
+      "status": "planned",
       "sourceLabel": "Vistry / McBains \u2014 Parcel 3.2 Official Site Layout (BorBPC65/4/20)",
       "sourceUrl": "https://bedsarchivescat.bedford.gov.uk/Details/archive/110813735",
       "name": "Oregano Way"
@@ -19095,27 +19103,30 @@
       "id": "v32-lovage-drive",
       "pts": [
         [
-          -624.0,
-          -125.6
+          -625.3,
+          -129.1
         ],
         [
-          -640.7,
-          -70.4
+          -632.9,
+          -101.1
         ],
         [
-          -660.1,
-          -12.4
+          -640.6,
+          -71.7
         ],
         [
-          -670.4,
-          25.8
+          -646.9,
+          -42.3
+        ],
+        [
+          -652.4,
+          -19.1
         ]
       ],
       "cls": "residential",
       "source": "developer_site_plan",
-      "status": "in_build",
-      "geometryConfidence": "developer_illustrative",
       "sitePlanId": "v3-vistry-parcel32-archives-2025",
+      "status": "planned",
       "sourceLabel": "Vistry / McBains \u2014 Parcel 3.2 Official Site Layout (BorBPC65/4/20)",
       "sourceUrl": "https://bedsarchivescat.bedford.gov.uk/Details/archive/110813735",
       "name": "Lovage Drive"
@@ -19124,23 +19135,26 @@
       "id": "v32-parsley-lane",
       "pts": [
         [
-          -573.3,
-          -120.1
+          -588.3,
+          -123.3
         ],
         [
-          -592.0,
-          -64.2
+          -595.9,
+          -96.0
         ],
         [
-          -610.3,
-          -9.7
+          -603.6,
+          -68.7
+        ],
+        [
+          -611.2,
+          -41.3
         ]
       ],
       "cls": "residential",
       "source": "developer_site_plan",
-      "status": "in_build",
-      "geometryConfidence": "developer_illustrative",
       "sitePlanId": "v3-vistry-parcel32-archives-2025",
+      "status": "planned",
       "sourceLabel": "Vistry / McBains \u2014 Parcel 3.2 Official Site Layout (BorBPC65/4/20)",
       "sourceUrl": "https://bedsarchivescat.bedford.gov.uk/Details/archive/110813735",
       "name": "Parsley Lane"
@@ -19149,19 +19163,22 @@
       "id": "v32-chicory-way",
       "pts": [
         [
-          -646.2,
-          -43.0
+          -636.8,
+          -86.1
         ],
         [
-          -601.8,
-          -33.5
+          -599.7,
+          -82.3
+        ],
+        [
+          -569.0,
+          -76.0
         ]
       ],
       "cls": "residential",
       "source": "developer_site_plan",
-      "status": "in_build",
-      "geometryConfidence": "developer_illustrative",
       "sitePlanId": "v3-vistry-parcel32-archives-2025",
+      "status": "planned",
       "sourceLabel": "Vistry / McBains \u2014 Parcel 3.2 Official Site Layout (BorBPC65/4/20)",
       "sourceUrl": "https://bedsarchivescat.bedford.gov.uk/Details/archive/110813735",
       "name": "Chicory Way"
@@ -19170,19 +19187,22 @@
       "id": "v32-thyme-walk",
       "pts": [
         [
-          -585.3,
-          -80.5
+          -552.7,
+          -115.4
         ],
         [
-          -541.6,
-          -70.4
+          -560.4,
+          -88.8
+        ],
+        [
+          -569.3,
+          -65.0
         ]
       ],
       "cls": "residential",
       "source": "developer_site_plan",
-      "status": "in_build",
-      "geometryConfidence": "developer_illustrative",
       "sitePlanId": "v3-vistry-parcel32-archives-2025",
+      "status": "planned",
       "sourceLabel": "Vistry / McBains \u2014 Parcel 3.2 Official Site Layout (BorBPC65/4/20)",
       "sourceUrl": "https://bedsarchivescat.bedford.gov.uk/Details/archive/110813735",
       "name": "Thyme Walk"
@@ -19191,19 +19211,18 @@
       "id": "v32-basil-way",
       "pts": [
         [
-          -705.3,
-          3.5
+          -603.6,
+          -68.7
         ],
         [
-          -667.7,
-          14.2
+          -569.3,
+          -65.0
         ]
       ],
       "cls": "residential",
       "source": "developer_site_plan",
-      "status": "in_build",
-      "geometryConfidence": "developer_illustrative",
       "sitePlanId": "v3-vistry-parcel32-archives-2025",
+      "status": "planned",
       "sourceLabel": "Vistry / McBains \u2014 Parcel 3.2 Official Site Layout (BorBPC65/4/20)",
       "sourceUrl": "https://bedsarchivescat.bedford.gov.uk/Details/archive/110813735",
       "name": "Basil Way"
@@ -19212,23 +19231,22 @@
       "id": "v32-elderflower-walk",
       "pts": [
         [
-          -610.3,
-          -9.7
+          -678.1,
+          -59.7
         ],
         [
-          -574.3,
-          -6.6
+          -643.8,
+          -54.6
         ],
         [
-          -535.0,
-          -8.3
+          -611.2,
+          -41.3
         ]
       ],
       "cls": "residential",
       "source": "developer_site_plan",
-      "status": "in_build",
-      "geometryConfidence": "developer_illustrative",
       "sitePlanId": "v3-vistry-parcel32-archives-2025",
+      "status": "planned",
       "sourceLabel": "Vistry / McBains \u2014 Parcel 3.2 Official Site Layout (BorBPC65/4/20)",
       "sourceUrl": "https://bedsarchivescat.bedford.gov.uk/Details/archive/110813735",
       "name": "Elderflower Walk"
@@ -19237,31 +19255,34 @@
       "id": "v32-brookside-road",
       "pts": [
         [
-          -490.3,
-          -118.9
+          -512.5,
+          -152.2
         ],
         [
-          -506.0,
-          -76.0
+          -519.5,
+          -122.8
         ],
         [
-          -524.9,
-          -45.5
+          -529.5,
+          -108.6
         ],
         [
-          -533.4,
-          -5.0
+          -537.1,
+          -82.7
         ],
         [
-          -538.9,
-          9.5
+          -544.8,
+          -53.3
+        ],
+        [
+          -551.2,
+          -20.4
         ]
       ],
       "cls": "tertiary",
       "source": "developer_site_plan",
-      "status": "in_build",
-      "geometryConfidence": "developer_illustrative",
       "sitePlanId": "v3-vistry-parcel32-archives-2025",
+      "status": "planned",
       "sourceLabel": "Vistry / McBains \u2014 Parcel 3.2 Official Site Layout (BorBPC65/4/20)",
       "sourceUrl": "https://bedsarchivescat.bedford.gov.uk/Details/archive/110813735",
       "name": "Brookside Road"

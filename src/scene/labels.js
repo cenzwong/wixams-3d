@@ -23,8 +23,20 @@ export function createLabelsOverlay(container, { onSelect } = {}) {
   const items = [];
   const tmp = new THREE.Vector3();
   let visible = true;
+  let selectedItem = null;
 
-  function addLabel({ id, text, sub, x, y = 16, z, kind = 'town', minDist = 0, maxDist = 9999, payload }) {
+  const KIND_PRIORITY = {
+    selected: 100,
+    hero: 90,
+    developer: 60,
+    village: 45,
+    proposed: 45,
+    park: 35,
+    street: 20,
+    town: 15,
+  };
+
+  function addLabel({ id, text, sub, x, y = 16, z, kind = 'town', minDist = 0, maxDist = 9999, priority = null, payload }) {
     const el = document.createElement('button');
     el.type = 'button';
     el.className = `map-label map-label--${kind}`;
@@ -36,7 +48,18 @@ export function createLabelsOverlay(container, { onSelect } = {}) {
       });
     }
     layer.appendChild(el);
-    items.push({ el, pos: new THREE.Vector3(x, y, z), minDist, maxDist });
+    const it = {
+      id,
+      el,
+      pos: new THREE.Vector3(x, y, z),
+      minDist,
+      maxDist,
+      priority: priority ?? KIND_PRIORITY[kind] ?? 10,
+      w: 0,
+      h: 0,
+    };
+    items.push(it);
+    return it;
   }
 
   function populate({ zones, plots, context, parcels = [] }) {
@@ -80,6 +103,7 @@ export function createLabelsOverlay(container, { onSelect } = {}) {
       ['parcel-barratt-31', (pr) => ['Barratt 3.1', (pr.priceRangeLabel || '').replace(/\s+/g, '') || 'Willow Grove']],
       ['parcel-barratt-r8r9', (pr) => ['Barratt R8–R9', (pr.priceRangeLabel || '').replace(/\s+/g, '') || 'Willow Grove']],
       ['parcel-dwh-willow-grove', () => ['DWH R6–R7', '£426k–£835k']],
+      ['parcel-dwh-r1a', () => ['DWH R1a', 'Approved · £426k–£835k']],
       ['parcel-greenway-view', () => ['Tilia & Hopkins', '£420k+']],
       ['parcel-vistry-32', () => ['Vistry / Amplius', '133 homes']],
       ['parcel-royal-gardens', () => ['Abbey', '£239k–£635k']],
@@ -181,6 +205,29 @@ export function createLabelsOverlay(container, { onSelect } = {}) {
     }
   }
 
+  function setSelectedPlot(plot) {
+    if (selectedItem) {
+      selectedItem.el.remove();
+      const idx = items.indexOf(selectedItem);
+      if (idx >= 0) items.splice(idx, 1);
+      selectedItem = null;
+    }
+    if (!plot || plot.id === 'V2-BARRATT-476') return;
+    selectedItem = addLabel({
+      id: `selected-${plot.id}`,
+      text: `Plot ${plot.plotNumber} · ${plot.houseType || ''}`.trim(),
+      sub: `${plot.developer || ''}`,
+      x: plot.x,
+      y: 16,
+      z: plot.z,
+      kind: 'hero',
+      priority: 100,
+      minDist: 0,
+      maxDist: 1600,
+      payload: { type: 'plot', plot },
+    });
+  }
+
   function update(camera, controls, effectiveDist = null) {
     if (!visible) {
       layer.style.display = 'none';
@@ -191,6 +238,7 @@ export function createLabelsOverlay(container, { onSelect } = {}) {
     const h = container.clientHeight || window.innerHeight;
     const camDist = effectiveDist != null ? effectiveDist : camera.position.distanceTo(controls.target);
 
+    const candidates = [];
     for (const it of items) {
       if (camDist < it.minDist || camDist > it.maxDist) {
         it.el.style.display = 'none';
@@ -203,7 +251,42 @@ export function createLabelsOverlay(container, { onSelect } = {}) {
       }
       const px = (tmp.x * 0.5 + 0.5) * w;
       const py = (-tmp.y * 0.5 + 0.5) * h;
+      candidates.push({ it, px, py });
+    }
+
+    // Priority sort: selected plot (100) > hero 476 (90) > developer parcel (60) > village (45) > park (35) > street (20)
+    candidates.sort((a, b) => b.it.priority - a.it.priority);
+
+    const pad = 6;
+    const placed = [];
+    for (const c of candidates) {
+      const { it, px, py } = c;
+      if (!it.w || !it.h) {
+        it.el.style.display = '';
+        it.el.style.visibility = 'hidden';
+        it.w = Math.max(40, it.el.offsetWidth || 96);
+        it.h = Math.max(18, it.el.offsetHeight || 28);
+        it.el.style.visibility = '';
+      }
+      const x0 = px - it.w * 0.5 - pad;
+      const x1 = px + it.w * 0.5 + pad;
+      const y0 = py - it.h - pad;
+      const y1 = py + pad;
+
+      let collides = false;
+      for (const box of placed) {
+        if (x0 < box[1] && x1 > box[0] && y0 < box[3] && y1 > box[2]) {
+          collides = true;
+          break;
+        }
+      }
+      if (collides && it.priority < 90) {
+        it.el.style.display = 'none';
+        continue;
+      }
+      placed.push([x0, x1, y0, y1]);
       it.el.style.display = '';
+      it.el.style.zIndex = String(it.priority);
       it.el.style.transform = `translate3d(${px.toFixed(1)}px, ${py.toFixed(1)}px, 0) translate(-50%, -100%)`;
     }
   }
@@ -211,6 +294,7 @@ export function createLabelsOverlay(container, { onSelect } = {}) {
   return {
     populate,
     update,
+    setSelectedPlot,
     setVisible(v) {
       visible = Boolean(v);
       layer.style.display = visible ? '' : 'none';

@@ -127,7 +127,7 @@ def build_inventory() -> dict:
             "drawingDate": "2021-08-09",
             "format": "PDF + JPG (committed)",
             "url": "https://edrms.bedford.gov.uk/OpenDocument.aspx?id=E9brRnmhH7xnXvwU3rHhuQ%3d%3d&name=20+02603+MAR+V011B.pdf",
-            "coverageStatus": "catalogued_not_georeferenced",
+            "coverageStatus": "georeferenced_overlay",
             "geometryConfidence": "verified_approved",
             "planningStatus": "reserved_matters_approved",
             "plotDigitisationStatus": "osm_corroborated_partial",
@@ -136,11 +136,11 @@ def build_inventory() -> dict:
                 "imageSize": [2048, 1449],
                 "licensing": "official_planning_public_record",
             },
-            "alignment": {
-                "method": "Saved in repo (public/site-plans/david_wilson_barratt_r8_r9_approved.jpg); R8/R9 sales raster is georeferenced separately",
-                "rmseM": None,
-                "warning": "2021 formal drawing superseded in minor respects by Jan 2024 S73 approval 23/01616/M73.",
-            },
+            "alignment": overlay_align(
+                "dwh_barratt_r8_r9_approved", 2048, 1449,
+                "2D similarity fit to 6 distributed OSM R8–R9 building footprints + 4 held-out checks (93.2% CAD edge match)",
+                "2021 formal drawing superseded in minor respects by Jan 2024 S73 approval 23/01616/M73.",
+            ),
             "notes": "Authoritative 2021 formal site layout drawing for Willow Grove R8–R9 from Bedford Borough Council EDRMS.",
         },
         {
@@ -201,10 +201,13 @@ def build_inventory() -> dict:
             "alignment": {
                 "method": tf_1b["method"],
                 "rmseM": tf_1b["rmseM"],
+                "independentCheckRmseM": tf_1b.get("independentCheckRmseM"),
                 "rotationDeg": tf_1b["rotationDeg"],
                 "scale": tf_1b["scale"],
-                "gcpCount": 7,
+                "gcpCount": tf_1b.get("gcpCount", 5),
+                "checkCount": tf_1b.get("checkCount", 4),
                 "cornersXZ": corners_from_transform(tf_1b, w1b, h1b),
+                **_attach_check_details_dict(tf_1b),
                 "warning": "Approved reserved-matters revision not yet verified on council portal; treat house orientations/gardens as developer-illustrative.",
             },
             "notes": "Contains Plot 476 (Barratt Norbury) at Alder Street / Hazel Road corner. 61 plot pins aligned; 5 OSM construction footprints matched.",
@@ -280,10 +283,10 @@ def build_inventory() -> dict:
             },
             "alignment": overlay_align(
                 "dwh_willow_grove_r6_r7", 2048, 1449,
-                "2D similarity fit to RB_PRIM roundabout + R8/R9 OSM plots K123/K125/K126 + 3 held-out checks (K127/K128/K130)",
-                "Approved council planning layout georeferenced cleanly (fit 1.96 m, check 3.71 m). Live retail sales status on dwh.co.uk remains Incapsula-gated (sales status unknown).",
+                "2D similarity fit to 6 distributed OSM landmarks + 4 held-out checks (McBains 1:500 CAD lock)",
+                "Approved council planning layout georeferenced cleanly (fit 0.34 m, check 0.66 m). Internal block IDs (R67-*) are NOT retail sales plot numbers (dwh.co.uk dev001897 requires drawing crosswalk).",
             ),
-            "notes": "Official Bedford Borough Council approved David Wilson Homes Parcels R6–R7 layout (DWH logo on schedule). 43 building blocks extracted over previously empty OSM area.",
+            "notes": "Official Bedford Borough Council approved David Wilson Homes Parcels R6–R7 layout (DWH logo on schedule). 66 non-overlapping building blocks extracted cleanly over previously empty OSM area.",
         },
         {
             "id": "v2-dwh-barratt-willow-grove-2024",
@@ -334,21 +337,21 @@ def build_inventory() -> dict:
             "drawingDate": "2021-08-09",
             "format": "PDF + JPG (committed)",
             "url": "https://edrms.bedford.gov.uk/OpenDocument.aspx?id=gUlHU29cw%2ftXzC1afrMi6w%3d%3d&name=20+02603+MAR+V009B.pdf",
-            "coverageStatus": "catalogued_not_georeferenced",
+            "coverageStatus": "georeferenced_overlay",
             "geometryConfidence": "verified_approved",
             "planningStatus": "reserved_matters_approved",
-            "plotDigitisationStatus": "osm_corroborated_partial",
+            "plotDigitisationStatus": "partial_footprints",
             "overlayAsset": {
                 "localPath": "./site-plans/david_wilson_willow_grove_r1a.jpg",
                 "imageSize": [2048, 1449],
                 "licensing": "official_planning_public_record",
             },
-            "alignment": {
-                "method": "Saved in repo (public/site-plans/david_wilson_willow_grove_r1a.jpg); R1a homes render largely from OpenStreetMap",
-                "rmseM": None,
-                "warning": "Parcel R1a is largely built/under construction in OSM; 2024 S73 overall overlay covers the full boundary.",
-            },
-            "notes": "Official Bedford Borough Council approved David Wilson Homes Parcel R1a layout (DWH logo on schedule).",
+            "alignment": overlay_align(
+                "dwh_willow_grove_r1a", 2048, 1449,
+                "2D similarity fit to 6 distributed OSM R1a buildings + 4 held-out checks (88.2% CAD edge match)",
+                "Approved council planning layout georeferenced cleanly (fit 0.20 m, check 0.29 m). Built/under-construction R1a homes use OSM footprints; 18 unbuilt approved blocks added from CAD.",
+            ),
+            "notes": "Official Bedford Borough Council approved David Wilson Homes Parcel R1a layout (DWH logo on schedule). 18 unbuilt western-bend/infill blocks extracted.",
         },
         {
             "id": "v2-lq-willow-grove-2019",
@@ -980,10 +983,12 @@ def build_inventory() -> dict:
         "v3-taylor-wimpey-ph2": ("complete_footprints", 90),
         "v3-vistry-parcel32-archives-2025": ("partial_footprints", 133),
         "v4-bellway-brook-meadows-2026": ("partial_footprints", 111),
+        "v2-barratt-r8r9-2021-planning": ("partial_footprints", 142),
         "v2-barratt-r8r9-2025-sales": ("complete_footprints", 142),
         "v2-barratt-31-1b-sales": ("partial_footprints", 61),
         "v2-barratt-31-2b-sales": ("partial_footprints", 138),
         "v2-dwh-willow-grove": ("partial_footprints", 177),
+        "v2-dwh-willow-grove-r1a": ("partial_footprints", 177),
         "v2-dwh-barratt-willow-grove-2024": ("roads_and_parcel_only", 495),
         "tc-urban-civic-26-00991-rem": ("conceptual_massing", 6),
         "sq-network-rail-2030": ("parcel_outline_only", None),
@@ -995,8 +1000,27 @@ def build_inventory() -> dict:
         if sid:
             wg_counts[sid] = wg_counts.get(sid, 0) + 1
 
+    # Normalized content crop bounds [u0, v0, u1, v1] trimming white margins, legends & CAD title blocks
+    CROP_UV_MAP = {
+        "v2-barratt-31-1b-sales": [0.01, 0.01, 0.99, 0.99],
+        "v2-barratt-31-2b-sales": [0.01, 0.02, 0.99, 0.98],
+        "v2-barratt-r8r9-2025-sales": [0.02, 0.02, 0.98, 0.98],
+        "v2-barratt-r8r9-2021-planning": [0.08, 0.16, 0.88, 0.94],
+        "v2-dwh-willow-grove": [0.05, 0.05, 0.83, 0.86],
+        "v2-dwh-willow-grove-r1a": [0.06, 0.03, 0.84, 0.87],
+        "v2-dwh-barratt-willow-grove-2024": [0.07, 0.05, 0.88, 0.94],
+        "v3-tilia-hopkins-greenway-view-2025": [0.01, 0.02, 0.98, 0.98],
+        "v3-abbey-royal-gardens-svg": [0.08, 0.01, 0.99, 0.99],
+        "v3-vistry-parcel32-archives-2025": [0.16, 0.04, 0.84, 0.84],
+        "v4-bellway-brook-meadows-2026": [0.01, 0.04, 0.78, 0.98],
+        "v3-taylor-wimpey-ph1": [0.02, 0.02, 0.98, 0.98],
+        "v3-taylor-wimpey-ph2": [0.02, 0.02, 0.98, 0.98],
+    }
+
     for p in plans:
         pid = p["id"]
+        if pid in CROP_UV_MAP and p.get("overlayAsset"):
+            p["overlayAsset"]["cropUV"] = CROP_UV_MAP[pid]
         # Mark saved non-georeferenced historical masterplan sheets cleanly
         if pid == "town-wixams-masterplan-2016":
             p["planCoverage"] = "superseded"

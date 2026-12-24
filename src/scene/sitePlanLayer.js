@@ -40,27 +40,60 @@ export function buildSitePlanLayer(inventory, { maxAnisotropy = 4 } = {}) {
   let showFrames = true;
   let multiMode = false;
   let lastShownId = null;
+  let swipeFrac = 1.0;
 
   function emitChange() {
     const snap = getPlanStates();
     for (const cb of listeners) cb(snap);
   }
 
-  function makeCornerQuadGeo(cornersXZ, y) {
-    // cornersXZ order: [TL, TR, BR, BL]
+  function bilerpCorner(corners, u, v) {
+    // corners: [TL, TR, BR, BL], u in [0,1] left->right, v in [0,1] top->bottom
+    const [tl, tr, br, bl] = corners;
+    const tx = tl[0] + (tr[0] - tl[0]) * u;
+    const tz = tl[1] + (tr[1] - tl[1]) * u;
+    const bx = bl[0] + (br[0] - bl[0]) * u;
+    const bz = bl[1] + (br[1] - bl[1]) * u;
+    return [tx + (bx - tx) * v, tz + (bz - tz) * v];
+  }
+
+  function croppedCornersFromPlan(plan) {
+    const corners = plan.alignment?.cornersXZ;
+    const crop = plan.overlayAsset?.cropUV;
+    if (!Array.isArray(crop) || crop.length !== 4) return { corners, uv: [0, 0, 1, 1] };
+    const [u0, v0, u1, v1] = crop;
+    return {
+      corners: [
+        bilerpCorner(corners, u0, v0),
+        bilerpCorner(corners, u1, v0),
+        bilerpCorner(corners, u1, v1),
+        bilerpCorner(corners, u0, v1),
+      ],
+      uv: [u0, v0, u1, v1],
+    };
+  }
+
+  function makeCornerQuadGeo(cornersXZ, y, cropUv = [0, 0, 1, 1], swipe = 1.0) {
+    const s = Math.max(0.0, Math.min(1.0, swipe));
     const [tl, tr, br, bl] = cornersXZ;
+    const [u0, v0, u1, v1] = cropUv;
+    const rTR = [tl[0] + (tr[0] - tl[0]) * s, tl[1] + (tr[1] - tl[1]) * s];
+    const rBR = [bl[0] + (br[0] - bl[0]) * s, bl[1] + (br[1] - bl[1]) * s];
+    const su1 = u0 + (u1 - u0) * s;
     const positions = new Float32Array([
       tl[0], y, tl[1],
-      tr[0], y, tr[1],
-      br[0], y, br[1],
+      rTR[0], y, rTR[1],
+      rBR[0], y, rBR[1],
       bl[0], y, bl[1],
     ]);
-    // Image top (V=1) maps to TL/TR; bottom (V=0) maps to BL/BR
+    // Image top (V=1-v0) maps to TL/TR; bottom (V=1-v1) maps to BL/BR
+    const tvTop = 1 - v0;
+    const tvBot = 1 - v1;
     const uvs = new Float32Array([
-      0, 1,
-      1, 1,
-      1, 0,
-      0, 0,
+      u0, tvTop,
+      su1, tvTop,
+      su1, tvBot,
+      u0, tvBot,
     ]);
     const indices = [0, 3, 2, 0, 2, 1];
     const geo = new THREE.BufferGeometry();
@@ -90,11 +123,12 @@ export function buildSitePlanLayer(inventory, { maxAnisotropy = 4 } = {}) {
   });
 
   orderedPlans.forEach((plan, idx) => {
-    const corners = plan.alignment?.cornersXZ;
-    if (!Array.isArray(corners) || corners.length !== 4) return;
+    const rawCorners = plan.alignment?.cornersXZ;
+    if (!Array.isArray(rawCorners) || rawCorners.length !== 4) return;
+    const { corners, uv: cropUv } = croppedCornersFromPlan(plan);
 
     const hasLocalAsset = Boolean(plan.overlayAsset?.localPath);
-    const quadGeo = makeCornerQuadGeo(corners, LAYER_Y.sitePlan);
+    const quadGeo = makeCornerQuadGeo(corners, LAYER_Y.sitePlan, cropUv, swipeFrac);
     const mat = new THREE.MeshBasicMaterial({
       color: hasLocalAsset ? 0xd9e0d7 : 0xc4832b,
       transparent: true,
@@ -146,6 +180,8 @@ export function buildSitePlanLayer(inventory, { maxAnisotropy = 4 } = {}) {
       mesh,
       frame,
       corners,
+      rawCorners,
+      cropUv,
       center,
       spanM,
       visible: defaultVisible,
@@ -370,6 +406,16 @@ export function buildSitePlanLayer(inventory, { maxAnisotropy = 4 } = {}) {
     return () => listeners.delete(cb);
   }
 
+  function setSwipeFraction(val) {
+    swipeFrac = Math.max(0.02, Math.min(1.0, Number(val)));
+    for (const entry of entries.values()) {
+      const nextGeo = makeCornerQuadGeo(entry.corners, LAYER_Y.sitePlan, entry.cropUv, swipeFrac);
+      entry.mesh.geometry.dispose();
+      entry.mesh.geometry = nextGeo;
+    }
+    emitChange();
+  }
+
   return {
     group,
     entries,
@@ -380,6 +426,7 @@ export function buildSitePlanLayer(inventory, { maxAnisotropy = 4 } = {}) {
     showNearest,
     setPlanOpacity,
     setShowFrames,
+    setSwipeFraction,
     loadLocalFileForPlan,
     getPlanStates,
     focusPlanBounds,

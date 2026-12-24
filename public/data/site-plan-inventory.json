@@ -11,26 +11,26 @@
     ],
     "summary": {
       "totalPlans": 25,
-      "georeferencedOverlays": 12,
+      "georeferencedOverlays": 14,
       "georeferencedPartial": 1,
-      "cataloguedNotGeoreferenced": 8,
+      "cataloguedNotGeoreferenced": 6,
       "missingPlans": 2,
       "supersededPlans": 2,
       "recordedConflicts": 4,
       "planCoverage": {
-        "savedGeoreferenced": 12,
-        "savedNotGeoreferenced": 5,
+        "savedGeoreferenced": 14,
+        "savedNotGeoreferenced": 3,
         "cataloguedUrlOnly": 4,
         "missingPlan": 2,
         "superseded": 2
       },
       "modelCoverage": {
         "completeFootprints": 6,
-        "partialFootprints": 6,
+        "partialFootprints": 8,
         "roadsAndParcelOnly": 2,
         "parcelOutlineOnly": 1,
         "conceptualMassing": 1,
-        "none": 9
+        "none": 7
       },
       "totalSupersededOsmBuildings": 0
     }
@@ -55,7 +55,7 @@
         "v2-barratt-31-2b-sales"
       ],
       "severity": "medium",
-      "summary": "Previously flagged 2-point stitch (27.18 m check error) was re-aligned onto the validated 10-GCP transform (fit RMSE 2.5 m; 8-plot 1B ghost-house check RMSE 1.3 m). Plot 467 NW anchor still merits final verification against official council drawings.",
+      "summary": "Previously flagged 2-point stitch (27.18 m check error) was re-aligned onto the validated 10-GCP transform (fit RMSE 0.35 m; 8-plot 1B ghost-house check RMSE 0.24 m). Plot 467 NW anchor still merits final verification against official council drawings.",
       "resolutionStatus": "improved_pending_survey"
     },
     {
@@ -96,7 +96,7 @@
       "drawingDate": "2021-08-09",
       "format": "PDF + JPG (committed)",
       "url": "https://edrms.bedford.gov.uk/OpenDocument.aspx?id=E9brRnmhH7xnXvwU3rHhuQ%3d%3d&name=20+02603+MAR+V011B.pdf",
-      "coverageStatus": "catalogued_not_georeferenced",
+      "coverageStatus": "georeferenced_overlay",
       "geometryConfidence": "verified_approved",
       "planningStatus": "reserved_matters_approved",
       "plotDigitisationStatus": "osm_corroborated_partial",
@@ -106,16 +106,97 @@
           2048,
           1449
         ],
-        "licensing": "official_planning_public_record"
+        "licensing": "official_planning_public_record",
+        "cropUV": [
+          0.08,
+          0.16,
+          0.88,
+          0.94
+        ]
       },
       "alignment": {
-        "method": "Saved in repo (public/site-plans/david_wilson_barratt_r8_r9_approved.jpg); R8/R9 sales raster is georeferenced separately",
-        "rmseM": null,
-        "warning": "2021 formal drawing superseded in minor respects by Jan 2024 S73 approval 23/01616/M73."
+        "method": "2D similarity fit to 6 distributed OSM R8\u2013R9 building footprints + 4 held-out checks (93.2% CAD edge match)",
+        "rmseM": 0.27,
+        "independentCheckRmseM": 0.5,
+        "rotationDeg": 90.89,
+        "scale": 0.290468,
+        "gcpCount": 6,
+        "checkCount": 4,
+        "cornersXZ": [
+          [
+            234.08,
+            -540.96
+          ],
+          [
+            224.85,
+            53.85
+          ],
+          [
+            -195.99,
+            47.32
+          ],
+          [
+            -186.75,
+            -547.49
+          ]
+        ],
+        "checkDetails": [
+          {
+            "label": "OSM_1501341003",
+            "errM": 0.08,
+            "pred": [
+              -91.5,
+              -259.9
+            ],
+            "obs": [
+              -91.5,
+              -259.9
+            ]
+          },
+          {
+            "label": "OSM_1592335392",
+            "errM": 0.16,
+            "pred": [
+              -44.7,
+              -336.3
+            ],
+            "obs": [
+              -44.5,
+              -336.4
+            ]
+          },
+          {
+            "label": "OSM_1501405682",
+            "errM": 0.96,
+            "pred": [
+              -17.8,
+              -155.4
+            ],
+            "obs": [
+              -18.0,
+              -154.5
+            ]
+          },
+          {
+            "label": "OSM_1501341011",
+            "errM": 0.26,
+            "pred": [
+              16.2,
+              -283.6
+            ],
+            "obs": [
+              16.3,
+              -283.5
+            ]
+          }
+        ],
+        "checkMedianM": 0.21,
+        "warning": "2021 formal drawing superseded in minor respects by Jan 2024 S73 approval 23/01616/M73.",
+        "uncertaintyNote": null
       },
       "notes": "Authoritative 2021 formal site layout drawing for Willow Grove R8\u2013R9 from Bedford Borough Council EDRMS.",
-      "planCoverage": "saved_not_georeferenced",
-      "modelCoverage": "none",
+      "planCoverage": "saved_georeferenced",
+      "modelCoverage": "partial_footprints",
       "unitCounts": null
     },
     {
@@ -143,7 +224,13 @@
           2048,
           1015
         ],
-        "licensing": "third_party_repo_reference"
+        "licensing": "third_party_repo_reference",
+        "cropUV": [
+          0.02,
+          0.02,
+          0.98,
+          0.98
+        ]
       },
       "alignment": {
         "method": "2D similarity fit to 6 OSM-matched R8/R9 plot centroids + 3 held-out check points",
@@ -248,34 +335,93 @@
           2520,
           1584
         ],
-        "licensing": "third_party_local_only"
+        "licensing": "third_party_local_only",
+        "cropUV": [
+          0.01,
+          0.01,
+          0.99,
+          0.99
+        ]
       },
       "alignment": {
-        "method": "2D similarity fit to 6 OSM construction building centroids (289, 293, 297, 299, 303, 305) + OSM Rowan Road SW junction",
-        "rmseM": 2.78,
-        "rotationDeg": -6.99,
-        "scale": 0.149721,
-        "gcpCount": 7,
+        "method": "2D similarity fit to 4 OSM construction footprints (303, 306, 309, DWH_G2) + Rowan/Hazel junction (+4 held-out checks)",
+        "rmseM": 0.67,
+        "independentCheckRmseM": 0.99,
+        "rotationDeg": -1.502,
+        "scale": 0.135866,
+        "gcpCount": 5,
+        "checkCount": 4,
         "cornersXZ": [
           [
-            -431.5,
-            182.93
+            -400.69,
+            194.22
           ],
           [
-            -57.01,
-            136.99
+            -58.43,
+            185.24
           ],
           [
-            -28.14,
-            372.38
+            -52.79,
+            400.38
           ],
           [
-            -402.62,
-            418.32
+            -395.05,
+            409.36
           ]
         ],
+        "checkDetails": [
+          {
+            "label": "P304",
+            "errM": 1.17,
+            "pred": [
+              -175.7,
+              240.2
+            ],
+            "obs": [
+              -174.8,
+              240.9
+            ]
+          },
+          {
+            "label": "P305",
+            "errM": 1.48,
+            "pred": [
+              -170.8,
+              236.7
+            ],
+            "obs": [
+              -170.4,
+              238.1
+            ]
+          },
+          {
+            "label": "DWH_G1",
+            "errM": 0.34,
+            "pred": [
+              -104.9,
+              218.7
+            ],
+            "obs": [
+              -104.7,
+              219.0
+            ]
+          },
+          {
+            "label": "RWN_C3",
+            "errM": 0.48,
+            "pred": [
+              -179.7,
+              230.2
+            ],
+            "obs": [
+              -179.3,
+              230.6
+            ]
+          }
+        ],
+        "checkMedianM": 0.82,
         "warning": "Approved reserved-matters revision not yet verified on council portal; treat house orientations/gardens as developer-illustrative.",
-        "uncertaintyNote": "Fit-only alignment (no independent checkpoints) \u2014 treat positions as approximate."
+        "uncertaintyNote": null
       },
       "notes": "Contains Plot 476 (Barratt Norbury) at Alder Street / Hazel Road corner. 61 plot pins aligned; 5 OSM construction footprints matched.",
       "planCoverage": "saved_georeferenced",
@@ -312,62 +458,80 @@
           2520,
           1764
         ],
-        "licensing": "third_party_local_only"
+        "licensing": "third_party_local_only",
+        "cropUV": [
+          0.01,
+          0.02,
+          0.99,
+          0.98
+        ]
       },
       "alignment": {
-        "method": "2D similarity fit to 6 shared Parcel 3.1 (1B) ghost-house & junction GCPs along Hazel Rd / Alder St (+2 held-out check plots)",
-        "rmseM": 2.5,
-        "independentCheckRmseM": 1.3,
-        "rotationDeg": -7.601,
-        "scale": 0.194562,
+        "method": "2D similarity fit to 6 shared Parcel 3.1 (1B) ghost houses (+3 held-out check houses)",
+        "rmseM": 0.35,
+        "independentCheckRmseM": 0.24,
+        "rotationDeg": -1.519,
+        "scale": 0.200808,
         "gcpCount": 6,
         "checkCount": 2,
         "cornersXZ": [
           [
-            -380.19,
-            288.59
+            -388.65,
+            285.99
           ],
           [
-            14.77,
-            235.88
+            22.46,
+            275.09
           ],
           [
-            51.66,
-            512.36
+            30.09,
+            562.87
           ],
           [
-            -343.3,
-            565.06
+            -381.02,
+            573.77
           ]
         ],
         "checkDetails": [
           {
-            "label": "B472",
-            "errM": 1.02,
+            "label": "B472_473",
+            "errM": 0.24,
             "pred": [
-              -172.3,
-              331.5
+              -179.2,
+              351.7
             ],
             "obs": [
-              -171.5,
-              332.2
+              -179.0,
+              351.6
             ]
           },
           {
             "label": "B469",
-            "errM": 1.53,
+            "errM": 0.31,
             "pred": [
-              -203.3,
-              325.8
+              -208.0,
+              341.9
             ],
             "obs": [
-              -202.1,
-              324.8
+              -207.7,
+              341.8
+            ]
+          },
+          {
+            "label": "B466",
+            "errM": 0.11,
+            "pred": [
+              -246.0,
+              323.2
+            ],
+            "obs": [
+              -246.0,
+              323.1
             ]
           }
         ],
-        "checkMedianM": 1.27,
-        "warning": "Re-aligned onto 6 shared Parcel 3.1 (1B) ghost-house & junction GCPs along Hazel Rd / Alder St (fit RMSE 2.5 m; 2 held-out check plots RMSE 1.3 m).",
+        "checkMedianM": 0.24,
+        "warning": "Re-aligned onto 6 shared Parcel 3.1 (1B) ghost-house & junction GCPs along Hazel Rd / Alder St (fit RMSE 0.35 m; 2 held-out check plots RMSE 0.24 m).",
         "uncertaintyNote": null
       },
       "notes": "South of Hazel Road along Alder Street. Requires independent ground-control validation once OSM or official planning drawings cover the southern loop.",
@@ -415,83 +579,101 @@
           2048,
           1449
         ],
-        "licensing": "official_planning_public_record"
+        "licensing": "official_planning_public_record",
+        "cropUV": [
+          0.05,
+          0.05,
+          0.83,
+          0.86
+        ]
       },
       "alignment": {
-        "method": "2D similarity fit to RB_PRIM roundabout + R8/R9 OSM plots K123/K125/K126 + 3 held-out checks (K127/K128/K130)",
-        "rmseM": 1.96,
-        "independentCheckRmseM": 3.71,
-        "rotationDeg": 2.13,
-        "scale": 0.287863,
-        "gcpCount": 4,
-        "checkCount": 3,
+        "method": "2D similarity fit to 6 distributed OSM landmarks + 4 held-out checks (McBains 1:500 CAD lock)",
+        "rmseM": 0.34,
+        "independentCheckRmseM": 0.66,
+        "rotationDeg": 1.69,
+        "scale": 0.290764,
+        "gcpCount": 6,
+        "checkCount": 4,
         "cornersXZ": [
           [
-            -105.65,
-            -184.25
+            -107.16,
+            -186.07
           ],
           [
-            483.48,
-            -162.36
+            488.06,
+            -168.47
           ],
           [
-            468.0,
-            254.46
+            475.61,
+            252.66
           ],
           [
-            -121.14,
-            232.58
+            -119.61,
+            235.07
           ]
         ],
         "checkDetails": [
           {
-            "label": "K128",
-            "errM": 1.05,
+            "label": "OSM_1501405692",
+            "errM": 0.95,
             "pred": [
-              52.3,
-              -141.5
-            ],
-            "obs": [
-              52.7,
-              -140.5
-            ]
-          },
-          {
-            "label": "K130",
-            "errM": 1.43,
-            "pred": [
-              41.1,
-              -147.7
-            ],
-            "obs": [
-              40.6,
-              -146.3
-            ]
-          },
-          {
-            "label": "K127",
-            "errM": 6.18,
-            "pred": [
-              58.9,
-              -139.5
+              64.6,
+              -136.4
             ],
             "obs": [
               63.9,
               -135.8
             ]
+          },
+          {
+            "label": "OSM_1507408009",
+            "errM": 0.45,
+            "pred": [
+              208.8,
+              -107.2
+            ],
+            "obs": [
+              208.5,
+              -107.5
+            ]
+          },
+          {
+            "label": "OSM_1502767998",
+            "errM": 0.1,
+            "pred": [
+              237.9,
+              222.5
+            ],
+            "obs": [
+              238.0,
+              222.4
+            ]
+          },
+          {
+            "label": "OSM_1502768027",
+            "errM": 0.79,
+            "pred": [
+              256.1,
+              179.6
+            ],
+            "obs": [
+              256.2,
+              180.3
+            ]
           }
         ],
-        "checkMedianM": 1.43,
-        "warning": "Approved council planning layout georeferenced cleanly (fit 1.96 m, check 3.71 m). Live retail sales status on dwh.co.uk remains Incapsula-gated (sales status unknown).",
+        "checkMedianM": 0.62,
+        "warning": "Approved council planning layout georeferenced cleanly (fit 0.34 m, check 0.66 m). Internal block IDs (R67-*) are NOT retail sales plot numbers (dwh.co.uk dev001897 requires drawing crosswalk).",
         "uncertaintyNote": null
       },
-      "notes": "Official Bedford Borough Council approved David Wilson Homes Parcels R6\u2013R7 layout (DWH logo on schedule). 43 building blocks extracted over previously empty OSM area.",
+      "notes": "Official Bedford Borough Council approved David Wilson Homes Parcels R6\u2013R7 layout (DWH logo on schedule). 66 non-overlapping building blocks extracted cleanly over previously empty OSM area.",
       "planCoverage": "saved_georeferenced",
       "modelCoverage": "partial_footprints",
       "unitCounts": {
         "plannedUnits": 177,
-        "digitisedUnits": 177,
-        "digitisedBuildings": 43,
+        "digitisedUnits": 70,
+        "digitisedBuildings": 66,
         "supersededOsmBuildings": 0
       }
     },
@@ -526,7 +708,13 @@
           2048,
           1448
         ],
-        "licensing": "official_planning_public_record"
+        "licensing": "official_planning_public_record",
+        "cropUV": [
+          0.07,
+          0.05,
+          0.88,
+          0.94
+        ]
       },
       "alignment": {
         "method": "2D similarity fit to 4 exact OSM landmarks (RB_PRIM, LAKE_S_RB, SCH_U_C, TOWN_PARK) + leave-one-out check",
@@ -592,27 +780,113 @@
       "drawingDate": "2021-08-09",
       "format": "PDF + JPG (committed)",
       "url": "https://edrms.bedford.gov.uk/OpenDocument.aspx?id=gUlHU29cw%2ftXzC1afrMi6w%3d%3d&name=20+02603+MAR+V009B.pdf",
-      "coverageStatus": "catalogued_not_georeferenced",
+      "coverageStatus": "georeferenced_overlay",
       "geometryConfidence": "verified_approved",
       "planningStatus": "reserved_matters_approved",
-      "plotDigitisationStatus": "osm_corroborated_partial",
+      "plotDigitisationStatus": "partial_footprints",
       "overlayAsset": {
         "localPath": "./site-plans/david_wilson_willow_grove_r1a.jpg",
         "imageSize": [
           2048,
           1449
         ],
-        "licensing": "official_planning_public_record"
+        "licensing": "official_planning_public_record",
+        "cropUV": [
+          0.06,
+          0.03,
+          0.84,
+          0.87
+        ]
       },
       "alignment": {
-        "method": "Saved in repo (public/site-plans/david_wilson_willow_grove_r1a.jpg); R1a homes render largely from OpenStreetMap",
-        "rmseM": null,
-        "warning": "Parcel R1a is largely built/under construction in OSM; 2024 S73 overall overlay covers the full boundary."
+        "method": "2D similarity fit to 6 distributed OSM R1a buildings + 4 held-out checks (88.2% CAD edge match)",
+        "rmseM": 0.2,
+        "independentCheckRmseM": 0.29,
+        "rotationDeg": 1.86,
+        "scale": 0.290865,
+        "gcpCount": 6,
+        "checkCount": 4,
+        "cornersXZ": [
+          [
+            51.86,
+            33.32
+          ],
+          [
+            647.23,
+            52.71
+          ],
+          [
+            633.52,
+            473.95
+          ],
+          [
+            38.14,
+            454.56
+          ]
+        ],
+        "checkDetails": [
+          {
+            "label": "OSM_1501977692",
+            "errM": 0.04,
+            "pred": [
+              185.2,
+              200.6
+            ],
+            "obs": [
+              185.2,
+              200.6
+            ]
+          },
+          {
+            "label": "OSM_1501977684",
+            "errM": 0.06,
+            "pred": [
+              222.8,
+              172.3
+            ],
+            "obs": [
+              222.9,
+              172.3
+            ]
+          },
+          {
+            "label": "OSM_1501977669",
+            "errM": 0.47,
+            "pred": [
+              243.0,
+              178.7
+            ],
+            "obs": [
+              243.3,
+              178.4
+            ]
+          },
+          {
+            "label": "OSM_1501977673",
+            "errM": 0.33,
+            "pred": [
+              271.2,
+              150.1
+            ],
+            "obs": [
+              271.3,
+              149.8
+            ]
+          }
+        ],
+        "checkMedianM": 0.2,
+        "warning": "Approved council planning layout georeferenced cleanly (fit 0.20 m, check 0.29 m). Built/under-construction R1a homes use OSM footprints; 18 unbuilt approved blocks added from CAD.",
+        "uncertaintyNote": null
       },
-      "notes": "Official Bedford Borough Council approved David Wilson Homes Parcel R1a layout (DWH logo on schedule).",
-      "planCoverage": "saved_not_georeferenced",
-      "modelCoverage": "none",
-      "unitCounts": null
+      "notes": "Official Bedford Borough Council approved David Wilson Homes Parcel R1a layout (DWH logo on schedule). 18 unbuilt western-bend/infill blocks extracted.",
+      "planCoverage": "saved_georeferenced",
+      "modelCoverage": "partial_footprints",
+      "unitCounts": {
+        "plannedUnits": 177,
+        "digitisedUnits": 19,
+        "digitisedBuildings": 18,
+        "supersededOsmBuildings": 0
+      }
     },
     {
       "id": "v2-lq-willow-grove-2019",
@@ -679,7 +953,13 @@
           1883,
           2048
         ],
-        "licensing": "third_party_repo_reference"
+        "licensing": "third_party_repo_reference",
+        "cropUV": [
+          0.01,
+          0.02,
+          0.98,
+          0.98
+        ]
       },
       "alignment": {
         "method": "2D similarity fit to 6 OSM Road 107 / Four Acre Dr junctions + 3 held-out check points",
@@ -856,7 +1136,13 @@
           1243,
           2048
         ],
-        "licensing": "third_party_repo_reference"
+        "licensing": "third_party_repo_reference",
+        "cropUV": [
+          0.08,
+          0.01,
+          0.99,
+          0.99
+        ]
       },
       "alignment": {
         "method": "2D similarity fit to 6 OSM road junctions + 3 held-out check points",
@@ -931,8 +1217,8 @@
       "modelCoverage": "complete_footprints",
       "unitCounts": {
         "plannedUnits": 203,
-        "digitisedUnits": 198,
-        "digitisedBuildings": 146,
+        "digitisedUnits": 203,
+        "digitisedBuildings": 151,
         "supersededOsmBuildings": 0
       }
     },
@@ -961,7 +1247,13 @@
           1228,
           2048
         ],
-        "licensing": "third_party_repo_reference"
+        "licensing": "third_party_repo_reference",
+        "cropUV": [
+          0.02,
+          0.02,
+          0.98,
+          0.98
+        ]
       },
       "alignment": {
         "method": "2D similarity fit to 5 OSM road junctions + 2 held-out check points",
@@ -1024,8 +1316,8 @@
       "modelCoverage": "partial_footprints",
       "unitCounts": {
         "plannedUnits": 77,
-        "digitisedUnits": 72,
-        "digitisedBuildings": 35,
+        "digitisedUnits": 73,
+        "digitisedBuildings": 36,
         "supersededOsmBuildings": 0
       }
     },
@@ -1060,7 +1352,13 @@
           2048,
           2048
         ],
-        "licensing": "third_party_repo_reference"
+        "licensing": "third_party_repo_reference",
+        "cropUV": [
+          0.02,
+          0.02,
+          0.98,
+          0.98
+        ]
       },
       "alignment": {
         "method": "2D similarity fit to 5 OSM road junctions + 2 held-out check points",
@@ -1171,7 +1469,13 @@
           1874,
           2048
         ],
-        "licensing": "official_archive_repo_reference"
+        "licensing": "official_archive_repo_reference",
+        "cropUV": [
+          0.16,
+          0.04,
+          0.84,
+          0.84
+        ]
       },
       "alignment": {
         "method": "2D similarity fit via Sheet A (45m roundabout, Meadow Rd, Brookside Rd, V4.5 edge) to Sheet B corners + 2 held-out checks",
@@ -1270,7 +1574,13 @@
           1448,
           2048
         ],
-        "licensing": "third_party_repo_reference"
+        "licensing": "third_party_repo_reference",
+        "cropUV": [
+          0.01,
+          0.04,
+          0.78,
+          0.98
+        ]
       },
       "alignment": {
         "method": "2D similarity fit to 5 OSM Meadow Rd / Kendal / Beeston / Middleham junctions + 3 held-out check points",

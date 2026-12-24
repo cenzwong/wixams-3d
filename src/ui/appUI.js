@@ -83,7 +83,7 @@ export function mountAppUI({
     selectedZoneId: null,
     selectedParcelId: null,
     filters: { confidence: 'all', planning: 'all', construction: 'all', sales: 'all', developer: 'all', houseType: 'all', priceTier: 'all', parcel: 'all' },
-    layers: { boundaries: true, proposed: true, parcels: true, plannedHouses: true, authority: false, labels: true, masterplanRoads: true },
+    layers: { boundaries: true, proposed: true, parcels: true, conceptualMassing: true, authority: false, labels: true, masterplanRoads: true },
     sunHour: engine.getSunHour(),
   };
 
@@ -165,9 +165,15 @@ export function mountAppUI({
           <input type="checkbox" id="sp-roads-on-top" />
           Draw 3D model roads over the plan (alignment check)
         </label>
+        <label class="sp-swipe-row">
+          <span>Swipe compare <code id="sp-swipe-val">100%</code></span>
+          <input type="range" id="sp-swipe" min="0.05" max="1" step="0.01" value="1" />
+        </label>
       </div>
       <div class="sp-list" id="sp-list"></div>
     </div>
+
+    <div id="filter-conflict-banner" class="filter-conflict-banner" hidden></div>
 
     <div id="explore-sections">
       <div class="panel-section">
@@ -189,12 +195,14 @@ export function mountAppUI({
         </div>
         <div class="zone-group-label">Key Developments</div>
         <div class="nav-list">
-          <button type="button" class="nav-item" data-view="willow-grove-31"><span>Parcel 3.1 · Barratt</span><small>£257k – £539k</small></button>
-          <button type="button" class="nav-item" data-view="greenway-view"><span>Greenway View</span><small>Tilia &amp; Hopkins</small></button>
-          <button type="button" class="nav-item" data-view="royal-gardens"><span>Royal Gardens</span><small>Abbey Homes</small></button>
-          <button type="button" class="nav-item" data-view="parcel-32"><span>Parcel 3.2 North</span><small>Vistry / Amplius</small></button>
-          <button type="button" class="nav-item" data-view="cromwell-place-tw"><span>Cromwell Place</span><small>Taylor Wimpey</small></button>
-          <button type="button" class="nav-item" data-view="brook-meadows"><span>Brook Meadows</span><small>Bellway Homes</small></button>
+          <button type="button" class="nav-item" data-view="parcel-barratt-31"><span>Parcel 3.1 · Barratt</span><small>£257k – £539k</small></button>
+          <button type="button" class="nav-item" data-view="parcel-dwh-willow-grove"><span>David Wilson · R6–R7</span><small>Approved · Partial</small></button>
+          <button type="button" class="nav-item" data-view="parcel-dwh-r1a"><span>David Wilson · R1a</span><small>Approved · Partial</small></button>
+          <button type="button" class="nav-item" data-view="parcel-greenway-view"><span>Greenway View</span><small>Tilia &amp; Hopkins</small></button>
+          <button type="button" class="nav-item" data-view="parcel-royal-gardens"><span>Royal Gardens</span><small>Abbey Homes</small></button>
+          <button type="button" class="nav-item" data-view="parcel-vistry-32"><span>Parcel 3.2 North</span><small>Vistry / Amplius</small></button>
+          <button type="button" class="nav-item" data-view="parcel-cromwell-place-tw"><span>Cromwell Place</span><small>Taylor Wimpey</small></button>
+          <button type="button" class="nav-item" data-view="parcel-brook-meadows"><span>Brook Meadows</span><small>Bellway Homes</small></button>
         </div>
         <div class="zone-group-label">Infrastructure &amp; Proposed</div>
         <div class="nav-list">
@@ -318,6 +326,10 @@ export function mountAppUI({
   const hud = document.createElement('div');
   hud.className = 'hud-br';
   hud.innerHTML = `
+    <div class="hud-meta-row">
+      <div class="scale-bar" id="scale-bar"><div class="scale-bar__line" id="scale-bar-line"></div><span id="scale-bar-label">100 m</span></div>
+      <div class="hud-conf-pill" id="hud-conf-pill" title="Approved planning sheets georeferenced to sub-metre checkpoints">Aligned · &le;1 m (V2)</div>
+    </div>
     <div class="hud-coords" id="hud-coords">52.08530°N, 0.47180°W</div>
     <div class="hud-buttons">
       <button type="button" class="hud-btn" id="btn-reset-view" title="Reset camera to Town View">↺ Reset</button>
@@ -360,6 +372,7 @@ export function mountAppUI({
       plotLayer.setSelected(null);
       zoneLayer.setSelected(null);
       zoneLayer.setSelectedParcel(null);
+      labels.setSelectedPlot(null);
       detailPanel.hide();
       syncHash();
     },
@@ -552,11 +565,32 @@ export function mountAppUI({
     });
   }
 
+  function getActiveFilters() {
+    return Object.entries(state.filters).filter(([, v]) => v && v !== 'all');
+  }
+
+  function renderFilterConflictBanner(targetLabel = null) {
+    const el = sidebar.querySelector('#filter-conflict-banner');
+    if (!el) return;
+    const active = getActiveFilters();
+    if (!active.length) {
+      el.hidden = true;
+      el.replaceChildren();
+      return;
+    }
+    const summary = active.map(([k, v]) => `${k}: ${v}`).join(' · ');
+    const prefix = targetLabel ? `<strong>${esc(targetLabel)}</strong> may be hidden by active filter (${esc(summary)}).` : `Active filter: <code>${esc(summary)}</code>`;
+    el.hidden = false;
+    el.innerHTML = `<span>${prefix}</span><button type="button" class="link-btn" id="btn-banner-reset-filters">Reset</button>`;
+    el.querySelector('#btn-banner-reset-filters').onclick = () => sidebar.querySelector('#btn-reset-filters').click();
+  }
+
   function applyFilters() {
     const matched = filterPlots(plots, state.filters);
     plotLayer.setMatchedIds(new Set(matched.map((p) => p.id)));
     const fc = sidebar.querySelector('#filter-count');
     if (fc) fc.textContent = `Showing ${matched.length} of ${plots.length} interactive plots / blocks`;
+    renderFilterConflictBanner(null);
   }
 
   function setVisualMode(mode) {
@@ -596,7 +630,12 @@ export function mountAppUI({
     if (isSource && prevCv !== 'source-plans') {
       state.dimBeforeSource = state.cameraDim;
       setCameraDim('2d');
-      if (sitePlanLayer.getVisibleIds().length === 0) {
+      const selParcel = state.selectedParcelId ? (data.developerParcels || []).find((p) => p.id === state.selectedParcelId) : null;
+      const selPlot = state.selectedPlotId ? plots.find((p) => p.id === state.selectedPlotId) : null;
+      const explicitPlanId = selParcel?.sitePlanId || selPlot?.sitePlanId;
+      if (explicitPlanId && sitePlanLayer.entries.has(explicitPlanId)) {
+        sitePlanLayer.setPlanVisible(explicitPlanId, true);
+      } else if (sitePlanLayer.getVisibleIds().length === 0) {
         sitePlanLayer.showNearest(engine.controls.target.x, engine.controls.target.z);
       }
       townLayer.setRoadsOnTop(state.roadsOnTop);
@@ -632,11 +671,17 @@ export function mountAppUI({
     state.selectedPlotId = plot.id;
     state.selectedZoneId = null;
     state.selectedParcelId = null;
-    setActiveNavItem(plot.isHero ? 'willow-grove-31' : plot.village);
+    setActiveNavItem(plot.isHero ? 'parcel-barratt-31' : plot.village);
     plotLayer.setSelected(plot.id);
     zoneLayer.setSelected(null);
     zoneLayer.setSelectedParcel(null);
+    labels.setSelectedPlot(plot);
     detailPanel.showPlot(plot);
+    if (state.conceptualView === 'source-plans' && plot.sitePlanId && sitePlanLayer.entries.has(plot.sitePlanId)) {
+      sitePlanLayer.setPlanVisible(plot.sitePlanId, true);
+    }
+    const matched = filterPlots([plot], state.filters);
+    if (getActiveFilters().length && !matched.length) renderFilterConflictBanner(`Plot ${plot.plotNumber}`);
     if (fly) cameraRig.focusPlot(plot, { close });
     if (window.innerWidth <= 820) sidebar.classList.remove('is-open');
     syncHash();
@@ -646,10 +691,22 @@ export function mountAppUI({
     state.selectedParcelId = parcel.id;
     state.selectedPlotId = null;
     state.selectedZoneId = null;
+    setActiveNavItem(parcel.id);
     plotLayer.setSelected(null);
     zoneLayer.setSelected(null);
     zoneLayer.setSelectedParcel(parcel.id);
+    labels.setSelectedPlot(null);
     detailPanel.showParcel(parcel);
+    if (state.conceptualView === 'source-plans' && parcel.sitePlanId && sitePlanLayer.entries.has(parcel.sitePlanId)) {
+      sitePlanLayer.setPlanVisible(parcel.sitePlanId, true);
+    }
+    const active = getActiveFilters();
+    if (active.length) {
+      const parcelPlots = plots.filter((p) => p.sitePlanId === parcel.sitePlanId);
+      if (parcelPlots.length && !filterPlots(parcelPlots, state.filters).length) {
+        renderFilterConflictBanner(parcel.name);
+      }
+    }
     if (fly && parcel.pts?.length) {
       const xs = parcel.pts.map((p) => p[0]);
       const zs = parcel.pts.map((p) => p[1]);
@@ -669,6 +726,7 @@ export function mountAppUI({
     plotLayer.setSelected(null);
     zoneLayer.setSelected(feature.properties.id);
     zoneLayer.setSelectedParcel(null);
+    labels.setSelectedPlot(null);
     detailPanel.showZone(feature);
     if (fly) cameraRig.focusZone(feature);
     if (window.innerWidth <= 820) sidebar.classList.remove('is-open');
@@ -685,6 +743,17 @@ export function mountAppUI({
       return;
     }
 
+    if (viewId.startsWith('parcel-')) {
+      const parcel = (data.developerParcels || []).find((p) => p.id === viewId);
+      if (parcel) {
+        selectParcel(parcel, { fly: true });
+      } else {
+        viewBanner.hidden = false;
+        viewBanner.innerHTML = `Parcel <code>${esc(viewId)}</code> is not available in developer-plans.json yet.`;
+      }
+      return;
+    }
+
     const preset = cameraRig.flyToPreset(viewId);
     if (state.conceptualView === 'source-plans' && preset?.target) {
       sitePlanLayer.showNearest(preset.target[0], preset.target[2]);
@@ -695,8 +764,11 @@ export function mountAppUI({
     } else if (viewId === 'town') {
       state.selectedPlotId = null;
       state.selectedZoneId = null;
+      state.selectedParcelId = null;
       plotLayer.setSelected(null);
       zoneLayer.setSelected(null);
+      zoneLayer.setSelectedParcel(null);
+      labels.setSelectedPlot(null);
       detailPanel.hide();
     }
     if (window.innerWidth <= 820) sidebar.classList.remove('is-open');
@@ -712,6 +784,7 @@ export function mountAppUI({
     if (state.view && state.view !== 'town') params.set('view', state.view);
     if (state.mode && state.mode !== 'developer') params.set('mode', state.mode);
     if (state.selectedPlotId) params.set('plot', state.selectedPlotId);
+    else if (state.selectedParcelId) params.set('parcel', state.selectedParcelId);
     else if (state.selectedZoneId) params.set('zone', state.selectedZoneId);
     const hash = params.toString();
     const target = hash ? `#${hash}` : window.location.pathname;
@@ -751,16 +824,30 @@ export function mountAppUI({
     const dim = params.get('dim');
     const mode = params.get('mode');
     const plotId = params.get('plot');
+    const parcelId = params.get('parcel');
     const zoneId = params.get('zone');
     const view = params.get('view');
 
     if (cv) setConceptualView(cv);
     if (dim === '2d' || dim === '3d') setCameraDim(dim);
     if (mode && VISUAL_MODES.some((m) => m.id === mode)) setVisualMode(mode);
+    if (parcelId) {
+      const pr = (data.developerParcels || []).find((x) => x.id === parcelId);
+      if (pr) {
+        if (cv === 'source-plans' && pr.sitePlanId && sitePlanLayer.entries.has(pr.sitePlanId)) {
+          sitePlanLayer.setPlanVisible(pr.sitePlanId, true);
+        }
+        selectParcel(pr, { fly: true });
+        return;
+      }
+    }
     if (plotId) {
       const p = plots.find((x) => x.id === plotId);
       if (p) {
-        if (cv === 'source-plans') sitePlanLayer.showNearest(p.x, p.z, { village: p.village });
+        if (cv === 'source-plans') {
+          if (p.sitePlanId && sitePlanLayer.entries.has(p.sitePlanId)) sitePlanLayer.setPlanVisible(p.sitePlanId, true);
+          else sitePlanLayer.showNearest(p.x, p.z, { village: p.village });
+        }
         selectPlot(p, { fly: true, close: true });
         return;
       }
@@ -814,6 +901,11 @@ export function mountAppUI({
   sidebar.querySelector('#sp-roads-on-top').addEventListener('change', (ev) => {
     state.roadsOnTop = ev.target.checked;
     townLayer.setRoadsOnTop(state.conceptualView === 'source-plans' && state.roadsOnTop);
+  });
+  sidebar.querySelector('#sp-swipe').addEventListener('input', (ev) => {
+    const val = parseFloat(ev.target.value);
+    sidebar.querySelector('#sp-swipe-val').textContent = `${Math.round(val * 100)}%`;
+    sitePlanLayer.setSwipeFraction(val);
   });
   sidebar.querySelector('#btn-sp-quick-2d').onclick = () => setCameraDim('2d');
 
@@ -884,11 +976,11 @@ export function mountAppUI({
       parcels: state.layers.parcels,
       authority: state.layers.authority,
     });
-    plotLayer.setPlannedVisible(state.layers.plannedHouses);
+    plotLayer.setConceptualVisible(state.layers.conceptualMassing);
     townLayer.setMasterplanRoadsVisible(state.layers.masterplanRoads);
     labels.setVisible(state.layers.labels);
   }
-  sidebar.querySelector('#lyr-planned').onchange = (e) => { state.layers.plannedHouses = e.target.checked; updateLayers(); };
+  sidebar.querySelector('#lyr-planned').onchange = (e) => { state.layers.conceptualMassing = e.target.checked; updateLayers(); };
   sidebar.querySelector('#lyr-parcels').onchange = (e) => { state.layers.parcels = e.target.checked; updateLayers(); };
   sidebar.querySelector('#lyr-boundaries').onchange = (e) => { state.layers.boundaries = e.target.checked; updateLayers(); };
   sidebar.querySelector('#lyr-proposed').onchange = (e) => { state.layers.proposed = e.target.checked; updateLayers(); };
@@ -913,28 +1005,30 @@ export function mountAppUI({
       searchResults.replaceChildren();
       return;
     }
-    const hits = searchAll(q, plots, zones, streets);
+    const hits = searchAll(q, plots, zones, streets, data.developerParcels || []);
     if (!hits.length) {
       searchResults.innerHTML = `<div class="search-empty">No matches for "${esc(q)}"</div>`;
       searchResults.hidden = false;
       return;
     }
-    searchResults.innerHTML = hits
-      .map(
-        (h, i) => `
+    const parcelHits = hits.map((h, i) => ({ h, i })).filter(({ h }) => h.type === 'parcel');
+    const otherHits = hits.map((h, i) => ({ h, i })).filter(({ h }) => h.type !== 'parcel');
+    const renderHit = ({ h, i }) => `
         <button type="button" class="search-hit" data-idx="${i}">
           <strong>${esc(h.label)}</strong>
           <span>${esc(h.sub)}</span>
-        </button>`
-      )
-      .join('');
+        </button>`;
+    searchResults.innerHTML =
+      (parcelHits.length ? `<div class="search-group-label">Developments &amp; Parcels</div>${parcelHits.map(renderHit).join('')}` : '')
+      + (otherHits.length ? `<div class="search-group-label">Plots, Streets &amp; Areas</div>${otherHits.map(renderHit).join('')}` : '');
     searchResults.hidden = false;
     searchResults.querySelectorAll('.search-hit').forEach((btn) => {
       btn.addEventListener('click', () => {
         const hit = hits[Number(btn.dataset.idx)];
         searchResults.hidden = true;
         searchInput.value = hit.label;
-        if (hit.type === 'plot') selectPlot(hit.item, { fly: true, close: true });
+        if (hit.type === 'parcel') selectParcel(hit.item, { fly: true });
+        else if (hit.type === 'plot') selectPlot(hit.item, { fly: true, close: true });
         else if (hit.type === 'zone') selectZone(hit.item, { fly: true });
         else if (hit.type === 'street') cameraRig.flyTo({ target: [hit.item.x, 0, hit.item.z], offset: [55, 110, 120] });
       });
@@ -1063,9 +1157,27 @@ export function mountAppUI({
   };
 
   const compassRose = hud.querySelector('#compass-rose');
+  const scaleLine = hud.querySelector('#scale-bar-line');
+  const scaleLabel = hud.querySelector('#scale-bar-label');
   function updateHud(camera, controls) {
     const effDist = engine.getEffectiveViewDistance();
     compassRose.style.transform = `rotate(${cameraRig.getCompassDegrees().toFixed(1)}deg)`;
+    // Update dynamic metric scale bar from camera frustum height
+    const vh = Math.max(1, engine.renderer.domElement.clientHeight || window.innerHeight);
+    let worldH;
+    if (engine.getCameraMode() === '2d') {
+      worldH = (engine.orthoCamera.top - engine.orthoCamera.bottom) / Math.max(0.1, engine.orthoCamera.zoom);
+    } else {
+      worldH = 2 * effDist * Math.tan(THREE.MathUtils.degToRad(engine.perspCamera.fov * 0.5));
+    }
+    const pxPerM = vh / Math.max(1, worldH);
+    const steps = [10, 25, 50, 100, 250, 500];
+    let bestM = 100;
+    for (const m of steps) {
+      if (m * pxPerM >= 46 && m * pxPerM <= 140) { bestM = m; break; }
+    }
+    scaleLine.style.width = `${Math.round(Math.max(36, Math.min(150, bestM * pxPerM)))}px`;
+    scaleLabel.textContent = `${bestM} m`;
     plotLayer.updateLOD(effDist);
     labels.update(camera, controls, effDist);
   }

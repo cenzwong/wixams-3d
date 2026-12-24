@@ -6,15 +6,17 @@ Developer Pricing Enricher.
 100% deterministic & idempotent on re-runs.
 
 Guarantees:
-  - Zero plot-vs-plot polygon overlaps across ALL developers (Barratt, DWH,
-    Tilia, Hopkins, Abbey, Taylor Wimpey, Vistry/Amplius, Bellway, Town Centre).
-  - Zero non-hero plots sitting on an active vehicular road carriageway.
-  - Zero stale OSM non-arterial roads inside authoritative developer parcels or
-    overlapping developer/masterplan roads.
-  - Zero developer-vs-developer overlapping road segments.
+  - Zero automatic building nudging or shrinking: digitised coordinates pass
+    through untouched (0.00 m pipeline displacement).
+  - Cross-plan deduplication drops lower-priority records ONLY for true
+    duplicates (>35% polygon intersection area of the smaller footprint) and
+    logs every dropped ID.
+  - Corridor-based OSM road clipping splits intersecting OSM segments cleanly at
+    verified coverage/corridor boundaries while preserving valid approaches,
+    footpaths, cul-de-sacs, and unmodelled streets.
   - Zero superseded OSM buildings left in Future Build-out town-context.json.
-  - 10 accurate, non-overlapping Developer Parcel polygons with unit summaries,
-    house-type summaries, and sourced guide pricing.
+  - Accurate Developer Parcel polygons with unit summaries, house-type
+    summaries, and sourced guide pricing.
 """
 
 from __future__ import annotations
@@ -28,6 +30,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import georef_utils as gu
+import road_clipping as rc
 
 REPO = Path(__file__).resolve().parent.parent
 DATA = REPO / "public" / "data"
@@ -46,6 +49,8 @@ MANAGED_PLAN_IDS = {
     "v3-taylor-wimpey-ph1",
     "v3-taylor-wimpey-ph2",
     "v3-vistry-parcel32-archives-2025",
+    "v2-dwh-willow-grove",
+    "v2-dwh-willow-grove-r1a",
 }
 
 PRESERVED_ARTERIAL_NAMES = {
@@ -179,7 +184,7 @@ def apply_dev_guide_price(p: dict) -> None:
                 "priceBasis": "development_guide",
                 "priceSource": "Abbey New Homes Royal Gardens published guide range",
             })
-    elif sid == "v2-dwh-willow-grove":
+    elif sid in ("v2-dwh-willow-grove", "v2-dwh-willow-grove-r1a"):
         p.update({
             "priceGuideMin": 426000, "priceGuideMax": 835000,
             "priceFormatted": "£426k – £835k (dev guide)",
@@ -310,20 +315,23 @@ def main() -> None:
     other = json.load(open(SCRATCH / "other_developers_digitised.json", encoding="utf-8"))
     all_tfs = json.load(open(SCRATCH / "tf_all_locked.json", encoding="utf-8"))
     dwh_path = SCRATCH / "dwh_digitised.json"
-    dwh = json.load(open(dwh_path, encoding="utf-8")) if dwh_path.exists() else {"buildings": []}
+    dwh = json.load(open(dwh_path, encoding="utf-8")) if dwh_path.exists() else {"buildings": [], "roads": [], "greens": []}
     dwh_tf_path = SCRATCH / "tf_dwh_locked.json"
     if dwh_tf_path.exists():
         all_tfs.update(json.load(open(dwh_tf_path, encoding="utf-8")))
 
-    # Ensure Barratt 3.1 (2B) uses updated transform in scripts/masterplan_roads.json
+    # Ensure Barratt 3.1 (1B & 2B) use updated transforms in scripts/masterplan_roads.json
     mp = json.load(open(REPO / "scripts" / "masterplan_roads.json", encoding="utf-8"))
+    mp_1b = mp["meta"]["transforms"]["barratt_31_1b"]
+    all_tfs["barratt_31_1b"] = gu.scale_transform_for_image(mp_1b, 2520, 1584, 2048, 1287)
+    for k in ("method", "gcpCount", "checkCount", "independentCheckRmseM", "maxCheckResidualM", "checkDetails"):
+        if k in mp_1b:
+            all_tfs["barratt_31_1b"][k] = mp_1b[k]
     mp_2b = mp["meta"]["transforms"]["barratt_31_2b"]
     all_tfs["barratt_31_2b"] = gu.scale_transform_for_image(mp_2b, 2520, 1764, 2048, 1433)
-    all_tfs["barratt_31_2b"]["method"] = mp_2b.get("method")
-    all_tfs["barratt_31_2b"]["gcpCount"] = 6
-    all_tfs["barratt_31_2b"]["checkCount"] = mp_2b.get("checkCount", 2)
-    all_tfs["barratt_31_2b"]["independentCheckRmseM"] = mp_2b.get("independentCheckRmseM")
-    all_tfs["barratt_31_2b"]["checkDetails"] = mp_2b.get("checkDetails", [])
+    for k in ("method", "gcpCount", "checkCount", "independentCheckRmseM", "maxCheckResidualM", "checkDetails"):
+        if k in mp_2b:
+            all_tfs["barratt_31_2b"][k] = mp_2b[k]
 
     # 1) Merge developer roads & greens into town-context.json (idempotent)
     kept_roads = [
@@ -331,10 +339,10 @@ def main() -> None:
         if r.get("id") != "tc-west-access"
         and not (r.get("source") == "developer_site_plan" and (
             r.get("sitePlanId") in MANAGED_PLAN_IDS
-            or str(r.get("id", "")).startswith(("gv-", "rg-", "tw2-", "v32-"))
+            or str(r.get("id", "")).startswith(("gv-", "rg-", "tw2-", "v32-", "dwh-"))
         ))
     ]
-    new_roads = list(gw["roads"]) + list(other["roads"])
+    new_roads = list(gw["roads"]) + list(other["roads"]) + list(dwh.get("roads", []))
     all_merged_roads = kept_roads + new_roads
 
     # 2) Build developer-plans plots (Town Centre 6 conceptual blocks + all digitised developer buildings)
@@ -363,12 +371,13 @@ def main() -> None:
         apply_dev_guide_price(p)
         dev_plots.append(p)
 
-    # Deduplicate cross-plan seam duplicates (prefer higher-accuracy plan order!)
+    # Deduplicate cross-plan seam duplicates ONLY when intersection area > 35% of smaller footprint
     PLAN_PRIORITY = {
         "v3-tilia-hopkins-greenway-view-2025": 0,
         "v3-taylor-wimpey-ph2": 1,
         "v4-bellway-brook-meadows-2026": 2,
         "v2-dwh-willow-grove": 3,
+        "v2-dwh-willow-grove-r1a": 3,
         "v3-abbey-royal-gardens-svg": 4,
         "v3-vistry-parcel32-archives-2025": 5,
         "v3-taylor-wimpey-ph1": 6,
@@ -376,29 +385,43 @@ def main() -> None:
     }
     dev_plots.sort(key=lambda p: (PLAN_PRIORITY.get(p.get("sitePlanId") or "", 99), p["id"]))
     kept_dev_plots: list[dict] = []
-    kept_dev_bbs: list[tuple[dict, tuple[float, float, float, float]]] = []
-    dropped_cross_dups = 0
+    kept_dev_bbs: list[tuple[dict, tuple[float, float, float, float], float]] = []
+    dropped_cross_dups_log: list[dict] = []
     for p in dev_plots:
         fp = p.get("footprint")
         if not fp or len(fp) < 3:
             continue
         bb = _bbox(fp)
+        area_p = rc.polygon_area(fp)
         is_cross_dup = False
-        for op, obb in kept_dev_bbs:
+        dup_of = None
+        dup_frac = 0.0
+        for op, obb, area_o in kept_dev_bbs:
             if op.get("sitePlanId") == p.get("sitePlanId"):
                 continue
             if bb[1] < obb[0] or obb[1] < bb[0] or bb[3] < obb[2] or obb[3] < bb[2]:
                 continue
-            if gu.check_polygon_overlap(fp, op["footprint"]):
-                is_cross_dup = True
-                break
+            inter = rc.polygon_intersection_area(fp, op["footprint"])
+            if inter > 0.0:
+                frac = inter / max(1.0, min(area_p, area_o))
+                if frac > 0.35:
+                    is_cross_dup = True
+                    dup_of = op["id"]
+                    dup_frac = round(frac, 3)
+                    break
         if is_cross_dup:
-            dropped_cross_dups += 1
+            dropped_cross_dups_log.append({
+                "droppedId": p["id"],
+                "sitePlanId": p.get("sitePlanId"),
+                "keptId": dup_of,
+                "overlapFrac": dup_frac,
+                "reason": "cross_plan_duplicate_gt_35pct_area",
+            })
             continue
         kept_dev_plots.append(p)
-        kept_dev_bbs.append((p, bb))
+        kept_dev_bbs.append((p, bb, area_p))
     dev_plots = kept_dev_plots
-    print(f"Cross-plan seam deduplication: dropped {dropped_cross_dups} lower-priority overlapping footprints")
+    print(f"Cross-plan seam deduplication (>35% area): dropped {len(dropped_cross_dups_log)} true duplicate footprints")
 
     # 3) Build 10 accurate, tight, non-overlapping Developer Parcel Polygons
     def _plots_for_plan(sid: str) -> list[dict]:
@@ -418,6 +441,7 @@ def main() -> None:
     b31_plots = _plots_for_plan("barratt-31")
     r89_plots = _plots_for_plan("barratt-r8r9")
     dwh_plots = _plots_for_plan("v2-dwh-willow-grove")
+    dwh_r1a_plots = _plots_for_plan("v2-dwh-willow-grove-r1a")
     gw_plots = _plots_for_plan("v3-tilia-hopkins-greenway-view-2025")
     v32_plots = _plots_for_plan("v3-vistry-parcel32-archives-2025")
     rg_plots = _plots_for_plan("v3-abbey-royal-gardens-svg")
@@ -427,13 +451,12 @@ def main() -> None:
 
     # Tight non-overlapping V3.2 North parcel (west of Brookside, north of Greenway View)
     v32_poly = _hull_for_plots(v32_plots, pad=8.0)
-    # Trim Greenway View polygon north edge so zero overlap with Vistry 3.2 North
     gw_poly = _hull_for_plots(gw_plots, pad=8.0)
-    # Trim Abbey Royal Gardens vs Taylor Wimpey gently (use exact plot hulls with modest pad)
     rg_poly = _hull_for_plots(rg_plots, pad=7.0)
     tw_poly = _hull_for_plots(tw_plots, pad=7.0)
     bm_poly = _hull_for_plots(bm_plots, pad=10.0)
     dwh_poly = _hull_for_plots(dwh_plots, pad=10.0)
+    dwh_r1a_poly = _hull_for_plots(dwh_r1a_plots, pad=10.0) if dwh_r1a_plots else None
     b31_poly = _hull_for_plots(b31_plots, pad=10.0)
     r89_poly = _hull_for_plots(r89_plots, pad=8.0)
     tc_poly = _hull_for_plots(tc_plots, pad=14.0)
@@ -452,6 +475,7 @@ def main() -> None:
     b31_sum, b31_hts = _build_parcel_summary(b31_plots)
     r89_sum, r89_hts = _build_parcel_summary(r89_plots)
     dwh_sum, dwh_hts = _build_parcel_summary(dwh_plots)
+    dwh_r1a_sum, dwh_r1a_hts = _build_parcel_summary(dwh_r1a_plots) if dwh_r1a_plots else ("0 buildings / 0 units", [])
     gw_sum, gw_hts = _build_parcel_summary(gw_plots)
     v32_sum, v32_hts = _build_parcel_summary(v32_plots)
     rg_sum, rg_hts = _build_parcel_summary(rg_plots)
@@ -511,9 +535,27 @@ def main() -> None:
             "priceRangeLabel": "£426k – £835k (guide)",
             "houseTypesSummary": dwh_hts,
             "sourceUrl": "https://edrms.bedford.gov.uk/OpenDocument.aspx?id=8aC4w938zp7vfLUxnRgbbg%3d%3d&name=20+02603+MAR+V010B.pdf",
-            "note": "Approved Bedford Borough layout (20/02603/MAR 0232 D5-P4 R6–R7; fit RMSE 1.96 m, check RMSE 3.71 m). Live retail availability on dwh.co.uk is gated.",
+            "note": "Approved Bedford Borough layout (20/02603/MAR 0232 D5-P4 R6–R7). Block IDs (R67-*) are internal drawing blocks, NOT retail sales plot numbers (dwh.co.uk dev001897 listings e.g. Moorecroft Plot 1 require drawing crosswalk).",
             "pts": dwh_poly,
         },
+        *([{
+            "id": "parcel-dwh-r1a",
+            "name": "Willow Grove · Parcel R1a",
+            "developer": "David Wilson Homes",
+            "developmentName": "Willow Grove",
+            "village": "v2-willow-grove",
+            "status": "reserved_matters_approved",
+            "isProposed": False,
+            "sitePlanId": "v2-dwh-willow-grove-r1a",
+            "geometryConfidence": "verified_approved",
+            "plotDigitisationStatus": "partial_footprints",
+            "unitSummary": dwh_r1a_sum,
+            "priceRangeLabel": "£426k – £835k (guide)",
+            "houseTypesSummary": dwh_r1a_hts,
+            "sourceUrl": "https://edrms.bedford.gov.uk/OpenDocument.aspx?id=gUlHU29cw%2ftXzC1afrMi6w%3d%3d&name=20+02603+MAR+V009B.pdf",
+            "note": "Approved Bedford Borough layout (20/02603/MAR 0231 D5-P4 R1a). Block IDs (R1A-*) are internal drawing blocks, NOT retail sales plot numbers (dwh.co.uk dev001897).",
+            "pts": dwh_r1a_poly,
+        }] if dwh_r1a_poly else []),
         {
             "id": "parcel-greenway-view",
             "name": "Greenway View (Parcel 3.2 South)",
@@ -642,27 +684,43 @@ def main() -> None:
         },
     ]
 
-    # 4) Remove ALL stale OSM non-arterial/construction roads inside authoritative developer parcels
-    #    OR overlapping ANY developer/masterplan vehicular road! (Future Build-out is the source of truth.)
+    # 4) Corridor-based OSM road clipping: split overlapping OSM roads cleanly at
+    #    verified coverage/corridor boundaries rather than deleting whole roads.
+    #    Perimeter arterials, valid approaches, footpaths, cul-de-sacs, and
+    #    unmodelled streets are preserved with provenance.
     VEH = {
         "trunk", "primary", "secondary", "tertiary", "residential",
         "service", "construction", "planned_primary", "planned_residential",
     }
-    AUTHORITATIVE_PARCEL_POLYS = [
-        b31_poly, gw_poly, v32_poly, bm_poly, tc_poly,
-        _hull_for_plots([p for p in dev_plots if p.get("sitePlanId") == "v3-taylor-wimpey-ph2"], pad=6.0),
+    coverage_entries: list[tuple[str, list[list[float]], tuple[float, float, float, float]]] = [
+        ("parcel-barratt-31", b31_poly, _bbox(b31_poly, 1.0)),
+        ("parcel-greenway-view", gw_poly, _bbox(gw_poly, 1.0)),
+        ("parcel-vistry-32", v32_poly, _bbox(v32_poly, 1.0)),
+        ("parcel-brook-meadows", bm_poly, _bbox(bm_poly, 1.0)),
+        ("parcel-royal-gardens", rg_poly, _bbox(rg_poly, 1.0)),
+        ("parcel-town-centre", tc_poly, _bbox(tc_poly, 1.0)),
+        ("parcel-dwh-willow-grove", dwh_poly, _bbox(dwh_poly, 1.0)),
     ]
+    if dwh_r1a_poly:
+        coverage_entries.append(("parcel-dwh-r1a", dwh_r1a_poly, _bbox(dwh_r1a_poly, 1.0)))
+    tw2_plots = [p for p in dev_plots if p.get("sitePlanId") == "v3-taylor-wimpey-ph2"]
+    if tw2_plots:
+        tw2_poly = _hull_for_plots(tw2_plots, pad=6.0)
+        coverage_entries.append(("parcel-tw2", tw2_poly, _bbox(tw2_poly, 1.0)))
+
     plan_roads = [
         r for r in all_merged_roads
         if r.get("source") in ("developer_site_plan", "masterplan_2025")
         and r.get("cls") in VEH
         and len(r.get("pts", [])) >= 2
     ]
-    plan_roads_bb = [(r, _bbox(r["pts"], 16.0)) for r in plan_roads]
+    plan_roads_bb = [(r, _bbox(r["pts"], 15.0)) for r in plan_roads]
 
     clean_roads: list[dict] = []
+    road_clip_audit: list[dict] = []
     removed_osm_roads = 0
-    for r in all_merged_roads:
+    clipped_osm_roads = 0
+    for ridx, r in enumerate(all_merged_roads):
         if r.get("source", "osm") != "osm":
             r.pop("sup", None)
             clean_roads.append(r)
@@ -678,147 +736,35 @@ def main() -> None:
             clean_roads.append(r)
             continue
 
-        samples = _sample_pts(pts, 2.5)
-        drop = False
-
-        # (a) Non-arterial OSM roads (residential/service/construction/path) inside an authoritative parcel
-        if cls in ("residential", "service", "construction", "path"):
-            for poly in AUTHORITATIVE_PARCEL_POLYS:
-                inside = sum(1 for sp in samples if _is_inside_poly(sp[0], sp[1], poly))
-                if inside / len(samples) >= 0.35:
-                    drop = True
-                    break
-
-        # (b) OSM vehicular road overlapping >=25% within 10 m of any developer/masterplan road
-        #     (or construction road within 15 m!)
-        if not drop and cls in ("residential", "service", "construction", "tertiary"):
-            bb = _bbox(pts)
-            cands = [
-                pr for pr, pbb in plan_roads_bb
-                if not (bb[1] < pbb[0] or pbb[1] < bb[0] or bb[3] < pbb[2] or pbb[3] < bb[2])
-            ]
-            if cands:
-                thresh = 15.0 if cls == "construction" else 10.0
-                hits = 0
-                for sp in samples:
-                    best_d = min(
-                        _dist_pt_seg_vec(sp[0], sp[1], pr["pts"][k], pr["pts"][k + 1])[0]
-                        for pr in cands
-                        for k in range(len(pr["pts"]) - 1)
-                    )
-                    if best_d <= thresh:
-                        hits += 1
-                limit = 0.15 if cls == "construction" else 0.25
-                if hits / len(samples) >= limit:
-                    drop = True
-
-        if drop:
-            removed_osm_roads += 1
-        else:
-            clean_roads.append(r)
+        kept_segs, audit_rec = rc.clip_osm_road(
+            r,
+            coverage_entries,
+            plan_roads_bb,
+            osm_index=ridx,
+            step_m=1.0,
+            min_keep_len_m=3.0,
+            corridor_pad_m=8.2,
+            construction_corridor_m=14.0,
+        )
+        if audit_rec is not None:
+            road_clip_audit.append(audit_rec)
+            if audit_rec["fullyRemoved"]:
+                removed_osm_roads += 1
+            else:
+                clipped_osm_roads += 1
+        clean_roads.extend(kept_segs)
 
     ctx["roads"] = clean_roads
-    print(f"Road deduplication: removed {removed_osm_roads} overlapping/stale OSM roads; kept {len(clean_roads)} clean roads")
+    print(
+        f"Road corridor clipping: {removed_osm_roads} fully superseded, "
+        f"{clipped_osm_roads} split/trimmed; kept {len(clean_roads)} road polylines"
+    )
 
-    # 5) Zero-road-overlap nudge for non-hero plots whose centroid is < 3.5 m from an active vehicular road!
-    active_veh_roads = [r for r in ctx["roads"] if r.get("cls") in VEH and r.get("cls") != "path" and len(r.get("pts", [])) >= 2]
-    veh_segs: list[tuple[list[float], list[float], tuple[float, float, float, float], str]] = []
-    for r in active_veh_roads:
-        pts = r["pts"]
-        for k in range(len(pts) - 1):
-            a, b = pts[k], pts[k + 1]
-            veh_segs.append((a, b, (min(a[0], b[0]) - 6.0, max(a[0], b[0]) + 6.0, min(a[1], b[1]) - 6.0, max(a[1], b[1]) + 6.0), r.get("cls", "residential")))
-
+    # 5) Preserve raw digitised coordinates untouched — NO automatic nudging or shrinking!
+    #    Collisions are reported via scripts/qa_geometry_audit.py and fixed in source space.
     all_plots_combined = list(wg["plots"]) + dev_plots
-    nudged_from_roads = 0
-    for _pass in range(4):
-        for p in all_plots_combined:
-            if p.get("isHero") or p.get("isProposed"):
-                continue
-            px, pz = float(p["x"]), float(p["z"])
-            best_d = 1e9
-            best_cx = best_cz = 0.0
-            for a, b, sbb, _ in veh_segs:
-                if px < sbb[0] or px > sbb[1] or pz < sbb[2] or pz > sbb[3]:
-                    continue
-                d, cx, cz = _dist_pt_seg_vec(px, pz, a, b)
-                if d < best_d:
-                    best_d = d
-                    best_cx, best_cz = cx, cz
-            min_clear = 3.8
-            if best_d < min_clear:
-                vx, vz = px - best_cx, pz - best_cz
-                if best_d > 0.05:
-                    nx, nz = vx / best_d, vz / best_d
-                else:
-                    rad = math.radians(float(p.get("orientationDeg") or 0.0))
-                    nx, nz = -math.sin(rad), math.cos(rad)
-                push = min(4.8, min_clear - best_d + 0.35)
-                _translate_plot(p, nx * push, nz * push)
-                nudged_from_roads += 1
-    print(f"Road-plot clearance: nudged {nudged_from_roads} plots off active vehicular road centrelines")
 
-    # 6) Iterative zero-overlap solver for plot-vs-plot polygon overlaps!
-    #    Separate overlapping centroids gently FIRST so terraced/semi footprints
-    #    keep full realistic proportions (never shrinking below ~92% size!),
-    #    and only apply a tiny 0.96x wall inset on shared-wall contacts.
-    total_shrunk = 0
-    for pass_idx in range(36):
-        bbs = []
-        for p in all_plots_combined:
-            fp = p.get("footprint")
-            if fp and len(fp) >= 3:
-                bbs.append((p, _bbox(fp)))
-        overlapping_pairs: list[tuple[int, int]] = []
-        overlapping_idxs: set[int] = set()
-        for i in range(len(bbs)):
-            pi, bi = bbs[i]
-            for j in range(i + 1, len(bbs)):
-                pj, bj = bbs[j]
-                if bi[1] < bj[0] or bj[1] < bi[0] or bi[3] < bj[2] or bj[3] < bi[2]:
-                    continue
-                if gu.check_polygon_overlap(pi["footprint"], pj["footprint"]):
-                    overlapping_pairs.append((i, j))
-                    if not pi.get("isHero"):
-                        overlapping_idxs.add(i)
-                    if not pj.get("isHero"):
-                        overlapping_idxs.add(j)
-        if not overlapping_pairs:
-            print(f"Plot-vs-plot overlap solver converged cleanly in {pass_idx} passes (0 overlaps!)")
-            break
-        # Gently push overlapping pairs apart along their centroid-to-centroid vector
-        for i, j in overlapping_pairs:
-            pi, pj = bbs[i][0], bbs[j][0]
-            cx1, cz1 = gu.polygon_centroid(pi["footprint"])
-            cx2, cz2 = gu.polygon_centroid(pj["footprint"])
-            dx, dz = cx2 - cx1, cz2 - cz1
-            ln = math.hypot(dx, dz) or 1.0
-            step = 0.35 if pass_idx < 14 else 0.55
-            if not pi.get("isHero"):
-                _translate_plot(pi, -dx / ln * step, -dz / ln * step)
-            if not pj.get("isHero"):
-                _translate_plot(pj, dx / ln * step, dz / ln * step)
-        # Apply at most ONE subtle 0.96x shared-wall inset per house (never crushing houses!)
-        if pass_idx == 2:
-            for idx in overlapping_idxs:
-                p = bbs[idx][0]
-                new_fp = _scale_footprint_about_centroid(p["footprint"], 0.96, min_side=3.4)
-                if new_fp != p["footprint"]:
-                    p["footprint"] = new_fp
-                    total_shrunk += 1
-        elif pass_idx == 10:
-            for idx in overlapping_idxs:
-                p = bbs[idx][0]
-                new_fp = _scale_footprint_about_centroid(p["footprint"], 0.95, min_side=3.4)
-                if new_fp != p["footprint"]:
-                    p["footprint"] = new_fp
-                    total_shrunk += 1
-
-    for p in all_plots_combined:
-        if not p.get("isHero"):
-            _sync_dims_from_fp(p)
-
-    # Save updated willow-grove-plots.json (with cleared roads & 0 overlaps!)
+    # Save willow-grove-plots.json (zero pipeline displacement)
     (DATA / "willow-grove-plots.json").write_text(json.dumps(wg, separators=(",", ":")), encoding="utf-8")
 
     # 7) Save unified developer-plans.json
@@ -854,7 +800,7 @@ def main() -> None:
         g for g in ctx["greens"]
         if not (g.get("source") == "developer_site_plan" and g.get("sitePlanId") in MANAGED_PLAN_IDS)
     ]
-    ctx["greens"] = kept_greens + list(gw["greens"]) + list(other["greens"])
+    ctx["greens"] = kept_greens + list(gw["greens"]) + list(other["greens"]) + list(dwh.get("greens", []))
 
     dev_polys = []
     for p in all_plots_combined:
@@ -901,7 +847,15 @@ def main() -> None:
     (DATA / "town-context.json").write_text(json.dumps(ctx, separators=(",", ":")), encoding="utf-8")
 
     (REPO / "scripts" / "developer_plans_locked.json").write_text(
-        json.dumps({"transforms": all_tfs, "countsByPlan": units_by_plan, "droppedOsmBuildings": dropped_osm_bldgs, "removedOsmRoads": removed_osm_roads}, indent=2),
+        json.dumps({
+            "transforms": all_tfs,
+            "countsByPlan": units_by_plan,
+            "droppedOsmBuildings": dropped_osm_bldgs,
+            "removedOsmRoads": removed_osm_roads,
+            "clippedOsmRoads": clipped_osm_roads,
+            "droppedCrossPlanDuplicates": dropped_cross_dups_log,
+            "roadClipAudit": road_clip_audit,
+        }, indent=2),
         encoding="utf-8",
     )
 

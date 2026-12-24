@@ -45,13 +45,19 @@ OUTPUT_SET = [
 OPTIONAL_OUTPUTS = [
     "docs/road-topology-report.json",
     "docs/road-topology-report.md",
+    "docs/qa/geometry-audit-report.json",
+    "docs/qa/geometry-audit-report.md",
 ]
 
 
 def active_outputs() -> list[str]:
     outs = list(OUTPUT_SET)
     for rel in OPTIONAL_OUTPUTS:
-        if (REPO / rel).exists() or (SCRIPTS / "qa_road_topology.py").exists():
+        if (
+            (REPO / rel).exists()
+            or (rel.startswith("docs/road-topology") and (SCRIPTS / "qa_road_topology.py").exists())
+            or (rel.startswith("docs/qa/geometry-audit") and (SCRIPTS / "qa_geometry_audit.py").exists())
+        ):
             outs.append(rel)
     return outs
 
@@ -68,6 +74,8 @@ def run_pipeline() -> None:
     ]
     if (SCRIPTS / "qa_road_topology.py").exists():
         steps.append("qa_road_topology.py")
+    if (SCRIPTS / "qa_geometry_audit.py").exists():
+        steps.append("qa_geometry_audit.py")
 
     for step in steps:
         print(f"=== Running scripts/{step} ===", flush=True)

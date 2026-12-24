@@ -779,10 +779,11 @@ def build_willow_grove_plots(
     tf_r8 = icp_refine(r8_src, best_r8[1], r8_targets, max_dist=16.0, iters=28)
 
     # --- 2) Fit Parcel 3.1 1B (Config #1) against 5 verified OSM building=construction GCPs ---
+    # Verified true-north pairing: 1504218025=303, 1504218026=304, 1504218027=305, 1504218042=306, 1504218047=309
     c1 = configs[1]
     c1p = {p.get("plotNumber"): p for p in c1["plots"].values() if p.get("plotNumber")}
-    src_1b = [pseudo_to_uv(c1, c1p[pn]["position"]["lat"], c1p[pn]["position"]["lng"]) for pn in ["300", "299", "297", "293", "289"]]
-    dst_1b = [bldg_center(wid) for wid in [1504218025, 1504218026, 1504218042, 1504218047, 1504218049]]
+    src_1b = [pseudo_to_uv(c1, c1p[pn]["position"]["lat"], c1p[pn]["position"]["lng"]) for pn in ["303", "304", "305", "306", "309"]]
+    dst_1b = [bldg_center(wid) for wid in [1504218025, 1504218026, 1504218027, 1504218042, 1504218047]]
     tf_1b = fit_similarity(src_1b, dst_1b)
 
     # --- 3) Fit Parcel 3.1 2B (Config #2) by boundary continuity with 3.1 1B + OSM construction loop ---

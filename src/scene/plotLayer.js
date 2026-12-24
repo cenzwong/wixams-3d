@@ -348,13 +348,15 @@ export function buildPlotLayer(allPlots = []) {
   let currentMode = 'developer';
   let selectedId = null;
   let hoveredId = null;
-  let plannedVisible = true;
+  let conceptualVisible = true;
   let buildingsFaded = false;
 
   function applyEntryAppearance(e) {
     const isSel = e.plot.id === selectedId;
     const isHov = e.plot.id === hoveredId;
-    const vis = plannedVisible || !e.isPlanned || isSel;
+    // Keep isPlanned strictly for styling; only hide isProposed conceptual massing when toggled off.
+    // All approved planned buildings (e.g. DWH R6-R7 & R1a) stay visible in Future Build-out.
+    const vis = isSel || !e.isProposed || conceptualVisible;
     e.bodyMesh.visible = vis;
     if (e.roofMesh) e.roofMesh.visible = vis;
     if (!vis) return;
@@ -446,8 +448,8 @@ export function buildPlotLayer(allPlots = []) {
       currentMode = mode;
       refreshAll();
     },
-    setPlannedVisible(v) {
-      plannedVisible = Boolean(v);
+    setConceptualVisible(v) {
+      conceptualVisible = Boolean(v);
       refreshAll();
     },
     setBuildingFade(faded) {

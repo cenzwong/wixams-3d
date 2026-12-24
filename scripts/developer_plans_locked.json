@@ -385,62 +385,74 @@
       ]
     },
     "barratt_31_2b": {
-      "a": 0.192852,
-      "b": -0.0257366,
-      "tx": -380.194,
-      "ty": 288.591,
-      "scale": 0.194562,
-      "rotationDeg": -7.601,
-      "rmseM": 2.5,
-      "maxFitResidualM": 4.0,
+      "a": 0.2007371,
+      "b": -0.0053229,
+      "tx": -388.653,
+      "ty": 285.99,
+      "scale": 0.200808,
+      "rotationDeg": -1.519,
+      "rmseM": 0.35,
+      "maxFitResidualM": 0.48,
       "fitResidualsM": [
-        3.94,
-        1.58,
-        0.88,
-        1.09,
-        1.18,
-        4.0
+        0.48,
+        0.27,
+        0.36,
+        0.36,
+        0.3,
+        0.27
       ],
       "gcpCount": 6,
       "dof": 8,
       "fitLabels": [
         "B476_475",
-        "B473",
-        "B471_470",
+        "B474",
+        "B470_471",
         "B468",
         "B467",
-        "J_ALDER"
+        "B465"
       ],
-      "checkCount": 2,
-      "independentCheckRmseM": 1.3,
-      "maxCheckResidualM": 1.53,
+      "checkCount": 3,
+      "independentCheckRmseM": 0.24,
+      "maxCheckResidualM": 0.31,
       "checkDetails": [
         {
-          "label": "B472",
-          "errM": 1.02,
+          "label": "B472_473",
+          "errM": 0.24,
           "pred": [
-            -172.3,
-            331.5
+            -179.2,
+            351.7
           ],
           "obs": [
-            -171.5,
-            332.2
+            -179.0,
+            351.6
           ]
         },
         {
           "label": "B469",
-          "errM": 1.53,
+          "errM": 0.31,
           "pred": [
-            -203.3,
-            325.8
+            -208.0,
+            341.9
           ],
           "obs": [
-            -202.1,
-            324.8
+            -207.7,
+            341.8
+          ]
+        },
+        {
+          "label": "B466",
+          "errM": 0.11,
+          "pred": [
+            -246.0,
+            323.2
+          ],
+          "obs": [
+            -246.0,
+            323.1
           ]
         }
       ],
-      "method": "2D similarity fit to 6 shared Parcel 3.1 (1B) ghost-house & junction GCPs along Hazel Rd / Alder St (+2 held-out check plots)"
+      "method": "2D similarity fit to 6 shared Parcel 3.1 (1B) ghost houses (+3 held-out check houses)"
     },
     "vistry_parcel32": {
       "a": 0.1374896,
@@ -498,66 +510,82 @@
       ]
     },
     "dwh_willow_grove_r6_r7": {
-      "a": 0.2876643,
-      "b": 0.0106858,
-      "tx": -105.653,
-      "ty": -184.249,
-      "scale": 0.287863,
-      "rotationDeg": 2.127,
-      "rmseM": 1.96,
-      "maxFitResidualM": 2.37,
+      "a": 0.2906365,
+      "b": 0.0085933,
+      "tx": -107.161,
+      "ty": -186.067,
+      "scale": 0.290764,
+      "rotationDeg": 1.694,
+      "rmseM": 0.34,
+      "maxFitResidualM": 0.6,
       "fitResidualsM": [
-        1.44,
-        2.37,
-        1.7,
-        2.17
+        0.06,
+        0.6,
+        0.36,
+        0.43,
+        0.13,
+        0.06
       ],
-      "gcpCount": 4,
-      "dof": 4,
+      "gcpCount": 6,
+      "dof": 8,
       "fitLabels": [
-        "RB_PRIM",
-        "K123",
-        "K125",
-        "K126"
+        "OSM_1502853505",
+        "OSM_1501831233",
+        "OSM_1501405777",
+        "OSM_1501977669",
+        "OSM_1502768014",
+        "OSM_1502853505"
       ],
-      "checkCount": 3,
-      "independentCheckRmseM": 3.71,
-      "maxCheckResidualM": 6.18,
+      "checkCount": 4,
+      "independentCheckRmseM": 0.66,
+      "maxCheckResidualM": 0.95,
       "checkDetails": [
         {
-          "label": "K128",
-          "errM": 1.05,
+          "label": "OSM_1501405692",
+          "errM": 0.95,
           "pred": [
-            52.3,
-            -141.5
-          ],
-          "obs": [
-            52.7,
-            -140.5
-          ]
-        },
-        {
-          "label": "K130",
-          "errM": 1.43,
-          "pred": [
-            41.1,
-            -147.7
-          ],
-          "obs": [
-            40.6,
-            -146.3
-          ]
-        },
-        {
-          "label": "K127",
-          "errM": 6.18,
-          "pred": [
-            58.9,
-            -139.5
+            64.6,
+            -136.4
           ],
           "obs": [
             63.9,
             -135.8
+          ]
+        },
+        {
+          "label": "OSM_1507408009",
+          "errM": 0.45,
+          "pred": [
+            208.8,
+            -107.2
+          ],
+          "obs": [
+            208.5,
+            -107.5
+          ]
+        },
+        {
+          "label": "OSM_1502767998",
+          "errM": 0.1,
+          "pred": [
+            237.9,
+            222.5
+          ],
+          "obs": [
+            238.0,
+            222.4
+          ]
+        },
+        {
+          "label": "OSM_1502768027",
+          "errM": 0.79,
+          "pred": [
+            256.1,
+            179.6
+          ],
+          "obs": [
+            256.2,
+            180.3
           ]
         }
       ]
@@ -629,6 +657,248 @@
           ]
         }
       ]
+    },
+    "dwh_willow_grove_r1a": {
+      "a": 0.2907108,
+      "b": 0.0094658,
+      "tx": 51.859,
+      "ty": 33.322,
+      "scale": 0.290865,
+      "rotationDeg": 1.865,
+      "rmseM": 0.2,
+      "maxFitResidualM": 0.39,
+      "fitResidualsM": [
+        0.02,
+        0.04,
+        0.39,
+        0.1,
+        0.26,
+        0.02
+      ],
+      "gcpCount": 6,
+      "dof": 8,
+      "fitLabels": [
+        "OSM_1501831235",
+        "OSM_1501977682",
+        "OSM_1501831238",
+        "OSM_1501977715",
+        "OSM_1501831272",
+        "OSM_1501831235"
+      ],
+      "checkCount": 4,
+      "independentCheckRmseM": 0.29,
+      "maxCheckResidualM": 0.47,
+      "checkDetails": [
+        {
+          "label": "OSM_1501977692",
+          "errM": 0.04,
+          "pred": [
+            185.2,
+            200.6
+          ],
+          "obs": [
+            185.2,
+            200.6
+          ]
+        },
+        {
+          "label": "OSM_1501977684",
+          "errM": 0.06,
+          "pred": [
+            222.8,
+            172.3
+          ],
+          "obs": [
+            222.9,
+            172.3
+          ]
+        },
+        {
+          "label": "OSM_1501977669",
+          "errM": 0.47,
+          "pred": [
+            243.0,
+            178.7
+          ],
+          "obs": [
+            243.3,
+            178.4
+          ]
+        },
+        {
+          "label": "OSM_1501977673",
+          "errM": 0.33,
+          "pred": [
+            271.2,
+            150.1
+          ],
+          "obs": [
+            271.3,
+            149.8
+          ]
+        }
+      ]
+    },
+    "dwh_barratt_r8_r9_approved": {
+      "a": -0.0045076,
+      "b": 0.290433,
+      "tx": 234.083,
+      "ty": -540.955,
+      "scale": 0.290468,
+      "rotationDeg": 90.889,
+      "rmseM": 0.27,
+      "maxFitResidualM": 0.38,
+      "fitResidualsM": [
+        0.13,
+        0.25,
+        0.36,
+        0.23,
+        0.38,
+        0.13
+      ],
+      "gcpCount": 6,
+      "dof": 8,
+      "fitLabels": [
+        "OSM_1501341022",
+        "OSM_1502853509",
+        "OSM_1501341006",
+        "OSM_1502853490",
+        "OSM_1501405697",
+        "OSM_1501341022"
+      ],
+      "checkCount": 4,
+      "independentCheckRmseM": 0.5,
+      "maxCheckResidualM": 0.96,
+      "checkDetails": [
+        {
+          "label": "OSM_1501341003",
+          "errM": 0.08,
+          "pred": [
+            -91.5,
+            -259.9
+          ],
+          "obs": [
+            -91.5,
+            -259.9
+          ]
+        },
+        {
+          "label": "OSM_1592335392",
+          "errM": 0.16,
+          "pred": [
+            -44.7,
+            -336.3
+          ],
+          "obs": [
+            -44.5,
+            -336.4
+          ]
+        },
+        {
+          "label": "OSM_1501405682",
+          "errM": 0.96,
+          "pred": [
+            -17.8,
+            -155.4
+          ],
+          "obs": [
+            -18.0,
+            -154.5
+          ]
+        },
+        {
+          "label": "OSM_1501341011",
+          "errM": 0.26,
+          "pred": [
+            16.2,
+            -283.6
+          ],
+          "obs": [
+            16.3,
+            -283.5
+          ]
+        }
+      ]
+    },
+    "barratt_31_1b": {
+      "a": 0.1671218,
+      "b": -0.0043817,
+      "tx": -400.693,
+      "ty": 194.217,
+      "scale": 0.167179,
+      "rotationDeg": -1.502,
+      "rmseM": 0.67,
+      "maxFitResidualM": 1.07,
+      "fitResidualsM": [
+        1.07,
+        0.86,
+        0.27,
+        0.31,
+        0.41
+      ],
+      "gcpCount": 5,
+      "dof": 6,
+      "fitLabels": [
+        "P303",
+        "P306",
+        "P309",
+        "DWH_G2",
+        "RWN_HZ"
+      ],
+      "checkCount": 4,
+      "independentCheckRmseM": 0.99,
+      "maxCheckResidualM": 1.48,
+      "checkDetails": [
+        {
+          "label": "P304",
+          "errM": 1.17,
+          "pred": [
+            -175.7,
+            240.2
+          ],
+          "obs": [
+            -174.8,
+            240.9
+          ]
+        },
+        {
+          "label": "P305",
+          "errM": 1.48,
+          "pred": [
+            -170.8,
+            236.7
+          ],
+          "obs": [
+            -170.4,
+            238.1
+          ]
+        },
+        {
+          "label": "DWH_G1",
+          "errM": 0.34,
+          "pred": [
+            -104.9,
+            218.7
+          ],
+          "obs": [
+            -104.7,
+            219.0
+          ]
+        },
+        {
+          "label": "RWN_C3",
+          "errM": 0.48,
+          "pred": [
+            -179.7,
+            230.2
+          ],
+          "obs": [
+            -179.3,
+            230.6
+          ]
+        }
+      ],
+      "method": "2D similarity fit to 4 OSM construction footprints (303, 306, 309, DWH_G2) + Rowan/Hazel junction (+4 held-out checks)"
     }
   },
   "countsByPlan": {
@@ -644,27 +914,1048 @@
       "buildings": 35,
       "units": 38
     },
+    "v2-dwh-willow-grove-r1a": {
+      "buildings": 18,
+      "units": 19
+    },
     "v2-dwh-willow-grove": {
-      "buildings": 43,
-      "units": 177
+      "buildings": 66,
+      "units": 70
     },
     "v3-abbey-royal-gardens-svg": {
-      "buildings": 146,
-      "units": 198
+      "buildings": 151,
+      "units": 203
     },
     "v3-vistry-parcel32-archives-2025": {
       "buildings": 40,
       "units": 105
     },
     "v3-taylor-wimpey-ph1": {
-      "buildings": 35,
-      "units": 72
+      "buildings": 36,
+      "units": 73
     },
     "tc-urban-civic-26-00991-rem": {
       "buildings": 6,
       "units": 6
     }
   },
-  "droppedOsmBuildings": 124,
-  "removedOsmRoads": 29
+  "droppedOsmBuildings": 109,
+  "removedOsmRoads": 33,
+  "clippedOsmRoads": 38,
+  "droppedCrossPlanDuplicates": [
+    {
+      "droppedId": "V3-TW1-BLDG-2",
+      "sitePlanId": "v3-taylor-wimpey-ph1",
+      "keptId": "V3-TW2-BLDG-42",
+      "overlapFrac": 0.465,
+      "reason": "cross_plan_duplicate_gt_35pct_area"
+    }
+  ],
+  "roadClipAudit": [
+    {
+      "osmIndex": 52,
+      "name": null,
+      "cls": "construction",
+      "svc": null,
+      "originalLengthM": 14.3,
+      "keptLengthM": 0.0,
+      "removedLengthM": 14.3,
+      "keptParts": 0,
+      "fullyRemoved": true,
+      "reasons": [
+        "corridor:mp25-station-approach"
+      ]
+    },
+    {
+      "osmIndex": 53,
+      "name": null,
+      "cls": "construction",
+      "svc": null,
+      "originalLengthM": 87.6,
+      "keptLengthM": 32.5,
+      "removedLengthM": 55.1,
+      "keptParts": 1,
+      "fullyRemoved": false,
+      "reasons": [
+        "corridor:mp25-station-approach"
+      ]
+    },
+    {
+      "osmIndex": 106,
+      "name": null,
+      "cls": "tertiary",
+      "svc": null,
+      "originalLengthM": 149.3,
+      "keptLengthM": 132.2,
+      "removedLengthM": 17.1,
+      "keptParts": 2,
+      "fullyRemoved": false,
+      "reasons": [
+        "corridor:tc-boulevard"
+      ]
+    },
+    {
+      "osmIndex": 107,
+      "name": null,
+      "cls": "residential",
+      "svc": null,
+      "originalLengthM": 450.5,
+      "keptLengthM": 41.8,
+      "removedLengthM": 408.8,
+      "keptParts": 3,
+      "fullyRemoved": false,
+      "reasons": [
+        "corridor:gv-east-spine",
+        "corridor:gv-se-exit",
+        "coverage:parcel-greenway-view",
+        "coverage:parcel-town-centre",
+        "coverage:parcel-vistry-32"
+      ]
+    },
+    {
+      "osmIndex": 111,
+      "name": null,
+      "cls": "residential",
+      "svc": null,
+      "originalLengthM": 112.3,
+      "keptLengthM": 102.0,
+      "removedLengthM": 10.2,
+      "keptParts": 1,
+      "fullyRemoved": false,
+      "reasons": [
+        "corridor:bm-middleham-road"
+      ]
+    },
+    {
+      "osmIndex": 119,
+      "name": null,
+      "cls": "tertiary",
+      "svc": null,
+      "originalLengthM": 70.9,
+      "keptLengthM": 30.5,
+      "removedLengthM": 40.4,
+      "keptParts": 1,
+      "fullyRemoved": false,
+      "reasons": [
+        "corridor:mp25-station-approach"
+      ]
+    },
+    {
+      "osmIndex": 129,
+      "name": "Priory Road",
+      "cls": "residential",
+      "svc": null,
+      "originalLengthM": 103.6,
+      "keptLengthM": 94.1,
+      "removedLengthM": 9.5,
+      "keptParts": 1,
+      "fullyRemoved": false,
+      "reasons": [
+        "coverage:parcel-brook-meadows"
+      ]
+    },
+    {
+      "osmIndex": 156,
+      "name": null,
+      "cls": "residential",
+      "svc": null,
+      "originalLengthM": 147.6,
+      "keptLengthM": 128.3,
+      "removedLengthM": 19.3,
+      "keptParts": 1,
+      "fullyRemoved": false,
+      "reasons": [
+        "corridor:mp25-station-approach"
+      ]
+    },
+    {
+      "osmIndex": 202,
+      "name": null,
+      "cls": "residential",
+      "svc": null,
+      "originalLengthM": 8.5,
+      "keptLengthM": 0.0,
+      "removedLengthM": 8.5,
+      "keptParts": 0,
+      "fullyRemoved": true,
+      "reasons": [
+        "coverage:parcel-royal-gardens"
+      ]
+    },
+    {
+      "osmIndex": 219,
+      "name": null,
+      "cls": "path",
+      "svc": null,
+      "originalLengthM": 467.4,
+      "keptLengthM": 219.9,
+      "removedLengthM": 247.6,
+      "keptParts": 4,
+      "fullyRemoved": false,
+      "reasons": [
+        "coverage:parcel-dwh-willow-grove"
+      ]
+    },
+    {
+      "osmIndex": 225,
+      "name": "Sepia Way",
+      "cls": "residential",
+      "svc": null,
+      "originalLengthM": 105.5,
+      "keptLengthM": 104.5,
+      "removedLengthM": 1.0,
+      "keptParts": 1,
+      "fullyRemoved": false,
+      "reasons": [
+        "coverage:parcel-tw2"
+      ]
+    },
+    {
+      "osmIndex": 226,
+      "name": null,
+      "cls": "residential",
+      "svc": null,
+      "originalLengthM": 81.7,
+      "keptLengthM": 6.9,
+      "removedLengthM": 74.7,
+      "keptParts": 1,
+      "fullyRemoved": false,
+      "reasons": [
+        "coverage:parcel-royal-gardens"
+      ]
+    },
+    {
+      "osmIndex": 228,
+      "name": null,
+      "cls": "residential",
+      "svc": null,
+      "originalLengthM": 15.6,
+      "keptLengthM": 7.7,
+      "removedLengthM": 7.8,
+      "keptParts": 1,
+      "fullyRemoved": false,
+      "reasons": [
+        "corridor:tc-boulevard",
+        "coverage:parcel-town-centre"
+      ]
+    },
+    {
+      "osmIndex": 229,
+      "name": null,
+      "cls": "residential",
+      "svc": null,
+      "originalLengthM": 19.1,
+      "keptLengthM": 14.4,
+      "removedLengthM": 4.8,
+      "keptParts": 1,
+      "fullyRemoved": false,
+      "reasons": [
+        "coverage:parcel-vistry-32"
+      ]
+    },
+    {
+      "osmIndex": 230,
+      "name": null,
+      "cls": "residential",
+      "svc": null,
+      "originalLengthM": 32.5,
+      "keptLengthM": 0.0,
+      "removedLengthM": 32.5,
+      "keptParts": 0,
+      "fullyRemoved": true,
+      "reasons": [
+        "corridor:gv-east-spine",
+        "corridor:gv-north-loop"
+      ]
+    },
+    {
+      "osmIndex": 231,
+      "name": null,
+      "cls": "residential",
+      "svc": null,
+      "originalLengthM": 13.6,
+      "keptLengthM": 0.0,
+      "removedLengthM": 13.6,
+      "keptParts": 0,
+      "fullyRemoved": true,
+      "reasons": [
+        "corridor:gv-east-spine"
+      ]
+    },
+    {
+      "osmIndex": 232,
+      "name": null,
+      "cls": "residential",
+      "svc": null,
+      "originalLengthM": 26.0,
+      "keptLengthM": 0.0,
+      "removedLengthM": 26.0,
+      "keptParts": 0,
+      "fullyRemoved": true,
+      "reasons": [
+        "coverage:parcel-greenway-view"
+      ]
+    },
+    {
+      "osmIndex": 233,
+      "name": null,
+      "cls": "residential",
+      "svc": null,
+      "originalLengthM": 12.4,
+      "keptLengthM": 5.7,
+      "removedLengthM": 6.7,
+      "keptParts": 1,
+      "fullyRemoved": false,
+      "reasons": [
+        "corridor:gv-east-spine"
+      ]
+    },
+    {
+      "osmIndex": 243,
+      "name": null,
+      "cls": "path",
+      "svc": null,
+      "originalLengthM": 1016.3,
+      "keptLengthM": 950.1,
+      "removedLengthM": 66.2,
+      "keptParts": 2,
+      "fullyRemoved": false,
+      "reasons": [
+        "coverage:parcel-brook-meadows",
+        "coverage:parcel-royal-gardens"
+      ]
+    },
+    {
+      "osmIndex": 262,
+      "name": null,
+      "cls": "construction",
+      "svc": null,
+      "originalLengthM": 299.2,
+      "keptLengthM": 32.9,
+      "removedLengthM": 266.3,
+      "keptParts": 1,
+      "fullyRemoved": false,
+      "reasons": [
+        "coverage:parcel-town-centre"
+      ]
+    },
+    {
+      "osmIndex": 329,
+      "name": null,
+      "cls": "residential",
+      "svc": null,
+      "originalLengthM": 71.5,
+      "keptLengthM": 60.0,
+      "removedLengthM": 11.5,
+      "keptParts": 1,
+      "fullyRemoved": false,
+      "reasons": [
+        "corridor:wg31b-court-302-305",
+        "coverage:parcel-barratt-31"
+      ]
+    },
+    {
+      "osmIndex": 330,
+      "name": null,
+      "cls": "residential",
+      "svc": null,
+      "originalLengthM": 70.2,
+      "keptLengthM": 62.0,
+      "removedLengthM": 8.2,
+      "keptParts": 1,
+      "fullyRemoved": false,
+      "reasons": [
+        "corridor:wg31b-hazel-road",
+        "coverage:parcel-barratt-31"
+      ]
+    },
+    {
+      "osmIndex": 356,
+      "name": null,
+      "cls": "path",
+      "svc": null,
+      "originalLengthM": 502.6,
+      "keptLengthM": 492.2,
+      "removedLengthM": 10.4,
+      "keptParts": 1,
+      "fullyRemoved": false,
+      "reasons": [
+        "coverage:parcel-royal-gardens"
+      ]
+    },
+    {
+      "osmIndex": 369,
+      "name": "Copper Close",
+      "cls": "residential",
+      "svc": null,
+      "originalLengthM": 54.0,
+      "keptLengthM": 45.0,
+      "removedLengthM": 9.0,
+      "keptParts": 1,
+      "fullyRemoved": false,
+      "reasons": [
+        "coverage:parcel-tw2"
+      ]
+    },
+    {
+      "osmIndex": 370,
+      "name": "Violet Road",
+      "cls": "residential",
+      "svc": null,
+      "originalLengthM": 140.6,
+      "keptLengthM": 73.7,
+      "removedLengthM": 66.9,
+      "keptParts": 2,
+      "fullyRemoved": false,
+      "reasons": [
+        "coverage:parcel-tw2"
+      ]
+    },
+    {
+      "osmIndex": 371,
+      "name": "Verde Avenue",
+      "cls": "residential",
+      "svc": null,
+      "originalLengthM": 300.2,
+      "keptLengthM": 13.9,
+      "removedLengthM": 286.3,
+      "keptParts": 1,
+      "fullyRemoved": false,
+      "reasons": [
+        "corridor:tw2-north-ave",
+        "coverage:parcel-tw2"
+      ]
+    },
+    {
+      "osmIndex": 372,
+      "name": null,
+      "cls": "construction",
+      "svc": null,
+      "originalLengthM": 96.7,
+      "keptLengthM": 65.1,
+      "removedLengthM": 31.6,
+      "keptParts": 1,
+      "fullyRemoved": false,
+      "reasons": [
+        "coverage:parcel-tw2"
+      ]
+    },
+    {
+      "osmIndex": 373,
+      "name": "Sage Road",
+      "cls": "residential",
+      "svc": null,
+      "originalLengthM": 60.6,
+      "keptLengthM": 0.0,
+      "removedLengthM": 60.6,
+      "keptParts": 0,
+      "fullyRemoved": true,
+      "reasons": [
+        "coverage:parcel-tw2"
+      ]
+    },
+    {
+      "osmIndex": 374,
+      "name": null,
+      "cls": "service",
+      "svc": "driveway",
+      "originalLengthM": 60.9,
+      "keptLengthM": 47.3,
+      "removedLengthM": 13.6,
+      "keptParts": 1,
+      "fullyRemoved": false,
+      "reasons": [
+        "corridor:tw2-north-ave"
+      ]
+    },
+    {
+      "osmIndex": 375,
+      "name": "Crimson Close",
+      "cls": "service",
+      "svc": "driveway",
+      "originalLengthM": 51.1,
+      "keptLengthM": 7.9,
+      "removedLengthM": 43.2,
+      "keptParts": 1,
+      "fullyRemoved": false,
+      "reasons": [
+        "corridor:tw2-north-ave",
+        "coverage:parcel-tw2"
+      ]
+    },
+    {
+      "osmIndex": 376,
+      "name": null,
+      "cls": "service",
+      "svc": "driveway",
+      "originalLengthM": 13.2,
+      "keptLengthM": 0.0,
+      "removedLengthM": 13.2,
+      "keptParts": 0,
+      "fullyRemoved": true,
+      "reasons": [
+        "coverage:parcel-tw2"
+      ]
+    },
+    {
+      "osmIndex": 377,
+      "name": "Mahogany Road",
+      "cls": "residential",
+      "svc": null,
+      "originalLengthM": 62.6,
+      "keptLengthM": 0.0,
+      "removedLengthM": 62.6,
+      "keptParts": 0,
+      "fullyRemoved": true,
+      "reasons": [
+        "coverage:parcel-tw2"
+      ]
+    },
+    {
+      "osmIndex": 378,
+      "name": "Emmer Drive",
+      "cls": "residential",
+      "svc": null,
+      "originalLengthM": 142.4,
+      "keptLengthM": 0.0,
+      "removedLengthM": 142.4,
+      "keptParts": 0,
+      "fullyRemoved": true,
+      "reasons": [
+        "coverage:parcel-royal-gardens"
+      ]
+    },
+    {
+      "osmIndex": 379,
+      "name": "Grasmere Place",
+      "cls": "service",
+      "svc": "driveway",
+      "originalLengthM": 57.4,
+      "keptLengthM": 0.0,
+      "removedLengthM": 57.4,
+      "keptParts": 0,
+      "fullyRemoved": true,
+      "reasons": [
+        "coverage:parcel-royal-gardens"
+      ]
+    },
+    {
+      "osmIndex": 380,
+      "name": "Grasmere Place",
+      "cls": "service",
+      "svc": "driveway",
+      "originalLengthM": 62.5,
+      "keptLengthM": 0.0,
+      "removedLengthM": 62.5,
+      "keptParts": 0,
+      "fullyRemoved": true,
+      "reasons": [
+        "coverage:parcel-royal-gardens"
+      ]
+    },
+    {
+      "osmIndex": 381,
+      "name": "Millet Road",
+      "cls": "residential",
+      "svc": null,
+      "originalLengthM": 64.9,
+      "keptLengthM": 0.0,
+      "removedLengthM": 64.9,
+      "keptParts": 0,
+      "fullyRemoved": true,
+      "reasons": [
+        "coverage:parcel-royal-gardens"
+      ]
+    },
+    {
+      "osmIndex": 382,
+      "name": "Harvest Grove",
+      "cls": "residential",
+      "svc": null,
+      "originalLengthM": 92.1,
+      "keptLengthM": 0.0,
+      "removedLengthM": 92.1,
+      "keptParts": 0,
+      "fullyRemoved": true,
+      "reasons": [
+        "coverage:parcel-royal-gardens"
+      ]
+    },
+    {
+      "osmIndex": 383,
+      "name": "Redwinter Road",
+      "cls": "residential",
+      "svc": null,
+      "originalLengthM": 140.4,
+      "keptLengthM": 0.0,
+      "removedLengthM": 140.4,
+      "keptParts": 0,
+      "fullyRemoved": true,
+      "reasons": [
+        "coverage:parcel-royal-gardens"
+      ]
+    },
+    {
+      "osmIndex": 384,
+      "name": null,
+      "cls": "path",
+      "svc": null,
+      "originalLengthM": 75.7,
+      "keptLengthM": 17.9,
+      "removedLengthM": 57.8,
+      "keptParts": 1,
+      "fullyRemoved": false,
+      "reasons": [
+        "coverage:parcel-royal-gardens"
+      ]
+    },
+    {
+      "osmIndex": 386,
+      "name": null,
+      "cls": "construction",
+      "svc": null,
+      "originalLengthM": 64.5,
+      "keptLengthM": 0.0,
+      "removedLengthM": 64.5,
+      "keptParts": 0,
+      "fullyRemoved": true,
+      "reasons": [
+        "coverage:parcel-brook-meadows"
+      ]
+    },
+    {
+      "osmIndex": 387,
+      "name": null,
+      "cls": "construction",
+      "svc": null,
+      "originalLengthM": 65.6,
+      "keptLengthM": 13.9,
+      "removedLengthM": 51.6,
+      "keptParts": 1,
+      "fullyRemoved": false,
+      "reasons": [
+        "coverage:parcel-brook-meadows"
+      ]
+    },
+    {
+      "osmIndex": 388,
+      "name": null,
+      "cls": "construction",
+      "svc": null,
+      "originalLengthM": 58.5,
+      "keptLengthM": 10.9,
+      "removedLengthM": 47.6,
+      "keptParts": 1,
+      "fullyRemoved": false,
+      "reasons": [
+        "coverage:parcel-brook-meadows"
+      ]
+    },
+    {
+      "osmIndex": 389,
+      "name": null,
+      "cls": "construction",
+      "svc": null,
+      "originalLengthM": 95.4,
+      "keptLengthM": 0.0,
+      "removedLengthM": 95.4,
+      "keptParts": 0,
+      "fullyRemoved": true,
+      "reasons": [
+        "coverage:parcel-brook-meadows"
+      ]
+    },
+    {
+      "osmIndex": 428,
+      "name": null,
+      "cls": "path",
+      "svc": null,
+      "originalLengthM": 27.0,
+      "keptLengthM": 7.7,
+      "removedLengthM": 19.3,
+      "keptParts": 1,
+      "fullyRemoved": false,
+      "reasons": [
+        "coverage:parcel-royal-gardens"
+      ]
+    },
+    {
+      "osmIndex": 429,
+      "name": "Mead View",
+      "cls": "service",
+      "svc": "driveway",
+      "originalLengthM": 155.3,
+      "keptLengthM": 0.0,
+      "removedLengthM": 155.3,
+      "keptParts": 0,
+      "fullyRemoved": true,
+      "reasons": [
+        "coverage:parcel-royal-gardens"
+      ]
+    },
+    {
+      "osmIndex": 430,
+      "name": null,
+      "cls": "service",
+      "svc": "parking_aisle",
+      "originalLengthM": 6.2,
+      "keptLengthM": 0.0,
+      "removedLengthM": 6.2,
+      "keptParts": 0,
+      "fullyRemoved": true,
+      "reasons": [
+        "coverage:parcel-royal-gardens"
+      ]
+    },
+    {
+      "osmIndex": 431,
+      "name": null,
+      "cls": "service",
+      "svc": "parking_aisle",
+      "originalLengthM": 5.5,
+      "keptLengthM": 0.0,
+      "removedLengthM": 5.5,
+      "keptParts": 0,
+      "fullyRemoved": true,
+      "reasons": [
+        "coverage:parcel-royal-gardens"
+      ]
+    },
+    {
+      "osmIndex": 432,
+      "name": null,
+      "cls": "service",
+      "svc": "parking_aisle",
+      "originalLengthM": 4.4,
+      "keptLengthM": 0.0,
+      "removedLengthM": 4.4,
+      "keptParts": 0,
+      "fullyRemoved": true,
+      "reasons": [
+        "coverage:parcel-royal-gardens"
+      ]
+    },
+    {
+      "osmIndex": 433,
+      "name": null,
+      "cls": "service",
+      "svc": "parking_aisle",
+      "originalLengthM": 6.4,
+      "keptLengthM": 0.0,
+      "removedLengthM": 6.4,
+      "keptParts": 0,
+      "fullyRemoved": true,
+      "reasons": [
+        "coverage:parcel-royal-gardens"
+      ]
+    },
+    {
+      "osmIndex": 434,
+      "name": null,
+      "cls": "service",
+      "svc": "parking_aisle",
+      "originalLengthM": 5.2,
+      "keptLengthM": 0.0,
+      "removedLengthM": 5.2,
+      "keptParts": 0,
+      "fullyRemoved": true,
+      "reasons": [
+        "coverage:parcel-royal-gardens"
+      ]
+    },
+    {
+      "osmIndex": 435,
+      "name": null,
+      "cls": "service",
+      "svc": "parking_aisle",
+      "originalLengthM": 4.7,
+      "keptLengthM": 0.0,
+      "removedLengthM": 4.7,
+      "keptParts": 0,
+      "fullyRemoved": true,
+      "reasons": [
+        "coverage:parcel-royal-gardens"
+      ]
+    },
+    {
+      "osmIndex": 437,
+      "name": null,
+      "cls": "path",
+      "svc": null,
+      "originalLengthM": 152.8,
+      "keptLengthM": 80.7,
+      "removedLengthM": 72.2,
+      "keptParts": 1,
+      "fullyRemoved": false,
+      "reasons": [
+        "coverage:parcel-town-centre"
+      ]
+    },
+    {
+      "osmIndex": 486,
+      "name": "Harvest Grove",
+      "cls": "service",
+      "svc": "driveway",
+      "originalLengthM": 55.9,
+      "keptLengthM": 0.0,
+      "removedLengthM": 55.9,
+      "keptParts": 0,
+      "fullyRemoved": true,
+      "reasons": [
+        "coverage:parcel-royal-gardens"
+      ]
+    },
+    {
+      "osmIndex": 487,
+      "name": "Mead View",
+      "cls": "service",
+      "svc": "driveway",
+      "originalLengthM": 45.1,
+      "keptLengthM": 0.0,
+      "removedLengthM": 45.1,
+      "keptParts": 0,
+      "fullyRemoved": true,
+      "reasons": [
+        "coverage:parcel-royal-gardens"
+      ]
+    },
+    {
+      "osmIndex": 490,
+      "name": "Barley Road",
+      "cls": "service",
+      "svc": "driveway",
+      "originalLengthM": 74.9,
+      "keptLengthM": 0.0,
+      "removedLengthM": 74.9,
+      "keptParts": 0,
+      "fullyRemoved": true,
+      "reasons": [
+        "coverage:parcel-royal-gardens"
+      ]
+    },
+    {
+      "osmIndex": 493,
+      "name": null,
+      "cls": "service",
+      "svc": "driveway",
+      "originalLengthM": 19.9,
+      "keptLengthM": 0.0,
+      "removedLengthM": 19.9,
+      "keptParts": 0,
+      "fullyRemoved": true,
+      "reasons": [
+        "corridor:tw2-north-ave"
+      ]
+    },
+    {
+      "osmIndex": 781,
+      "name": "Lakeside Drive",
+      "cls": "residential",
+      "svc": null,
+      "originalLengthM": 38.5,
+      "keptLengthM": 28.6,
+      "removedLengthM": 9.9,
+      "keptParts": 1,
+      "fullyRemoved": false,
+      "reasons": [
+        "coverage:parcel-dwh-willow-grove"
+      ]
+    },
+    {
+      "osmIndex": 867,
+      "name": null,
+      "cls": "path",
+      "svc": null,
+      "originalLengthM": 21.5,
+      "keptLengthM": 0.0,
+      "removedLengthM": 21.5,
+      "keptParts": 0,
+      "fullyRemoved": true,
+      "reasons": [
+        "coverage:parcel-dwh-willow-grove"
+      ]
+    },
+    {
+      "osmIndex": 868,
+      "name": "Daisy Lane",
+      "cls": "residential",
+      "svc": null,
+      "originalLengthM": 60.5,
+      "keptLengthM": 47.7,
+      "removedLengthM": 12.8,
+      "keptParts": 1,
+      "fullyRemoved": false,
+      "reasons": [
+        "coverage:parcel-dwh-willow-grove"
+      ]
+    },
+    {
+      "osmIndex": 869,
+      "name": null,
+      "cls": "construction",
+      "svc": null,
+      "originalLengthM": 243.9,
+      "keptLengthM": 0.0,
+      "removedLengthM": 243.9,
+      "keptParts": 0,
+      "fullyRemoved": true,
+      "reasons": [
+        "coverage:parcel-dwh-willow-grove"
+      ]
+    },
+    {
+      "osmIndex": 870,
+      "name": null,
+      "cls": "construction",
+      "svc": null,
+      "originalLengthM": 120.3,
+      "keptLengthM": 0.0,
+      "removedLengthM": 120.3,
+      "keptParts": 0,
+      "fullyRemoved": true,
+      "reasons": [
+        "coverage:parcel-dwh-willow-grove"
+      ]
+    },
+    {
+      "osmIndex": 887,
+      "name": null,
+      "cls": "residential",
+      "svc": null,
+      "originalLengthM": 60.8,
+      "keptLengthM": 31.9,
+      "removedLengthM": 28.9,
+      "keptParts": 2,
+      "fullyRemoved": false,
+      "reasons": [
+        "coverage:parcel-dwh-r1a"
+      ]
+    },
+    {
+      "osmIndex": 888,
+      "name": null,
+      "cls": "residential",
+      "svc": null,
+      "originalLengthM": 281.8,
+      "keptLengthM": 214.9,
+      "removedLengthM": 66.9,
+      "keptParts": 1,
+      "fullyRemoved": false,
+      "reasons": [
+        "coverage:parcel-dwh-r1a"
+      ]
+    },
+    {
+      "osmIndex": 908,
+      "name": null,
+      "cls": "path",
+      "svc": null,
+      "originalLengthM": 17.0,
+      "keptLengthM": 0.0,
+      "removedLengthM": 17.0,
+      "keptParts": 0,
+      "fullyRemoved": true,
+      "reasons": [
+        "coverage:parcel-dwh-willow-grove"
+      ]
+    },
+    {
+      "osmIndex": 1066,
+      "name": "Willowsway Road",
+      "cls": "residential",
+      "svc": null,
+      "originalLengthM": 183.6,
+      "keptLengthM": 180.8,
+      "removedLengthM": 2.8,
+      "keptParts": 1,
+      "fullyRemoved": false,
+      "reasons": [
+        "coverage:parcel-dwh-willow-grove"
+      ]
+    },
+    {
+      "osmIndex": 1068,
+      "name": null,
+      "cls": "residential",
+      "svc": null,
+      "originalLengthM": 55.8,
+      "keptLengthM": 4.0,
+      "removedLengthM": 51.8,
+      "keptParts": 1,
+      "fullyRemoved": false,
+      "reasons": [
+        "coverage:parcel-dwh-r1a"
+      ]
+    },
+    {
+      "osmIndex": 1069,
+      "name": null,
+      "cls": "residential",
+      "svc": null,
+      "originalLengthM": 41.1,
+      "keptLengthM": 0.0,
+      "removedLengthM": 41.1,
+      "keptParts": 0,
+      "fullyRemoved": true,
+      "reasons": [
+        "coverage:parcel-dwh-r1a"
+      ]
+    },
+    {
+      "osmIndex": 1070,
+      "name": "Bluebell Road",
+      "cls": "service",
+      "svc": "driveway",
+      "originalLengthM": 168.8,
+      "keptLengthM": 82.4,
+      "removedLengthM": 86.4,
+      "keptParts": 2,
+      "fullyRemoved": false,
+      "reasons": [
+        "coverage:parcel-dwh-r1a"
+      ]
+    },
+    {
+      "osmIndex": 1214,
+      "name": "Bluebell Road",
+      "cls": "service",
+      "svc": "driveway",
+      "originalLengthM": 24.4,
+      "keptLengthM": 0.0,
+      "removedLengthM": 24.4,
+      "keptParts": 0,
+      "fullyRemoved": true,
+      "reasons": [
+        "coverage:parcel-dwh-r1a"
+      ]
+    },
+    {
+      "osmIndex": 1226,
+      "name": null,
+      "cls": "path",
+      "svc": null,
+      "originalLengthM": 38.4,
+      "keptLengthM": 8.8,
+      "removedLengthM": 29.6,
+      "keptParts": 1,
+      "fullyRemoved": false,
+      "reasons": [
+        "coverage:parcel-dwh-willow-grove"
+      ]
+    },
+    {
+      "osmIndex": 1312,
+      "name": "Bluebell Road",
+      "cls": "service",
+      "svc": "driveway",
+      "originalLengthM": 74.0,
+      "keptLengthM": 32.0,
+      "removedLengthM": 42.0,
+      "keptParts": 1,
+      "fullyRemoved": false,
+      "reasons": [
+        "coverage:parcel-dwh-r1a"
+      ]
+    }
+  ]
 }

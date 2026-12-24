@@ -390,17 +390,17 @@ export function buildTownLayer(context) {
 
   const MINOR_SERVICE_TYPES = new Set(['driveway', 'parking_aisle', 'drive-through']);
   const roadStyles = {
-    trunk: { width: 11.5, color: 0x4d545c, kerb: 2.4, kerbColor: 0xd2d0c8, dash: [4.0, 5.0, 0.25, 0xdde0de] },
-    primary: { width: 9.2, color: 0x555d65, kerb: 2.4, kerbColor: 0xd2d0c8, dash: [4.0, 5.0, 0.25, 0xdde0de] },
-    secondary: { width: 8.0, color: 0x5e666e, kerb: 2.4, kerbColor: 0xd2d0c8, dash: [4.0, 5.0, 0.25, 0xdde0de] },
-    tertiary: { width: 6.8, color: 0x687078, kerb: 2.4, kerbColor: 0xd2d0c8 },
-    residential: { width: 5.5, color: 0x727a82, devColor: 0x6c747c, kerb: 2.4, kerbColor: 0xd2d0c8 },
-    service: { width: 3.5, color: 0x8c9296 },
-    service_minor: { width: 2.6, color: 0xa7acae },
-    construction: { width: 5.0, color: 0xb89668 },
-    planned_primary: { width: 7.4, color: 0x9c8c74, kerb: 2.4, kerbColor: 0xdfd5c2, dash: [3.5, 4.5, 0.30, 0xf2eadc] },
-    planned_residential: { width: 5.2, color: 0xa89a84, kerb: 2.4, kerbColor: 0xdfd5c2, dash: [3.5, 4.5, 0.30, 0xf2eadc] },
-    path: { width: 2.0, color: 0xc7beaa },
+    trunk: { width: 11.5, color: 0x565e66, kerb: 2.2, kerbColor: 0xd8d6cf, dash: [4.0, 5.0, 0.25, 0xe4e6e3] },
+    primary: { width: 9.2, color: 0x626a72, kerb: 2.2, kerbColor: 0xd8d6cf, dash: [4.0, 5.0, 0.25, 0xe4e6e3] },
+    secondary: { width: 8.0, color: 0x737b83, kerb: 2.0, kerbColor: 0xdad8d0, dash: [4.0, 5.0, 0.22, 0xe4e6e3] },
+    tertiary: { width: 6.8, color: 0x828a92, kerb: 1.8, kerbColor: 0xdcdad2 },
+    residential: { width: 5.5, color: 0x8e959c, devColor: 0x7d868e, kerb: 1.8, kerbColor: 0xe0ded7 },
+    service: { width: 3.5, color: 0xa4a9ad },
+    service_minor: { width: 2.6, color: 0xb7bcbe },
+    construction: { width: 5.0, color: 0xc2a378 },
+    planned_primary: { width: 7.4, color: 0xa4947c, kerb: 2.0, kerbColor: 0xe4dccb, dash: [3.5, 4.5, 0.30, 0xf2eadc] },
+    planned_residential: { width: 5.2, color: 0xb0a38e, kerb: 1.8, kerbColor: 0xe4dccb, dash: [3.5, 4.5, 0.30, 0xf2eadc] },
+    path: { width: 2.0, color: 0xcfc7b5 },
   };
 
   function makeRoadBuckets() {

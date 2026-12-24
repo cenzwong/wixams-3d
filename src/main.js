@@ -6,6 +6,7 @@ import { buildPlotLayer } from './scene/plotLayer.js';
 import { buildSitePlanLayer } from './scene/sitePlanLayer.js';
 import { createCameraRig } from './scene/cameraRig.js';
 import { createLabelsOverlay } from './scene/labels.js';
+import { mountSvgFallback } from './scene/svgFallback.js';
 import { mountAppUI } from './ui/appUI.js';
 
 const stage = document.getElementById('stage');
@@ -22,28 +23,45 @@ async function boot() {
 
     loaderText.textContent = 'Building 3D town geometry…';
 
-    let uiRef = null;
-    let cameraRig = null;
-
-    const engine = createEngine(stage, {
-      onTick(dt) {
-        if (cameraRig) cameraRig.tick(dt);
-      },
-      onCameraMove(camera, controls) {
-        if (uiRef) uiRef.updateHud(camera, controls);
-      },
-    });
-
-    cameraRig = createCameraRig(engine);
-
-    const townLayer = buildTownLayer(data.context);
-    engine.scene.add(townLayer.group);
-
     const allPlots = [
       ...(data.plots?.plots || []),
       ...(data.developerPlans?.plots || []),
     ];
     const developerParcels = data.developerPlans?.parcels || [];
+    const uiRoot = document.getElementById('ui-root');
+    const forceSvgFallback = window.location.hash.includes('fallback=svg');
+
+    if (forceSvgFallback) {
+      mountSvgFallback(stage, uiRoot, { ...data, allPlots, developerParcels }, { reason: 'Forced 2D fallback' });
+      loaderEl.classList.add('is-hidden');
+      setTimeout(() => loaderEl.remove(), 350);
+      return;
+    }
+
+    let uiRef = null;
+    let cameraRig = null;
+    let engine;
+    try {
+      engine = createEngine(stage, {
+        onTick(dt) {
+          if (cameraRig) cameraRig.tick(dt);
+        },
+        onCameraMove(camera, controls) {
+          if (uiRef) uiRef.updateHud(camera, controls);
+        },
+      });
+    } catch (webglErr) {
+      console.warn('WebGL unavailable, mounting interactive 2D SVG map fallback:', webglErr);
+      mountSvgFallback(stage, uiRoot, { ...data, allPlots, developerParcels }, { reason: 'WebGL unavailable' });
+      loaderEl.classList.add('is-hidden');
+      setTimeout(() => loaderEl.remove(), 350);
+      return;
+    }
+
+    cameraRig = createCameraRig(engine);
+
+    const townLayer = buildTownLayer(data.context);
+    engine.scene.add(townLayer.group);
 
     const zoneLayer = buildZoneLayer(data.zones, developerParcels);
     engine.scene.add(zoneLayer.group);
