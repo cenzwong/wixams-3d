@@ -1,3 +1,4 @@
+import { detailedAlignment } from '../scene/sitePlanLayer.js';
 import * as THREE from 'three';
 import {
   VISUAL_MODES,
@@ -170,6 +171,11 @@ export function mountAppUI({
         <button type="button" class="link-btn" id="btn-sp-quick-2d">2D Top-Down</button>
       </div>
       <div class="sp-toolbar">
+        <div class="sp-jumps" aria-label="Focus on a site plan">
+          <button data-sheet="v3-taylor-wimpey-ph2">Cromwell II</button>
+          <button data-sheet="v3-tilia-hopkins-greenway-view-2025">Greenway</button>
+          <button data-sheet="v2-barratt-31-1b-sales">Willow 1B</button>
+        </div>
         <select id="sp-version-filter" aria-label="Filter plans by version">
           <option value="sales_preferred" selected>Sales plans (planning fallback)</option>
           <option value="all">All versions (Sales + Planning CAD)</option>
@@ -365,7 +371,7 @@ export function mountAppUI({
   hud.innerHTML = `
     <div class="hud-meta-row">
       <div class="scale-bar" id="scale-bar"><div class="scale-bar__line" id="scale-bar-line"></div><span id="scale-bar-label">100 m</span></div>
-      <div class="hud-conf-pill" id="hud-conf-pill" title="Approved planning sheets georeferenced to sub-metre checkpoints">Aligned · &le;1 m (V2)</div>
+      <div class="hud-conf-pill" id="hud-conf-pill" title="Accuracy varies by drawing">Illustrative model</div>
     </div>
     <div class="hud-coords" id="hud-coords">52.08530°N, 0.47180°W</div>
     <div class="hud-buttons">
@@ -460,7 +466,21 @@ export function mountAppUI({
   // --- Source Site Plans Inspector Renderer ---
   const spListEl = sidebar.querySelector('#sp-list');
   function renderSourcePlansList() {
+    updatePlanBanner();
     const states = sitePlanLayer.getPlanStates();
+    const pill = hud.querySelector('#hud-conf-pill');
+    const active = state.conceptualView === 'source-plans' ? sitePlanLayer.getVisibleIds() : [];
+    const single = active.length === 1 && sitePlanLayer.entries.get(active[0]);
+    const alignment = single?.plan?.alignment || {};
+    const quality = detailedAlignment(alignment) ? 'Checked' : 'Approximate';
+    const error = alignment.independentCheckRmseM;
+    pill.textContent = single
+      ? single.textureStatus === 'loaded'
+        ? quality + (error == null ? '' : ' · RMSE ' + error + ' m')
+        : 'Plan · ' + single.textureStatus.replaceAll('_', ' ')
+      : active.length ? active.length + ' plans · mixed accuracy' : 'Illustrative model';
+    pill.title = single ? single.plan.title + ' · ' + (alignment.checkCount || 0) + ' independent checks' : 'Accuracy varies by drawing';
+    pill.classList.toggle('approx', active.length > 0 && !detailedAlignment(alignment));
     const filterVillage = state.planVillageFilter;
     const filterDev = state.planDeveloperFilter.toLowerCase();
     const filterVersion = state.planVersionFilter;
@@ -489,6 +509,8 @@ export function mountAppUI({
       missing_plan: 4,
     };
     filtered.sort((a, b) => {
+      const visibility = Number(!!states[b.id]?.visible) - Number(!!states[a.id]?.visible);
+      if (visibility) return visibility;
       const rDiff = (rank[a.coverageStatus] ?? 9) - (rank[b.coverageStatus] ?? 9);
       if (rDiff !== 0) return rDiff;
       return getPlanVersionMeta(a).sortRank - getPlanVersionMeta(b).sortRank;
@@ -534,7 +556,7 @@ export function mountAppUI({
             </div>
             <div class="sp-card__badges">
               <span class="sp-badge ${ver.badgeClass}">${esc(ver.label)}</span>
-              <span class="sp-badge ${p.coverageStatus === 'georeferenced_overlay' ? 'is-good' : p.coverageStatus === 'missing_plan' ? 'is-miss' : p.coverageStatus === 'superseded' ? 'is-sup' : ''}">${esc(rmseBadge)}</span>
+              <span class="sp-badge ${p.coverageStatus === 'georeferenced_overlay' ? (detailedAlignment(al) ? 'is-good' : 'approx') : p.coverageStatus === 'missing_plan' ? 'is-miss' : p.coverageStatus === 'superseded' ? 'is-sup' : ''}">${esc(rmseBadge + (hasOverlay && !detailedAlignment(al) ? ' · Approximate' : ''))}</span>
               ${statusLabel ? `<span class="sp-tex-note">${esc(statusLabel)}</span>` : ''}
             </div>
             <div class="sp-card__meta">
@@ -588,6 +610,22 @@ export function mountAppUI({
       });
     });
   }
+  sidebar.querySelectorAll('[data-sheet]').forEach(button => {
+    button.onclick = () => {
+      const id = button.dataset.sheet;
+      const bounds = sitePlanLayer.focusPlanBounds(id);
+      if (!bounds) return;
+      for (const key of ['version', 'village', 'developer']) {
+        const filter = sidebar.querySelector('#sp-' + key + '-filter');
+        filter.value = 'all';
+        filter.dispatchEvent(new Event('change'));
+      }
+      sitePlanLayer.setPlanVisible(id, true);
+      spListEl.scrollTop = 0;
+      cameraRig.focusExtent(bounds);
+      if (window.innerWidth <= 820) sidebar.classList.remove('is-open');
+    };
+  });
   sitePlanLayer.onStateChange(renderSourcePlansList);
 
   // --- State Sync & Conceptual Views ---
@@ -674,9 +712,21 @@ export function mountAppUI({
     syncHash();
   }
 
+  function updatePlanBanner() {
+    if (state.conceptualView !== 'source-plans') return;
+    const ids = sitePlanLayer.getVisibleIds();
+    const plan = ids.length === 1 ? sitePlanLayer.entries.get(ids[0]).plan : null;
+    const mode = state.cameraDim === '2d' ? '2D · North up' : '3D · Perspective';
+    viewBanner.textContent = mode + '  /  ' + (plan?.title || (ids.length ? ids.length + ' plans' : 'Select a plan'));
+    for (const btn of sidebar.querySelectorAll('[data-sheet]')) {
+      btn.setAttribute('aria-pressed', String(ids.includes(btn.dataset.sheet)));
+    }
+  }
+
   function setCameraDim(dim) {
     const next = engine.setCameraMode(dim);
     state.cameraDim = next;
+    updatePlanBanner();
     header.querySelectorAll('#dim-toggle button').forEach((b) => {
       b.classList.toggle('is-active', b.dataset.dim === next);
     });
@@ -730,7 +780,7 @@ export function mountAppUI({
 
     if (isSource) {
       viewBanner.hidden = false;
-      viewBanner.innerHTML = '<strong>Source Site Plans</strong> — 2D North-up, sales plans prioritised (planning CAD fallback where no sales sheet exists).';
+      updatePlanBanner();
       renderSourcePlansList();
     } else {
       viewBanner.hidden = true;
@@ -1272,13 +1322,13 @@ export function mountAppUI({
       worldH = 2 * effDist * Math.tan(THREE.MathUtils.degToRad(engine.perspCamera.fov * 0.5));
     }
     const pxPerM = vh / Math.max(1, worldH);
-    const steps = [10, 25, 50, 100, 250, 500];
-    let bestM = 100;
-    for (const m of steps) {
-      if (m * pxPerM >= 46 && m * pxPerM <= 140) { bestM = m; break; }
-    }
-    scaleLine.style.width = `${Math.round(Math.max(36, Math.min(150, bestM * pxPerM)))}px`;
-    scaleLabel.textContent = `${bestM} m`;
+    // Use a real 1/2/5 scale interval, never clamp line width independently.
+    const unit = 10 ** Math.floor(Math.log10(100 / pxPerM));
+    const bestM = [5, 2, 1].find(n => n * unit * pxPerM <= 120) * unit;
+    const width = Math.round(bestM * pxPerM) + 'px';
+    if (scaleLine.style.width !== width) scaleLine.style.width = width;
+    const caption = Number(bestM.toPrecision(3)) + ' m';
+    if (scaleLabel.textContent !== caption) scaleLabel.textContent = caption;
     plotLayer.updateLOD(effDist);
     if (gardenLayer) gardenLayer.updateLOD(effDist);
     if (buildingDetailsLayer) buildingDetailsLayer.updateLOD(effDist);

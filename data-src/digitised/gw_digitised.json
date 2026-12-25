@@ -3043,35 +3043,35 @@
       "bedrooms": 3,
       "storeys": 2,
       "heightM": 7.5,
-      "widthM": 8.01,
-      "depthM": 8.02,
-      "orientationDeg": 45.6,
-      "x": -518.32,
-      "z": 256.86,
+      "widthM": 6.12,
+      "depthM": 9.01,
+      "orientationDeg": 115.6,
+      "x": -498.79,
+      "z": 252.58,
       "footprint": [
         [
-          -518.38,
-          262.52
+          -499.57,
+          247.21
         ],
         [
-          -512.65,
-          256.91
+          -494.05,
+          249.85
         ],
         [
-          -518.26,
-          251.19
+          -498.01,
+          257.94
         ],
         [
-          -523.99,
-          256.8
+          -503.53,
+          255.3
         ]
       ],
       "planningStatus": "reserved_matters_approved",
-      "planningNote": "Plot 56 (The Flatford, Hopkins Homes) digitised from official Greenway View joint vector brochure (Oct 2025). Roof/elevation shape is illustrative pending detailed approved elevations.",
+      "planningNote": "Illustrative roof trace from joint sales plan. Wall lines and boundaries unverified.",
       "constructionStatus": "planned",
       "geometryConfidence": "developer_illustrative",
       "geometryAccuracy": "site_plan_gcp_aligned",
-      "sourceLabel": "Tilia & Hopkins Homes \u2014 Greenway View Joint Vector Site Plan (Oct 2025)",
+      "sourceLabel": "Hopkins Greenway View joint raster, Oct 2025 \u00b7 roof outline",
       "sourceUrl": "https://www.hopkinshomes.co.uk/developments/bedfordshire/wixams/hopkins-homes-at-wixams/",
       "isProposed": false
     },
@@ -3094,35 +3094,35 @@
       "bedrooms": 3,
       "storeys": 2,
       "heightM": 7.5,
-      "widthM": 8.82,
-      "depthM": 12.38,
-      "orientationDeg": 296.2,
-      "x": -496.06,
-      "z": 253.84,
+      "widthM": 6.12,
+      "depthM": 9.01,
+      "orientationDeg": 115.6,
+      "x": -493.27,
+      "z": 255.22,
       "footprint": [
         [
-          -488.56,
-          252.61
+          -494.05,
+          249.85
         ],
         [
-          -499.67,
-          247.15
+          -488.53,
+          252.49
         ],
         [
-          -503.56,
-          255.07
+          -492.49,
+          260.58
         ],
         [
-          -492.45,
-          260.53
+          -498.01,
+          257.94
         ]
       ],
       "planningStatus": "reserved_matters_approved",
-      "planningNote": "Plot 57 (The Flatford, Hopkins Homes) digitised from official Greenway View joint vector brochure (Oct 2025). Roof/elevation shape is illustrative pending detailed approved elevations.",
+      "planningNote": "Illustrative roof trace from joint sales plan. Wall lines and boundaries unverified.",
       "constructionStatus": "planned",
       "geometryConfidence": "developer_illustrative",
       "geometryAccuracy": "site_plan_gcp_aligned",
-      "sourceLabel": "Tilia & Hopkins Homes \u2014 Greenway View Joint Vector Site Plan (Oct 2025)",
+      "sourceLabel": "Hopkins Greenway View joint raster, Oct 2025 \u00b7 roof outline",
       "sourceUrl": "https://www.hopkinshomes.co.uk/developments/bedfordshire/wixams/hopkins-homes-at-wixams/",
       "isProposed": false
     },
@@ -3145,35 +3145,35 @@
       "bedrooms": 3,
       "storeys": 2,
       "heightM": 7.5,
-      "widthM": 6.49,
-      "depthM": 6.74,
-      "orientationDeg": 209.5,
-      "x": -482.52,
-      "z": 249.6,
+      "widthM": 6.05,
+      "depthM": 9.01,
+      "orientationDeg": 121.8,
+      "x": -481.51,
+      "z": 261.8,
       "footprint": [
         [
-          -483.85,
-          245.12
+          -481.91,
+          256.25
         ],
         [
-          -487.05,
-          250.77
+          -476.77,
+          259.44
         ],
         [
-          -481.19,
-          254.09
+          -481.1,
+          267.35
         ],
         [
-          -477.99,
-          248.44
+          -486.24,
+          264.15
         ]
       ],
       "planningStatus": "reserved_matters_approved",
-      "planningNote": "Plot 58 (The Flatford, Hopkins Homes) digitised from official Greenway View joint vector brochure (Oct 2025). Roof/elevation shape is illustrative pending detailed approved elevations.",
+      "planningNote": "Illustrative roof trace from joint sales plan. Wall lines and boundaries unverified.",
       "constructionStatus": "planned",
       "geometryConfidence": "developer_illustrative",
       "geometryAccuracy": "site_plan_gcp_aligned",
-      "sourceLabel": "Tilia & Hopkins Homes \u2014 Greenway View Joint Vector Site Plan (Oct 2025)",
+      "sourceLabel": "Hopkins Greenway View joint raster, Oct 2025 \u00b7 roof outline",
       "sourceUrl": "https://www.hopkinshomes.co.uk/developments/bedfordshire/wixams/hopkins-homes-at-wixams/",
       "isProposed": false
     },
@@ -3196,35 +3196,35 @@
       "bedrooms": 3,
       "storeys": 2,
       "heightM": 7.5,
-      "widthM": 8.83,
-      "depthM": 12.27,
-      "orientationDeg": 301.5,
-      "x": -478.8,
-      "z": 263.52,
+      "widthM": 6.05,
+      "depthM": 9.01,
+      "orientationDeg": 121.8,
+      "x": -476.36,
+      "z": 264.99,
       "footprint": [
         [
-          -471.26,
-          262.97
+          -476.77,
+          259.44
         ],
         [
-          -481.72,
-          256.55
+          -471.63,
+          262.63
         ],
         [
-          -486.34,
-          264.07
+          -475.95,
+          270.54
         ],
         [
-          -475.87,
-          270.49
+          -481.1,
+          267.35
         ]
       ],
       "planningStatus": "reserved_matters_approved",
-      "planningNote": "Plot 59 (The Flatford, Hopkins Homes) digitised from official Greenway View joint vector brochure (Oct 2025). Roof/elevation shape is illustrative pending detailed approved elevations.",
+      "planningNote": "Illustrative roof trace from joint sales plan. Wall lines and boundaries unverified.",
       "constructionStatus": "planned",
       "geometryConfidence": "developer_illustrative",
       "geometryAccuracy": "site_plan_gcp_aligned",
-      "sourceLabel": "Tilia & Hopkins Homes \u2014 Greenway View Joint Vector Site Plan (Oct 2025)",
+      "sourceLabel": "Hopkins Greenway View joint raster, Oct 2025 \u00b7 roof outline",
       "sourceUrl": "https://www.hopkinshomes.co.uk/developments/bedfordshire/wixams/hopkins-homes-at-wixams/",
       "isProposed": false
     },
@@ -3247,35 +3247,35 @@
       "bedrooms": 3,
       "storeys": 2,
       "heightM": 7.5,
-      "widthM": 6.5,
-      "depthM": 6.73,
-      "orientationDeg": 301.8,
-      "x": -465.57,
-      "z": 260.88,
+      "widthM": 6.47,
+      "depthM": 8.97,
+      "orientationDeg": 31.5,
+      "x": -455.98,
+      "z": 279.23,
       "footprint": [
         [
-          -461.0,
-          259.88
+          -461.44,
+          279.55
         ],
         [
-          -466.72,
-          256.34
+          -458.06,
+          274.03
         ],
         [
-          -470.14,
-          261.87
+          -450.53,
+          278.91
         ],
         [
-          -464.42,
-          265.41
+          -453.91,
+          284.42
         ]
       ],
       "planningStatus": "reserved_matters_approved",
-      "planningNote": "Plot 60 (The Flatford, Hopkins Homes) digitised from official Greenway View joint vector brochure (Oct 2025). Roof/elevation shape is illustrative pending detailed approved elevations.",
+      "planningNote": "Illustrative roof trace from joint sales plan. Wall lines and boundaries unverified.",
       "constructionStatus": "planned",
       "geometryConfidence": "developer_illustrative",
       "geometryAccuracy": "site_plan_gcp_aligned",
-      "sourceLabel": "Tilia & Hopkins Homes \u2014 Greenway View Joint Vector Site Plan (Oct 2025)",
+      "sourceLabel": "Hopkins Greenway View joint raster, Oct 2025 \u00b7 roof outline",
       "sourceUrl": "https://www.hopkinshomes.co.uk/developments/bedfordshire/wixams/hopkins-homes-at-wixams/",
       "isProposed": false
     },

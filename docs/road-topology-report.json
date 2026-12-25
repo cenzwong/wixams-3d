@@ -2,9 +2,9 @@
   "disclaimer": "Review candidates only. Nothing is auto-snapped because cul-de-sacs, private drives, parking courts, and future phased connections are legitimate dead ends. Verify against approved site plans and independent georeferencing before changing geometry.",
   "summary": {
     "totalRoads": 1285,
-    "planVehicularRoads": 42,
-    "planVehicularEndpoints": 84,
-    "endpointsGt10m": 6,
+    "planVehicularRoads": 43,
+    "planVehicularEndpoints": 86,
+    "endpointsGt10m": 7,
     "endpoints2_5To10m": 9,
     "supersededOsmRoads": 0,
     "partialOverlapOsmRoads30To60Pct": 1,
@@ -38,19 +38,6 @@
       "nearestRoad": "wg31b-court-302-305"
     },
     {
-      "id": "tw2-sage-west",
-      "name": "Sage Road",
-      "sitePlanId": "v3-taylor-wimpey-ph2",
-      "cls": "residential",
-      "endpoint": "start",
-      "xz": [
-        -269.0,
-        -462.6
-      ],
-      "gapM": 35.6,
-      "nearestRoad": "osm:construction"
-    },
-    {
       "id": "rg-north-loop",
       "name": "Royal Gardens North Loop",
       "sitePlanId": "v3-abbey-royal-gardens-svg",
@@ -77,6 +64,19 @@
       "nearestRoad": "v32-oregano-way"
     },
     {
+      "id": "tw2-sage-west",
+      "name": "Sage Road",
+      "sitePlanId": "v3-taylor-wimpey-ph2",
+      "cls": "residential",
+      "endpoint": "start",
+      "xz": [
+        -244.1,
+        -478.1
+      ],
+      "gapM": 14.8,
+      "nearestRoad": "osm:construction"
+    },
+    {
       "id": "v32-sorrel-lane",
       "name": "Sorrel Lane",
       "sitePlanId": "v3-vistry-parcel32-archives-2025",
@@ -86,8 +86,21 @@
         -686.5,
         47.4
       ],
-      "gapM": 12.5,
+      "gapM": 12.4,
       "nearestRoad": "gv-north-loop"
+    },
+    {
+      "id": "tw2-north-ave",
+      "name": null,
+      "sitePlanId": "v3-taylor-wimpey-ph2",
+      "cls": "residential",
+      "endpoint": "end",
+      "xz": [
+        -237.3,
+        -554.9
+      ],
+      "gapM": 10.9,
+      "nearestRoad": "tw2-mahogany-loop"
     }
   ],
   "endpoints2_5To10m": [
@@ -144,6 +157,19 @@
       "nearestRoad": "osm:tertiary"
     },
     {
+      "id": "tw2-mahogany-loop",
+      "name": "Mahogany Road (Ph 2)",
+      "sitePlanId": "v3-taylor-wimpey-ph2",
+      "cls": "residential",
+      "endpoint": "end",
+      "xz": [
+        -247.4,
+        -550.9
+      ],
+      "gapM": 7.9,
+      "nearestRoad": "tw2-north-ave"
+    },
+    {
       "id": "wg31b-parking-460-464",
       "name": null,
       "sitePlanId": "developer_site_plan",
@@ -155,19 +181,6 @@
       ],
       "gapM": 3.7,
       "nearestRoad": "Rowan Road"
-    },
-    {
-      "id": "tw2-north-ave",
-      "name": null,
-      "sitePlanId": "v3-taylor-wimpey-ph2",
-      "cls": "residential",
-      "endpoint": "end",
-      "xz": [
-        -237.3,
-        -554.9
-      ],
-      "gapM": 3.3,
-      "nearestRoad": "tw2-mahogany-loop"
     },
     {
       "id": "wg31b-court-404-409",

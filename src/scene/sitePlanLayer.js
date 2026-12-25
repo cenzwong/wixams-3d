@@ -14,6 +14,14 @@ import {
  * single-plan mode (multiMode = false) with all plans initially hidden so
  * overlapping transparent quads do not shimmer or sort ambiguously.
  */
+export function detailedAlignment(a = {}) {
+  const checks = a.checkDetails || [];
+  return Number.isFinite(a.independentCheckRmseM) && a.independentCheckRmseM >= 0
+    && a.independentCheckRmseM <= 2 && checks.length >= 3 && checks.length === a.checkCount
+    && new Set(checks.map(d => d.label)).size === checks.length
+    && checks.every(d => d.label && Number.isFinite(d.errM) && d.errM >= 0 && d.errM <= 4);
+}
+
 export function buildSitePlanLayer(inventory, { maxAnisotropy = 4 } = {}) {
   const group = new THREE.Group();
   group.name = 'SitePlanOverlayLayer';
@@ -101,9 +109,7 @@ export function buildSitePlanLayer(inventory, { maxAnisotropy = 4 } = {}) {
   function frameStyleForPlan(plan) {
     if (plan.coverageStatus === 'superseded') return { color: 0x8a7a9c, dashed: true };
     const al = plan.alignment || {};
-    const fitOk = al.rmseM != null && al.rmseM <= 8;
-    const checkOk = al.independentCheckRmseM == null || al.independentCheckRmseM <= 8;
-    if (plan.coverageStatus === 'georeferenced_overlay' && fitOk && checkOk) {
+    if (plan.coverageStatus === 'georeferenced_overlay' && detailedAlignment(al)) {
       return { color: 0x23493f, dashed: false };
     }
     return { color: 0xc4832b, dashed: true };
@@ -259,6 +265,7 @@ export function buildSitePlanLayer(inventory, { maxAnisotropy = 4 } = {}) {
     if (next && !multiMode) {
       hideAllExcept(id);
     }
+    if (next) updateSwipe(entry);
     entry.visible = next;
     entry.mesh.visible = next;
     entry.frame.visible = next && showFrames;
@@ -337,7 +344,7 @@ export function buildSitePlanLayer(inventory, { maxAnisotropy = 4 } = {}) {
     } else {
       entry.mesh.material.opacity = Math.min(0.28, clamped * 0.25);
     }
-    emitChange();
+    // Preserve pointer capture on the active opacity input.
   }
 
   function setShowFrames(vis) {
@@ -362,6 +369,7 @@ export function buildSitePlanLayer(inventory, { maxAnisotropy = 4 } = {}) {
         (tex) => {
           if (!entry.visible) {
             if (!multiMode) hideAllExcept(id);
+            updateSwipe(entry);
             entry.visible = true;
             entry.mesh.visible = true;
             entry.frame.visible = showFrames;
@@ -407,12 +415,23 @@ export function buildSitePlanLayer(inventory, { maxAnisotropy = 4 } = {}) {
 
   function setSwipeFraction(val) {
     swipeFrac = Math.max(0.02, Math.min(1.0, Number(val)));
-    for (const entry of entries.values()) {
-      const nextGeo = makeCornerQuadGeo(entry.corners, LAYER_Y.sitePlan, entry.cropUv, swipeFrac);
-      entry.mesh.geometry.dispose();
-      entry.mesh.geometry = nextGeo;
-    }
-    emitChange();
+    for (const entry of entries.values()) if (entry.visible) updateSwipe(entry);
+  }
+
+  function updateSwipe(entry) {
+    const geo = entry.mesh.geometry;
+    const { position, uv } = geo.attributes;
+    const [tl, tr, br, bl] = entry.corners;
+    const [left, , right] = entry.cropUv;
+    const s = swipeFrac;
+    position.setX(1, tl[0] + (tr[0] - tl[0]) * s);
+    position.setZ(1, tl[1] + (tr[1] - tl[1]) * s);
+    position.setX(2, bl[0] + (br[0] - bl[0]) * s);
+    position.setZ(2, bl[1] + (br[1] - bl[1]) * s);
+    uv.setX(1, left + (right - left) * s);
+    uv.setX(2, left + (right - left) * s);
+    position.needsUpdate = uv.needsUpdate = true;
+    geo.computeBoundingSphere();
   }
 
   return {

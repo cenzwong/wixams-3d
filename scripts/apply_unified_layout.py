@@ -381,6 +381,8 @@ def main() -> None:
         ))
     ]
     new_roads = list(gw["roads"]) + list(other["roads"]) + list(dwh.get("roads", []))
+    from trace_v3 import retrace
+    retrace(new_roads, all_tfs)
     all_merged_roads = kept_roads + new_roads
 
     # 2) Build developer-plans plots (Town Centre 6 conceptual blocks + all digitised developer buildings)

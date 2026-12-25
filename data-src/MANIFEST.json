@@ -1,6 +1,6 @@
 {
   "policy": "Canonical versioned inputs for reproducible data generation. Digitised vectors are frozen inputs; optional re-digitisation uses $WIXAMS_DIGITISE_WORKDIR.",
-  "fileCount": 21,
+  "fileCount": 22,
   "files": [
     {
       "path": "data-src/digitised/council_approved_digitised.json",
@@ -20,8 +20,8 @@
     },
     {
       "path": "data-src/digitised/gw_digitised.json",
-      "sha256": "c2cce5e79aa47b71a37853c13ccb0da1a92123fd900224a8db4ec83b3594350d",
-      "bytes": 252771,
+      "sha256": "b88b6e8236ee3ae6c92284156ac66c2a74be62d693ffb01bbbf8fcf35ac0a3fa",
+      "bytes": 252210,
       "origin": "S2 (740e7403) / digitise_greenway_view.py",
       "description": "Frozen digitised Greenway View buildings, roads & greens (168 units)",
       "licence": "Derivative of Tilia/Hopkins joint brochure PDFs; third-party copyright"
@@ -169,6 +169,14 @@
       "origin": "S1 (cb7f3ebc)",
       "description": "Wixams Residents Google My Maps KML export",
       "licence": "Wixams Residents community map; attribution required"
+    },
+    {
+      "path": "data-src/digitised/v3_road_traces.json",
+      "origin": "scripts/trace_v3.py",
+      "description": "Road centre lines in joint Greenway View and Cromwell Phase 2 preview pixels",
+      "licence": "Derived from developer site plans, third-party copyright",
+      "sha256": "79a408fe9fc5ea6d59fb2994ad5577175ba0b310ebcf66b50b76ac46ac962804",
+      "bytes": 5693
     }
   ]
 }

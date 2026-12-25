@@ -10577,8 +10577,8 @@
     }
   },
   "droppedOsmBuildings": 353,
-  "removedOsmRoads": 83,
-  "clippedOsmRoads": 50,
+  "removedOsmRoads": 84,
+  "clippedOsmRoads": 49,
   "droppedCrossPlanDuplicates": [
     {
       "droppedId": "V3-TW1-BLDG-2",
@@ -10926,8 +10926,8 @@
       "cls": "residential",
       "svc": null,
       "originalLengthM": 13.6,
-      "keptLengthM": 3.9,
-      "removedLengthM": 9.8,
+      "keptLengthM": 4.9,
+      "removedLengthM": 8.7,
       "keptParts": 1,
       "fullyRemoved": false,
       "reasons": [
@@ -10954,10 +10954,10 @@
       "cls": "residential",
       "svc": null,
       "originalLengthM": 12.4,
-      "keptLengthM": 3.8,
-      "removedLengthM": 8.6,
-      "keptParts": 1,
-      "fullyRemoved": false,
+      "keptLengthM": 0.0,
+      "removedLengthM": 12.4,
+      "keptParts": 0,
+      "fullyRemoved": true,
       "reasons": [
         "corridor:gv-east-spine"
       ]
@@ -11109,11 +11109,12 @@
       "cls": "construction",
       "svc": null,
       "originalLengthM": 96.7,
-      "keptLengthM": 65.1,
-      "removedLengthM": 31.6,
+      "keptLengthM": 57.2,
+      "removedLengthM": 39.5,
       "keptParts": 1,
       "fullyRemoved": false,
       "reasons": [
+        "corridor:tw2-sage-west",
         "coverage:parcel-tw2"
       ]
     },
@@ -11156,7 +11157,6 @@
       "keptParts": 0,
       "fullyRemoved": true,
       "reasons": [
-        "corridor:tw2-mahogany-loop",
         "corridor:tw2-north-ave",
         "coverage:parcel-tw2"
       ]

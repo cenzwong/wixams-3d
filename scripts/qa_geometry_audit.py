@@ -378,8 +378,12 @@ def grade_alignments(inv: dict) -> list[dict]:
         chk_rmse = al.get("independentCheckRmseM")
         chk_cnt = al.get("checkCount") or 0
         details = al.get("checkDetails") or []
-        max_chk = max((float(d["errM"]) for d in details if d.get("errM") is not None), default=None)
-        if chk_rmse is not None and chk_cnt >= 3 and chk_rmse <= 2.0 and (max_chk is None or max_chk <= 4.0):
+        errors = [d.get("errM") for d in details]
+        valid = (len(errors) == chk_cnt and all(
+            type(e) in (int, float) and math.isfinite(e) and e >= 0 for e in errors
+        ) and len({d.get("label") for d in details if d.get("label")}) == chk_cnt)
+        max_chk = max(errors) if valid and errors else None
+        if chk_rmse is not None and chk_cnt >= 3 and chk_rmse <= 2.0 and (max_chk is not None and max_chk <= 4.0):
             grade = "detailed_ok"
         elif chk_rmse is not None and chk_rmse <= 5.0 and chk_cnt >= 2:
             grade = "approximate_moderate"

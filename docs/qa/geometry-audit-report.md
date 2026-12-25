@@ -6,14 +6,14 @@
 | --- | ---: |
 | Total building/plot records | 1523 (341 Barratt + 1182 dev plans) |
 | Total road polylines | 1285 |
-| Carriageway collisions (>0.10 m, vertices + edges) | 127 (dev/plan: 89, osm: 38) |
-| Kerb-only overlaps (outside asphalt) | 38 |
+| Carriageway collisions (>0.10 m, vertices + edges) | 99 (dev/plan: 61, osm: 38) |
+| Kerb-only overlaps (outside asphalt) | 41 |
 | Genuine building-vs-building overlaps | 38 |
 | Shared-wall terrace contacts (<0.5 m² & <5%) | 35 |
 | Zero-nudge max raw→output displacement | 0.0000 m (0/1176 >2 cm) |
 | Cross-plan duplicates dropped (>35% area) | 1 |
 | OSM roads corridor-clipped | 133 |
-| Road graph components / disconnected plan roads | 17 / 0 |
+| Road graph components / disconnected plan roads | 16 / 0 |
 | Plot 476 reaches wider Wixams network | True |
 | Dev greens crossed by vehicular roads | 0 |
 | Dev greens containing buildings | 0 |
@@ -26,10 +26,10 @@
 | `barratt-31-ph1-approved` | 2 |
 | `barratt-31-ph2-approved` | 16 |
 | `brook-meadows` | 15 |
-| `cromwell-place-tw` | 26 |
+| `cromwell-place-tw` | 21 |
 | `dwh-31-ph1` | 7 |
 | `dwh-31-ph2` | 1 |
-| `greenway-view` | 25 |
+| `greenway-view` | 2 |
 | `parcel-32` | 11 |
 | `r8-r9` | 8 |
 | `royal-gardens` | 16 |
@@ -41,7 +41,7 @@
 | `v2-barratt-r8r9-2021-planning` | 0.27 | 0.5 | 0.96 | 4 | `detailed_ok` |
 | `v2-barratt-r8r9-2025-sales` | 5.92 | 5.14 | 6.38 | 3 | `approximate` |
 | `v2-barratt-31-1b-sales` | 0.67 | 0.99 | 1.48 | 4 | `detailed_ok` |
-| `v2-barratt-31-2b-sales` | 0.35 | 0.24 | 0.31 | 2 | `approximate_moderate` |
+| `v2-barratt-31-2b-sales` | 0.35 | 0.24 | None | 2 | `approximate_moderate` |
 | `v2-dwh-barratt-parcel31-ph1` | 0.8 | 1.01 | 1.2 | 4 | `detailed_ok` |
 | `v2-dwh-barratt-parcel31-ph2` | 1.24 | 2.03 | 2.55 | 4 | `approximate_moderate` |
 | `v2-dwh-31-1d-sales` | 0.3 | 0.28 | 0.86 | 21 | `detailed_ok` |

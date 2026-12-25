@@ -182,6 +182,10 @@ export function createEngine(container, { onTick, onCameraMove } = {}) {
       activeCamera = orthoCamera;
       cameraMode = '2d';
       controls.object = orthoCamera;
+      // OrbitControls caches its original Y-up basis. Keep the map exactly
+      // vertical even when damping is still active from a perspective orbit.
+      controls.minPolarAngle = controls.maxPolarAngle = 0;
+      sun.castShadow = false;
       controls.enableRotate = false;
       controls.screenSpacePanning = true;
       controls.minZoom = 0.25;
@@ -200,6 +204,9 @@ export function createEngine(container, { onTick, onCameraMove } = {}) {
       activeCamera = perspCamera;
       cameraMode = '3d';
       controls.object = perspCamera;
+      controls.minPolarAngle = 0.08;
+      controls.maxPolarAngle = Math.PI * 0.472;
+      sun.castShadow = true;
       controls.enableRotate = true;
       controls.screenSpacePanning = false;
       scene.fog = sceneFog;
@@ -257,6 +264,7 @@ export function createEngine(container, { onTick, onCameraMove } = {}) {
       orthoCamera.position.x = t.x;
       orthoCamera.position.z = t.z;
       orthoCamera.position.y = 1800;
+      orthoCamera.lookAt(t);
     }
   }
 
