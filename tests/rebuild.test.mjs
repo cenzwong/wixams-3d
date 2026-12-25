@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, readdirSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { searchAll } from '../src/data/filters.js';
@@ -151,4 +151,28 @@ test('searchAll ranks separated Tilia and Hopkins Greenway View parcels first', 
   const hopkinsHits = searchAll('Hopkins', allPlots, zones, [], dp.parcels);
   assert.equal(hopkinsHits[0].type, 'parcel');
   assert.equal(hopkinsHits[0].item.id, 'parcel-hopkins-greenway-view');
+});
+
+test('Willow Grove brochure site plans (pages 20, 21, 22) are committed, georeferenced, and cropped', () => {
+  const inv = readJson('public/data/site-plan-inventory.json');
+  const ids = [
+    'v2-barratt-willow-grove-lakeside-sales',
+    'v2-barratt-willow-grove-tawny-sales',
+    'v2-dwh-31-1d-brochure-p22',
+  ];
+  for (const id of ids) {
+    const plan = inv.plans.find((p) => p.id === id);
+    assert.ok(plan, `missing brochure plan ${id}`);
+    assert.equal(plan.coverageStatus, 'georeferenced_overlay', `${id} must be georeferenced_overlay`);
+    assert.ok(
+      Array.isArray(plan.overlayAsset?.cropUV) && plan.overlayAsset.cropUV.length === 4,
+      `${id} missing 4-element cropUV`
+    );
+    assert.ok(
+      typeof plan.alignment?.independentCheckRmseM === 'number' && plan.alignment.independentCheckRmseM <= 4.0,
+      `${id} check RMSE too high: ${plan.alignment?.independentCheckRmseM}`
+    );
+    const rel = plan.overlayAsset.localPath.replace(/^\.\//, '');
+    assert.ok(existsSync(join(root, 'public', rel)), `missing committed asset: public/${rel}`);
+  }
 });

@@ -2567,6 +2567,33 @@
       "grade": "detailed_ok"
     },
     {
+      "id": "v2-barratt-willow-grove-lakeside-sales",
+      "title": "Barratt Homes \u2014 Willow Grove Lakeside & Willowsway Site Plan (Brochure p.20)",
+      "fitRmseM": 0.79,
+      "checkRmseM": 0.83,
+      "maxCheckM": 2.09,
+      "checkCount": 60,
+      "grade": "detailed_ok"
+    },
+    {
+      "id": "v2-barratt-willow-grove-tawny-sales",
+      "title": "Barratt Homes \u2014 Willow Grove Tawny Avenue & Harlequin Crescent Site Plan (Brochure p.21)",
+      "fitRmseM": 0.6,
+      "checkRmseM": 0.61,
+      "maxCheckM": 1.5,
+      "checkCount": 27,
+      "grade": "detailed_ok"
+    },
+    {
+      "id": "v2-dwh-31-1d-brochure-p22",
+      "title": "David Wilson Homes \u2014 Willow Grove Phase 1 Brochure Site Plan (H8774 Rev B, p.22)",
+      "fitRmseM": 0.48,
+      "checkRmseM": 0.46,
+      "maxCheckM": 0.97,
+      "checkCount": 25,
+      "grade": "detailed_ok"
+    },
+    {
       "id": "v2-dwh-r7-sales",
       "title": "David Wilson Homes \u2014 Interactive Site Plan R7 (Parcel R7)",
       "fitRmseM": 1.01,

@@ -10,27 +10,27 @@
       "5_osm_os"
     ],
     "summary": {
-      "totalPlans": 31,
-      "georeferencedOverlays": 22,
+      "totalPlans": 34,
+      "georeferencedOverlays": 25,
       "georeferencedPartial": 0,
       "cataloguedNotGeoreferenced": 5,
       "missingPlans": 2,
       "supersededPlans": 2,
       "recordedConflicts": 4,
       "planCoverage": {
-        "savedGeoreferenced": 22,
+        "savedGeoreferenced": 25,
         "savedNotGeoreferenced": 2,
         "cataloguedUrlOnly": 3,
         "missingPlan": 2,
         "superseded": 2
       },
       "modelCoverage": {
-        "completeFootprints": 13,
+        "completeFootprints": 14,
         "partialFootprints": 6,
         "roadsAndParcelOnly": 2,
         "parcelOutlineOnly": 1,
         "conceptualMassing": 1,
-        "none": 8
+        "none": 10
       },
       "totalSupersededOsmBuildings": 0
     }
@@ -821,6 +821,12 @@
       "drawingDate": "2026-12-25",
       "format": "PNG -> JPG (committed)",
       "url": "https://www.dwh.co.uk/new-homes/dev001897-willow-grove/",
+      "alternateUrls": [
+        {
+          "label": "Willow Grove Brochure p.22 (H8774 ID-EF-800 Rev B)",
+          "url": "https://pitchbookproperty.sharepoint.com/sites/PitchbookPropertySales/Shared%20Documents/Forms/AllItems.aspx?id=%2Fsites%2FPitchbookPropertySales%2FShared%20Documents%2FDevelopments%2FWillow%20Grove%20%2D%20Bedford%20MK42%209AW%2FWillow%20Grove%20%2D%20Brochure%2Epdf&parent=%2Fsites%2FPitchbookPropertySales%2FShared%20Documents%2FDevelopments%2FWillow%20Grove%20%2D%20Bedford%20MK42%209AW&p=true&ga=1&share=cQp0gGuQ0XStQZcSMWtt9YhtEgUDPhxO%2Dv%2DvTTgXVVQn7BIlnw"
+        }
+      ],
       "coverageStatus": "georeferenced_overlay",
       "geometryConfidence": "developer_illustrative",
       "planningStatus": "reserved_matters_approved",
@@ -1124,6 +1130,1560 @@
         "uncertaintyNote": null
       },
       "notes": "Live DWH Interactive Site Plan 3.1 captured from dwh.co.uk/new-homes/dev001897-willow-grove/. 60/61 retail pins crosswalked to CAD roofs with exact GBP listed prices & sales statuses.",
+      "planCoverage": "saved_georeferenced",
+      "modelCoverage": "complete_footprints",
+      "unitCounts": null
+    },
+    {
+      "id": "v2-barratt-willow-grove-lakeside-sales",
+      "title": "Barratt Homes \u2014 Willow Grove Lakeside & Willowsway Site Plan (Brochure p.20)",
+      "developer": "Barratt Homes",
+      "development": "Willow Grove",
+      "phase": "Earlier Phase \u2014 Lakeside Drive, Willowsway Road & Dane Lane Lake (Brochure p.20)",
+      "village": "v2-willow-grove",
+      "villageName": "Willow Grove (Village 2)",
+      "sourceTier": "2_developer_site_plan",
+      "drawingRef": "Willow-Grove-Brochure-p20",
+      "revision": "Pitchbook Property Brochure p.20 (archived 2026-12-25)",
+      "planningRef": "Earlier Willow Grove Barratt phase (built, corroborated by OSM)",
+      "drawingDate": "2026-12-25",
+      "format": "JPG (committed)",
+      "url": "https://pitchbookproperty.sharepoint.com/sites/PitchbookPropertySales/Shared%20Documents/Forms/AllItems.aspx?id=%2Fsites%2FPitchbookPropertySales%2FShared%20Documents%2FDevelopments%2FWillow%20Grove%20%2D%20Bedford%20MK42%209AW%2FWillow%20Grove%20%2D%20Brochure%2Epdf&parent=%2Fsites%2FPitchbookPropertySales%2FShared%20Documents%2FDevelopments%2FWillow%20Grove%20%2D%20Bedford%20MK42%209AW&p=true&ga=1&share=cQp0gGuQ0XStQZcSMWtt9YhtEgUDPhxO%2Dv%2DvTTgXVVQn7BIlnw",
+      "coverageStatus": "georeferenced_overlay",
+      "geometryConfidence": "developer_illustrative",
+      "planningStatus": "reserved_matters_approved",
+      "plotDigitisationStatus": "osm_corroborated_partial",
+      "overlayAsset": {
+        "localPath": "./site-plans/barratt_willow_grove_lakeside_p20.jpg",
+        "imageSize": [
+          1024,
+          687
+        ],
+        "licensing": "third_party_repo_reference",
+        "cropUV": [
+          0.17,
+          0.19,
+          0.9,
+          0.875
+        ]
+      },
+      "alignment": {
+        "method": "2D similarity fit to 121 matched OSM buildings + 60 held-out checks (Lakeside Dr, Willowsway Rd, Red Salmon Rd & Dane Lane Lake; rot 0.29\u00b0)",
+        "rmseM": 0.79,
+        "independentCheckRmseM": 0.83,
+        "rotationDeg": 0.29,
+        "scale": 0.56582,
+        "gcpCount": 121,
+        "checkCount": 60,
+        "cornersXZ": [
+          [
+            97.19,
+            -242.72
+          ],
+          [
+            676.58,
+            -239.76
+          ],
+          [
+            674.6,
+            148.95
+          ],
+          [
+            95.2,
+            145.99
+          ]
+        ],
+        "checkDetails": [
+          {
+            "label": "OSM_1501405774",
+            "errM": 0.59,
+            "pred": [
+              225.2,
+              19.5
+            ],
+            "obs": [
+              224.7,
+              19.7
+            ]
+          },
+          {
+            "label": "OSM_1501405767",
+            "errM": 2.09,
+            "pred": [
+              242.4,
+              32.2
+            ],
+            "obs": [
+              241.3,
+              30.5
+            ]
+          },
+          {
+            "label": "OSM_1501405770",
+            "errM": 1.1,
+            "pred": [
+              247.8,
+              50.2
+            ],
+            "obs": [
+              248.6,
+              50.8
+            ]
+          },
+          {
+            "label": "OSM_1501405747",
+            "errM": 0.6,
+            "pred": [
+              263.6,
+              23.2
+            ],
+            "obs": [
+              263.0,
+              23.0
+            ]
+          },
+          {
+            "label": "OSM_1501405709",
+            "errM": 0.63,
+            "pred": [
+              272.0,
+              4.7
+            ],
+            "obs": [
+              272.5,
+              5.1
+            ]
+          },
+          {
+            "label": "OSM_1501405742",
+            "errM": 1.0,
+            "pred": [
+              279.6,
+              26.7
+            ],
+            "obs": [
+              280.0,
+              27.6
+            ]
+          },
+          {
+            "label": "OSM_1501405780",
+            "errM": 1.15,
+            "pred": [
+              287.3,
+              -31.6
+            ],
+            "obs": [
+              287.0,
+              -32.8
+            ]
+          },
+          {
+            "label": "OSM_1502627293",
+            "errM": 0.65,
+            "pred": [
+              295.0,
+              58.6
+            ],
+            "obs": [
+              295.6,
+              58.7
+            ]
+          },
+          {
+            "label": "OSM_1501405745",
+            "errM": 0.11,
+            "pred": [
+              300.2,
+              2.9
+            ],
+            "obs": [
+              300.2,
+              3.0
+            ]
+          },
+          {
+            "label": "OSM_1501405805",
+            "errM": 0.84,
+            "pred": [
+              305.3,
+              -25.5
+            ],
+            "obs": [
+              306.1,
+              -25.2
+            ]
+          },
+          {
+            "label": "OSM_1501977737",
+            "errM": 1.37,
+            "pred": [
+              309.0,
+              30.3
+            ],
+            "obs": [
+              307.8,
+              30.9
+            ]
+          },
+          {
+            "label": "OSM_1501977738",
+            "errM": 1.07,
+            "pred": [
+              318.5,
+              -11.8
+            ],
+            "obs": [
+              318.5,
+              -12.9
+            ]
+          },
+          {
+            "label": "OSM_1501405751",
+            "errM": 1.36,
+            "pred": [
+              325.6,
+              10.1
+            ],
+            "obs": [
+              324.4,
+              10.6
+            ]
+          },
+          {
+            "label": "OSM_1501405752",
+            "errM": 0.82,
+            "pred": [
+              330.5,
+              5.8
+            ],
+            "obs": [
+              331.0,
+              5.2
+            ]
+          },
+          {
+            "label": "OSM_1501405808",
+            "errM": 0.45,
+            "pred": [
+              333.8,
+              -43.5
+            ],
+            "obs": [
+              333.9,
+              -43.1
+            ]
+          },
+          {
+            "label": "OSM_1502627295",
+            "errM": 1.28,
+            "pred": [
+              339.1,
+              61.1
+            ],
+            "obs": [
+              337.8,
+              61.2
+            ]
+          },
+          {
+            "label": "OSM_1502627287",
+            "errM": 1.62,
+            "pred": [
+              341.6,
+              0.3
+            ],
+            "obs": [
+              340.0,
+              0.5
+            ]
+          },
+          {
+            "label": "OSM_1502627286",
+            "errM": 0.47,
+            "pred": [
+              343.7,
+              -2.0
+            ],
+            "obs": [
+              343.5,
+              -2.4
+            ]
+          },
+          {
+            "label": "OSM_1502627288",
+            "errM": 0.54,
+            "pred": [
+              347.3,
+              -4.8
+            ],
+            "obs": [
+              347.0,
+              -5.3
+            ]
+          },
+          {
+            "label": "OSM_1502627297",
+            "errM": 0.6,
+            "pred": [
+              353.1,
+              58.4
+            ],
+            "obs": [
+              353.6,
+              58.0
+            ]
+          },
+          {
+            "label": "OSM_1501405757",
+            "errM": 0.25,
+            "pred": [
+              356.5,
+              23.3
+            ],
+            "obs": [
+              356.6,
+              23.1
+            ]
+          },
+          {
+            "label": "OSM_1501405718",
+            "errM": 0.81,
+            "pred": [
+              366.5,
+              16.9
+            ],
+            "obs": [
+              367.3,
+              16.8
+            ]
+          },
+          {
+            "label": "OSM_1502627299",
+            "errM": 0.64,
+            "pred": [
+              368.5,
+              49.7
+            ],
+            "obs": [
+              369.1,
+              49.9
+            ]
+          },
+          {
+            "label": "OSM_1501405754",
+            "errM": 0.32,
+            "pred": [
+              376.1,
+              7.7
+            ],
+            "obs": [
+              376.1,
+              8.0
+            ]
+          },
+          {
+            "label": "OSM_1501405753",
+            "errM": 0.27,
+            "pred": [
+              379.3,
+              5.4
+            ],
+            "obs": [
+              379.5,
+              5.3
+            ]
+          },
+          {
+            "label": "OSM_1501405717",
+            "errM": 0.56,
+            "pred": [
+              385.0,
+              39.0
+            ],
+            "obs": [
+              385.5,
+              39.3
+            ]
+          },
+          {
+            "label": "OSM_1501405760",
+            "errM": 0.6,
+            "pred": [
+              391.9,
+              -4.3
+            ],
+            "obs": [
+              392.4,
+              -3.9
+            ]
+          },
+          {
+            "label": "OSM_1501405792",
+            "errM": 0.45,
+            "pred": [
+              394.4,
+              -43.5
+            ],
+            "obs": [
+              394.0,
+              -43.2
+            ]
+          },
+          {
+            "label": "OSM_1501405817",
+            "errM": 0.37,
+            "pred": [
+              397.4,
+              -132.6
+            ],
+            "obs": [
+              397.1,
+              -132.9
+            ]
+          },
+          {
+            "label": "OSM_1501405764",
+            "errM": 0.55,
+            "pred": [
+              401.2,
+              -10.3
+            ],
+            "obs": [
+              401.8,
+              -10.2
+            ]
+          },
+          {
+            "label": "OSM_1507052794",
+            "errM": 0.97,
+            "pred": [
+              403.3,
+              63.6
+            ],
+            "obs": [
+              403.6,
+              62.7
+            ]
+          },
+          {
+            "label": "OSM_1501405763",
+            "errM": 0.43,
+            "pred": [
+              408.5,
+              -11.8
+            ],
+            "obs": [
+              408.2,
+              -12.0
+            ]
+          },
+          {
+            "label": "OSM_1501977736",
+            "errM": 0.53,
+            "pred": [
+              413.3,
+              -57.5
+            ],
+            "obs": [
+              413.1,
+              -58.0
+            ]
+          },
+          {
+            "label": "OSM_1501405762",
+            "errM": 0.86,
+            "pred": [
+              415.4,
+              -4.4
+            ],
+            "obs": [
+              415.8,
+              -3.7
+            ]
+          },
+          {
+            "label": "OSM_1502627281",
+            "errM": 0.49,
+            "pred": [
+              418.6,
+              34.7
+            ],
+            "obs": [
+              419.1,
+              35.0
+            ]
+          },
+          {
+            "label": "OSM_1507052761",
+            "errM": 0.48,
+            "pred": [
+              421.1,
+              -40.2
+            ],
+            "obs": [
+              421.2,
+              -39.7
+            ]
+          },
+          {
+            "label": "OSM_1501405815",
+            "errM": 0.45,
+            "pred": [
+              429.4,
+              -115.9
+            ],
+            "obs": [
+              429.0,
+              -115.8
+            ]
+          },
+          {
+            "label": "OSM_1507052791",
+            "errM": 1.25,
+            "pred": [
+              433.1,
+              53.3
+            ],
+            "obs": [
+              432.9,
+              52.1
+            ]
+          },
+          {
+            "label": "OSM_1501405825",
+            "errM": 0.52,
+            "pred": [
+              436.8,
+              -66.9
+            ],
+            "obs": [
+              436.3,
+              -66.9
+            ]
+          },
+          {
+            "label": "OSM_1507052775",
+            "errM": 0.34,
+            "pred": [
+              440.2,
+              -58.3
+            ],
+            "obs": [
+              439.9,
+              -58.1
+            ]
+          },
+          {
+            "label": "OSM_1507052790",
+            "errM": 0.79,
+            "pred": [
+              446.7,
+              8.5
+            ],
+            "obs": [
+              447.5,
+              8.4
+            ]
+          },
+          {
+            "label": "OSM_1501405826",
+            "errM": 0.77,
+            "pred": [
+              452.5,
+              -56.8
+            ],
+            "obs": [
+              451.9,
+              -57.1
+            ]
+          },
+          {
+            "label": "OSM_1507052762",
+            "errM": 0.53,
+            "pred": [
+              454.0,
+              -46.6
+            ],
+            "obs": [
+              453.6,
+              -46.9
+            ]
+          },
+          {
+            "label": "OSM_1507052784",
+            "errM": 0.34,
+            "pred": [
+              461.2,
+              38.8
+            ],
+            "obs": [
+              461.4,
+              39.0
+            ]
+          },
+          {
+            "label": "OSM_1507052785",
+            "errM": 0.54,
+            "pred": [
+              466.6,
+              34.1
+            ],
+            "obs": [
+              466.7,
+              33.6
+            ]
+          },
+          {
+            "label": "OSM_1507052908",
+            "errM": 0.8,
+            "pred": [
+              469.5,
+              68.0
+            ],
+            "obs": [
+              470.3,
+              68.3
+            ]
+          },
+          {
+            "label": "OSM_1507052757",
+            "errM": 0.36,
+            "pred": [
+              473.6,
+              -67.3
+            ],
+            "obs": [
+              474.0,
+              -67.1
+            ]
+          },
+          {
+            "label": "OSM_1501831300",
+            "errM": 0.78,
+            "pred": [
+              479.1,
+              4.2
+            ],
+            "obs": [
+              478.6,
+              3.6
+            ]
+          },
+          {
+            "label": "OSM_1507052781",
+            "errM": 1.06,
+            "pred": [
+              486.4,
+              73.1
+            ],
+            "obs": [
+              485.6,
+              72.4
+            ]
+          },
+          {
+            "label": "OSM_1507052782",
+            "errM": 0.53,
+            "pred": [
+              490.0,
+              73.4
+            ],
+            "obs": [
+              490.5,
+              73.5
+            ]
+          },
+          {
+            "label": "OSM_1507052768",
+            "errM": 0.25,
+            "pred": [
+              496.2,
+              9.5
+            ],
+            "obs": [
+              496.5,
+              9.4
+            ]
+          },
+          {
+            "label": "OSM_1501405725",
+            "errM": 0.97,
+            "pred": [
+              502.6,
+              76.6
+            ],
+            "obs": [
+              502.1,
+              77.4
+            ]
+          },
+          {
+            "label": "OSM_1501405827",
+            "errM": 0.89,
+            "pred": [
+              507.1,
+              -40.3
+            ],
+            "obs": [
+              506.2,
+              -40.2
+            ]
+          },
+          {
+            "label": "OSM_1507052770",
+            "errM": 1.16,
+            "pred": [
+              514.1,
+              10.6
+            ],
+            "obs": [
+              512.9,
+              10.4
+            ]
+          },
+          {
+            "label": "OSM_1507052766",
+            "errM": 0.42,
+            "pred": [
+              518.3,
+              -43.0
+            ],
+            "obs": [
+              517.9,
+              -42.7
+            ]
+          },
+          {
+            "label": "OSM_1507052822",
+            "errM": 1.57,
+            "pred": [
+              526.1,
+              70.2
+            ],
+            "obs": [
+              526.3,
+              68.6
+            ]
+          },
+          {
+            "label": "OSM_1507052902",
+            "errM": 0.75,
+            "pred": [
+              537.3,
+              55.3
+            ],
+            "obs": [
+              537.9,
+              55.7
+            ]
+          },
+          {
+            "label": "OSM_1507052899",
+            "errM": 0.22,
+            "pred": [
+              543.9,
+              47.5
+            ],
+            "obs": [
+              544.1,
+              47.6
+            ]
+          },
+          {
+            "label": "OSM_1507052898",
+            "errM": 0.82,
+            "pred": [
+              551.9,
+              35.0
+            ],
+            "obs": [
+              552.7,
+              35.2
+            ]
+          },
+          {
+            "label": "OSM_1507052905",
+            "errM": 0.87,
+            "pred": [
+              567.0,
+              10.6
+            ],
+            "obs": [
+              566.8,
+              11.4
+            ]
+          }
+        ],
+        "checkMedianM": 0.61,
+        "warning": "Brochure sales site plan covering earlier built Barratt Willow Grove parcels (Lakeside Drive, Willowsway Road, Dane Lane Lake); built footprints render from OSM.",
+        "uncertaintyNote": null
+      },
+      "notes": "Archived from Pitchbook Property Willow Grove brochure p.20 (user-supplied image; SharePoint PDF requires sign-in). Aligns across built Barratt homes, Sales Centre, Show Homes and Dane Lane Lake shoreline.",
+      "planCoverage": "saved_georeferenced",
+      "modelCoverage": "none",
+      "unitCounts": null
+    },
+    {
+      "id": "v2-barratt-willow-grove-tawny-sales",
+      "title": "Barratt Homes \u2014 Willow Grove Tawny Avenue & Harlequin Crescent Site Plan (Brochure p.21)",
+      "developer": "Barratt Homes",
+      "development": "Willow Grove",
+      "phase": "Earlier Phase \u2014 Southern Cross, Tawny Avenue, Minnow Way & Harlequin Crescent (Brochure p.21)",
+      "village": "v2-willow-grove",
+      "villageName": "Willow Grove (Village 2)",
+      "sourceTier": "2_developer_site_plan",
+      "drawingRef": "Willow-Grove-Brochure-p21",
+      "revision": "Pitchbook Property Brochure p.21 (archived 2026-12-25)",
+      "planningRef": "Earlier Willow Grove Barratt phase (built, corroborated by OSM)",
+      "drawingDate": "2026-12-25",
+      "format": "JPG (committed)",
+      "url": "https://pitchbookproperty.sharepoint.com/sites/PitchbookPropertySales/Shared%20Documents/Forms/AllItems.aspx?id=%2Fsites%2FPitchbookPropertySales%2FShared%20Documents%2FDevelopments%2FWillow%20Grove%20%2D%20Bedford%20MK42%209AW%2FWillow%20Grove%20%2D%20Brochure%2Epdf&parent=%2Fsites%2FPitchbookPropertySales%2FShared%20Documents%2FDevelopments%2FWillow%20Grove%20%2D%20Bedford%20MK42%209AW&p=true&ga=1&share=cQp0gGuQ0XStQZcSMWtt9YhtEgUDPhxO%2Dv%2DvTTgXVVQn7BIlnw",
+      "coverageStatus": "georeferenced_overlay",
+      "geometryConfidence": "developer_illustrative",
+      "planningStatus": "reserved_matters_approved",
+      "plotDigitisationStatus": "osm_corroborated_partial",
+      "overlayAsset": {
+        "localPath": "./site-plans/barratt_willow_grove_tawny_p21.jpg",
+        "imageSize": [
+          2000,
+          1313
+        ],
+        "licensing": "third_party_repo_reference",
+        "cropUV": [
+          0.275,
+          0.24,
+          0.91,
+          0.805
+        ]
+      },
+      "alignment": {
+        "method": "5-junction OSM initial fit (incl. Southern Cross roundabout) refined on 54 matched OSM buildings + 27 held-out checks (rot 53.38\u00b0)",
+        "rmseM": 0.6,
+        "independentCheckRmseM": 0.61,
+        "rotationDeg": 53.38,
+        "scale": 0.21714,
+        "gcpCount": 54,
+        "checkCount": 27,
+        "cornersXZ": [
+          [
+            529.38,
+            -84.36
+          ],
+          [
+            788.45,
+            264.19
+          ],
+          [
+            559.63,
+            434.27
+          ],
+          [
+            300.56,
+            85.72
+          ]
+        ],
+        "checkDetails": [
+          {
+            "label": "OSM_1507223320",
+            "errM": 0.15,
+            "pred": [
+              546.0,
+              99.2
+            ],
+            "obs": [
+              545.9,
+              99.3
+            ]
+          },
+          {
+            "label": "OSM_1507052854",
+            "errM": 0.51,
+            "pred": [
+              539.5,
+              124.3
+            ],
+            "obs": [
+              539.7,
+              123.8
+            ]
+          },
+          {
+            "label": "OSM_1507052857",
+            "errM": 0.88,
+            "pred": [
+              555.7,
+              131.7
+            ],
+            "obs": [
+              555.4,
+              132.6
+            ]
+          },
+          {
+            "label": "OSM_1507052869",
+            "errM": 0.18,
+            "pred": [
+              575.5,
+              124.3
+            ],
+            "obs": [
+              575.6,
+              124.5
+            ]
+          },
+          {
+            "label": "OSM_1507052895",
+            "errM": 1.06,
+            "pred": [
+              600.0,
+              138.9
+            ],
+            "obs": [
+              601.0,
+              138.6
+            ]
+          },
+          {
+            "label": "OSM_1507052860",
+            "errM": 0.19,
+            "pred": [
+              575.0,
+              170.3
+            ],
+            "obs": [
+              574.9,
+              170.5
+            ]
+          },
+          {
+            "label": "OSM_1507162848",
+            "errM": 1.4,
+            "pred": [
+              529.4,
+              210.7
+            ],
+            "obs": [
+              529.7,
+              212.0
+            ]
+          },
+          {
+            "label": "OSM_1502768028",
+            "errM": 0.25,
+            "pred": [
+              512.8,
+              235.9
+            ],
+            "obs": [
+              513.0,
+              235.7
+            ]
+          },
+          {
+            "label": "OSM_1507052865",
+            "errM": 0.75,
+            "pred": [
+              583.9,
+              201.2
+            ],
+            "obs": [
+              584.1,
+              200.5
+            ]
+          },
+          {
+            "label": "OSM_1502627165",
+            "errM": 0.26,
+            "pred": [
+              524.6,
+              251.9
+            ],
+            "obs": [
+              524.6,
+              252.2
+            ]
+          },
+          {
+            "label": "OSM_1501977763",
+            "errM": 0.23,
+            "pred": [
+              593.6,
+              213.8
+            ],
+            "obs": [
+              593.8,
+              213.9
+            ]
+          },
+          {
+            "label": "OSM_1502627162",
+            "errM": 0.32,
+            "pred": [
+              555.5,
+              246.8
+            ],
+            "obs": [
+              555.8,
+              246.6
+            ]
+          },
+          {
+            "label": "OSM_1502627151",
+            "errM": 0.1,
+            "pred": [
+              533.4,
+              266.1
+            ],
+            "obs": [
+              533.5,
+              266.0
+            ]
+          },
+          {
+            "label": "OSM_1502627222",
+            "errM": 0.38,
+            "pred": [
+              586.9,
+              248.7
+            ],
+            "obs": [
+              586.6,
+              248.4
+            ]
+          },
+          {
+            "label": "OSM_1502627221",
+            "errM": 0.53,
+            "pred": [
+              610.2,
+              239.6
+            ],
+            "obs": [
+              609.8,
+              239.9
+            ]
+          },
+          {
+            "label": "OSM_1502627214",
+            "errM": 0.36,
+            "pred": [
+              576.1,
+              266.7
+            ],
+            "obs": [
+              576.1,
+              267.0
+            ]
+          },
+          {
+            "label": "OSM_1501977761",
+            "errM": 0.22,
+            "pred": [
+              553.7,
+              291.0
+            ],
+            "obs": [
+              553.5,
+              291.0
+            ]
+          },
+          {
+            "label": "OSM_1502627209",
+            "errM": 0.2,
+            "pred": [
+              599.6,
+              266.8
+            ],
+            "obs": [
+              599.7,
+              266.6
+            ]
+          },
+          {
+            "label": "OSM_1507162772",
+            "errM": 1.5,
+            "pred": [
+              629.1,
+              253.3
+            ],
+            "obs": [
+              629.6,
+              254.7
+            ]
+          },
+          {
+            "label": "OSM_1501831335",
+            "errM": 0.94,
+            "pred": [
+              642.1,
+              247.8
+            ],
+            "obs": [
+              641.3,
+              247.4
+            ]
+          },
+          {
+            "label": "OSM_1507162764",
+            "errM": 0.21,
+            "pred": [
+              613.2,
+              281.4
+            ],
+            "obs": [
+              613.0,
+              281.5
+            ]
+          },
+          {
+            "label": "OSM_1502627225",
+            "errM": 0.36,
+            "pred": [
+              574.3,
+              316.0
+            ],
+            "obs": [
+              574.3,
+              315.7
+            ]
+          },
+          {
+            "label": "OSM_1502627207",
+            "errM": 0.6,
+            "pred": [
+              591.1,
+              316.7
+            ],
+            "obs": [
+              591.1,
+              316.1
+            ]
+          },
+          {
+            "label": "OSM_1502627198",
+            "errM": 0.04,
+            "pred": [
+              618.2,
+              304.4
+            ],
+            "obs": [
+              618.2,
+              304.3
+            ]
+          },
+          {
+            "label": "OSM_1502627227",
+            "errM": 0.42,
+            "pred": [
+              603.2,
+              319.9
+            ],
+            "obs": [
+              602.9,
+              319.6
+            ]
+          },
+          {
+            "label": "OSM_1502627247",
+            "errM": 0.57,
+            "pred": [
+              680.4,
+              263.8
+            ],
+            "obs": [
+              680.0,
+              263.4
+            ]
+          },
+          {
+            "label": "OSM_1502627202",
+            "errM": 0.32,
+            "pred": [
+              650.6,
+              286.2
+            ],
+            "obs": [
+              650.7,
+              285.9
+            ]
+          }
+        ],
+        "checkMedianM": 0.36,
+        "warning": "Brochure sales site plan covering earlier built Barratt Willow Grove parcels around Tawny Avenue, Minnow Way, Hedgehog Mead & Harlequin Crescent; built footprints render from OSM.",
+        "uncertaintyNote": null
+      },
+      "notes": "Archived from Pitchbook Property Willow Grove brochure p.21 (user-supplied image; SharePoint PDF requires sign-in). Aligns across Play Area, Southern Cross roundabout, Tawny Avenue, Minnow Way and Harlequin Crescent.",
+      "planCoverage": "saved_georeferenced",
+      "modelCoverage": "none",
+      "unitCounts": null
+    },
+    {
+      "id": "v2-dwh-31-1d-brochure-p22",
+      "title": "David Wilson Homes \u2014 Willow Grove Phase 1 Brochure Site Plan (H8774 Rev B, p.22)",
+      "developer": "David Wilson Homes",
+      "development": "Willow Grove",
+      "phase": "Parcel 3.1 \u2014 Phase 1 (Brochure p.22, H8774 ID-EF-800 Rev B)",
+      "village": "v2-willow-grove",
+      "villageName": "Willow Grove (Village 2)",
+      "sourceTier": "3_brochure_elevation",
+      "drawingRef": "H8774 ID-EF-800",
+      "revision": "Rev B \u2014 Brochure p.22 (archived 2026-12-25)",
+      "planningRef": "Cross-check against CB/22/00880/RM (V41005-102Q)",
+      "drawingDate": "2026-12-25",
+      "format": "JPG (committed)",
+      "url": "https://pitchbookproperty.sharepoint.com/sites/PitchbookPropertySales/Shared%20Documents/Forms/AllItems.aspx?id=%2Fsites%2FPitchbookPropertySales%2FShared%20Documents%2FDevelopments%2FWillow%20Grove%20%2D%20Bedford%20MK42%209AW%2FWillow%20Grove%20%2D%20Brochure%2Epdf&parent=%2Fsites%2FPitchbookPropertySales%2FShared%20Documents%2FDevelopments%2FWillow%20Grove%20%2D%20Bedford%20MK42%209AW&p=true&ga=1&share=cQp0gGuQ0XStQZcSMWtt9YhtEgUDPhxO%2Dv%2DvTTgXVVQn7BIlnw",
+      "coverageStatus": "georeferenced_overlay",
+      "geometryConfidence": "developer_illustrative",
+      "planningStatus": "reserved_matters_approved",
+      "plotDigitisationStatus": "complete_footprints",
+      "overlayAsset": {
+        "localPath": "./site-plans/david_wilson_31_1d_brochure_p22.jpg",
+        "imageSize": [
+          1024,
+          738
+        ],
+        "licensing": "third_party_repo_reference",
+        "cropUV": [
+          0.1,
+          0.175,
+          0.895,
+          0.66
+        ]
+      },
+      "alignment": {
+        "method": "Template-matched to locked dwh_31_1d_sales transform, validated on 49 matched dwh-31-ph1 roofs + 25 held-out checks (rot 55.94\u00b0)",
+        "rmseM": 0.48,
+        "independentCheckRmseM": 0.46,
+        "rotationDeg": 55.94,
+        "scale": 0.41676,
+        "gcpCount": 49,
+        "checkCount": 25,
+        "cornersXZ": [
+          [
+            -63.44,
+            81.15
+          ],
+          [
+            175.59,
+            434.69
+          ],
+          [
+            -79.2,
+            606.96
+          ],
+          [
+            -318.24,
+            253.42
+          ]
+        ],
+        "checkDetails": [
+          {
+            "label": "281",
+            "errM": 0.11,
+            "pred": [
+              -76.5,
+              193.2
+            ],
+            "obs": [
+              -76.4,
+              193.2
+            ]
+          },
+          {
+            "label": "278",
+            "errM": 0.3,
+            "pred": [
+              -61.0,
+              218.0
+            ],
+            "obs": [
+              -60.9,
+              218.3
+            ]
+          },
+          {
+            "label": "31P1-10",
+            "errM": 0.22,
+            "pred": [
+              -65.3,
+              229.0
+            ],
+            "obs": [
+              -65.2,
+              228.8
+            ]
+          },
+          {
+            "label": "287",
+            "errM": 0.17,
+            "pred": [
+              -82.9,
+              245.8
+            ],
+            "obs": [
+              -82.8,
+              245.7
+            ]
+          },
+          {
+            "label": "274",
+            "errM": 0.24,
+            "pred": [
+              -28.9,
+              261.5
+            ],
+            "obs": [
+              -29.1,
+              261.7
+            ]
+          },
+          {
+            "label": "31P1-21",
+            "errM": 0.08,
+            "pred": [
+              -26.4,
+              281.0
+            ],
+            "obs": [
+              -26.5,
+              281.1
+            ]
+          },
+          {
+            "label": "197",
+            "errM": 0.21,
+            "pred": [
+              -8.0,
+              299.3
+            ],
+            "obs": [
+              -8.1,
+              299.0
+            ]
+          },
+          {
+            "label": "196",
+            "errM": 0.11,
+            "pred": [
+              -0.6,
+              305.8
+            ],
+            "obs": [
+              -0.6,
+              305.9
+            ]
+          },
+          {
+            "label": "195",
+            "errM": 0.97,
+            "pred": [
+              2.7,
+              315.9
+            ],
+            "obs": [
+              2.6,
+              316.8
+            ]
+          },
+          {
+            "label": "262",
+            "errM": 0.13,
+            "pred": [
+              -58.0,
+              322.3
+            ],
+            "obs": [
+              -57.9,
+              322.2
+            ]
+          },
+          {
+            "label": "31P1-38",
+            "errM": 0.46,
+            "pred": [
+              -16.9,
+              336.0
+            ],
+            "obs": [
+              -17.3,
+              335.8
+            ]
+          },
+          {
+            "label": "190",
+            "errM": 0.18,
+            "pred": [
+              35.8,
+              359.7
+            ],
+            "obs": [
+              35.6,
+              359.7
+            ]
+          },
+          {
+            "label": "189",
+            "errM": 0.16,
+            "pred": [
+              40.2,
+              369.2
+            ],
+            "obs": [
+              40.2,
+              369.0
+            ]
+          },
+          {
+            "label": "187",
+            "errM": 0.2,
+            "pred": [
+              53.8,
+              387.6
+            ],
+            "obs": [
+              53.7,
+              387.8
+            ]
+          },
+          {
+            "label": "31P1-59",
+            "errM": 0.28,
+            "pred": [
+              59.7,
+              398.5
+            ],
+            "obs": [
+              59.5,
+              398.3
+            ]
+          },
+          {
+            "label": "31P1-63",
+            "errM": 0.83,
+            "pred": [
+              69.7,
+              422.0
+            ],
+            "obs": [
+              69.5,
+              421.2
+            ]
+          },
+          {
+            "label": "31P1-66",
+            "errM": 0.56,
+            "pred": [
+              54.6,
+              439.8
+            ],
+            "obs": [
+              55.1,
+              439.5
+            ]
+          },
+          {
+            "label": "209",
+            "errM": 0.64,
+            "pred": [
+              5.0,
+              374.0
+            ],
+            "obs": [
+              4.4,
+              374.2
+            ]
+          },
+          {
+            "label": "228",
+            "errM": 0.68,
+            "pred": [
+              -11.2,
+              403.0
+            ],
+            "obs": [
+              -11.8,
+              403.4
+            ]
+          },
+          {
+            "label": "231",
+            "errM": 0.61,
+            "pred": [
+              -29.6,
+              376.3
+            ],
+            "obs": [
+              -30.2,
+              376.5
+            ]
+          },
+          {
+            "label": "235",
+            "errM": 0.26,
+            "pred": [
+              -41.5,
+              357.3
+            ],
+            "obs": [
+              -41.6,
+              357.0
+            ]
+          },
+          {
+            "label": "240",
+            "errM": 0.32,
+            "pred": [
+              -101.1,
+              331.1
+            ],
+            "obs": [
+              -101.4,
+              331.2
+            ]
+          },
+          {
+            "label": "264",
+            "errM": 0.6,
+            "pred": [
+              -70.8,
+              314.9
+            ],
+            "obs": [
+              -70.8,
+              314.3
+            ]
+          },
+          {
+            "label": "270",
+            "errM": 0.82,
+            "pred": [
+              -72.3,
+              272.7
+            ],
+            "obs": [
+              -72.6,
+              271.9
+            ]
+          },
+          {
+            "label": "271",
+            "errM": 0.53,
+            "pred": [
+              -55.1,
+              266.7
+            ],
+            "obs": [
+              -55.0,
+              267.2
+            ]
+          }
+        ],
+        "checkMedianM": 0.28,
+        "warning": "Brochure sheet (H8774 ID-EF-800 Rev B) with full house-type key matching the live DWH Interactive Site Plan 3.1 (v2-dwh-31-1d-sales); does not override approved CBC drawing V41005-102Q.",
+        "uncertaintyNote": null
+      },
+      "notes": "Archived from Pitchbook Property Willow Grove brochure p.22 (user-supplied image; SharePoint PDF requires sign-in). Complements v2-dwh-31-1d-sales with the full brochure legend and revision tag.",
       "planCoverage": "saved_georeferenced",
       "modelCoverage": "complete_footprints",
       "unitCounts": null

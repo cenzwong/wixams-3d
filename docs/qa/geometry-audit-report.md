@@ -45,6 +45,9 @@
 | `v2-dwh-barratt-parcel31-ph1` | 0.8 | 1.01 | 1.2 | 4 | `detailed_ok` |
 | `v2-dwh-barratt-parcel31-ph2` | 1.24 | 2.03 | 2.55 | 4 | `approximate_moderate` |
 | `v2-dwh-31-1d-sales` | 0.3 | 0.28 | 0.86 | 21 | `detailed_ok` |
+| `v2-barratt-willow-grove-lakeside-sales` | 0.79 | 0.83 | 2.09 | 60 | `detailed_ok` |
+| `v2-barratt-willow-grove-tawny-sales` | 0.6 | 0.61 | 1.5 | 27 | `detailed_ok` |
+| `v2-dwh-31-1d-brochure-p22` | 0.48 | 0.46 | 0.97 | 25 | `detailed_ok` |
 | `v2-dwh-r7-sales` | 1.01 | 0.87 | 1.75 | 21 | `detailed_ok` |
 | `v2-dwh-31-2d-sales` | 1.16 | 1.3 | 3.35 | 67 | `detailed_ok` |
 | `v2-dwh-willow-grove` | 0.34 | 0.66 | 0.95 | 4 | `detailed_ok` |

@@ -52,10 +52,10 @@
     },
     {
       "path": "data-src/digitised/tf_dwh_locked.json",
-      "sha256": "1fcfe8f9e66019ba2e9232cc945cec3fc6f096e99f521b321d5bc15c3aa9a299",
-      "bytes": 38036,
+      "sha256": "c708094d820025c05b3f745e8186e2020712d0bca41320ef48dd6a2a8de78d1a",
+      "bytes": 68501,
       "origin": "S2 (740e7403) / digitise_dwh_willow_grove.py",
-      "description": "Locked similarity transforms for DWH Willow Grove (0231, 0232, 0233, S73), Parcel 3.1 Ph 1 & Ph 2, Town Centre Block Plan, and live DWH retail plans (3.1, R7, 3.1 2D)",
+      "description": "Locked similarity transforms for DWH Willow Grove (0231, 0232, 0233, S73), Parcel 3.1 Ph 1 & Ph 2, Town Centre Block Plan, live DWH retail plans (3.1, R7, 3.1 2D), and Willow Grove brochure pages 20-22 (Lakeside, Tawny, DWH Ph 1 Rev B)",
       "licence": "Original georeferencing parameters derived from GCPs"
     },
     {
