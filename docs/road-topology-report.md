@@ -9,7 +9,7 @@
 | Total road polylines | 1285 |
 | Developer / masterplan vehicular roads | 42 (84 endpoints) |
 | Plan endpoints > 10 m from another active vehicular road | 6 |
-| Plan endpoints 2.5–10 m away (possible seam errors) | 10 |
+| Plan endpoints 2.5–10 m away (possible seam errors) | 9 |
 | Superseded OSM roads (`sup` flag; retained for Present Day) | 0 |
 | Active OSM roads with 30–60% overlap (manual review) | 1 |
 | Minor OSM service roads (`driveway` / `parking_aisle` / `drive-through`) | 322 |
@@ -31,7 +31,6 @@
 | --- | --- | --- | --- | ---: | --- | --- |
 | `wg31b-court-302-305` | — | `developer_site_plan` | end | 9.3 | wg31b-alder-street | `[-98.3, 246.5]` |
 | `tc-boulevard` | Town Centre Boulevard (Proposed) | `developer_site_plan` | start | 8.9 | osm:tertiary | `[-456.8, -114.1]` |
-| `tc-boulevard` | Town Centre Boulevard (Proposed) | `developer_site_plan` | end | 8.6 | Cedarwood Circle | `[-138.8, -36.0]` |
 | `mp25-station-approach` | Station Approach (Planned 2030) | `masterplan_2025` | end | 8.3 | osm:tertiary | `[-797.3, -294.8]` |
 | `mp25-station-approach` | Station Approach (Planned 2030) | `masterplan_2025` | start | 8.3 | osm:tertiary | `[-797.3, -294.8]` |
 | `wg31b-parking-460-464` | — | `developer_site_plan` | end | 3.7 | Rowan Road | `[-273.0, 294.9]` |

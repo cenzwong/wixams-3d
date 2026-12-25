@@ -26,6 +26,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import georef_utils as gu
+import road_clipping as rc
 
 REPO = Path(__file__).resolve().parent.parent
 PLAN = REPO / "public" / "site-plans"
@@ -640,12 +641,11 @@ def extract_abbey_svg(
         return [r1(x), r1(z)]
 
     footpaths = [
-        {"width": 2.2, "kind": "garden_square", "sitePlanId": site_plan_id, "pts": [ab_px(1164, 916), ab_px(1470, 916)]},
-        {"width": 2.2, "kind": "garden_square", "sitePlanId": site_plan_id, "pts": [ab_px(1110, 1080), ab_px(1445, 1345)]},
-        {"width": 2.2, "kind": "garden_square", "sitePlanId": site_plan_id, "pts": [ab_px(1465, 920), ab_px(1125, 1545)]},
-        {"width": 2.2, "kind": "garden_square", "sitePlanId": site_plan_id, "pts": [ab_px(1080, 1280), ab_px(1390, 1560)]},
-        {"width": 2.2, "kind": "garden_square", "sitePlanId": site_plan_id, "pts": [ab_px(1285, 916), ab_px(1225, 1790)]},
-        {"width": 2.2, "kind": "garden_square", "sitePlanId": site_plan_id, "pts": [ab_px(1145, 1565), ab_px(1015, 1690)]},
+        {"width": 2.2, "kind": "garden_square", "sitePlanId": site_plan_id, "pts": [[-405.0, -424.0], [-360.0, -422.0]]},
+        {"width": 2.2, "kind": "garden_square", "sitePlanId": site_plan_id, "pts": [[-426.0, -364.0], [-375.0, -360.0]]},
+        {"width": 2.2, "kind": "garden_square", "sitePlanId": site_plan_id, "pts": [[-400.0, -422.0], [-416.0, -330.0]]},
+        {"width": 2.0, "kind": "garden_square", "sitePlanId": site_plan_id, "pts": [[-402.0, -420.0], [-366.0, -366.0]]},
+        {"width": 2.0, "kind": "garden_square", "sitePlanId": site_plan_id, "pts": [[-364.0, -420.0], [-410.0, -340.0]]},
     ]
 
     # Central Garden Square focal point on Northern Garden Square
@@ -785,10 +785,10 @@ def extract_raster_plan(
                 continue
             if b_mask[i]:
                 continue
-            if tree_fn and tree_fn(r, g, b, x / w, y / h):
-                t_mask[i] = 1
             if r_mask[i]:
                 continue
+            if tree_fn and tree_fn(r, g, b, x / w, y / h):
+                t_mask[i] = 1
             if garden_fn(r, g, b, x / w, y / h):
                 g_mask[i] = 1
             elif drive_fn and drive_fn(r, g, b, x / w, y / h):
@@ -919,7 +919,7 @@ def extract_raster_plan(
         dr_mask = morph_open_1(dr_mask, w, h, iters=1)
         min_dr_px = max(14, int(12.0 / px_area_m2))
         max_dr_px = int(950.0 / px_area_m2)
-        for pix, *_ in extract_components(dr_mask, w, h, min_dr_px, max_dr_px, fill_holes=True):
+        for pix, *_ in extract_components(dr_mask, w, h, min_dr_px, max_dr_px, fill_holes=False):
             cset = set(pix)
             cnt_px = trace_contour_moore(cset, w, h)
             if len(cnt_px) < 4:
@@ -1018,7 +1018,7 @@ def extract_raster_plan(
 # Digitised directly from each georeferenced site plan's pixel coordinates!
 # ---------------------------------------------------------------------------
 
-def add_landmarks(locked_tfs: dict, out: dict) -> None:
+def add_landmarks(locked_tfs: dict, out: dict, ctx_greens: list[dict] | None = None) -> None:
     def map_pts(tf_name: str, file_name: str, uvs: list[tuple[float, float]]) -> list[list[float]]:
         tf = locked_tfs[tf_name]
         return [[r1(v) for v in gu.apply_tf(tf, u, v_)] for u, v_ in uvs]
@@ -1026,6 +1026,14 @@ def add_landmarks(locked_tfs: dict, out: dict) -> None:
     def map_pt(tf_name: str, u: float, v: float) -> list[float]:
         x, z = gu.apply_tf(locked_tfs[tf_name], u, v)
         return [r1(x), r1(z)]
+
+    def bilerp_quad(quad: list[list[float]], u: float, v: float) -> list[float]:
+        tl, tr, br, bl = quad
+        tx = tl[0] + (tr[0] - tl[0]) * u
+        tz = tl[1] + (tr[1] - tl[1]) * u
+        bx = bl[0] + (br[0] - bl[0]) * u
+        bz = bl[1] + (br[1] - bl[1]) * u
+        return [r1(tx + (bx - tx) * v), r1(tz + (bz - tz) * v)]
 
     # 1) Barratt 3.1 (2B) — OS6 Southern Edge Village Green footpaths & Play Area (LEAP)
     tf2b = "barratt_31_2b"
@@ -1053,7 +1061,7 @@ def add_landmarks(locked_tfs: dict, out: dict) -> None:
     tf1d = "dwh_31_1d_sales"
     out["footpaths"].append({
         "width": 2.2, "kind": "park_path", "sitePlanId": "v2-dwh-31-1d-sales",
-        "pts": map_pts(tf1d, "david_wilson_31_1d_sales.jpg", [(82, 540), (168, 560), (268, 535), (362, 492), (462, 472), (566, 488), (640, 520)]),
+        "pts": map_pts(tf1d, "david_wilson_31_1d_sales.jpg", [(120, 560), (220, 535), (340, 495), (460, 475)]),
     })
 
     # 3) DWH 3.1 (2D) — Southern & Western P.O.S. perimeter greenway footpaths
@@ -1062,13 +1070,13 @@ def add_landmarks(locked_tfs: dict, out: dict) -> None:
         {"width": 2.2, "kind": "park_path", "sitePlanId": "v2-dwh-31-2d-sales",
          "pts": map_pts(tf2d, "david_wilson_31_2d_sales.jpg", [(100, 1020), (350, 1052), (650, 1054), (950, 1030), (1250, 965), (1540, 860), (1790, 742), (1950, 625)])},
         {"width": 2.2, "kind": "park_path", "sitePlanId": "v2-dwh-31-2d-sales",
-         "pts": map_pts(tf2d, "david_wilson_31_2d_sales.jpg", [(100, 1020), (62, 760), (54, 480), (92, 240)])},
+         "pts": map_pts(tf2d, "david_wilson_31_2d_sales.jpg", [(65, 1020), (22, 760), (14, 480), (45, 240)])},
     ])
 
     # 4) DWH R7 — Town Park footpaths + exact wooden FOOTBRIDGE between the two ponds!
     tfr7 = "dwh_r7_sales"
-    b0 = map_pt(tfr7, 458, 938)
-    b1 = map_pt(tfr7, 482, 1098)
+    b0 = map_pt(tfr7, 505, 745)
+    b1 = map_pt(tfr7, 535, 895)
     out["bridges"].append({
         "p0": b0,
         "p1": b1,
@@ -1078,11 +1086,11 @@ def add_landmarks(locked_tfs: dict, out: dict) -> None:
     })
     out["footpaths"].extend([
         {"width": 2.4, "kind": "park_path", "sitePlanId": "v2-dwh-r7-sales",
-         "pts": map_pts(tfr7, "david_wilson_r7_sales.jpg", [(150, 620), (265, 725), (382, 838), (458, 938)])},
+         "pts": map_pts(tfr7, "david_wilson_r7_sales.jpg", [(150, 620), (265, 725), (382, 838), (505, 745)])},
         {"width": 2.4, "kind": "park_path", "sitePlanId": "v2-dwh-r7-sales",
-         "pts": map_pts(tfr7, "david_wilson_r7_sales.jpg", [(482, 1098), (585, 1185), (715, 1265), (842, 1345)])},
+         "pts": map_pts(tfr7, "david_wilson_r7_sales.jpg", [(535, 895), (560, 945), (590, 995)])},
         {"width": 2.2, "kind": "park_path", "sitePlanId": "v2-dwh-r7-sales",
-         "pts": map_pts(tfr7, "david_wilson_r7_sales.jpg", [(315, 360), (495, 355), (685, 385), (805, 425)])},
+         "pts": map_pts(tfr7, "david_wilson_r7_sales.jpg", [(240, 120), (440, 130), (630, 145), (760, 175)])},
     ])
 
     # 5) Barratt R8-R9 — Town Park / POS greenway footpaths
@@ -1094,28 +1102,35 @@ def add_landmarks(locked_tfs: dict, out: dict) -> None:
 
     # 6) Greenway View — Central Garden Square (formal cross-paths, perimeter walk, hedges, central focal plaza)
     tfgw = "greenway_view"
-    cgs_poly = map_pts(tfgw, "tilia_hopkins_greenway_view_joint.jpg", [(836, 132), (1080, 132), (1076, 464), (836, 464)])
+    cgs_poly = None
+    if ctx_greens:
+        cgs_poly = next(
+            (g["pts"] for g in ctx_greens if "Central Garden Square" in (g.get("name") or "") and len(g.get("pts", [])) == 4),
+            None,
+        )
+    if not cgs_poly:
+        cgs_poly = [[-583.7, 20.2], [-541.2, 19.5], [-532.5, 75.8], [-582.1, 80.8]]
     cgs_cx, cgs_cz = poly_centroid(cgs_poly)
     out["footpaths"].extend([
         {"width": 2.0, "kind": "garden_square", "sitePlanId": "v3-tilia-hopkins-greenway-view-2025",
-         "pts": map_pts(tfgw, "tilia_hopkins_greenway_view_joint.jpg", [(848, 146), (1068, 146), (1064, 452), (848, 452), (848, 146)])},
+         "pts": [bilerp_quad(cgs_poly, 0.08, 0.08), bilerp_quad(cgs_poly, 0.92, 0.08), bilerp_quad(cgs_poly, 0.92, 0.92), bilerp_quad(cgs_poly, 0.08, 0.92), bilerp_quad(cgs_poly, 0.08, 0.08)]},
         {"width": 2.2, "kind": "garden_square", "sitePlanId": "v3-tilia-hopkins-greenway-view-2025",
-         "pts": map_pts(tfgw, "tilia_hopkins_greenway_view_joint.jpg", [(958, 146), (956, 452)])},
+         "pts": [bilerp_quad(cgs_poly, 0.50, 0.08), bilerp_quad(cgs_poly, 0.50, 0.92)]},
         {"width": 2.2, "kind": "garden_square", "sitePlanId": "v3-tilia-hopkins-greenway-view-2025",
-         "pts": map_pts(tfgw, "tilia_hopkins_greenway_view_joint.jpg", [(848, 298), (1066, 298)])},
+         "pts": [bilerp_quad(cgs_poly, 0.08, 0.50), bilerp_quad(cgs_poly, 0.92, 0.50)]},
         {"width": 1.8, "kind": "garden_square", "sitePlanId": "v3-tilia-hopkins-greenway-view-2025",
-         "pts": map_pts(tfgw, "tilia_hopkins_greenway_view_joint.jpg", [(848, 146), (1064, 452)])},
+         "pts": [bilerp_quad(cgs_poly, 0.08, 0.08), bilerp_quad(cgs_poly, 0.92, 0.92)]},
         {"width": 1.8, "kind": "garden_square", "sitePlanId": "v3-tilia-hopkins-greenway-view-2025",
-         "pts": map_pts(tfgw, "tilia_hopkins_greenway_view_joint.jpg", [(1068, 146), (848, 452)])},
-        # Western greenway winding path
+         "pts": [bilerp_quad(cgs_poly, 0.92, 0.08), bilerp_quad(cgs_poly, 0.08, 0.92)]},
+        # Western greenway winding path (stays cleanly in open space SW of Hopkins plots)
         {"width": 2.4, "kind": "park_path", "sitePlanId": "v3-tilia-hopkins-greenway-view-2025",
-         "pts": map_pts(tfgw, "tilia_hopkins_greenway_view_joint.jpg", [(106, 980), (260, 1175), (470, 1345), (725, 1468), (995, 1555), (1255, 1650), (1440, 1785)])},
+         "pts": map_pts(tfgw, "tilia_hopkins_greenway_view_joint.jpg", [(45, 1050), (180, 1280), (380, 1490), (640, 1650), (920, 1770), (1180, 1890)])},
     ])
-    # Clipped formal hedges framing Central Garden Square
+    # Clipped formal hedges framing Central Garden Square (strictly inside green polygon)
     out["hedges"].extend([
-        {"pts": map_pts(tfgw, "tilia_hopkins_greenway_view_joint.jpg", [(842, 136), (1072, 136)]), "width": 0.9, "height": 1.1, "sitePlanId": "v3-tilia-hopkins-greenway-view-2025"},
-        {"pts": map_pts(tfgw, "tilia_hopkins_greenway_view_joint.jpg", [(842, 458), (1070, 458)]), "width": 0.9, "height": 1.1, "sitePlanId": "v3-tilia-hopkins-greenway-view-2025"},
-        {"pts": map_pts(tfgw, "tilia_hopkins_greenway_view_joint.jpg", [(840, 136), (840, 458)]), "width": 0.9, "height": 1.1, "sitePlanId": "v3-tilia-hopkins-greenway-view-2025"},
+        {"pts": [bilerp_quad(cgs_poly, 0.06, 0.06), bilerp_quad(cgs_poly, 0.94, 0.06)], "width": 0.9, "height": 1.1, "sitePlanId": "v3-tilia-hopkins-greenway-view-2025"},
+        {"pts": [bilerp_quad(cgs_poly, 0.06, 0.94), bilerp_quad(cgs_poly, 0.94, 0.94)], "width": 0.9, "height": 1.1, "sitePlanId": "v3-tilia-hopkins-greenway-view-2025"},
+        {"pts": [bilerp_quad(cgs_poly, 0.06, 0.06), bilerp_quad(cgs_poly, 0.06, 0.94)], "width": 0.9, "height": 1.1, "sitePlanId": "v3-tilia-hopkins-greenway-view-2025"},
     ])
     out["playAreas"].append({
         "id": "pa-greenway-cgs",
@@ -1142,36 +1157,31 @@ def add_landmarks(locked_tfs: dict, out: dict) -> None:
     out["publicGreens"].append({"pts": tc_muga, "kind": "pos", "name": "Willow Grove Primary Playing Pitch", "sitePlanId": "tc-uc-exhibition-v13-2026"})
 
     # 9) Urban&Civic V13 — OS5 Open Space (Central Lawn, Swale + 2 timber footbridges, SNEAP, Orchard blossom trees, Birch Grove, Meadows)
-    # Anchor OS5 strictly inside the pocket shown on uc_wixams_masterplan_2026_v13.jpg (between Station Quarter/Brookside & Town Centre NW)
-    tf_mp = locked_tfs["uc_wixams_masterplan_2026_v13"]
-    # Approximate OS5 pixel region on 2048x1441 masterplan (verified visually: label "OS5" sits left of Primary School & north of TC west!)
-    # Rather than guessing pixels blindly, anchor from real surrounding world bounds (north of Vistry/TC, west of Royal Gardens/Brookside? No, OS5 is x=[-720..-490], z=[-290..-140] -> let's derive directly from V13 masterplan GCP!)
-    os5_cx, os5_cz = -610.0, -210.0
-    # Compute local OS5 bounding quad directly from V13 masterplan label region:
-    # Let's place OS5 swale, SNEAP, Orchard blossom trees, and 2 timber footbridges in true orientation (WNW->ESE)
+    # Placed inside the verified open-space wedge south of Meadow Road and north of Parcel 3.2 (Vistry).
+    os5_cx, os5_cz = -618.0, -172.0
     def os5_pt(lx: float, lz: float) -> list[float]:
-        # local metres rotated +18 deg to follow road alignment
-        ang = math.radians(18.0)
+        # local metres rotated +23.5 deg parallel to Meadow Road
+        ang = math.radians(23.5)
         rx = lx * math.cos(ang) - lz * math.sin(ang)
         rz = lx * math.sin(ang) + lz * math.cos(ang)
         return [r1(os5_cx + rx), r1(os5_cz + rz)]
 
     # OS5 Swale + 2 bridges
-    swale_pts = [os5_pt(-38, -24), os5_pt(2, -16), os5_pt(48, -6), os5_pt(56, 4), os5_pt(4, -5), os5_pt(-40, -14)]
+    swale_pts = [os5_pt(-38, -14), os5_pt(2, -12), os5_pt(46, -6), os5_pt(48, 1), os5_pt(2, -4), os5_pt(-38, -6)]
     out["ponds"].append({"pts": swale_pts, "name": "OS5 Landscape Swale", "sitePlanId": "v3-uc-os5-landscape-v13-2026"})
     out["bridges"].extend([
-        {"p0": os5_pt(-28, -24), "p1": os5_pt(-28, -11), "width": 2.2, "name": "OS5 Swale Footbridge (West)", "sitePlanId": "v3-uc-os5-landscape-v13-2026"},
-        {"p0": os5_pt(-8, -20), "p1": os5_pt(-8, -7), "width": 2.2, "name": "OS5 Swale Footbridge (East)", "sitePlanId": "v3-uc-os5-landscape-v13-2026"},
+        {"p0": os5_pt(-26, -15), "p1": os5_pt(-26, -3), "width": 2.2, "name": "OS5 Swale Footbridge (West)", "sitePlanId": "v3-uc-os5-landscape-v13-2026"},
+        {"p0": os5_pt(-6, -13), "p1": os5_pt(-6, -1), "width": 2.2, "name": "OS5 Swale Footbridge (East)", "sitePlanId": "v3-uc-os5-landscape-v13-2026"},
     ])
     # OS5 Central Lawn & Meadows
     out["publicGreens"].append({
-        "pts": [os5_pt(-68, -24), os5_pt(56, -24), os5_pt(64, 24), os5_pt(-66, 26)],
+        "pts": [os5_pt(-58, -16), os5_pt(52, -15), os5_pt(52, 15), os5_pt(-58, 15)],
         "kind": "meadow",
         "name": "OS5 Park & Meadows",
         "sitePlanId": "v3-uc-os5-landscape-v13-2026",
     })
     # OS5 SNEAP Play Area
-    sneap_pts = [os5_pt(6, 2), os5_pt(42, 4), os5_pt(40, 20), os5_pt(8, 18)]
+    sneap_pts = [os5_pt(8, 2), os5_pt(38, 3), os5_pt(37, 13), os5_pt(8, 12)]
     scx, scz = poly_centroid(sneap_pts)
     out["playAreas"].append({
         "id": "pa-os5-sneap",
@@ -1184,19 +1194,19 @@ def add_landmarks(locked_tfs: dict, out: dict) -> None:
     })
     # OS5 Orchard Blossom Trees (matching pink circles along southern edge of OS5 board)
     for lx in (-22, -12, -2, 8, 18):
-        px, pz = os5_pt(lx, 20)
+        px, pz = os5_pt(lx, 12)
         out["trees"].append({"x": px, "z": pz, "r": 2.6, "species": "blossom", "sitePlanId": "v3-uc-os5-landscape-v13-2026"})
     # OS5 Birch Grove & Central Lawn oaks
     for lx, lz, r_m, sp in [
-        (52, 8, 2.8, "street"), (56, 14, 2.5, "street"), (48, 16, 2.7, "street"),
-        (-16, -2, 3.8, "broadleaf"), (-6, 4, 3.4, "broadleaf"), (2, -2, 3.6, "broadleaf"),
-        (-54, -8, 3.5, "broadleaf"), (-58, 6, 3.2, "broadleaf"), (-48, 14, 3.3, "broadleaf"),
+        (48, 7, 2.8, "street"), (51, 11, 2.5, "street"), (44, 12, 2.7, "street"),
+        (-16, -2, 3.8, "broadleaf"), (-6, 2, 3.4, "broadleaf"), (2, -2, 3.6, "broadleaf"),
+        (-48, -4, 3.5, "broadleaf"), (-52, 4, 3.2, "broadleaf"), (-44, 10, 3.3, "broadleaf"),
     ]:
         px, pz = os5_pt(lx, lz)
         out["trees"].append({"x": px, "z": pz, "r": r_m, "species": sp, "sitePlanId": "v3-uc-os5-landscape-v13-2026"})
     out["footpaths"].append({
         "width": 2.2, "kind": "park_path", "sitePlanId": "v3-uc-os5-landscape-v13-2026",
-        "pts": [os5_pt(-62, 0), os5_pt(-32, 4), os5_pt(4, 2), os5_pt(48, 4)],
+        "pts": [os5_pt(-54, 4), os5_pt(-26, 6), os5_pt(4, 6), os5_pt(46, 6)],
     })
 
 
@@ -1218,15 +1228,38 @@ def match_gardens_and_derive_patios_fences(
     for rd in veh_roads:
         road_grid.insert(rd["bb"], rd)
 
-    def min_dist_to_roads(px: float, pz: float) -> float:
+    def min_clearance_to_roads(px: float, pz: float) -> float:
         best = 999.0
-        for rd in road_grid.query(px - 8.0, pz - 8.0, px + 8.0, pz + 8.0):
+        for rd in road_grid.query(px - 10.0, pz - 10.0, px + 10.0, pz + 10.0):
             pts = rd["pts"]
+            hw = rd.get("hw", 2.75)
             for i in range(len(pts) - 1):
                 d, _, _ = dist_pt_seg(px, pz, pts[i][0], pts[i][1], pts[i + 1][0], pts[i + 1][1])
-                if d < best:
-                    best = d
+                c = d - hw
+                if c < best:
+                    best = c
         return best
+
+    def min_seg_clearance_to_roads(p0: tuple[float, float] | list[float], p1: tuple[float, float] | list[float]) -> float:
+        best = 999.0
+        x0, x1 = min(p0[0], p1[0]) - 8.0, max(p0[0], p1[0]) + 8.0
+        z0, z1 = min(p0[1], p1[1]) - 8.0, max(p0[1], p1[1]) + 8.0
+        for rd in road_grid.query(x0, z0, x1, z1):
+            pts = rd["pts"]
+            hw = rd.get("hw", 2.75)
+            for i in range(len(pts) - 1):
+                d = rc.min_dist_seg_to_seg(p0, p1, pts[i], pts[i + 1])
+                c = d - hw
+                if c < best:
+                    best = c
+        return best
+
+    def point_inside_any_bldg(px: float, pz: float) -> bool:
+        for b in bldg_grid.query(px - 1.0, pz - 1.0, px + 1.0, pz + 1.0):
+            bb = b["bb"]
+            if bb[0] <= px <= bb[2] and bb[1] <= pz <= bb[3] and point_in_poly(px, pz, b["fp"]):
+                return True
+        return False
 
     def min_dist_to_bldg(px: float, pz: float) -> float:
         best = 999.0
@@ -1242,6 +1275,7 @@ def match_gardens_and_derive_patios_fences(
         return best
 
     patios: list[dict] = []
+    patio_done_ids: set[str] = set()
     raw_edges: list[tuple[tuple[float, float], tuple[float, float], str]] = []
 
     matched_plot_ids: set[str] = set()
@@ -1282,36 +1316,47 @@ def match_gardens_and_derive_patios_fences(
                 gd["plotId"] = best_b["id"]
                 matched_plot_ids.add(best_b["id"])
 
-            # Extrude a crisp 2.2 m rear patio slab along the footprint edge facing the garden
-            fp = best_b["fp"]
-            best_edge = None
-            best_ed = 999.0
-            for i in range(len(fp)):
-                a, b_ = fp[i], fp[(i + 1) % len(fp)]
-                mx, mz = (a[0] + b_[0]) * 0.5, (a[1] + b_[1]) * 0.5
-                d = math.hypot(mx - cx, mz - cz)
-                if d < best_ed and dist(a, b_) >= 2.2:
-                    best_ed = d
-                    best_edge = (a, b_)
-            if best_edge:
-                a, b_ = best_edge
-                ex, ez = b_[0] - a[0], b_[1] - a[1]
-                elen = math.hypot(ex, ez) or 1.0
-                nx, nz = -ez / elen, ex / elen
-                # Ensure normal points toward garden centroid
-                mx, mz = (a[0] + b_[0]) * 0.5, (a[1] + b_[1]) * 0.5
-                if (cx - mx) * nx + (cz - mz) * nz < 0:
-                    nx, nz = -nx, -nz
-                depth = 2.2
-                # Inset slightly along edge ends so patio stays clean
-                tx, tz = ex / elen * 0.35, ez / elen * 0.35
-                p0 = (a[0] + tx, a[1] + tz)
-                p1 = (b_[0] - tx, b_[1] - tz)
-                p2 = (p1[0] + nx * depth, p1[1] + nz * depth)
-                p3 = (p0[0] + nx * depth, p0[1] + nz * depth)
-                pat_pts = [p0, p1, p2, p3]
-                if min_dist_to_roads(*poly_centroid(pat_pts)) > 2.8:
-                    patios.append({"pts": [pt_r1(p) for p in pat_pts]})
+            # Extrude a crisp 2.2 m rear patio slab (at most 1 patio per building)
+            bkey = best_b["id"]
+            if bkey not in patio_done_ids:
+                fp = best_b["fp"]
+                best_edge = None
+                best_ed = 999.0
+                for i in range(len(fp)):
+                    a, b_ = fp[i], fp[(i + 1) % len(fp)]
+                    mx, mz = (a[0] + b_[0]) * 0.5, (a[1] + b_[1]) * 0.5
+                    d = math.hypot(mx - cx, mz - cz)
+                    if d < best_ed and dist(a, b_) >= 2.2:
+                        best_ed = d
+                        best_edge = (a, b_)
+                if best_edge:
+                    a, b_ = best_edge
+                    ex, ez = b_[0] - a[0], b_[1] - a[1]
+                    elen = math.hypot(ex, ez) or 1.0
+                    nx, nz = -ez / elen, ex / elen
+                    # Ensure normal points toward garden centroid
+                    mx, mz = (a[0] + b_[0]) * 0.5, (a[1] + b_[1]) * 0.5
+                    if (cx - mx) * nx + (cz - mz) * nz < 0:
+                        nx, nz = -nx, -nz
+                    depth = 2.2
+                    # Inset slightly along edge ends so patio stays clean
+                    tx, tz = ex / elen * 0.35, ez / elen * 0.35
+                    p0 = (a[0] + tx, a[1] + tz)
+                    p1 = (b_[0] - tx, b_[1] - tz)
+                    p2 = (p1[0] + nx * depth, p1[1] + nz * depth)
+                    p3 = (p0[0] + nx * depth, p0[1] + nz * depth)
+                    pat_pts = [p0, p1, p2, p3]
+                    pcx, pcz = poly_centroid(pat_pts)
+                    omx, omz = (p2[0] + p3[0]) * 0.5, (p2[1] + p3[1]) * 0.5
+                    hits_bldg = (
+                        point_inside_any_bldg(pcx, pcz)
+                        or point_inside_any_bldg(omx, omz)
+                        or point_inside_any_bldg(p2[0], p2[1])
+                        or point_inside_any_bldg(p3[0], p3[1])
+                    )
+                    if not hits_bldg and min_clearance_to_roads(pcx, pcz) > 0.35:
+                        patios.append({"pts": [pt_r1(p) for p in pat_pts]})
+                        patio_done_ids.add(bkey)
 
         # Collect garden boundary edges for 3D timber fences / brick screen walls
         n = len(pts)
@@ -1325,12 +1370,12 @@ def match_gardens_and_derive_patios_fences(
             # Skip edges lying right against a building wall (the house itself encloses that side!)
             if min_dist_to_bldg(mx, mz) < 1.15:
                 continue
-            rd_d = min_dist_to_roads(mx, mz)
-            # Skip edge right inside road carriageway
-            if rd_d < 1.1:
+            rd_clr = min_seg_clearance_to_roads(p0, p1)
+            # Skip any edge entering or touching a vehicular carriageway
+            if rd_clr < 0.15:
                 continue
             # Parcel 3.1 CAD convention: street-facing boundaries are 1.8m brick screen walls
-            kind = "brick_wall" if rd_d < 4.5 else "timber_fence"
+            kind = "brick_wall" if rd_clr < 2.2 else "timber_fence"
             raw_edges.append((p0, p1, kind))
 
     # Deduplicate shared fence edges between adjacent back-to-back or side-by-side gardens
@@ -1365,7 +1410,7 @@ def match_gardens_and_derive_patios_fences(
         ppts = pa["pts"]
         for i in range(len(ppts)):
             a, b = ppts[i], ppts[(i + 1) % len(ppts)]
-            if dist(a, b) >= 1.2:
+            if dist(a, b) >= 1.2 and min_seg_clearance_to_roads(a, b) >= 0.15:
                 clean_fences.append({"kind": "low_rail", "p0": pt_r1(a), "p1": pt_r1(b)})
 
     return patios, clean_fences
@@ -1700,11 +1745,20 @@ def main() -> None:
         })
 
     VEH = {"trunk", "primary", "secondary", "tertiary", "residential", "service", "construction", "planned_primary", "planned_residential"}
-    veh_roads = [
-        {"pts": [(q[0], q[1]) for q in r["pts"]], "bb": poly_bbox(r["pts"]), "cls": r.get("cls", "residential")}
-        for r in ctx["roads"]
-        if r.get("cls") in VEH and len(r.get("pts", [])) >= 2
-    ]
+    veh_roads = []
+    for r in ctx["roads"]:
+        if r.get("cls") not in VEH or len(r.get("pts", [])) < 2:
+            continue
+        hw = (rc.road_width_m(r) or 5.5) * 0.5
+        rpts = [(q[0], q[1]) for q in r["pts"]]
+        x0, z0, x1, z1 = poly_bbox(rpts)
+        pad = hw + 1.0
+        veh_roads.append({
+            "pts": rpts,
+            "hw": hw,
+            "bb": (x0 - pad, z0 - pad, x1 + pad, z1 + pad),
+            "cls": r.get("cls", "residential"),
+        })
 
     out = {
         "gardens": [],
@@ -1746,34 +1800,85 @@ def main() -> None:
         print(f"[{cfg['name']:24s}] gardens={len(res['gardens']):3d} pub={len(res['publicGreens']):2d} drives={len(res['driveways']):3d} trees={len(res['trees']):3d} ponds={len(res['ponds'])}")
 
     # 3) Named landmarks: footpaths, footbridges, play areas, hedges, OS5 landscape board
-    add_landmarks(locked_tfs, out)
+    add_landmarks(locked_tfs, out, ctx_greens=ctx.get("greens", []))
 
-    # Drop any garden polygon whose centroid sits inside a building footprint (e.g. Abbey SVG plot parcels beneath houses)
-    # Wait: for Abbey SVG, keep the polygon as flat garden lawn under the opaque building ONLY if not covered;
-    # Wait - keeping gardens whose centroid is inside a building would still be invisible inside house walls.
-    # For clean geometry hygiene & test invariants, filter out interior centroids except keep plot-level garden area cleanly.
+    # Unified spatial hygiene post-filters (zero road/building collisions)
     b_grid_chk = SpatialGrid(24.0)
     for b in all_bldgs:
         b_grid_chk.insert(b["bb"], b)
+
+    r_grid_chk = SpatialGrid(30.0)
+    for rd in veh_roads:
+        r_grid_chk.insert(rd["bb"], rd)
+
+    def on_road(px: float, pz: float, pad: float = 0.0) -> bool:
+        for rd in r_grid_chk.query(px - 8.0, pz - 8.0, px + 8.0, pz + 8.0):
+            pts_r = rd["pts"]
+            thresh = rd["hw"] + pad
+            for i in range(len(pts_r) - 1):
+                d, _, _ = dist_pt_seg(px, pz, pts_r[i][0], pts_r[i][1], pts_r[i + 1][0], pts_r[i + 1][1])
+                if d < thresh:
+                    return True
+        return False
+
+    def near_or_in_bldg(px: float, pz: float, pad: float = 0.0) -> bool:
+        for b in b_grid_chk.query(px - pad - 1.0, pz - pad - 1.0, px + pad + 1.0, pz + pad + 1.0):
+            bb = b["bb"]
+            if px < bb[0] - pad or px > bb[2] + pad or pz < bb[1] - pad or pz > bb[3] + pad:
+                continue
+            fp = b["fp"]
+            if point_in_poly(px, pz, fp):
+                return True
+            if pad > 0.0:
+                n_fp = len(fp)
+                for i in range(n_fp):
+                    d, _, _ = dist_pt_seg(px, pz, fp[i][0], fp[i][1], fp[(i + 1) % n_fp][0], fp[(i + 1) % n_fp][1])
+                    if d < pad:
+                        return True
+        return False
+
+    def max_bldg_overlap(poly: list) -> float:
+        pbb = poly_bbox(poly)
+        worst = 0.0
+        for b in b_grid_chk.query(pbb[0], pbb[1], pbb[2], pbb[3]):
+            if not rc.bboxes_overlap((pbb[0], pbb[2], pbb[1], pbb[3]), (b["bb"][0], b["bb"][2], b["bb"][1], b["bb"][3])):
+                continue
+            ov = rc.polygon_intersection_area(poly, b["fp"])
+            if ov > worst:
+                worst = ov
+        return worst
+
     clean_gardens = []
     for gd in out["gardens"]:
+        rpts = [pt_r1(p) for p in gd["pts"]]
         cx, cz = poly_centroid(gd["pts"])
-        inside_b = False
-        for b in b_grid_chk.query(cx - 1.0, cz - 1.0, cx + 1.0, cz + 1.0):
-            bb = b["bb"]
-            if bb[0] <= cx <= bb[2] and bb[1] <= cz <= bb[3] and point_in_poly(cx, cz, b["fp"]):
-                inside_b = True
-                break
-        if inside_b and gd.get("sitePlanId") != "v3-abbey-royal-gardens-svg":
+        rcx, rcz = poly_centroid(rpts)
+        if on_road(cx, cz, 0.0) or on_road(rcx, rcz, 0.0):
             continue
-        if inside_b and gd.get("sitePlanId") == "v3-abbey-royal-gardens-svg":
-            # Abbey SVG #b7c495 polygons represent whole plot yards (house + rear garden combined).
-            # Place them in publicGreens(kind="verge") so flat grass still surrounds every house cleanly
-            # without violating the garden-centroid-outside-building invariant!
-            out["publicGreens"].append({"pts": gd["pts"], "kind": "verge", "name": "", "sitePlanId": gd["sitePlanId"]})
+        inside_b = near_or_in_bldg(cx, cz, 0.0) or near_or_in_bldg(rcx, rcz, 0.0)
+        ov_b = max_bldg_overlap(gd["pts"])
+        if inside_b or ov_b > 4.0:
+            if gd.get("sitePlanId") == "v3-abbey-royal-gardens-svg":
+                out["publicGreens"].append({"pts": gd["pts"], "kind": "verge", "name": "", "sitePlanId": gd["sitePlanId"]})
             continue
         clean_gardens.append(gd)
     out["gardens"] = clean_gardens
+
+    clean_driveways = []
+    for dr in out["driveways"]:
+        if dr.get("kind") == "plaza":
+            clean_driveways.append(dr)
+            continue
+        cx, cz = poly_centroid(dr["pts"])
+        if near_or_in_bldg(cx, cz, 0.0) or max_bldg_overlap(dr["pts"]) > 4.0:
+            continue
+        clean_driveways.append(dr)
+    out["driveways"] = clean_driveways
+
+    out["trees"] = [
+        tr for tr in out["trees"]
+        if not near_or_in_bldg(tr["x"], tr["z"], 0.35) and not on_road(tr["x"], tr["z"], 0.35)
+    ]
 
     # 4) Match gardens to plots, derive rear patio slabs, and generate shared 3D timber fences + brick screen walls
     patios, fences = match_gardens_and_derive_patios_fences(out["gardens"], out["playAreas"], all_bldgs, veh_roads)

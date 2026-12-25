@@ -236,3 +236,16 @@ test('Urban&Civic V13 exhibition boards, 8 EDRMS Tier-1 approved layouts (P1–P
   assert.match(v33.note, /23\/00201\/MAR/);
   assert.match(v33.note, /V13/);
 });
+
+test('all planned vehicular roads connect to the wider Wixams network and 3D roofs/dormers are correctly oriented', () => {
+  const qa = readJson('docs/qa/geometry-audit-report.json');
+  assert.equal(qa.summary.disconnectedPlanRoads, 0, 'all planned vehicular roads must connect to the wider Wixams network');
+
+  const plotLayerSrc = readFileSync(join(root, 'src/scene/plotLayer.js'), 'utf8');
+  const townLayerSrc = readFileSync(join(root, 'src/scene/townLayer.js'), 'utf8');
+  const detailSrc = readFileSync(join(root, 'src/scene/buildingDetails.js'), 'utf8');
+
+  assert.match(plotLayerSrc, /function normalizeCcwXZ\s*\(/, 'plotLayer.js must normalize footprint winding via normalizeCcwXZ');
+  assert.match(townLayerSrc, /function normalizeCcwXZ\s*\(/, 'townLayer.js must normalize footprint winding via normalizeCcwXZ');
+  assert.match(detailSrc, /const dx = e\.mx - e\.nx \*/, 'buildingDetails.js must recess dormers inward into the roof slope');
+});

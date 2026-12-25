@@ -19,6 +19,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import georef_utils as gu
+import road_clipping as rc
 
 REPO = Path(__file__).resolve().parent.parent
 DATA = REPO / "public" / "data"
@@ -265,13 +266,230 @@ def realign_2b(wg: dict, mp: dict) -> tuple[dict, dict]:
     return wg, tf_2b_2048
 
 
+def resolve_terrace_overlaps(wg: dict, ctx: dict | None = None) -> dict:
+    """Resolve Barratt 3.1 (1B/2B) terrace orientation & footprint box overlaps.
+
+    Keeps every plot's (x, z, lat, lon) 100% unchanged and never touches
+    isHero / Plot 476 or the orientation of Plots 470-474.
+    """
+    target_parcels = ("3-1-1b", "3-1-2b")
+    protected_orient = {"470", "471", "472", "473", "474", "475", "476"}
+
+    # Build vehicular road segment index for orientation & collision checks
+    VEH = {
+        "trunk", "primary", "secondary", "tertiary", "residential",
+        "service", "construction", "planned_primary", "planned_residential",
+    }
+    veh_segs: list[tuple[list[float], list[float], float]] = []
+    if ctx:
+        for r in ctx.get("roads", []):
+            if r.get("cls") not in VEH:
+                continue
+            w = rc.road_width_m(r) or 0.0
+            if not w:
+                continue
+            hw = w * 0.5
+            pts = r.get("pts") or []
+            for i in range(len(pts) - 1):
+                veh_segs.append((pts[i], pts[i + 1], hw))
+
+    def nearest_road_dist_and_dir(px: float, pz: float) -> tuple[float, float, float]:
+        best_d = 1e9
+        best_dx, best_dz = 0.0, -1.0
+        for a, b, _ in veh_segs:
+            dx, dz = b[0] - a[0], b[1] - a[1]
+            l2 = dx * dx + dz * dz
+            t = 0.0 if l2 < 1e-10 else max(0.0, min(1.0, ((px - a[0]) * dx + (pz - a[1]) * dz) / l2))
+            cx, cz = a[0] + t * dx, a[1] + t * dz
+            d = math.hypot(cx - px, cz - pz)
+            if d < best_d:
+                best_d = d
+                if d > 1e-6:
+                    best_dx, best_dz = (cx - px) / d, (cz - pz) / d
+        return best_d, best_dx, best_dz
+
+    def has_cw_hit(fp: list[list[float]]) -> bool:
+        if not veh_segs or len(fp) < 3:
+            return False
+        fbb = rc.bbox_pts(fp, 0.0)
+        n = len(fp)
+        edges = [(fp[i], fp[(i + 1) % n]) for i in range(n)]
+        for a, b, hw in veh_segs:
+            sbb = (min(a[0], b[0]) - hw, max(a[0], b[0]) + hw, min(a[1], b[1]) - hw, max(a[1], b[1]) + hw)
+            if not rc.bboxes_overlap(fbb, sbb):
+                continue
+            d_min = min(rc.min_dist_seg_to_seg(ea, eb, a, b) for ea, eb in edges)
+            if hw - d_min > 0.10:
+                return True
+        return False
+
+    def pair_overlap(p: dict, q: dict) -> float:
+        fp1, fp2 = p.get("footprint"), q.get("footprint")
+        if not fp1 or not fp2 or len(fp1) < 3 or len(fp2) < 3:
+            return 0.0
+        if not rc.bboxes_overlap(rc.bbox_pts(fp1, 0.0), rc.bbox_pts(fp2, 0.0)):
+            return 0.0
+        return rc.polygon_intersection_area(fp1, fp2)
+
+    rotated_cnt = 0
+    trimmed_cnt = 0
+
+    for parcel in target_parcels:
+        ps = [p for p in wg["plots"] if p.get("parcel") == parcel]
+
+        # Step A: Orientation fix for narrow terrace plots rotated 90° into row neighbors
+        for p in ps:
+            pn = str(p.get("plotNumber") or "")
+            if p.get("isHero") or pn in protected_orient:
+                continue
+            wm = float(p.get("widthM") or 5.6)
+            dm = float(p.get("depthM") or 8.6)
+            if wm >= dm:
+                continue
+            brg = float(p.get("orientationDeg") or 0.0)
+            rad = math.radians(brg)
+            fx, fz = math.sin(rad), -math.cos(rad)
+            rx, rz = math.cos(rad), math.sin(rad)
+
+            needs_rot = False
+            orig_total_ov = 0.0
+            for q in ps:
+                if q["id"] == p["id"]:
+                    continue
+                ov = pair_overlap(p, q)
+                if ov > 0.01:
+                    orig_total_ov += ov
+                if ov >= 2.0:
+                    dx, dz = float(q["x"]) - float(p["x"]), float(q["z"]) - float(p["z"])
+                    along_w = abs(dx * rx + dz * rz)
+                    along_d = abs(dx * fx + dz * fz)
+                    if along_d > along_w * 1.4 and along_w < 2.0:
+                        needs_rot = True
+            if not needs_rot:
+                continue
+
+            # Pick whichever ±90° faces closer to the nearest road
+            _, rdx, rdz = nearest_road_dist_and_dir(float(p["x"]), float(p["z"]))
+            cand_brgs = [(brg + 90.0) % 360.0, (brg - 90.0) % 360.0]
+            cand_brgs.sort(
+                key=lambda b: -(math.sin(math.radians(b)) * rdx + (-math.cos(math.radians(b))) * rdz)
+            )
+            orig_fp = p["footprint"]
+            for cb in cand_brgs:
+                cfp = _oriented_rect(float(p["x"]), float(p["z"]), wm, dm, cb)
+                if has_cw_hit(cfp):
+                    continue
+                p["footprint"] = cfp
+                new_total_ov = sum(pair_overlap(p, q) for q in ps if q["id"] != p["id"])
+                if new_total_ov < orig_total_ov - 0.5:
+                    p["orientationDeg"] = round(cb, 1)
+                    rotated_cnt += 1
+                    break
+                p["footprint"] = orig_fp
+
+        # Step B: Iterative terrace footprint trimming (never moves x, z!)
+        for _ in range(3):
+            changed_this_pass = False
+            for i in range(len(ps)):
+                a = ps[i]
+                for j in range(i + 1, len(ps)):
+                    b = ps[j]
+                    if math.hypot(float(a["x"]) - float(b["x"]), float(a["z"]) - float(b["z"])) > 18.0:
+                        continue
+                    ov = pair_overlap(a, b)
+                    if ov < 0.5:
+                        continue
+                    a_hero = bool(a.get("isHero") or str(a.get("plotNumber") or "") == "476")
+                    b_hero = bool(b.get("isHero") or str(b.get("plotNumber") or "") == "476")
+                    if a_hero and b_hero:
+                        continue
+
+                    dx, dz = float(b["x"]) - float(a["x"]), float(b["z"]) - float(a["z"])
+                    ref_p = a if not a_hero else b
+                    rad = math.radians(float(ref_p.get("orientationDeg") or 0.0))
+                    fx, fz = math.sin(rad), -math.cos(rad)
+                    rx, rz = math.cos(rad), math.sin(rad)
+                    dW = abs(dx * rx + dz * rz)
+                    dD = abs(dx * fx + dz * fz)
+
+                    wa, da = float(a.get("widthM") or 5.6), float(a.get("depthM") or 8.6)
+                    wb, db = float(b.get("widthM") or 5.6), float(b.get("depthM") or 8.6)
+
+                    if dW >= dD:
+                        target_sum = max(0.0, (dW - 0.08) * 2.0)
+                        cur_sum = wa + wb
+                        if target_sum >= cur_sum or cur_sum <= 0.0:
+                            continue
+                        if a_hero:
+                            nwa = wa
+                            nwb = max(3.0, min(wb, target_sum - wa))
+                        elif b_hero:
+                            nwb = wb
+                            nwa = max(3.0, min(wa, target_sum - wb))
+                        else:
+                            ratio = target_sum / cur_sum
+                            nwa = max(3.0, min(wa, wa * ratio))
+                            nwb = max(3.0, min(wb, wb * ratio))
+                        if nwa < wa - 0.02:
+                            nfp = _oriented_rect(float(a["x"]), float(a["z"]), nwa, da, float(a.get("orientationDeg") or 0.0))
+                            if not has_cw_hit(nfp):
+                                a["widthM"] = round(nwa, 2)
+                                a["footprint"] = nfp
+                                changed_this_pass = True
+                                trimmed_cnt += 1
+                        if nwb < wb - 0.02:
+                            nfp = _oriented_rect(float(b["x"]), float(b["z"]), nwb, db, float(b.get("orientationDeg") or 0.0))
+                            if not has_cw_hit(nfp):
+                                b["widthM"] = round(nwb, 2)
+                                b["footprint"] = nfp
+                                changed_this_pass = True
+                                trimmed_cnt += 1
+                    else:
+                        target_sum = max(0.0, (dD - 0.08) * 2.0)
+                        cur_sum = da + db
+                        if target_sum >= cur_sum or cur_sum <= 0.0:
+                            continue
+                        if a_hero:
+                            nda = da
+                            ndb = max(5.0, min(db, target_sum - da))
+                        elif b_hero:
+                            ndb = db
+                            nda = max(5.0, min(da, target_sum - db))
+                        else:
+                            ratio = target_sum / cur_sum
+                            nda = max(5.0, min(da, da * ratio))
+                            ndb = max(5.0, min(db, db * ratio))
+                        if nda < da - 0.02:
+                            nfp = _oriented_rect(float(a["x"]), float(a["z"]), wa, nda, float(a.get("orientationDeg") or 0.0))
+                            if not has_cw_hit(nfp):
+                                a["depthM"] = round(nda, 2)
+                                a["footprint"] = nfp
+                                changed_this_pass = True
+                                trimmed_cnt += 1
+                        if ndb < db - 0.02:
+                            nfp = _oriented_rect(float(b["x"]), float(b["z"]), wb, ndb, float(b.get("orientationDeg") or 0.0))
+                            if not has_cw_hit(nfp):
+                                b["depthM"] = round(ndb, 2)
+                                b["footprint"] = nfp
+                                changed_this_pass = True
+                                trimmed_cnt += 1
+            if not changed_this_pass:
+                break
+
+    print(f"[BARRATT 3.1 OVERLAPS] rotated={rotated_cnt}, trimmed_updates={trimmed_cnt}")
+    return wg
+
+
 def main() -> None:
     wg_path = DATA / "willow-grove-plots.json"
     mp_path = REPO / "scripts" / "masterplan_roads.json"
+    ctx_path = DATA / "town-context.json"
     wg = json.load(open(wg_path, encoding="utf-8"))
     mp = json.load(open(mp_path, encoding="utf-8"))
+    ctx = json.load(open(ctx_path, encoding="utf-8")) if ctx_path.exists() else None
     wg, _ = realign_1b(wg, mp)
     wg, _ = realign_2b(wg, mp)
+    wg = resolve_terrace_overlaps(wg, ctx)
     wg_path.write_text(json.dumps(wg, separators=(",", ":")), encoding="utf-8")
 
 

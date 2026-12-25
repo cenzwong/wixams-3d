@@ -7,13 +7,13 @@
 | Total building/plot records | 1523 (341 Barratt + 1182 dev plans) |
 | Total road polylines | 1285 |
 | Carriageway collisions (>0.10 m, vertices + edges) | 127 (dev/plan: 89, osm: 38) |
-| Kerb-only overlaps (outside asphalt) | 40 |
-| Genuine building-vs-building overlaps | 88 |
-| Shared-wall terrace contacts (<0.5 m² & <5%) | 29 |
+| Kerb-only overlaps (outside asphalt) | 38 |
+| Genuine building-vs-building overlaps | 38 |
+| Shared-wall terrace contacts (<0.5 m² & <5%) | 35 |
 | Zero-nudge max raw→output displacement | 0.0000 m (0/1176 >2 cm) |
 | Cross-plan duplicates dropped (>35% area) | 1 |
 | OSM roads corridor-clipped | 133 |
-| Road graph components / disconnected plan roads | 18 / 2 |
+| Road graph components / disconnected plan roads | 17 / 0 |
 | Plot 476 reaches wider Wixams network | True |
 | Dev greens crossed by vehicular roads | 0 |
 | Dev greens containing buildings | 0 |
@@ -78,5 +78,3 @@
 
 | Road ID | Name | Site Plan | Class | Comp Size |
 | --- | --- | --- | --- | ---: |
-| `tc-boulevard` | Town Centre Boulevard (Proposed) | `developer_site_plan` | `planned_primary` | 2 |
-| `tc-service-loop` | — | `developer_site_plan` | `planned_primary` | 2 |

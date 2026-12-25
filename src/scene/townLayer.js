@@ -198,8 +198,20 @@ function ringArea(pts) {
  * Slightly overhangs the wall top (1.015x) so roof skirts never share a
  * coplanar face with wall top caps.
  */
-function makeRoofCap(pts, eaveY, capH = 1.45) {
-  if (!isConvexRing(pts)) return null;
+function normalizeCcwXZ(pts) {
+  let area2 = 0;
+  const n = pts.length;
+  for (let i = 0; i < n; i++) {
+    const [x0, z0] = pts[i];
+    const [x1, z1] = pts[(i + 1) % n];
+    area2 += x0 * z1 - x1 * z0;
+  }
+  return area2 > 0 ? [...pts].reverse() : pts;
+}
+
+function makeRoofCap(rawPts, eaveY, capH = 1.45) {
+  if (!isConvexRing(rawPts)) return null;
+  const pts = normalizeCcwXZ(rawPts);
   let cx = 0;
   let cz = 0;
   for (const [x, z] of pts) {

@@ -32,8 +32,20 @@ function isConvexRing(pts) {
   return sign !== 0;
 }
 
-function makeFootprintRoof(pts, eaveY, capH = 1.95, { isGarage = false, gableEnds = false } = {}) {
-  if (!isConvexRing(pts)) return null;
+function normalizeCcwXZ(pts) {
+  let area2 = 0;
+  const n = pts.length;
+  for (let i = 0; i < n; i++) {
+    const [x0, z0] = pts[i];
+    const [x1, z1] = pts[(i + 1) % n];
+    area2 += x0 * z1 - x1 * z0;
+  }
+  return area2 > 0 ? [...pts].reverse() : pts;
+}
+
+function makeFootprintRoof(rawPts, eaveY, capH = 1.95, { isGarage = false, gableEnds = false } = {}) {
+  if (!isConvexRing(rawPts)) return null;
+  const pts = normalizeCcwXZ(rawPts);
   const n = pts.length;
   let cx = 0;
   let cz = 0;
@@ -115,8 +127,9 @@ function makeFootprintRoof(pts, eaveY, capH = 1.95, { isGarage = false, gableEnd
   return geo;
 }
 
-function makeApartmentParapet(pts, topY, parapetH = 0.42) {
-  if (!pts || pts.length < 3) return null;
+function makeApartmentParapet(rawPts, topY, parapetH = 0.42) {
+  if (!rawPts || rawPts.length < 3) return null;
+  const pts = normalizeCcwXZ(rawPts);
   const n = pts.length;
   let cx = 0;
   let cz = 0;

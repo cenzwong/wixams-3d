@@ -297,7 +297,9 @@ def clip_osm_road(
     cut_reasons: set[str] = set()
     corridor_thresh = construction_corridor_m if cls == "construction" else corridor_pad_m
 
-    def is_cut(x: float, z: float) -> bool:
+    orig_len = polyline_length(pts)
+
+    def is_cut(x: float, z: float, oux: float, ouz: float) -> bool:
         # Cut inside verified parcel coverage ONLY for non-arterial OSM roads
         if cls in ("residential", "service", "construction", "path"):
             for pid, poly in cov_cands:
@@ -309,29 +311,42 @@ def clip_osm_road(
             for pr in pr_cands:
                 p_pts = pr["pts"]
                 for k in range(len(p_pts) - 1):
-                    if dist_pt_seg(x, z, p_pts[k], p_pts[k + 1]) <= corridor_thresh:
+                    pa, pb = p_pts[k], p_pts[k + 1]
+                    if dist_pt_seg(x, z, pa, pb) <= corridor_thresh:
+                        if cls != "construction" and orig_len >= 120.0 and pr.get("cls") == "planned_primary" and pr.get("source") != "masterplan_2025":
+                            pdx = float(pb[0]) - float(pa[0])
+                            pdz = float(pb[1]) - float(pa[1])
+                            plen = math.hypot(pdx, pdz)
+                            if plen > 1e-6:
+                                pux, puz = pdx / plen, pdz / plen
+                                if abs(oux * pux + ouz * puz) < 0.55:
+                                    continue
                         cut_reasons.add(f"corridor:{pr.get('id') or pr.get('sitePlanId') or 'plan'}")
                         return True
         return False
 
+    last_oux, last_ouz = 1.0, 0.0
     for i in range(len(pts) - 1):
         ax, az = float(pts[i][0]), float(pts[i][1])
         bx, bz = float(pts[i + 1][0]), float(pts[i + 1][1])
         seg_len = math.hypot(bx - ax, bz - az)
+        if seg_len > 1e-6:
+            oux, ouz = (bx - ax) / seg_len, (bz - az) / seg_len
+            last_oux, last_ouz = oux, ouz
+        else:
+            oux, ouz = last_oux, last_ouz
         n = max(1, int(math.ceil(seg_len / step_m)))
         for k in range(n):
             t = k / n
             x = ax + (bx - ax) * t
             z = az + (bz - az) * t
-            samples.append((x, z, is_cut(x, z)))
+            samples.append((x, z, is_cut(x, z, oux, ouz)))
     lx, lz = float(pts[-1][0]), float(pts[-1][1])
-    samples.append((lx, lz, is_cut(lx, lz)))
+    samples.append((lx, lz, is_cut(lx, lz, last_oux, last_ouz)))
 
     # If nothing cut, return original untouched
     if not any(flag for _, _, flag in samples):
         return [road], None
-
-    orig_len = polyline_length(pts)
     # Build contiguous surviving spans
     spans: list[list[tuple[float, float]]] = []
     cur: list[tuple[float, float]] = []

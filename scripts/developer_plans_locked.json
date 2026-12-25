@@ -10595,8 +10595,8 @@
       "cls": "residential",
       "svc": null,
       "originalLengthM": 300.3,
-      "keptLengthM": 281.8,
-      "removedLengthM": 18.5,
+      "keptLengthM": 291.7,
+      "removedLengthM": 8.6,
       "keptParts": 2,
       "fullyRemoved": false,
       "reasons": [
@@ -10653,8 +10653,8 @@
       "cls": "tertiary",
       "svc": null,
       "originalLengthM": 149.3,
-      "keptLengthM": 129.0,
-      "removedLengthM": 20.3,
+      "keptLengthM": 129.9,
+      "removedLengthM": 19.4,
       "keptParts": 2,
       "fullyRemoved": false,
       "reasons": [

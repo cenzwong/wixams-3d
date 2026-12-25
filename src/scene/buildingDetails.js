@@ -296,25 +296,61 @@ export function buildBuildingDetailsLayer(allPlots = [], { context = null, siteD
         }
       }
 
-      // Dormer / roof window on front slope of 2.5- / 3-storey houses
-      if (isFront && hasDormer && e.len >= 4.0) {
-        const dx = e.mx + e.nx * 0.45;
-        const dz = e.mz + e.nz * 0.45;
-        const dy = eaveH + roofCapH * 0.44;
-        addWallBox(frameGeos, dx, dy, dz, 1.12, 1.06, 0.85, e.angleY);
-        addWallQuad(glassGeos, dx + e.nx * 0.45, dy, dz + e.nz * 0.45, 0.78, 0.74, e.nx, e.nz);
-        addWallBox(canopyGeos, dx, dy + 0.60, dz, 1.32, 0.16, 1.02, e.angleY);
+      // Dormer / roof window recessed into front roof slope of 2.5- / 3-storey houses
+      let isSlopeEdge = true;
+      if (fp.length === 4) {
+        const e0 = Math.hypot(fp[1][0] - fp[0][0], fp[1][1] - fp[0][1]);
+        const e1 = Math.hypot(fp[2][0] - fp[1][0], fp[2][1] - fp[1][1]);
+        const e2 = Math.hypot(fp[3][0] - fp[2][0], fp[3][1] - fp[2][1]);
+        const e3 = Math.hypot(fp[0][0] - fp[3][0], fp[0][1] - fp[3][1]);
+        const lenA = (e0 + e2) * 0.5;
+        const lenB = (e1 + e3) * 0.5;
+        isSlopeEdge = Math.abs(lenA - lenB) < 0.8 || e.len >= Math.min(lenA, lenB) * 0.95;
+      }
+      if (isFront && hasDormer && e.len >= 4.0 && isSlopeEdge) {
+        const boxDepth = 1.15;
+        const inset = 0.62;
+        const dx = e.mx - e.nx * inset;
+        const dz = e.mz - e.nz * inset;
+        const dy = eaveH + roofCapH * 0.42;
+        addWallBox(frameGeos, dx, dy, dz, 1.12, 1.06, boxDepth, e.angleY);
+        addWallQuad(
+          glassGeos,
+          dx + e.nx * (boxDepth * 0.5 + 0.02),
+          dy,
+          dz + e.nz * (boxDepth * 0.5 + 0.02),
+          0.78,
+          0.74,
+          e.nx,
+          e.nz
+        );
+        addWallBox(canopyGeos, dx, dy + 0.58, dz, 1.28, 0.14, boxDepth + 0.14, e.angleY);
       }
     }
 
     // Brick chimney stack + terracotta pot on ~35% of houses
     if (!isApt && (h % 3 === 0) && fp.length === 4) {
-      const chx = cx + (fp[0][0] - cx) * 0.35;
-      const chz = cz + (fp[0][1] - cz) * 0.35;
-      const chy = eaveH + roofCapH * 0.72;
-      addWallBox(chimneyGeos, chx, chy, chz, 0.58, 1.65, 0.58, 0);
+      const e0 = Math.hypot(fp[1][0] - fp[0][0], fp[1][1] - fp[0][1]);
+      const e1 = Math.hypot(fp[2][0] - fp[1][0], fp[2][1] - fp[1][1]);
+      const e2 = Math.hypot(fp[3][0] - fp[2][0], fp[3][1] - fp[2][1]);
+      const e3 = Math.hypot(fp[0][0] - fp[3][0], fp[0][1] - fp[3][1]);
+      const lenA = (e0 + e2) * 0.5;
+      const lenB = (e1 + e3) * 0.5;
+      const along01 = lenA >= lenB;
+      const ldx = along01 ? fp[1][0] - fp[0][0] : fp[2][0] - fp[1][0];
+      const ldz = along01 ? fp[1][1] - fp[0][1] : fp[2][1] - fp[1][1];
+      const longLen = Math.hypot(ldx, ldz) || 1.0;
+      const lx = ldx / longLen;
+      const lz = ldz / longLen;
+      const sx = -lz;
+      const sz = lx;
+      const chx = cx + lx * (longLen * 0.22) + sx * 0.25;
+      const chz = cz + lz * (longLen * 0.22) + sz * 0.25;
+      const chH = roofCapH * 0.95 + 0.85;
+      const chy = eaveH + roofCapH * 0.55;
+      addWallBox(chimneyGeos, chx, chy, chz, 0.58, chH, 0.58, 0);
       const pot = new THREE.CylinderGeometry(0.11, 0.14, 0.36, 7);
-      pot.translate(chx, chy + 0.98, chz);
+      pot.translate(chx, chy + chH * 0.5 + 0.18, chz);
       chimneyPotGeos.push(prepForMerge(pot));
     }
   }

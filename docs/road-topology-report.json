@@ -5,7 +5,7 @@
     "planVehicularRoads": 42,
     "planVehicularEndpoints": 84,
     "endpointsGt10m": 6,
-    "endpoints2_5To10m": 10,
+    "endpoints2_5To10m": 9,
     "supersededOsmRoads": 0,
     "partialOverlapOsmRoads30To60Pct": 1,
     "minorServiceRoads": 322
@@ -116,19 +116,6 @@
       ],
       "gapM": 8.9,
       "nearestRoad": "osm:tertiary"
-    },
-    {
-      "id": "tc-boulevard",
-      "name": "Town Centre Boulevard (Proposed)",
-      "sitePlanId": "developer_site_plan",
-      "cls": "planned_primary",
-      "endpoint": "end",
-      "xz": [
-        -138.8,
-        -36.0
-      ],
-      "gapM": 8.6,
-      "nearestRoad": "Cedarwood Circle"
     },
     {
       "id": "mp25-station-approach",
