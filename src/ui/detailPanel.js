@@ -8,6 +8,7 @@ import {
   formatPlotPrice,
 } from '../data/filters.js';
 import { formatCoords } from '../data/projection.js';
+import { isSalesPlan, hasSalesEquivalent } from '../data/sitePlanPreference.js';
 
 const PRICE_BASIS_LABELS = {
   listed_plot_price: 'Listed Plot Price',
@@ -224,6 +225,9 @@ export function createDetailPanel(container, {
       ? `${esc(plot.developmentName)} · ${esc(plot.developer)}`
       : `${esc(plot.parcelName)} · ${esc(plot.developer)}`;
     const canOverlayPlan = Boolean(linkedPlan?.alignment?.cornersXZ?.length === 4);
+    const plotOverlayLabel = linkedPlan && (isSalesPlan(linkedPlan) || hasSalesEquivalent(linkedPlan.id))
+      ? 'Overlay Sales Site Plan'
+      : 'Overlay Site Plan';
 
     panel.innerHTML = `
       <div class="detail-head">
@@ -258,7 +262,7 @@ export function createDetailPanel(container, {
 
       <div class="detail-actions">
         <button type="button" class="btn-secondary" id="btn-focus-plot">Zoom to Plot</button>
-        ${canOverlayPlan ? '<button type="button" class="btn-secondary" id="btn-overlay-plan">Overlay Site Plan</button>' : ''}
+        ${canOverlayPlan ? `<button type="button" class="btn-secondary" id="btn-overlay-plan">${plotOverlayLabel}</button>` : ''}
       </div>
 
       <div class="section-heading">Future Surroundings</div>
@@ -311,7 +315,14 @@ export function createDetailPanel(container, {
     panel.querySelector('#btn-close-detail').onclick = () => onClose?.();
     panel.querySelector('#btn-focus-plot').onclick = () => onFocusPlot?.(plot);
     const overlayBtn = panel.querySelector('#btn-overlay-plan');
-    if (overlayBtn && linkedPlan) overlayBtn.onclick = () => onOverlayPlan?.(linkedPlan.id);
+    if (overlayBtn && linkedPlan) {
+      overlayBtn.onclick = () => onOverlayPlan?.(linkedPlan.id, {
+        x: plot.x,
+        z: plot.z,
+        developer: plot.developer,
+        parcel: plot.parcel,
+      });
+    }
     const norbBtn = panel.querySelector('#btn-open-norbury');
     if (norbBtn) norbBtn.onclick = () => onOpenNorbury?.(plot);
     panel.querySelectorAll('[data-neighbour-id]').forEach((btn) => {
@@ -388,6 +399,9 @@ export function createDetailPanel(container, {
       || '#23493f';
     const linkedPlan = parcel.sitePlanId ? inventoryIndex.get(parcel.sitePlanId) : null;
     const canOverlayPlan = Boolean(linkedPlan?.alignment?.cornersXZ?.length === 4);
+    const parcelOverlayLabel = linkedPlan && (isSalesPlan(linkedPlan) || hasSalesEquivalent(linkedPlan.id))
+      ? 'Overlay Sales Site Plan'
+      : 'Overlay Official Site Plan';
     const htList = parcel.houseTypesSummary || [];
 
     const htHtml = htList.length
@@ -416,7 +430,7 @@ export function createDetailPanel(container, {
       ${parcel.note ? `<p class="detail-body">${esc(parcel.note)}</p>` : ''}
 
       <div class="detail-actions">
-        ${canOverlayPlan ? '<button type="button" class="btn-secondary" id="btn-overlay-plan">Overlay Official Site Plan</button>' : ''}
+        ${canOverlayPlan ? `<button type="button" class="btn-secondary" id="btn-overlay-plan">${parcelOverlayLabel}</button>` : ''}
         ${parcel.sourceUrl ? `<a class="btn-secondary" href="${esc(parcel.sourceUrl)}" target="_blank" rel="noopener">Official Source ↗</a>` : ''}
       </div>
 
@@ -426,7 +440,12 @@ export function createDetailPanel(container, {
 
     panel.querySelector('#btn-close-detail').onclick = () => onClose?.();
     const overlayBtn = panel.querySelector('#btn-overlay-plan');
-    if (overlayBtn && linkedPlan) overlayBtn.onclick = () => onOverlayPlan?.(linkedPlan.id);
+    if (overlayBtn && linkedPlan) {
+      overlayBtn.onclick = () => onOverlayPlan?.(linkedPlan.id, {
+        developer: parcel.developer,
+        parcel: parcel.id,
+      });
+    }
     panel.querySelectorAll('[data-ht-filter]').forEach((btn) => {
       btn.onclick = () => onFilterHouseType?.(btn.dataset.htFilter);
     });

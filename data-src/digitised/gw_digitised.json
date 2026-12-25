@@ -7926,46 +7926,55 @@
       "id": "gv-east-spine",
       "pts": [
         [
-          -536.1,
-          -12.2
+          -537.6,
+          -12.3
         ],
         [
-          -533.8,
-          18.3
+          -536.7,
+          11.4
         ],
         [
-          -530.5,
-          60.8
+          -534.1,
+          46.9
         ],
         [
-          -519.1,
-          90.5
+          -527.0,
+          80.6
         ],
         [
-          -502.9,
-          127.6
+          -512.6,
+          122.0
         ],
         [
-          -487.5,
-          164.7
+          -495.2,
+          156.7
         ],
         [
-          -471.2,
-          201.8
+          -488.5,
+          167.8
         ],
         [
-          -454.0,
-          240.8
+          -476.3,
+          192.0
         ],
         [
-          -437.7,
-          274.2
+          -456.7,
+          226.0
+        ],
+        [
+          -437.6,
+          260.0
+        ],
+        [
+          -430.4,
+          281.1
         ]
       ],
       "cls": "tertiary",
       "source": "developer_site_plan",
+      "status": "in_build",
+      "geometryConfidence": "developer_illustrative",
       "sitePlanId": "v3-tilia-hopkins-greenway-view-2025",
-      "status": "planned",
       "sourceLabel": "Tilia & Hopkins Homes \u2014 Greenway View Joint Site Plan (Oct 2025)",
       "sourceUrl": "https://www.hopkinshomes.co.uk/media/kbch2doy/greenway-view-site-map-clean-2.jpg",
       "name": "Greenway View Spine Road"
@@ -7974,42 +7983,47 @@
       "id": "gv-north-loop",
       "pts": [
         [
-          -533.8,
-          18.3
+          -536.7,
+          11.4
         ],
         [
-          -558.1,
-          14.3
+          -589.2,
+          12.8
         ],
         [
-          -594.2,
-          14.6
+          -624.7,
+          19.2
         ],
         [
-          -627.5,
-          21.1
+          -661.0,
+          42.9
         ],
         [
-          -657.3,
-          42.0
+          -694.5,
+          69.8
         ],
         [
-          -687.1,
-          67.6
+          -724.9,
+          97.8
         ],
         [
-          -715.1,
-          92.3
+          -732.1,
+          118.0
         ],
         [
-          -718.9,
-          108.0
+          -726.7,
+          145.8
+        ],
+        [
+          -711.2,
+          173.7
         ]
       ],
       "cls": "residential",
       "source": "developer_site_plan",
+      "status": "in_build",
+      "geometryConfidence": "developer_illustrative",
       "sitePlanId": "v3-tilia-hopkins-greenway-view-2025",
-      "status": "planned",
       "sourceLabel": "Tilia & Hopkins Homes \u2014 Greenway View Joint Site Plan (Oct 2025)",
       "sourceUrl": "https://www.hopkinshomes.co.uk/media/kbch2doy/greenway-view-site-map-clean-2.jpg"
     },
@@ -8017,42 +8031,55 @@
       "id": "gv-cgs-west",
       "pts": [
         [
-          -594.2,
-          14.6
+          -589.2,
+          12.8
         ],
         [
-          -591.8,
-          57.5
+          -589.0,
+          53.8
         ],
         [
-          -587.5,
-          88.9
+          -586.9,
+          88.0
         ],
         [
-          -578.5,
+          -578.0,
           117.6
         ],
         [
-          -565.9,
-          145.5
+          -564.6,
+          149.2
         ],
         [
-          -553.2,
-          172.4
+          -550.9,
+          180.7
         ],
         [
-          -538.6,
-          197.5
+          -536.9,
+          212.3
         ],
         [
-          -528.6,
-          215.1
+          -524.3,
+          240.1
+        ],
+        [
+          -500.4,
+          260.7
+        ],
+        [
+          -467.4,
+          281.3
+        ],
+        [
+          -430.4,
+          281.1
         ]
       ],
       "cls": "residential",
       "source": "developer_site_plan",
+      "status": "in_build",
+      "geometryConfidence": "developer_illustrative",
       "sitePlanId": "v3-tilia-hopkins-greenway-view-2025",
-      "status": "planned",
       "sourceLabel": "Tilia & Hopkins Homes \u2014 Greenway View Joint Site Plan (Oct 2025)",
       "sourceUrl": "https://www.hopkinshomes.co.uk/media/kbch2doy/greenway-view-site-map-clean-2.jpg"
     },
@@ -8060,34 +8087,39 @@
       "id": "gv-cross-cgs-s",
       "pts": [
         [
-          -521.0,
-          91.4
+          -527.0,
+          80.6
         ],
         [
-          -549.6,
-          82.8
+          -556.0,
+          84.6
         ],
         [
-          -589.4,
-          89.8
+          -586.9,
+          88.0
         ],
         [
-          -630.2,
-          105.1
+          -624.6,
+          99.3
         ],
         [
-          -671.0,
-          126.0
+          -663.5,
+          116.8
         ],
         [
-          -685.9,
-          138.8
+          -684.0,
+          131.4
+        ],
+        [
+          -711.2,
+          173.7
         ]
       ],
       "cls": "residential",
       "source": "developer_site_plan",
+      "status": "in_build",
+      "geometryConfidence": "developer_illustrative",
       "sitePlanId": "v3-tilia-hopkins-greenway-view-2025",
-      "status": "planned",
       "sourceLabel": "Tilia & Hopkins Homes \u2014 Greenway View Joint Site Plan (Oct 2025)",
       "sourceUrl": "https://www.hopkinshomes.co.uk/media/kbch2doy/greenway-view-site-map-clean-2.jpg",
       "name": "Greenway View Cross Road"
@@ -8096,30 +8128,35 @@
       "id": "gv-cross-mid",
       "pts": [
         [
-          -492.1,
-          165.6
+          -488.5,
+          167.8
         ],
         [
-          -530.1,
-          175.4
+          -518.1,
+          177.9
         ],
         [
-          -568.1,
-          188.0
+          -550.9,
+          180.7
         ],
         [
-          -606.1,
-          202.4
+          -583.0,
+          197.6
         ],
         [
-          -629.3,
-          211.4
+          -612.7,
+          214.7
+        ],
+        [
+          -620.7,
+          271.2
         ]
       ],
       "cls": "residential",
       "source": "developer_site_plan",
+      "status": "in_build",
+      "geometryConfidence": "developer_illustrative",
       "sitePlanId": "v3-tilia-hopkins-greenway-view-2025",
-      "status": "planned",
       "sourceLabel": "Tilia & Hopkins Homes \u2014 Greenway View Joint Site Plan (Oct 2025)",
       "sourceUrl": "https://www.hopkinshomes.co.uk/media/kbch2doy/greenway-view-site-map-clean-2.jpg"
     },
@@ -8127,26 +8164,39 @@
       "id": "gv-cross-south",
       "pts": [
         [
-          -461.4,
-          239.8
+          -456.7,
+          226.0
         ],
         [
-          -494.8,
-          251.5
+          -481.8,
+          239.2
         ],
         [
-          -525.4,
-          264.1
+          -505.9,
+          251.4
         ],
         [
-          -554.2,
-          276.8
+          -524.3,
+          240.1
+        ],
+        [
+          -533.1,
+          259.1
+        ],
+        [
+          -550.7,
+          294.0
+        ],
+        [
+          -559.1,
+          304.5
         ]
       ],
       "cls": "residential",
       "source": "developer_site_plan",
+      "status": "in_build",
+      "geometryConfidence": "developer_illustrative",
       "sitePlanId": "v3-tilia-hopkins-greenway-view-2025",
-      "status": "planned",
       "sourceLabel": "Tilia & Hopkins Homes \u2014 Greenway View Joint Site Plan (Oct 2025)",
       "sourceUrl": "https://www.hopkinshomes.co.uk/media/kbch2doy/greenway-view-site-map-clean-2.jpg"
     },
@@ -8154,58 +8204,47 @@
       "id": "gv-sw-frontage",
       "pts": [
         [
-          -718.9,
-          108.0
+          -711.2,
+          173.7
         ],
         [
-          -699.8,
-          138.7
+          -692.7,
+          205.3
         ],
         [
-          -677.0,
-          172.1
+          -664.7,
+          239.3
         ],
         [
-          -654.2,
-          207.5
+          -620.7,
+          271.2
         ],
         [
-          -628.7,
-          244.7
+          -576.0,
+          295.1
         ],
         [
-          -602.3,
-          278.2
+          -559.1,
+          304.5
         ],
         [
-          -563.6,
-          299.8
+          -528.7,
+          317.7
         ],
         [
-          -523.1,
-          314.6
+          -481.4,
+          340.3
         ],
         [
-          -485.4,
-          328.7
-        ],
-        [
-          -453.8,
-          314.2
-        ],
-        [
-          -439.2,
-          289.9
-        ],
-        [
-          -437.7,
-          274.2
+          -453.0,
+          324.0
         ]
       ],
       "cls": "residential",
       "source": "developer_site_plan",
+      "status": "in_build",
+      "geometryConfidence": "developer_illustrative",
       "sitePlanId": "v3-tilia-hopkins-greenway-view-2025",
-      "status": "planned",
       "sourceLabel": "Tilia & Hopkins Homes \u2014 Greenway View Joint Site Plan (Oct 2025)",
       "sourceUrl": "https://www.hopkinshomes.co.uk/media/kbch2doy/greenway-view-site-map-clean-2.jpg"
     },
@@ -8213,22 +8252,27 @@
       "id": "gv-se-exit",
       "pts": [
         [
-          -445.6,
-          270.5
+          -430.4,
+          281.1
         ],
         [
-          -426.8,
-          288.2
+          -439.4,
+          308.8
         ],
         [
-          -405.7,
-          304.1
+          -453.0,
+          324.0
+        ],
+        [
+          -472.7,
+          354.7
         ]
       ],
       "cls": "tertiary",
       "source": "developer_site_plan",
+      "status": "in_build",
+      "geometryConfidence": "developer_illustrative",
       "sitePlanId": "v3-tilia-hopkins-greenway-view-2025",
-      "status": "planned",
       "sourceLabel": "Tilia & Hopkins Homes \u2014 Greenway View Joint Site Plan (Oct 2025)",
       "sourceUrl": "https://www.hopkinshomes.co.uk/media/kbch2doy/greenway-view-site-map-clean-2.jpg"
     }
@@ -8237,20 +8281,20 @@
     {
       "pts": [
         [
-          -590.7,
-          20.1
+          -583.7,
+          20.2
         ],
         [
-          -540.8,
-          18.2
+          -541.2,
+          19.5
         ],
         [
-          -531.4,
-          81.1
+          -532.5,
+          75.8
         ],
         [
-          -588.0,
-          86.1
+          -582.1,
+          80.8
         ]
       ],
       "kind": "park",
@@ -8262,7 +8306,7 @@
       "pts": [
         [
           -732.6,
-          163.3
+          164.2
         ],
         [
           -696.0,
@@ -8281,28 +8325,28 @@
           354.9
         ],
         [
-          -476.3,
-          342.2
+          -490.1,
+          343.4
         ],
         [
-          -537.9,
-          315.8
+          -536.7,
+          323.2
         ],
         [
-          -609.7,
-          281.8
+          -618.3,
+          278.0
         ],
         [
-          -657.4,
-          243.5
+          -666.6,
+          243.0
         ],
         [
-          -693.9,
-          196.9
+          -698.2,
+          203.9
         ],
         [
-          -717.6,
-          160.7
+          -718.2,
+          168.1
         ]
       ],
       "kind": "park",

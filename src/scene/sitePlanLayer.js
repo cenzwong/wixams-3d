@@ -1,17 +1,11 @@
 import * as THREE from 'three';
 import { LAYER_Y, RENDER_ORDER } from './layerStack.js';
-
-function pointInQuadXZ(x, z, corners) {
-  let inside = false;
-  for (let i = 0, j = corners.length - 1; i < corners.length; j = i++) {
-    const [xi, zi] = corners[i];
-    const [xj, zj] = corners[j];
-    if ((zi > z) !== (zj > z) && x < ((xj - xi) * (z - zi)) / ((zj - zi) || 1e-12) + xi) {
-      inside = !inside;
-    }
-  }
-  return inside;
-}
+import {
+  pointInQuadXZ,
+  isSalesPlan,
+  hasSalesEquivalent,
+  resolvePreferredPlanId,
+} from '../data/sitePlanPreference.js';
 
 /**
  * Renders georeferenced source site-plan raster overlays and plan-extent frames
@@ -115,12 +109,14 @@ export function buildSitePlanLayer(inventory, { maxAnisotropy = 4 } = {}) {
     return { color: 0xc4832b, dashed: true };
   }
 
-  // Draw wider masterplan underneath detailed parcel plans
-  const orderedPlans = [...(inventory?.plans || [])].sort((a, b) => {
-    const aWide = a.village === 'town-wide' ? 0 : 1;
-    const bWide = b.village === 'town-wide' ? 0 : 1;
-    return aWide - bWide;
-  });
+  // Draw wider masterplans and non-sales sheets underneath developer sales plans
+  const layerRank = (p) => {
+    if (p.village === 'town-wide') return 0;
+    if (p.id === 'v2-dwh-barratt-willow-grove-2024') return 1;
+    if (isSalesPlan(p)) return 3;
+    return 2;
+  };
+  const orderedPlans = [...(inventory?.plans || [])].sort((a, b) => layerRank(a) - layerRank(b));
 
   orderedPlans.forEach((plan, idx) => {
     const rawCorners = plan.alignment?.cornersXZ;
@@ -294,7 +290,7 @@ export function buildSitePlanLayer(inventory, { maxAnisotropy = 4 } = {}) {
     return out;
   }
 
-  function showNearest(x, z, { village } = {}) {
+  function showNearest(x, z, { village, preferSales = true } = {}) {
     const candidates = [];
     for (const entry of entries.values()) {
       const p = entry.plan;
@@ -311,14 +307,17 @@ export function buildSitePlanLayer(inventory, { maxAnisotropy = 4 } = {}) {
     const villageMatches = village ? candidates.filter((e) => e.plan.village === village) : [];
     const pool = villageMatches.length ? villageMatches : candidates;
 
-    // Prefer a quad whose corners contain (x, z); among multiple, pick the smallest span
+    // Prefer a quad whose corners contain (x, z); among multiple, prefer sales plans and smallest span
     const containing = pool
       .filter((e) => pointInQuadXZ(x, z, e.corners))
       .sort((a, b) => a.spanM - b.spanM);
 
-    let chosen = containing[0];
+    const containingSales = preferSales ? containing.filter((e) => isSalesPlan(e.plan)) : [];
+    let chosen = containingSales[0] || containing[0];
     if (!chosen) {
-      chosen = pool.reduce((best, cur) => {
+      const nonSuperseded = preferSales ? pool.filter((e) => !hasSalesEquivalent(e.plan.id)) : pool;
+      const fallbackPool = nonSuperseded.length ? nonSuperseded : pool;
+      chosen = fallbackPool.reduce((best, cur) => {
         const dCur = Math.hypot(cur.center[0] - x, cur.center[1] - z);
         const dBest = Math.hypot(best.center[0] - x, best.center[1] - z);
         return dCur < dBest ? cur : best;
@@ -431,5 +430,7 @@ export function buildSitePlanLayer(inventory, { maxAnisotropy = 4 } = {}) {
     getPlanStates,
     focusPlanBounds,
     onStateChange,
+    resolvePreferredPlanId: (planId, opts) => resolvePreferredPlanId(planId, entries, opts),
+    hasSalesEquivalent,
   };
 }

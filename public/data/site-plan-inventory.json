@@ -2963,69 +2963,69 @@
       },
       "alignment": {
         "method": "2D similarity fit to 6 OSM road junctions + 3 held-out check points",
-        "rmseM": 5.42,
-        "independentCheckRmseM": 6.58,
-        "rotationDeg": 2.1,
-        "scale": 0.240843,
-        "gcpCount": 6,
+        "rmseM": 1.78,
+        "independentCheckRmseM": 2.36,
+        "rotationDeg": 2.32,
+        "scale": 0.237749,
+        "gcpCount": 5,
         "checkCount": 3,
         "cornersXZ": [
           [
-            -608.01,
-            -600.69
+            -603.9,
+            -597.06
           ],
           [
-            -308.85,
-            -589.69
+            -308.62,
+            -585.12
           ],
           [
-            -326.96,
-            -96.78
+            -328.3,
+            -98.61
           ],
           [
-            -626.13,
-            -107.78
+            -623.58,
+            -110.55
           ]
         ],
         "checkDetails": [
           {
-            "label": "GR_EM",
-            "errM": 3.36,
+            "label": "HG_ML",
+            "errM": 1.54,
             "pred": [
-              -484.3,
-              -262.1
+              -460.1,
+              -317.1
             ],
             "obs": [
-              -483.3,
-              -258.9
-            ]
-          },
-          {
-            "label": "GR_M",
-            "errM": 6.76,
-            "pred": [
-              -504.9,
-              -207.0
-            ],
-            "obs": [
-              -505.1,
-              -200.2
+              -461.1,
+              -318.3
             ]
           },
           {
             "label": "HG_RW",
-            "errM": 8.53,
+            "errM": 1.88,
             "pred": [
-              -505.8,
-              -332.3
+              -509.2,
+              -338.2
             ],
             "obs": [
               -510.7,
               -339.3
             ]
+          },
+          {
+            "label": "RW_BR",
+            "errM": 3.28,
+            "pred": [
+              -468.4,
+              -429.3
+            ],
+            "obs": [
+              -470.4,
+              -431.9
+            ]
           }
         ],
-        "checkMedianM": 6.76,
+        "checkMedianM": 1.88,
         "warning": "151 exact vector building polygons extracted from #landmark-plots (46 overlapping OSM buildings suppressed in Future Build-out). Roofs/heights are schematic.",
         "uncertaintyNote": null
       },
@@ -3034,7 +3034,7 @@
       "modelCoverage": "complete_footprints",
       "unitCounts": {
         "plannedUnits": 203,
-        "digitisedUnits": 203,
+        "digitisedUnits": 196,
         "digitisedBuildings": 151,
         "supersededOsmBuildings": 0
       }
@@ -3074,57 +3074,69 @@
       },
       "alignment": {
         "method": "2D similarity fit to 5 OSM road junctions + 2 held-out check points",
-        "rmseM": 6.42,
-        "independentCheckRmseM": 4.11,
-        "rotationDeg": -0.82,
-        "scale": 0.254846,
+        "rmseM": 0.67,
+        "independentCheckRmseM": 2.13,
+        "rotationDeg": -1.23,
+        "scale": 0.254304,
         "gcpCount": 5,
-        "checkCount": 2,
+        "checkCount": 3,
         "cornersXZ": [
           [
-            -448.91,
-            -611.23
+            -453.89,
+            -609.96
           ],
           [
-            -135.99,
-            -615.69
+            -141.67,
+            -616.65
           ],
           [
-            -128.54,
-            -93.82
+            -130.51,
+            -95.96
           ],
           [
-            -441.46,
-            -89.35
+            -442.73,
+            -89.26
           ]
         ],
         "checkDetails": [
           {
-            "label": "VA_SG",
-            "errM": 4.95,
+            "label": "VL_CP",
+            "errM": 0.71,
             "pred": [
-              -263.8,
-              -466.6
+              -293.7,
+              -353.4
             ],
             "obs": [
-              -268.8,
-              -466.7
+              -293.3,
+              -354.0
             ]
           },
           {
-            "label": "COPPER",
-            "errM": 3.05,
+            "label": "OR_308",
+            "errM": 2.62,
             "pred": [
-              -305.7,
-              -313.0
+              -309.3,
+              -250.6
             ],
             "obs": [
-              -308.6,
-              -314.1
+              -308.3,
+              -253.0
+            ]
+          },
+          {
+            "label": "SP_mid",
+            "errM": 2.5,
+            "pred": [
+              -252.1,
+              -272.2
+            ],
+            "obs": [
+              -253.1,
+              -269.9
             ]
           }
         ],
-        "checkMedianM": 4.0,
+        "checkMedianM": 2.5,
         "warning": "37 coloured building footprints extracted via raster segmentation (27 overlapping OSM buildings suppressed in Future Build-out).",
         "uncertaintyNote": null
       },
@@ -3133,7 +3145,7 @@
       "modelCoverage": "partial_footprints",
       "unitCounts": {
         "plannedUnits": 77,
-        "digitisedUnits": 73,
+        "digitisedUnits": 70,
         "digitisedBuildings": 36,
         "supersededOsmBuildings": 0
       }

@@ -70,70 +70,68 @@
       ]
     },
     "abbey_royal_gardens": {
-      "a": 0.2406803,
-      "b": 0.0088458,
-      "tx": -608.014,
-      "ty": -600.689,
-      "scale": 0.240843,
-      "rotationDeg": 2.105,
-      "rmseM": 5.42,
-      "maxFitResidualM": 9.01,
+      "a": 0.2375551,
+      "b": 0.0096074,
+      "tx": -603.902,
+      "ty": -597.064,
+      "scale": 0.237749,
+      "rotationDeg": 2.316,
+      "rmseM": 1.78,
+      "maxFitResidualM": 3.15,
       "fitResidualsM": [
-        9.01,
-        3.59,
-        1.02,
-        5.1,
-        6.22,
-        4.05
+        3.15,
+        0.54,
+        0.54,
+        1.43,
+        1.82
       ],
-      "gcpCount": 6,
-      "dof": 8,
+      "gcpCount": 5,
+      "dof": 6,
       "fitLabels": [
         "EM_MV",
         "EM_ML",
         "EM_FW",
-        "HG_MV",
-        "HG_ML",
-        "GR_FW"
+        "GR_FW",
+        "HG_MV"
       ],
       "checkCount": 3,
-      "independentCheckRmseM": 6.58,
-      "maxCheckResidualM": 8.53,
+      "independentCheckRmseM": 2.36,
+      "maxCheckResidualM": 3.28,
       "checkDetails": [
         {
-          "label": "GR_EM",
-          "errM": 3.36,
+          "label": "HG_ML",
+          "errM": 1.54,
           "pred": [
-            -484.3,
-            -262.1
+            -460.1,
+            -317.1
           ],
           "obs": [
-            -483.3,
-            -258.9
-          ]
-        },
-        {
-          "label": "GR_M",
-          "errM": 6.76,
-          "pred": [
-            -504.9,
-            -207.0
-          ],
-          "obs": [
-            -505.1,
-            -200.2
+            -461.1,
+            -318.3
           ]
         },
         {
           "label": "HG_RW",
-          "errM": 8.53,
+          "errM": 1.88,
           "pred": [
-            -505.8,
-            -332.3
+            -509.2,
+            -338.2
           ],
           "obs": [
             -510.7,
             -339.3
+          ]
+        },
+        {
+          "label": "RW_BR",
+          "errM": 3.28,
+          "pred": [
+            -468.4,
+            -429.3
+          ],
+          "obs": [
+            -470.4,
+            -431.9
           ]
         }
       ]
@@ -206,56 +204,68 @@
       ]
     },
     "taylor_wimpey_ph1": {
-      "a": 0.2548204,
-      "b": -0.0036378,
-      "tx": -448.911,
-      "ty": -611.225,
-      "scale": 0.254846,
-      "rotationDeg": -0.818,
-      "rmseM": 6.42,
-      "maxFitResidualM": 11.03,
+      "a": 0.2542461,
+      "b": -0.0054501,
+      "tx": -453.888,
+      "ty": -609.961,
+      "scale": 0.254304,
+      "rotationDeg": -1.228,
+      "rmseM": 0.67,
+      "maxFitResidualM": 0.85,
       "fitResidualsM": [
-        11.03,
-        7.3,
-        3.22,
-        3.49,
-        2.89
+        0.85,
+        0.39,
+        0.62,
+        0.65,
+        0.74
       ],
       "gcpCount": 5,
       "dof": 6,
       "fitLabels": [
-        "FW_VL",
-        "FW_OR",
         "OR_SP",
         "VL_SP",
-        "VL_VA"
+        "VL_VA",
+        "VA_SG",
+        "COPPER"
       ],
-      "checkCount": 2,
-      "independentCheckRmseM": 4.11,
-      "maxCheckResidualM": 4.95,
+      "checkCount": 3,
+      "independentCheckRmseM": 2.13,
+      "maxCheckResidualM": 2.62,
       "checkDetails": [
         {
-          "label": "VA_SG",
-          "errM": 4.95,
+          "label": "VL_CP",
+          "errM": 0.71,
           "pred": [
-            -263.8,
-            -466.6
+            -293.7,
+            -353.4
           ],
           "obs": [
-            -268.8,
-            -466.7
+            -293.3,
+            -354.0
           ]
         },
         {
-          "label": "COPPER",
-          "errM": 3.05,
+          "label": "OR_308",
+          "errM": 2.62,
           "pred": [
-            -305.7,
-            -313.0
+            -309.3,
+            -250.6
           ],
           "obs": [
-            -308.6,
-            -314.1
+            -308.3,
+            -253.0
+          ]
+        },
+        {
+          "label": "SP_mid",
+          "errM": 2.5,
+          "pred": [
+            -252.1,
+            -272.2
+          ],
+          "obs": [
+            -253.1,
+            -269.9
           ]
         }
       ]
@@ -2984,7 +2994,7 @@
     },
     "v3-abbey-royal-gardens-svg": {
       "buildings": 151,
-      "units": 203
+      "units": 196
     },
     "v3-vistry-parcel32-archives-2025": {
       "buildings": 38,
@@ -2992,26 +3002,40 @@
     },
     "v3-taylor-wimpey-ph1": {
       "buildings": 36,
-      "units": 73
+      "units": 70
     },
     "tc-urban-civic-26-00991-rem": {
       "buildings": 6,
       "units": 6
     }
   },
-  "droppedOsmBuildings": 354,
-  "removedOsmRoads": 82,
+  "droppedOsmBuildings": 353,
+  "removedOsmRoads": 83,
   "clippedOsmRoads": 49,
   "droppedCrossPlanDuplicates": [
     {
       "droppedId": "V3-TW1-BLDG-2",
       "sitePlanId": "v3-taylor-wimpey-ph1",
       "keptId": "V3-TW2-BLDG-42",
-      "overlapFrac": 0.465,
+      "overlapFrac": 0.874,
       "reason": "cross_plan_duplicate_gt_35pct_area"
     }
   ],
   "roadClipAudit": [
+    {
+      "osmIndex": 44,
+      "name": "Cedarwood Circle",
+      "cls": "residential",
+      "svc": null,
+      "originalLengthM": 300.3,
+      "keptLengthM": 281.8,
+      "removedLengthM": 18.5,
+      "keptParts": 2,
+      "fullyRemoved": false,
+      "reasons": [
+        "corridor:tc-boulevard"
+      ]
+    },
     {
       "osmIndex": 52,
       "name": null,
@@ -3062,8 +3086,8 @@
       "cls": "tertiary",
       "svc": null,
       "originalLengthM": 149.3,
-      "keptLengthM": 132.2,
-      "removedLengthM": 17.1,
+      "keptLengthM": 129.0,
+      "removedLengthM": 20.3,
       "keptParts": 2,
       "fullyRemoved": false,
       "reasons": [
@@ -3076,13 +3100,13 @@
       "cls": "residential",
       "svc": null,
       "originalLengthM": 450.5,
-      "keptLengthM": 40.8,
-      "removedLengthM": 409.8,
-      "keptParts": 3,
+      "keptLengthM": 16.9,
+      "removedLengthM": 433.6,
+      "keptParts": 2,
       "fullyRemoved": false,
       "reasons": [
         "corridor:gv-east-spine",
-        "corridor:gv-se-exit",
+        "corridor:v32-brookside-road",
         "coverage:parcel-greenway-view",
         "coverage:parcel-town-centre",
         "coverage:parcel-vistry-32"
@@ -3108,8 +3132,8 @@
       "cls": "residential",
       "svc": null,
       "originalLengthM": 112.3,
-      "keptLengthM": 102.0,
-      "removedLengthM": 10.2,
+      "keptLengthM": 51.1,
+      "removedLengthM": 61.2,
       "keptParts": 1,
       "fullyRemoved": false,
       "reasons": [
@@ -3262,10 +3286,10 @@
       "cls": "residential",
       "svc": null,
       "originalLengthM": 15.6,
-      "keptLengthM": 7.7,
-      "removedLengthM": 7.8,
-      "keptParts": 1,
-      "fullyRemoved": false,
+      "keptLengthM": 0.0,
+      "removedLengthM": 15.6,
+      "keptParts": 0,
+      "fullyRemoved": true,
       "reasons": [
         "corridor:tc-boulevard",
         "coverage:parcel-town-centre"
@@ -3277,11 +3301,12 @@
       "cls": "residential",
       "svc": null,
       "originalLengthM": 19.1,
-      "keptLengthM": 14.4,
-      "removedLengthM": 4.8,
+      "keptLengthM": 11.4,
+      "removedLengthM": 7.7,
       "keptParts": 1,
       "fullyRemoved": false,
       "reasons": [
+        "corridor:v32-brookside-road",
         "coverage:parcel-vistry-32"
       ]
     },
@@ -3297,7 +3322,7 @@
       "fullyRemoved": true,
       "reasons": [
         "corridor:gv-east-spine",
-        "corridor:gv-north-loop"
+        "coverage:greenway-cgs"
       ]
     },
     {
@@ -3306,10 +3331,10 @@
       "cls": "residential",
       "svc": null,
       "originalLengthM": 13.6,
-      "keptLengthM": 0.0,
-      "removedLengthM": 13.6,
-      "keptParts": 0,
-      "fullyRemoved": true,
+      "keptLengthM": 3.9,
+      "removedLengthM": 9.8,
+      "keptParts": 1,
+      "fullyRemoved": false,
       "reasons": [
         "corridor:gv-east-spine"
       ]
@@ -3334,8 +3359,8 @@
       "cls": "residential",
       "svc": null,
       "originalLengthM": 12.4,
-      "keptLengthM": 5.7,
-      "removedLengthM": 6.7,
+      "keptLengthM": 3.8,
+      "removedLengthM": 8.6,
       "keptParts": 1,
       "fullyRemoved": false,
       "reasons": [
@@ -3348,13 +3373,12 @@
       "cls": "path",
       "svc": null,
       "originalLengthM": 1016.3,
-      "keptLengthM": 770.3,
-      "removedLengthM": 246.0,
+      "keptLengthM": 786.5,
+      "removedLengthM": 229.8,
       "keptParts": 2,
       "fullyRemoved": false,
       "reasons": [
-        "coverage:parcel-brook-meadows",
-        "coverage:parcel-royal-gardens"
+        "coverage:parcel-brook-meadows"
       ]
     },
     {
@@ -3447,8 +3471,8 @@
       "cls": "path",
       "svc": null,
       "originalLengthM": 502.6,
-      "keptLengthM": 492.2,
-      "removedLengthM": 10.4,
+      "keptLengthM": 495.8,
+      "removedLengthM": 6.8,
       "keptParts": 1,
       "fullyRemoved": false,
       "reasons": [
@@ -3489,8 +3513,8 @@
       "cls": "residential",
       "svc": null,
       "originalLengthM": 300.2,
-      "keptLengthM": 13.9,
-      "removedLengthM": 286.3,
+      "keptLengthM": 7.9,
+      "removedLengthM": 292.3,
       "keptParts": 1,
       "fullyRemoved": false,
       "reasons": [
@@ -3532,8 +3556,8 @@
       "cls": "service",
       "svc": "driveway",
       "originalLengthM": 60.9,
-      "keptLengthM": 47.3,
-      "removedLengthM": 13.6,
+      "keptLengthM": 42.4,
+      "removedLengthM": 18.5,
       "keptParts": 1,
       "fullyRemoved": false,
       "reasons": [
@@ -3546,11 +3570,12 @@
       "cls": "service",
       "svc": "driveway",
       "originalLengthM": 51.1,
-      "keptLengthM": 7.9,
-      "removedLengthM": 43.2,
-      "keptParts": 1,
-      "fullyRemoved": false,
+      "keptLengthM": 0.0,
+      "removedLengthM": 51.1,
+      "keptParts": 0,
+      "fullyRemoved": true,
       "reasons": [
+        "corridor:tw2-mahogany-loop",
         "corridor:tw2-north-ave",
         "coverage:parcel-tw2"
       ]
@@ -4051,8 +4076,8 @@
       "cls": "residential",
       "svc": null,
       "originalLengthM": 23.7,
-      "keptLengthM": 4.5,
-      "removedLengthM": 19.1,
+      "keptLengthM": 3.7,
+      "removedLengthM": 20.0,
       "keptParts": 1,
       "fullyRemoved": false,
       "reasons": [

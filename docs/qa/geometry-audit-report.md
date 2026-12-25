@@ -5,32 +5,34 @@
 | Metric | Value |
 | --- | ---: |
 | Total building/plot records | 1512 (341 Barratt + 1171 dev plans) |
-| Total road polylines | 1286 |
-| Carriageway collisions (>0.10 m, vertices + edges) | 147 (dev/plan: 106, osm: 41) |
-| Kerb-only overlaps (outside asphalt) | 32 |
-| Genuine building-vs-building overlaps | 86 |
-| Shared-wall terrace contacts (<0.5 m² & <5%) | 30 |
+| Total road polylines | 1285 |
+| Carriageway collisions (>0.10 m, vertices + edges) | 127 (dev/plan: 89, osm: 38) |
+| Kerb-only overlaps (outside asphalt) | 40 |
+| Genuine building-vs-building overlaps | 88 |
+| Shared-wall terrace contacts (<0.5 m² & <5%) | 29 |
 | Zero-nudge max raw→output displacement | 0.0000 m (0/1165 >2 cm) |
 | Cross-plan duplicates dropped (>35% area) | 1 |
-| OSM roads corridor-clipped | 131 |
-| Road graph components / disconnected plan roads | 21 / 14 |
+| OSM roads corridor-clipped | 132 |
+| Road graph components / disconnected plan roads | 15 / 2 |
 | Plot 476 reaches wider Wixams network | True |
+| Dev greens crossed by vehicular roads | 0 |
+| Dev greens containing buildings | 0 |
+| Overlapping dev greens (>20 m²) | 0 |
 
 ## Carriageway Collisions by Parcel
 
 | Parcel / Plan | Count |
 | --- | ---: |
-| `barratt-31-ph1-approved` | 3 |
-| `barratt-31-ph2-approved` | 15 |
-| `brook-meadows` | 16 |
-| `cromwell-place-tw` | 29 |
+| `barratt-31-ph1-approved` | 2 |
+| `barratt-31-ph2-approved` | 16 |
+| `brook-meadows` | 15 |
+| `cromwell-place-tw` | 26 |
 | `dwh-31-ph1` | 7 |
 | `dwh-31-ph2` | 1 |
-| `greenway-view` | 32 |
-| `parcel-32` | 16 |
+| `greenway-view` | 25 |
+| `parcel-32` | 11 |
 | `r8-r9` | 8 |
-| `royal-gardens` | 19 |
-| `town-centre-26` | 1 |
+| `royal-gardens` | 16 |
 
 ## Alignment QA Grades (target: check RMSE ≤ 2.0 m, max ≤ 4.0 m, ≥ 3 checks)
 
@@ -49,8 +51,8 @@
 | `v2-dwh-barratt-willow-grove-2024` | 7.5 | 11.45 | 11.45 | 1 | `approximate` |
 | `v2-dwh-willow-grove-r1a` | 0.2 | 0.29 | 0.47 | 4 | `detailed_ok` |
 | `v3-tilia-hopkins-greenway-view-2025` | 2.94 | 2.16 | 3.49 | 3 | `approximate_moderate` |
-| `v3-abbey-royal-gardens-svg` | 5.42 | 6.58 | 8.53 | 3 | `approximate` |
-| `v3-taylor-wimpey-ph1` | 6.42 | 4.11 | 4.95 | 2 | `approximate_moderate` |
+| `v3-abbey-royal-gardens-svg` | 1.78 | 2.36 | 3.28 | 3 | `approximate_moderate` |
+| `v3-taylor-wimpey-ph1` | 0.67 | 2.13 | 2.62 | 3 | `approximate_moderate` |
 | `v3-taylor-wimpey-ph2` | 0.32 | 0.6 | 0.81 | 2 | `approximate_moderate` |
 | `v3-vistry-parcel32-archives-2025` | 4.17 | 5.76 | 5.89 | 2 | `approximate` |
 | `v4-bellway-brook-meadows-2026` | 0.84 | 1.17 | 1.57 | 3 | `detailed_ok` |
@@ -63,15 +65,3 @@
 | --- | --- | --- | --- | ---: |
 | `tc-boulevard` | Town Centre Boulevard (Proposed) | `developer_site_plan` | `planned_primary` | 2 |
 | `tc-service-loop` | — | `developer_site_plan` | `planned_primary` | 2 |
-| `gv-cross-south` | — | `v3-tilia-hopkins-greenway-view-2025` | `residential` | 1 |
-| `rg-north-loop` | Royal Gardens North Loop | `v3-abbey-royal-gardens-svg` | `residential` | 2 |
-| `rg-ph2-west` | — | `v3-abbey-royal-gardens-svg` | `residential` | 2 |
-| `v32-sorrel-lane` | Sorrel Lane | `v3-vistry-parcel32-archives-2025` | `residential` | 9 |
-| `v32-oregano-way` | Oregano Way | `v3-vistry-parcel32-archives-2025` | `residential` | 9 |
-| `v32-lovage-drive` | Lovage Drive | `v3-vistry-parcel32-archives-2025` | `residential` | 9 |
-| `v32-parsley-lane` | Parsley Lane | `v3-vistry-parcel32-archives-2025` | `residential` | 9 |
-| `v32-chicory-way` | Chicory Way | `v3-vistry-parcel32-archives-2025` | `residential` | 9 |
-| `v32-thyme-walk` | Thyme Walk | `v3-vistry-parcel32-archives-2025` | `residential` | 9 |
-| `v32-basil-way` | Basil Way | `v3-vistry-parcel32-archives-2025` | `residential` | 9 |
-| `v32-elderflower-walk` | Elderflower Walk | `v3-vistry-parcel32-archives-2025` | `residential` | 9 |
-| `v32-brookside-road` | Brookside Road | `v3-vistry-parcel32-archives-2025` | `tertiary` | 9 |

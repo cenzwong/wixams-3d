@@ -300,6 +300,74 @@ def check_road_graph(roads: list[dict], wg_plots: list[dict]) -> dict:
     }
 
 
+def check_dev_greens(greens: list[dict], roads: list[dict], plots: list[dict]) -> dict:
+    """Audit developer/site-plan greenspace polygons against vehicular roads, buildings, and each other."""
+    dev_greens = [g for g in greens if g.get("source", "osm") != "osm" and len(g.get("pts", [])) >= 3]
+    veh_roads = [r for r in roads if r.get("cls") in VEH and len(r.get("pts", [])) >= 2]
+
+    crossed_by_roads: list[dict] = []
+    containing_buildings: list[dict] = []
+    overlapping_dev: list[dict] = []
+
+    for gi, g in enumerate(dev_greens):
+        gpts = g["pts"]
+        gbb = rc.bbox_pts(gpts, 0.0)
+        gname = g.get("name") or f"dev_green_{gi}"
+
+        road_hits = []
+        for ri, r in enumerate(veh_roads):
+            rpts = r["pts"]
+            if not rc.bboxes_overlap(gbb, rc.bbox_pts(rpts, 0.0)):
+                continue
+            inside_m = 0.0
+            for k in range(len(rpts) - 1):
+                a, b = rpts[k], rpts[k + 1]
+                seg_len = math.hypot(b[0] - a[0], b[1] - a[1])
+                steps = max(1, int(math.ceil(seg_len / 2.0)))
+                for s in range(steps + 1):
+                    t = s / steps
+                    if rc.point_in_poly(a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, gpts):
+                        inside_m += seg_len / steps
+            if inside_m >= 4.0:
+                road_hits.append({
+                    "road": r.get("id") or r.get("name") or f"osm_{ri}",
+                    "source": r.get("source", "osm"),
+                    "lengthInsideM": round(inside_m, 1),
+                })
+        if road_hits:
+            crossed_by_roads.append({"name": gname, "sitePlanId": g.get("sitePlanId"), "roads": road_hits})
+
+        b_hits = [
+            p["id"] for p in plots
+            if gbb[0] <= float(p["x"]) <= gbb[1] and gbb[2] <= float(p["z"]) <= gbb[3]
+            and rc.point_in_poly(float(p["x"]), float(p["z"]), gpts)
+        ]
+        if b_hits:
+            containing_buildings.append({"name": gname, "sitePlanId": g.get("sitePlanId"), "buildings": b_hits})
+
+    for i in range(len(dev_greens)):
+        g1 = dev_greens[i]
+        bb1 = rc.bbox_pts(g1["pts"], 0.0)
+        for j in range(i + 1, len(dev_greens)):
+            g2 = dev_greens[j]
+            if not rc.bboxes_overlap(bb1, rc.bbox_pts(g2["pts"], 0.0)):
+                continue
+            inter = rc.polygon_intersection_area(g1["pts"], g2["pts"])
+            if inter > 20.0:
+                overlapping_dev.append({
+                    "a": g1.get("name") or f"dev_green_{i}",
+                    "b": g2.get("name") or f"dev_green_{j}",
+                    "areaM2": round(inter, 1),
+                })
+
+    return {
+        "devGreenCount": len(dev_greens),
+        "crossedByRoads": crossed_by_roads,
+        "containingBuildings": containing_buildings,
+        "overlappingDevGreens": overlapping_dev,
+    }
+
+
 def grade_alignments(inv: dict) -> list[dict]:
     """Grade each georeferenced sheet against the <=2 m RMSE, <=4 m max, >=3 check target."""
     grades = []
@@ -342,6 +410,7 @@ def main() -> None:
     zero_nudge = check_zero_nudge(dp["plots"])
     overlaps = check_building_overlaps(all_plots)
     graph = check_road_graph(ctx["roads"], wg["plots"])
+    dev_greens = check_dev_greens(ctx.get("greens", []), ctx["roads"], all_plots)
     grades = grade_alignments(inv)
 
     cw_by_source = Counter(h["source"] for h in cw_hits)
@@ -365,6 +434,9 @@ def main() -> None:
             "clippedOsmRoads": len(locked.get("roadClipAudit", [])),
             "disconnectedPlanRoads": len(graph["disconnectedPlanRoads"]),
             "plot476InMainComponent": graph["plot476Reachability"].get("inMainComponent", False),
+            "devGreensCrossedByRoads": len(dev_greens["crossedByRoads"]),
+            "devGreensContainingBuildings": len(dev_greens["containingBuildings"]),
+            "overlappingDevGreens": len(dev_greens["overlappingDevGreens"]),
         },
         "carriagewayHitsByParcel": dict(sorted(cw_by_parcel.items())),
         "carriagewayHits": cw_hits,
@@ -372,6 +444,7 @@ def main() -> None:
         "zeroNudge": zero_nudge,
         "buildingOverlaps": overlaps,
         "roadGraph": graph,
+        "devGreens": dev_greens,
         "alignmentGrades": grades,
         "droppedCrossPlanDuplicates": locked.get("droppedCrossPlanDuplicates", []),
     }
@@ -396,6 +469,9 @@ def main() -> None:
         f"| OSM roads corridor-clipped | {s['clippedOsmRoads']} |",
         f"| Road graph components / disconnected plan roads | {graph['componentCount']} / {s['disconnectedPlanRoads']} |",
         f"| Plot 476 reaches wider Wixams network | {s['plot476InMainComponent']} |",
+        f"| Dev greens crossed by vehicular roads | {s['devGreensCrossedByRoads']} |",
+        f"| Dev greens containing buildings | {s['devGreensContainingBuildings']} |",
+        f"| Overlapping dev greens (>20 m²) | {s['overlappingDevGreens']} |",
         "",
         "## Carriageway Collisions by Parcel",
         "",

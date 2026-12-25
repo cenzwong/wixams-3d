@@ -662,7 +662,7 @@ def main() -> None:
             "priceRangeLabel": "£239k – £635k (guide)",
             "houseTypesSummary": rg_hts,
             "sourceUrl": "https://www.abbeynewhomes.co.uk/developments/royal-gardens/",
-            "note": "151 exact vector building polygons (Phases 1 & 2) extracted from official Abbey SVG 06253-03 + Northern Garden Square (fit RMSE 5.42 m, check RMSE 6.58 m).",
+            "note": "151 exact vector building polygons (Phases 1 & 2) extracted from official Abbey SVG 06253-03 + Northern Garden Square (fit RMSE 1.78 m, check RMSE 2.36 m).",
             "pts": rg_poly,
         },
         {
@@ -760,6 +760,9 @@ def main() -> None:
         coverage_entries.append(("parcel-dwh-r1a", dwh_r1a_poly, _bbox(dwh_r1a_poly, 1.0)))
     if dwh_31_poly:
         coverage_entries.append(("parcel-dwh-31", dwh_31_poly, _bbox(dwh_31_poly, 1.0)))
+    for gr in gw.get("greens", []):
+        if gr.get("name") == "Central Garden Square (Greenway View)" and len(gr.get("pts", [])) >= 3:
+            coverage_entries.append(("greenway-cgs", gr["pts"], _bbox(gr["pts"], 1.0)))
     tw2_plots = [p for p in dev_plots if p.get("sitePlanId") == "v3-taylor-wimpey-ph2"]
     if tw2_plots:
         tw2_poly = _hull_for_plots(tw2_plots, pad=6.0)

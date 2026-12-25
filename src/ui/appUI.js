@@ -15,6 +15,7 @@ import {
   searchAll,
 } from '../data/filters.js';
 import { latLonToScene, sceneToLatLon, formatCoords } from '../data/projection.js';
+import { getPlanVersionMeta } from '../data/sitePlanPreference.js';
 import { createDetailPanel } from './detailPanel.js';
 import { createSourcesModal } from './sourcesModal.js';
 
@@ -77,6 +78,7 @@ export function mountAppUI({
     roadsOnTop: false,
     planVillageFilter: 'all',
     planDeveloperFilter: 'all',
+    planVersionFilter: 'sales_preferred',
     view: 'town',
     mode: 'developer',
     cleanView: false,
@@ -166,6 +168,11 @@ export function mountAppUI({
         <button type="button" class="link-btn" id="btn-sp-quick-2d">2D Top-Down</button>
       </div>
       <div class="sp-toolbar">
+        <select id="sp-version-filter" aria-label="Filter plans by version">
+          <option value="sales_preferred" selected>Sales plans (planning fallback)</option>
+          <option value="all">All versions (Sales + Planning CAD)</option>
+          <option value="planning">Approved Planning / CAD only</option>
+        </select>
         <select id="sp-village-filter" aria-label="Filter plans by area">
           ${planVillages.map((v) => `<option value="${esc(v)}">${v === 'all' ? 'All Wixams areas' : esc(planVillageLabels.get(v) || v)}</option>`).join('')}
         </select>
@@ -384,6 +391,10 @@ export function mountAppUI({
   `;
   document.body.appendChild(norburyOverlay);
 
+  function resolveOverlayId(planId, opts = {}) {
+    return sitePlanLayer.resolvePreferredPlanId(planId, opts);
+  }
+
   const detailPanel = createDetailPanel(uiRoot, {
     sourcesIndex,
     inventoryIndex,
@@ -410,15 +421,18 @@ export function mountAppUI({
       if (el) el.value = ht;
       applyFilters();
     },
-    onOverlayPlan: (planId) => {
+    onOverlayPlan: (planId, ctx = {}) => {
+      const targetId = resolveOverlayId(planId, ctx);
       setConceptualView('source-plans');
-      sitePlanLayer.setPlanVisible(planId, true);
+      if (targetId && sitePlanLayer.entries.has(targetId)) {
+        sitePlanLayer.setPlanVisible(targetId, true);
+      }
       state.compareFade = true;
       const fadeCb = sidebar.querySelector('#sp-compare-fade');
       if (fadeCb) fadeCb.checked = true;
       townLayer.setBuildingFade(true);
       plotLayer.setBuildingFade(true);
-      const b = sitePlanLayer.focusPlanBounds(planId);
+      const b = targetId ? sitePlanLayer.focusPlanBounds(targetId) : null;
       if (b) cameraRig.focusExtent(b);
     },
   });
@@ -441,6 +455,7 @@ export function mountAppUI({
     const states = sitePlanLayer.getPlanStates();
     const filterVillage = state.planVillageFilter;
     const filterDev = state.planDeveloperFilter.toLowerCase();
+    const filterVersion = state.planVersionFilter;
     const filtered = (inventory.plans || []).filter((p) => {
       if (filterVillage !== 'all' && p.village !== filterVillage) return false;
       if (filterDev !== 'all') {
@@ -448,10 +463,16 @@ export function mountAppUI({
         const key = filterDev === 'david wilson homes' ? 'david wilson' : filterDev;
         if (!devStr.includes(key)) return false;
       }
+      const isVis = Boolean(states[p.id]?.visible);
+      if (filterVersion === 'sales_preferred') {
+        if (sitePlanLayer.hasSalesEquivalent(p.id) && !isVis) return false;
+      } else if (filterVersion === 'planning') {
+        if (p.sourceTier !== '1_approved_planning' && !isVis) return false;
+      }
       return true;
     });
 
-    // Order: georeferenced overlays first, then partial, then pending, superseded, missing
+    // Order: coverageStatus rank first, then Sales Plans ahead of Planning CAD / Brochures / Masterplans
     const rank = {
       georeferenced_overlay: 0,
       georeferenced_partial: 1,
@@ -459,12 +480,17 @@ export function mountAppUI({
       superseded: 3,
       missing_plan: 4,
     };
-    filtered.sort((a, b) => (rank[a.coverageStatus] ?? 9) - (rank[b.coverageStatus] ?? 9));
+    filtered.sort((a, b) => {
+      const rDiff = (rank[a.coverageStatus] ?? 9) - (rank[b.coverageStatus] ?? 9);
+      if (rDiff !== 0) return rDiff;
+      return getPlanVersionMeta(a).sortRank - getPlanVersionMeta(b).sortRank;
+    });
 
     spListEl.innerHTML = filtered
       .map((p) => {
         const st = states[p.id];
         const hasOverlay = Boolean(st?.hasCorners);
+        const ver = getPlanVersionMeta(p);
         const al = p.alignment || {};
         const rmseBadge = al.rmseM != null
           ? `fit ${al.rmseM} m${al.independentCheckRmseM != null ? ` · check ${al.independentCheckRmseM} m` : ''}`
@@ -487,7 +513,7 @@ export function mountAppUI({
                 : '';
 
         return `
-          <div class="sp-card sp-status-${esc(p.coverageStatus)}" data-plan-id="${esc(p.id)}">
+          <div class="sp-card sp-status-${esc(p.coverageStatus)}${st?.visible ? ' is-active' : ''}" data-plan-id="${esc(p.id)}">
             <div class="sp-card__head">
               ${hasOverlay
                 ? `<label class="sp-card__check"><input type="checkbox" data-sp-toggle="${esc(p.id)}" ${st.visible ? 'checked' : ''} /> <strong>${esc(p.title)}</strong></label>`
@@ -499,6 +525,7 @@ export function mountAppUI({
               <code>${esc(p.drawingRef || 'No ref')}</code>
             </div>
             <div class="sp-card__badges">
+              <span class="sp-badge ${ver.badgeClass}">${esc(ver.label)}</span>
               <span class="sp-badge ${p.coverageStatus === 'georeferenced_overlay' ? 'is-good' : p.coverageStatus === 'missing_plan' ? 'is-miss' : p.coverageStatus === 'superseded' ? 'is-sup' : ''}">${esc(rmseBadge)}</span>
               ${statusLabel ? `<span class="sp-tex-note">${esc(statusLabel)}</span>` : ''}
             </div>
@@ -666,7 +693,11 @@ export function mountAppUI({
       setCameraDim('2d');
       const selParcel = state.selectedParcelId ? (data.developerParcels || []).find((p) => p.id === state.selectedParcelId) : null;
       const selPlot = state.selectedPlotId ? plots.find((p) => p.id === state.selectedPlotId) : null;
-      const explicitPlanId = selParcel?.sitePlanId || selPlot?.sitePlanId;
+      const explicitPlanId = selParcel?.sitePlanId
+        ? resolveOverlayId(selParcel.sitePlanId, { developer: selParcel.developer, parcel: selParcel.id })
+        : selPlot?.sitePlanId
+          ? resolveOverlayId(selPlot.sitePlanId, { x: selPlot.x, z: selPlot.z, developer: selPlot.developer, parcel: selPlot.parcel })
+          : null;
       if (explicitPlanId && sitePlanLayer.entries.has(explicitPlanId)) {
         sitePlanLayer.setPlanVisible(explicitPlanId, true);
       } else if (sitePlanLayer.getVisibleIds().length === 0) {
@@ -688,7 +719,7 @@ export function mountAppUI({
 
     if (isSource) {
       viewBanner.hidden = false;
-      viewBanner.innerHTML = '<strong>Source Site Plans</strong> — 2D North-up, single active plan (toggle overlays in sidebar).';
+      viewBanner.innerHTML = '<strong>Source Site Plans</strong> — 2D North-up, sales plans prioritised (planning CAD fallback where no sales sheet exists).';
       renderSourcePlansList();
     } else {
       viewBanner.hidden = true;
@@ -711,8 +742,9 @@ export function mountAppUI({
     zoneLayer.setSelectedParcel(null);
     labels.setSelectedPlot(plot);
     detailPanel.showPlot(plot);
-    if (state.conceptualView === 'source-plans' && plot.sitePlanId && sitePlanLayer.entries.has(plot.sitePlanId)) {
-      sitePlanLayer.setPlanVisible(plot.sitePlanId, true);
+    if (state.conceptualView === 'source-plans' && plot.sitePlanId) {
+      const targetId = resolveOverlayId(plot.sitePlanId, { x: plot.x, z: plot.z, developer: plot.developer, parcel: plot.parcel });
+      if (targetId && sitePlanLayer.entries.has(targetId)) sitePlanLayer.setPlanVisible(targetId, true);
     }
     const matched = filterPlots([plot], state.filters);
     if (getActiveFilters().length && !matched.length) renderFilterConflictBanner(`Plot ${plot.plotNumber}`);
@@ -731,8 +763,9 @@ export function mountAppUI({
     zoneLayer.setSelectedParcel(parcel.id);
     labels.setSelectedPlot(null);
     detailPanel.showParcel(parcel);
-    if (state.conceptualView === 'source-plans' && parcel.sitePlanId && sitePlanLayer.entries.has(parcel.sitePlanId)) {
-      sitePlanLayer.setPlanVisible(parcel.sitePlanId, true);
+    if (state.conceptualView === 'source-plans' && parcel.sitePlanId) {
+      const targetId = resolveOverlayId(parcel.sitePlanId, { developer: parcel.developer, parcel: parcel.id });
+      if (targetId && sitePlanLayer.entries.has(targetId)) sitePlanLayer.setPlanVisible(targetId, true);
     }
     const active = getActiveFilters();
     if (active.length) {
@@ -868,8 +901,9 @@ export function mountAppUI({
     if (parcelId) {
       const pr = (data.developerParcels || []).find((x) => x.id === parcelId);
       if (pr) {
-        if (cv === 'source-plans' && pr.sitePlanId && sitePlanLayer.entries.has(pr.sitePlanId)) {
-          sitePlanLayer.setPlanVisible(pr.sitePlanId, true);
+        if (cv === 'source-plans' && pr.sitePlanId) {
+          const targetId = resolveOverlayId(pr.sitePlanId, { developer: pr.developer, parcel: pr.id });
+          if (targetId && sitePlanLayer.entries.has(targetId)) sitePlanLayer.setPlanVisible(targetId, true);
         }
         selectParcel(pr, { fly: true });
         return;
@@ -879,7 +913,10 @@ export function mountAppUI({
       const p = plots.find((x) => x.id === plotId);
       if (p) {
         if (cv === 'source-plans') {
-          if (p.sitePlanId && sitePlanLayer.entries.has(p.sitePlanId)) sitePlanLayer.setPlanVisible(p.sitePlanId, true);
+          const targetId = p.sitePlanId
+            ? resolveOverlayId(p.sitePlanId, { x: p.x, z: p.z, developer: p.developer, parcel: p.parcel })
+            : null;
+          if (targetId && sitePlanLayer.entries.has(targetId)) sitePlanLayer.setPlanVisible(targetId, true);
           else sitePlanLayer.showNearest(p.x, p.z, { village: p.village });
         }
         selectPlot(p, { fly: true, close: true });
@@ -915,6 +952,10 @@ export function mountAppUI({
     b.addEventListener('click', () => setVisualMode(b.dataset.mode));
   });
 
+  sidebar.querySelector('#sp-version-filter').addEventListener('change', (ev) => {
+    state.planVersionFilter = ev.target.value;
+    renderSourcePlansList();
+  });
   sidebar.querySelector('#sp-village-filter').addEventListener('change', (ev) => {
     state.planVillageFilter = ev.target.value;
     renderSourcePlansList();
@@ -1191,6 +1232,7 @@ export function mountAppUI({
       mode: state.mode,
       conceptualView: state.conceptualView,
       cameraDim: state.cameraDim,
+      activeSitePlans: sitePlanLayer.getVisibleIds(),
     }),
   };
 

@@ -1444,6 +1444,12 @@ body.is-clean-view .detail-panel {
   background: rgba(255, 255, 255, 0.72);
 }
 
+.sp-card.is-active {
+  border-color: rgba(35, 107, 84, 0.55);
+  background: rgba(242, 249, 245, 0.92);
+  box-shadow: 0 1px 4px rgba(35, 73, 63, 0.08);
+}
+
 .sp-card.sp-status-missing_plan {
   border-style: dashed;
   border-color: rgba(181, 91, 91, 0.45);
@@ -1491,6 +1497,16 @@ body.is-clean-view .detail-panel {
 .sp-badge.is-good {
   background: rgba(35, 107, 84, 0.14);
   color: #1f5c48;
+}
+
+.sp-badge.is-sales {
+  background: rgba(29, 122, 82, 0.15);
+  color: #165e3e;
+}
+
+.sp-badge.is-planning {
+  background: rgba(58, 99, 140, 0.14);
+  color: #2c4e72;
 }
 
 .sp-badge.is-miss {

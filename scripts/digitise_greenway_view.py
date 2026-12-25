@@ -535,22 +535,17 @@ def main() -> None:
         return rec
 
     roads_out = [
-        px_road("gv-east-spine", [(1064, 0), (1089, 191), (1120, 420), (1150, 574), (1216, 750), (1288, 923), (1390, 1085), (1496, 1245), (1630, 1450), (1762, 1658)], "tertiary", "Greenway View Spine Road"),
-        px_road("gv-north-loop", [(1064, 118), (820, 130), (620, 175), (415, 290), (245, 435), (112, 585), (56, 705), (96, 865), (176, 1005)], "residential", "Greenway View North Avenue"),
-        px_road("gv-cgs-west", [(762, 145), (784, 528), (868, 780), (985, 1010), (1120, 1218), (1260, 1380), (1405, 1500), (1555, 1585), (1668, 1630)], "residential", "Central Garden Avenue"),
-        px_road("gv-cross-cgs-s", [(1150, 574), (784, 528), (585, 595), (380, 695), (275, 765)], "residential", "Greenway View Cross Road"),
-        px_road("gv-cross-mid", [(1288, 923), (1025, 1005), (842, 1098), (658, 1192), (512, 1265)], "residential"),
-        px_road("gv-cross-south", [(1496, 1245), (1345, 1318), (1192, 1405), (1062, 1495), (875, 1615)], "residential"),
-        px_road("gv-sw-frontage", [(176, 1005), (298, 1190), (465, 1370), (668, 1525), (885, 1640), (1120, 1745), (1368, 1825), (1515, 1795), (1668, 1630)], "residential", "Greenway Crescent"),
-        px_road("gv-pd-1", [(155, 608), (102, 698), (62, 795)], "service"),
-        px_road("gv-pd-2", [(784, 528), (945, 590), (1055, 620)], "service"),
-        px_road("gv-pd-3", [(665, 888), (545, 962)], "service"),
-        px_road("gv-pd-4", [(1265, 1705), (1395, 1765)], "service"),
-        px_road("gv-pd-5", [(1495, 1755), (1588, 1650)], "service"),
-        px_road("gv-se-exit", [(1762, 1658), (1628, 1765), (1442, 1898)], "tertiary"),
+        px_road("gv-east-spine", [(1070, 0), (1076, 128), (1092, 320), (1132, 502), (1212, 725), (1308, 912), (1345, 972), (1412, 1102), (1520, 1285), (1625, 1468), (1665, 1582)], "tertiary", "Greenway View Spine Road"),
+        px_road("gv-north-loop", [(1076, 128), (792, 138), (600, 175), (405, 305), (225, 452), (62, 605), (24, 715), (55, 865), (140, 1015)], "residential"),
+        px_road("gv-cgs-west", [(792, 138), (795, 360), (808, 545), (858, 705), (932, 875), (1008, 1045), (1085, 1215), (1155, 1365), (1285, 1475), (1465, 1585), (1665, 1582)], "residential"),
+        px_road("gv-cross-cgs-s", [(1132, 502), (975, 525), (808, 545), (605, 608), (395, 705), (285, 785), (140, 1015)], "residential", "Greenway View Cross Road"),
+        px_road("gv-cross-mid", [(1345, 972), (1185, 1028), (1008, 1045), (835, 1138), (675, 1232), (635, 1538)], "residential"),
+        px_road("gv-cross-south", [(1520, 1285), (1385, 1358), (1255, 1425), (1155, 1365), (1108, 1468), (1015, 1658), (970, 1715)], "residential"),
+        px_road("gv-sw-frontage", [(140, 1015), (242, 1185), (395, 1368), (635, 1538), (878, 1665), (970, 1715), (1135, 1785), (1392, 1905), (1545, 1815)], "residential"),
+        px_road("gv-se-exit", [(1665, 1582), (1618, 1732), (1545, 1815), (1440, 1982.2)], "tertiary"),
     ]
-    cgs_px = [(784, 178), (1054, 165), (1108, 505), (802, 535)]
-    greenway_px = [(24, 960), (225, 1285), (465, 1560), (795, 1805), (1240, 1985), (1420, 1915), (1085, 1775), (695, 1595), (435, 1390), (235, 1140), (105, 945)]
+    cgs_px = [(822, 178), (1052, 172), (1102, 476), (834, 506)]
+    greenway_px = [(24, 965), (225, 1285), (465, 1560), (795, 1805), (1240, 1985), (1345, 1922), (1092, 1815), (648, 1575), (385, 1388), (212, 1178), (102, 985)]
     greens_out = [
         {"pts": [[round(v, 1) for v in gu.apply_tf(tf_jpg, u, y)] for u, y in cgs_px], "kind": "park", "name": "Central Garden Square (Greenway View)", "source": "developer_site_plan", "sitePlanId": "v3-tilia-hopkins-greenway-view-2025"},
         {"pts": [[round(v, 1) for v in gu.apply_tf(tf_jpg, u, y)] for u, y in greenway_px], "kind": "park", "name": "Greenway View Western Park & Buffer", "source": "developer_site_plan", "sitePlanId": "v3-tilia-hopkins-greenway-view-2025"},

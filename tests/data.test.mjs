@@ -5,6 +5,11 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { latLonToScene, sceneToLatLon } from '../src/data/projection.js';
 import { filterPlots, searchAll, CONFIDENCE_STYLES } from '../src/data/filters.js';
+import {
+  isSalesPlan,
+  hasSalesEquivalent,
+  resolvePreferredPlanId,
+} from '../src/data/sitePlanPreference.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const root = join(__dirname, '..');
@@ -430,4 +435,107 @@ test('Live DWH retail interactive site plans (3.1, R7, 3.1 2D) and plot pricing/
 
   const avail = dwh.filter((p) => p.salesStatus === 'available');
   assert.equal(avail.length, 11, `expected all 11 live DWH For Sale plots, got ${avail.length}`);
+});
+
+test('sitePlanPreference resolves planning CAD sheets to georeferenced sales overlays with honest fallbacks', () => {
+  const inv = readJson('public/data/site-plan-inventory.json');
+  const dp = readJson('public/data/developer-plans.json');
+  const wg = readJson('public/data/willow-grove-plots.json');
+
+  const bilerp = (corners, u, v) => {
+    const [tl, tr, br, bl] = corners;
+    const tx = tl[0] + (tr[0] - tl[0]) * u;
+    const tz = tl[1] + (tr[1] - tl[1]) * u;
+    const bx = bl[0] + (br[0] - bl[0]) * u;
+    const bz = bl[1] + (br[1] - bl[1]) * u;
+    return [tx + (bx - tx) * v, tz + (bz - tz) * v];
+  };
+
+  const entries = new Map();
+  for (const plan of inv.plans) {
+    const raw = plan.alignment?.cornersXZ;
+    if (!Array.isArray(raw) || raw.length !== 4) continue;
+    const crop = plan.overlayAsset?.cropUV;
+    const corners = Array.isArray(crop) && crop.length === 4
+      ? [bilerp(raw, crop[0], crop[1]), bilerp(raw, crop[2], crop[1]), bilerp(raw, crop[2], crop[3]), bilerp(raw, crop[0], crop[3])]
+      : raw;
+    entries.set(plan.id, { plan, corners });
+  }
+
+  // isSalesPlan and hasSalesEquivalent checks
+  assert.equal(isSalesPlan(entries.get('v2-dwh-31-1d-sales').plan), true);
+  assert.equal(isSalesPlan(entries.get('v2-dwh-barratt-parcel31-ph1').plan), false);
+  assert.equal(hasSalesEquivalent('v2-barratt-r8r9-2021-planning'), true);
+  assert.equal(hasSalesEquivalent('v2-dwh-willow-grove-r1a'), false);
+
+  // R8/R9 planning -> R8/R9 sales
+  assert.equal(
+    resolvePreferredPlanId('v2-barratt-r8r9-2021-planning', entries),
+    'v2-barratt-r8r9-2025-sales'
+  );
+
+  // Parcel 3.1 Ph1: DWH plot 225 -> DWH 1D sales; Barratt plot 476 -> Barratt 1B sales; out-of-crop -> CAD fallback
+  const p225 = dp.plots.find((p) => p.plotNumber === '225' && p.parcel === 'dwh-31-ph1');
+  assert.ok(p225);
+  assert.equal(
+    resolvePreferredPlanId('v2-dwh-barratt-parcel31-ph1', entries, {
+      x: p225.x, z: p225.z, developer: p225.developer, parcel: p225.parcel,
+    }),
+    'v2-dwh-31-1d-sales'
+  );
+  const p476 = wg.plots.find((p) => p.id === 'V2-BARRATT-476');
+  assert.ok(p476);
+  assert.equal(
+    resolvePreferredPlanId('v2-dwh-barratt-parcel31-ph1', entries, {
+      x: p476.x, z: p476.z, developer: p476.developer, parcel: p476.parcel,
+    }),
+    'v2-barratt-31-1b-sales'
+  );
+  assert.equal(
+    resolvePreferredPlanId('v2-dwh-barratt-parcel31-ph1', entries, {
+      x: 9999, z: 9999, developer: 'David Wilson Homes', parcel: 'dwh-31-ph1',
+    }),
+    'v2-dwh-barratt-parcel31-ph1'
+  );
+
+  // Parcel 3.1 Ph2: parcel-dwh-31 -> DWH 2D sales; Barratt inside 2B -> Barratt 2B sales
+  assert.equal(
+    resolvePreferredPlanId('v2-dwh-barratt-parcel31-ph2', entries, {
+      developer: 'David Wilson Homes', parcel: 'parcel-dwh-31',
+    }),
+    'v2-dwh-31-2d-sales'
+  );
+  const b2b = wg.plots.find((p) => p.parcel === '3-1-2b');
+  assert.ok(b2b);
+  assert.equal(
+    resolvePreferredPlanId('v2-dwh-barratt-parcel31-ph2', entries, {
+      x: b2b.x, z: b2b.z, developer: 'Barratt Homes', parcel: 'barratt-31-ph2-approved',
+    }),
+    'v2-barratt-31-2b-sales'
+  );
+
+  // DWH R6-R7 -> DWH R7 sales
+  assert.equal(
+    resolvePreferredPlanId('v2-dwh-willow-grove', entries, {
+      developer: 'David Wilson Homes', parcel: 'parcel-dwh-willow-grove',
+    }),
+    'v2-dwh-r7-sales'
+  );
+  const r67 = dp.plots.find((p) => p.parcel === 'dwh-willow-grove');
+  assert.ok(r67);
+  assert.equal(
+    resolvePreferredPlanId('v2-dwh-willow-grove', entries, {
+      x: r67.x, z: r67.z, developer: r67.developer, parcel: r67.parcel,
+    }),
+    'v2-dwh-r7-sales'
+  );
+
+  // Plans without sales equivalents remain unchanged
+  for (const unchanged of [
+    'v2-dwh-willow-grove-r1a',
+    'v3-vistry-parcel32-archives-2025',
+    'tc-urban-civic-26-00991-rem',
+  ]) {
+    assert.equal(resolvePreferredPlanId(unchanged, entries), unchanged);
+  }
 });

@@ -4,16 +4,16 @@
   "files": [
     {
       "path": "data-src/digitised/dwh_digitised.json",
-      "sha256": "7c608b9d9daae12dd75f41efe3338c0e5b5e682963c49b8f29845e70c816570b",
-      "bytes": 1219295,
+      "sha256": "bc7ad4c531c0fd2c6bd5d365ba5bc01a514ca493fbd5f05309c1e4c2215b5066",
+      "bytes": 1218452,
       "origin": "S2 (740e7403) / digitise_dwh_willow_grove.py",
       "description": "Digitised DWH Willow Grove R6-R7, R1a (planned + built OSM), Parcel 3.1 Ph 1 & Ph 2 enriched with live dwh.co.uk dev001897 retail plots, prices & statuses",
       "licence": "Derivative of Bedford Borough Council approved planning layout 20/02603/MAR"
     },
     {
       "path": "data-src/digitised/gw_digitised.json",
-      "sha256": "1cef10e221cd3bfb5ef753a5af47b00df78809d6f28513534bad517ad12d544b",
-      "bytes": 251837,
+      "sha256": "c2cce5e79aa47b71a37853c13ccb0da1a92123fd900224a8db4ec83b3594350d",
+      "bytes": 252771,
       "origin": "S2 (740e7403) / digitise_greenway_view.py",
       "description": "Frozen digitised Greenway View buildings, roads & greens (168 units)",
       "licence": "Derivative of Tilia/Hopkins joint brochure PDFs; third-party copyright"
@@ -36,16 +36,16 @@
     },
     {
       "path": "data-src/digitised/other_developers_digitised.json",
-      "sha256": "1144f27a10c9e6de9f0e01b4d792e6f88c40234d4b7d57815b9656f45efcdd69",
-      "bytes": 630530,
+      "sha256": "dc571e1dc8715c58653ba5d8440605f522992dc98000fbcbba342c9170df2ce1",
+      "bytes": 631046,
       "origin": "S2 (740e7403) / digitise_other_developers.py",
       "description": "Digitised Abbey SVG, Bellway (+ built OSM), Taylor Wimpey Ph 1/2 & Vistry Parcel 3.2 vectors",
       "licence": "Derivative of developer/council site plans; third-party copyright"
     },
     {
       "path": "data-src/digitised/tf_all_locked.json",
-      "sha256": "1c8cbb06df69140a626631dd8398d0486bd204251a575865f34190e83b8c6622",
-      "bytes": 8398,
+      "sha256": "fc2df60aff8a779aa8c65d1ee42f7b88de28c3febd3a44fd0d5c4547f0c0c030",
+      "bytes": 8564,
       "origin": "S2 (740e7403) / digitise_other_developers.py",
       "description": "Locked similarity transforms & validation residuals for developer plans",
       "licence": "Original georeferencing parameters derived from GCPs"

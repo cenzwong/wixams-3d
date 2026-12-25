@@ -689,33 +689,18 @@ def main() -> None:
     print(f"[R1a]   Recovered {len(built_r1a)} built/construction OSM DWH buildings")
 
     # -----------------------------------------------------------------------
-    # 5) Southern Edge Village Green (OS6) green polygon from PH2 transform
+    # 5) Combine & save dwh_digitised.json (keeping original 84 R6-R7 & R1a blocks untouched;
+    #    the Parcel 3.1 2B village green is owned solely by wg32b-play-area in
+    #    scripts/masterplan_roads.json so there is no duplicate/offset OS6 polygon).
     # -----------------------------------------------------------------------
-    os6_px = [
-        (1135, 195), (1205, 185), (1265, 225), (1325, 315),
-        (1348, 395), (1315, 455), (1215, 480), (1105, 445),
-        (1065, 365), (1085, 265), (1135, 195),
-    ]
-    os6_green = {
-        "id": "p31-os6-village-green",
-        "kind": "park",
-        "name": "Southern Edge Village Green (OS6 / LEAP)",
-        "source": "developer_site_plan",
-        "sitePlanId": "v2-dwh-barratt-parcel31-ph2",
-        "pts": [[round(v, 1) for v in gu.apply_tf(tf_ph2, u, v)] for u, v in os6_px],
-    }
-
-    # Combine & save dwh_digitised.json (keeping original 84 R6-R7 & R1a blocks untouched,
-    # and preserving no colliding road centerlines — p31 internal roads are left out until
-    # surveyed/traced at exact carriageway centerline so dwh-31-ph1 stays at 0 hits!)
     all_dwh_buildings = existing_dwh + built_r67 + built_r1a + p31_buildings
     dwh_out = {
         "buildings": all_dwh_buildings,
         "roads": [],
-        "greens": [os6_green],
+        "greens": [],
     }
     (DIGITISED_DIR / "dwh_digitised.json").write_text(json.dumps(dwh_out, indent=2), encoding="utf-8")
-    print(f"[DONE] Saved dwh_digitised.json: {len(all_dwh_buildings)} total buildings, 1 green")
+    print(f"[DONE] Saved dwh_digitised.json: {len(all_dwh_buildings)} total buildings, 0 greens")
 
     # Render visual proof overlays!
     gu.render_alignment_crosscheck(
