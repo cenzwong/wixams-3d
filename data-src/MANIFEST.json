@@ -1,7 +1,15 @@
 {
   "policy": "Canonical versioned inputs for reproducible data generation. Digitised vectors are frozen inputs; optional re-digitisation uses $WIXAMS_DIGITISE_WORKDIR.",
-  "fileCount": 18,
+  "fileCount": 21,
   "files": [
+    {
+      "path": "data-src/digitised/council_approved_digitised.json",
+      "sha256": "246d49958b5d169295e147a948c6199cf22349c2208e4c1c8be7188b425be339",
+      "bytes": 16113,
+      "origin": "scripts/digitise_edrms_uncovered.py",
+      "description": "Uncovered approved residential footprints extracted from Bedford Borough 23/01008/MAR V02B (Bellway Parcel 4 Brook Meadows)",
+      "licence": "Derivative of Bedford Borough Council approved planning layout 23/01008/MAR (public record)"
+    },
     {
       "path": "data-src/digitised/dwh_digitised.json",
       "sha256": "ebb08362f40fc9e35dcd875f6fd87a74038a471ead8c16a24ef8ac37b9789fb2",
@@ -59,6 +67,14 @@
       "licence": "Original georeferencing parameters derived from GCPs"
     },
     {
+      "path": "data-src/digitised/tf_edrms_approved_locked.json",
+      "sha256": "7680c1162086196f3cf0269a01ecfbf9d187d27ed04a2456e0f9f537e7e1eb8b",
+      "bytes": 84229,
+      "origin": "scripts/georef_edrms_approved.py",
+      "description": "Locked similarity transforms & held-out checks for 8 Bedford Borough EDRMS Tier-1 approved site layouts (P1-P8: 21/02615, 21/01440, 23/01008, 19/00546, 19/02071, 17/02486, 17/00854, 18/00101)",
+      "licence": "Original georeferencing parameters derived from OSM/developer GCPs"
+    },
+    {
       "path": "data-src/digitised/tf_greenway_locked.json",
       "sha256": "02a11c2ab59c10a153fee150d1e686ccf56ea50d0e5fefd467d2f6cbf3e9cafe",
       "bytes": 2548,
@@ -89,6 +105,14 @@
       "origin": "S2 (740e7403) / georeferencing",
       "description": "Locked v3 similarity transforms + GCP/check arrays for Abbey/Bellway/TW/Barratt R8-R9",
       "licence": "Original georeferencing parameters derived from GCPs"
+    },
+    {
+      "path": "data-src/digitised/tf_uc_v13_locked.json",
+      "sha256": "5ee040b73e51d8000b138f00193d19b023491c6dc61f795d94f98416af388eee",
+      "bytes": 2858,
+      "origin": "scripts/georef_uc_v13_plans.py",
+      "description": "Locked similarity transforms & held-out checks for Urban&Civic Exhibition Boards V13 (Board 5 Masterplan & Board 3 Town Centre)",
+      "licence": "Original georeferencing parameters derived from OSM GCPs"
     },
     {
       "path": "data-src/raw/barratt_isp.json.gz",

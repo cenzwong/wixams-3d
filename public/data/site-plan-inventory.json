@@ -10,27 +10,27 @@
       "5_osm_os"
     ],
     "summary": {
-      "totalPlans": 34,
-      "georeferencedOverlays": 25,
+      "totalPlans": 47,
+      "georeferencedOverlays": 35,
       "georeferencedPartial": 0,
-      "cataloguedNotGeoreferenced": 5,
+      "cataloguedNotGeoreferenced": 8,
       "missingPlans": 2,
       "supersededPlans": 2,
-      "recordedConflicts": 4,
+      "recordedConflicts": 5,
       "planCoverage": {
-        "savedGeoreferenced": 25,
-        "savedNotGeoreferenced": 2,
-        "cataloguedUrlOnly": 3,
+        "savedGeoreferenced": 35,
+        "savedNotGeoreferenced": 4,
+        "cataloguedUrlOnly": 4,
         "missingPlan": 2,
         "superseded": 2
       },
       "modelCoverage": {
-        "completeFootprints": 14,
-        "partialFootprints": 6,
-        "roadsAndParcelOnly": 2,
+        "completeFootprints": 17,
+        "partialFootprints": 11,
+        "roadsAndParcelOnly": 3,
         "parcelOutlineOnly": 1,
-        "conceptualMassing": 1,
-        "none": 10
+        "conceptualMassing": 2,
+        "none": 13
       },
       "totalSupersededOsmBuildings": 0
     }
@@ -68,6 +68,17 @@
       "severity": "low",
       "summary": "School and retail locations changed substantially between the 2016 historic masterplan and the 2025 illustrative masterplan; 2016 plan is retained strictly as superseded context.",
       "resolutionStatus": "superseded_documented"
+    },
+    {
+      "id": "conflict-tc-v13-vs-26-00991",
+      "village": "town-centre",
+      "planIds": [
+        "tc-uc-exhibition-v13-2026",
+        "tc-urban-civic-26-00991-rem"
+      ],
+      "severity": "medium",
+      "summary": "April 2026 Urban&Civic Exhibition Board 3 Town Centre plan (locked to Willow Grove Primary School at 1.81 m check RMSE) differs by 17\u201326 m on retail/health/community blocks and ~48 m on the foodstore vs the earlier fit-only 26/00991/REM conceptual block plan.",
+      "resolutionStatus": "open_investigation"
     },
     {
       "id": "conflict-station-2026-vs-2030",
@@ -4266,6 +4277,2698 @@
       }
     },
     {
+      "id": "v2-barratt-r5r6-2020-planning",
+      "title": "Barratt Homes \u2014 Willow Grove Parcels R5, R6 & Former School Land Approved Layout (268 Homes)",
+      "developer": "Barratt Homes",
+      "development": "Willow Grove",
+      "phase": "Parcels R5, R6 & Former School Land (19/02071/MAR)",
+      "village": "v2-willow-grove",
+      "villageName": "Willow Grove (Village 2)",
+      "sourceTier": "1_approved_planning",
+      "drawingRef": "WIXR5-MCB-ZZ-ZZ-DR-A-0230",
+      "revision": "D5-P5 (received 2020-02-19, 19/02071/MAR)",
+      "planningRef": "19/02071/MAR (Bedford Borough)",
+      "drawingDate": "2020-02-19",
+      "format": "PDF -> JPG (committed)",
+      "url": "https://edrms.bedford.gov.uk/SearchResults.aspx?appNumber=19%2F02071%2FMAR",
+      "coverageStatus": "georeferenced_overlay",
+      "geometryConfidence": "verified_approved",
+      "planningStatus": "reserved_matters_approved",
+      "plotDigitisationStatus": "osm_corroborated_partial",
+      "overlayAsset": {
+        "localPath": "./site-plans/barratt_wg_r5_r6_19_02071_approved.jpg",
+        "imageSize": [
+          2048,
+          1449
+        ],
+        "licensing": "official_planning_public_record",
+        "cropUV": [
+          0.07,
+          0.14,
+          0.78,
+          0.93
+        ]
+      },
+      "alignment": {
+        "method": "2D similarity fit at 1:500@A0 CAD scale anchored to Dane Lane Lake & refined onto built OSM Willow Grove R5/R6 buildings (2/3 fit, 1/3 held-out check)",
+        "rmseM": 0.46,
+        "independentCheckRmseM": 0.41,
+        "rotationDeg": 1.13,
+        "scale": 0.290272,
+        "gcpCount": 141,
+        "checkCount": 70,
+        "cornersXZ": [
+          [
+            146.29,
+            -226.53
+          ],
+          [
+            740.65,
+            -214.83
+          ],
+          [
+            732.38,
+            205.69
+          ],
+          [
+            138.02,
+            194.0
+          ]
+        ],
+        "checkDetails": [
+          {
+            "label": "OSM_1501405774",
+            "errM": 0.91,
+            "pred": [
+              224.1,
+              19.0
+            ],
+            "obs": [
+              224.7,
+              19.7
+            ]
+          },
+          {
+            "label": "OSM_1501405767",
+            "errM": 0.8,
+            "pred": [
+              241.8,
+              31.1
+            ],
+            "obs": [
+              241.3,
+              30.5
+            ]
+          },
+          {
+            "label": "OSM_1501405769",
+            "errM": 0.19,
+            "pred": [
+              249.1,
+              46.2
+            ],
+            "obs": [
+              249.0,
+              46.0
+            ]
+          },
+          {
+            "label": "OSM_1501405747",
+            "errM": 0.18,
+            "pred": [
+              263.0,
+              23.2
+            ],
+            "obs": [
+              263.0,
+              23.0
+            ]
+          },
+          {
+            "label": "OSM_1502768041",
+            "errM": 0.31,
+            "pred": [
+              268.6,
+              88.3
+            ],
+            "obs": [
+              268.5,
+              88.6
+            ]
+          },
+          {
+            "label": "OSM_1501405710",
+            "errM": 0.19,
+            "pred": [
+              272.7,
+              56.6
+            ],
+            "obs": [
+              272.8,
+              56.7
+            ]
+          },
+          {
+            "label": "OSM_1501405711",
+            "errM": 0.21,
+            "pred": [
+              279.1,
+              51.3
+            ],
+            "obs": [
+              279.1,
+              51.1
+            ]
+          },
+          {
+            "label": "OSM_1501977725",
+            "errM": 0.1,
+            "pred": [
+              283.8,
+              118.3
+            ],
+            "obs": [
+              283.7,
+              118.2
+            ]
+          },
+          {
+            "label": "OSM_1502627292",
+            "errM": 0.95,
+            "pred": [
+              291.8,
+              57.8
+            ],
+            "obs": [
+              291.0,
+              58.3
+            ]
+          },
+          {
+            "label": "OSM_1501405744",
+            "errM": 0.09,
+            "pred": [
+              296.3,
+              6.1
+            ],
+            "obs": [
+              296.3,
+              6.1
+            ]
+          },
+          {
+            "label": "OSM_1502768054",
+            "errM": 0.29,
+            "pred": [
+              297.1,
+              87.2
+            ],
+            "obs": [
+              297.4,
+              87.2
+            ]
+          },
+          {
+            "label": "OSM_1501977726",
+            "errM": 0.54,
+            "pred": [
+              300.3,
+              119.2
+            ],
+            "obs": [
+              300.7,
+              119.5
+            ]
+          },
+          {
+            "label": "OSM_1501405805",
+            "errM": 0.26,
+            "pred": [
+              306.1,
+              -24.9
+            ],
+            "obs": [
+              306.1,
+              -25.2
+            ]
+          },
+          {
+            "label": "OSM_1501405806",
+            "errM": 0.34,
+            "pred": [
+              308.9,
+              -21.4
+            ],
+            "obs": [
+              309.3,
+              -21.3
+            ]
+          },
+          {
+            "label": "OSM_1502768052",
+            "errM": 0.4,
+            "pred": [
+              312.8,
+              89.0
+            ],
+            "obs": [
+              313.1,
+              88.8
+            ]
+          },
+          {
+            "label": "OSM_1502768049",
+            "errM": 1.1,
+            "pred": [
+              319.8,
+              60.6
+            ],
+            "obs": [
+              319.1,
+              61.5
+            ]
+          },
+          {
+            "label": "OSM_1502768048",
+            "errM": 0.63,
+            "pred": [
+              324.4,
+              61.3
+            ],
+            "obs": [
+              324.1,
+              61.8
+            ]
+          },
+          {
+            "label": "OSM_1501405807",
+            "errM": 0.45,
+            "pred": [
+              331.1,
+              -46.0
+            ],
+            "obs": [
+              331.2,
+              -46.4
+            ]
+          },
+          {
+            "label": "OSM_1501405808",
+            "errM": 0.38,
+            "pred": [
+              333.6,
+              -43.2
+            ],
+            "obs": [
+              333.9,
+              -43.1
+            ]
+          },
+          {
+            "label": "OSM_1502627282",
+            "errM": 0.58,
+            "pred": [
+              338.1,
+              -37.6
+            ],
+            "obs": [
+              337.7,
+              -37.2
+            ]
+          },
+          {
+            "label": "OSM_1502768047",
+            "errM": 0.45,
+            "pred": [
+              339.9,
+              33.6
+            ],
+            "obs": [
+              340.3,
+              33.6
+            ]
+          },
+          {
+            "label": "OSM_1502627286",
+            "errM": 0.85,
+            "pred": [
+              342.8,
+              -2.9
+            ],
+            "obs": [
+              343.5,
+              -2.4
+            ]
+          },
+          {
+            "label": "OSM_1501405789",
+            "errM": 0.15,
+            "pred": [
+              347.2,
+              -81.2
+            ],
+            "obs": [
+              347.4,
+              -81.3
+            ]
+          },
+          {
+            "label": "OSM_1501977722",
+            "errM": 0.55,
+            "pred": [
+              344.7,
+              90.8
+            ],
+            "obs": [
+              345.2,
+              90.6
+            ]
+          },
+          {
+            "label": "OSM_1501405813",
+            "errM": 0.22,
+            "pred": [
+              354.9,
+              -62.1
+            ],
+            "obs": [
+              355.0,
+              -62.3
+            ]
+          },
+          {
+            "label": "OSM_1501405757",
+            "errM": 0.33,
+            "pred": [
+              356.3,
+              23.3
+            ],
+            "obs": [
+              356.6,
+              23.1
+            ]
+          },
+          {
+            "label": "OSM_1501405790",
+            "errM": 0.34,
+            "pred": [
+              364.0,
+              -93.3
+            ],
+            "obs": [
+              364.3,
+              -93.5
+            ]
+          },
+          {
+            "label": "OSM_1502627298",
+            "errM": 1.31,
+            "pred": [
+              366.3,
+              52.8
+            ],
+            "obs": [
+              365.2,
+              52.2
+            ]
+          },
+          {
+            "label": "OSM_1501405737",
+            "errM": 0.26,
+            "pred": [
+              366.6,
+              91.4
+            ],
+            "obs": [
+              366.8,
+              91.3
+            ]
+          },
+          {
+            "label": "OSM_1501405755",
+            "errM": 0.23,
+            "pred": [
+              372.9,
+              10.8
+            ],
+            "obs": [
+              372.6,
+              10.8
+            ]
+          },
+          {
+            "label": "OSM_1501405809",
+            "errM": 0.33,
+            "pred": [
+              378.1,
+              -33.8
+            ],
+            "obs": [
+              378.4,
+              -33.8
+            ]
+          },
+          {
+            "label": "OSM_1501405791",
+            "errM": 0.11,
+            "pred": [
+              380.8,
+              -72.6
+            ],
+            "obs": [
+              380.8,
+              -72.6
+            ]
+          },
+          {
+            "label": "OSM_1501405819",
+            "errM": 0.03,
+            "pred": [
+              387.6,
+              -112.0
+            ],
+            "obs": [
+              387.6,
+              -112.1
+            ]
+          },
+          {
+            "label": "OSM_1502627276",
+            "errM": 0.17,
+            "pred": [
+              386.5,
+              85.3
+            ],
+            "obs": [
+              386.3,
+              85.2
+            ]
+          },
+          {
+            "label": "OSM_1501405760",
+            "errM": 0.18,
+            "pred": [
+              392.6,
+              -3.9
+            ],
+            "obs": [
+              392.4,
+              -3.9
+            ]
+          },
+          {
+            "label": "OSM_1501977732",
+            "errM": 0.22,
+            "pred": [
+              393.3,
+              51.1
+            ],
+            "obs": [
+              393.1,
+              50.9
+            ]
+          },
+          {
+            "label": "OSM_1501405820",
+            "errM": 0.24,
+            "pred": [
+              398.7,
+              -120.6
+            ],
+            "obs": [
+              399.0,
+              -120.7
+            ]
+          },
+          {
+            "label": "OSM_1502768050",
+            "errM": 0.35,
+            "pred": [
+              400.7,
+              23.2
+            ],
+            "obs": [
+              400.9,
+              22.9
+            ]
+          },
+          {
+            "label": "OSM_1501405816",
+            "errM": 0.27,
+            "pred": [
+              407.4,
+              -131.2
+            ],
+            "obs": [
+              407.7,
+              -131.3
+            ]
+          },
+          {
+            "label": "OSM_1507052793",
+            "errM": 0.52,
+            "pred": [
+              406.5,
+              66.0
+            ],
+            "obs": [
+              406.8,
+              66.4
+            ]
+          },
+          {
+            "label": "OSM_1502627278",
+            "errM": 0.15,
+            "pred": [
+              409.5,
+              97.8
+            ],
+            "obs": [
+              409.3,
+              97.8
+            ]
+          },
+          {
+            "label": "OSM_1502627279",
+            "errM": 0.42,
+            "pred": [
+              412.0,
+              95.1
+            ],
+            "obs": [
+              412.3,
+              94.8
+            ]
+          },
+          {
+            "label": "OSM_1502627280",
+            "errM": 0.09,
+            "pred": [
+              415.3,
+              38.0
+            ],
+            "obs": [
+              415.3,
+              38.1
+            ]
+          },
+          {
+            "label": "OSM_1502627281",
+            "errM": 0.08,
+            "pred": [
+              419.0,
+              35.0
+            ],
+            "obs": [
+              419.1,
+              35.0
+            ]
+          },
+          {
+            "label": "OSM_1501405818",
+            "errM": 0.2,
+            "pred": [
+              423.4,
+              -102.6
+            ],
+            "obs": [
+              423.5,
+              -102.8
+            ]
+          },
+          {
+            "label": "OSM_1501405815",
+            "errM": 0.05,
+            "pred": [
+              429.0,
+              -115.7
+            ],
+            "obs": [
+              429.0,
+              -115.8
+            ]
+          },
+          {
+            "label": "OSM_1501405721",
+            "errM": 0.16,
+            "pred": [
+              430.3,
+              81.0
+            ],
+            "obs": [
+              430.4,
+              81.0
+            ]
+          },
+          {
+            "label": "OSM_1507052791",
+            "errM": 0.15,
+            "pred": [
+              432.9,
+              52.2
+            ],
+            "obs": [
+              432.9,
+              52.1
+            ]
+          },
+          {
+            "label": "OSM_1507052777",
+            "errM": 0.44,
+            "pred": [
+              434.7,
+              22.5
+            ],
+            "obs": [
+              434.6,
+              22.0
+            ]
+          },
+          {
+            "label": "OSM_1507052775",
+            "errM": 0.2,
+            "pred": [
+              439.8,
+              -58.0
+            ],
+            "obs": [
+              439.9,
+              -58.1
+            ]
+          },
+          {
+            "label": "OSM_1501405733",
+            "errM": 0.26,
+            "pred": [
+              445.8,
+              87.4
+            ],
+            "obs": [
+              446.0,
+              87.2
+            ]
+          },
+          {
+            "label": "OSM_1507052779",
+            "errM": 0.14,
+            "pred": [
+              448.7,
+              60.9
+            ],
+            "obs": [
+              448.7,
+              60.8
+            ]
+          },
+          {
+            "label": "OSM_1507052762",
+            "errM": 0.15,
+            "pred": [
+              453.6,
+              -46.8
+            ],
+            "obs": [
+              453.6,
+              -46.9
+            ]
+          },
+          {
+            "label": "OSM_1501977735",
+            "errM": 0.54,
+            "pred": [
+              456.9,
+              -6.6
+            ],
+            "obs": [
+              457.5,
+              -6.4
+            ]
+          },
+          {
+            "label": "OSM_1507052784",
+            "errM": 0.63,
+            "pred": [
+              461.2,
+              39.6
+            ],
+            "obs": [
+              461.4,
+              39.0
+            ]
+          },
+          {
+            "label": "OSM_1507052907",
+            "errM": 0.21,
+            "pred": [
+              465.5,
+              67.3
+            ],
+            "obs": [
+              465.4,
+              67.1
+            ]
+          },
+          {
+            "label": "OSM_1507052786",
+            "errM": 0.59,
+            "pred": [
+              469.7,
+              30.3
+            ],
+            "obs": [
+              469.8,
+              29.8
+            ]
+          },
+          {
+            "label": "OSM_1507052757",
+            "errM": 0.14,
+            "pred": [
+              473.8,
+              -67.1
+            ],
+            "obs": [
+              474.0,
+              -67.1
+            ]
+          },
+          {
+            "label": "OSM_1507052909",
+            "errM": 0.2,
+            "pred": [
+              475.0,
+              69.7
+            ],
+            "obs": [
+              475.1,
+              69.6
+            ]
+          },
+          {
+            "label": "OSM_1507052764",
+            "errM": 0.25,
+            "pred": [
+              481.3,
+              -28.2
+            ],
+            "obs": [
+              481.4,
+              -28.4
+            ]
+          },
+          {
+            "label": "OSM_1507052781",
+            "errM": 0.22,
+            "pred": [
+              485.7,
+              72.6
+            ],
+            "obs": [
+              485.6,
+              72.4
+            ]
+          },
+          {
+            "label": "OSM_1507052911",
+            "errM": 0.25,
+            "pred": [
+              492.9,
+              39.4
+            ],
+            "obs": [
+              493.1,
+              39.3
+            ]
+          },
+          {
+            "label": "OSM_1507052759",
+            "errM": 0.27,
+            "pred": [
+              498.9,
+              -49.0
+            ],
+            "obs": [
+              499.2,
+              -48.9
+            ]
+          },
+          {
+            "label": "OSM_1507052765",
+            "errM": 0.06,
+            "pred": [
+              504.6,
+              -20.3
+            ],
+            "obs": [
+              504.6,
+              -20.4
+            ]
+          },
+          {
+            "label": "OSM_1501405723",
+            "errM": 0.08,
+            "pred": [
+              510.5,
+              31.8
+            ],
+            "obs": [
+              510.5,
+              31.7
+            ]
+          },
+          {
+            "label": "OSM_1507052824",
+            "errM": 0.13,
+            "pred": [
+              513.4,
+              78.6
+            ],
+            "obs": [
+              513.4,
+              78.5
+            ]
+          },
+          {
+            "label": "OSM_1507052776",
+            "errM": 0.18,
+            "pred": [
+              524.2,
+              7.3
+            ],
+            "obs": [
+              524.4,
+              7.3
+            ]
+          },
+          {
+            "label": "OSM_1501405724",
+            "errM": 0.12,
+            "pred": [
+              532.0,
+              28.4
+            ],
+            "obs": [
+              532.1,
+              28.4
+            ]
+          },
+          {
+            "label": "OSM_1507052901",
+            "errM": 0.32,
+            "pred": [
+              540.4,
+              52.4
+            ],
+            "obs": [
+              540.6,
+              52.2
+            ]
+          },
+          {
+            "label": "OSM_1507052897",
+            "errM": 0.21,
+            "pred": [
+              550.5,
+              38.8
+            ],
+            "obs": [
+              550.3,
+              38.9
+            ]
+          }
+        ],
+        "checkMedianM": 0.24,
+        "warning": "Built homes render from OpenStreetMap (zero duplication with 0232 DWH R6\u2013R7).",
+        "uncertaintyNote": null
+      },
+      "notes": "Official Bedford Borough Council approved site layout (19/02071/MAR V02A) for 268 dwellings at Willow Grove R5, R6 and former school land. 357 OSM buildings inside plan crop.",
+      "planCoverage": "saved_georeferenced",
+      "modelCoverage": "partial_footprints",
+      "unitCounts": null
+    },
+    {
+      "id": "v2-bdw-r2-2018-planning",
+      "title": "BDW Trading \u2014 Willow Grove Parcel R2 Approved Site Layout (239/240 Homes)",
+      "developer": "Barratt Homes / David Wilson Homes (BDW Trading)",
+      "development": "Willow Grove",
+      "phase": "Parcel R2 (17/02486/MAR)",
+      "village": "v2-willow-grove",
+      "villageName": "Willow Grove (Village 2)",
+      "sourceTier": "1_approved_planning",
+      "drawingRef": "59049-1101",
+      "revision": "Rev C (received 2018-01-04, 17/02486/MAR)",
+      "planningRef": "17/02486/MAR (Bedford Borough)",
+      "drawingDate": "2018-01-04",
+      "format": "PDF -> JPG (committed)",
+      "url": "https://edrms.bedford.gov.uk/SearchResults.aspx?appNumber=17%2F02486%2FMAR",
+      "coverageStatus": "georeferenced_overlay",
+      "geometryConfidence": "verified_approved",
+      "planningStatus": "reserved_matters_approved",
+      "plotDigitisationStatus": "osm_corroborated_partial",
+      "overlayAsset": {
+        "localPath": "./site-plans/bdw_wg_r2_17_02486_approved.jpg",
+        "imageSize": [
+          2048,
+          1449
+        ],
+        "licensing": "official_planning_public_record",
+        "cropUV": [
+          0.09,
+          0.11,
+          0.56,
+          0.93
+        ]
+      },
+      "alignment": {
+        "method": "2D similarity fit at 1:1000@A2 CAD scale refined onto built OSM Willow Grove R2 buildings (2/3 fit, 1/3 held-out check)",
+        "rmseM": 0.91,
+        "independentCheckRmseM": 0.74,
+        "rotationDeg": -125.28,
+        "scale": 0.297941,
+        "gcpCount": 105,
+        "checkCount": 52,
+        "cornersXZ": [
+          [
+            426.6,
+            339.05
+          ],
+          [
+            74.15,
+            -159.05
+          ],
+          [
+            426.56,
+            -408.42
+          ],
+          [
+            779.02,
+            89.68
+          ]
+        ],
+        "checkDetails": [
+          {
+            "label": "OSM_1502768036",
+            "errM": 1.69,
+            "pred": [
+              588.6,
+              139.6
+            ],
+            "obs": [
+              586.9,
+              139.8
+            ]
+          },
+          {
+            "label": "OSM_1507052853",
+            "errM": 1.71,
+            "pred": [
+              584.1,
+              116.9
+            ],
+            "obs": [
+              585.5,
+              115.8
+            ]
+          },
+          {
+            "label": "OSM_1507052835",
+            "errM": 0.72,
+            "pred": [
+              577.3,
+              88.0
+            ],
+            "obs": [
+              576.8,
+              87.6
+            ]
+          },
+          {
+            "label": "OSM_1507052837",
+            "errM": 0.65,
+            "pred": [
+              585.5,
+              81.3
+            ],
+            "obs": [
+              585.5,
+              82.0
+            ]
+          },
+          {
+            "label": "OSM_1507052846",
+            "errM": 0.96,
+            "pred": [
+              611.9,
+              53.3
+            ],
+            "obs": [
+              611.9,
+              54.3
+            ]
+          },
+          {
+            "label": "OSM_1507052823",
+            "errM": 0.58,
+            "pred": [
+              517.7,
+              76.7
+            ],
+            "obs": [
+              518.2,
+              76.8
+            ]
+          },
+          {
+            "label": "OSM_1501405726",
+            "errM": 0.36,
+            "pred": [
+              465.4,
+              110.0
+            ],
+            "obs": [
+              465.7,
+              109.9
+            ]
+          },
+          {
+            "label": "OSM_1507052899",
+            "errM": 0.13,
+            "pred": [
+              544.2,
+              47.6
+            ],
+            "obs": [
+              544.1,
+              47.6
+            ]
+          },
+          {
+            "label": "OSM_1507052897",
+            "errM": 1.11,
+            "pred": [
+              549.6,
+              38.0
+            ],
+            "obs": [
+              550.3,
+              38.9
+            ]
+          },
+          {
+            "label": "OSM_1507052782",
+            "errM": 0.76,
+            "pred": [
+              489.8,
+              73.7
+            ],
+            "obs": [
+              490.5,
+              73.5
+            ]
+          },
+          {
+            "label": "OSM_1501405727",
+            "errM": 0.15,
+            "pred": [
+              456.8,
+              91.8
+            ],
+            "obs": [
+              456.9,
+              91.9
+            ]
+          },
+          {
+            "label": "OSM_1507052906",
+            "errM": 0.46,
+            "pred": [
+              567.9,
+              6.9
+            ],
+            "obs": [
+              568.0,
+              6.4
+            ]
+          },
+          {
+            "label": "OSM_1501405724",
+            "errM": 0.43,
+            "pred": [
+              532.5,
+              28.4
+            ],
+            "obs": [
+              532.1,
+              28.4
+            ]
+          },
+          {
+            "label": "OSM_1507052811",
+            "errM": 1.22,
+            "pred": [
+              614.4,
+              -34.7
+            ],
+            "obs": [
+              613.7,
+              -33.7
+            ]
+          },
+          {
+            "label": "OSM_1501405723",
+            "errM": 0.19,
+            "pred": [
+              510.7,
+              31.7
+            ],
+            "obs": [
+              510.5,
+              31.7
+            ]
+          },
+          {
+            "label": "OSM_1507052810",
+            "errM": 0.09,
+            "pred": [
+              616.2,
+              -45.6
+            ],
+            "obs": [
+              616.2,
+              -45.7
+            ]
+          },
+          {
+            "label": "OSM_1507052809",
+            "errM": 0.81,
+            "pred": [
+              616.9,
+              -49.9
+            ],
+            "obs": [
+              617.2,
+              -50.6
+            ]
+          },
+          {
+            "label": "OSM_1507052910",
+            "errM": 0.78,
+            "pred": [
+              487.9,
+              38.8
+            ],
+            "obs": [
+              488.3,
+              38.1
+            ]
+          },
+          {
+            "label": "OSM_1507052769",
+            "errM": 0.64,
+            "pred": [
+              540.1,
+              -3.6
+            ],
+            "obs": [
+              540.7,
+              -3.3
+            ]
+          },
+          {
+            "label": "OSM_1501977730",
+            "errM": 0.23,
+            "pred": [
+              355.7,
+              122.5
+            ],
+            "obs": [
+              355.7,
+              122.3
+            ]
+          },
+          {
+            "label": "OSM_1507052783",
+            "errM": 0.47,
+            "pred": [
+              457.0,
+              42.2
+            ],
+            "obs": [
+              457.4,
+              42.0
+            ]
+          },
+          {
+            "label": "OSM_1507052785",
+            "errM": 1.1,
+            "pred": [
+              467.3,
+              32.7
+            ],
+            "obs": [
+              466.7,
+              33.6
+            ]
+          },
+          {
+            "label": "OSM_1507052768",
+            "errM": 0.54,
+            "pred": [
+              496.9,
+              9.7
+            ],
+            "obs": [
+              496.5,
+              9.4
+            ]
+          },
+          {
+            "label": "OSM_1502627277",
+            "errM": 0.66,
+            "pred": [
+              389.6,
+              82.3
+            ],
+            "obs": [
+              389.7,
+              81.7
+            ]
+          },
+          {
+            "label": "OSM_1501405736",
+            "errM": 0.28,
+            "pred": [
+              373.6,
+              90.6
+            ],
+            "obs": [
+              373.5,
+              90.9
+            ]
+          },
+          {
+            "label": "OSM_1507052794",
+            "errM": 0.52,
+            "pred": [
+              403.8,
+              63.2
+            ],
+            "obs": [
+              403.6,
+              62.7
+            ]
+          },
+          {
+            "label": "OSM_1501405738",
+            "errM": 0.75,
+            "pred": [
+              356.6,
+              91.8
+            ],
+            "obs": [
+              356.9,
+              91.1
+            ]
+          },
+          {
+            "label": "OSM_1507052765",
+            "errM": 0.77,
+            "pred": [
+              504.5,
+              -19.6
+            ],
+            "obs": [
+              504.6,
+              -20.4
+            ]
+          },
+          {
+            "label": "OSM_1501977723",
+            "errM": 0.41,
+            "pred": [
+              341.0,
+              90.6
+            ],
+            "obs": [
+              340.7,
+              90.4
+            ]
+          },
+          {
+            "label": "OSM_1507052777",
+            "errM": 0.58,
+            "pred": [
+              435.1,
+              22.1
+            ],
+            "obs": [
+              434.6,
+              22.0
+            ]
+          },
+          {
+            "label": "OSM_1507052789",
+            "errM": 0.64,
+            "pred": [
+              445.5,
+              13.1
+            ],
+            "obs": [
+              445.1,
+              12.7
+            ]
+          },
+          {
+            "label": "OSM_1507052798",
+            "errM": 0.42,
+            "pred": [
+              494.6,
+              -26.5
+            ],
+            "obs": [
+              494.4,
+              -26.1
+            ]
+          },
+          {
+            "label": "OSM_1501977735",
+            "errM": 0.27,
+            "pred": [
+              457.3,
+              -6.2
+            ],
+            "obs": [
+              457.5,
+              -6.4
+            ]
+          },
+          {
+            "label": "OSM_1502768050",
+            "errM": 1.57,
+            "pred": [
+              402.5,
+              23.1
+            ],
+            "obs": [
+              400.9,
+              22.9
+            ]
+          },
+          {
+            "label": "OSM_1501405766",
+            "errM": 1.33,
+            "pred": [
+              413.3,
+              13.0
+            ],
+            "obs": [
+              414.1,
+              14.1
+            ]
+          },
+          {
+            "label": "OSM_1507052796",
+            "errM": 0.42,
+            "pred": [
+              444.7,
+              -12.0
+            ],
+            "obs": [
+              444.4,
+              -12.3
+            ]
+          },
+          {
+            "label": "OSM_1507052763",
+            "errM": 0.95,
+            "pred": [
+              470.5,
+              -33.2
+            ],
+            "obs": [
+              471.3,
+              -33.8
+            ]
+          },
+          {
+            "label": "OSM_1507052771",
+            "errM": 0.62,
+            "pred": [
+              437.4,
+              -20.0
+            ],
+            "obs": [
+              437.8,
+              -20.4
+            ]
+          },
+          {
+            "label": "OSM_1502768049",
+            "errM": 0.23,
+            "pred": [
+              319.1,
+              61.7
+            ],
+            "obs": [
+              319.1,
+              61.5
+            ]
+          },
+          {
+            "label": "OSM_1502627291",
+            "errM": 0.4,
+            "pred": [
+              306.5,
+              59.8
+            ],
+            "obs": [
+              306.4,
+              59.5
+            ]
+          },
+          {
+            "label": "OSM_1502768047",
+            "errM": 1.06,
+            "pred": [
+              339.8,
+              34.5
+            ],
+            "obs": [
+              340.3,
+              33.6
+            ]
+          },
+          {
+            "label": "OSM_1501405757",
+            "errM": 0.8,
+            "pred": [
+              356.6,
+              22.3
+            ],
+            "obs": [
+              356.6,
+              23.1
+            ]
+          },
+          {
+            "label": "OSM_1507052762",
+            "errM": 0.1,
+            "pred": [
+              453.7,
+              -47.0
+            ],
+            "obs": [
+              453.6,
+              -46.9
+            ]
+          },
+          {
+            "label": "OSM_1502768046",
+            "errM": 1.04,
+            "pred": [
+              332.9,
+              33.3
+            ],
+            "obs": [
+              332.7,
+              34.3
+            ]
+          },
+          {
+            "label": "OSM_1502627292",
+            "errM": 0.67,
+            "pred": [
+              291.7,
+              58.6
+            ],
+            "obs": [
+              291.0,
+              58.3
+            ]
+          },
+          {
+            "label": "OSM_1507052761",
+            "errM": 0.47,
+            "pred": [
+              420.8,
+              -39.8
+            ],
+            "obs": [
+              421.2,
+              -39.7
+            ]
+          },
+          {
+            "label": "OSM_1501977737",
+            "errM": 0.3,
+            "pred": [
+              307.5,
+              30.8
+            ],
+            "obs": [
+              307.8,
+              30.9
+            ]
+          },
+          {
+            "label": "OSM_1502627287",
+            "errM": 0.22,
+            "pred": [
+              340.0,
+              0.2
+            ],
+            "obs": [
+              340.0,
+              0.5
+            ]
+          },
+          {
+            "label": "OSM_1502627289",
+            "errM": 0.24,
+            "pred": [
+              350.4,
+              -8.0
+            ],
+            "obs": [
+              350.6,
+              -8.2
+            ]
+          },
+          {
+            "label": "OSM_1501405792",
+            "errM": 0.3,
+            "pred": [
+              394.2,
+              -43.0
+            ],
+            "obs": [
+              394.0,
+              -43.2
+            ]
+          },
+          {
+            "label": "OSM_1501977736",
+            "errM": 0.61,
+            "pred": [
+              413.5,
+              -58.4
+            ],
+            "obs": [
+              413.1,
+              -58.0
+            ]
+          },
+          {
+            "label": "OSM_1501405823",
+            "errM": 0.5,
+            "pred": [
+              429.1,
+              -73.3
+            ],
+            "obs": [
+              428.6,
+              -73.4
+            ]
+          }
+        ],
+        "checkMedianM": 0.58,
+        "warning": "Completed historic parcel \u2014 built footprints render from OpenStreetMap (no duplication).",
+        "uncertaintyNote": null
+      },
+      "notes": "Official Bedford Borough Council approved site layout (17/02486/MAR V02C) for 239/240 dwellings at Willow Grove Parcel R2. 277 OSM buildings inside plan crop.",
+      "planCoverage": "saved_georeferenced",
+      "modelCoverage": "partial_footprints",
+      "unitCounts": null
+    },
+    {
+      "id": "v2-bdw-r3r4-2017-planning",
+      "title": "BDW Trading \u2014 Willow Grove Parcels R3 & R4 Approved Site Layout (81 Homes)",
+      "developer": "David Wilson Homes / Barratt Homes (BDW Trading)",
+      "development": "Willow Grove",
+      "phase": "Parcels R3 & R4 (17/00854/MAR)",
+      "village": "v2-willow-grove",
+      "villageName": "Willow Grove (Village 2)",
+      "sourceTier": "1_approved_planning",
+      "drawingRef": "59049-101",
+      "revision": "Rev B (received 2017-06-27, 17/00854/MAR)",
+      "planningRef": "17/00854/MAR (Bedford Borough)",
+      "drawingDate": "2017-06-27",
+      "format": "PDF -> JPG (committed)",
+      "url": "https://edrms.bedford.gov.uk/SearchResults.aspx?appNumber=17%2F00854%2FMAR",
+      "coverageStatus": "georeferenced_overlay",
+      "geometryConfidence": "verified_approved",
+      "planningStatus": "reserved_matters_approved",
+      "plotDigitisationStatus": "osm_corroborated_partial",
+      "overlayAsset": {
+        "localPath": "./site-plans/bdw_wg_r3r4_17_00854_approved.jpg",
+        "imageSize": [
+          2048,
+          1449
+        ],
+        "licensing": "official_planning_public_record",
+        "cropUV": [
+          0.34,
+          0.08,
+          0.7,
+          0.93
+        ]
+      },
+      "alignment": {
+        "method": "2D similarity fit at 1:1000@A2 CAD scale refined onto built OSM Willow Grove R3/R4 buildings (2/3 fit, 1/3 held-out check)",
+        "rmseM": 0.92,
+        "independentCheckRmseM": 1.19,
+        "rotationDeg": -125.8,
+        "scale": 0.296171,
+        "gcpCount": 60,
+        "checkCount": 30,
+        "cornersXZ": [
+          [
+            428.55,
+            337.52
+          ],
+          [
+            73.74,
+            -154.44
+          ],
+          [
+            421.81,
+            -405.47
+          ],
+          [
+            776.62,
+            86.49
+          ]
+        ],
+        "checkDetails": [
+          {
+            "label": "OSM_1501977729",
+            "errM": 1.51,
+            "pred": [
+              350.6,
+              121.6
+            ],
+            "obs": [
+              349.1,
+              122.0
+            ]
+          },
+          {
+            "label": "OSM_1501405736",
+            "errM": 0.18,
+            "pred": [
+              373.7,
+              91.0
+            ],
+            "obs": [
+              373.5,
+              90.9
+            ]
+          },
+          {
+            "label": "OSM_1501405738",
+            "errM": 0.32,
+            "pred": [
+              357.1,
+              91.3
+            ],
+            "obs": [
+              356.9,
+              91.1
+            ]
+          },
+          {
+            "label": "OSM_1501405740",
+            "errM": 0.71,
+            "pred": [
+              365.8,
+              70.9
+            ],
+            "obs": [
+              365.8,
+              70.2
+            ]
+          },
+          {
+            "label": "OSM_1502627299",
+            "errM": 0.4,
+            "pred": [
+              369.4,
+              50.1
+            ],
+            "obs": [
+              369.1,
+              49.9
+            ]
+          },
+          {
+            "label": "OSM_1502627297",
+            "errM": 0.71,
+            "pred": [
+              353.2,
+              57.5
+            ],
+            "obs": [
+              353.6,
+              58.0
+            ]
+          },
+          {
+            "label": "OSM_1502627294",
+            "errM": 1.03,
+            "pred": [
+              341.3,
+              60.5
+            ],
+            "obs": [
+              342.3,
+              60.5
+            ]
+          },
+          {
+            "label": "OSM_1502768048",
+            "errM": 0.47,
+            "pred": [
+              323.9,
+              62.3
+            ],
+            "obs": [
+              324.1,
+              61.8
+            ]
+          },
+          {
+            "label": "OSM_1501405718",
+            "errM": 0.51,
+            "pred": [
+              367.3,
+              16.3
+            ],
+            "obs": [
+              367.3,
+              16.8
+            ]
+          },
+          {
+            "label": "OSM_1501405754",
+            "errM": 0.79,
+            "pred": [
+              376.3,
+              8.8
+            ],
+            "obs": [
+              376.1,
+              8.0
+            ]
+          },
+          {
+            "label": "OSM_1502768047",
+            "errM": 2.2,
+            "pred": [
+              338.1,
+              33.3
+            ],
+            "obs": [
+              340.3,
+              33.6
+            ]
+          },
+          {
+            "label": "OSM_1502627292",
+            "errM": 1.0,
+            "pred": [
+              291.2,
+              59.3
+            ],
+            "obs": [
+              291.0,
+              58.3
+            ]
+          },
+          {
+            "label": "OSM_1507052756",
+            "errM": 0.78,
+            "pred": [
+              464.5,
+              -74.9
+            ],
+            "obs": [
+              464.3,
+              -75.6
+            ]
+          },
+          {
+            "label": "OSM_1501977737",
+            "errM": 1.94,
+            "pred": [
+              305.9,
+              31.0
+            ],
+            "obs": [
+              307.8,
+              30.9
+            ]
+          },
+          {
+            "label": "OSM_1502627289",
+            "errM": 1.66,
+            "pred": [
+              350.6,
+              -6.5
+            ],
+            "obs": [
+              350.6,
+              -8.2
+            ]
+          },
+          {
+            "label": "OSM_1501405750",
+            "errM": 0.76,
+            "pred": [
+              327.0,
+              8.1
+            ],
+            "obs": [
+              327.8,
+              7.9
+            ]
+          },
+          {
+            "label": "OSM_1501405822",
+            "errM": 1.04,
+            "pred": [
+              450.7,
+              -86.0
+            ],
+            "obs": [
+              451.4,
+              -86.7
+            ]
+          },
+          {
+            "label": "OSM_1501405741",
+            "errM": 0.62,
+            "pred": [
+              290.6,
+              28.7
+            ],
+            "obs": [
+              290.0,
+              28.4
+            ]
+          },
+          {
+            "label": "OSM_1501405742",
+            "errM": 1.02,
+            "pred": [
+              279.6,
+              28.5
+            ],
+            "obs": [
+              280.0,
+              27.6
+            ]
+          },
+          {
+            "label": "OSM_1501405745",
+            "errM": 0.6,
+            "pred": [
+              300.8,
+              2.8
+            ],
+            "obs": [
+              300.2,
+              3.0
+            ]
+          },
+          {
+            "label": "OSM_1502627284",
+            "errM": 1.15,
+            "pred": [
+              343.3,
+              -29.1
+            ],
+            "obs": [
+              343.6,
+              -30.2
+            ]
+          },
+          {
+            "label": "OSM_1502627282",
+            "errM": 2.19,
+            "pred": [
+              335.9,
+              -38.4
+            ],
+            "obs": [
+              337.7,
+              -37.2
+            ]
+          },
+          {
+            "label": "OSM_1501405806",
+            "errM": 0.4,
+            "pred": [
+              309.3,
+              -20.9
+            ],
+            "obs": [
+              309.3,
+              -21.3
+            ]
+          },
+          {
+            "label": "OSM_1501405709",
+            "errM": 1.61,
+            "pred": [
+              271.8,
+              3.6
+            ],
+            "obs": [
+              272.5,
+              5.1
+            ]
+          },
+          {
+            "label": "OSM_1501405808",
+            "errM": 2.13,
+            "pred": [
+              332.4,
+              -44.6
+            ],
+            "obs": [
+              333.9,
+              -43.1
+            ]
+          },
+          {
+            "label": "OSM_1501405804",
+            "errM": 1.11,
+            "pred": [
+              245.9,
+              1.8
+            ],
+            "obs": [
+              245.5,
+              0.7
+            ]
+          },
+          {
+            "label": "OSM_1501405785",
+            "errM": 1.13,
+            "pred": [
+              327.4,
+              -63.8
+            ],
+            "obs": [
+              327.1,
+              -64.9
+            ]
+          },
+          {
+            "label": "OSM_1501405796",
+            "errM": 0.68,
+            "pred": [
+              375.3,
+              -102.8
+            ],
+            "obs": [
+              374.7,
+              -103.1
+            ]
+          },
+          {
+            "label": "OSM_1501405816",
+            "errM": 1.7,
+            "pred": [
+              406.5,
+              -130.1
+            ],
+            "obs": [
+              407.7,
+              -131.3
+            ]
+          },
+          {
+            "label": "OSM_1507223336",
+            "errM": 0.93,
+            "pred": [
+              230.3,
+              -33.4
+            ],
+            "obs": [
+              229.6,
+              -34.0
+            ]
+          }
+        ],
+        "checkMedianM": 0.97,
+        "warning": "Completed historic parcel \u2014 built footprints render from OpenStreetMap (no duplication).",
+        "uncertaintyNote": null
+      },
+      "notes": "Official Bedford Borough Council approved site layout (17/00854/MAR V002B) for 81 dwellings at Willow Grove Parcels R3 & R4. 213 OSM buildings inside plan crop.",
+      "planCoverage": "saved_georeferenced",
+      "modelCoverage": "partial_footprints",
+      "unitCounts": null
+    },
+    {
+      "id": "v2-bdw-r10-2018-planning",
+      "title": "BDW Trading \u2014 Willow Grove Parcel R10 Approved Site Layout (92 Homes)",
+      "developer": "Barratt Homes (BDW Trading)",
+      "development": "Willow Grove",
+      "phase": "Parcel R10 (18/00101/MAR)",
+      "village": "v2-willow-grove",
+      "villageName": "Willow Grove (Village 2)",
+      "sourceTier": "1_approved_planning",
+      "drawingRef": "LHG 59049-2101",
+      "revision": "Rev E (received 2018-09-21, 18/00101/MAR)",
+      "planningRef": "18/00101/MAR (Bedford Borough)",
+      "drawingDate": "2018-09-21",
+      "format": "PDF -> JPG (committed)",
+      "url": "https://edrms.bedford.gov.uk/SearchResults.aspx?appNumber=18%2F00101%2FMAR",
+      "coverageStatus": "georeferenced_overlay",
+      "geometryConfidence": "verified_approved",
+      "planningStatus": "reserved_matters_approved",
+      "plotDigitisationStatus": "osm_corroborated_partial",
+      "overlayAsset": {
+        "localPath": "./site-plans/bdw_wg_r10_18_00101_approved.jpg",
+        "imageSize": [
+          2048,
+          1447
+        ],
+        "licensing": "official_planning_public_record",
+        "cropUV": [
+          0.1,
+          0.12,
+          0.82,
+          0.92
+        ]
+      },
+      "alignment": {
+        "method": "2D similarity fit at 1:500@A1 CAD scale refined onto built OSM Willow Grove R10 buildings (2/3 fit, 1/3 held-out check)",
+        "rmseM": 0.66,
+        "independentCheckRmseM": 0.72,
+        "rotationDeg": -9.04,
+        "scale": 0.206403,
+        "gcpCount": 98,
+        "checkCount": 49,
+        "cornersXZ": [
+          [
+            412.88,
+            192.68
+          ],
+          [
+            830.34,
+            126.26
+          ],
+          [
+            877.27,
+            421.21
+          ],
+          [
+            459.81,
+            487.63
+          ]
+        ],
+        "checkDetails": [
+          {
+            "label": "OSM_1501831248",
+            "errM": 0.95,
+            "pred": [
+              500.4,
+              448.3
+            ],
+            "obs": [
+              501.4,
+              448.1
+            ]
+          },
+          {
+            "label": "OSM_1502627259",
+            "errM": 0.2,
+            "pred": [
+              511.8,
+              431.3
+            ],
+            "obs": [
+              512.0,
+              431.5
+            ]
+          },
+          {
+            "label": "OSM_1501831324",
+            "errM": 0.27,
+            "pred": [
+              504.2,
+              356.1
+            ],
+            "obs": [
+              504.5,
+              356.1
+            ]
+          },
+          {
+            "label": "OSM_1502627178",
+            "errM": 0.44,
+            "pred": [
+              521.5,
+              402.8
+            ],
+            "obs": [
+              521.4,
+              403.2
+            ]
+          },
+          {
+            "label": "OSM_1502627172",
+            "errM": 0.21,
+            "pred": [
+              531.1,
+              447.5
+            ],
+            "obs": [
+              531.3,
+              447.5
+            ]
+          },
+          {
+            "label": "OSM_1502627166",
+            "errM": 0.99,
+            "pred": [
+              513.6,
+              311.9
+            ],
+            "obs": [
+              512.6,
+              311.6
+            ]
+          },
+          {
+            "label": "OSM_1501831321",
+            "errM": 1.43,
+            "pred": [
+              526.0,
+              338.7
+            ],
+            "obs": [
+              527.0,
+              337.6
+            ]
+          },
+          {
+            "label": "OSM_1501831328",
+            "errM": 0.76,
+            "pred": [
+              537.9,
+              388.2
+            ],
+            "obs": [
+              538.7,
+              388.5
+            ]
+          },
+          {
+            "label": "OSM_1502627181",
+            "errM": 0.81,
+            "pred": [
+              546.0,
+              420.3
+            ],
+            "obs": [
+              545.7,
+              421.1
+            ]
+          },
+          {
+            "label": "OSM_1502627253",
+            "errM": 0.42,
+            "pred": [
+              553.4,
+              412.6
+            ],
+            "obs": [
+              553.8,
+              412.7
+            ]
+          },
+          {
+            "label": "OSM_1502627254",
+            "errM": 0.72,
+            "pred": [
+              559.9,
+              407.1
+            ],
+            "obs": [
+              559.5,
+              407.6
+            ]
+          },
+          {
+            "label": "OSM_1502627149",
+            "errM": 0.4,
+            "pred": [
+              545.1,
+              284.9
+            ],
+            "obs": [
+              544.6,
+              284.8
+            ]
+          },
+          {
+            "label": "OSM_1502627185",
+            "errM": 0.17,
+            "pred": [
+              566.0,
+              355.1
+            ],
+            "obs": [
+              566.1,
+              354.9
+            ]
+          },
+          {
+            "label": "OSM_1507162843",
+            "errM": 0.25,
+            "pred": [
+              573.5,
+              382.9
+            ],
+            "obs": [
+              573.6,
+              382.6
+            ]
+          },
+          {
+            "label": "OSM_1502627162",
+            "errM": 0.18,
+            "pred": [
+              555.6,
+              246.5
+            ],
+            "obs": [
+              555.8,
+              246.6
+            ]
+          },
+          {
+            "label": "OSM_1502627225",
+            "errM": 0.38,
+            "pred": [
+              574.7,
+              315.7
+            ],
+            "obs": [
+              574.3,
+              315.7
+            ]
+          },
+          {
+            "label": "OSM_1502627205",
+            "errM": 0.33,
+            "pred": [
+              582.3,
+              315.3
+            ],
+            "obs": [
+              582.1,
+              315.5
+            ]
+          },
+          {
+            "label": "OSM_1502627207",
+            "errM": 0.49,
+            "pred": [
+              590.6,
+              316.0
+            ],
+            "obs": [
+              591.1,
+              316.1
+            ]
+          },
+          {
+            "label": "OSM_1502627190",
+            "errM": 1.33,
+            "pred": [
+              608.1,
+              355.4
+            ],
+            "obs": [
+              606.8,
+              355.1
+            ]
+          },
+          {
+            "label": "OSM_1501977762",
+            "errM": 1.26,
+            "pred": [
+              590.2,
+              211.0
+            ],
+            "obs": [
+              591.1,
+              210.2
+            ]
+          },
+          {
+            "label": "OSM_1501977763",
+            "errM": 0.86,
+            "pred": [
+              593.0,
+              213.6
+            ],
+            "obs": [
+              593.8,
+              213.9
+            ]
+          },
+          {
+            "label": "OSM_1502627197",
+            "errM": 1.53,
+            "pred": [
+              613.0,
+              308.2
+            ],
+            "obs": [
+              614.0,
+              307.1
+            ]
+          },
+          {
+            "label": "OSM_1507162764",
+            "errM": 0.79,
+            "pred": [
+              612.2,
+              281.3
+            ],
+            "obs": [
+              613.0,
+              281.5
+            ]
+          },
+          {
+            "label": "OSM_1502627228",
+            "errM": 0.33,
+            "pred": [
+              630.8,
+              331.9
+            ],
+            "obs": [
+              630.8,
+              331.6
+            ]
+          },
+          {
+            "label": "OSM_1507162773",
+            "errM": 0.56,
+            "pred": [
+              625.7,
+              257.7
+            ],
+            "obs": [
+              625.2,
+              258.0
+            ]
+          },
+          {
+            "label": "OSM_1507162772",
+            "errM": 0.14,
+            "pred": [
+              629.7,
+              254.6
+            ],
+            "obs": [
+              629.6,
+              254.7
+            ]
+          },
+          {
+            "label": "OSM_1502627218",
+            "errM": 0.77,
+            "pred": [
+              631.5,
+              227.0
+            ],
+            "obs": [
+              631.6,
+              227.7
+            ]
+          },
+          {
+            "label": "OSM_1502627202",
+            "errM": 0.46,
+            "pred": [
+              650.7,
+              285.4
+            ],
+            "obs": [
+              650.7,
+              285.9
+            ]
+          },
+          {
+            "label": "OSM_1502627203",
+            "errM": 0.36,
+            "pred": [
+              655.2,
+              282.7
+            ],
+            "obs": [
+              654.8,
+              282.9
+            ]
+          },
+          {
+            "label": "OSM_1507144733",
+            "errM": 0.78,
+            "pred": [
+              655.5,
+              209.4
+            ],
+            "obs": [
+              655.6,
+              208.6
+            ]
+          },
+          {
+            "label": "OSM_1501831373",
+            "errM": 0.43,
+            "pred": [
+              676.0,
+              336.7
+            ],
+            "obs": [
+              675.7,
+              336.4
+            ]
+          },
+          {
+            "label": "OSM_1501831386",
+            "errM": 0.5,
+            "pred": [
+              676.4,
+              326.0
+            ],
+            "obs": [
+              675.9,
+              326.0
+            ]
+          },
+          {
+            "label": "OSM_1502627246",
+            "errM": 0.33,
+            "pred": [
+              676.7,
+              265.9
+            ],
+            "obs": [
+              676.4,
+              266.1
+            ]
+          },
+          {
+            "label": "OSM_1502627247",
+            "errM": 0.93,
+            "pred": [
+              679.4,
+              262.7
+            ],
+            "obs": [
+              680.0,
+              263.4
+            ]
+          },
+          {
+            "label": "OSM_1507144734",
+            "errM": 0.59,
+            "pred": [
+              679.5,
+              227.3
+            ],
+            "obs": [
+              679.8,
+              227.9
+            ]
+          },
+          {
+            "label": "OSM_1501831378",
+            "errM": 0.91,
+            "pred": [
+              694.5,
+              301.4
+            ],
+            "obs": [
+              694.0,
+              300.6
+            ]
+          },
+          {
+            "label": "OSM_1501831379",
+            "errM": 0.33,
+            "pred": [
+              696.5,
+              298.5
+            ],
+            "obs": [
+              696.8,
+              298.4
+            ]
+          },
+          {
+            "label": "OSM_1502627249",
+            "errM": 0.16,
+            "pred": [
+              692.6,
+              253.8
+            ],
+            "obs": [
+              692.7,
+              253.9
+            ]
+          },
+          {
+            "label": "OSM_1507162758",
+            "errM": 0.46,
+            "pred": [
+              684.1,
+              190.2
+            ],
+            "obs": [
+              684.2,
+              189.8
+            ]
+          },
+          {
+            "label": "OSM_1501831377",
+            "errM": 0.75,
+            "pred": [
+              708.3,
+              289.1
+            ],
+            "obs": [
+              707.8,
+              289.6
+            ]
+          },
+          {
+            "label": "OSM_1502627237",
+            "errM": 0.74,
+            "pred": [
+              707.3,
+              276.8
+            ],
+            "obs": [
+              708.0,
+              277.0
+            ]
+          },
+          {
+            "label": "OSM_1507144743",
+            "errM": 1.3,
+            "pred": [
+              699.1,
+              210.1
+            ],
+            "obs": [
+              698.2,
+              209.1
+            ]
+          },
+          {
+            "label": "OSM_1501831334",
+            "errM": 0.87,
+            "pred": [
+              710.9,
+              200.2
+            ],
+            "obs": [
+              711.7,
+              199.8
+            ]
+          },
+          {
+            "label": "OSM_1501977751",
+            "errM": 1.34,
+            "pred": [
+              727.6,
+              261.3
+            ],
+            "obs": [
+              726.4,
+              262.0
+            ]
+          },
+          {
+            "label": "OSM_1501831481",
+            "errM": 0.07,
+            "pred": [
+              736.5,
+              266.5
+            ],
+            "obs": [
+              736.5,
+              266.5
+            ]
+          },
+          {
+            "label": "OSM_1507162776",
+            "errM": 0.63,
+            "pred": [
+              738.8,
+              209.9
+            ],
+            "obs": [
+              738.5,
+              210.4
+            ]
+          },
+          {
+            "label": "OSM_1507162778",
+            "errM": 0.38,
+            "pred": [
+              739.6,
+              199.4
+            ],
+            "obs": [
+              740.0,
+              199.5
+            ]
+          },
+          {
+            "label": "OSM_1501831288",
+            "errM": 0.47,
+            "pred": [
+              761.7,
+              298.2
+            ],
+            "obs": [
+              762.1,
+              298.0
+            ]
+          },
+          {
+            "label": "OSM_1501831480",
+            "errM": 0.46,
+            "pred": [
+              758.0,
+              248.8
+            ],
+            "obs": [
+              757.8,
+              249.3
+            ]
+          }
+        ],
+        "checkMedianM": 0.49,
+        "warning": "Completed historic parcel \u2014 built footprints render from OpenStreetMap (no duplication).",
+        "uncertaintyNote": null
+      },
+      "notes": "Official Bedford Borough Council approved site layout (18/00101/MAR V47B) for 92 dwellings at Willow Grove Parcel R10. 270 OSM buildings inside plan crop.",
+      "planCoverage": "saved_georeferenced",
+      "modelCoverage": "partial_footprints",
+      "unitCounts": null
+    },
+    {
       "id": "v2-lq-willow-grove-2019",
       "title": "L&Q Willow Grove Historic Brochure",
       "developer": "L&Q",
@@ -4989,6 +7692,616 @@
       "unitCounts": null
     },
     {
+      "id": "v3-abbey-parcel34-2022-planning",
+      "title": "Abbey Developments \u2014 Parcel 3.4 Approved Site Layout (Royal Gardens, 232 Homes)",
+      "developer": "Abbey New Homes",
+      "development": "Royal Gardens",
+      "phase": "Parcel 3.4 (21/02615/MAR \u2014 166 houses + 66 flats)",
+      "village": "v3-cromwell-place",
+      "villageName": "Cromwell Place (Village 3)",
+      "sourceTier": "1_approved_planning",
+      "drawingRef": "2044/P/10.02 Rev B",
+      "revision": "V002B (received 2022-11-17, approved Dec 2022)",
+      "planningRef": "21/02615/MAR (Bedford Borough)",
+      "drawingDate": "2022-11-17",
+      "format": "PDF -> JPG (committed)",
+      "url": "https://edrms.bedford.gov.uk/SearchResults.aspx?appNumber=21%2F02615%2FMAR",
+      "coverageStatus": "georeferenced_overlay",
+      "geometryConfidence": "verified_approved",
+      "planningStatus": "reserved_matters_approved",
+      "plotDigitisationStatus": "complete_footprints",
+      "overlayAsset": {
+        "localPath": "./site-plans/abbey_parcel34_21_02615_approved.jpg",
+        "imageSize": [
+          1449,
+          2048
+        ],
+        "licensing": "official_planning_public_record",
+        "cropUV": [
+          0.05,
+          0.04,
+          0.78,
+          0.95
+        ]
+      },
+      "alignment": {
+        "method": "2D similarity fit at 1:500@A0 CAD scale refined onto 151 vector Abbey SVG building footprints (2/3 fit, 1/3 held-out check)",
+        "rmseM": 0.95,
+        "independentCheckRmseM": 0.78,
+        "rotationDeg": -0.16,
+        "scale": 0.287036,
+        "gcpCount": 90,
+        "checkCount": 45,
+        "cornersXZ": [
+          [
+            -633.2,
+            -632.69
+          ],
+          [
+            -217.28,
+            -633.87
+          ],
+          [
+            -215.62,
+            -46.02
+          ],
+          [
+            -631.53,
+            -44.84
+          ]
+        ],
+        "checkDetails": [
+          {
+            "label": "V3-ABBEY-3",
+            "errM": 0.37,
+            "pred": [
+              -567.5,
+              -214.4
+            ],
+            "obs": [
+              -567.8,
+              -214.3
+            ]
+          },
+          {
+            "label": "V3-ABBEY-44",
+            "errM": 1.41,
+            "pred": [
+              -547.4,
+              -300.3
+            ],
+            "obs": [
+              -546.1,
+              -299.8
+            ]
+          },
+          {
+            "label": "V3-ABBEY-42",
+            "errM": 1.53,
+            "pred": [
+              -540.0,
+              -283.5
+            ],
+            "obs": [
+              -540.3,
+              -285.0
+            ]
+          },
+          {
+            "label": "V3-ABBEY-48",
+            "errM": 0.66,
+            "pred": [
+              -535.9,
+              -328.3
+            ],
+            "obs": [
+              -536.1,
+              -328.9
+            ]
+          },
+          {
+            "label": "V3-ABBEY-78",
+            "errM": 1.48,
+            "pred": [
+              -530.1,
+              -375.0
+            ],
+            "obs": [
+              -531.3,
+              -375.8
+            ]
+          },
+          {
+            "label": "V3-ABBEY-79",
+            "errM": 1.05,
+            "pred": [
+              -528.6,
+              -379.1
+            ],
+            "obs": [
+              -528.8,
+              -380.1
+            ]
+          },
+          {
+            "label": "V3-ABBEY-85",
+            "errM": 0.05,
+            "pred": [
+              -526.5,
+              -417.9
+            ],
+            "obs": [
+              -526.5,
+              -417.8
+            ]
+          },
+          {
+            "label": "V3-ABBEY-70",
+            "errM": 0.44,
+            "pred": [
+              -524.2,
+              -346.2
+            ],
+            "obs": [
+              -524.3,
+              -345.8
+            ]
+          },
+          {
+            "label": "V3-ABBEY-72",
+            "errM": 0.74,
+            "pred": [
+              -518.2,
+              -363.8
+            ],
+            "obs": [
+              -518.3,
+              -363.1
+            ]
+          },
+          {
+            "label": "V3-ABBEY-149",
+            "errM": 0.4,
+            "pred": [
+              -512.6,
+              -416.2
+            ],
+            "obs": [
+              -513.0,
+              -416.4
+            ]
+          },
+          {
+            "label": "V3-ABBEY-148",
+            "errM": 0.86,
+            "pred": [
+              -510.3,
+              -421.4
+            ],
+            "obs": [
+              -510.9,
+              -420.8
+            ]
+          },
+          {
+            "label": "V3-ABBEY-150",
+            "errM": 0.34,
+            "pred": [
+              -506.4,
+              -413.6
+            ],
+            "obs": [
+              -506.2,
+              -413.3
+            ]
+          },
+          {
+            "label": "V3-ABBEY-100",
+            "errM": 0.16,
+            "pred": [
+              -501.8,
+              -482.1
+            ],
+            "obs": [
+              -501.7,
+              -482.0
+            ]
+          },
+          {
+            "label": "V3-ABBEY-75",
+            "errM": 0.77,
+            "pred": [
+              -497.0,
+              -403.6
+            ],
+            "obs": [
+              -497.7,
+              -403.6
+            ]
+          },
+          {
+            "label": "V3-ABBEY-11",
+            "errM": 0.57,
+            "pred": [
+              -491.9,
+              -199.3
+            ],
+            "obs": [
+              -491.3,
+              -199.4
+            ]
+          },
+          {
+            "label": "V3-ABBEY-36",
+            "errM": 0.29,
+            "pred": [
+              -490.6,
+              -268.3
+            ],
+            "obs": [
+              -490.6,
+              -268.1
+            ]
+          },
+          {
+            "label": "V3-ABBEY-39",
+            "errM": 1.39,
+            "pred": [
+              -485.7,
+              -292.0
+            ],
+            "obs": [
+              -486.8,
+              -291.2
+            ]
+          },
+          {
+            "label": "V3-ABBEY-91",
+            "errM": 0.21,
+            "pred": [
+              -484.0,
+              -433.4
+            ],
+            "obs": [
+              -483.9,
+              -433.6
+            ]
+          },
+          {
+            "label": "V3-ABBEY-92",
+            "errM": 0.58,
+            "pred": [
+              -481.8,
+              -445.1
+            ],
+            "obs": [
+              -482.1,
+              -445.6
+            ]
+          },
+          {
+            "label": "V3-ABBEY-65",
+            "errM": 1.63,
+            "pred": [
+              -478.6,
+              -355.7
+            ],
+            "obs": [
+              -480.2,
+              -355.9
+            ]
+          },
+          {
+            "label": "V3-ABBEY-52",
+            "errM": 0.49,
+            "pred": [
+              -475.3,
+              -323.6
+            ],
+            "obs": [
+              -475.5,
+              -324.0
+            ]
+          },
+          {
+            "label": "V3-ABBEY-51",
+            "errM": 0.51,
+            "pred": [
+              -471.3,
+              -204.1
+            ],
+            "obs": [
+              -471.7,
+              -204.4
+            ]
+          },
+          {
+            "label": "V3-ABBEY-33",
+            "errM": 1.34,
+            "pred": [
+              -467.3,
+              -250.3
+            ],
+            "obs": [
+              -467.2,
+              -251.6
+            ]
+          },
+          {
+            "label": "V3-ABBEY-55",
+            "errM": 0.2,
+            "pred": [
+              -463.3,
+              -350.6
+            ],
+            "obs": [
+              -463.4,
+              -350.7
+            ]
+          },
+          {
+            "label": "V3-ABBEY-105",
+            "errM": 0.34,
+            "pred": [
+              -461.9,
+              -484.3
+            ],
+            "obs": [
+              -461.8,
+              -484.7
+            ]
+          },
+          {
+            "label": "V3-ABBEY-10",
+            "errM": 0.56,
+            "pred": [
+              -458.1,
+              -165.0
+            ],
+            "obs": [
+              -458.0,
+              -164.4
+            ]
+          },
+          {
+            "label": "V3-ABBEY-57",
+            "errM": 0.77,
+            "pred": [
+              -456.0,
+              -365.8
+            ],
+            "obs": [
+              -456.5,
+              -366.3
+            ]
+          },
+          {
+            "label": "V3-ABBEY-21",
+            "errM": 1.02,
+            "pred": [
+              -450.8,
+              -189.0
+            ],
+            "obs": [
+              -451.2,
+              -188.1
+            ]
+          },
+          {
+            "label": "V3-ABBEY-20",
+            "errM": 0.05,
+            "pred": [
+              -449.6,
+              -193.7
+            ],
+            "obs": [
+              -449.6,
+              -193.8
+            ]
+          },
+          {
+            "label": "V3-ABBEY-115",
+            "errM": 0.45,
+            "pred": [
+              -447.6,
+              -519.8
+            ],
+            "obs": [
+              -447.3,
+              -519.5
+            ]
+          },
+          {
+            "label": "V3-ABBEY-18",
+            "errM": 0.61,
+            "pred": [
+              -445.1,
+              -204.9
+            ],
+            "obs": [
+              -444.5,
+              -204.9
+            ]
+          },
+          {
+            "label": "V3-ABBEY-107",
+            "errM": 0.56,
+            "pred": [
+              -442.0,
+              -501.2
+            ],
+            "obs": [
+              -442.5,
+              -500.9
+            ]
+          },
+          {
+            "label": "V3-ABBEY-30",
+            "errM": 0.65,
+            "pred": [
+              -439.0,
+              -279.5
+            ],
+            "obs": [
+              -439.0,
+              -278.8
+            ]
+          },
+          {
+            "label": "V3-ABBEY-63",
+            "errM": 0.4,
+            "pred": [
+              -434.4,
+              -421.3
+            ],
+            "obs": [
+              -434.7,
+              -421.6
+            ]
+          },
+          {
+            "label": "V3-ABBEY-64",
+            "errM": 0.24,
+            "pred": [
+              -428.4,
+              -429.6
+            ],
+            "obs": [
+              -428.2,
+              -429.6
+            ]
+          },
+          {
+            "label": "V3-ABBEY-24",
+            "errM": 0.86,
+            "pred": [
+              -424.8,
+              -249.4
+            ],
+            "obs": [
+              -424.0,
+              -249.1
+            ]
+          },
+          {
+            "label": "V3-ABBEY-26",
+            "errM": 0.37,
+            "pred": [
+              -418.5,
+              -260.0
+            ],
+            "obs": [
+              -418.3,
+              -259.6
+            ]
+          },
+          {
+            "label": "V3-ABBEY-133",
+            "errM": 1.22,
+            "pred": [
+              -411.3,
+              -521.6
+            ],
+            "obs": [
+              -411.0,
+              -520.4
+            ]
+          },
+          {
+            "label": "V3-ABBEY-131",
+            "errM": 0.75,
+            "pred": [
+              -407.5,
+              -510.5
+            ],
+            "obs": [
+              -406.9,
+              -511.0
+            ]
+          },
+          {
+            "label": "V3-ABBEY-122",
+            "errM": 0.74,
+            "pred": [
+              -403.2,
+              -550.1
+            ],
+            "obs": [
+              -403.5,
+              -550.8
+            ]
+          },
+          {
+            "label": "V3-ABBEY-129",
+            "errM": 0.72,
+            "pred": [
+              -392.6,
+              -508.3
+            ],
+            "obs": [
+              -392.4,
+              -507.6
+            ]
+          },
+          {
+            "label": "V3-ABBEY-124",
+            "errM": 0.39,
+            "pred": [
+              -370.2,
+              -532.1
+            ],
+            "obs": [
+              -370.4,
+              -532.4
+            ]
+          },
+          {
+            "label": "V3-ABBEY-127",
+            "errM": 0.96,
+            "pred": [
+              -366.8,
+              -513.3
+            ],
+            "obs": [
+              -366.5,
+              -512.4
+            ]
+          },
+          {
+            "label": "V3-ABBEY-137",
+            "errM": 0.2,
+            "pred": [
+              -358.1,
+              -478.4
+            ],
+            "obs": [
+              -358.2,
+              -478.3
+            ]
+          },
+          {
+            "label": "V3-ABBEY-140",
+            "errM": 0.55,
+            "pred": [
+              -354.0,
+              -461.0
+            ],
+            "obs": [
+              -353.9,
+              -460.5
+            ]
+          }
+        ],
+        "checkMedianM": 0.57,
+        "warning": "Official Tier-1 approved layout (232 dwellings: 111 private houses, 63 private flats, 55 affordable houses, 3 affordable flats). Existing 151 vector SVG buildings (~196 estimated units) already cover all main blocks.",
+        "uncertaintyNote": null
+      },
+      "notes": "Reconciles the ~36-unit difference between Abbey's Dec 2021 SVG estimate (196 units) and the 232 approved dwellings (66 flats/apartments across multi-unit blocks). Zero duplicate buildings added.",
+      "planCoverage": "saved_georeferenced",
+      "modelCoverage": "complete_footprints",
+      "unitCounts": null
+    },
+    {
       "id": "v3-abbey-royal-gardens-svg",
       "title": "Abbey Royal Gardens Phase 1 & 2 Vector Site Layout",
       "developer": "Abbey New Homes",
@@ -4999,7 +8312,7 @@
       "sourceTier": "2_developer_site_plan",
       "drawingRef": "06253-03",
       "revision": "2021-12 (archived 2026-12-22)",
-      "planningRef": "Pending portal check",
+      "planningRef": "21/02615/MAR (Bedford Borough)",
       "drawingDate": "2021-12",
       "format": "SVG + JPG (committed)",
       "url": "https://www.abbeynewhomes.co.uk/wp-content/uploads/2021/12/06253-03-Abbey-Homes-Royal-Gardens-Ph1_2-SVG-1.svg",
@@ -5110,7 +8423,7 @@
       "sourceTier": "2_developer_site_plan",
       "drawingRef": "Cromwell-Place-web_siteplan",
       "revision": "Archived 2026-12-22",
-      "planningRef": "Pending portal check",
+      "planningRef": "21/01440/MAR (Bedford Borough) \u00b7 NMA 26/00966/NMA (plots 10\u201315)",
       "drawingDate": null,
       "format": "JPG (committed)",
       "url": "https://www.taylorwimpey.co.uk/-/twdxmedia/Images/Business-Units/South-Midlands/Sales/Cromwell-Place/Cromwell-Place-web_siteplan.jpg",
@@ -5221,7 +8534,7 @@
       "sourceTier": "2_developer_site_plan",
       "drawingRef": "Cromwel-Place-Phase-2-Siteplan-WEB-(1)",
       "revision": "Archived 2026-12-22",
-      "planningRef": "Pending portal check",
+      "planningRef": "21/01440/MAR (Bedford Borough) \u00b7 NMA 26/00966/NMA (plots 10\u201315)",
       "drawingDate": "2026",
       "format": "JPG (committed)",
       "url": "https://www.taylorwimpey.co.uk/-/twdxmedia/Images/Business-Units/South-Midlands/Sales/Cromwell-Place/Cromwel-Place-Phase-2-Siteplan-WEB-%281%29.png",
@@ -5314,6 +8627,264 @@
         "digitisedBuildings": 77,
         "supersededOsmBuildings": 0
       }
+    },
+    {
+      "id": "v3-taylor-wimpey-parcel35-2022-planning",
+      "title": "Taylor Wimpey \u2014 Parcel 3.5 Approved Site Layout (Cromwell Place, 180 Homes)",
+      "developer": "Taylor Wimpey",
+      "development": "Cromwell Place",
+      "phase": "Parcel 3.5 (21/01440/MAR \u2014 135 private + 45 affordable)",
+      "village": "v3-cromwell-place",
+      "villageName": "Cromwell Place (Village 3)",
+      "sourceTier": "1_approved_planning",
+      "drawingRef": "P20-2649_01 Rev AO",
+      "revision": "V67B (received 2022-09-29, approved Oct 2022)",
+      "planningRef": "21/01440/MAR (Bedford Borough) \u00b7 amended by 26/00966/NMA (plots 10\u201315)",
+      "drawingDate": "2022-09-29",
+      "format": "PDF -> JPG (committed)",
+      "url": "https://edrms.bedford.gov.uk/SearchResults.aspx?appNumber=21%2F01440%2FMAR",
+      "alternateUrls": [
+        {
+          "label": "NMA 26/00966/NMA (plots 10\u201315)",
+          "url": "https://edrms.bedford.gov.uk/SearchResults.aspx?appNumber=26%2F00966%2FNMA"
+        }
+      ],
+      "coverageStatus": "georeferenced_overlay",
+      "geometryConfidence": "verified_approved",
+      "planningStatus": "reserved_matters_approved",
+      "plotDigitisationStatus": "partial_footprints",
+      "overlayAsset": {
+        "localPath": "./site-plans/taylor_wimpey_parcel35_21_01440_approved.jpg",
+        "imageSize": [
+          1449,
+          2048
+        ],
+        "licensing": "official_planning_public_record",
+        "cropUV": [
+          0.28,
+          0.02,
+          0.96,
+          0.92
+        ]
+      },
+      "alignment": {
+        "method": "2D similarity fit at 1:500@A0 CAD scale matching V67B wall linework onto locked Taylor Wimpey Ph1/Ph2 + OSM buildings (2/3 fit, 1/3 held-out check)",
+        "rmseM": 0.6,
+        "independentCheckRmseM": 0.76,
+        "rotationDeg": -1.99,
+        "scale": 0.299702,
+        "gcpCount": 19,
+        "checkCount": 9,
+        "cornersXZ": [
+          [
+            -549.38,
+            -741.91
+          ],
+          [
+            -115.38,
+            -756.95
+          ],
+          [
+            -94.12,
+            -143.53
+          ],
+          [
+            -528.12,
+            -128.49
+          ]
+        ],
+        "checkDetails": [
+          {
+            "label": "V3-TW2-BLDG-23",
+            "errM": 0.77,
+            "pred": [
+              -357.6,
+              -552.6
+            ],
+            "obs": [
+              -356.9,
+              -552.5
+            ]
+          },
+          {
+            "label": "V3-TW1-BLDG-1",
+            "errM": 0.94,
+            "pred": [
+              -337.7,
+              -476.1
+            ],
+            "obs": [
+              -336.8,
+              -476.1
+            ]
+          },
+          {
+            "label": "OSM_1503070272",
+            "errM": 0.88,
+            "pred": [
+              -324.6,
+              -307.5
+            ],
+            "obs": [
+              -324.5,
+              -308.4
+            ]
+          },
+          {
+            "label": "OSM_1503070289",
+            "errM": 1.06,
+            "pred": [
+              -314.2,
+              -350.2
+            ],
+            "obs": [
+              -313.2,
+              -350.6
+            ]
+          },
+          {
+            "label": "OSM_1503070262",
+            "errM": 0.84,
+            "pred": [
+              -301.3,
+              -286.0
+            ],
+            "obs": [
+              -301.3,
+              -285.1
+            ]
+          },
+          {
+            "label": "OSM_1503070287",
+            "errM": 0.41,
+            "pred": [
+              -284.8,
+              -340.4
+            ],
+            "obs": [
+              -285.0,
+              -340.1
+            ]
+          },
+          {
+            "label": "V3-TW2-BLDG-13",
+            "errM": 0.33,
+            "pred": [
+              -276.8,
+              -581.0
+            ],
+            "obs": [
+              -276.4,
+              -580.9
+            ]
+          },
+          {
+            "label": "V3-TW2-BLDG-15",
+            "errM": 0.87,
+            "pred": [
+              -260.4,
+              -570.6
+            ],
+            "obs": [
+              -260.9,
+              -571.3
+            ]
+          },
+          {
+            "label": "V3-TW1-BLDG-25",
+            "errM": 0.36,
+            "pred": [
+              -197.8,
+              -278.5
+            ],
+            "obs": [
+              -197.4,
+              -278.5
+            ]
+          }
+        ],
+        "checkMedianM": 0.84,
+        "warning": "Approved Tier-1 CAD layout (180 dwellings vs ~160 units across TW Ph1/Ph2 digitised sales plans). NMA 26/00966/NMA amends elevations/floor plans for plots 10\u201315.",
+        "uncertaintyNote": null
+      },
+      "notes": "Official Bedford Borough Council approved Parcel 3.5 site layout (21/01440/MAR V67B). Locked cleanly at 0.76 m independent check RMSE against built OSM & Taylor Wimpey Phase 1/2.",
+      "planCoverage": "saved_georeferenced",
+      "modelCoverage": "partial_footprints",
+      "unitCounts": null
+    },
+    {
+      "id": "v3-uc-os5-landscape-v13-2026",
+      "title": "Urban&Civic \u2014 Open Space 5 (OS5) Landscaping Plan (Exhibition Boards V13)",
+      "developer": "Urban&Civic (Proposed)",
+      "development": "Open Space 5 (OS5)",
+      "phase": "April 2026 consultation (Board 5)",
+      "village": "v3-cromwell-place",
+      "villageName": "Cromwell Place (Village 3)",
+      "sourceTier": "4_masterplan",
+      "drawingRef": "UC_WIXHAMS_EXHIBITION-BOARDS_V13 (Board 5)",
+      "revision": "April 2026 consultation",
+      "planningRef": "Pre-application consultation (June 2026 target)",
+      "drawingDate": "2026-04",
+      "format": "PDF crop -> JPG (committed)",
+      "url": "https://www.wixams.town/2026/07/town-centre-open-spaces-applications-overview/",
+      "coverageStatus": "catalogued_not_georeferenced",
+      "geometryConfidence": "masterplan_conceptual",
+      "planningStatus": "proposed",
+      "plotDigitisationStatus": "not_digitised",
+      "overlayAsset": {
+        "localPath": "./site-plans/uc_wixams_os5_landscape_2026_v13.jpg",
+        "imageSize": [
+          1600,
+          983
+        ],
+        "licensing": "third_party_repo_reference"
+      },
+      "alignment": {
+        "method": "Saved reference sheet (illustration without survey GCPs)",
+        "rmseM": null,
+        "warning": "Indicative landscaping proposal (ecological area, garden rooms, central lawn, swale, orchard, SNEAP, birch grove). Not yet approved or built."
+      },
+      "notes": "Extracted from user-supplied UC_WIXHAMS_EXHIBITION-BOARDS_V13.pdf (Board 5 bottom-left).",
+      "planCoverage": "saved_not_georeferenced",
+      "modelCoverage": "none",
+      "unitCounts": null
+    },
+    {
+      "id": "v3-uc-os8-landscape-v13-2026",
+      "title": "Urban&Civic \u2014 Open Space 8 (OS8) Landscaping Plan (Exhibition Boards V13)",
+      "developer": "Urban&Civic (Proposed)",
+      "development": "Open Space 8 (OS8)",
+      "phase": "April 2026 consultation (Board 5)",
+      "village": "v3-cromwell-place",
+      "villageName": "Cromwell Place (Village 3)",
+      "sourceTier": "4_masterplan",
+      "drawingRef": "UC_WIXHAMS_EXHIBITION-BOARDS_V13 (Board 5)",
+      "revision": "April 2026 consultation",
+      "planningRef": "Pre-application consultation (June 2026 target)",
+      "drawingDate": "2026-04",
+      "format": "PDF crop -> JPG (committed)",
+      "url": "https://www.wixams.town/2026/07/town-centre-open-spaces-applications-overview/",
+      "coverageStatus": "catalogued_not_georeferenced",
+      "geometryConfidence": "masterplan_conceptual",
+      "planningStatus": "proposed",
+      "plotDigitisationStatus": "not_digitised",
+      "overlayAsset": {
+        "localPath": "./site-plans/uc_wixams_os8_landscape_2026_v13.jpg",
+        "imageSize": [
+          1600,
+          1253
+        ],
+        "licensing": "third_party_repo_reference"
+      },
+      "alignment": {
+        "method": "Saved reference sheet (illustration without survey GCPs)",
+        "rmseM": null,
+        "warning": "Indicative landscaping proposal (dual kickabout spaces). Not yet approved or built."
+      },
+      "notes": "Extracted from user-supplied UC_WIXHAMS_EXHIBITION-BOARDS_V13.pdf (Board 5 bottom-right).",
+      "planCoverage": "saved_not_georeferenced",
+      "modelCoverage": "none",
+      "unitCounts": null
     },
     {
       "id": "v3-vistry-parcel32-archives-2025",
@@ -5433,6 +9004,667 @@
       }
     },
     {
+      "id": "v4-bellway-parcel4-2024-planning",
+      "title": "Bellway Homes \u2014 Parcel 4 Approved Site Layout (Brook Meadows, 111 Homes)",
+      "developer": "Bellway Homes",
+      "development": "Brook Meadows",
+      "phase": "Parcel 4 (23/01008/MAR \u2014 former school land)",
+      "village": "v4-harrowden-green",
+      "villageName": "Harrowden Green (Village 4)",
+      "sourceTier": "1_approved_planning",
+      "drawingRef": "WIX44-MCB-ZZ-ZZ-DR-A-0230",
+      "revision": "D5-P3 (received 2023-12-19, approved Jan 2024)",
+      "planningRef": "23/01008/MAR (Bedford Borough)",
+      "drawingDate": "2023-12-19",
+      "format": "PDF -> JPG (committed)",
+      "url": "https://edrms.bedford.gov.uk/SearchResults.aspx?appNumber=23%2F01008%2FMAR",
+      "coverageStatus": "georeferenced_overlay",
+      "geometryConfidence": "verified_approved",
+      "planningStatus": "reserved_matters_approved",
+      "plotDigitisationStatus": "complete_footprints",
+      "overlayAsset": {
+        "localPath": "./site-plans/bellway_parcel4_23_01008_approved.jpg",
+        "imageSize": [
+          1447,
+          2048
+        ],
+        "licensing": "official_planning_public_record",
+        "cropUV": [
+          0.03,
+          0.05,
+          0.78,
+          0.9
+        ]
+      },
+      "alignment": {
+        "method": "2D similarity fit at 1:500@A1 CAD scale refined onto Bellway Brook Meadows footprints (2/3 fit, 1/3 held-out check)",
+        "rmseM": 0.62,
+        "independentCheckRmseM": 0.39,
+        "rotationDeg": 0.51,
+        "scale": 0.206515,
+        "gcpCount": 30,
+        "checkCount": 15,
+        "cornersXZ": [
+          [
+            -1076.21,
+            -212.51
+          ],
+          [
+            -777.39,
+            -209.83
+          ],
+          [
+            -781.19,
+            213.09
+          ],
+          [
+            -1080.0,
+            210.41
+          ]
+        ],
+        "checkDetails": [
+          {
+            "label": "V4-BM-BUILT-1503298396",
+            "errM": 0.6,
+            "pred": [
+              -1009.5,
+              -0.3
+            ],
+            "obs": [
+              -1010.0,
+              -0.2
+            ]
+          },
+          {
+            "label": "V4-BM-BUILT-1503298410",
+            "errM": 0.15,
+            "pred": [
+              -1007.9,
+              -17.1
+            ],
+            "obs": [
+              -1007.7,
+              -17.1
+            ]
+          },
+          {
+            "label": "V4-BM-BUILT-1503298408",
+            "errM": 0.22,
+            "pred": [
+              -1004.1,
+              -32.3
+            ],
+            "obs": [
+              -1004.3,
+              -32.4
+            ]
+          },
+          {
+            "label": "V4-BM-BUILT-1503298398",
+            "errM": 0.21,
+            "pred": [
+              -999.4,
+              -51.4
+            ],
+            "obs": [
+              -999.6,
+              -51.5
+            ]
+          },
+          {
+            "label": "V4-BM-BUILT-1503298402",
+            "errM": 0.46,
+            "pred": [
+              -991.4,
+              -82.4
+            ],
+            "obs": [
+              -991.9,
+              -82.3
+            ]
+          },
+          {
+            "label": "V4-BM-BUILT-1503298406",
+            "errM": 0.24,
+            "pred": [
+              -978.8,
+              -110.8
+            ],
+            "obs": [
+              -978.6,
+              -110.8
+            ]
+          },
+          {
+            "label": "V4-BM-BLDG-16",
+            "errM": 0.53,
+            "pred": [
+              -964.9,
+              9.5
+            ],
+            "obs": [
+              -964.4,
+              9.4
+            ]
+          },
+          {
+            "label": "V4-BM-BUILT-1504152554",
+            "errM": 0.6,
+            "pred": [
+              -955.5,
+              103.4
+            ],
+            "obs": [
+              -956.0,
+              103.8
+            ]
+          },
+          {
+            "label": "V4-BM-BUILT-1503298388",
+            "errM": 0.05,
+            "pred": [
+              -947.8,
+              -138.9
+            ],
+            "obs": [
+              -947.8,
+              -138.9
+            ]
+          },
+          {
+            "label": "V4-BM-BLDG-19",
+            "errM": 0.19,
+            "pred": [
+              -941.2,
+              24.6
+            ],
+            "obs": [
+              -941.2,
+              24.4
+            ]
+          },
+          {
+            "label": "V4-BM-BUILT-1503298394",
+            "errM": 0.21,
+            "pred": [
+              -927.8,
+              -134.0
+            ],
+            "obs": [
+              -927.7,
+              -133.8
+            ]
+          },
+          {
+            "label": "V4-BM-BLDG-30",
+            "errM": 0.31,
+            "pred": [
+              -915.3,
+              79.4
+            ],
+            "obs": [
+              -915.1,
+              79.1
+            ]
+          },
+          {
+            "label": "V4-BM-BUILT-1503460152",
+            "errM": 0.34,
+            "pred": [
+              -909.0,
+              49.8
+            ],
+            "obs": [
+              -908.7,
+              49.7
+            ]
+          },
+          {
+            "label": "V4-BM-BLDG-32",
+            "errM": 0.67,
+            "pred": [
+              -895.4,
+              88.2
+            ],
+            "obs": [
+              -896.0,
+              88.0
+            ]
+          },
+          {
+            "label": "V4-BM-BUILT-1503460144",
+            "errM": 0.45,
+            "pred": [
+              -881.4,
+              65.6
+            ],
+            "obs": [
+              -881.8,
+              65.7
+            ]
+          }
+        ],
+        "checkMedianM": 0.31,
+        "warning": "Official Tier-1 approved layout (111 dwellings). 11 previously uncoloured/affordable buildings (~21 est. units) extracted cleanly with zero overlap.",
+        "uncertaintyNote": null
+      },
+      "notes": "Reconciles Bellway Brook Meadows sales plan (90 bldgs / ~96 units) up to the full 111 approved dwellings (incl. affordable blocks).",
+      "planCoverage": "saved_georeferenced",
+      "modelCoverage": "complete_footprints",
+      "unitCounts": {
+        "plannedUnits": 111,
+        "digitisedUnits": 21,
+        "digitisedBuildings": 11,
+        "supersededOsmBuildings": 0
+      }
+    },
+    {
+      "id": "v4-bellway-parcel45-2019-planning",
+      "title": "Bellway Homes \u2014 Parcel 4.5 Approved Site Layout (Brook View, 137 Homes)",
+      "developer": "Bellway Homes",
+      "development": "Brook View",
+      "phase": "Parcel 4.5 (19/00546/MAR)",
+      "village": "v4-harrowden-green",
+      "villageName": "Harrowden Green (Village 4)",
+      "sourceTier": "1_approved_planning",
+      "drawingRef": "WIX45-MCB-ZZ-ZZ-DR-A-0230",
+      "revision": "D5-P4 (received 2019-09-11)",
+      "planningRef": "19/00546/MAR (Bedford Borough)",
+      "drawingDate": "2019-09-11",
+      "format": "PDF -> JPG (committed)",
+      "url": "https://edrms.bedford.gov.uk/SearchResults.aspx?appNumber=19%2F00546%2FMAR",
+      "coverageStatus": "georeferenced_overlay",
+      "geometryConfidence": "verified_approved",
+      "planningStatus": "reserved_matters_approved",
+      "plotDigitisationStatus": "osm_corroborated_partial",
+      "overlayAsset": {
+        "localPath": "./site-plans/bellway_parcel45_19_00546_approved.jpg",
+        "imageSize": [
+          2048,
+          1447
+        ],
+        "licensing": "official_planning_public_record",
+        "cropUV": [
+          0.02,
+          0.08,
+          0.85,
+          0.72
+        ]
+      },
+      "alignment": {
+        "method": "2D similarity fit at 1:500@A1 CAD scale refined onto built OSM Village 4 Parcel 4.5 (Brook View) buildings (2/3 fit, 1/3 held-out check)",
+        "rmseM": 0.82,
+        "independentCheckRmseM": 0.98,
+        "rotationDeg": 79.61,
+        "scale": 0.204392,
+        "gcpCount": 55,
+        "checkCount": 28,
+        "cornersXZ": [
+          [
+            -733.14,
+            -309.81
+          ],
+          [
+            -657.62,
+            101.91
+          ],
+          [
+            -948.52,
+            155.28
+          ],
+          [
+            -1024.04,
+            -256.45
+          ]
+        ],
+        "checkDetails": [
+          {
+            "label": "OSM_1504152599",
+            "errM": 1.0,
+            "pred": [
+              -804.5,
+              -256.8
+            ],
+            "obs": [
+              -804.5,
+              -255.8
+            ]
+          },
+          {
+            "label": "OSM_1504152582",
+            "errM": 0.66,
+            "pred": [
+              -821.3,
+              -223.8
+            ],
+            "obs": [
+              -821.9,
+              -223.6
+            ]
+          },
+          {
+            "label": "OSM_1504152592",
+            "errM": 0.33,
+            "pred": [
+              -791.3,
+              -215.7
+            ],
+            "obs": [
+              -791.3,
+              -216.0
+            ]
+          },
+          {
+            "label": "OSM_1504152587",
+            "errM": 0.12,
+            "pred": [
+              -805.6,
+              -203.0
+            ],
+            "obs": [
+              -805.5,
+              -203.0
+            ]
+          },
+          {
+            "label": "OSM_1504152578",
+            "errM": 0.95,
+            "pred": [
+              -842.1,
+              -189.3
+            ],
+            "obs": [
+              -841.1,
+              -189.1
+            ]
+          },
+          {
+            "label": "OSM_1503070346",
+            "errM": 0.54,
+            "pred": [
+              -752.6,
+              -193.3
+            ],
+            "obs": [
+              -752.1,
+              -193.5
+            ]
+          },
+          {
+            "label": "OSM_1504574717",
+            "errM": 1.67,
+            "pred": [
+              -771.9,
+              -188.1
+            ],
+            "obs": [
+              -770.4,
+              -188.9
+            ]
+          },
+          {
+            "label": "OSM_1503298415",
+            "errM": 1.25,
+            "pred": [
+              -816.1,
+              -170.7
+            ],
+            "obs": [
+              -815.2,
+              -169.9
+            ]
+          },
+          {
+            "label": "OSM_1504574715",
+            "errM": 0.91,
+            "pred": [
+              -751.9,
+              -163.3
+            ],
+            "obs": [
+              -752.8,
+              -163.1
+            ]
+          },
+          {
+            "label": "OSM_1503070366",
+            "errM": 0.15,
+            "pred": [
+              -784.0,
+              -152.5
+            ],
+            "obs": [
+              -784.1,
+              -152.6
+            ]
+          },
+          {
+            "label": "OSM_1503070370",
+            "errM": 1.21,
+            "pred": [
+              -822.2,
+              -129.6
+            ],
+            "obs": [
+              -822.0,
+              -130.8
+            ]
+          },
+          {
+            "label": "OSM_1504152614",
+            "errM": 1.08,
+            "pred": [
+              -826.3,
+              -117.5
+            ],
+            "obs": [
+              -826.5,
+              -118.6
+            ]
+          },
+          {
+            "label": "OSM_1503070347",
+            "errM": 0.19,
+            "pred": [
+              -775.6,
+              -119.3
+            ],
+            "obs": [
+              -775.7,
+              -119.1
+            ]
+          },
+          {
+            "label": "OSM_1503298417",
+            "errM": 0.97,
+            "pred": [
+              -801.5,
+              -108.2
+            ],
+            "obs": [
+              -800.7,
+              -108.7
+            ]
+          },
+          {
+            "label": "OSM_1503070382",
+            "errM": 0.76,
+            "pred": [
+              -784.0,
+              -99.9
+            ],
+            "obs": [
+              -784.7,
+              -100.3
+            ]
+          },
+          {
+            "label": "OSM_1503070375",
+            "errM": 0.78,
+            "pred": [
+              -837.1,
+              -87.5
+            ],
+            "obs": [
+              -837.0,
+              -88.3
+            ]
+          },
+          {
+            "label": "OSM_1503298419",
+            "errM": 0.28,
+            "pred": [
+              -808.9,
+              -88.0
+            ],
+            "obs": [
+              -808.9,
+              -87.7
+            ]
+          },
+          {
+            "label": "OSM_1503070341",
+            "errM": 0.34,
+            "pred": [
+              -790.1,
+              -84.7
+            ],
+            "obs": [
+              -789.8,
+              -84.5
+            ]
+          },
+          {
+            "label": "OSM_1503070383",
+            "errM": 0.91,
+            "pred": [
+              -808.3,
+              -65.4
+            ],
+            "obs": [
+              -807.4,
+              -65.4
+            ]
+          },
+          {
+            "label": "OSM_1504574725",
+            "errM": 1.98,
+            "pred": [
+              -838.2,
+              -56.5
+            ],
+            "obs": [
+              -836.4,
+              -55.6
+            ]
+          },
+          {
+            "label": "OSM_1504574709",
+            "errM": 0.24,
+            "pred": [
+              -789.9,
+              -53.1
+            ],
+            "obs": [
+              -789.9,
+              -52.9
+            ]
+          },
+          {
+            "label": "OSM_1504574719",
+            "errM": 0.84,
+            "pred": [
+              -827.9,
+              -32.4
+            ],
+            "obs": [
+              -828.7,
+              -32.5
+            ]
+          },
+          {
+            "label": "OSM_1504574722",
+            "errM": 1.06,
+            "pred": [
+              -812.0,
+              -30.8
+            ],
+            "obs": [
+              -812.4,
+              -31.8
+            ]
+          },
+          {
+            "label": "OSM_1504574733",
+            "errM": 1.4,
+            "pred": [
+              -829.2,
+              -4.7
+            ],
+            "obs": [
+              -829.4,
+              -3.3
+            ]
+          },
+          {
+            "label": "OSM_1504574726",
+            "errM": 0.92,
+            "pred": [
+              -837.2,
+              23.5
+            ],
+            "obs": [
+              -838.2,
+              23.7
+            ]
+          },
+          {
+            "label": "OSM_1503070393",
+            "errM": 1.2,
+            "pred": [
+              -831.0,
+              31.2
+            ],
+            "obs": [
+              -832.0,
+              32.0
+            ]
+          },
+          {
+            "label": "OSM_1503070385",
+            "errM": 0.87,
+            "pred": [
+              -811.4,
+              31.8
+            ],
+            "obs": [
+              -812.1,
+              31.3
+            ]
+          },
+          {
+            "label": "OSM_1504574705",
+            "errM": 1.51,
+            "pred": [
+              -820.5,
+              63.2
+            ],
+            "obs": [
+              -821.8,
+              62.4
+            ]
+          }
+        ],
+        "checkMedianM": 0.91,
+        "warning": "Completed historic parcel \u2014 146 built OSM buildings inside plan crop (zero duplication with Brook Meadows).",
+        "uncertaintyNote": null
+      },
+      "notes": "Official Bedford Borough Council approved site layout (19/00546/MAR V02B) for 137 dwellings at Brook View (Parcel 4.5).",
+      "planCoverage": "saved_georeferenced",
+      "modelCoverage": "partial_footprints",
+      "unitCounts": null
+    },
+    {
       "id": "v4-bellway-brook-meadows-2026",
       "title": "Bellway Homes Brook Meadows Official Site Plan",
       "developer": "Bellway Homes",
@@ -5443,7 +9675,7 @@
       "sourceTier": "2_developer_site_plan",
       "drawingRef": "Brook_Meadows_Site_Plan_2026-05-01",
       "revision": "2026-05-01",
-      "planningRef": "Pending portal check",
+      "planningRef": "23/01008/MAR (Bedford Borough)",
       "drawingDate": "2026-05-01",
       "format": "WEBP",
       "url": "https://cms.bellway.co.uk/media/resized-images/division/northern-home-counties/brook-meadows/siteplans/_huge/3213670/Brook_Meadows_Site_Plan_2026-05-01-144111_pfcj.webp",
@@ -5541,7 +9773,7 @@
       },
       "notes": "Roads Kendal Drive, Beeston Way, and Middleham Road included from similarity fit without manual offset.",
       "planCoverage": "saved_georeferenced",
-      "modelCoverage": "partial_footprints",
+      "modelCoverage": "complete_footprints",
       "unitCounts": {
         "plannedUnits": 111,
         "digitisedUnits": 96,
@@ -5560,7 +9792,7 @@
       "sourceTier": "3_brochure_elevation",
       "drawingRef": "FC-LQ-Brook-View",
       "revision": "2020-11",
-      "planningRef": null,
+      "planningRef": "19/00546/MAR (Bedford Borough)",
       "drawingDate": "2020-11",
       "format": "PDF",
       "url": "https://lqhomes.com/brookview/wp-content/uploads/sites/226/2020/11/FC-LQ-Brook-View-brochure-Low-Res.pdf",
@@ -5583,7 +9815,7 @@
       "title": "Remaining Village 4 (Harrowden Green) Developer Site Plans",
       "developer": "TBD (multiple parcels)",
       "development": "Harrowden Green",
-      "phase": "Remaining parcels",
+      "phase": "Southern parcels (outside 23/01008/MAR & 19/00546/MAR)",
       "village": "v4-harrowden-green",
       "villageName": "Harrowden Green (Village 4)",
       "sourceTier": "2_developer_site_plan",
@@ -5600,10 +9832,39 @@
       "alignment": {
         "method": "Not available",
         "rmseM": null,
-        "warning": "No detailed developer site plans collected yet for remaining Harrowden Green parcels outside Brook Meadows / Brook View."
+        "warning": "Parcels 4 (23/01008/MAR Brook Meadows) and 4.5 (19/00546/MAR Brook View) are now acquired & georeferenced; remaining southern Harrowden Green built parcels render from OpenStreetMap only."
       },
-      "notes": "Priority 1 inventory gap.",
+      "notes": "Updated after acquiring Tier-1 approved layouts for Parcels 4 and 4.5.",
       "planCoverage": "missing_plan",
+      "modelCoverage": "none",
+      "unitCounts": null
+    },
+    {
+      "id": "v1-miller-pilgrims-gate-brochure",
+      "title": "Miller Homes \u2014 Pilgrims Gate Archived Brochure (Plots 1\u2013113)",
+      "developer": "Miller Homes",
+      "development": "Pilgrims Gate",
+      "phase": "Village 1 Lakeview (historic phase, 15 house types)",
+      "village": "v1-lakeview",
+      "villageName": "Lakeview (Village 1)",
+      "sourceTier": "3_brochure_elevation",
+      "drawingRef": "plg_brochure.pdf (Miller Homes archive)",
+      "revision": "Archived brochure",
+      "planningRef": "Bedford Borough historic archive (exact MAR ref pending)",
+      "drawingDate": null,
+      "format": "PDF (external archive; inspected locally)",
+      "url": "https://www.millerhomes.co.uk/-/media/developments/south-east/archive/pilgrims-gate/plg_brochure.pdf",
+      "coverageStatus": "catalogued_not_georeferenced",
+      "geometryConfidence": "inferred_schematic",
+      "planningStatus": "reserved_matters_approved",
+      "plotDigitisationStatus": "not_digitised",
+      "alignment": {
+        "method": "Not georeferenced (brochure site plan explicitly marked 'not to scale')",
+        "rmseM": null,
+        "warning": "Archived brochure lists plots 1\u2013113 across 15 house types (Burroughs, Marston, Bunyan, Kipling, Tolkien, Byron, Blyton, Auden, Dickens, Fleming, Swift, Golding, Chamberlain, Palmerston, Kingsley) but explicitly states its site plan is not to scale."
+      },
+      "notes": "Inspected locally (30 pp). Built homes in Lakeview render from OpenStreetMap (1,407 buildings).",
+      "planCoverage": "catalogued_url_only",
       "modelCoverage": "none",
       "unitCounts": null
     },
@@ -5765,6 +10026,218 @@
       "notes": "Detailed architectural station drawings not yet integrated.",
       "planCoverage": "catalogued_url_only",
       "modelCoverage": "parcel_outline_only",
+      "unitCounts": null
+    },
+    {
+      "id": "tc-uc-exhibition-v13-2026",
+      "title": "Urban&Civic \u2014 Wixams Town Centre Plan (Exhibition Boards V13, April 2026)",
+      "developer": "Urban&Civic (Proposed)",
+      "development": "Town Centre",
+      "phase": "April 2026 consultation (Board 3)",
+      "village": "town-centre",
+      "villageName": "Town Centre (Proposed)",
+      "sourceTier": "4_masterplan",
+      "drawingRef": "UC_WIXHAMS_EXHIBITION-BOARDS_V13 (Board 3)",
+      "revision": "April 2026 consultation",
+      "planningRef": "Pre-application consultation leading to 26/00991/REM / CB/26/01666/RM",
+      "drawingDate": "2026-04",
+      "format": "PDF crop -> JPG (committed)",
+      "url": "https://www.wixams.town/2026/07/town-centre-open-spaces-applications-overview/",
+      "coverageStatus": "georeferenced_overlay",
+      "geometryConfidence": "masterplan_conceptual",
+      "planningStatus": "proposed",
+      "plotDigitisationStatus": "conceptual_blocks_only",
+      "overlayAsset": {
+        "localPath": "./site-plans/uc_wixams_town_centre_2026_v13.jpg",
+        "imageSize": [
+          2048,
+          1167
+        ],
+        "licensing": "third_party_repo_reference",
+        "cropUV": [
+          0.02,
+          0.05,
+          0.98,
+          0.96
+        ]
+      },
+      "alignment": {
+        "method": "2D similarity fit matching Board 3 brown Willow Grove Primary School U-shape vertices onto exact OSM 1435124048 corners (6 fit + 3 held-out corner checks)",
+        "rmseM": 0.64,
+        "independentCheckRmseM": 1.81,
+        "rotationDeg": 22.9,
+        "scale": 0.194353,
+        "gcpCount": 6,
+        "checkCount": 3,
+        "cornersXZ": [
+          [
+            -464.84,
+            -234.97
+          ],
+          [
+            -98.17,
+            -80.1
+          ],
+          [
+            -186.42,
+            128.84
+          ],
+          [
+            -553.09,
+            -26.03
+          ]
+        ],
+        "checkDetails": [
+          {
+            "label": "South_Bump_W",
+            "errM": 2.98,
+            "pred": [
+              -407.5,
+              -105.5
+            ],
+            "obs": [
+              -410.0,
+              -107.1
+            ]
+          },
+          {
+            "label": "East_SE",
+            "errM": 0.48,
+            "pred": [
+              -340.4,
+              -97.0
+            ],
+            "obs": [
+              -340.0,
+              -97.2
+            ]
+          },
+          {
+            "label": "South_Bump_SE",
+            "errM": 0.85,
+            "pred": [
+              -364.2,
+              -87.2
+            ],
+            "obs": [
+              -364.0,
+              -88.0
+            ]
+          }
+        ],
+        "checkMedianM": 0.85,
+        "warning": "PROPOSED \u2014 NOT BUILT. Exhibition plan shows Health Centre (~35 spaces), Nursery (~18 spaces), up to 10 Retail Units & Public Square, Community Centre (~37 spaces), Safeguarded Land, and Foodstore (~155 spaces, Dec 2029 target). Offset 17\u201347 m vs earlier rough 26/00991/REM conceptual blocks (see conflict).",
+        "uncertaintyNote": null
+      },
+      "notes": "Extracted from user-supplied UC_WIXHAMS_EXHIBITION-BOARDS_V13.pdf (Board 3). Locked cleanly to Willow Grove Primary School (fit 0.64 m, check 1.81 m).",
+      "planCoverage": "saved_georeferenced",
+      "modelCoverage": "conceptual_massing",
+      "unitCounts": null
+    },
+    {
+      "id": "town-uc-exhibition-v13-2026",
+      "title": "Urban&Civic \u2014 Wixams New Settlement Illustrative Masterplan (Exhibition Boards V13, April 2026)",
+      "developer": "Urban&Civic / Stantec",
+      "development": "Town-Wide Masterplan",
+      "phase": "April 2026 exhibition boards (Board 5)",
+      "village": "town-wide",
+      "villageName": "Town-Wide",
+      "sourceTier": "4_masterplan",
+      "drawingRef": "UC_WIXHAMS_EXHIBITION-BOARDS_V13 (Board 5)",
+      "revision": "April 2026 consultation",
+      "planningRef": "Illustrative (non-binding)",
+      "drawingDate": "2026-04",
+      "format": "PDF crop -> JPG (committed)",
+      "url": "https://www.wixams.town/2026/07/town-centre-open-spaces-applications-overview/",
+      "coverageStatus": "georeferenced_overlay",
+      "geometryConfidence": "masterplan_conceptual",
+      "planningStatus": "outline_approved",
+      "plotDigitisationStatus": "conceptual_roads_only",
+      "overlayAsset": {
+        "localPath": "./site-plans/uc_wixams_masterplan_2026_v13.jpg",
+        "imageSize": [
+          2048,
+          1441
+        ],
+        "licensing": "third_party_repo_reference",
+        "cropUV": [
+          0.01,
+          0.01,
+          0.99,
+          0.99
+        ]
+      },
+      "alignment": {
+        "method": "2D similarity fit to 7 distributed OSM roundabout centroids (A6 N/Mid, Bedford N, Emp/Bedford, Southern Cross, V4 Meadow, SW) + 3 held-out checks",
+        "rmseM": 8.45,
+        "independentCheckRmseM": 14.08,
+        "rotationDeg": 0.31,
+        "scale": 1.624564,
+        "gcpCount": 7,
+        "checkCount": 3,
+        "cornersXZ": [
+          [
+            -1696.91,
+            -1385.06
+          ],
+          [
+            1630.15,
+            -1367.02
+          ],
+          [
+            1617.45,
+            973.94
+          ],
+          [
+            -1709.61,
+            955.9
+          ]
+        ],
+        "checkDetails": [
+          {
+            "label": "Amazon_West_Rbt",
+            "errM": 2.98,
+            "pred": [
+              -411.3,
+              -890.7
+            ],
+            "obs": [
+              -408.5,
+              -891.8
+            ]
+          },
+          {
+            "label": "School_S_Rbt",
+            "errM": 14.23,
+            "pred": [
+              115.6,
+              -96.7
+            ],
+            "obs": [
+              124.5,
+              -85.5
+            ]
+          },
+          {
+            "label": "WG_Primary_School",
+            "errM": 19.59,
+            "pred": [
+              -363.4,
+              -131.8
+            ],
+            "obs": [
+              -380.1,
+              -121.5
+            ]
+          }
+        ],
+        "checkMedianM": 14.23,
+        "warning": "Illustrative April 2026 masterplan showing OS1\u2013OS8, Town Centre, Wixams Station, Primary School, and parcel status colours (incl. V3.3 'Housing parcel not yet allocated'). Aerial composite RMSE 14.08 m check.",
+        "uncertaintyNote": "Independent check RMSE 14.08 m \u2014 positions approximate, not survey accurate."
+      },
+      "notes": "Extracted from user-supplied UC_WIXHAMS_EXHIBITION-BOARDS_V13.pdf (Board 5). Updates the 2025 Illustrative Masterplan with explicit OS1\u2013OS8 open space labels.",
+      "planCoverage": "saved_georeferenced",
+      "modelCoverage": "roads_and_parcel_only",
       "unitCounts": null
     },
     {

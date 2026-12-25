@@ -4,13 +4,13 @@
 
 | Metric | Value |
 | --- | ---: |
-| Total building/plot records | 1512 (341 Barratt + 1171 dev plans) |
+| Total building/plot records | 1523 (341 Barratt + 1182 dev plans) |
 | Total road polylines | 1285 |
 | Carriageway collisions (>0.10 m, vertices + edges) | 127 (dev/plan: 89, osm: 38) |
 | Kerb-only overlaps (outside asphalt) | 40 |
 | Genuine building-vs-building overlaps | 88 |
 | Shared-wall terrace contacts (<0.5 m² & <5%) | 29 |
-| Zero-nudge max raw→output displacement | 0.0000 m (0/1165 >2 cm) |
+| Zero-nudge max raw→output displacement | 0.0000 m (0/1176 >2 cm) |
 | Cross-plan duplicates dropped (>35% area) | 1 |
 | OSM roads corridor-clipped | 133 |
 | Road graph components / disconnected plan roads | 18 / 2 |
@@ -53,15 +53,25 @@
 | `v2-dwh-willow-grove` | 0.34 | 0.66 | 0.95 | 4 | `detailed_ok` |
 | `v2-dwh-barratt-willow-grove-2024` | 7.5 | 11.45 | 11.45 | 1 | `approximate` |
 | `v2-dwh-willow-grove-r1a` | 0.2 | 0.29 | 0.47 | 4 | `detailed_ok` |
+| `v2-barratt-r5r6-2020-planning` | 0.46 | 0.41 | 1.31 | 70 | `detailed_ok` |
+| `v2-bdw-r2-2018-planning` | 0.91 | 0.74 | 1.71 | 52 | `detailed_ok` |
+| `v2-bdw-r3r4-2017-planning` | 0.92 | 1.19 | 2.2 | 30 | `detailed_ok` |
+| `v2-bdw-r10-2018-planning` | 0.66 | 0.72 | 1.53 | 49 | `detailed_ok` |
 | `v3-tilia-hopkins-greenway-view-2025` | 2.94 | 2.16 | 3.49 | 3 | `approximate_moderate` |
 | `v3-tilia-greenway-view-key` | 0.83 | 0.8 | 2.91 | 16 | `detailed_ok` |
 | `v3-hopkins-greenway-view-key` | 0.93 | 0.97 | 2.9 | 20 | `detailed_ok` |
+| `v3-abbey-parcel34-2022-planning` | 0.95 | 0.78 | 1.63 | 45 | `detailed_ok` |
 | `v3-abbey-royal-gardens-svg` | 1.78 | 2.36 | 3.28 | 3 | `approximate_moderate` |
 | `v3-taylor-wimpey-ph1` | 0.67 | 2.13 | 2.62 | 3 | `approximate_moderate` |
 | `v3-taylor-wimpey-ph2` | 0.32 | 0.6 | 0.81 | 2 | `approximate_moderate` |
+| `v3-taylor-wimpey-parcel35-2022-planning` | 0.6 | 0.76 | 1.06 | 9 | `detailed_ok` |
 | `v3-vistry-parcel32-archives-2025` | 4.17 | 5.76 | 5.89 | 2 | `approximate` |
+| `v4-bellway-parcel4-2024-planning` | 0.62 | 0.39 | 0.67 | 15 | `detailed_ok` |
+| `v4-bellway-parcel45-2019-planning` | 0.82 | 0.98 | 1.98 | 28 | `detailed_ok` |
 | `v4-bellway-brook-meadows-2026` | 0.84 | 1.17 | 1.57 | 3 | `detailed_ok` |
 | `tc-urban-civic-26-00991-rem` | 1.25 | None | None | 0 | `approximate` |
+| `tc-uc-exhibition-v13-2026` | 0.64 | 1.81 | 2.98 | 3 | `detailed_ok` |
+| `town-uc-exhibition-v13-2026` | 8.45 | 14.08 | 19.59 | 3 | `approximate` |
 | `town-wixams-masterplan-2025` | 14.75 | None | None | 0 | `approximate` |
 
 ## Disconnected Plan Roads

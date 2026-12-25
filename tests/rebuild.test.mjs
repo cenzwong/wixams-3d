@@ -176,3 +176,63 @@ test('Willow Grove brochure site plans (pages 20, 21, 22) are committed, georefe
     assert.ok(existsSync(join(root, 'public', rel)), `missing committed asset: public/${rel}`);
   }
 });
+
+test('Urban&Civic V13 exhibition boards, 8 EDRMS Tier-1 approved layouts (P1–P8), and V3.3 verification are integrated', () => {
+  const inv = readJson('public/data/site-plan-inventory.json');
+  const dp = readJson('public/data/developer-plans.json');
+
+  // V13 Masterplan & Town Centre georeferenced; OS5 & OS8 saved reference sheets
+  for (const id of ['town-uc-exhibition-v13-2026', 'tc-uc-exhibition-v13-2026']) {
+    const p = inv.plans.find((x) => x.id === id);
+    assert.ok(p, `missing V13 plan ${id}`);
+    assert.equal(p.coverageStatus, 'georeferenced_overlay');
+    assert.ok(Array.isArray(p.overlayAsset?.cropUV) && p.overlayAsset.cropUV.length === 4);
+    assert.ok(existsSync(join(root, 'public', p.overlayAsset.localPath.replace(/^\.\//, ''))));
+  }
+  const tcV13 = inv.plans.find((x) => x.id === 'tc-uc-exhibition-v13-2026');
+  assert.ok(tcV13.alignment.independentCheckRmseM <= 2.5, `V13 TC check RMSE too high: ${tcV13.alignment.independentCheckRmseM}`);
+
+  for (const id of ['v3-uc-os5-landscape-v13-2026', 'v3-uc-os8-landscape-v13-2026']) {
+    const p = inv.plans.find((x) => x.id === id);
+    assert.ok(p, `missing V13 landscape ref ${id}`);
+    assert.equal(p.planCoverage, 'saved_not_georeferenced');
+    assert.ok(existsSync(join(root, 'public', p.overlayAsset.localPath.replace(/^\.\//, ''))));
+  }
+
+  // All 8 EDRMS Tier-1 approved layouts (P1–P8)
+  const edrmsIds = [
+    'v3-abbey-parcel34-2022-planning',
+    'v3-taylor-wimpey-parcel35-2022-planning',
+    'v4-bellway-parcel4-2024-planning',
+    'v4-bellway-parcel45-2019-planning',
+    'v2-barratt-r5r6-2020-planning',
+    'v2-bdw-r2-2018-planning',
+    'v2-bdw-r3r4-2017-planning',
+    'v2-bdw-r10-2018-planning',
+  ];
+  for (const id of edrmsIds) {
+    const p = inv.plans.find((x) => x.id === id);
+    assert.ok(p, `missing EDRMS plan ${id}`);
+    assert.equal(p.sourceTier, '1_approved_planning', `${id} must be Tier 1`);
+    assert.equal(p.geometryConfidence, 'verified_approved', `${id} must be verified_approved`);
+    assert.equal(p.coverageStatus, 'georeferenced_overlay', `${id} must be georeferenced_overlay`);
+    assert.ok(Array.isArray(p.overlayAsset?.cropUV) && p.overlayAsset.cropUV.length === 4, `${id} missing cropUV`);
+    assert.ok(
+      typeof p.alignment?.independentCheckRmseM === 'number' && p.alignment.independentCheckRmseM <= 2.0,
+      `${id} check RMSE too high: ${p.alignment?.independentCheckRmseM}`
+    );
+    assert.ok(existsSync(join(root, 'public', p.overlayAsset.localPath.replace(/^\.\//, ''))));
+  }
+
+  // Miller Pilgrims Gate brochure catalogued honestly
+  const miller = inv.plans.find((x) => x.id === 'v1-miller-pilgrims-gate-brochure');
+  assert.ok(miller && miller.coverageStatus === 'catalogued_not_georeferenced');
+
+  // V3.3 verified unallocated housing (NOT U-shaped 4FE school 23/00201/MAR) with zero plots inside
+  const v33 = dp.parcels.find((x) => x.id === 'parcel-unallocated-v33');
+  assert.ok(v33);
+  assert.equal(v33.isProposed, true);
+  assert.equal(v33.geometryConfidence, 'masterplan_conceptual');
+  assert.match(v33.note, /23\/00201\/MAR/);
+  assert.match(v33.note, /V13/);
+});

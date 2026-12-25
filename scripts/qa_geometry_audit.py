@@ -121,7 +121,7 @@ def check_building_vs_roads(plots: list[dict], roads: list[dict]) -> tuple[list[
 def check_zero_nudge(dp_plots: list[dict]) -> dict:
     """Verify every digitised building passes through with 0.00 m displacement."""
     dp_by_id = {p["id"]: p for p in dp_plots}
-    files = ["dwh_digitised.json", "gw_digitised.json", "other_developers_digitised.json"]
+    files = ["dwh_digitised.json", "gw_digitised.json", "other_developers_digitised.json", "council_approved_digitised.json"]
     checked = 0
     missing = []
     displaced = []

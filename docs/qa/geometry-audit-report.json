@@ -1,8 +1,8 @@
 {
   "summary": {
-    "totalPlots": 1512,
+    "totalPlots": 1523,
     "willowGrovePlots": 341,
-    "developerPlanPlots": 1171,
+    "developerPlanPlots": 1182,
     "totalRoads": 1285,
     "carriagewayHits": 127,
     "carriagewayHitsBySource": {
@@ -12,7 +12,7 @@
     "kerbOnlyHits": 40,
     "genuineBuildingOverlaps": 88,
     "sharedWallContacts": 29,
-    "zeroNudgeChecked": 1165,
+    "zeroNudgeChecked": 1176,
     "zeroNudgeDisplaced": 0,
     "zeroNudgeMaxDeltaM": 0.0,
     "droppedCrossPlanDuplicates": 1,
@@ -2171,7 +2171,7 @@
     }
   ],
   "zeroNudge": {
-    "checkedCount": 1165,
+    "checkedCount": 1176,
     "missingIds": [
       {
         "id": "V3-TW1-BLDG-2",
@@ -2639,6 +2639,42 @@
       "grade": "detailed_ok"
     },
     {
+      "id": "v2-barratt-r5r6-2020-planning",
+      "title": "Barratt Homes \u2014 Willow Grove Parcels R5, R6 & Former School Land Approved Layout (268 Homes)",
+      "fitRmseM": 0.46,
+      "checkRmseM": 0.41,
+      "maxCheckM": 1.31,
+      "checkCount": 70,
+      "grade": "detailed_ok"
+    },
+    {
+      "id": "v2-bdw-r2-2018-planning",
+      "title": "BDW Trading \u2014 Willow Grove Parcel R2 Approved Site Layout (239/240 Homes)",
+      "fitRmseM": 0.91,
+      "checkRmseM": 0.74,
+      "maxCheckM": 1.71,
+      "checkCount": 52,
+      "grade": "detailed_ok"
+    },
+    {
+      "id": "v2-bdw-r3r4-2017-planning",
+      "title": "BDW Trading \u2014 Willow Grove Parcels R3 & R4 Approved Site Layout (81 Homes)",
+      "fitRmseM": 0.92,
+      "checkRmseM": 1.19,
+      "maxCheckM": 2.2,
+      "checkCount": 30,
+      "grade": "detailed_ok"
+    },
+    {
+      "id": "v2-bdw-r10-2018-planning",
+      "title": "BDW Trading \u2014 Willow Grove Parcel R10 Approved Site Layout (92 Homes)",
+      "fitRmseM": 0.66,
+      "checkRmseM": 0.72,
+      "maxCheckM": 1.53,
+      "checkCount": 49,
+      "grade": "detailed_ok"
+    },
+    {
       "id": "v3-tilia-hopkins-greenway-view-2025",
       "title": "Tilia & Hopkins Homes \u2014 Greenway View (Joint Site Plan, 168 Homes)",
       "fitRmseM": 2.94,
@@ -2663,6 +2699,15 @@
       "checkRmseM": 0.97,
       "maxCheckM": 2.9,
       "checkCount": 20,
+      "grade": "detailed_ok"
+    },
+    {
+      "id": "v3-abbey-parcel34-2022-planning",
+      "title": "Abbey Developments \u2014 Parcel 3.4 Approved Site Layout (Royal Gardens, 232 Homes)",
+      "fitRmseM": 0.95,
+      "checkRmseM": 0.78,
+      "maxCheckM": 1.63,
+      "checkCount": 45,
       "grade": "detailed_ok"
     },
     {
@@ -2693,6 +2738,15 @@
       "grade": "approximate_moderate"
     },
     {
+      "id": "v3-taylor-wimpey-parcel35-2022-planning",
+      "title": "Taylor Wimpey \u2014 Parcel 3.5 Approved Site Layout (Cromwell Place, 180 Homes)",
+      "fitRmseM": 0.6,
+      "checkRmseM": 0.76,
+      "maxCheckM": 1.06,
+      "checkCount": 9,
+      "grade": "detailed_ok"
+    },
+    {
       "id": "v3-vistry-parcel32-archives-2025",
       "title": "Parcel 3.2 North Official Plot & Postal Schedule (Vistry / Amplius)",
       "fitRmseM": 4.17,
@@ -2700,6 +2754,24 @@
       "maxCheckM": 5.89,
       "checkCount": 2,
       "grade": "approximate"
+    },
+    {
+      "id": "v4-bellway-parcel4-2024-planning",
+      "title": "Bellway Homes \u2014 Parcel 4 Approved Site Layout (Brook Meadows, 111 Homes)",
+      "fitRmseM": 0.62,
+      "checkRmseM": 0.39,
+      "maxCheckM": 0.67,
+      "checkCount": 15,
+      "grade": "detailed_ok"
+    },
+    {
+      "id": "v4-bellway-parcel45-2019-planning",
+      "title": "Bellway Homes \u2014 Parcel 4.5 Approved Site Layout (Brook View, 137 Homes)",
+      "fitRmseM": 0.82,
+      "checkRmseM": 0.98,
+      "maxCheckM": 1.98,
+      "checkCount": 28,
+      "grade": "detailed_ok"
     },
     {
       "id": "v4-bellway-brook-meadows-2026",
@@ -2717,6 +2789,24 @@
       "checkRmseM": null,
       "maxCheckM": null,
       "checkCount": 0,
+      "grade": "approximate"
+    },
+    {
+      "id": "tc-uc-exhibition-v13-2026",
+      "title": "Urban&Civic \u2014 Wixams Town Centre Plan (Exhibition Boards V13, April 2026)",
+      "fitRmseM": 0.64,
+      "checkRmseM": 1.81,
+      "maxCheckM": 2.98,
+      "checkCount": 3,
+      "grade": "detailed_ok"
+    },
+    {
+      "id": "town-uc-exhibition-v13-2026",
+      "title": "Urban&Civic \u2014 Wixams New Settlement Illustrative Masterplan (Exhibition Boards V13, April 2026)",
+      "fitRmseM": 8.45,
+      "checkRmseM": 14.08,
+      "maxCheckM": 19.59,
+      "checkCount": 3,
       "grade": "approximate"
     },
     {

@@ -46,6 +46,7 @@ MANAGED_PLAN_IDS = {
     "v3-tilia-hopkins-greenway-view-2025",
     "v3-abbey-royal-gardens-svg",
     "v4-bellway-brook-meadows-2026",
+    "v4-bellway-parcel4-2024-planning",
     "v3-taylor-wimpey-ph1",
     "v3-taylor-wimpey-ph2",
     "v3-vistry-parcel32-archives-2025",
@@ -149,6 +150,13 @@ def apply_dev_guide_price(p: dict) -> None:
                 "priceBasis": "development_guide",
                 "priceSource": "Hopkins / Tilia Homes Greenway View published guide range",
             })
+    elif sid == "v4-bellway-parcel4-2024-planning":
+        p.update({
+            "priceGuideMin": None, "priceGuideMax": None,
+            "priceFormatted": "Affordable / Approved (23/01008/MAR)",
+            "priceBasis": "not_published",
+            "priceSource": "Bedford Borough Council approved Parcel 4 layout (23/01008/MAR V02B)",
+        })
     elif sid == "v4-bellway-brook-meadows-2026":
         if ht in BELLWAY_PRICE_GUIDES:
             lo, hi, lbl = BELLWAY_PRICE_GUIDES[ht]
@@ -343,6 +351,12 @@ def main() -> None:
     dwh_tf_path = SCRATCH / "tf_dwh_locked.json"
     if dwh_tf_path.exists():
         all_tfs.update(json.load(open(dwh_tf_path, encoding="utf-8")))
+    for extra_tf_name in ("tf_uc_v13_locked.json", "tf_edrms_approved_locked.json"):
+        ep = SCRATCH / extra_tf_name
+        if ep.exists():
+            all_tfs.update(json.load(open(ep, encoding="utf-8")))
+    edrms_path = SCRATCH / "council_approved_digitised.json"
+    edrms_dig = json.load(open(edrms_path, encoding="utf-8")) if edrms_path.exists() else {"buildings": [], "roads": [], "greens": []}
 
     # Ensure Barratt 3.1 (1B & 2B) use updated transforms in scripts/masterplan_roads.json
     mp = json.load(open(REPO / "scripts" / "masterplan_roads.json", encoding="utf-8"))
@@ -375,6 +389,7 @@ def main() -> None:
         [ensure_fields(dict(b)) for b in gw["buildings"]]
         + [ensure_fields(dict(b)) for b in other["buildings"]]
         + [ensure_fields(dict(b)) for b in dwh.get("buildings", [])]
+        + [ensure_fields(dict(b)) for b in edrms_dig.get("buildings", [])]
     )
     for b in new_dev_buildings:
         if b.get("sitePlanId") == "v3-vistry-parcel32-archives-2025" and b.get("propertyType") == "Garage":
@@ -400,6 +415,7 @@ def main() -> None:
         "v3-tilia-hopkins-greenway-view-2025": 0,
         "v3-taylor-wimpey-ph2": 1,
         "v4-bellway-brook-meadows-2026": 2,
+        "v4-bellway-parcel4-2024-planning": 2,
         "v2-dwh-willow-grove": 3,
         "v2-dwh-willow-grove-r1a": 3,
         "v2-dwh-barratt-parcel31-ph1": 3,
@@ -789,14 +805,14 @@ def main() -> None:
             "village": "v3-cromwell-place",
             "status": "proposed",
             "isProposed": True,
-            "sitePlanId": "town-wixams-masterplan-2025",
+            "sitePlanId": "town-uc-exhibition-v13-2026",
             "geometryConfidence": "masterplan_conceptual",
             "plotDigitisationStatus": "none",
             "unitSummary": "Not yet allocated",
             "priceRangeLabel": "TBC (Future release)",
             "houseTypesSummary": [],
-            "sourceUrl": "https://www.wixams.town/wp-content/uploads/2026/06/Wixams-2025-Illustrative-Masterplan.jpeg",
-            "note": "Shown as 'Housing parcel not yet allocated' on the 2025 Illustrative Masterplan south of the proposed Town Centre.",
+            "sourceUrl": "https://www.wixams.town/2026/07/town-centre-open-spaces-applications-overview/",
+            "note": "Shown as 'Housing parcel not yet allocated' on both the 2025 Stantec Masterplan and Urban&Civic April 2026 Exhibition Boards V13. Verified against Bedford Borough 23/00201/MAR (V01/V03A) that the U-shaped 4FE primary school sits strictly north of the Town Centre (Willow Grove Primary School), not on Parcel V3.3. No reserved-matters layout approved yet.",
             "pts": v33_poly,
         },
     ]

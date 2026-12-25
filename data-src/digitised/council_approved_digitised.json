@@ -1,0 +1,555 @@
+{
+  "meta": {
+    "observedAt": "2026-12-25",
+    "description": "Uncovered building footprints extracted from Bedford Borough Council Tier-1 approved site layouts (zero overlap with existing developer/OSM footprints).",
+    "countsByPlan": {
+      "v4-bellway-parcel4-2024-planning": {
+        "buildings": 11,
+        "units": 21
+      }
+    }
+  },
+  "buildings": [
+    {
+      "id": "V4-BM-2301008-2",
+      "plotNumber": "BM24-2",
+      "unitCount": 3,
+      "developer": "Bellway Homes",
+      "developmentName": "Brook Meadows",
+      "village": "v4-harrowden-green",
+      "villageName": "Harrowden Green (Village 4)",
+      "parcel": "brook-meadows",
+      "parcelName": "Brook Meadows \u00b7 Approved 23/01008/MAR",
+      "sitePlanId": "v4-bellway-parcel4-2024-planning",
+      "houseType": "Brook Meadows Affordable / Approved Block Apartment Block",
+      "propertyType": "Apartments",
+      "bedrooms": null,
+      "storeys": 3,
+      "heightM": 10.2,
+      "widthM": 10.19,
+      "depthM": 21.4,
+      "orientationDeg": 147.2,
+      "x": -961.71,
+      "z": -72.69,
+      "footprint": [
+        [
+          -963.22,
+          -84.45
+        ],
+        [
+          -951.63,
+          -66.46
+        ],
+        [
+          -960.2,
+          -60.94
+        ],
+        [
+          -971.79,
+          -78.93
+        ]
+      ],
+      "planningStatus": "reserved_matters_approved",
+      "constructionStatus": "unknown",
+      "salesStatus": "unknown",
+      "geometryConfidence": "verified_approved",
+      "geometryAccuracy": "site_plan_gcp_aligned",
+      "sourceLabel": "Bedford Borough 23/01008/MAR V02B (WIX44-MCB-ZZ-ZZ-DR-A-0230 D5-P3)",
+      "sourceUrl": "https://edrms.bedford.gov.uk/SearchResults.aspx?appNumber=23%2F01008%2FMAR",
+      "isAffordable": true,
+      "isProposed": false
+    },
+    {
+      "id": "V4-BM-2301008-3",
+      "plotNumber": "BM24-3",
+      "unitCount": 2,
+      "developer": "Bellway Homes",
+      "developmentName": "Brook Meadows",
+      "village": "v4-harrowden-green",
+      "villageName": "Harrowden Green (Village 4)",
+      "parcel": "brook-meadows",
+      "parcelName": "Brook Meadows \u00b7 Approved 23/01008/MAR",
+      "sitePlanId": "v4-bellway-parcel4-2024-planning",
+      "houseType": "Brook Meadows Affordable / Approved Block Semi / Terrace",
+      "propertyType": "House",
+      "bedrooms": null,
+      "storeys": 2,
+      "heightM": 7.8,
+      "widthM": 11.4,
+      "depthM": 12.62,
+      "orientationDeg": 89.0,
+      "x": -961.26,
+      "z": -52.04,
+      "footprint": [
+        [
+          -967.66,
+          -57.63
+        ],
+        [
+          -955.04,
+          -57.84
+        ],
+        [
+          -954.85,
+          -46.44
+        ],
+        [
+          -967.47,
+          -46.23
+        ]
+      ],
+      "planningStatus": "reserved_matters_approved",
+      "constructionStatus": "unknown",
+      "salesStatus": "unknown",
+      "geometryConfidence": "verified_approved",
+      "geometryAccuracy": "site_plan_gcp_aligned",
+      "sourceLabel": "Bedford Borough 23/01008/MAR V02B (WIX44-MCB-ZZ-ZZ-DR-A-0230 D5-P3)",
+      "sourceUrl": "https://edrms.bedford.gov.uk/SearchResults.aspx?appNumber=23%2F01008%2FMAR",
+      "isAffordable": true,
+      "isProposed": false
+    },
+    {
+      "id": "V4-BM-2301008-4",
+      "plotNumber": "BM24-4",
+      "unitCount": 2,
+      "developer": "Bellway Homes",
+      "developmentName": "Brook Meadows",
+      "village": "v4-harrowden-green",
+      "villageName": "Harrowden Green (Village 4)",
+      "parcel": "brook-meadows",
+      "parcelName": "Brook Meadows \u00b7 Approved 23/01008/MAR",
+      "sitePlanId": "v4-bellway-parcel4-2024-planning",
+      "houseType": "Brook Meadows Affordable / Approved Block Semi / Terrace",
+      "propertyType": "House",
+      "bedrooms": null,
+      "storeys": 2,
+      "heightM": 7.8,
+      "widthM": 11.37,
+      "depthM": 11.62,
+      "orientationDeg": 88.5,
+      "x": -958.39,
+      "z": -33.45,
+      "footprint": [
+        [
+          -964.35,
+          -38.99
+        ],
+        [
+          -952.73,
+          -39.29
+        ],
+        [
+          -952.44,
+          -27.92
+        ],
+        [
+          -964.06,
+          -27.62
+        ]
+      ],
+      "planningStatus": "reserved_matters_approved",
+      "constructionStatus": "unknown",
+      "salesStatus": "unknown",
+      "geometryConfidence": "verified_approved",
+      "geometryAccuracy": "site_plan_gcp_aligned",
+      "sourceLabel": "Bedford Borough 23/01008/MAR V02B (WIX44-MCB-ZZ-ZZ-DR-A-0230 D5-P3)",
+      "sourceUrl": "https://edrms.bedford.gov.uk/SearchResults.aspx?appNumber=23%2F01008%2FMAR",
+      "isAffordable": true,
+      "isProposed": false
+    },
+    {
+      "id": "V4-BM-2301008-5",
+      "plotNumber": "BM24-5",
+      "unitCount": 2,
+      "developer": "Bellway Homes",
+      "developmentName": "Brook Meadows",
+      "village": "v4-harrowden-green",
+      "villageName": "Harrowden Green (Village 4)",
+      "parcel": "brook-meadows",
+      "parcelName": "Brook Meadows \u00b7 Approved 23/01008/MAR",
+      "sitePlanId": "v4-bellway-parcel4-2024-planning",
+      "houseType": "Brook Meadows Affordable / Approved Block Semi / Terrace",
+      "propertyType": "House",
+      "bedrooms": null,
+      "storeys": 2,
+      "heightM": 7.8,
+      "widthM": 11.99,
+      "depthM": 12.15,
+      "orientationDeg": 177.1,
+      "x": -958.15,
+      "z": -14.55,
+      "footprint": [
+        [
+          -952.38,
+          -20.84
+        ],
+        [
+          -951.78,
+          -8.87
+        ],
+        [
+          -963.92,
+          -8.27
+        ],
+        [
+          -964.52,
+          -20.24
+        ]
+      ],
+      "planningStatus": "reserved_matters_approved",
+      "constructionStatus": "unknown",
+      "salesStatus": "unknown",
+      "geometryConfidence": "verified_approved",
+      "geometryAccuracy": "site_plan_gcp_aligned",
+      "sourceLabel": "Bedford Borough 23/01008/MAR V02B (WIX44-MCB-ZZ-ZZ-DR-A-0230 D5-P3)",
+      "sourceUrl": "https://edrms.bedford.gov.uk/SearchResults.aspx?appNumber=23%2F01008%2FMAR",
+      "isAffordable": true,
+      "isProposed": false
+    },
+    {
+      "id": "V4-BM-2301008-7",
+      "plotNumber": "BM24-7",
+      "unitCount": 1,
+      "developer": "Bellway Homes",
+      "developmentName": "Brook Meadows",
+      "village": "v4-harrowden-green",
+      "villageName": "Harrowden Green (Village 4)",
+      "parcel": "brook-meadows",
+      "parcelName": "Brook Meadows \u00b7 Approved 23/01008/MAR",
+      "sitePlanId": "v4-bellway-parcel4-2024-planning",
+      "houseType": "Brook Meadows Affordable / Approved Block",
+      "propertyType": "House",
+      "bedrooms": null,
+      "storeys": 2,
+      "heightM": 7.8,
+      "widthM": 8.65,
+      "depthM": 9.6,
+      "orientationDeg": 257.1,
+      "x": -934.23,
+      "z": 2.29,
+      "footprint": [
+        [
+          -928.94,
+          6.0
+        ],
+        [
+          -937.37,
+          7.93
+        ],
+        [
+          -939.51,
+          -1.43
+        ],
+        [
+          -931.08,
+          -3.36
+        ]
+      ],
+      "planningStatus": "reserved_matters_approved",
+      "constructionStatus": "unknown",
+      "salesStatus": "unknown",
+      "geometryConfidence": "verified_approved",
+      "geometryAccuracy": "site_plan_gcp_aligned",
+      "sourceLabel": "Bedford Borough 23/01008/MAR V02B (WIX44-MCB-ZZ-ZZ-DR-A-0230 D5-P3)",
+      "sourceUrl": "https://edrms.bedford.gov.uk/SearchResults.aspx?appNumber=23%2F01008%2FMAR",
+      "isAffordable": true,
+      "isProposed": false
+    },
+    {
+      "id": "V4-BM-2301008-8",
+      "plotNumber": "BM24-8",
+      "unitCount": 1,
+      "developer": "Bellway Homes",
+      "developmentName": "Brook Meadows",
+      "village": "v4-harrowden-green",
+      "villageName": "Harrowden Green (Village 4)",
+      "parcel": "brook-meadows",
+      "parcelName": "Brook Meadows \u00b7 Approved 23/01008/MAR",
+      "sitePlanId": "v4-bellway-parcel4-2024-planning",
+      "houseType": "Brook Meadows Affordable / Approved Block",
+      "propertyType": "House",
+      "bedrooms": null,
+      "storeys": 2,
+      "heightM": 7.8,
+      "widthM": 7.74,
+      "depthM": 9.64,
+      "orientationDeg": 345.3,
+      "x": -953.27,
+      "z": 6.59,
+      "footprint": [
+        [
+          -955.79,
+          12.24
+        ],
+        [
+          -958.24,
+          2.92
+        ],
+        [
+          -950.75,
+          0.95
+        ],
+        [
+          -948.3,
+          10.27
+        ]
+      ],
+      "planningStatus": "reserved_matters_approved",
+      "constructionStatus": "unknown",
+      "salesStatus": "unknown",
+      "geometryConfidence": "verified_approved",
+      "geometryAccuracy": "site_plan_gcp_aligned",
+      "sourceLabel": "Bedford Borough 23/01008/MAR V02B (WIX44-MCB-ZZ-ZZ-DR-A-0230 D5-P3)",
+      "sourceUrl": "https://edrms.bedford.gov.uk/SearchResults.aspx?appNumber=23%2F01008%2FMAR",
+      "isAffordable": true,
+      "isProposed": false
+    },
+    {
+      "id": "V4-BM-2301008-11",
+      "plotNumber": "BM24-11",
+      "unitCount": 2,
+      "developer": "Bellway Homes",
+      "developmentName": "Brook Meadows",
+      "village": "v4-harrowden-green",
+      "villageName": "Harrowden Green (Village 4)",
+      "parcel": "brook-meadows",
+      "parcelName": "Brook Meadows \u00b7 Approved 23/01008/MAR",
+      "sitePlanId": "v4-bellway-parcel4-2024-planning",
+      "houseType": "Brook Meadows Affordable / Approved Block Semi / Terrace",
+      "propertyType": "House",
+      "bedrooms": null,
+      "storeys": 2,
+      "heightM": 7.8,
+      "widthM": 12.09,
+      "depthM": 12.5,
+      "orientationDeg": 246.6,
+      "x": -964.53,
+      "z": 35.16,
+      "footprint": [
+        [
+          -956.39,
+          38.22
+        ],
+        [
+          -967.86,
+          43.19
+        ],
+        [
+          -972.67,
+          32.1
+        ],
+        [
+          -961.21,
+          27.12
+        ]
+      ],
+      "planningStatus": "reserved_matters_approved",
+      "constructionStatus": "unknown",
+      "salesStatus": "unknown",
+      "geometryConfidence": "verified_approved",
+      "geometryAccuracy": "site_plan_gcp_aligned",
+      "sourceLabel": "Bedford Borough 23/01008/MAR V02B (WIX44-MCB-ZZ-ZZ-DR-A-0230 D5-P3)",
+      "sourceUrl": "https://edrms.bedford.gov.uk/SearchResults.aspx?appNumber=23%2F01008%2FMAR",
+      "isAffordable": true,
+      "isProposed": false
+    },
+    {
+      "id": "V4-BM-2301008-14",
+      "plotNumber": "BM24-14",
+      "unitCount": 3,
+      "developer": "Bellway Homes",
+      "developmentName": "Brook Meadows",
+      "village": "v4-harrowden-green",
+      "villageName": "Harrowden Green (Village 4)",
+      "parcel": "brook-meadows",
+      "parcelName": "Brook Meadows \u00b7 Approved 23/01008/MAR",
+      "sitePlanId": "v4-bellway-parcel4-2024-planning",
+      "houseType": "Brook Meadows Affordable / Approved Block Apartment Block",
+      "propertyType": "Apartments",
+      "bedrooms": null,
+      "storeys": 3,
+      "heightM": 10.2,
+      "widthM": 11.87,
+      "depthM": 16.89,
+      "orientationDeg": 148.8,
+      "x": -944.52,
+      "z": 53.18,
+      "footprint": [
+        [
+          -943.83,
+          42.89
+        ],
+        [
+          -935.07,
+          57.33
+        ],
+        [
+          -945.22,
+          63.48
+        ],
+        [
+          -953.98,
+          49.04
+        ]
+      ],
+      "planningStatus": "reserved_matters_approved",
+      "constructionStatus": "unknown",
+      "salesStatus": "unknown",
+      "geometryConfidence": "verified_approved",
+      "geometryAccuracy": "site_plan_gcp_aligned",
+      "sourceLabel": "Bedford Borough 23/01008/MAR V02B (WIX44-MCB-ZZ-ZZ-DR-A-0230 D5-P3)",
+      "sourceUrl": "https://edrms.bedford.gov.uk/SearchResults.aspx?appNumber=23%2F01008%2FMAR",
+      "isAffordable": true,
+      "isProposed": false
+    },
+    {
+      "id": "V4-BM-2301008-15",
+      "plotNumber": "BM24-15",
+      "unitCount": 1,
+      "developer": "Bellway Homes",
+      "developmentName": "Brook Meadows",
+      "village": "v4-harrowden-green",
+      "villageName": "Harrowden Green (Village 4)",
+      "parcel": "brook-meadows",
+      "parcelName": "Brook Meadows \u00b7 Approved 23/01008/MAR",
+      "sitePlanId": "v4-bellway-parcel4-2024-planning",
+      "houseType": "Brook Meadows Affordable / Approved Block",
+      "propertyType": "House",
+      "bedrooms": null,
+      "storeys": 2,
+      "heightM": 7.8,
+      "widthM": 7.94,
+      "depthM": 9.48,
+      "orientationDeg": 79.2,
+      "x": -920.94,
+      "z": 51.24,
+      "footprint": [
+        [
+          -925.73,
+          47.33
+        ],
+        [
+          -917.93,
+          45.84
+        ],
+        [
+          -916.16,
+          55.15
+        ],
+        [
+          -923.95,
+          56.64
+        ]
+      ],
+      "planningStatus": "reserved_matters_approved",
+      "constructionStatus": "unknown",
+      "salesStatus": "unknown",
+      "geometryConfidence": "verified_approved",
+      "geometryAccuracy": "site_plan_gcp_aligned",
+      "sourceLabel": "Bedford Borough 23/01008/MAR V02B (WIX44-MCB-ZZ-ZZ-DR-A-0230 D5-P3)",
+      "sourceUrl": "https://edrms.bedford.gov.uk/SearchResults.aspx?appNumber=23%2F01008%2FMAR",
+      "isAffordable": true,
+      "isProposed": false
+    },
+    {
+      "id": "V4-BM-2301008-17",
+      "plotNumber": "BM24-17",
+      "unitCount": 2,
+      "developer": "Bellway Homes",
+      "developmentName": "Brook Meadows",
+      "village": "v4-harrowden-green",
+      "villageName": "Harrowden Green (Village 4)",
+      "parcel": "brook-meadows",
+      "parcelName": "Brook Meadows \u00b7 Approved 23/01008/MAR",
+      "sitePlanId": "v4-bellway-parcel4-2024-planning",
+      "houseType": "Brook Meadows Affordable / Approved Block Semi / Terrace",
+      "propertyType": "House",
+      "bedrooms": null,
+      "storeys": 2,
+      "heightM": 7.8,
+      "widthM": 11.19,
+      "depthM": 11.77,
+      "orientationDeg": 58.5,
+      "x": -933.8,
+      "z": 71.56,
+      "footprint": [
+        [
+          -941.65,
+          69.46
+        ],
+        [
+          -932.11,
+          63.62
+        ],
+        [
+          -925.96,
+          73.66
+        ],
+        [
+          -935.5,
+          79.5
+        ]
+      ],
+      "planningStatus": "reserved_matters_approved",
+      "constructionStatus": "unknown",
+      "salesStatus": "unknown",
+      "geometryConfidence": "verified_approved",
+      "geometryAccuracy": "site_plan_gcp_aligned",
+      "sourceLabel": "Bedford Borough 23/01008/MAR V02B (WIX44-MCB-ZZ-ZZ-DR-A-0230 D5-P3)",
+      "sourceUrl": "https://edrms.bedford.gov.uk/SearchResults.aspx?appNumber=23%2F01008%2FMAR",
+      "isAffordable": true,
+      "isProposed": false
+    },
+    {
+      "id": "V4-BM-2301008-18",
+      "plotNumber": "BM24-18",
+      "unitCount": 2,
+      "developer": "Bellway Homes",
+      "developmentName": "Brook Meadows",
+      "village": "v4-harrowden-green",
+      "villageName": "Harrowden Green (Village 4)",
+      "parcel": "brook-meadows",
+      "parcelName": "Brook Meadows \u00b7 Approved 23/01008/MAR",
+      "sitePlanId": "v4-bellway-parcel4-2024-planning",
+      "houseType": "Brook Meadows Affordable / Approved Block Semi / Terrace",
+      "propertyType": "House",
+      "bedrooms": null,
+      "storeys": 2,
+      "heightM": 7.8,
+      "widthM": 11.74,
+      "depthM": 11.89,
+      "orientationDeg": 328.7,
+      "x": -923.62,
+      "z": 87.3,
+      "footprint": [
+        [
+          -925.55,
+          95.42
+        ],
+        [
+          -931.72,
+          85.26
+        ],
+        [
+          -921.68,
+          79.17
+        ],
+        [
+          -915.51,
+          89.33
+        ]
+      ],
+      "planningStatus": "reserved_matters_approved",
+      "constructionStatus": "unknown",
+      "salesStatus": "unknown",
+      "geometryConfidence": "verified_approved",
+      "geometryAccuracy": "site_plan_gcp_aligned",
+      "sourceLabel": "Bedford Borough 23/01008/MAR V02B (WIX44-MCB-ZZ-ZZ-DR-A-0230 D5-P3)",
+      "sourceUrl": "https://edrms.bedford.gov.uk/SearchResults.aspx?appNumber=23%2F01008%2FMAR",
+      "isAffordable": true,
+      "isProposed": false
+    }
+  ],
+  "roads": [],
+  "greens": []
+}

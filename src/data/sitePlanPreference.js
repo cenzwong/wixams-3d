@@ -30,6 +30,9 @@ const SALES_EQUIVALENTS = new Set([
   'v2-dwh-barratt-willow-grove-2024',
   'v2-dwh-overall-nov25',
   'v3-tilia-hopkins-greenway-view-2025',
+  'v3-abbey-parcel34-2022-planning',
+  'v3-taylor-wimpey-parcel35-2022-planning',
+  'v4-bellway-parcel4-2024-planning',
 ]);
 
 export function hasSalesEquivalent(planId) {
@@ -86,6 +89,12 @@ function getSalesCandidates(planId, { developer, parcel } = {}) {
       if (isHopkins) return ['v3-hopkins-greenway-view-key', 'v3-tilia-greenway-view-key'];
       if (isTilia) return ['v3-tilia-greenway-view-key', 'v3-hopkins-greenway-view-key'];
       return ['v3-tilia-greenway-view-key', 'v3-hopkins-greenway-view-key'];
+    case 'v3-abbey-parcel34-2022-planning':
+      return ['v3-abbey-royal-gardens-svg'];
+    case 'v3-taylor-wimpey-parcel35-2022-planning':
+      return ['v3-taylor-wimpey-ph2', 'v3-taylor-wimpey-ph1'];
+    case 'v4-bellway-parcel4-2024-planning':
+      return ['v4-bellway-brook-meadows-2026'];
     default:
       return [];
   }

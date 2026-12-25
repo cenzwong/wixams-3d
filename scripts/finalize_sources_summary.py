@@ -40,13 +40,17 @@ DEV_PLANS_TITLE = (
 )
 
 KNOWN_GAPS = [
+    "Urban&Civic Exhibition Boards V13 (April 2026) Board 5 Illustrative Masterplan (check RMSE 14.08 m) and Board 3 Town Centre plan (check RMSE 1.81 m vs Willow Grove Primary School) are committed & georeferenced; OS5 & OS8 landscaping vignettes are saved non-georeferenced. Note a 17–48 m offset between Board 3 Town Centre and earlier rough fit-only 26/00991/REM conceptual blocks.",
+    "Bedford Borough Council Tier-1 approved layouts P1–P8 (21/02615/MAR, 21/01440/MAR, 23/01008/MAR, 19/00546/MAR, 19/02071/MAR, 17/02486/MAR, 17/00854/MAR, 18/00101/MAR) are acquired locally, SHA-256 catalogued, and georeferenced at 0.39–1.19 m independent check RMSE. 11 uncovered Bellway Parcel 4 buildings (~21 est. units) were extracted cleanly with zero overlaps; built historic parcels (V4.5, R2, R3/R4, R5/R6, R10) rely on existing OSM footprints without duplication.",
+    "Parcel V3.3 label verified against Bedford Borough 23/00201/MAR (V01/V03A): the U-shaped 4FE primary school sits strictly north of Town Centre (Willow Grove Primary School, OSM 1435124048). Parcel V3.3 south of Town Centre remains unallocated future housing on both the 2025 Masterplan and April 2026 V13 Masterplan (no synthetic houses generated).",
     "David Wilson Homes live retail sales listings & interactive site plans on dwh.co.uk (dev001897: 3.1, R7, 3.1 2D, plus Nov 2025 Overall plan) were captured directly on 2026-12-25 (429 ISP records; 3.1, R7 & 3.1 2D georeferenced to 0.28–1.30 m check RMSE). Note: 107 future-release Parcel 3.1 Phase 2 plots are not yet in the live ISP feed, and the Nov 2025 overall marketing aerial is kept non-georeferenced due to inter-parcel scale distortion.",
     "Vistry / Amplius Parcel 3.2 North (BorBPC65/4/20) is approximately georeferenced (fit RMSE 4.17 m, independent check RMSE 5.76 m) pending official council CAD/survey tie-in.",
     "Barratt Parcel 3.1 (2B) is aligned onto 6 shared 1B ghost-house GCPs (fit RMSE 0.35 m, check RMSE 0.24 m); official Parcel 3.1 Phase 2 Rev O CAD (V41009-102-O) is also overlaid (fit 1.24 m, check 2.03 m).",
-    "Village 1 (Lakeview) historical developer site plans (Bloor, Careys, Lagan, Leech, Miller Pilgrims Gate, Taylor Wimpey Heritage Park) are not yet collected; existing buildings render from OpenStreetMap.",
+    "Village 1 (Lakeview) historical developer site plans (Bloor, Careys, Lagan, Leech, Taylor Wimpey Heritage Park) remain missing from the public archive; Miller Homes Pilgrims Gate archived brochure (plots 1–113, explicitly marked 'not to scale') is catalogued non-georeferenced. Existing 1,407 Lakeview buildings render from OpenStreetMap.",
+    "Remaining southern Village 4 (Harrowden Green) parcels outside 23/01008/MAR and 19/00546/MAR render from OpenStreetMap only.",
     "Physical construction status outside OSM building=construction / completed footprints remains unverified; retail sales status is never treated as construction evidence.",
     "Roof shapes and heights for digitised developer buildings are illustrative schematic extrusions pending detailed approved elevation drawings.",
-    "Town Centre (26/00991/REM / CB/26/01666/RM — Town Square block plan 250039-0501-P-01 now overlaid), Station Quarter (planned 2030 opening), Wixam Park / MA3, Mill View, Land South of Wixams, and Medbury Village are proposed / unbuilt.",
+    "Town Centre (26/00991/REM / CB/26/01666/RM), Station Quarter (planned 2030 opening), Wixam Park / MA3, Mill View, Land South of Wixams, and Medbury Village are proposed / unbuilt.",
     "Official Bedford Borough Housing Monitoring Report figures are borough-level aggregates as of 31 March 2025, not live 2026 plot-level completion counts.",
 ]
 

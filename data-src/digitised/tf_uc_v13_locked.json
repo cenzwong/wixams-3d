@@ -1,0 +1,144 @@
+{
+  "uc_wixams_masterplan_2026_v13": {
+    "a": 1.6245403,
+    "b": 0.0088097,
+    "tx": -1696.911,
+    "ty": -1385.061,
+    "scale": 1.624564,
+    "rotationDeg": 0.311,
+    "rmseM": 8.45,
+    "maxFitResidualM": 15.14,
+    "fitResidualsM": [
+      15.14,
+      6.33,
+      2.54,
+      5.77,
+      6.14,
+      11.4,
+      4.78
+    ],
+    "gcpCount": 7,
+    "dof": 10,
+    "fitLabels": [
+      "A6_North_Rbt",
+      "Bedford_N_Rbt",
+      "Emp_Bedford_Rbt",
+      "A6_Mid_Rbt",
+      "SouthernCross_Rbt",
+      "V4_Meadow_Rbt",
+      "SW_A6_Rbt"
+    ],
+    "checkCount": 3,
+    "independentCheckRmseM": 14.08,
+    "maxCheckResidualM": 19.59,
+    "checkDetails": [
+      {
+        "label": "Amazon_West_Rbt",
+        "errM": 2.98,
+        "pred": [
+          -411.3,
+          -890.7
+        ],
+        "obs": [
+          -408.5,
+          -891.8
+        ]
+      },
+      {
+        "label": "School_S_Rbt",
+        "errM": 14.23,
+        "pred": [
+          115.6,
+          -96.7
+        ],
+        "obs": [
+          124.5,
+          -85.5
+        ]
+      },
+      {
+        "label": "WG_Primary_School",
+        "errM": 19.59,
+        "pred": [
+          -363.4,
+          -131.8
+        ],
+        "obs": [
+          -380.1,
+          -121.5
+        ]
+      }
+    ],
+    "method": "2D similarity fit to 7 distributed OSM roundabout centroids (A6 N/Mid, Bedford N, Emp/Bedford, Southern Cross, V4 Meadow, SW) + 3 held-out checks (Amazon W Rbt, School S Rbt, Willow Grove Primary)"
+  },
+  "uc_wixams_town_centre_2026_v13": {
+    "a": 0.1790388,
+    "b": 0.0756192,
+    "tx": -464.841,
+    "ty": -234.967,
+    "scale": 0.194353,
+    "rotationDeg": 22.897,
+    "rmseM": 0.64,
+    "maxFitResidualM": 0.86,
+    "fitResidualsM": [
+      0.86,
+      0.76,
+      0.47,
+      0.83,
+      0.24,
+      0.41
+    ],
+    "gcpCount": 6,
+    "dof": 8,
+    "fitLabels": [
+      "Turret_NW",
+      "Turret_NE",
+      "West_NW",
+      "Court_SW",
+      "Court_SE",
+      "East_NE"
+    ],
+    "checkCount": 3,
+    "independentCheckRmseM": 1.81,
+    "maxCheckResidualM": 2.98,
+    "checkDetails": [
+      {
+        "label": "South_Bump_W",
+        "errM": 2.98,
+        "pred": [
+          -407.5,
+          -105.5
+        ],
+        "obs": [
+          -410.0,
+          -107.1
+        ]
+      },
+      {
+        "label": "East_SE",
+        "errM": 0.48,
+        "pred": [
+          -340.4,
+          -97.0
+        ],
+        "obs": [
+          -340.0,
+          -97.2
+        ]
+      },
+      {
+        "label": "South_Bump_SE",
+        "errM": 0.85,
+        "pred": [
+          -364.2,
+          -87.2
+        ],
+        "obs": [
+          -364.0,
+          -88.0
+        ]
+      }
+    ],
+    "method": "2D similarity fit matching Urban&Civic Board 3 brown Willow Grove Primary School U-shape vertices onto exact OSM 1435124048 corners (6 fit + 3 held-out corner checks)"
+  }
+}
