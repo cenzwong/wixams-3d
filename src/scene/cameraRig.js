@@ -32,9 +32,19 @@ export const CAMERA_PRESETS = {
     offset: [-260, 560, 620],
   },
   'greenway-view': {
-    label: 'Greenway View (Tilia & Hopkins)',
-    target: [-590, 0, 80],
+    label: 'Greenway View',
+    target: [-590, 0, 175],
     offset: [-200, 320, 360],
+  },
+  'tilia-greenway-view': {
+    label: 'Greenway View (Tilia Homes)',
+    target: [-585, 0, 130],
+    offset: [-140, 260, 300],
+  },
+  'hopkins-greenway-view': {
+    label: 'Greenway View (Hopkins Homes)',
+    target: [-615, 0, 245],
+    offset: [-180, 260, 300],
   },
   'royal-gardens': {
     label: 'Royal Gardens (Abbey Homes)',

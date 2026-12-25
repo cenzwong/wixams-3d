@@ -480,13 +480,51 @@ def main() -> None:
     # Tight non-overlapping V3.2 North parcel (west of Brookside, north of Greenway View)
     v32_poly = _hull_for_plots(v32_plots, pad=8.0)
     gw_poly = _hull_for_plots(gw_plots, pad=8.0)
+    # Exact non-overlapping split of Greenway View into Tilia (NE + SE corner Plots 52-53) and Hopkins (SW frontage)
+    gw_seam_se = [
+        [-718.0, 82.0], [-695.0, 86.0], [-686.0, 74.0], [-660.0, 96.0],
+        [-665.0, 125.0], [-655.0, 150.0], [-625.0, 190.0], [-600.0, 206.0],
+        [-584.0, 221.0], [-552.0, 232.0], [-535.0, 241.0], [-490.0, 224.0],
+        [-460.0, 226.0], [-446.0, 245.0], [-446.0, 275.0], [-459.0, 282.0],
+        [-478.0, 296.0], [-482.0, 312.0], [-480.0, 324.0], [-472.0, 332.0],
+    ]
+    tilia_gw_poly = [
+        [-472.0, 332.0], [-458.0, 316.0], [-438.0, 274.0], [-440.0, 240.0],
+        [-458.0, 210.0], [-532.0, 80.0], [-592.0, 14.0], [-630.0, 14.0],
+        [-708.0, 62.0], [-718.0, 82.0],
+    ] + gw_seam_se[1:]
+    hopkins_gw_poly = [
+        [-718.0, 82.0], [-736.0, 118.0], [-702.0, 188.0], [-656.0, 244.0],
+        [-598.0, 284.0], [-492.0, 338.0], [-472.0, 332.0],
+    ] + list(reversed(gw_seam_se[:-1]))
     rg_poly = _hull_for_plots(rg_plots, pad=7.0)
     tw_poly = _hull_for_plots(tw_plots, pad=7.0)
     bm_poly = _hull_for_plots(bm_plots, pad=10.0)
     dwh_poly = _hull_for_plots(dwh_plots, pad=10.0)
     dwh_r1a_poly = _hull_for_plots(dwh_r1a_plots, pad=10.0) if dwh_r1a_plots else None
-    dwh_31_poly = _hull_for_plots(dwh_31_plots, pad=10.0) if dwh_31_plots else None
-    b31_poly = _hull_for_plots(b31_plots, pad=10.0)
+    # Exact non-overlapping split of Parcel 3.1: Barratt interior vs concave C/U-shaped DWH perimeter
+    seam_31 = [
+        [-420.0, 355.0], [-368.0, 360.0], [-364.0, 395.0], [-358.0, 445.0],
+        [-354.0, 495.0], [-352.0, 548.0], [-250.0, 548.0], [-190.0, 554.0],
+        [-156.0, 534.0], [-122.0, 510.0], [-120.0, 491.0], [-108.0, 491.0],
+        [-104.0, 505.0], [-90.0, 505.0], [-82.0, 479.0], [-55.0, 479.0],
+        [-43.0, 476.0], [-49.0, 462.0], [-34.0, 445.0], [-12.0, 432.0],
+        [-12.0, 418.0], [-32.0, 395.0], [-52.0, 368.0], [-78.0, 349.0],
+        [-115.0, 336.0], [-130.0, 326.0], [-122.0, 305.0], [-108.0, 286.0],
+        [-98.0, 250.0], [-106.0, 232.0], [-124.0, 224.0], [-124.0, 198.0],
+        [-110.0, 178.0], [-100.0, 160.0],
+    ]
+    barratt_north = [
+        [-100.0, 160.0], [-104.0, 144.0], [-168.0, 145.0],
+        [-270.0, 200.0], [-408.0, 290.0], [-420.0, 355.0],
+    ]
+    dwh_outer = [
+        [-100.0, 160.0], [-70.0, 168.0], [0.0, 265.0], [146.0, 496.0],
+        [120.0, 515.0], [-45.0, 588.0], [-180.0, 642.0], [-275.0, 640.0],
+        [-404.0, 622.0], [-416.0, 560.0], [-430.0, 385.0], [-420.0, 355.0],
+    ]
+    b31_poly = barratt_north + seam_31[1:-1] + [barratt_north[0]]
+    dwh_31_poly = (dwh_outer + seam_31[1:-1] + [dwh_outer[0]]) if dwh_31_plots else None
     r89_poly = _hull_for_plots(r89_plots, pad=8.0)
     tc_poly = _hull_for_plots(tc_plots, pad=14.0)
     # Unallocated future housing parcel V3.3 (south of Town Centre, between Greenway View & Barratt 3.1)
@@ -513,7 +551,10 @@ def main() -> None:
     r89_sum, r89_hts = _build_parcel_summary(r89_plots)
     dwh_sum, dwh_hts = _build_parcel_summary(dwh_plots)
     dwh_r1a_sum, dwh_r1a_hts = _build_parcel_summary(dwh_r1a_plots) if dwh_r1a_plots else ("0 buildings / 0 units", [])
-    gw_sum, gw_hts = _build_parcel_summary(gw_plots)
+    gw_tilia_plots = [p for p in gw_plots if p.get("developer") == "Tilia Homes"]
+    gw_hopkins_plots = [p for p in gw_plots if p.get("developer") == "Hopkins Homes"]
+    gw_tilia_sum, gw_tilia_hts = _build_parcel_summary(gw_tilia_plots)
+    gw_hopkins_sum, gw_hopkins_hts = _build_parcel_summary(gw_hopkins_plots)
     v32_sum, v32_hts = _build_parcel_summary(v32_plots)
     rg_sum, rg_hts = _build_parcel_summary(rg_plots)
     tw_sum, tw_hts = _build_parcel_summary(tw_plots)
@@ -547,7 +588,7 @@ def main() -> None:
             "village": "v2-willow-grove",
             "status": "reserved_matters_approved",
             "isProposed": False,
-            "sitePlanId": "v2-dwh-barratt-parcel31-ph2",
+            "sitePlanId": "v2-dwh-31-2d-sales",
             "geometryConfidence": "verified_approved",
             "plotDigitisationStatus": "complete_footprints",
             "unitSummary": dwh_31_sum,
@@ -556,6 +597,7 @@ def main() -> None:
             "sourceUrl": "https://cbc.aifusion.io/planning/publicViewer.html?caseID=CB/26/02062/VOC",
             "note": "Official Central Bedfordshire Council approved DWH Parcel 3.1 layouts: Phase 1 CB/22/00880/RM (V41005-102Q, 91 DWH homes) + Phase 2 CB/26/02062/VOC Oct 2026 (V41009-102-O, 163 DWH homes) = 254 approved DWH dwellings. Live retail sales status on dwh.co.uk dev001897 requires manual check (Incapsula-gated).",
             "pts": dwh_31_poly,
+            "labelXZ": [25.0, 470.0],
         }] if dwh_31_poly else []),
         {
             "id": "parcel-barratt-r8r9",
@@ -612,22 +654,42 @@ def main() -> None:
             "pts": dwh_r1a_poly,
         }] if dwh_r1a_poly else []),
         {
-            "id": "parcel-greenway-view",
-            "name": "Greenway View (Parcel 3.2 South)",
-            "developer": "Tilia & Hopkins",
+            "id": "parcel-tilia-greenway-view",
+            "name": "Greenway View · Tilia",
+            "developer": "Tilia Homes",
             "developmentName": "Greenway View",
             "village": "v3-cromwell-place",
             "status": "reserved_matters_approved",
             "isProposed": False,
-            "sitePlanId": "v3-tilia-hopkins-greenway-view-2025",
+            "sitePlanId": "v3-tilia-greenway-view-key",
             "geometryConfidence": "developer_illustrative",
             "plotDigitisationStatus": "complete_footprints",
-            "unitSummary": gw_sum,
+            "unitSummary": gw_tilia_sum,
             "priceRangeLabel": "From £420k (guide)",
-            "houseTypesSummary": gw_hts,
+            "houseTypesSummary": gw_tilia_hts,
+            "sourceUrl": "https://www.tiliahomes.co.uk/new-homes/bedfordshire/wixams/wixams/",
+            "note": "63 private Tilia Homes dwellings (incl. Hollingford House 9-unit apartment block) on the north-eastern side of Greenway View, plus 42 shared affordable homes across the wider 168-home scheme.",
+            "pts": tilia_gw_poly,
+            "labelXZ": [-585.0, 130.0],
+        },
+        {
+            "id": "parcel-hopkins-greenway-view",
+            "name": "Greenway View · Hopkins",
+            "developer": "Hopkins Homes",
+            "developmentName": "Greenway View",
+            "village": "v3-cromwell-place",
+            "status": "reserved_matters_approved",
+            "isProposed": False,
+            "sitePlanId": "v3-hopkins-greenway-view-key",
+            "geometryConfidence": "developer_illustrative",
+            "plotDigitisationStatus": "complete_footprints",
+            "unitSummary": gw_hopkins_sum,
+            "priceRangeLabel": "From £420k (guide)",
+            "houseTypesSummary": gw_hopkins_hts,
             "sourceUrl": "https://www.hopkinshomes.co.uk/developments/bedfordshire/wixams/hopkins-homes-at-wixams/",
-            "note": "168 residential units (63 Hopkins + 63 Tilia + 42 Affordable) digitised from official vector brochure PDFs (fit RMSE 2.94 m, check RMSE 2.16 m).",
-            "pts": gw_poly,
+            "note": "63 private Hopkins Homes dwellings along the western and southern greenway frontage of Greenway View (part of the 168-home scheme alongside Tilia Homes).",
+            "pts": hopkins_gw_poly,
+            "labelXZ": [-615.0, 245.0],
         },
         {
             "id": "parcel-vistry-32",

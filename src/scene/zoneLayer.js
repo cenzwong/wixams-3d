@@ -117,8 +117,7 @@ export function buildZoneLayer(zonesGeoJson, developerParcels = []) {
   // Clickable, softly tinted Developer Parcel Zones
   for (const pr of developerParcels || []) {
     if (!pr.pts || pr.pts.length < 3) continue;
-    const devKey = pr.developer === 'Tilia & Hopkins' ? 'Tilia Homes' : pr.developer;
-    const colHex = DEVELOPER_STYLES[devKey]?.hex || 0x3a6cac;
+    const colHex = DEVELOPER_STYLES[pr.developer]?.hex || 0x3a6cac;
 
     // Soft developer-tinted ground fill
     const shape = new THREE.Shape();

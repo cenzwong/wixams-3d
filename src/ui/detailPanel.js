@@ -394,9 +394,7 @@ export function createDetailPanel(container, {
 
   function showParcel(parcel) {
     panel.hidden = false;
-    const devColor = DEVELOPER_STYLES[parcel.developer]?.color
-      || DEVELOPER_STYLES[parcel.developer === 'Tilia & Hopkins' ? 'Tilia Homes' : parcel.developer]?.color
-      || '#23493f';
+    const devColor = DEVELOPER_STYLES[parcel.developer]?.color || '#23493f';
     const linkedPlan = parcel.sitePlanId ? inventoryIndex.get(parcel.sitePlanId) : null;
     const canOverlayPlan = Boolean(linkedPlan?.alignment?.cornersXZ?.length === 4);
     const parcelOverlayLabel = linkedPlan && (isSalesPlan(linkedPlan) || hasSalesEquivalent(linkedPlan.id))

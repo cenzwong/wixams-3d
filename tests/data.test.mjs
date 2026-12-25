@@ -172,7 +172,7 @@ test('town-context.json includes tagged OSM, developer site-plan, and masterplan
 test('developer-plans.json unifies all developers with zero synthetic OSM-* plots', () => {
   const dp = readJson('public/data/developer-plans.json');
   assert.ok(dp.plots.length >= 450, `expected >= 450 developer plots/buildings, got ${dp.plots.length}`);
-  assert.equal(dp.parcels.length, 12, 'expected 12 accurate developer parcel outlines (incl. parcel-dwh-r1a & parcel-dwh-31)');
+  assert.equal(dp.parcels.length, 13, 'expected 13 accurate non-overlapping developer parcel outlines');
 
   const tcBlocks = dp.plots.filter((p) => p.village === 'town-centre');
   assert.equal(tcBlocks.length, 6, 'expected all 6 proposed Town Centre conceptual blocks preserved');
@@ -537,5 +537,72 @@ test('sitePlanPreference resolves planning CAD sheets to georeferenced sales ove
     'tc-urban-civic-26-00991-rem',
   ]) {
     assert.equal(resolvePreferredPlanId(unchanged, entries), unchanged);
+  }
+
+  // Joint Greenway View resolves to dedicated Tilia or Hopkins sales plan
+  assert.equal(
+    resolvePreferredPlanId('v3-tilia-hopkins-greenway-view-2025', entries, { developer: 'Tilia Homes' }),
+    'v3-tilia-greenway-view-key'
+  );
+  assert.equal(
+    resolvePreferredPlanId('v3-tilia-hopkins-greenway-view-2025', entries, { developer: 'Hopkins Homes' }),
+    'v3-hopkins-greenway-view-key'
+  );
+  assert.equal(
+    resolvePreferredPlanId('v3-tilia-hopkins-greenway-view-2025', entries, { parcel: 'parcel-hopkins-greenway-view' }),
+    'v3-hopkins-greenway-view-key'
+  );
+});
+
+test('Barratt vs David Wilson and Tilia vs Hopkins parcels and sales plans are separated with zero overlap', () => {
+  const dp = readJson('public/data/developer-plans.json');
+  const inv = readJson('public/data/site-plan-inventory.json');
+  const byId = new Map(dp.parcels.map((p) => [p.id, p]));
+
+  assert.ok(byId.has('parcel-barratt-31'));
+  assert.ok(byId.has('parcel-dwh-31'));
+  assert.ok(byId.has('parcel-tilia-greenway-view'));
+  assert.ok(byId.has('parcel-hopkins-greenway-view'));
+  assert.equal(byId.has('parcel-greenway-view'), false, 'combined parcel-greenway-view must be replaced');
+  assert.equal(byId.get('parcel-tilia-greenway-view').developer, 'Tilia Homes');
+  assert.equal(byId.get('parcel-hopkins-greenway-view').developer, 'Hopkins Homes');
+
+  const segInt = (a, b, c, d) => {
+    const ccw = (p1, p2, p3) => (p3[1] - p1[1]) * (p2[0] - p1[0]) > (p2[1] - p1[1]) * (p3[0] - p1[0]);
+    return ccw(a, c, d) !== ccw(b, c, d) && ccw(a, b, c) !== ccw(a, b, d);
+  };
+  const samePt = (p, q) => p[0] === q[0] && p[1] === q[1];
+  const assertNoOverlap = (idA, idB) => {
+    const pa = byId.get(idA).pts.slice(0, -1);
+    const pb = byId.get(idB).pts.slice(0, -1);
+    for (let i = 0; i < pa.length; i++) {
+      const a0 = pa[i], a1 = pa[(i + 1) % pa.length];
+      for (let j = 0; j < pb.length; j++) {
+        const b0 = pb[j], b1 = pb[(j + 1) % pb.length];
+        if (samePt(a0, b0) || samePt(a0, b1) || samePt(a1, b0) || samePt(a1, b1)) continue;
+        assert.equal(segInt(a0, a1, b0, b1), false, `${idA} crosses ${idB}`);
+      }
+    }
+    for (const p of pa) {
+      if (!pb.some((q) => samePt(p, q))) {
+        assert.equal(pointInPolygon(p[0], p[1], pb), false, `${idA} vertex inside ${idB}: ${p}`);
+      }
+    }
+    for (const p of pb) {
+      if (!pa.some((q) => samePt(p, q))) {
+        assert.equal(pointInPolygon(p[0], p[1], pa), false, `${idB} vertex inside ${idA}: ${p}`);
+      }
+    }
+  };
+  assertNoOverlap('parcel-barratt-31', 'parcel-dwh-31');
+  assertNoOverlap('parcel-tilia-greenway-view', 'parcel-hopkins-greenway-view');
+
+  for (const planId of ['v3-tilia-greenway-view-key', 'v3-hopkins-greenway-view-key']) {
+    const plan = inv.plans.find((p) => p.id === planId);
+    assert.ok(plan, `missing ${planId}`);
+    assert.equal(plan.coverageStatus, 'georeferenced_overlay');
+    assert.equal(plan.sourceTier, '2_developer_site_plan');
+    assert.ok(Array.isArray(plan.overlayAsset?.cropUV) && plan.overlayAsset.cropUV.length === 4);
+    assert.ok(plan.alignment?.independentCheckRmseM <= 2.0, `${planId} check RMSE too high: ${plan.alignment?.independentCheckRmseM}`);
   }
 });

@@ -69,7 +69,7 @@ export function createLabelsOverlay(container, { onSelect } = {}) {
     // 1. Key village / infrastructure / proposed labels (far view)
     const zoneLabels = new Map([
       ['v1-lakeview', { text: 'Lakeview', sub: 'Village 1 · Built', minDist: 920, maxDist: 3800 }],
-      ['v2-willow-grove', { text: 'Willow Grove', sub: 'Village 2 · Barratt & DWH', minDist: 2200, maxDist: 3800 }],
+      ['v2-willow-grove', { text: 'Willow Grove', sub: 'Village 2', minDist: 2200, maxDist: 3800 }],
       ['v3-cromwell-place', { text: 'Cromwell Place', sub: 'Village 3', minDist: 2200, maxDist: 3800 }],
       ['v4-harrowden-green', { text: 'Harrowden Green', sub: 'Village 4', minDist: 2200, maxDist: 3800 }],
       ['station-quarter', { text: 'Wixams Station', sub: 'Planned 2030', kind: 'proposed', minDist: 280, maxDist: 3400 }],
@@ -102,9 +102,11 @@ export function createLabelsOverlay(container, { onSelect } = {}) {
     const compactParcelLabels = new Map([
       ['parcel-barratt-31', (pr) => ['Barratt 3.1', (pr.priceRangeLabel || '').replace(/\s+/g, '') || 'Willow Grove']],
       ['parcel-barratt-r8r9', (pr) => ['Barratt R8–R9', (pr.priceRangeLabel || '').replace(/\s+/g, '') || 'Willow Grove']],
+      ['parcel-dwh-31', () => ['DWH 3.1', '£426k–£835k']],
       ['parcel-dwh-willow-grove', () => ['DWH R6–R7', '£426k–£835k']],
       ['parcel-dwh-r1a', () => ['DWH R1a', 'Approved · £426k–£835k']],
-      ['parcel-greenway-view', () => ['Tilia & Hopkins', '£420k+']],
+      ['parcel-tilia-greenway-view', () => ['Tilia · Greenway', 'From £420k']],
+      ['parcel-hopkins-greenway-view', () => ['Hopkins · Greenway', 'From £420k']],
       ['parcel-vistry-32', () => ['Vistry / Amplius', '133 homes']],
       ['parcel-royal-gardens', () => ['Abbey', '£239k–£635k']],
       ['parcel-cromwell-place-tw', () => ['Taylor Wimpey', '£445k–£600k+']],
@@ -114,7 +116,7 @@ export function createLabelsOverlay(container, { onSelect } = {}) {
     ]);
     for (const pr of parcels) {
       if (!pr.pts || pr.pts.length < 3) continue;
-      const [cx, cz] = parcelCentroid(pr.pts);
+      const [cx, cz] = Array.isArray(pr.labelXZ) ? pr.labelXZ : parcelCentroid(pr.pts);
       const fmt = compactParcelLabels.get(pr.id);
       const [text, sub] = fmt
         ? fmt(pr)

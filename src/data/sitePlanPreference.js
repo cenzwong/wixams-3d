@@ -28,6 +28,8 @@ const SALES_EQUIVALENTS = new Set([
   'v2-dwh-barratt-parcel31-ph2',
   'v2-dwh-willow-grove',
   'v2-dwh-barratt-willow-grove-2024',
+  'v2-dwh-overall-nov25',
+  'v3-tilia-hopkins-greenway-view-2025',
 ]);
 
 export function hasSalesEquivalent(planId) {
@@ -52,10 +54,16 @@ export function getPlanVersionMeta(plan) {
 }
 
 function getSalesCandidates(planId, { developer, parcel } = {}) {
+  const devLower = String(developer || '').toLowerCase();
+  const parLower = String(parcel || '').toLowerCase();
   const isBarratt =
-    String(developer || '').toLowerCase().includes('barratt')
-    || String(parcel || '').startsWith('barratt')
-    || String(parcel || '').startsWith('3-1-');
+    devLower.includes('barratt')
+    || parLower.startsWith('barratt')
+    || parLower.startsWith('3-1-');
+  const isHopkins = devLower.includes('hopkins') && !devLower.includes('tilia')
+    || parLower.includes('hopkins');
+  const isTilia = devLower.includes('tilia') && !devLower.includes('hopkins')
+    || parLower.includes('tilia');
 
   switch (planId) {
     case 'v2-barratt-r8r9-2021-planning':
@@ -72,6 +80,12 @@ function getSalesCandidates(planId, { developer, parcel } = {}) {
       return ['v2-dwh-r7-sales'];
     case 'v2-dwh-barratt-willow-grove-2024':
       return ['v2-dwh-r7-sales', 'v2-barratt-r8r9-2025-sales'];
+    case 'v2-dwh-overall-nov25':
+      return ['v2-dwh-31-2d-sales', 'v2-barratt-31-2b-sales'];
+    case 'v3-tilia-hopkins-greenway-view-2025':
+      if (isHopkins) return ['v3-hopkins-greenway-view-key', 'v3-tilia-greenway-view-key'];
+      if (isTilia) return ['v3-tilia-greenway-view-key', 'v3-hopkins-greenway-view-key'];
+      return ['v3-tilia-greenway-view-key', 'v3-hopkins-greenway-view-key'];
     default:
       return [];
   }
@@ -82,7 +96,7 @@ export function resolvePreferredPlanId(planId, entriesMap, { x, z, developer, pa
   if (!entriesMap?.has(planId)) return planId;
 
   const baseEntry = entriesMap.get(planId);
-  if (isSalesPlan(baseEntry.plan)) return planId;
+  if (!hasSalesEquivalent(planId) && isSalesPlan(baseEntry.plan)) return planId;
 
   const candidates = getSalesCandidates(planId, { developer, parcel })
     .map((id) => entriesMap.get(id))

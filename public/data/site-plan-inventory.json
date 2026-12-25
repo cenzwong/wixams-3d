@@ -11,15 +11,15 @@
     ],
     "summary": {
       "totalPlans": 31,
-      "georeferencedOverlays": 20,
+      "georeferencedOverlays": 22,
       "georeferencedPartial": 0,
-      "cataloguedNotGeoreferenced": 7,
+      "cataloguedNotGeoreferenced": 5,
       "missingPlans": 2,
       "supersededPlans": 2,
       "recordedConflicts": 4,
       "planCoverage": {
-        "savedGeoreferenced": 20,
-        "savedNotGeoreferenced": 4,
+        "savedGeoreferenced": 22,
+        "savedNotGeoreferenced": 2,
         "cataloguedUrlOnly": 3,
         "missingPlan": 2,
         "superseded": 2
@@ -2858,73 +2858,573 @@
     },
     {
       "id": "v3-tilia-greenway-view-key",
-      "title": "Tilia Homes \u2014 Greenway View Site Plan (Tilia Brochure Key)",
+      "title": "Tilia Homes \u2014 Greenway View Sales Site Plan",
       "developer": "Tilia Homes",
       "development": "Greenway View",
       "phase": "Tilia plots (63 private + shared affordable)",
       "village": "v3-cromwell-place",
       "villageName": "Cromwell Place (Village 3)",
-      "sourceTier": "3_brochure_elevation",
+      "sourceTier": "2_developer_site_plan",
       "drawingRef": "149600053-tilia-split-brochure p.25",
       "revision": "Oct 2025 (archived 2026-12-22)",
       "planningRef": "Shared with v3-tilia-hopkins-greenway-view-2025",
       "drawingDate": "2025-10",
       "format": "JPG (committed)",
       "url": "https://www.tiliahomes.co.uk/media/fgrexemy/149600053-tilia-split-brouchure-web-only_organized.pdf",
-      "coverageStatus": "catalogued_not_georeferenced",
+      "coverageStatus": "georeferenced_overlay",
       "geometryConfidence": "developer_illustrative",
       "planningStatus": "reserved_matters_approved",
       "plotDigitisationStatus": "complete_footprints",
       "overlayAsset": {
         "localPath": "./site-plans/tilia_greenway_view.jpg",
         "imageSize": [
-          1448,
-          2048
+          2048,
+          1448
         ],
-        "licensing": "third_party_repo_reference"
+        "licensing": "third_party_repo_reference",
+        "cropUV": [
+          0.01,
+          0.04,
+          0.62,
+          0.99
+        ]
       },
       "alignment": {
-        "method": "Saved in repo (public/site-plans/tilia_greenway_view.jpg); vector plots are georeferenced under the joint Greenway View overlay",
-        "rmseM": null
+        "method": "2D similarity fit to matched Tilia Greenway View roofs + held-out checks (brochure p.25)",
+        "rmseM": 0.83,
+        "independentCheckRmseM": 0.8,
+        "rotationDeg": 0.19,
+        "scale": 0.263398,
+        "gcpCount": 32,
+        "checkCount": 16,
+        "cornersXZ": [
+          [
+            -737.2,
+            -14.78
+          ],
+          [
+            -197.76,
+            -12.96
+          ],
+          [
+            -199.05,
+            368.44
+          ],
+          [
+            -738.48,
+            366.62
+          ]
+        ],
+        "checkDetails": [
+          {
+            "label": "167",
+            "errM": 2.91,
+            "pred": [
+              -661.2,
+              68.8
+            ],
+            "obs": [
+              -662.3,
+              66.1
+            ]
+          },
+          {
+            "label": "165",
+            "errM": 0.32,
+            "pred": [
+              -640.3,
+              51.2
+            ],
+            "obs": [
+              -640.3,
+              51.5
+            ]
+          },
+          {
+            "label": "112",
+            "errM": 0.62,
+            "pred": [
+              -635.0,
+              114.9
+            ],
+            "obs": [
+              -634.4,
+              114.8
+            ]
+          },
+          {
+            "label": "152",
+            "errM": 0.15,
+            "pred": [
+              -611.7,
+              80.0
+            ],
+            "obs": [
+              -611.8,
+              80.0
+            ]
+          },
+          {
+            "label": "96",
+            "errM": 0.16,
+            "pred": [
+              -606.7,
+              198.5
+            ],
+            "obs": [
+              -606.5,
+              198.4
+            ]
+          },
+          {
+            "label": "109",
+            "errM": 0.12,
+            "pred": [
+              -604.3,
+              104.2
+            ],
+            "obs": [
+              -604.2,
+              104.2
+            ]
+          },
+          {
+            "label": "141",
+            "errM": 0.25,
+            "pred": [
+              -575.9,
+              108.6
+            ],
+            "obs": [
+              -575.8,
+              108.8
+            ]
+          },
+          {
+            "label": "81",
+            "errM": 0.39,
+            "pred": [
+              -567.3,
+              218.9
+            ],
+            "obs": [
+              -567.0,
+              219.0
+            ]
+          },
+          {
+            "label": "140",
+            "errM": 0.11,
+            "pred": [
+              -560.6,
+              99.6
+            ],
+            "obs": [
+              -560.6,
+              99.7
+            ]
+          },
+          {
+            "label": "83",
+            "errM": 0.27,
+            "pred": [
+              -556.0,
+              224.2
+            ],
+            "obs": [
+              -555.8,
+              224.4
+            ]
+          },
+          {
+            "label": "84",
+            "errM": 0.28,
+            "pred": [
+              -551.0,
+              226.3
+            ],
+            "obs": [
+              -550.8,
+              226.5
+            ]
+          },
+          {
+            "label": "Plots 130\u2013138",
+            "errM": 0.77,
+            "pred": [
+              -542.0,
+              103.5
+            ],
+            "obs": [
+              -542.6,
+              104.0
+            ]
+          },
+          {
+            "label": "128",
+            "errM": 0.21,
+            "pred": [
+              -520.1,
+              142.6
+            ],
+            "obs": [
+              -519.9,
+              142.7
+            ]
+          },
+          {
+            "label": "72",
+            "errM": 0.05,
+            "pred": [
+              -505.5,
+              167.8
+            ],
+            "obs": [
+              -505.4,
+              167.8
+            ]
+          },
+          {
+            "label": "69",
+            "errM": 0.32,
+            "pred": [
+              -489.6,
+              197.8
+            ],
+            "obs": [
+              -489.8,
+              197.6
+            ]
+          },
+          {
+            "label": "66",
+            "errM": 0.16,
+            "pred": [
+              -476.4,
+              216.5
+            ],
+            "obs": [
+              -476.2,
+              216.5
+            ]
+          }
+        ],
+        "checkMedianM": 0.26,
+        "warning": "Tilia-branded sales site plan showing Tilia private plots (63 homes) and shared affordable homes; Hopkins plots greyed out.",
+        "uncertaintyNote": null
       },
-      "notes": "Tilia-branded colour-coded plot key extracted from Tilia's brochure p.25. All 55 Tilia buildings (63 private units) are already digitised in 3D.",
-      "planCoverage": "saved_not_georeferenced",
+      "notes": "Tilia-branded colour-coded plot key extracted from Tilia's brochure p.25. All 55 Tilia buildings (63 private units) are digitised in 3D.",
+      "planCoverage": "saved_georeferenced",
       "modelCoverage": "complete_footprints",
       "unitCounts": null
     },
     {
       "id": "v3-hopkins-greenway-view-key",
-      "title": "Hopkins Homes \u2014 Greenway View Site Plan (Hopkins Brochure Key)",
+      "title": "Hopkins Homes \u2014 Greenway View Sales Site Plan",
       "developer": "Hopkins Homes",
       "development": "Greenway View",
       "phase": "Hopkins plots (63 private + shared affordable)",
       "village": "v3-cromwell-place",
       "villageName": "Cromwell Place (Village 3)",
-      "sourceTier": "3_brochure_elevation",
+      "sourceTier": "2_developer_site_plan",
       "drawingRef": "tilia-homes-at-hopkins-brochure p.24",
       "revision": "Oct 2025 (archived 2026-12-22)",
       "planningRef": "Shared with v3-tilia-hopkins-greenway-view-2025",
       "drawingDate": "2025-10",
       "format": "JPG (committed)",
       "url": "https://www.hopkinshomes.co.uk/media/wywe3c4k/tilia-homes-at-hopkins-brochure.pdf",
-      "coverageStatus": "catalogued_not_georeferenced",
+      "coverageStatus": "georeferenced_overlay",
       "geometryConfidence": "developer_illustrative",
       "planningStatus": "reserved_matters_approved",
       "plotDigitisationStatus": "complete_footprints",
       "overlayAsset": {
         "localPath": "./site-plans/hopkins_greenway_view.jpg",
         "imageSize": [
-          1448,
-          2048
+          2048,
+          1448
         ],
-        "licensing": "third_party_repo_reference"
+        "licensing": "third_party_repo_reference",
+        "cropUV": [
+          0.01,
+          0.04,
+          0.62,
+          0.99
+        ]
       },
       "alignment": {
-        "method": "Saved in repo (public/site-plans/hopkins_greenway_view.jpg); vector plots are georeferenced under the joint Greenway View overlay",
-        "rmseM": null
+        "method": "2D similarity fit to matched Hopkins Greenway View roofs + held-out checks (brochure p.24)",
+        "rmseM": 0.93,
+        "independentCheckRmseM": 0.97,
+        "rotationDeg": -0.04,
+        "scale": 0.261979,
+        "gcpCount": 39,
+        "checkCount": 20,
+        "cornersXZ": [
+          [
+            -741.04,
+            -12.34
+          ],
+          [
+            -204.51,
+            -12.7
+          ],
+          [
+            -204.25,
+            366.65
+          ],
+          [
+            -740.78,
+            367.01
+          ]
+        ],
+        "checkDetails": [
+          {
+            "label": "14",
+            "errM": 0.42,
+            "pred": [
+              -707.6,
+              111.2
+            ],
+            "obs": [
+              -707.1,
+              111.3
+            ]
+          },
+          {
+            "label": "10",
+            "errM": 2.9,
+            "pred": [
+              -701.0,
+              153.1
+            ],
+            "obs": [
+              -702.2,
+              150.4
+            ]
+          },
+          {
+            "label": "7",
+            "errM": 0.17,
+            "pred": [
+              -685.6,
+              130.3
+            ],
+            "obs": [
+              -685.4,
+              130.4
+            ]
+          },
+          {
+            "label": "15",
+            "errM": 1.31,
+            "pred": [
+              -679.7,
+              179.0
+            ],
+            "obs": [
+              -678.6,
+              178.3
+            ]
+          },
+          {
+            "label": "2",
+            "errM": 0.14,
+            "pred": [
+              -676.0,
+              92.7
+            ],
+            "obs": [
+              -676.0,
+              92.6
+            ]
+          },
+          {
+            "label": "34",
+            "errM": 0.44,
+            "pred": [
+              -666.6,
+              160.8
+            ],
+            "obs": [
+              -666.4,
+              160.4
+            ]
+          },
+          {
+            "label": "32",
+            "errM": 0.61,
+            "pred": [
+              -662.9,
+              203.5
+            ],
+            "obs": [
+              -662.5,
+              203.1
+            ]
+          },
+          {
+            "label": "31",
+            "errM": 2.05,
+            "pred": [
+              -650.5,
+              190.2
+            ],
+            "obs": [
+              -648.8,
+              189.0
+            ]
+          },
+          {
+            "label": "27",
+            "errM": 0.33,
+            "pred": [
+              -616.4,
+              224.0
+            ],
+            "obs": [
+              -616.6,
+              224.3
+            ]
+          },
+          {
+            "label": "26",
+            "errM": 0.7,
+            "pred": [
+              -610.6,
+              237.2
+            ],
+            "obs": [
+              -610.8,
+              237.9
+            ]
+          },
+          {
+            "label": "44",
+            "errM": 0.27,
+            "pred": [
+              -580.5,
+              246.6
+            ],
+            "obs": [
+              -580.7,
+              246.8
+            ]
+          },
+          {
+            "label": "43",
+            "errM": 0.25,
+            "pred": [
+              -566.3,
+              254.9
+            ],
+            "obs": [
+              -566.4,
+              255.2
+            ]
+          },
+          {
+            "label": "41",
+            "errM": 0.45,
+            "pred": [
+              -547.2,
+              258.2
+            ],
+            "obs": [
+              -547.0,
+              257.8
+            ]
+          },
+          {
+            "label": "40",
+            "errM": 0.29,
+            "pred": [
+              -529.8,
+              265.7
+            ],
+            "obs": [
+              -530.0,
+              265.9
+            ]
+          },
+          {
+            "label": "46",
+            "errM": 1.49,
+            "pred": [
+              -515.5,
+              287.7
+            ],
+            "obs": [
+              -517.0,
+              287.6
+            ]
+          },
+          {
+            "label": "49",
+            "errM": 0.25,
+            "pred": [
+              -499.6,
+              313.5
+            ],
+            "obs": [
+              -499.8,
+              313.7
+            ]
+          },
+          {
+            "label": "51",
+            "errM": 0.62,
+            "pred": [
+              -488.1,
+              313.5
+            ],
+            "obs": [
+              -488.6,
+              313.8
+            ]
+          },
+          {
+            "label": "59",
+            "errM": 0.18,
+            "pred": [
+              -478.8,
+              263.3
+            ],
+            "obs": [
+              -478.8,
+              263.5
+            ]
+          },
+          {
+            "label": "64",
+            "errM": 0.27,
+            "pred": [
+              -467.1,
+              233.6
+            ],
+            "obs": [
+              -467.0,
+              233.8
+            ]
+          },
+          {
+            "label": "61",
+            "errM": 0.04,
+            "pred": [
+              -457.4,
+              267.3
+            ],
+            "obs": [
+              -457.4,
+              267.2
+            ]
+          }
+        ],
+        "checkMedianM": 0.38,
+        "warning": "Hopkins-branded sales site plan showing Hopkins private plots (63 homes) and shared affordable homes; Tilia plots greyed out.",
+        "uncertaintyNote": null
       },
-      "notes": "Hopkins-branded colour-coded plot key extracted from Hopkins' brochure p.24. All 63 Hopkins buildings (63 private units) are already digitised in 3D.",
-      "planCoverage": "saved_not_georeferenced",
+      "notes": "Hopkins-branded colour-coded plot key extracted from Hopkins' brochure p.24. All 63 Hopkins buildings (63 private units) are digitised in 3D.",
+      "planCoverage": "saved_georeferenced",
       "modelCoverage": "complete_footprints",
       "unitCounts": null
     },

@@ -137,3 +137,18 @@ test('Greenway View preserves exact 168 residential units and Plot 476 keeps cor
   assert.equal(p476.price, 409995);
   assert.equal(p476.detailViewerUrl, 'https://cenzwong.github.io/web/norbury/');
 });
+
+test('searchAll ranks separated Tilia and Hopkins Greenway View parcels first', () => {
+  const wg = readJson('public/data/willow-grove-plots.json').plots;
+  const dp = readJson('public/data/developer-plans.json');
+  const zones = readJson('public/data/town-zones.geojson');
+  const allPlots = [...wg, ...dp.plots];
+
+  const tiliaHits = searchAll('Tilia', allPlots, zones, [], dp.parcels);
+  assert.equal(tiliaHits[0].type, 'parcel');
+  assert.equal(tiliaHits[0].item.id, 'parcel-tilia-greenway-view');
+
+  const hopkinsHits = searchAll('Hopkins', allPlots, zones, [], dp.parcels);
+  assert.equal(hopkinsHits[0].type, 'parcel');
+  assert.equal(hopkinsHits[0].item.id, 'parcel-hopkins-greenway-view');
+});

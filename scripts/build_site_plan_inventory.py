@@ -71,10 +71,11 @@ def build_inventory() -> dict:
     dp_locked_path = REPO / "scripts" / "developer_plans_locked.json"
     dp_locked = json.load(open(dp_locked_path, encoding="utf-8")) if dp_locked_path.exists() else {}
     locked_tfs = dict(dp_locked.get("transforms", {}))
-    tf_dwh_fallback = REPO / "data-src" / "digitised" / "tf_dwh_locked.json"
-    if tf_dwh_fallback.exists():
-        for k, v in json.load(open(tf_dwh_fallback, encoding="utf-8")).items():
-            locked_tfs.setdefault(k, v)
+    for fb_name in ("tf_all_locked.json", "tf_dwh_locked.json"):
+        fb_path = REPO / "data-src" / "digitised" / fb_name
+        if fb_path.exists():
+            for k, v in json.load(open(fb_path, encoding="utf-8")).items():
+                locked_tfs.setdefault(k, v)
     counts_by_plan = dp_locked.get("countsByPlan", {})
     sup_by_plan = dp_locked.get("supersededOsmByPlan", {})
 
@@ -616,63 +617,65 @@ def build_inventory() -> dict:
         },
         {
             "id": "v3-tilia-greenway-view-key",
-            "title": "Tilia Homes — Greenway View Site Plan (Tilia Brochure Key)",
+            "title": "Tilia Homes — Greenway View Sales Site Plan",
             "developer": "Tilia Homes",
             "development": "Greenway View",
             "phase": "Tilia plots (63 private + shared affordable)",
             "village": "v3-cromwell-place",
             "villageName": "Cromwell Place (Village 3)",
-            "sourceTier": "3_brochure_elevation",
+            "sourceTier": "2_developer_site_plan",
             "drawingRef": "149600053-tilia-split-brochure p.25",
             "revision": "Oct 2025 (archived 2026-12-22)",
             "planningRef": "Shared with v3-tilia-hopkins-greenway-view-2025",
             "drawingDate": "2025-10",
             "format": "JPG (committed)",
             "url": "https://www.tiliahomes.co.uk/media/fgrexemy/149600053-tilia-split-brouchure-web-only_organized.pdf",
-            "coverageStatus": "catalogued_not_georeferenced",
+            "coverageStatus": "georeferenced_overlay",
             "geometryConfidence": "developer_illustrative",
             "planningStatus": "reserved_matters_approved",
             "plotDigitisationStatus": "complete_footprints",
             "overlayAsset": {
                 "localPath": "./site-plans/tilia_greenway_view.jpg",
-                "imageSize": [1448, 2048],
+                "imageSize": [2048, 1448],
                 "licensing": "third_party_repo_reference",
             },
-            "alignment": {
-                "method": "Saved in repo (public/site-plans/tilia_greenway_view.jpg); vector plots are georeferenced under the joint Greenway View overlay",
-                "rmseM": None,
-            },
-            "notes": "Tilia-branded colour-coded plot key extracted from Tilia's brochure p.25. All 55 Tilia buildings (63 private units) are already digitised in 3D.",
+            "alignment": overlay_align(
+                "tilia_greenway_view", 2048, 1448,
+                "2D similarity fit to matched Tilia Greenway View roofs + held-out checks (brochure p.25)",
+                "Tilia-branded sales site plan showing Tilia private plots (63 homes) and shared affordable homes; Hopkins plots greyed out.",
+            ),
+            "notes": "Tilia-branded colour-coded plot key extracted from Tilia's brochure p.25. All 55 Tilia buildings (63 private units) are digitised in 3D.",
         },
         {
             "id": "v3-hopkins-greenway-view-key",
-            "title": "Hopkins Homes — Greenway View Site Plan (Hopkins Brochure Key)",
+            "title": "Hopkins Homes — Greenway View Sales Site Plan",
             "developer": "Hopkins Homes",
             "development": "Greenway View",
             "phase": "Hopkins plots (63 private + shared affordable)",
             "village": "v3-cromwell-place",
             "villageName": "Cromwell Place (Village 3)",
-            "sourceTier": "3_brochure_elevation",
+            "sourceTier": "2_developer_site_plan",
             "drawingRef": "tilia-homes-at-hopkins-brochure p.24",
             "revision": "Oct 2025 (archived 2026-12-22)",
             "planningRef": "Shared with v3-tilia-hopkins-greenway-view-2025",
             "drawingDate": "2025-10",
             "format": "JPG (committed)",
             "url": "https://www.hopkinshomes.co.uk/media/wywe3c4k/tilia-homes-at-hopkins-brochure.pdf",
-            "coverageStatus": "catalogued_not_georeferenced",
+            "coverageStatus": "georeferenced_overlay",
             "geometryConfidence": "developer_illustrative",
             "planningStatus": "reserved_matters_approved",
             "plotDigitisationStatus": "complete_footprints",
             "overlayAsset": {
                 "localPath": "./site-plans/hopkins_greenway_view.jpg",
-                "imageSize": [1448, 2048],
+                "imageSize": [2048, 1448],
                 "licensing": "third_party_repo_reference",
             },
-            "alignment": {
-                "method": "Saved in repo (public/site-plans/hopkins_greenway_view.jpg); vector plots are georeferenced under the joint Greenway View overlay",
-                "rmseM": None,
-            },
-            "notes": "Hopkins-branded colour-coded plot key extracted from Hopkins' brochure p.24. All 63 Hopkins buildings (63 private units) are already digitised in 3D.",
+            "alignment": overlay_align(
+                "hopkins_greenway_view", 2048, 1448,
+                "2D similarity fit to matched Hopkins Greenway View roofs + held-out checks (brochure p.24)",
+                "Hopkins-branded sales site plan showing Hopkins private plots (63 homes) and shared affordable homes; Tilia plots greyed out.",
+            ),
+            "notes": "Hopkins-branded colour-coded plot key extracted from Hopkins' brochure p.24. All 63 Hopkins buildings (63 private units) are digitised in 3D.",
         },
         {
             "id": "v3-abbey-royal-gardens-svg",
@@ -1221,6 +1224,8 @@ def build_inventory() -> dict:
         "v2-dwh-31-2d-sales": [0.01, 0.05, 0.99, 0.93],
         "tc-urban-civic-26-00991-rem": [0.02, 0.03, 0.96, 0.87],
         "v3-tilia-hopkins-greenway-view-2025": [0.01, 0.02, 0.98, 0.98],
+        "v3-tilia-greenway-view-key": [0.01, 0.04, 0.62, 0.99],
+        "v3-hopkins-greenway-view-key": [0.01, 0.04, 0.62, 0.99],
         "v3-abbey-royal-gardens-svg": [0.08, 0.01, 0.99, 0.99],
         "v3-vistry-parcel32-archives-2025": [0.16, 0.04, 0.84, 0.84],
         "v4-bellway-brook-meadows-2026": [0.01, 0.04, 0.78, 0.98],

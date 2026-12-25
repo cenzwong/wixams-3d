@@ -5,12 +5,12 @@ Snapshot date: **2026-12-22** | Version `1.0`
 ## Coverage Summary
 
 - **Total catalogued plans / gaps:** 31
-- **Georeferenced raster overlays:** 20 (committed under `public/site-plans/`)
-- **Plan Coverage:** saved+georef=20, saved_only=4, url_only=3, missing=2, superseded=2
+- **Georeferenced raster overlays:** 22 (committed under `public/site-plans/`)
+- **Plan Coverage:** saved+georef=22, saved_only=2, url_only=3, missing=2, superseded=2
 - **Model Coverage:** complete=13, partial=6, roads/parcel=2, outline=1, conceptual=1, none=8
 - **Superseded OSM buildings (hidden in Future Build-out, preserved for Present Day):** 0
 - **Partially georeferenced (roads / conceptual blocks):** 0
-- **Catalogued, not yet georeferenced:** 7
+- **Catalogued, not yet georeferenced:** 5
 - **Missing site plans (Priority 1 gaps):** 2
 - **Superseded historic plans:** 2
 - **Recorded conflicts / discrepancies:** 4
@@ -36,8 +36,8 @@ Snapshot date: **2026-12-22** | Version `1.0`
 | Willow Grove (Village 2) | David Wilson Homes | David Wilson Homes — Willow Grove Parcel R1a Approved Site Layout | `1_approved_planning` | WIXRP-MCB-ZZ-ZZ-DR-A-0231 (D5-P4 (archived 2026-12-22)) | `georeferenced_overlay` | `verified_approved` | RMSE 0.2 m (indep. check 0.29 m, median 0.2 m) | [Link](https://edrms.bedford.gov.uk/OpenDocument.aspx?id=gUlHU29cw%2ftXzC1afrMi6w%3d%3d&name=20+02603+MAR+V009B.pdf) |
 | Willow Grove (Village 2) | L&Q | L&Q Willow Grove Historic Brochure | `3_brochure_elevation` | 9145-LQ-Willow-Grove (2019-11) | `superseded` | `inferred_schematic` | Not fitted | [Link](https://lqhomes.com/brookview/wp-content/uploads/sites/226/2019/11/9145-LQ-Willow-Grove-brochure_LR.pdf) |
 | Cromwell Place (Village 3) | Tilia Homes & Hopkins Homes | Tilia & Hopkins Homes — Greenway View (Joint Site Plan, 168 Homes) | `2_developer_site_plan` | greenway-view-site-map-clean-2 / brochures p.24–25 (Oct 2025 (archived 2026-12-22)) | `georeferenced_overlay` | `developer_illustrative` | RMSE 2.94 m (indep. check 2.16 m, median 1.26 m) | [Link](https://www.hopkinshomes.co.uk/media/kbch2doy/greenway-view-site-map-clean-2.jpg) |
-| Cromwell Place (Village 3) | Tilia Homes | Tilia Homes — Greenway View Site Plan (Tilia Brochure Key) | `3_brochure_elevation` | 149600053-tilia-split-brochure p.25 (Oct 2025 (archived 2026-12-22)) | `catalogued_not_georeferenced` | `developer_illustrative` | Not fitted | [Link](https://www.tiliahomes.co.uk/media/fgrexemy/149600053-tilia-split-brouchure-web-only_organized.pdf) |
-| Cromwell Place (Village 3) | Hopkins Homes | Hopkins Homes — Greenway View Site Plan (Hopkins Brochure Key) | `3_brochure_elevation` | tilia-homes-at-hopkins-brochure p.24 (Oct 2025 (archived 2026-12-22)) | `catalogued_not_georeferenced` | `developer_illustrative` | Not fitted | [Link](https://www.hopkinshomes.co.uk/media/wywe3c4k/tilia-homes-at-hopkins-brochure.pdf) |
+| Cromwell Place (Village 3) | Tilia Homes | Tilia Homes — Greenway View Sales Site Plan | `2_developer_site_plan` | 149600053-tilia-split-brochure p.25 (Oct 2025 (archived 2026-12-22)) | `georeferenced_overlay` | `developer_illustrative` | RMSE 0.83 m (indep. check 0.8 m, median 0.26 m) | [Link](https://www.tiliahomes.co.uk/media/fgrexemy/149600053-tilia-split-brouchure-web-only_organized.pdf) |
+| Cromwell Place (Village 3) | Hopkins Homes | Hopkins Homes — Greenway View Sales Site Plan | `2_developer_site_plan` | tilia-homes-at-hopkins-brochure p.24 (Oct 2025 (archived 2026-12-22)) | `georeferenced_overlay` | `developer_illustrative` | RMSE 0.93 m (indep. check 0.97 m, median 0.38 m) | [Link](https://www.hopkinshomes.co.uk/media/wywe3c4k/tilia-homes-at-hopkins-brochure.pdf) |
 | Cromwell Place (Village 3) | Abbey New Homes | Abbey Royal Gardens Phase 1 & 2 Vector Site Layout | `2_developer_site_plan` | 06253-03 (2021-12 (archived 2026-12-22)) | `georeferenced_overlay` | `developer_illustrative` | RMSE 1.78 m (indep. check 2.36 m, median 1.88 m) | [Link](https://www.abbeynewhomes.co.uk/wp-content/uploads/2021/12/06253-03-Abbey-Homes-Royal-Gardens-Ph1_2-SVG-1.svg) |
 | Cromwell Place (Village 3) | Taylor Wimpey | Taylor Wimpey Cromwell Place Phase 1 Site Plan | `2_developer_site_plan` | Cromwell-Place-web_siteplan (Archived 2026-12-22) | `georeferenced_overlay` | `developer_illustrative` | RMSE 0.67 m (indep. check 2.13 m, median 2.5 m) | [Link](https://www.taylorwimpey.co.uk/-/twdxmedia/Images/Business-Units/South-Midlands/Sales/Cromwell-Place/Cromwell-Place-web_siteplan.jpg) |
 | Cromwell Place (Village 3) | Taylor Wimpey | Taylor Wimpey Cromwell Place Phase 2 Site Plan | `2_developer_site_plan` | Cromwel-Place-Phase-2-Siteplan-WEB-(1) (Archived 2026-12-22) | `georeferenced_overlay` | `developer_illustrative` | RMSE 0.32 m (indep. check 0.6 m, median 0.55 m) | [Link](https://www.taylorwimpey.co.uk/-/twdxmedia/Images/Business-Units/South-Midlands/Sales/Cromwell-Place/Cromwel-Place-Phase-2-Siteplan-WEB-%281%29.png) |

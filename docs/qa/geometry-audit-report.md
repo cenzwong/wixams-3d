@@ -12,8 +12,8 @@
 | Shared-wall terrace contacts (<0.5 m² & <5%) | 29 |
 | Zero-nudge max raw→output displacement | 0.0000 m (0/1165 >2 cm) |
 | Cross-plan duplicates dropped (>35% area) | 1 |
-| OSM roads corridor-clipped | 132 |
-| Road graph components / disconnected plan roads | 15 / 2 |
+| OSM roads corridor-clipped | 133 |
+| Road graph components / disconnected plan roads | 18 / 2 |
 | Plot 476 reaches wider Wixams network | True |
 | Dev greens crossed by vehicular roads | 0 |
 | Dev greens containing buildings | 0 |
@@ -51,6 +51,8 @@
 | `v2-dwh-barratt-willow-grove-2024` | 7.5 | 11.45 | 11.45 | 1 | `approximate` |
 | `v2-dwh-willow-grove-r1a` | 0.2 | 0.29 | 0.47 | 4 | `detailed_ok` |
 | `v3-tilia-hopkins-greenway-view-2025` | 2.94 | 2.16 | 3.49 | 3 | `approximate_moderate` |
+| `v3-tilia-greenway-view-key` | 0.83 | 0.8 | 2.91 | 16 | `detailed_ok` |
+| `v3-hopkins-greenway-view-key` | 0.93 | 0.97 | 2.9 | 20 | `detailed_ok` |
 | `v3-abbey-royal-gardens-svg` | 1.78 | 2.36 | 3.28 | 3 | `approximate_moderate` |
 | `v3-taylor-wimpey-ph1` | 0.67 | 2.13 | 2.62 | 3 | `approximate_moderate` |
 | `v3-taylor-wimpey-ph2` | 0.32 | 0.6 | 0.81 | 2 | `approximate_moderate` |

@@ -741,6 +741,24 @@ def main() -> None:
         bm.save(VER / ver_name)
 
     final_buildings = [b for b in dwh["buildings"] if b["id"] not in subdivided_ids] + new_buildings
+    # Reclassify remaining outer West/South Ph2 blocks and V2-BARRATT-31P1-11 to DWH (zero-nudge safe)
+    reclassified_perimeter = 0
+    for b in final_buildings:
+        if b.get("parcel") == "barratt-31-ph2-approved" and ((b["x"] < -360 and b["z"] > 365) or b["z"] > 550):
+            b["developer"] = "David Wilson Homes"
+            b["parcel"] = "dwh-31-ph2"
+            b["parcelName"] = "Willow Grove · DWH Parcel 3.1 Ph 2"
+            if b.get("houseType", "").startswith("Parcel 3.1 "):
+                b["houseType"] = "Willow Grove " + b["houseType"][len("Parcel 3.1 "):]
+            reclassified_perimeter += 1
+        elif b["id"] == "V2-BARRATT-31P1-11":
+            b["developer"] = "David Wilson Homes"
+            b["parcel"] = "dwh-31-ph1"
+            b["parcelName"] = "Willow Grove · DWH Parcel 3.1 (Ph 1)"
+            if b.get("houseType", "").startswith("Parcel 3.1 "):
+                b["houseType"] = "Willow Grove " + b["houseType"][len("Parcel 3.1 "):]
+            reclassified_perimeter += 1
+
     seen_ids = set()
     for b in final_buildings:
         if b["id"] in seen_ids:

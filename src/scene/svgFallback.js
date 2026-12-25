@@ -93,8 +93,7 @@ export function mountSvgFallback(stage, uiRoot, data, { reason = 'WebGL unavaila
 
   for (const pr of parcels) {
     if (!pr.pts?.length) continue;
-    const devKey = pr.developer === 'Tilia & Hopkins' ? 'Tilia Homes' : pr.developer;
-    const color = DEVELOPER_STYLES[devKey]?.color || '#3a6cac';
+    const color = DEVELOPER_STYLES[pr.developer]?.color || '#3a6cac';
     const poly = el('polygon', {
       points: ptsAttr(pr.pts),
       fill: color,
@@ -154,8 +153,9 @@ export function mountSvgFallback(stage, uiRoot, data, { reason = 'WebGL unavaila
     if (!pr.pts?.length) continue;
     const xs = pr.pts.map((q) => q[0]);
     const zs = pr.pts.map((q) => q[1]);
-    const cx = (Math.min(...xs) + Math.max(...xs)) * 0.5;
-    const cz = (Math.min(...zs) + Math.max(...zs)) * 0.5;
+    const [cx, cz] = Array.isArray(pr.labelXZ)
+      ? pr.labelXZ
+      : [(Math.min(...xs) + Math.max(...xs)) * 0.5, (Math.min(...zs) + Math.max(...zs)) * 0.5];
     const lbl = el('text', {
       x: cx.toFixed(1),
       y: cz.toFixed(1),
@@ -181,7 +181,8 @@ export function mountSvgFallback(stage, uiRoot, data, { reason = 'WebGL unavaila
       <button type="button" class="view-pill" id="svg-jump-476">Plot 476</button>
       <button type="button" class="view-pill" id="svg-jump-dwh">DWH R6–R7</button>
       <button type="button" class="view-pill" id="svg-jump-dwh-r1a">DWH R1a</button>
-      <button type="button" class="view-pill" id="svg-jump-gw">Greenway View</button>
+      <button type="button" class="view-pill" id="svg-jump-tilia">Tilia GW</button>
+      <button type="button" class="view-pill" id="svg-jump-hopkins">Hopkins GW</button>
       <button type="button" class="view-pill" id="svg-jump-all">Whole Town</button>
     </nav>
     <div class="topbar__meta">
@@ -242,7 +243,14 @@ export function mountSvgFallback(stage, uiRoot, data, { reason = 'WebGL unavaila
     const pr = parcels.find((x) => x.id === 'parcel-dwh-r1a');
     if (pr) { focusBox(145, 210, 320); showCard(pr.name, pr.developer, `${pr.unitSummary} · ${pr.priceRangeLabel}`, pr.note); }
   };
-  bar.querySelector('#svg-jump-gw').onclick = () => focusBox(-590, 90, 420);
+  bar.querySelector('#svg-jump-tilia').onclick = () => {
+    const pr = parcels.find((x) => x.id === 'parcel-tilia-greenway-view');
+    if (pr) { focusBox(-585, 130, 340); showCard(pr.name, pr.developer, `${pr.unitSummary} · ${pr.priceRangeLabel}`, pr.note); }
+  };
+  bar.querySelector('#svg-jump-hopkins').onclick = () => {
+    const pr = parcels.find((x) => x.id === 'parcel-hopkins-greenway-view');
+    if (pr) { focusBox(-615, 245, 340); showCard(pr.name, pr.developer, `${pr.unitSummary} · ${pr.priceRangeLabel}`, pr.note); }
+  };
   bar.querySelector('#svg-jump-all').onclick = () => { vb = { x: -1200, y: -900, w: 2200, h: 1700 }; applyVb(); };
   bar.querySelector('#svg-proposed').onchange = (e) => {
     conceptualVisible = e.target.checked;

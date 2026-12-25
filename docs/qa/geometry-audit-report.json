@@ -16,7 +16,7 @@
     "zeroNudgeDisplaced": 0,
     "zeroNudgeMaxDeltaM": 0.0,
     "droppedCrossPlanDuplicates": 1,
-    "clippedOsmRoads": 132,
+    "clippedOsmRoads": 133,
     "disconnectedPlanRoads": 2,
     "plot476InMainComponent": true,
     "devGreensCrossedByRoads": 0,
@@ -2468,13 +2468,13 @@
     ]
   },
   "roadGraph": {
-    "vehicularRoads": 946,
-    "componentCount": 15,
-    "mainComponentSize": 913,
+    "vehicularRoads": 945,
+    "componentCount": 18,
+    "mainComponentSize": 909,
     "plot476Reachability": {
       "nearestRoad": "wg31b-hazel-road",
       "inMainComponent": true,
-      "componentSize": 913,
+      "componentSize": 909,
       "reachesAlderStreet": true,
       "reachesRowanRoad": true,
       "reachesWiderArterials": true
@@ -2619,6 +2619,24 @@
       "maxCheckM": 3.49,
       "checkCount": 3,
       "grade": "approximate_moderate"
+    },
+    {
+      "id": "v3-tilia-greenway-view-key",
+      "title": "Tilia Homes \u2014 Greenway View Sales Site Plan",
+      "fitRmseM": 0.83,
+      "checkRmseM": 0.8,
+      "maxCheckM": 2.91,
+      "checkCount": 16,
+      "grade": "detailed_ok"
+    },
+    {
+      "id": "v3-hopkins-greenway-view-key",
+      "title": "Hopkins Homes \u2014 Greenway View Sales Site Plan",
+      "fitRmseM": 0.93,
+      "checkRmseM": 0.97,
+      "maxCheckM": 2.9,
+      "checkCount": 20,
+      "grade": "detailed_ok"
     },
     {
       "id": "v3-abbey-royal-gardens-svg",

@@ -219,18 +219,19 @@ export function mountAppUI({
         <div class="zone-group-label">Villages</div>
         <div class="nav-list">
           <button type="button" class="nav-item" data-view="v1-lakeview"><span>Lakeview</span><small>V1 · Built</small></button>
-          <button type="button" class="nav-item" data-view="v2-willow-grove"><span>Willow Grove</span><small>V2 · Barratt &amp; DWH</small></button>
+          <button type="button" class="nav-item" data-view="v2-willow-grove"><span>Willow Grove</span><small>V2 · Active</small></button>
           <button type="button" class="nav-item" data-view="v3-cromwell-place"><span>Cromwell Place</span><small>V3</small></button>
           <button type="button" class="nav-item" data-view="v4-harrowden-green"><span>Harrowden Green</span><small>V4</small></button>
         </div>
         <div class="zone-group-label">Key Developments</div>
         <div class="nav-list">
-          <button type="button" class="nav-item" data-view="parcel-barratt-31"><span>Parcel 3.1 · Barratt</span><small>£257k – £539k</small></button>
-          <button type="button" class="nav-item" data-view="parcel-dwh-31"><span>David Wilson · Parcel 3.1</span><small>Ph 1 &amp; 2 · 254 homes</small></button>
+          <button type="button" class="nav-item" data-view="parcel-barratt-31"><span>Barratt · Parcel 3.1</span><small>£257k – £539k</small></button>
           <button type="button" class="nav-item" data-view="parcel-barratt-r8r9"><span>Barratt · Parcels R8–R9</span><small>142 plots</small></button>
+          <button type="button" class="nav-item" data-view="parcel-dwh-31"><span>David Wilson · Parcel 3.1</span><small>Ph 1 &amp; 2 · 254 homes</small></button>
           <button type="button" class="nav-item" data-view="parcel-dwh-willow-grove"><span>David Wilson · R6–R7</span><small>Approved · Built &amp; Planned</small></button>
           <button type="button" class="nav-item" data-view="parcel-dwh-r1a"><span>David Wilson · R1a</span><small>Approved · Built &amp; Planned</small></button>
-          <button type="button" class="nav-item" data-view="parcel-greenway-view"><span>Greenway View</span><small>Tilia &amp; Hopkins</small></button>
+          <button type="button" class="nav-item" data-view="parcel-tilia-greenway-view"><span>Tilia · Greenway View</span><small>Tilia Homes · 63 homes</small></button>
+          <button type="button" class="nav-item" data-view="parcel-hopkins-greenway-view"><span>Hopkins · Greenway View</span><small>Hopkins Homes · 63 homes</small></button>
           <button type="button" class="nav-item" data-view="parcel-royal-gardens"><span>Royal Gardens</span><small>Abbey Homes</small></button>
           <button type="button" class="nav-item" data-view="parcel-vistry-32"><span>Parcel 3.2 North</span><small>Vistry / Amplius</small></button>
           <button type="button" class="nav-item" data-view="parcel-cromwell-place-tw"><span>Cromwell Place</span><small>Taylor Wimpey</small></button>
@@ -769,7 +770,9 @@ export function mountAppUI({
     }
     const active = getActiveFilters();
     if (active.length) {
-      const parcelPlots = plots.filter((p) => p.sitePlanId === parcel.sitePlanId);
+      const parcelPlots = plots.filter(
+        (p) => p.sitePlanId === parcel.sitePlanId || (p.developer === parcel.developer && p.village === parcel.village)
+      );
       if (parcelPlots.length && !filterPlots(parcelPlots, state.filters).length) {
         renderFilterConflictBanner(parcel.name);
       }
@@ -811,7 +814,8 @@ export function mountAppUI({
     }
 
     if (viewId.startsWith('parcel-')) {
-      const parcel = (data.developerParcels || []).find((p) => p.id === viewId);
+      const resolvedId = viewId === 'parcel-greenway-view' ? 'parcel-tilia-greenway-view' : viewId;
+      const parcel = (data.developerParcels || []).find((p) => p.id === resolvedId);
       if (parcel) {
         selectParcel(parcel, { fly: true });
       } else {
@@ -899,7 +903,8 @@ export function mountAppUI({
     if (dim === '2d' || dim === '3d') setCameraDim(dim);
     if (mode && VISUAL_MODES.some((m) => m.id === mode)) setVisualMode(mode);
     if (parcelId) {
-      const pr = (data.developerParcels || []).find((x) => x.id === parcelId);
+      const resolvedParcelId = parcelId === 'parcel-greenway-view' ? 'parcel-tilia-greenway-view' : parcelId;
+      const pr = (data.developerParcels || []).find((x) => x.id === resolvedParcelId);
       if (pr) {
         if (cv === 'source-plans' && pr.sitePlanId) {
           const targetId = resolveOverlayId(pr.sitePlanId, { developer: pr.developer, parcel: pr.id });
