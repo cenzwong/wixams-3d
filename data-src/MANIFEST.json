@@ -1,13 +1,13 @@
 {
   "policy": "Canonical versioned inputs for reproducible data generation. Digitised vectors are frozen inputs; optional re-digitisation uses $WIXAMS_DIGITISE_WORKDIR.",
-  "fileCount": 16,
+  "fileCount": 18,
   "files": [
     {
       "path": "data-src/digitised/dwh_digitised.json",
-      "sha256": "740b886e7599bc60e7acaa3b839123e3aa3852e4473534276fca5ca6001ceb27",
-      "bytes": 134087,
+      "sha256": "7c608b9d9daae12dd75f41efe3338c0e5b5e682963c49b8f29845e70c816570b",
+      "bytes": 1219295,
       "origin": "S2 (740e7403) / digitise_dwh_willow_grove.py",
-      "description": "Frozen digitised David Wilson Homes R6-R7 building blocks (43 blocks)",
+      "description": "Digitised DWH Willow Grove R6-R7, R1a (planned + built OSM), Parcel 3.1 Ph 1 & Ph 2 enriched with live dwh.co.uk dev001897 retail plots, prices & statuses",
       "licence": "Derivative of Bedford Borough Council approved planning layout 20/02603/MAR"
     },
     {
@@ -36,10 +36,10 @@
     },
     {
       "path": "data-src/digitised/other_developers_digitised.json",
-      "sha256": "1bf7084855e71f97e6b8913c3b65635a88f85a09e7f26602641156bd9a3d5fbe",
-      "bytes": 551405,
+      "sha256": "1144f27a10c9e6de9f0e01b4d792e6f88c40234d4b7d57815b9656f45efcdd69",
+      "bytes": 630530,
       "origin": "S2 (740e7403) / digitise_other_developers.py",
-      "description": "Frozen digitised Abbey SVG, Bellway, Taylor Wimpey Ph 1/2 & Vistry Parcel 3.2 vectors",
+      "description": "Digitised Abbey SVG, Bellway (+ built OSM), Taylor Wimpey Ph 1/2 & Vistry Parcel 3.2 vectors",
       "licence": "Derivative of developer/council site plans; third-party copyright"
     },
     {
@@ -52,10 +52,10 @@
     },
     {
       "path": "data-src/digitised/tf_dwh_locked.json",
-      "sha256": "ca7043a0aa8a3192f698041ca44023181086f0f3733805b4448bfb4f9eeae4ec",
-      "bytes": 5435,
+      "sha256": "1fcfe8f9e66019ba2e9232cc945cec3fc6f096e99f521b321d5bc15c3aa9a299",
+      "bytes": 38036,
       "origin": "S2 (740e7403) / digitise_dwh_willow_grove.py",
-      "description": "Locked similarity transforms for DWH Willow Grove approved layouts",
+      "description": "Locked similarity transforms for DWH Willow Grove (0231, 0232, 0233, S73), Parcel 3.1 Ph 1 & Ph 2, Town Centre Block Plan, and live DWH retail plans (3.1, R7, 3.1 2D)",
       "licence": "Original georeferencing parameters derived from GCPs"
     },
     {
@@ -105,6 +105,22 @@
       "origin": "S1 (cb7f3ebc)",
       "description": "Barratt Homes Willow Grove public development page snapshot (2026-12-22)",
       "licence": "Third-party copyright (Barratt Developments); kept for reproducibility"
+    },
+    {
+      "path": "data-src/raw/dwh_isp.json.gz",
+      "origin": "Live ego-browser capture (2026-12-25)",
+      "description": "David Wilson Homes Willow Grove ISP plot API snapshot (/api/search/dev001897/isp, 429 records)",
+      "licence": "Third-party copyright (Barratt Redrow / David Wilson Homes); kept for reproducibility",
+      "bytes": 31003,
+      "sha256": "fd5f0a051d3ea399dc21d3c2e51ad96998add68cdefff700afab9018034e3cd4"
+    },
+    {
+      "path": "data-src/raw/dwh_willow.html.gz",
+      "origin": "Live ego-browser capture (2026-12-25)",
+      "description": "David Wilson Homes Willow Grove public development page snapshot (3 [data-map-config] widgets + Overall plan)",
+      "licence": "Third-party copyright (Barratt Redrow / David Wilson Homes); kept for reproducibility",
+      "bytes": 89584,
+      "sha256": "092e73f4110b197a53acc724b374a20b858211626c57c1bb3092b519578f601c"
     },
     {
       "path": "data-src/raw/osm_tile_e.json.gz",

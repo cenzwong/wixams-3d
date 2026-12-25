@@ -16,17 +16,17 @@ DATA = REPO / "public" / "data"
 LOCKED = REPO / "scripts" / "developer_plans_locked.json"
 
 BARRATT_DATA_GAP_NOTE = (
-    "Covers Barratt Homes Willow Grove parcels (R8/R9, 3.1 1B, 3.1 2B) extracted from the public "
-    "site-plan snapshot. David Wilson Homes Willow Grove approved planning layouts (20/02603/MAR "
-    "Parcels R6–R7 & R1a, plus 23/01616/M73 S73 overall) are now archived in public/site-plans/ and "
-    "georeferenced in developer-plans.json; live retail sales availability on dwh.co.uk remains "
-    "Incapsula-gated."
+    "Covers Barratt Homes Willow Grove active ISP plots (R8/R9, 3.1 1B, 3.1 2B) plus approved "
+    "Parcel 3.1 Phase 1 (CB/22/00880/RM, V41005-102Q) & Phase 2 Oct 2026 (CB/26/02062/VOC, "
+    "V41009-102-O) footprints for both Barratt and David Wilson Homes, Bedford Borough "
+    "20/02603/MAR R6–R7 & R1a (planned CAD + built OSM), AND live captured David Wilson Homes "
+    "Willow Grove ISP retail data (dwh.co.uk dev001897 snapshot 2026-12-25: 429 records, 3 "
+    "georeferenced interactive site plans 3.1, R7 & 3.1 2D, and Nov 2025 overall plan)."
 )
 
 BARRATT_2B_ALIGNMENT_WARNING = (
-    "Re-aligned from old 2-point stitch (27.18 m check error) onto validated 10-GCP fit "
-    "(fit RMSE 4.77 m; 8-plot 1B ghost-house check RMSE 16.78 m). Plot 467 NW anchor merits "
-    "final survey verification."
+    "Re-aligned onto 6 shared Parcel 3.1 (1B) ghost-house & junction GCPs along Hazel Rd / Alder St "
+    "(sub-metre fit & check RMSE)."
 )
 
 MASTERPLAN_ROADS_TITLE = (
@@ -40,13 +40,13 @@ DEV_PLANS_TITLE = (
 )
 
 KNOWN_GAPS = [
-    "David Wilson Homes live retail sales listings on dwh.co.uk (dev001897) remain behind an Incapsula anti-bot gate, so live retail sales status is unknown. Official approved council planning layouts (Bedford Borough 20/02603/MAR R6–R7 & R1a, and 23/01616/M73 S73 overall) ARE archived in public/site-plans/, georeferenced, and digitised (43 DWH R6–R7 building blocks).",
-    "Vistry / Amplius Parcel 3.2 North (BorBPC65/4/20) is approximately georeferenced (fit RMSE 13.51 m, independent check RMSE 16.35 m) pending official council CAD/survey tie-in; merged roof blocks represent ~95 estimated units across the 133-home permission.",
-    "Barratt Parcel 3.1 (2B) was re-aligned from the old 2-point stitch (27.18 m error) onto a validated 10-GCP fit (fit RMSE 4.77 m; 8-point 1B ghost-house check RMSE 16.78 m). Plot 467 NW anchor still merits verification against official council drawings.",
+    "David Wilson Homes live retail sales listings & interactive site plans on dwh.co.uk (dev001897: 3.1, R7, 3.1 2D, plus Nov 2025 Overall plan) were captured directly on 2026-12-25 (429 ISP records; 3.1, R7 & 3.1 2D georeferenced to 0.28–1.30 m check RMSE). Note: 107 future-release Parcel 3.1 Phase 2 plots are not yet in the live ISP feed, and the Nov 2025 overall marketing aerial is kept non-georeferenced due to inter-parcel scale distortion.",
+    "Vistry / Amplius Parcel 3.2 North (BorBPC65/4/20) is approximately georeferenced (fit RMSE 4.17 m, independent check RMSE 5.76 m) pending official council CAD/survey tie-in.",
+    "Barratt Parcel 3.1 (2B) is aligned onto 6 shared 1B ghost-house GCPs (fit RMSE 0.35 m, check RMSE 0.24 m); official Parcel 3.1 Phase 2 Rev O CAD (V41009-102-O) is also overlaid (fit 1.24 m, check 2.03 m).",
     "Village 1 (Lakeview) historical developer site plans (Bloor, Careys, Lagan, Leech, Miller Pilgrims Gate, Taylor Wimpey Heritage Park) are not yet collected; existing buildings render from OpenStreetMap.",
-    "Physical construction status outside OSM building=construction footprints remains unverified; retail sales status is never treated as construction evidence.",
+    "Physical construction status outside OSM building=construction / completed footprints remains unverified; retail sales status is never treated as construction evidence.",
     "Roof shapes and heights for digitised developer buildings are illustrative schematic extrusions pending detailed approved elevation drawings.",
-    "Town Centre (26/00991/REM), Station Quarter (planned 2030 opening), Wixam Park / MA3, Mill View, Land South of Wixams, and Medbury Village are proposed / unbuilt.",
+    "Town Centre (26/00991/REM / CB/26/01666/RM — Town Square block plan 250039-0501-P-01 now overlaid), Station Quarter (planned 2030 opening), Wixam Park / MA3, Mill View, Land South of Wixams, and Medbury Village are proposed / unbuilt.",
     "Official Bedford Borough Housing Monitoring Report figures are borough-level aggregates as of 31 March 2025, not live 2026 plot-level completion counts.",
 ]
 

@@ -6,13 +6,13 @@
 
 | Metric | Count |
 | --- | ---: |
-| Total road polylines | 1334 |
+| Total road polylines | 1286 |
 | Developer / masterplan vehicular roads | 42 (84 endpoints) |
 | Plan endpoints > 10 m from another active vehicular road | 20 |
 | Plan endpoints 2.5–10 m away (possible seam errors) | 19 |
 | Superseded OSM roads (`sup` flag; retained for Present Day) | 0 |
 | Active OSM roads with 30–60% overlap (manual review) | 0 |
-| Minor OSM service roads (`driveway` / `parking_aisle` / `drive-through`) | 347 |
+| Minor OSM service roads (`driveway` / `parking_aisle` / `drive-through`) | 323 |
 
 ## (a) Developer / Masterplan Endpoints > 10 m
 

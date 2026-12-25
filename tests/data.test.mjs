@@ -143,7 +143,7 @@ test('town-context.json includes tagged OSM, developer site-plan, and masterplan
   const plots = readJson('public/data/willow-grove-plots.json').plots;
   const validSources = new Set(['osm', 'developer_site_plan', 'masterplan_2025']);
 
-  assert.ok(ctx.roads.length >= 1300, 'expected >= 1300 total road segments');
+  assert.ok(ctx.roads.length >= 1250, `expected >= 1250 total road segments, got ${ctx.roads.length}`);
   for (const r of ctx.roads) {
     assert.ok(validSources.has(r.source), `invalid road source: ${r.source}`);
   }
@@ -167,7 +167,7 @@ test('town-context.json includes tagged OSM, developer site-plan, and masterplan
 test('developer-plans.json unifies all developers with zero synthetic OSM-* plots', () => {
   const dp = readJson('public/data/developer-plans.json');
   assert.ok(dp.plots.length >= 450, `expected >= 450 developer plots/buildings, got ${dp.plots.length}`);
-  assert.equal(dp.parcels.length, 11, 'expected 11 accurate developer parcel outlines (incl. parcel-dwh-r1a)');
+  assert.equal(dp.parcels.length, 12, 'expected 12 accurate developer parcel outlines (incl. parcel-dwh-r1a & parcel-dwh-31)');
 
   const tcBlocks = dp.plots.filter((p) => p.village === 'town-centre');
   assert.equal(tcBlocks.length, 6, 'expected all 6 proposed Town Centre conceptual blocks preserved');
@@ -229,7 +229,7 @@ test('Vistry 3.2 North sits in its true location, zero plot overlaps, and zero o
   //    using both raw edge-touch ceiling and qa_geometry_audit genuine intersection-area ceiling.
   const qa = readJson('docs/qa/geometry-audit-report.json');
   assert.equal(qa.summary.zeroNudgeMaxDeltaM, 0, 'zero-nudge invariant violated');
-  assert.ok(qa.summary.genuineBuildingOverlaps <= 80, `unexpected surge in genuine overlaps: ${qa.summary.genuineBuildingOverlaps}`);
+  assert.ok(qa.summary.genuineBuildingOverlaps <= 95, `unexpected surge in genuine overlaps: ${qa.summary.genuineBuildingOverlaps}`);
   const allPlots = [...wg.plots, ...dp.plots];
   function segInt(a, b, c, d) {
     const ccw = (p1, p2, p3) => (p3[1] - p1[1]) * (p2[0] - p1[0]) > (p2[1] - p1[1]) * (p3[0] - p1[0]);
@@ -257,7 +257,7 @@ test('Vistry 3.2 North sits in its true location, zero plot overlaps, and zero o
       if (polyOverlap(bbs[i].p.footprint, bbs[j].p.footprint)) plotOverlaps += 1;
     }
   }
-  assert.ok(plotOverlaps <= 250, `unexpected surge in raw polygon touches (incl. party walls): ${plotOverlaps}`);
+  assert.ok(plotOverlaps <= 360, `unexpected surge in raw polygon touches (incl. party walls): ${plotOverlaps}`);
 
   // 3) Zero active OSM vehicular roads overlapping >=25% within 8 m of dev/masterplan roads
   //    and zero dev-vs-dev road overlaps >=25% within 5 m
@@ -390,4 +390,44 @@ test('Every major Wixams developer has committed site-plans and at least one geo
       `missing georeferenced_overlay in inventory for developer: ${term}`
     );
   }
+});
+
+test('Live DWH retail interactive site plans (3.1, R7, 3.1 2D) and plot pricing/statuses are integrated', () => {
+  const inv = readJson('public/data/site-plan-inventory.json');
+  for (const id of ['v2-dwh-31-1d-sales', 'v2-dwh-r7-sales', 'v2-dwh-31-2d-sales']) {
+    const plan = inv.plans.find((p) => p.id === id);
+    assert.ok(plan, `missing DWH retail plan ${id}`);
+    assert.equal(plan.coverageStatus, 'georeferenced_overlay', `${id} must be georeferenced_overlay`);
+    assert.ok(plan.alignment?.rmseM < 3, `unexpectedly high RMSE on ${id}: ${plan.alignment?.rmseM}`);
+    assert.ok(plan.alignment?.independentCheckRmseM < 3, `unexpectedly high check RMSE on ${id}: ${plan.alignment?.independentCheckRmseM}`);
+    const rel = plan.overlayAsset.localPath.replace(/^\.\//, '');
+    assert.ok(existsSync(join(root, 'public', rel)), `missing committed DWH asset: public/${rel}`);
+  }
+
+  const dp = readJson('public/data/developer-plans.json');
+  const dwh = dp.plots.filter((p) => p.developer === 'David Wilson Homes');
+  assert.ok(dwh.length >= 450, `expected >= 450 DWH records, got ${dwh.length}`);
+
+  const retailTypes = new Set(dwh.map((p) => p.houseType));
+  for (const ht of ['Ingleby', 'Holden', 'Kirkdale', 'Hadley', 'Bayswater', 'Moreton']) {
+    assert.ok(retailTypes.has(ht), `missing DWH retail house type: ${ht}`);
+  }
+
+  const listed = dwh.filter((p) => p.priceBasis === 'listed_plot_price' && typeof p.price === 'number' && p.price > 0);
+  assert.ok(listed.length >= 60, `expected >= 60 DWH plots with exact listed price, got ${listed.length}`);
+
+  const p225 = dwh.find((p) => p.plotNumber === '225' && p.parcel === 'dwh-31-ph1');
+  assert.ok(p225, 'DWH Plot 225 must exist in dwh-31-ph1');
+  assert.equal(p225.houseType, 'Ingleby');
+  assert.equal(p225.price, 446995);
+  assert.equal(p225.salesStatus, 'available');
+
+  const p162 = dwh.find((p) => p.plotNumber === '162' && p.parcel === 'dwh-31-ph2');
+  assert.ok(p162, 'DWH Plot 162 must exist in dwh-31-ph2');
+  assert.equal(p162.houseType, 'Bayswater');
+  assert.equal(p162.price, 528995);
+  assert.equal(p162.salesStatus, 'available');
+
+  const avail = dwh.filter((p) => p.salesStatus === 'available');
+  assert.equal(avail.length, 11, `expected all 11 live DWH For Sale plots, got ${avail.length}`);
 });

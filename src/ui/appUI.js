@@ -76,6 +76,7 @@ export function mountAppUI({
     multiPlans: false,
     roadsOnTop: false,
     planVillageFilter: 'all',
+    planDeveloperFilter: 'all',
     view: 'town',
     mode: 'developer',
     cleanView: false,
@@ -128,7 +129,26 @@ export function mountAppUI({
   // --- Left Explorer Sidebar ---
   const houseTypes = getHouseTypes(plots);
   const developers = getDevelopers(plots);
-  const planVillages = ['all', ...new Set((inventory.plans || []).map((p) => p.village))];
+  const planVillageLabels = new Map();
+  for (const p of inventory.plans || []) {
+    if (!planVillageLabels.has(p.village)) {
+      planVillageLabels.set(p.village, p.villageName || p.village.replaceAll('-', ' '));
+    }
+  }
+  const planVillages = ['all', ...planVillageLabels.keys()];
+  const planDevOptions = [
+    'all',
+    'David Wilson Homes',
+    'Barratt Homes',
+    'Tilia Homes',
+    'Hopkins Homes',
+    'Abbey New Homes',
+    'Taylor Wimpey',
+    'Vistry / Amplius',
+    'Bellway Homes',
+    'Urban&Civic',
+    'Network Rail',
+  ];
 
   const sidebar = document.createElement('aside');
   sidebar.className = 'sidebar';
@@ -147,7 +167,10 @@ export function mountAppUI({
       </div>
       <div class="sp-toolbar">
         <select id="sp-village-filter" aria-label="Filter plans by area">
-          ${planVillages.map((v) => `<option value="${esc(v)}">${v === 'all' ? 'All Wixams areas' : esc(v.replaceAll('-', ' '))}</option>`).join('')}
+          ${planVillages.map((v) => `<option value="${esc(v)}">${v === 'all' ? 'All Wixams areas' : esc(planVillageLabels.get(v) || v)}</option>`).join('')}
+        </select>
+        <select id="sp-developer-filter" aria-label="Filter plans by developer">
+          ${planDevOptions.map((d) => `<option value="${esc(d)}">${d === 'all' ? 'All developers' : esc(d)}</option>`).join('')}
         </select>
         <label class="sp-compare-toggle">
           <input type="checkbox" id="sp-compare-fade" />
@@ -196,8 +219,10 @@ export function mountAppUI({
         <div class="zone-group-label">Key Developments</div>
         <div class="nav-list">
           <button type="button" class="nav-item" data-view="parcel-barratt-31"><span>Parcel 3.1 · Barratt</span><small>£257k – £539k</small></button>
-          <button type="button" class="nav-item" data-view="parcel-dwh-willow-grove"><span>David Wilson · R6–R7</span><small>Approved · Partial</small></button>
-          <button type="button" class="nav-item" data-view="parcel-dwh-r1a"><span>David Wilson · R1a</span><small>Approved · Partial</small></button>
+          <button type="button" class="nav-item" data-view="parcel-dwh-31"><span>David Wilson · Parcel 3.1</span><small>Ph 1 &amp; 2 · 254 homes</small></button>
+          <button type="button" class="nav-item" data-view="parcel-barratt-r8r9"><span>Barratt · Parcels R8–R9</span><small>142 plots</small></button>
+          <button type="button" class="nav-item" data-view="parcel-dwh-willow-grove"><span>David Wilson · R6–R7</span><small>Approved · Built &amp; Planned</small></button>
+          <button type="button" class="nav-item" data-view="parcel-dwh-r1a"><span>David Wilson · R1a</span><small>Approved · Built &amp; Planned</small></button>
           <button type="button" class="nav-item" data-view="parcel-greenway-view"><span>Greenway View</span><small>Tilia &amp; Hopkins</small></button>
           <button type="button" class="nav-item" data-view="parcel-royal-gardens"><span>Royal Gardens</span><small>Abbey Homes</small></button>
           <button type="button" class="nav-item" data-view="parcel-vistry-32"><span>Parcel 3.2 North</span><small>Vistry / Amplius</small></button>
@@ -415,7 +440,16 @@ export function mountAppUI({
   function renderSourcePlansList() {
     const states = sitePlanLayer.getPlanStates();
     const filterVillage = state.planVillageFilter;
-    const filtered = (inventory.plans || []).filter((p) => filterVillage === 'all' || p.village === filterVillage);
+    const filterDev = state.planDeveloperFilter.toLowerCase();
+    const filtered = (inventory.plans || []).filter((p) => {
+      if (filterVillage !== 'all' && p.village !== filterVillage) return false;
+      if (filterDev !== 'all') {
+        const devStr = String(p.developer || '').toLowerCase();
+        const key = filterDev === 'david wilson homes' ? 'david wilson' : filterDev;
+        if (!devStr.includes(key)) return false;
+      }
+      return true;
+    });
 
     // Order: georeferenced overlays first, then partial, then pending, superseded, missing
     const rank = {
@@ -883,6 +917,10 @@ export function mountAppUI({
 
   sidebar.querySelector('#sp-village-filter').addEventListener('change', (ev) => {
     state.planVillageFilter = ev.target.value;
+    renderSourcePlansList();
+  });
+  sidebar.querySelector('#sp-developer-filter').addEventListener('change', (ev) => {
+    state.planDeveloperFilter = ev.target.value;
     renderSourcePlansList();
   });
   sidebar.querySelector('#sp-compare-fade').addEventListener('change', (ev) => {

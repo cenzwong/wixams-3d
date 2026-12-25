@@ -10,27 +10,27 @@
       "5_osm_os"
     ],
     "summary": {
-      "totalPlans": 25,
-      "georeferencedOverlays": 14,
-      "georeferencedPartial": 1,
-      "cataloguedNotGeoreferenced": 6,
+      "totalPlans": 31,
+      "georeferencedOverlays": 20,
+      "georeferencedPartial": 0,
+      "cataloguedNotGeoreferenced": 7,
       "missingPlans": 2,
       "supersededPlans": 2,
       "recordedConflicts": 4,
       "planCoverage": {
-        "savedGeoreferenced": 14,
-        "savedNotGeoreferenced": 3,
-        "cataloguedUrlOnly": 4,
+        "savedGeoreferenced": 20,
+        "savedNotGeoreferenced": 4,
+        "cataloguedUrlOnly": 3,
         "missingPlan": 2,
         "superseded": 2
       },
       "modelCoverage": {
-        "completeFootprints": 6,
-        "partialFootprints": 8,
+        "completeFootprints": 13,
+        "partialFootprints": 6,
         "roadsAndParcelOnly": 2,
         "parcelOutlineOnly": 1,
         "conceptualMassing": 1,
-        "none": 7
+        "none": 8
       },
       "totalSupersededOsmBuildings": 0
     }
@@ -545,6 +545,1823 @@
       }
     },
     {
+      "id": "v2-dwh-barratt-parcel31-ph1",
+      "title": "David Wilson & Barratt Homes \u2014 Parcel 3.1 Phase 1 Approved Site Layout (285 Homes)",
+      "developer": "David Wilson Homes & Barratt Homes",
+      "development": "Willow Grove",
+      "phase": "Parcel 3.1 \u2014 Phase 1 (91 DWH + 194 Barratt)",
+      "village": "v2-willow-grove",
+      "villageName": "Willow Grove (Village 2)",
+      "sourceTier": "1_approved_planning",
+      "drawingRef": "V41005-102Q",
+      "revision": "Rev Q (Oct 2022, CB/22/00880/RM)",
+      "planningRef": "CB/22/00880/RM (Central Bedfordshire Council)",
+      "drawingDate": "2022-10-05",
+      "format": "PDF + JPG (committed)",
+      "url": "https://cbc.aifusion.io/planning/publicViewer.html?caseID=CB/22/00880/RM",
+      "alternateUrls": [
+        {
+          "label": "DWH retail ISP live snapshot (dev001897)",
+          "url": "https://www.dwh.co.uk/new-homes/dev001897-willow-grove/"
+        }
+      ],
+      "coverageStatus": "georeferenced_overlay",
+      "geometryConfidence": "verified_approved",
+      "planningStatus": "reserved_matters_approved",
+      "plotDigitisationStatus": "complete_footprints",
+      "overlayAsset": {
+        "localPath": "./site-plans/david_wilson_barratt_parcel31_ph1.jpg",
+        "imageSize": [
+          2048,
+          1449
+        ],
+        "licensing": "official_planning_public_record",
+        "cropUV": [
+          0.09,
+          0.04,
+          0.89,
+          0.86
+        ]
+      },
+      "alignment": {
+        "method": "2D similarity fit to 6 distributed OSM buildings + 4 held-out OSM checks (1:500@A0 V4 Architects CAD lock)",
+        "rmseM": 0.8,
+        "independentCheckRmseM": 1.01,
+        "rotationDeg": 1.21,
+        "scale": 0.28966,
+        "gcpCount": 6,
+        "checkCount": 4,
+        "cornersXZ": [
+          [
+            -459.72,
+            99.29
+          ],
+          [
+            133.37,
+            111.85
+          ],
+          [
+            124.49,
+            531.47
+          ],
+          [
+            -468.61,
+            518.91
+          ]
+        ],
+        "checkDetails": [
+          {
+            "label": "OSM_1504218037_NM",
+            "errM": 1.2,
+            "pred": [
+              -182.3,
+              169.6
+            ],
+            "obs": [
+              -181.9,
+              168.5
+            ]
+          },
+          {
+            "label": "OSM_1504218035_CM",
+            "errM": 0.86,
+            "pred": [
+              -229.1,
+              199.1
+            ],
+            "obs": [
+              -228.9,
+              198.3
+            ]
+          },
+          {
+            "label": "OSM_1504218039_WM",
+            "errM": 0.77,
+            "pred": [
+              -323.8,
+              257.6
+            ],
+            "obs": [
+              -323.1,
+              257.2
+            ]
+          },
+          {
+            "label": "OSM_1504428996_SWM",
+            "errM": 1.16,
+            "pred": [
+              -365.1,
+              280.3
+            ],
+            "obs": [
+              -365.8,
+              281.2
+            ]
+          }
+        ],
+        "checkMedianM": 1.01,
+        "warning": "Authoritative CBC Tier-1 layout covering 91 DWH + 194 Barratt homes. Internal block IDs (31P1-*, BH31P1-*) are NOT retail plot numbers.",
+        "uncertaintyNote": null
+      },
+      "notes": "Official Central Bedfordshire Council approved Parcel 3.1 Phase 1 layout (CB/22/00880/RM). Includes both DWH homes east of Green Street and missed Barratt northern/western Phase 1 homes.",
+      "planCoverage": "saved_georeferenced",
+      "modelCoverage": "complete_footprints",
+      "unitCounts": {
+        "plannedUnits": 285,
+        "digitisedUnits": 208,
+        "digitisedBuildings": 119,
+        "supersededOsmBuildings": 0
+      }
+    },
+    {
+      "id": "v2-dwh-barratt-parcel31-ph2",
+      "title": "David Wilson & Barratt Homes \u2014 Parcel 3.1 Phase 2 Approved Site Layout (363 Homes, Oct 2026)",
+      "developer": "David Wilson Homes & Barratt Homes",
+      "development": "Willow Grove",
+      "phase": "Parcel 3.1 \u2014 Phase 2 (163 DWH + 200 Barratt)",
+      "village": "v2-willow-grove",
+      "villageName": "Willow Grove (Village 2)",
+      "sourceTier": "1_approved_planning",
+      "drawingRef": "V41009-102-O",
+      "revision": "Rev O (Oct 2026, CB/26/02062/VOC / CB/23/00408/RM)",
+      "planningRef": "CB/26/02062/VOC & CB/23/00408/RM (Central Bedfordshire Council)",
+      "drawingDate": "2026-10-08",
+      "format": "PDF + JPG (committed)",
+      "url": "https://cbc.aifusion.io/planning/publicViewer.html?caseID=CB/26/02062/VOC",
+      "alternateUrls": [
+        {
+          "label": "Original RM CB/23/00408/RM",
+          "url": "https://cbc.aifusion.io/planning/publicViewer.html?caseID=CB/23/00408/RM"
+        },
+        {
+          "label": "DWH retail ISP live snapshot (dev001897)",
+          "url": "https://www.dwh.co.uk/new-homes/dev001897-willow-grove/"
+        }
+      ],
+      "coverageStatus": "georeferenced_overlay",
+      "geometryConfidence": "verified_approved",
+      "planningStatus": "reserved_matters_approved",
+      "plotDigitisationStatus": "complete_footprints",
+      "overlayAsset": {
+        "localPath": "./site-plans/david_wilson_barratt_parcel31_ph2.jpg",
+        "imageSize": [
+          2048,
+          1449
+        ],
+        "licensing": "official_planning_public_record",
+        "cropUV": [
+          0.01,
+          0.01,
+          0.95,
+          0.87
+        ]
+      },
+      "alignment": {
+        "method": "2D similarity fit to 6 distributed Barratt 2B plots + 4 held-out checks (1:500@A0 V4 Architects CAD lock)",
+        "rmseM": 1.24,
+        "independentCheckRmseM": 2.03,
+        "rotationDeg": 0.21,
+        "scale": 0.291747,
+        "gcpCount": 6,
+        "checkCount": 4,
+        "cornersXZ": [
+          [
+            -443.06,
+            297.43
+          ],
+          [
+            154.43,
+            299.63
+          ],
+          [
+            152.87,
+            722.37
+          ],
+          [
+            -444.63,
+            720.17
+          ]
+        ],
+        "checkDetails": [
+          {
+            "label": "2B_P572_WM",
+            "errM": 1.55,
+            "pred": [
+              -318.8,
+              408.2
+            ],
+            "obs": [
+              -319.8,
+              407.1
+            ]
+          },
+          {
+            "label": "2B_P539_CM",
+            "errM": 1.52,
+            "pred": [
+              -232.9,
+              425.1
+            ],
+            "obs": [
+              -234.1,
+              424.3
+            ]
+          },
+          {
+            "label": "2B_P477_NM",
+            "errM": 2.28,
+            "pred": [
+              -150.4,
+              385.0
+            ],
+            "obs": [
+              -148.6,
+              383.6
+            ]
+          },
+          {
+            "label": "2B_P250_EM",
+            "errM": 2.55,
+            "pred": [
+              -47.8,
+              396.7
+            ],
+            "obs": [
+              -45.9,
+              395.0
+            ]
+          }
+        ],
+        "checkMedianM": 1.92,
+        "warning": "Authoritative CBC Tier-1 Oct 2026 Rev O layout covering 163 DWH + 200 Barratt homes (363 total). Internal block IDs (31P2-*, BH31P2-*) are NOT retail plot numbers.",
+        "uncertaintyNote": null
+      },
+      "notes": "Latest Oct 2026 approved Parcel 3.1 Phase 2 layout (CB/26/02062/VOC varying CB/23/00408/RM). Recovers DWH Phase 2 & Southern Edge Village Green (OS6).",
+      "planCoverage": "saved_georeferenced",
+      "modelCoverage": "complete_footprints",
+      "unitCounts": {
+        "plannedUnits": 363,
+        "digitisedUnits": 273,
+        "digitisedBuildings": 229,
+        "supersededOsmBuildings": 0
+      }
+    },
+    {
+      "id": "v2-dwh-31-1d-sales",
+      "title": "David Wilson Homes \u2014 Interactive Site Plan 3.1 (Parcel 3.1 Phase 1)",
+      "developer": "David Wilson Homes",
+      "development": "Willow Grove",
+      "phase": "Parcel 3.1 \u2014 Phase 1 (Interactive Site Plan 3.1, H8774)",
+      "village": "v2-willow-grove",
+      "villageName": "Willow Grove (Village 2)",
+      "sourceTier": "2_developer_site_plan",
+      "drawingRef": "3dspwixam31dwhwebimagesite",
+      "revision": "Live retail snapshot (2026-12-25)",
+      "planningRef": "Cross-check against CB/22/00880/RM (V41005-102Q)",
+      "drawingDate": "2026-12-25",
+      "format": "PNG -> JPG (committed)",
+      "url": "https://www.dwh.co.uk/new-homes/dev001897-willow-grove/",
+      "coverageStatus": "georeferenced_overlay",
+      "geometryConfidence": "developer_illustrative",
+      "planningStatus": "reserved_matters_approved",
+      "plotDigitisationStatus": "complete_footprints",
+      "overlayAsset": {
+        "localPath": "./site-plans/david_wilson_31_1d_sales.jpg",
+        "imageSize": [
+          2048,
+          965
+        ],
+        "licensing": "third_party_repo_reference",
+        "cropUV": [
+          0.01,
+          0.04,
+          0.99,
+          0.96
+        ]
+      },
+      "alignment": {
+        "method": "2D similarity fit to 41 matched DWH Parcel 3.1 Phase 1 roofs + 21 held-out checks (rot 55.96\u00b0)",
+        "rmseM": 0.3,
+        "independentCheckRmseM": 0.28,
+        "rotationDeg": 55.96,
+        "scale": 0.165558,
+        "gcpCount": 41,
+        "checkCount": 21,
+        "cornersXZ": [
+          [
+            -76.74,
+            142.88
+          ],
+          [
+            113.07,
+            423.84
+          ],
+          [
+            -19.32,
+            513.27
+          ],
+          [
+            -209.12,
+            232.32
+          ]
+        ],
+        "checkDetails": [
+          {
+            "label": "31P1-1",
+            "errM": 0.04,
+            "pred": [
+              -84.3,
+              185.5
+            ],
+            "obs": [
+              -84.2,
+              185.5
+            ]
+          },
+          {
+            "label": "31P1-8",
+            "errM": 0.1,
+            "pred": [
+              -104.8,
+              219.1
+            ],
+            "obs": [
+              -104.7,
+              219.1
+            ]
+          },
+          {
+            "label": "31P1-7",
+            "errM": 0.07,
+            "pred": [
+              -60.9,
+              218.3
+            ],
+            "obs": [
+              -60.9,
+              218.3
+            ]
+          },
+          {
+            "label": "31P1-12",
+            "errM": 0.09,
+            "pred": [
+              -73.5,
+              240.8
+            ],
+            "obs": [
+              -73.4,
+              240.8
+            ]
+          },
+          {
+            "label": "31P1-26",
+            "errM": 0.08,
+            "pred": [
+              -117.4,
+              300.0
+            ],
+            "obs": [
+              -117.4,
+              300.1
+            ]
+          },
+          {
+            "label": "31P1-23",
+            "errM": 0.13,
+            "pred": [
+              -81.2,
+              288.6
+            ],
+            "obs": [
+              -81.1,
+              288.6
+            ]
+          },
+          {
+            "label": "31P1-27",
+            "errM": 0.17,
+            "pred": [
+              -87.3,
+              302.3
+            ],
+            "obs": [
+              -87.2,
+              302.4
+            ]
+          },
+          {
+            "label": "31P1-22",
+            "errM": 0.27,
+            "pred": [
+              -39.5,
+              288.5
+            ],
+            "obs": [
+              -39.3,
+              288.7
+            ]
+          },
+          {
+            "label": "31P1-39",
+            "errM": 0.08,
+            "pred": [
+              -98.7,
+              332.1
+            ],
+            "obs": [
+              -98.7,
+              332.2
+            ]
+          },
+          {
+            "label": "31P1-35",
+            "errM": 0.12,
+            "pred": [
+              -57.9,
+              322.2
+            ],
+            "obs": [
+              -57.9,
+              322.2
+            ]
+          },
+          {
+            "label": "31P1-28",
+            "errM": 0.1,
+            "pred": [
+              -0.6,
+              305.8
+            ],
+            "obs": [
+              -0.6,
+              305.9
+            ]
+          },
+          {
+            "label": "31P1-31",
+            "errM": 0.41,
+            "pred": [
+              2.5,
+              316.4
+            ],
+            "obs": [
+              2.6,
+              316.8
+            ]
+          },
+          {
+            "label": "31P1-47",
+            "errM": 0.12,
+            "pred": [
+              -43.6,
+              359.0
+            ],
+            "obs": [
+              -43.5,
+              359.2
+            ]
+          },
+          {
+            "label": "31P1-45",
+            "errM": 0.27,
+            "pred": [
+              -6.4,
+              352.9
+            ],
+            "obs": [
+              -6.6,
+              353.1
+            ]
+          },
+          {
+            "label": "31P1-48",
+            "errM": 0.17,
+            "pred": [
+              0.3,
+              364.8
+            ],
+            "obs": [
+              0.4,
+              364.8
+            ]
+          },
+          {
+            "label": "31P1-51",
+            "errM": 0.12,
+            "pred": [
+              6.6,
+              372.7
+            ],
+            "obs": [
+              6.7,
+              372.6
+            ]
+          },
+          {
+            "label": "31P1-60",
+            "errM": 0.16,
+            "pred": [
+              -9.3,
+              401.6
+            ],
+            "obs": [
+              -9.1,
+              401.6
+            ]
+          },
+          {
+            "label": "31P1-61",
+            "errM": 0.11,
+            "pred": [
+              -2.9,
+              411.1
+            ],
+            "obs": [
+              -2.8,
+              411.0
+            ]
+          },
+          {
+            "label": "31P1-64",
+            "errM": 0.09,
+            "pred": [
+              2.7,
+              419.3
+            ],
+            "obs": [
+              2.8,
+              419.3
+            ]
+          },
+          {
+            "label": "31P1-59",
+            "errM": 0.62,
+            "pred": [
+              59.8,
+              398.9
+            ],
+            "obs": [
+              59.5,
+              398.3
+            ]
+          },
+          {
+            "label": "31P1-66",
+            "errM": 0.86,
+            "pred": [
+              54.4,
+              439.9
+            ],
+            "obs": [
+              55.1,
+              439.5
+            ]
+          }
+        ],
+        "checkMedianM": 0.12,
+        "warning": "Marketing interactive site plan does not override approved CBC drawing V41005-102Q. Note: DWH marketing compass rose points incorrectly; fit locked to CAD geometry.",
+        "uncertaintyNote": null
+      },
+      "notes": "Live DWH Interactive Site Plan 3.1 captured from dwh.co.uk/new-homes/dev001897-willow-grove/. 60/61 retail pins crosswalked to CAD roofs with exact GBP listed prices & sales statuses.",
+      "planCoverage": "saved_georeferenced",
+      "modelCoverage": "complete_footprints",
+      "unitCounts": null
+    },
+    {
+      "id": "v2-dwh-r7-sales",
+      "title": "David Wilson Homes \u2014 Interactive Site Plan R7 (Parcel R7)",
+      "developer": "David Wilson Homes",
+      "development": "Willow Grove",
+      "phase": "Parcel R7 (Interactive Site Plan R7, H7518)",
+      "village": "v2-willow-grove",
+      "villageName": "Willow Grove (Village 2)",
+      "sourceTier": "2_developer_site_plan",
+      "drawingRef": "r7_site-(1)",
+      "revision": "Live retail snapshot (2026-12-25)",
+      "planningRef": "Cross-check against 20/02603/MAR (0232 D5-P4)",
+      "drawingDate": "2026-12-25",
+      "format": "PNG -> JPG (committed)",
+      "url": "https://www.dwh.co.uk/new-homes/dev001897-willow-grove/",
+      "coverageStatus": "georeferenced_overlay",
+      "geometryConfidence": "developer_illustrative",
+      "planningStatus": "reserved_matters_approved",
+      "plotDigitisationStatus": "complete_footprints",
+      "overlayAsset": {
+        "localPath": "./site-plans/david_wilson_r7_sales.jpg",
+        "imageSize": [
+          2048,
+          1663
+        ],
+        "licensing": "third_party_repo_reference",
+        "cropUV": [
+          0.02,
+          0.02,
+          0.88,
+          0.95
+        ]
+      },
+      "alignment": {
+        "method": "2D similarity fit to 43 matched DWH Parcel R7 roofs + 21 held-out checks",
+        "rmseM": 1.01,
+        "independentCheckRmseM": 0.87,
+        "rotationDeg": -0.3,
+        "scale": 0.172272,
+        "gcpCount": 43,
+        "checkCount": 21,
+        "cornersXZ": [
+          [
+            -44.71,
+            -97.36
+          ],
+          [
+            308.1,
+            -99.24
+          ],
+          [
+            309.62,
+            187.25
+          ],
+          [
+            -43.18,
+            189.13
+          ]
+        ],
+        "checkDetails": [
+          {
+            "label": "R67-1",
+            "errM": 0.36,
+            "pred": [
+              17.4,
+              -65.2
+            ],
+            "obs": [
+              17.7,
+              -65.2
+            ]
+          },
+          {
+            "label": "R67-6",
+            "errM": 0.12,
+            "pred": [
+              46.8,
+              -52.6
+            ],
+            "obs": [
+              46.8,
+              -52.4
+            ]
+          },
+          {
+            "label": "R67-7",
+            "errM": 1.24,
+            "pred": [
+              61.4,
+              -45.9
+            ],
+            "obs": [
+              62.4,
+              -46.7
+            ]
+          },
+          {
+            "label": "R67-25",
+            "errM": 0.81,
+            "pred": [
+              84.4,
+              3.4
+            ],
+            "obs": [
+              85.1,
+              3.0
+            ]
+          },
+          {
+            "label": "R67-29",
+            "errM": 0.66,
+            "pred": [
+              96.4,
+              13.3
+            ],
+            "obs": [
+              97.0,
+              13.5
+            ]
+          },
+          {
+            "label": "R67-2",
+            "errM": 1.19,
+            "pred": [
+              105.3,
+              -67.8
+            ],
+            "obs": [
+              106.5,
+              -68.1
+            ]
+          },
+          {
+            "label": "R67-19",
+            "errM": 1.29,
+            "pred": [
+              111.6,
+              -15.5
+            ],
+            "obs": [
+              112.4,
+              -16.5
+            ]
+          },
+          {
+            "label": "R67-61",
+            "errM": 0.32,
+            "pred": [
+              119.6,
+              117.2
+            ],
+            "obs": [
+              119.6,
+              116.9
+            ]
+          },
+          {
+            "label": "R67-32",
+            "errM": 1.22,
+            "pred": [
+              122.7,
+              22.0
+            ],
+            "obs": [
+              123.8,
+              21.6
+            ]
+          },
+          {
+            "label": "R67-46",
+            "errM": 0.2,
+            "pred": [
+              129.5,
+              69.8
+            ],
+            "obs": [
+              129.6,
+              69.6
+            ]
+          },
+          {
+            "label": "R67-37",
+            "errM": 0.19,
+            "pred": [
+              132.8,
+              43.7
+            ],
+            "obs": [
+              133.0,
+              43.8
+            ]
+          },
+          {
+            "label": "R67-42",
+            "errM": 0.32,
+            "pred": [
+              143.6,
+              48.0
+            ],
+            "obs": [
+              143.9,
+              48.0
+            ]
+          },
+          {
+            "label": "R67-50",
+            "errM": 1.75,
+            "pred": [
+              144.6,
+              77.0
+            ],
+            "obs": [
+              143.5,
+              78.3
+            ]
+          },
+          {
+            "label": "R67-53",
+            "errM": 0.19,
+            "pred": [
+              154.1,
+              92.8
+            ],
+            "obs": [
+              154.2,
+              92.7
+            ]
+          },
+          {
+            "label": "R67-31",
+            "errM": 0.83,
+            "pred": [
+              162.0,
+              14.8
+            ],
+            "obs": [
+              161.8,
+              14.0
+            ]
+          },
+          {
+            "label": "R67-36",
+            "errM": 0.29,
+            "pred": [
+              172.7,
+              33.1
+            ],
+            "obs": [
+              172.7,
+              32.8
+            ]
+          },
+          {
+            "label": "R67-51",
+            "errM": 0.8,
+            "pred": [
+              189.6,
+              80.4
+            ],
+            "obs": [
+              190.1,
+              79.8
+            ]
+          },
+          {
+            "label": "R67-54",
+            "errM": 0.63,
+            "pred": [
+              201.0,
+              86.3
+            ],
+            "obs": [
+              201.0,
+              85.6
+            ]
+          },
+          {
+            "label": "R67-58",
+            "errM": 1.06,
+            "pred": [
+              219.2,
+              95.2
+            ],
+            "obs": [
+              219.0,
+              96.3
+            ]
+          },
+          {
+            "label": "R67-48",
+            "errM": 1.14,
+            "pred": [
+              230.8,
+              66.6
+            ],
+            "obs": [
+              230.9,
+              67.8
+            ]
+          },
+          {
+            "label": "R67-52",
+            "errM": 1.03,
+            "pred": [
+              244.1,
+              76.4
+            ],
+            "obs": [
+              243.7,
+              77.4
+            ]
+          }
+        ],
+        "checkMedianM": 0.8,
+        "warning": "Marketing interactive site plan does not override approved Bedford Borough drawing WIXRP-MCB-ZZ-ZZ-DR-A-0232.",
+        "uncertaintyNote": null
+      },
+      "notes": "Live DWH Interactive Site Plan R7 captured from dwh.co.uk/new-homes/dev001897-willow-grove/. 75/76 retail pins (including Plots 23\u201328 Wixams Falkirk apartments) crosswalked cleanly.",
+      "planCoverage": "saved_georeferenced",
+      "modelCoverage": "complete_footprints",
+      "unitCounts": null
+    },
+    {
+      "id": "v2-dwh-31-2d-sales",
+      "title": "David Wilson Homes \u2014 Interactive Site Plan 3.1 2D (Parcel 3.1 Phase 2)",
+      "developer": "David Wilson Homes",
+      "development": "Willow Grove",
+      "phase": "Parcel 3.1 \u2014 Phase 2 (Interactive Site Plan 3.1 2D, H8833)",
+      "village": "v2-willow-grove",
+      "villageName": "Willow Grove (Village 2)",
+      "sourceTier": "2_developer_site_plan",
+      "drawingRef": "dwh_ph2_site",
+      "revision": "Live retail snapshot (2026-12-25)",
+      "planningRef": "Cross-check against CB/26/02062/VOC (V41009-102-O)",
+      "drawingDate": "2026-12-25",
+      "format": "PNG -> JPG (committed)",
+      "url": "https://www.dwh.co.uk/new-homes/dev001897-willow-grove/",
+      "coverageStatus": "georeferenced_overlay",
+      "geometryConfidence": "developer_illustrative",
+      "planningStatus": "reserved_matters_approved",
+      "plotDigitisationStatus": "complete_footprints",
+      "overlayAsset": {
+        "localPath": "./site-plans/david_wilson_31_2d_sales.jpg",
+        "imageSize": [
+          2048,
+          1246
+        ],
+        "licensing": "third_party_repo_reference",
+        "cropUV": [
+          0.01,
+          0.05,
+          0.99,
+          0.93
+        ]
+      },
+      "alignment": {
+        "method": "2D similarity fit to 134 matched Parcel 3.1 Phase 2 roofs + 67 held-out checks (rot 6.04\u00b0)",
+        "rmseM": 1.16,
+        "independentCheckRmseM": 1.3,
+        "rotationDeg": 6.04,
+        "scale": 0.292962,
+        "gcpCount": 134,
+        "checkCount": 67,
+        "cornersXZ": [
+          [
+            -429.19,
+            315.5
+          ],
+          [
+            167.47,
+            378.63
+          ],
+          [
+            129.06,
+            741.63
+          ],
+          [
+            -467.59,
+            678.51
+          ]
+        ],
+        "checkDetails": [
+          {
+            "label": "BH31P2-9",
+            "errM": 2.36,
+            "pred": [
+              -415.8,
+              378.7
+            ],
+            "obs": [
+              -414.0,
+              380.2
+            ]
+          },
+          {
+            "label": "BH31P2-5",
+            "errM": 1.72,
+            "pred": [
+              -401.3,
+              372.3
+            ],
+            "obs": [
+              -399.6,
+              372.8
+            ]
+          },
+          {
+            "label": "BH31P2-45",
+            "errM": 3.06,
+            "pred": [
+              -407.6,
+              469.2
+            ],
+            "obs": [
+              -404.6,
+              469.3
+            ]
+          },
+          {
+            "label": "BH31P2-54",
+            "errM": 3.35,
+            "pred": [
+              -406.4,
+              496.0
+            ],
+            "obs": [
+              -403.2,
+              497.0
+            ]
+          },
+          {
+            "label": "BH31P2-4",
+            "errM": 1.54,
+            "pred": [
+              -386.3,
+              364.7
+            ],
+            "obs": [
+              -385.9,
+              366.2
+            ]
+          },
+          {
+            "label": "BH31P2-25",
+            "errM": 0.05,
+            "pred": [
+              -387.7,
+              426.8
+            ],
+            "obs": [
+              -387.7,
+              426.7
+            ]
+          },
+          {
+            "label": "BH31P2-11",
+            "errM": 1.41,
+            "pred": [
+              -378.0,
+              383.6
+            ],
+            "obs": [
+              -379.0,
+              384.6
+            ]
+          },
+          {
+            "label": "BH31P2-60",
+            "errM": 0.57,
+            "pred": [
+              -389.9,
+              520.2
+            ],
+            "obs": [
+              -390.3,
+              520.6
+            ]
+          },
+          {
+            "label": "BH31P2-29",
+            "errM": 2.68,
+            "pred": [
+              -377.8,
+              433.4
+            ],
+            "obs": [
+              -375.1,
+              433.2
+            ]
+          },
+          {
+            "label": "BH31P2-101",
+            "errM": 1.16,
+            "pred": [
+              -392.7,
+              601.9
+            ],
+            "obs": [
+              -393.9,
+              601.9
+            ]
+          },
+          {
+            "label": "BH31P2-98",
+            "errM": 0.31,
+            "pred": [
+              -385.4,
+              594.0
+            ],
+            "obs": [
+              -385.5,
+              594.3
+            ]
+          },
+          {
+            "label": "BH31P2-47",
+            "errM": 1.07,
+            "pred": [
+              -369.3,
+              471.7
+            ],
+            "obs": [
+              -370.4,
+              471.7
+            ]
+          },
+          {
+            "label": "BH31P2-95",
+            "errM": 0.96,
+            "pred": [
+              -372.9,
+              597.5
+            ],
+            "obs": [
+              -373.9,
+              597.5
+            ]
+          },
+          {
+            "label": "BH31P2-83",
+            "errM": 1.01,
+            "pred": [
+              -363.7,
+              573.9
+            ],
+            "obs": [
+              -364.7,
+              574.0
+            ]
+          },
+          {
+            "label": "BH31P2-23",
+            "errM": 1.44,
+            "pred": [
+              -345.7,
+              416.4
+            ],
+            "obs": [
+              -346.5,
+              417.6
+            ]
+          },
+          {
+            "label": "BH31P2-61",
+            "errM": 0.91,
+            "pred": [
+              -345.7,
+              520.0
+            ],
+            "obs": [
+              -345.4,
+              520.8
+            ]
+          },
+          {
+            "label": "BH31P2-13",
+            "errM": 0.77,
+            "pred": [
+              -327.1,
+              389.0
+            ],
+            "obs": [
+              -326.6,
+              389.5
+            ]
+          },
+          {
+            "label": "BH31P2-89",
+            "errM": 0.09,
+            "pred": [
+              -339.6,
+              585.6
+            ],
+            "obs": [
+              -339.5,
+              585.5
+            ]
+          },
+          {
+            "label": "BH31P2-72",
+            "errM": 0.49,
+            "pred": [
+              -325.7,
+              557.7
+            ],
+            "obs": [
+              -326.0,
+              558.1
+            ]
+          },
+          {
+            "label": "BH31P2-40",
+            "errM": 0.6,
+            "pred": [
+              -306.3,
+              465.2
+            ],
+            "obs": [
+              -305.9,
+              465.7
+            ]
+          },
+          {
+            "label": "BH31P2-88",
+            "errM": 0.77,
+            "pred": [
+              -315.0,
+              586.5
+            ],
+            "obs": [
+              -315.7,
+              586.4
+            ]
+          },
+          {
+            "label": "BH31P2-114",
+            "errM": 0.27,
+            "pred": [
+              -311.4,
+              620.0
+            ],
+            "obs": [
+              -311.2,
+              619.8
+            ]
+          },
+          {
+            "label": "BH31P2-19",
+            "errM": 0.68,
+            "pred": [
+              -285.8,
+              402.5
+            ],
+            "obs": [
+              -285.5,
+              403.1
+            ]
+          },
+          {
+            "label": "BH31P2-75",
+            "errM": 0.34,
+            "pred": [
+              -294.8,
+              558.9
+            ],
+            "obs": [
+              -294.5,
+              558.8
+            ]
+          },
+          {
+            "label": "BH31P2-20",
+            "errM": 1.2,
+            "pred": [
+              -271.2,
+              406.7
+            ],
+            "obs": [
+              -271.0,
+              407.9
+            ]
+          },
+          {
+            "label": "BH31P2-35",
+            "errM": 0.79,
+            "pred": [
+              -268.6,
+              452.7
+            ],
+            "obs": [
+              -269.4,
+              452.9
+            ]
+          },
+          {
+            "label": "BH31P2-76",
+            "errM": 0.86,
+            "pred": [
+              -273.9,
+              562.1
+            ],
+            "obs": [
+              -273.0,
+              562.1
+            ]
+          },
+          {
+            "label": "BH31P2-110",
+            "errM": 1.79,
+            "pred": [
+              -266.8,
+              616.1
+            ],
+            "obs": [
+              -267.9,
+              614.7
+            ]
+          },
+          {
+            "label": "BH31P2-117",
+            "errM": 0.79,
+            "pred": [
+              -261.2,
+              627.1
+            ],
+            "obs": [
+              -261.3,
+              626.4
+            ]
+          },
+          {
+            "label": "BH31P2-112",
+            "errM": 1.65,
+            "pred": [
+              -250.9,
+              618.3
+            ],
+            "obs": [
+              -251.7,
+              616.9
+            ]
+          },
+          {
+            "label": "BH31P2-118",
+            "errM": 0.73,
+            "pred": [
+              -244.5,
+              627.4
+            ],
+            "obs": [
+              -244.8,
+              626.7
+            ]
+          },
+          {
+            "label": "BH31P2-82",
+            "errM": 1.56,
+            "pred": [
+              -224.8,
+              571.7
+            ],
+            "obs": [
+              -223.7,
+              572.8
+            ]
+          },
+          {
+            "label": "BH31P2-44",
+            "errM": 0.38,
+            "pred": [
+              -211.5,
+              472.9
+            ],
+            "obs": [
+              -211.7,
+              473.3
+            ]
+          },
+          {
+            "label": "BH31P2-32",
+            "errM": 0.33,
+            "pred": [
+              -197.7,
+              445.9
+            ],
+            "obs": [
+              -197.4,
+              445.9
+            ]
+          },
+          {
+            "label": "BH31P2-28",
+            "errM": 0.56,
+            "pred": [
+              -191.2,
+              434.5
+            ],
+            "obs": [
+              -191.2,
+              435.1
+            ]
+          },
+          {
+            "label": "BH31P2-10",
+            "errM": 1.0,
+            "pred": [
+              -177.6,
+              386.8
+            ],
+            "obs": [
+              -177.3,
+              387.7
+            ]
+          },
+          {
+            "label": "BH31P2-49",
+            "errM": 0.39,
+            "pred": [
+              -180.3,
+              480.0
+            ],
+            "obs": [
+              -180.2,
+              480.4
+            ]
+          },
+          {
+            "label": "BH31P2-53",
+            "errM": 0.74,
+            "pred": [
+              -177.6,
+              495.9
+            ],
+            "obs": [
+              -177.7,
+              495.2
+            ]
+          },
+          {
+            "label": "31P2-89",
+            "errM": 2.12,
+            "pred": [
+              -176.9,
+              618.0
+            ],
+            "obs": [
+              -177.6,
+              616.0
+            ]
+          },
+          {
+            "label": "BH31P2-68",
+            "errM": 1.76,
+            "pred": [
+              -162.5,
+              554.7
+            ],
+            "obs": [
+              -162.6,
+              553.0
+            ]
+          },
+          {
+            "label": "31P2-75",
+            "errM": 0.46,
+            "pred": [
+              -157.1,
+              581.3
+            ],
+            "obs": [
+              -156.7,
+              581.5
+            ]
+          },
+          {
+            "label": "31P2-73",
+            "errM": 0.52,
+            "pred": [
+              -145.8,
+              576.7
+            ],
+            "obs": [
+              -145.7,
+              577.2
+            ]
+          },
+          {
+            "label": "31P2-47",
+            "errM": 0.64,
+            "pred": [
+              -135.5,
+              529.5
+            ],
+            "obs": [
+              -135.3,
+              530.1
+            ]
+          },
+          {
+            "label": "31P2-86",
+            "errM": 1.74,
+            "pred": [
+              -134.3,
+              608.2
+            ],
+            "obs": [
+              -135.0,
+              606.6
+            ]
+          },
+          {
+            "label": "31P2-26",
+            "errM": 0.71,
+            "pred": [
+              -113.9,
+              498.2
+            ],
+            "obs": [
+              -113.8,
+              497.4
+            ]
+          },
+          {
+            "label": "31P2-84",
+            "errM": 1.76,
+            "pred": [
+              -118.1,
+              602.1
+            ],
+            "obs": [
+              -118.8,
+              600.5
+            ]
+          },
+          {
+            "label": "31P2-71",
+            "errM": 1.49,
+            "pred": [
+              -112.4,
+              573.9
+            ],
+            "obs": [
+              -112.1,
+              572.4
+            ]
+          },
+          {
+            "label": "31P2-80",
+            "errM": 0.96,
+            "pred": [
+              -104.9,
+              592.7
+            ],
+            "obs": [
+              -104.8,
+              591.8
+            ]
+          },
+          {
+            "label": "31P2-63",
+            "errM": 1.32,
+            "pred": [
+              -85.7,
+              562.0
+            ],
+            "obs": [
+              -86.2,
+              560.8
+            ]
+          },
+          {
+            "label": "31P2-37",
+            "errM": 1.27,
+            "pred": [
+              -71.8,
+              514.0
+            ],
+            "obs": [
+              -71.5,
+              515.3
+            ]
+          },
+          {
+            "label": "31P2-57",
+            "errM": 0.82,
+            "pred": [
+              -69.2,
+              545.1
+            ],
+            "obs": [
+              -68.9,
+              545.9
+            ]
+          },
+          {
+            "label": "31P2-19",
+            "errM": 1.24,
+            "pred": [
+              -53.5,
+              488.8
+            ],
+            "obs": [
+              -53.1,
+              487.6
+            ]
+          },
+          {
+            "label": "31P2-5",
+            "errM": 0.13,
+            "pred": [
+              -46.0,
+              458.9
+            ],
+            "obs": [
+              -46.1,
+              458.9
+            ]
+          },
+          {
+            "label": "31P2-24",
+            "errM": 0.68,
+            "pred": [
+              -42.7,
+              494.3
+            ],
+            "obs": [
+              -42.0,
+              494.6
+            ]
+          },
+          {
+            "label": "31P2-62",
+            "errM": 1.62,
+            "pred": [
+              -42.0,
+              556.1
+            ],
+            "obs": [
+              -40.8,
+              557.1
+            ]
+          },
+          {
+            "label": "31P2-45",
+            "errM": 0.7,
+            "pred": [
+              -30.7,
+              527.6
+            ],
+            "obs": [
+              -30.1,
+              527.2
+            ]
+          },
+          {
+            "label": "31P2-32",
+            "errM": 0.83,
+            "pred": [
+              -23.3,
+              508.2
+            ],
+            "obs": [
+              -23.0,
+              509.0
+            ]
+          },
+          {
+            "label": "31P2-4",
+            "errM": 0.58,
+            "pred": [
+              -11.4,
+              456.6
+            ],
+            "obs": [
+              -11.3,
+              457.2
+            ]
+          },
+          {
+            "label": "31P2-55",
+            "errM": 1.66,
+            "pred": [
+              -7.2,
+              544.4
+            ],
+            "obs": [
+              -8.4,
+              543.3
+            ]
+          },
+          {
+            "label": "31P2-11",
+            "errM": 1.69,
+            "pred": [
+              16.1,
+              480.0
+            ],
+            "obs": [
+              15.0,
+              478.8
+            ]
+          },
+          {
+            "label": "31P2-52",
+            "errM": 1.99,
+            "pred": [
+              30.4,
+              534.8
+            ],
+            "obs": [
+              31.3,
+              536.6
+            ]
+          },
+          {
+            "label": "31P2-20",
+            "errM": 0.72,
+            "pred": [
+              47.5,
+              489.2
+            ],
+            "obs": [
+              48.2,
+              489.4
+            ]
+          },
+          {
+            "label": "31P2-29",
+            "errM": 1.17,
+            "pred": [
+              53.3,
+              500.4
+            ],
+            "obs": [
+              53.3,
+              501.6
+            ]
+          },
+          {
+            "label": "31P2-7",
+            "errM": 0.52,
+            "pred": [
+              66.0,
+              468.6
+            ],
+            "obs": [
+              66.0,
+              469.1
+            ]
+          },
+          {
+            "label": "31P2-2",
+            "errM": 0.12,
+            "pred": [
+              89.2,
+              447.1
+            ],
+            "obs": [
+              89.2,
+              447.0
+            ]
+          },
+          {
+            "label": "31P2-13",
+            "errM": 2.37,
+            "pred": [
+              95.4,
+              481.0
+            ],
+            "obs": [
+              96.7,
+              479.0
+            ]
+          },
+          {
+            "label": "31P2-28",
+            "errM": 1.11,
+            "pred": [
+              112.3,
+              501.3
+            ],
+            "obs": [
+              112.0,
+              502.4
+            ]
+          }
+        ],
+        "checkMedianM": 0.91,
+        "warning": "Marketing plan does not override approved CBC Oct 2026 drawing V41009-102-O. Note: DWH website Plot 180 pin is misplaced ~153 m east; overridden visually to Plot 180 roof.",
+        "uncertaintyNote": null
+      },
+      "notes": "Live DWH Interactive Site Plan 3.1 2D captured from dwh.co.uk/new-homes/dev001897-willow-grove/. All 116/116 retail pins matched to CAD roofs; 52 western/southern Phase 2 DWH homes reclassified from barratt-31-ph2-approved.",
+      "planCoverage": "saved_georeferenced",
+      "modelCoverage": "complete_footprints",
+      "unitCounts": null
+    },
+    {
+      "id": "v2-dwh-overall-nov25",
+      "title": "David Wilson & Barratt Homes \u2014 Willow Grove Overall Plan (Nov 2025)",
+      "developer": "David Wilson Homes & Barratt Homes",
+      "development": "Willow Grove",
+      "phase": "Overall Development Masterplan (Nov 2025)",
+      "village": "v2-willow-grove",
+      "villageName": "Willow Grove (Village 2)",
+      "sourceTier": "4_masterplan",
+      "drawingRef": "531618_bn_wixams_masterplanupdate_1200x594mm_nov25",
+      "revision": "Nov 2025 (archived 2026-12-25)",
+      "planningRef": "Illustrative marketing overview only",
+      "drawingDate": "2025-11",
+      "format": "JPG (committed)",
+      "url": "https://www.dwh.co.uk/new-homes/dev001897-willow-grove/",
+      "coverageStatus": "catalogued_not_georeferenced",
+      "geometryConfidence": "masterplan_conceptual",
+      "planningStatus": "reserved_matters_approved",
+      "plotDigitisationStatus": "not_digitised",
+      "overlayAsset": {
+        "localPath": "./site-plans/david_wilson_overall_nov25.jpg",
+        "imageSize": [
+          2048,
+          1013
+        ],
+        "licensing": "third_party_repo_reference"
+      },
+      "alignment": {
+        "method": "Saved reference only (stylised aerial composite; test fit RMSE 33.68 m, check RMSE 80.56 m > 8 m threshold)",
+        "rmseM": null,
+        "warning": "Kept as non-georeferenced reference sheet because the composite marketing aerial distorts inter-parcel distances."
+      },
+      "notes": "Overall Nov 2025 Barratt & David Wilson Homes Willow Grove masterplan showing DWH vs Barratt parcel splits, schools, and Town Centre. Sharp parcel-level overlays are used in the 3D scene instead.",
+      "planCoverage": "saved_not_georeferenced",
+      "modelCoverage": "none",
+      "unitCounts": null
+    },
+    {
       "id": "v2-dwh-willow-grove",
       "title": "David Wilson Homes \u2014 Willow Grove Parcels R6\u2013R7 Approved Site Layout",
       "developer": "David Wilson Homes",
@@ -565,7 +2382,7 @@
           "url": "https://edrms.bedford.gov.uk/OpenDocument.aspx?id=%2fblkFZi1%2fmwZs6PS1fBYcA%3d%3d&name=23+01616+M73+V02A..pdf"
         },
         {
-          "label": "DWH retail site (Incapsula-gated)",
+          "label": "DWH retail ISP live snapshot (dev001897)",
           "url": "https://www.dwh.co.uk/new-homes/dev001897-willow-grove/"
         }
       ],
@@ -669,11 +2486,11 @@
       },
       "notes": "Official Bedford Borough Council approved David Wilson Homes Parcels R6\u2013R7 layout (DWH logo on schedule). 66 non-overlapping building blocks extracted cleanly over previously empty OSM area.",
       "planCoverage": "saved_georeferenced",
-      "modelCoverage": "partial_footprints",
+      "modelCoverage": "complete_footprints",
       "unitCounts": {
         "plannedUnits": 177,
-        "digitisedUnits": 70,
-        "digitisedBuildings": 66,
+        "digitisedUnits": 108,
+        "digitisedBuildings": 103,
         "supersededOsmBuildings": 0
       }
     },
@@ -880,11 +2697,11 @@
       },
       "notes": "Official Bedford Borough Council approved David Wilson Homes Parcel R1a layout (DWH logo on schedule). 18 unbuilt western-bend/infill blocks extracted.",
       "planCoverage": "saved_georeferenced",
-      "modelCoverage": "partial_footprints",
+      "modelCoverage": "complete_footprints",
       "unitCounts": {
         "plannedUnits": 177,
-        "digitisedUnits": 19,
-        "digitisedBuildings": 18,
+        "digitisedUnits": 175,
+        "digitisedBuildings": 169,
         "supersededOsmBuildings": 0
       }
     },
@@ -1538,8 +3355,8 @@
       "modelCoverage": "partial_footprints",
       "unitCounts": {
         "plannedUnits": 133,
-        "digitisedUnits": 105,
-        "digitisedBuildings": 40,
+        "digitisedUnits": 98,
+        "digitisedBuildings": 38,
         "supersededOsmBuildings": 0
       }
     },
@@ -1655,8 +3472,8 @@
       "modelCoverage": "partial_footprints",
       "unitCounts": {
         "plannedUnits": 111,
-        "digitisedUnits": 38,
-        "digitisedBuildings": 35,
+        "digitisedUnits": 96,
+        "digitisedBuildings": 90,
         "supersededOsmBuildings": 0
       }
     },
@@ -1786,21 +3603,55 @@
           "url": "https://edrms.bedford.gov.uk/OpenDocument.aspx?id=DSe71v7nth6ElDSRJjjVdg%3D%3D&name=26+00991+REM+V24..pdf"
         }
       ],
-      "coverageStatus": "georeferenced_partial",
+      "coverageStatus": "georeferenced_overlay",
       "geometryConfidence": "masterplan_conceptual",
       "planningStatus": "proposed",
       "plotDigitisationStatus": "conceptual_blocks_only",
+      "overlayAsset": {
+        "localPath": "./site-plans/town_centre_block_plan_2026.jpg",
+        "imageSize": [
+          2048,
+          1446
+        ],
+        "licensing": "official_planning_public_record",
+        "cropUV": [
+          0.02,
+          0.03,
+          0.96,
+          0.87
+        ]
+      },
       "alignment": {
-        "method": "2D similarity fit to Willow Grove Primary School roundabout (967781830), SE entrance, and Cedarwood Circle",
-        "rmseM": 10.34,
-        "rotationDeg": 16.63,
-        "scale": 0.538638,
-        "gcpCount": 4,
-        "warning": "PROPOSED \u2014 NOT BUILT. Conceptual 6-block massing (GP, Nursery, Retail A/B, Community Centre, Food Store) aligned with 10.34 m RMSE; subject to planning determination.",
+        "method": "2D similarity fit to 3 Town Square blocks (Retail A, Retail B, Community Centre; 1:200 @ A1 Corstorphine & Wright block plan 250039-0501-P-01)",
+        "rmseM": 1.25,
+        "independentCheckRmseM": null,
+        "rotationDeg": 18.07,
+        "scale": 0.088254,
+        "gcpCount": 3,
+        "checkCount": 0,
+        "cornersXZ": [
+          [
+            -508.08,
+            -142.38
+          ],
+          [
+            -336.25,
+            -86.33
+          ],
+          [
+            -375.83,
+            35.0
+          ],
+          [
+            -547.66,
+            -21.06
+          ]
+        ],
+        "warning": "PROPOSED \u2014 NOT BUILT. Town Square Proposed Block Plan from CBC CB/26/01666/RM (cross-boundary with Bedford 26/00991/REM). Fit-only alignment; subject to planning determination.",
         "uncertaintyNote": "Fit-only alignment (no independent checkpoints) \u2014 treat positions as approximate."
       },
       "notes": "Cross-boundary application spanning Bedford Borough and Central Bedfordshire.",
-      "planCoverage": "catalogued_url_only",
+      "planCoverage": "saved_georeferenced",
       "modelCoverage": "conceptual_massing",
       "unitCounts": {
         "plannedUnits": 6,

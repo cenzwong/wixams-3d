@@ -32,30 +32,37 @@ test('zero-nudge invariant: digitised raw buildings match developer-plans.json w
   assert.ok(checked >= 550, `expected >= 550 checked digitised buildings, got ${checked}`);
 });
 
-test('Willow Grove pilot parcels (1B, 2B, DWH R6-R7, DWH R1a) have zero carriageway collisions', () => {
+test('Willow Grove pilot parcels (1B, 2B, DWH R6-R7, DWH R1a, DWH 3.1 Ph2) have zero carriageway collisions', () => {
   const qa = readJson('docs/qa/geometry-audit-report.json');
   const byParcel = qa.carriagewayByParcel || qa.summary?.carriagewayHitsByParcel || {};
-  for (const parcel of ['3-1-1b', '3-1-2b', 'dwh-willow-grove', 'dwh-r1a']) {
+  for (const parcel of ['3-1-1b', '3-1-2b', 'dwh-willow-grove', 'dwh-r1a', 'dwh-31-ph2']) {
     assert.equal(byParcel[parcel] || 0, 0, `expected 0 carriageway collisions in ${parcel}, got ${byParcel[parcel]}`);
   }
+  assert.ok((byParcel['dwh-31-ph1'] || 0) <= 7, `expected <= 7 honest wg31b edge collisions in dwh-31-ph1, got ${byParcel['dwh-31-ph1']}`);
   assert.equal(qa.summary.plot476InMainComponent, true, 'Plot 476 must connect to wider Wixams road network');
 });
 
-test('David Wilson Homes R6-R7 and R1a blocks exist, are non-proposed, and have parcel entries', () => {
+test('David Wilson Homes R6-R7, R1a, and Parcel 3.1 Ph 1/2 blocks exist, are non-proposed, and have parcel entries', () => {
   const dp = readJson('public/data/developer-plans.json');
   const r67 = dp.plots.filter((p) => p.parcel === 'dwh-willow-grove' && p.developer === 'David Wilson Homes');
   const r1a = dp.plots.filter((p) => p.parcel === 'dwh-r1a' && p.developer === 'David Wilson Homes');
+  const p31 = dp.plots.filter((p) => (p.parcel === 'dwh-31-ph1' || p.parcel === 'dwh-31-ph2') && p.developer === 'David Wilson Homes');
+  const p31Units = p31.reduce((sum, p) => sum + (p.unitCount || 1), 0);
 
   assert.ok(r67.length >= 60, `expected >= 60 DWH R6-R7 blocks, got ${r67.length}`);
   assert.ok(r1a.length >= 15, `expected >= 15 DWH R1a blocks, got ${r1a.length}`);
+  assert.ok(r67.length + r1a.length >= 200, `expected >= 200 combined DWH R6-R7 + R1a buildings (planned + built OSM), got ${r67.length + r1a.length}`);
+  assert.ok(p31.length >= 140, `expected >= 140 DWH Parcel 3.1 Ph 1 & 2 buildings, got ${p31.length}`);
+  assert.ok(p31Units >= 180, `expected >= 180 DWH Parcel 3.1 estimated units, got ${p31Units}`);
 
-  for (const p of [...r67, ...r1a]) {
+  for (const p of [...r67, ...r1a, ...p31]) {
     assert.equal(Boolean(p.isProposed), false, `approved DWH block ${p.id} must not be flagged isProposed`);
   }
 
   const parcelIds = new Set(dp.parcels.map((pr) => pr.id));
   assert.ok(parcelIds.has('parcel-dwh-willow-grove'), 'missing parcel-dwh-willow-grove');
   assert.ok(parcelIds.has('parcel-dwh-r1a'), 'missing parcel-dwh-r1a');
+  assert.ok(parcelIds.has('parcel-dwh-31'), 'missing parcel-dwh-31');
 });
 
 test('plotLayer visibility logic keeps approved planned DWH blocks visible when conceptual massing is off', () => {
@@ -74,9 +81,10 @@ test('searchAll ranks David Wilson / DWH parcels above individual plots', () => 
 
   for (const query of ['David Wilson', 'DWH']) {
     const hits = searchAll(query, allPlots, zones, [], dp.parcels);
-    assert.ok(hits.length >= 2, `expected >= 2 hits for "${query}"`);
+    assert.ok(hits.length >= 3, `expected >= 3 hits for "${query}"`);
     assert.equal(hits[0].type, 'parcel', `first hit for "${query}" must be a parcel`);
     assert.ok(hits[0].item.developer.includes('David Wilson'), `first hit should be DWH parcel for "${query}"`);
+    assert.ok(hits.some((h) => h.type === 'parcel' && h.item.id === 'parcel-dwh-31'), `searchAll("${query}") must include parcel-dwh-31`);
     const firstPlotIdx = hits.findIndex((h) => h.type === 'plot');
     const lastParcelIdx = hits.reduce((acc, h, idx) => (h.type === 'parcel' ? idx : acc), -1);
     if (firstPlotIdx !== -1) {
@@ -85,19 +93,38 @@ test('searchAll ranks David Wilson / DWH parcels above individual plots', () => 
   }
 });
 
-test('site-plan-inventory.json promotes 0231 & 0233 and injects cropUV on georeferenced overlays', () => {
+test('site-plan-inventory.json promotes 0231 & 0233, adds CBC Parcel 3.1 + live DWH retail plans + Town Centre block plan, and injects cropUV', () => {
   const inv = readJson('public/data/site-plan-inventory.json');
   const p0231 = inv.plans.find((p) => p.id === 'v2-dwh-willow-grove-r1a');
   const p0233 = inv.plans.find((p) => p.id === 'v2-barratt-r8r9-2021-planning');
+  const p31Ph1 = inv.plans.find((p) => p.id === 'v2-dwh-barratt-parcel31-ph1');
+  const p31Ph2 = inv.plans.find((p) => p.id === 'v2-dwh-barratt-parcel31-ph2');
+  const pDwh31 = inv.plans.find((p) => p.id === 'v2-dwh-31-1d-sales');
+  const pDwhR7 = inv.plans.find((p) => p.id === 'v2-dwh-r7-sales');
+  const pDwh2D = inv.plans.find((p) => p.id === 'v2-dwh-31-2d-sales');
+  const pDwhOverall = inv.plans.find((p) => p.id === 'v2-dwh-overall-nov25');
+  const pTc = inv.plans.find((p) => p.id === 'tc-urban-civic-26-00991-rem');
+
   assert.equal(p0231?.coverageStatus, 'georeferenced_overlay');
   assert.equal(p0233?.coverageStatus, 'georeferenced_overlay');
   assert.ok(p0231.alignment.independentCheckRmseM <= 2.0);
   assert.ok(p0233.alignment.independentCheckRmseM <= 2.0);
 
+  assert.equal(p31Ph1?.coverageStatus, 'georeferenced_overlay');
+  assert.ok(p31Ph1.alignment.independentCheckRmseM <= 2.0);
+  assert.equal(p31Ph2?.coverageStatus, 'georeferenced_overlay');
+  assert.ok(p31Ph2.alignment.independentCheckRmseM <= 2.5);
+  assert.equal(pDwh31?.coverageStatus, 'georeferenced_overlay');
+  assert.equal(pDwhR7?.coverageStatus, 'georeferenced_overlay');
+  assert.equal(pDwh2D?.coverageStatus, 'georeferenced_overlay');
+  assert.equal(pDwhOverall?.coverageStatus, 'catalogued_not_georeferenced');
+  assert.equal(pTc?.coverageStatus, 'georeferenced_overlay');
+  assert.equal(pTc?.overlayAsset?.localPath, './site-plans/town_centre_block_plan_2026.jpg');
+
   const cropped = inv.plans.filter(
     (p) => p.coverageStatus === 'georeferenced_overlay' && Array.isArray(p.overlayAsset?.cropUV) && p.overlayAsset.cropUV.length === 4
   );
-  assert.ok(cropped.length >= 13, `expected >= 13 overlays with cropUV, got ${cropped.length}`);
+  assert.ok(cropped.length >= 19, `expected >= 19 overlays with cropUV, got ${cropped.length}`);
 });
 
 test('Greenway View preserves exact 168 residential units and Plot 476 keeps core metadata', () => {

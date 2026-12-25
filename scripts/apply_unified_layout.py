@@ -51,6 +51,8 @@ MANAGED_PLAN_IDS = {
     "v3-vistry-parcel32-archives-2025",
     "v2-dwh-willow-grove",
     "v2-dwh-willow-grove-r1a",
+    "v2-dwh-barratt-parcel31-ph1",
+    "v2-dwh-barratt-parcel31-ph2",
 }
 
 PRESERVED_ARTERIAL_NAMES = {
@@ -191,6 +193,28 @@ def apply_dev_guide_price(p: dict) -> None:
             "priceBasis": "development_guide",
             "priceSource": "David Wilson Homes Willow Grove published range",
         })
+    elif sid in ("v2-dwh-barratt-parcel31-ph1", "v2-dwh-barratt-parcel31-ph2"):
+        if p.get("isAffordable"):
+            p.update({
+                "priceGuideMin": None, "priceGuideMax": None,
+                "priceFormatted": "Affordable / Shared Ownership",
+                "priceBasis": "not_published",
+                "priceSource": "Central Bedfordshire Council approved Parcel 3.1 layout",
+            })
+        elif dev == "David Wilson Homes":
+            p.update({
+                "priceGuideMin": 426000, "priceGuideMax": 835000,
+                "priceFormatted": "£426k – £835k (dev guide)",
+                "priceBasis": "development_guide",
+                "priceSource": "David Wilson Homes Willow Grove published range (dwh.co.uk dev001897)",
+            })
+        else:
+            p.update({
+                "priceGuideMin": 257000, "priceGuideMax": 539000,
+                "priceFormatted": "£257k – £539k (dev guide)",
+                "priceBasis": "development_guide",
+                "priceSource": "Barratt Homes Willow Grove published range (dev001355)",
+            })
     elif sid == "v3-vistry-parcel32-archives-2025":
         p.update({
             "priceGuideMin": None, "priceGuideMax": None,
@@ -339,7 +363,7 @@ def main() -> None:
         if r.get("id") != "tc-west-access"
         and not (r.get("source") == "developer_site_plan" and (
             r.get("sitePlanId") in MANAGED_PLAN_IDS
-            or str(r.get("id", "")).startswith(("gv-", "rg-", "tw2-", "v32-", "dwh-"))
+            or str(r.get("id", "")).startswith(("gv-", "rg-", "tw2-", "v32-", "dwh-", "p31-"))
         ))
     ]
     new_roads = list(gw["roads"]) + list(other["roads"]) + list(dwh.get("roads", []))
@@ -378,6 +402,8 @@ def main() -> None:
         "v4-bellway-brook-meadows-2026": 2,
         "v2-dwh-willow-grove": 3,
         "v2-dwh-willow-grove-r1a": 3,
+        "v2-dwh-barratt-parcel31-ph1": 3,
+        "v2-dwh-barratt-parcel31-ph2": 3,
         "v3-abbey-royal-gardens-svg": 4,
         "v3-vistry-parcel32-archives-2025": 5,
         "v3-taylor-wimpey-ph1": 6,
@@ -438,7 +464,9 @@ def main() -> None:
         return _convex_hull_padded(pts, pad=pad)
 
     existing_parcels = {p["id"]: p for p in dp_existing.get("parcels", [])}
-    b31_plots = _plots_for_plan("barratt-31")
+    b31_approved = [p for p in dev_plots if p.get("parcel") in ("barratt-31-ph1-approved", "barratt-31-ph2-approved")]
+    b31_plots = _plots_for_plan("barratt-31") + b31_approved
+    dwh_31_plots = [p for p in dev_plots if p.get("parcel") in ("dwh-31-ph1", "dwh-31-ph2")]
     r89_plots = _plots_for_plan("barratt-r8r9")
     dwh_plots = _plots_for_plan("v2-dwh-willow-grove")
     dwh_r1a_plots = _plots_for_plan("v2-dwh-willow-grove-r1a")
@@ -457,6 +485,7 @@ def main() -> None:
     bm_poly = _hull_for_plots(bm_plots, pad=10.0)
     dwh_poly = _hull_for_plots(dwh_plots, pad=10.0)
     dwh_r1a_poly = _hull_for_plots(dwh_r1a_plots, pad=10.0) if dwh_r1a_plots else None
+    dwh_31_poly = _hull_for_plots(dwh_31_plots, pad=10.0) if dwh_31_plots else None
     b31_poly = _hull_for_plots(b31_plots, pad=10.0)
     r89_poly = _hull_for_plots(r89_plots, pad=8.0)
     tc_poly = _hull_for_plots(tc_plots, pad=14.0)
@@ -473,6 +502,14 @@ def main() -> None:
         return f"£{min(prices) // 1000}k – £{max(prices) // 1000}k"
 
     b31_sum, b31_hts = _build_parcel_summary(b31_plots)
+    dwh_31_sum, dwh_31_hts = _build_parcel_summary(
+        dwh_31_plots,
+        extra_types=[
+            "Hadley", "Greenwood", "Cannington", "Kennett", "Ingleby WX2",
+            "Hertford", "Bayswater", "Exeter", "Kirkdale", "Bradgate",
+            "Avondale", "Holden", "Manning", "Buckingham", "Moreton", "Lichfield",
+        ],
+    ) if dwh_31_plots else ("0 buildings / 0 units", [])
     r89_sum, r89_hts = _build_parcel_summary(r89_plots)
     dwh_sum, dwh_hts = _build_parcel_summary(dwh_plots)
     dwh_r1a_sum, dwh_r1a_hts = _build_parcel_summary(dwh_r1a_plots) if dwh_r1a_plots else ("0 buildings / 0 units", [])
@@ -502,6 +539,24 @@ def main() -> None:
             "note": "Includes Plot 476 (Norbury, £409,995) at Alder St / Hazel Rd corner. Parcel 3.1 (2B) re-aligned to 1B ghost houses (fit RMSE 2.50 m, check RMSE 1.30 m).",
             "pts": b31_poly,
         },
+        *([{
+            "id": "parcel-dwh-31",
+            "name": "Willow Grove · DWH Parcel 3.1 (Ph 1 & 2)",
+            "developer": "David Wilson Homes",
+            "developmentName": "Willow Grove",
+            "village": "v2-willow-grove",
+            "status": "reserved_matters_approved",
+            "isProposed": False,
+            "sitePlanId": "v2-dwh-barratt-parcel31-ph2",
+            "geometryConfidence": "verified_approved",
+            "plotDigitisationStatus": "complete_footprints",
+            "unitSummary": dwh_31_sum,
+            "priceRangeLabel": "£426k – £835k (guide)",
+            "houseTypesSummary": dwh_31_hts,
+            "sourceUrl": "https://cbc.aifusion.io/planning/publicViewer.html?caseID=CB/26/02062/VOC",
+            "note": "Official Central Bedfordshire Council approved DWH Parcel 3.1 layouts: Phase 1 CB/22/00880/RM (V41005-102Q, 91 DWH homes) + Phase 2 CB/26/02062/VOC Oct 2026 (V41009-102-O, 163 DWH homes) = 254 approved DWH dwellings. Live retail sales status on dwh.co.uk dev001897 requires manual check (Incapsula-gated).",
+            "pts": dwh_31_poly,
+        }] if dwh_31_poly else []),
         {
             "id": "parcel-barratt-r8r9",
             "name": "Willow Grove · Parcels R8–R9",
@@ -530,12 +585,12 @@ def main() -> None:
             "isProposed": False,
             "sitePlanId": "v2-dwh-willow-grove",
             "geometryConfidence": "verified_approved",
-            "plotDigitisationStatus": "partial_footprints",
+            "plotDigitisationStatus": "complete_footprints",
             "unitSummary": dwh_sum,
             "priceRangeLabel": "£426k – £835k (guide)",
             "houseTypesSummary": dwh_hts,
             "sourceUrl": "https://edrms.bedford.gov.uk/OpenDocument.aspx?id=8aC4w938zp7vfLUxnRgbbg%3d%3d&name=20+02603+MAR+V010B.pdf",
-            "note": "Approved Bedford Borough layout (20/02603/MAR 0232 D5-P4 R6–R7). Block IDs (R67-*) are internal drawing blocks, NOT retail sales plot numbers (dwh.co.uk dev001897 listings e.g. Moorecroft Plot 1 require drawing crosswalk).",
+            "note": "Approved Bedford Borough layout (20/02603/MAR 0232 D5-P4 R6–R7) including both planned CAD blocks and verified built/OSM footprints.",
             "pts": dwh_poly,
         },
         *([{
@@ -548,12 +603,12 @@ def main() -> None:
             "isProposed": False,
             "sitePlanId": "v2-dwh-willow-grove-r1a",
             "geometryConfidence": "verified_approved",
-            "plotDigitisationStatus": "partial_footprints",
+            "plotDigitisationStatus": "complete_footprints",
             "unitSummary": dwh_r1a_sum,
             "priceRangeLabel": "£426k – £835k (guide)",
             "houseTypesSummary": dwh_r1a_hts,
             "sourceUrl": "https://edrms.bedford.gov.uk/OpenDocument.aspx?id=gUlHU29cw%2ftXzC1afrMi6w%3d%3d&name=20+02603+MAR+V009B.pdf",
-            "note": "Approved Bedford Borough layout (20/02603/MAR 0231 D5-P4 R1a). Block IDs (R1A-*) are internal drawing blocks, NOT retail sales plot numbers (dwh.co.uk dev001897).",
+            "note": "Approved Bedford Borough layout (20/02603/MAR 0231 D5-P4 R1a) including both planned CAD blocks and verified built/under-construction OSM footprints.",
             "pts": dwh_r1a_poly,
         }] if dwh_r1a_poly else []),
         {
@@ -703,6 +758,8 @@ def main() -> None:
     ]
     if dwh_r1a_poly:
         coverage_entries.append(("parcel-dwh-r1a", dwh_r1a_poly, _bbox(dwh_r1a_poly, 1.0)))
+    if dwh_31_poly:
+        coverage_entries.append(("parcel-dwh-31", dwh_31_poly, _bbox(dwh_31_poly, 1.0)))
     tw2_plots = [p for p in dev_plots if p.get("sitePlanId") == "v3-taylor-wimpey-ph2"]
     if tw2_plots:
         tw2_poly = _hull_for_plots(tw2_plots, pad=6.0)
@@ -802,6 +859,11 @@ def main() -> None:
     ]
     ctx["greens"] = kept_greens + list(gw["greens"]) + list(other["greens"]) + list(dwh.get("greens", []))
 
+    upgraded_osm_ids = {
+        p.get("osmBuildingId")
+        for p in all_plots_combined
+        if p.get("osmBuildingId") is not None
+    }
     dev_polys = []
     for p in all_plots_combined:
         fp = p.get("footprint")
@@ -816,8 +878,13 @@ def main() -> None:
     dropped_osm_bldgs = 0
     dropped_osm_cons = 0
     cons_parcel_polys = [b31_poly, gw_poly, v32_poly, bm_poly, tc_poly]
+    if dwh_31_poly:
+        cons_parcel_polys.append(dwh_31_poly)
     for b in ctx["buildings"]:
         b.pop("sup", None)
+        if b.get("id") in upgraded_osm_ids:
+            dropped_osm_bldgs += 1
+            continue
         bpts = b.get("pts")
         if not bpts or len(bpts) < 3:
             continue

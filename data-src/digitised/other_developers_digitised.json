@@ -18769,99 +18769,2766 @@
       "isProposed": false
     },
     {
-      "id": "V3-V32-BLDG-41",
-      "plotNumber": "V32-41",
-      "unitCount": 5,
-      "developer": "Vistry / Amplius",
-      "developmentName": "Parcel 3.2 North",
-      "village": "v3-cromwell-place",
-      "villageName": "Cromwell Place (Village 3)",
-      "parcel": "parcel-32",
-      "parcelName": "Parcel 3.2 North \u00b7 Vistry / Amplius",
-      "sitePlanId": "v3-vistry-parcel32-archives-2025",
-      "houseType": "Parcel 3.2 Apartment Block",
-      "propertyType": "Apartments",
-      "bedrooms": null,
-      "storeys": 3,
-      "heightM": 10.2,
-      "widthM": 10.77,
-      "depthM": 23.36,
-      "orientationDeg": 232.1,
-      "x": -675.96,
-      "z": 34.84,
-      "footprint": [
-        [
-          -663.43,
-          31.91
-        ],
-        [
-          -681.86,
-          46.28
-        ],
-        [
-          -688.48,
-          37.78
-        ],
-        [
-          -670.06,
-          23.41
-        ]
-      ],
-      "planningStatus": "reserved_matters_approved",
-      "planningNote": "Digitised from Bedfordshire Archives Parcel 3.2 North layout (BorBPC65/4/20) aligned west of Brookside Rd & north of Greenway View.",
-      "constructionStatus": "planned",
-      "geometryConfidence": "developer_illustrative",
-      "geometryAccuracy": "site_plan_gcp_aligned",
-      "sourceLabel": "Vistry / McBains \u2014 Parcel 3.2 Official Layout (BorBPC65/4/20)",
-      "sourceUrl": "https://bedsarchivescat.bedford.gov.uk/Details/archive/110813735",
-      "isProposed": false
-    },
-    {
-      "id": "V3-V32-BLDG-42",
-      "plotNumber": "V32-42",
-      "unitCount": 2,
-      "developer": "Vistry / Amplius",
-      "developmentName": "Parcel 3.2 North",
-      "village": "v3-cromwell-place",
-      "villageName": "Cromwell Place (Village 3)",
-      "parcel": "parcel-32",
-      "parcelName": "Parcel 3.2 North \u00b7 Vistry / Amplius",
-      "sitePlanId": "v3-vistry-parcel32-archives-2025",
-      "houseType": "Parcel 3.2 Terrace / Semi Block",
+      "id": "V4-BM-BUILT-1503298387",
+      "plotNumber": "BM-B1",
+      "unitCount": 1,
+      "developer": "Bellway Homes",
+      "developmentName": "Brook Meadows",
+      "village": "v4-harrowden-green",
+      "villageName": "Harrowden Green (Village 4)",
+      "parcel": "brook-meadows",
+      "parcelName": "Brook Meadows",
+      "sitePlanId": "v4-bellway-brook-meadows-2026",
+      "houseType": "Brook Meadows House (Under Construction)",
       "propertyType": "House",
       "bedrooms": null,
       "storeys": 2,
-      "heightM": 7.8,
-      "widthM": 8.48,
-      "depthM": 10.2,
-      "orientationDeg": 172.1,
-      "x": -703.51,
-      "z": 37.73,
+      "heightM": 5.4,
+      "widthM": 5.17,
+      "depthM": 7.96,
+      "orientationDeg": 14.6,
+      "x": -957.7,
+      "z": -141.5,
       "footprint": [
         [
-          -700.01,
-          32.1
+          -954.2,
+          -144.7
         ],
         [
-          -698.61,
-          42.2
+          -956.2,
+          -137.0
         ],
         [
-          -707.01,
-          43.36
+          -961.2,
+          -138.3
         ],
         [
-          -708.41,
-          33.26
+          -959.2,
+          -146.0
         ]
       ],
+      "osmBuildingId": 1503298387,
       "planningStatus": "reserved_matters_approved",
-      "planningNote": "Digitised from Bedfordshire Archives Parcel 3.2 North layout (BorBPC65/4/20) aligned west of Brookside Rd & north of Greenway View.",
-      "constructionStatus": "planned",
+      "planningNote": "OSM building footprint verified inside Bellway Homes Brook Meadows site plan (May 2026).",
+      "constructionStatus": "under_construction",
       "geometryConfidence": "developer_illustrative",
-      "geometryAccuracy": "site_plan_gcp_aligned",
-      "sourceLabel": "Vistry / McBains \u2014 Parcel 3.2 Official Layout (BorBPC65/4/20)",
-      "sourceUrl": "https://bedsarchivescat.bedford.gov.uk/Details/archive/110813735",
+      "geometryAccuracy": "osm_footprint_matched",
+      "sourceLabel": "OSM footprint + Bellway Homes Brook Meadows Site Plan (May 2026)",
+      "sourceUrl": "https://www.bellway.co.uk/new-homes/northern-home-counties/brook-meadows",
+      "isProposed": false
+    },
+    {
+      "id": "V4-BM-BUILT-1503298388",
+      "plotNumber": "BM-B2",
+      "unitCount": 1,
+      "developer": "Bellway Homes",
+      "developmentName": "Brook Meadows",
+      "village": "v4-harrowden-green",
+      "villageName": "Harrowden Green (Village 4)",
+      "parcel": "brook-meadows",
+      "parcelName": "Brook Meadows",
+      "sitePlanId": "v4-bellway-brook-meadows-2026",
+      "houseType": "Brook Meadows House (Under Construction)",
+      "propertyType": "House",
+      "bedrooms": null,
+      "storeys": 2,
+      "heightM": 5.4,
+      "widthM": 5.17,
+      "depthM": 7.98,
+      "orientationDeg": 284.6,
+      "x": -947.78,
+      "z": -138.89,
+      "footprint": [
+        [
+          -949.2,
+          -143.4
+        ],
+        [
+          -951.3,
+          -135.7
+        ],
+        [
+          -946.3,
+          -134.4
+        ],
+        [
+          -944.3,
+          -142.1
+        ]
+      ],
+      "osmBuildingId": 1503298388,
+      "planningStatus": "reserved_matters_approved",
+      "planningNote": "OSM building footprint verified inside Bellway Homes Brook Meadows site plan (May 2026).",
+      "constructionStatus": "under_construction",
+      "geometryConfidence": "developer_illustrative",
+      "geometryAccuracy": "osm_footprint_matched",
+      "sourceLabel": "OSM footprint + Bellway Homes Brook Meadows Site Plan (May 2026)",
+      "sourceUrl": "https://www.bellway.co.uk/new-homes/northern-home-counties/brook-meadows",
+      "isProposed": false
+    },
+    {
+      "id": "V4-BM-BUILT-1503298389",
+      "plotNumber": "BM-B3",
+      "unitCount": 1,
+      "developer": "Bellway Homes",
+      "developmentName": "Brook Meadows",
+      "village": "v4-harrowden-green",
+      "villageName": "Harrowden Green (Village 4)",
+      "parcel": "brook-meadows",
+      "parcelName": "Brook Meadows",
+      "sitePlanId": "v4-bellway-brook-meadows-2026",
+      "houseType": "Brook Meadows House (Under Construction)",
+      "propertyType": "House",
+      "bedrooms": null,
+      "storeys": 2,
+      "heightM": 5.4,
+      "widthM": 5.17,
+      "depthM": 7.98,
+      "orientationDeg": 104.6,
+      "x": -952.72,
+      "z": -140.21,
+      "footprint": [
+        [
+          -954.2,
+          -144.7
+        ],
+        [
+          -949.2,
+          -143.4
+        ],
+        [
+          -951.3,
+          -135.7
+        ],
+        [
+          -956.2,
+          -137.0
+        ]
+      ],
+      "osmBuildingId": 1503298389,
+      "planningStatus": "reserved_matters_approved",
+      "planningNote": "OSM building footprint verified inside Bellway Homes Brook Meadows site plan (May 2026).",
+      "constructionStatus": "under_construction",
+      "geometryConfidence": "developer_illustrative",
+      "geometryAccuracy": "osm_footprint_matched",
+      "sourceLabel": "OSM footprint + Bellway Homes Brook Meadows Site Plan (May 2026)",
+      "sourceUrl": "https://www.bellway.co.uk/new-homes/northern-home-counties/brook-meadows",
+      "isProposed": false
+    },
+    {
+      "id": "V4-BM-BUILT-1503298390",
+      "plotNumber": "BM-B4",
+      "unitCount": 1,
+      "developer": "Bellway Homes",
+      "developmentName": "Brook Meadows",
+      "village": "v4-harrowden-green",
+      "villageName": "Harrowden Green (Village 4)",
+      "parcel": "brook-meadows",
+      "parcelName": "Brook Meadows",
+      "sitePlanId": "v4-bellway-brook-meadows-2026",
+      "houseType": "Brook Meadows House (Under Construction)",
+      "propertyType": "House",
+      "bedrooms": null,
+      "storeys": 2,
+      "heightM": 5.4,
+      "widthM": 5.19,
+      "depthM": 8.05,
+      "orientationDeg": 195.3,
+      "x": -921.42,
+      "z": -132.34,
+      "footprint": [
+        [
+          -922.9,
+          -136.9
+        ],
+        [
+          -917.9,
+          -135.5
+        ],
+        [
+          -920.0,
+          -127.8
+        ],
+        [
+          -924.9,
+          -129.1
+        ]
+      ],
+      "osmBuildingId": 1503298390,
+      "planningStatus": "reserved_matters_approved",
+      "planningNote": "OSM building footprint verified inside Bellway Homes Brook Meadows site plan (May 2026).",
+      "constructionStatus": "under_construction",
+      "geometryConfidence": "developer_illustrative",
+      "geometryAccuracy": "osm_footprint_matched",
+      "sourceLabel": "OSM footprint + Bellway Homes Brook Meadows Site Plan (May 2026)",
+      "sourceUrl": "https://www.bellway.co.uk/new-homes/northern-home-counties/brook-meadows",
+      "isProposed": false
+    },
+    {
+      "id": "V4-BM-BUILT-1503298391",
+      "plotNumber": "BM-B5",
+      "unitCount": 1,
+      "developer": "Bellway Homes",
+      "developmentName": "Brook Meadows",
+      "village": "v4-harrowden-green",
+      "villageName": "Harrowden Green (Village 4)",
+      "parcel": "brook-meadows",
+      "parcelName": "Brook Meadows",
+      "sitePlanId": "v4-bellway-brook-meadows-2026",
+      "houseType": "Brook Meadows House (Under Construction)",
+      "propertyType": "House",
+      "bedrooms": null,
+      "storeys": 2,
+      "heightM": 5.4,
+      "widthM": 5.17,
+      "depthM": 7.98,
+      "orientationDeg": 284.6,
+      "x": -916.48,
+      "z": -130.99,
+      "footprint": [
+        [
+          -917.9,
+          -135.5
+        ],
+        [
+          -920.0,
+          -127.8
+        ],
+        [
+          -915.0,
+          -126.5
+        ],
+        [
+          -913.0,
+          -134.2
+        ]
+      ],
+      "osmBuildingId": 1503298391,
+      "planningStatus": "reserved_matters_approved",
+      "planningNote": "OSM building footprint verified inside Bellway Homes Brook Meadows site plan (May 2026).",
+      "constructionStatus": "under_construction",
+      "geometryConfidence": "developer_illustrative",
+      "geometryAccuracy": "osm_footprint_matched",
+      "sourceLabel": "OSM footprint + Bellway Homes Brook Meadows Site Plan (May 2026)",
+      "sourceUrl": "https://www.bellway.co.uk/new-homes/northern-home-counties/brook-meadows",
+      "isProposed": false
+    },
+    {
+      "id": "V4-BM-BUILT-1503298394",
+      "plotNumber": "BM-B6",
+      "unitCount": 1,
+      "developer": "Bellway Homes",
+      "developmentName": "Brook Meadows",
+      "village": "v4-harrowden-green",
+      "villageName": "Harrowden Green (Village 4)",
+      "parcel": "brook-meadows",
+      "parcelName": "Brook Meadows",
+      "sitePlanId": "v4-bellway-brook-meadows-2026",
+      "houseType": "Brook Meadows House (Under Construction)",
+      "propertyType": "House",
+      "bedrooms": null,
+      "storeys": 2,
+      "heightM": 5.4,
+      "widthM": 5.17,
+      "depthM": 7.98,
+      "orientationDeg": 104.6,
+      "x": -927.72,
+      "z": -133.81,
+      "footprint": [
+        [
+          -929.2,
+          -138.3
+        ],
+        [
+          -924.2,
+          -137.0
+        ],
+        [
+          -926.3,
+          -129.3
+        ],
+        [
+          -931.2,
+          -130.6
+        ]
+      ],
+      "osmBuildingId": 1503298394,
+      "planningStatus": "reserved_matters_approved",
+      "planningNote": "OSM building footprint verified inside Bellway Homes Brook Meadows site plan (May 2026).",
+      "constructionStatus": "under_construction",
+      "geometryConfidence": "developer_illustrative",
+      "geometryAccuracy": "osm_footprint_matched",
+      "sourceLabel": "OSM footprint + Bellway Homes Brook Meadows Site Plan (May 2026)",
+      "sourceUrl": "https://www.bellway.co.uk/new-homes/northern-home-counties/brook-meadows",
+      "isProposed": false
+    },
+    {
+      "id": "V4-BM-BUILT-1503298395",
+      "plotNumber": "BM-B7",
+      "unitCount": 1,
+      "developer": "Bellway Homes",
+      "developmentName": "Brook Meadows",
+      "village": "v4-harrowden-green",
+      "villageName": "Harrowden Green (Village 4)",
+      "parcel": "brook-meadows",
+      "parcelName": "Brook Meadows",
+      "sitePlanId": "v4-bellway-brook-meadows-2026",
+      "houseType": "Brook Meadows House (Under Construction)",
+      "propertyType": "House",
+      "bedrooms": null,
+      "storeys": 2,
+      "heightM": 5.4,
+      "widthM": 5.07,
+      "depthM": 8.02,
+      "orientationDeg": 195.3,
+      "x": -933.9,
+      "z": -135.4,
+      "footprint": [
+        [
+          -935.3,
+          -139.9
+        ],
+        [
+          -930.4,
+          -138.6
+        ],
+        [
+          -932.5,
+          -130.9
+        ],
+        [
+          -937.4,
+          -132.2
+        ]
+      ],
+      "osmBuildingId": 1503298395,
+      "planningStatus": "reserved_matters_approved",
+      "planningNote": "OSM building footprint verified inside Bellway Homes Brook Meadows site plan (May 2026).",
+      "constructionStatus": "under_construction",
+      "geometryConfidence": "developer_illustrative",
+      "geometryAccuracy": "osm_footprint_matched",
+      "sourceLabel": "OSM footprint + Bellway Homes Brook Meadows Site Plan (May 2026)",
+      "sourceUrl": "https://www.bellway.co.uk/new-homes/northern-home-counties/brook-meadows",
+      "isProposed": false
+    },
+    {
+      "id": "V4-BM-BUILT-1503298396",
+      "plotNumber": "BM-B8",
+      "unitCount": 1,
+      "developer": "Bellway Homes",
+      "developmentName": "Brook Meadows",
+      "village": "v4-harrowden-green",
+      "villageName": "Harrowden Green (Village 4)",
+      "parcel": "brook-meadows",
+      "parcelName": "Brook Meadows",
+      "sitePlanId": "v4-bellway-brook-meadows-2026",
+      "houseType": "Brook Meadows House (Under Construction)",
+      "propertyType": "House",
+      "bedrooms": null,
+      "storeys": 2,
+      "heightM": 5.4,
+      "widthM": 5.22,
+      "depthM": 10.07,
+      "orientationDeg": 84.3,
+      "x": -1010.05,
+      "z": -0.2,
+      "footprint": [
+        [
+          -1004.8,
+          1.9
+        ],
+        [
+          -1014.8,
+          2.9
+        ],
+        [
+          -1015.3,
+          -2.3
+        ],
+        [
+          -1005.3,
+          -3.3
+        ]
+      ],
+      "osmBuildingId": 1503298396,
+      "planningStatus": "reserved_matters_approved",
+      "planningNote": "OSM building footprint verified inside Bellway Homes Brook Meadows site plan (May 2026).",
+      "constructionStatus": "under_construction",
+      "geometryConfidence": "developer_illustrative",
+      "geometryAccuracy": "osm_footprint_matched",
+      "sourceLabel": "OSM footprint + Bellway Homes Brook Meadows Site Plan (May 2026)",
+      "sourceUrl": "https://www.bellway.co.uk/new-homes/northern-home-counties/brook-meadows",
+      "isProposed": false
+    },
+    {
+      "id": "V4-BM-BUILT-1503298397",
+      "plotNumber": "BM-B9",
+      "unitCount": 1,
+      "developer": "Bellway Homes",
+      "developmentName": "Brook Meadows",
+      "village": "v4-harrowden-green",
+      "villageName": "Harrowden Green (Village 4)",
+      "parcel": "brook-meadows",
+      "parcelName": "Brook Meadows",
+      "sitePlanId": "v4-bellway-brook-meadows-2026",
+      "houseType": "Brook Meadows House (Under Construction)",
+      "propertyType": "House",
+      "bedrooms": null,
+      "storeys": 2,
+      "heightM": 5.4,
+      "widthM": 5.12,
+      "depthM": 10.05,
+      "orientationDeg": 84.3,
+      "x": -1009.53,
+      "z": 4.92,
+      "footprint": [
+        [
+          -1004.8,
+          1.9
+        ],
+        [
+          -1004.3,
+          7.0
+        ],
+        [
+          -1014.3,
+          7.9
+        ],
+        [
+          -1014.8,
+          2.9
+        ]
+      ],
+      "osmBuildingId": 1503298397,
+      "planningStatus": "reserved_matters_approved",
+      "planningNote": "OSM building footprint verified inside Bellway Homes Brook Meadows site plan (May 2026).",
+      "constructionStatus": "under_construction",
+      "geometryConfidence": "developer_illustrative",
+      "geometryAccuracy": "osm_footprint_matched",
+      "sourceLabel": "OSM footprint + Bellway Homes Brook Meadows Site Plan (May 2026)",
+      "sourceUrl": "https://www.bellway.co.uk/new-homes/northern-home-counties/brook-meadows",
+      "isProposed": false
+    },
+    {
+      "id": "V4-BM-BUILT-1503298398",
+      "plotNumber": "BM-B10",
+      "unitCount": 1,
+      "developer": "Bellway Homes",
+      "developmentName": "Brook Meadows",
+      "village": "v4-harrowden-green",
+      "villageName": "Harrowden Green (Village 4)",
+      "parcel": "brook-meadows",
+      "parcelName": "Brook Meadows",
+      "sitePlanId": "v4-bellway-brook-meadows-2026",
+      "houseType": "Brook Meadows House (Under Construction)",
+      "propertyType": "House",
+      "bedrooms": null,
+      "storeys": 2,
+      "heightM": 5.4,
+      "widthM": 5.24,
+      "depthM": 10.07,
+      "orientationDeg": 103.2,
+      "x": -999.6,
+      "z": -51.5,
+      "footprint": [
+        [
+          -995.3,
+          -47.8
+        ],
+        [
+          -1005.1,
+          -50.1
+        ],
+        [
+          -1003.9,
+          -55.2
+        ],
+        [
+          -994.1,
+          -52.9
+        ]
+      ],
+      "osmBuildingId": 1503298398,
+      "planningStatus": "reserved_matters_approved",
+      "planningNote": "OSM building footprint verified inside Bellway Homes Brook Meadows site plan (May 2026).",
+      "constructionStatus": "under_construction",
+      "geometryConfidence": "developer_illustrative",
+      "geometryAccuracy": "osm_footprint_matched",
+      "sourceLabel": "OSM footprint + Bellway Homes Brook Meadows Site Plan (May 2026)",
+      "sourceUrl": "https://www.bellway.co.uk/new-homes/northern-home-counties/brook-meadows",
+      "isProposed": false
+    },
+    {
+      "id": "V4-BM-BUILT-1503298399",
+      "plotNumber": "BM-B11",
+      "unitCount": 1,
+      "developer": "Bellway Homes",
+      "developmentName": "Brook Meadows",
+      "village": "v4-harrowden-green",
+      "villageName": "Harrowden Green (Village 4)",
+      "parcel": "brook-meadows",
+      "parcelName": "Brook Meadows",
+      "sitePlanId": "v4-bellway-brook-meadows-2026",
+      "houseType": "Brook Meadows House (Under Construction)",
+      "propertyType": "House",
+      "bedrooms": null,
+      "storeys": 2,
+      "heightM": 5.4,
+      "widthM": 5.04,
+      "depthM": 10.07,
+      "orientationDeg": 103.2,
+      "x": -1000.77,
+      "z": -46.5,
+      "footprint": [
+        [
+          -995.3,
+          -47.8
+        ],
+        [
+          -996.5,
+          -42.9
+        ],
+        [
+          -1006.2,
+          -45.2
+        ],
+        [
+          -1005.1,
+          -50.1
+        ]
+      ],
+      "osmBuildingId": 1503298399,
+      "planningStatus": "reserved_matters_approved",
+      "planningNote": "OSM building footprint verified inside Bellway Homes Brook Meadows site plan (May 2026).",
+      "constructionStatus": "under_construction",
+      "geometryConfidence": "developer_illustrative",
+      "geometryAccuracy": "osm_footprint_matched",
+      "sourceLabel": "OSM footprint + Bellway Homes Brook Meadows Site Plan (May 2026)",
+      "sourceUrl": "https://www.bellway.co.uk/new-homes/northern-home-counties/brook-meadows",
+      "isProposed": false
+    },
+    {
+      "id": "V4-BM-BUILT-1503298400",
+      "plotNumber": "BM-B12",
+      "unitCount": 1,
+      "developer": "Bellway Homes",
+      "developmentName": "Brook Meadows",
+      "village": "v4-harrowden-green",
+      "villageName": "Harrowden Green (Village 4)",
+      "parcel": "brook-meadows",
+      "parcelName": "Brook Meadows",
+      "sitePlanId": "v4-bellway-brook-meadows-2026",
+      "houseType": "Brook Meadows House (Under Construction)",
+      "propertyType": "House",
+      "bedrooms": null,
+      "storeys": 2,
+      "heightM": 5.4,
+      "widthM": 5.22,
+      "depthM": 10.06,
+      "orientationDeg": 286.8,
+      "x": -994.16,
+      "z": -70.23,
+      "footprint": [
+        [
+          -990.1,
+          -66.3
+        ],
+        [
+          -999.7,
+          -69.2
+        ],
+        [
+          -998.2,
+          -74.2
+        ],
+        [
+          -988.6,
+          -71.2
+        ]
+      ],
+      "osmBuildingId": 1503298400,
+      "planningStatus": "reserved_matters_approved",
+      "planningNote": "OSM building footprint verified inside Bellway Homes Brook Meadows site plan (May 2026).",
+      "constructionStatus": "under_construction",
+      "geometryConfidence": "developer_illustrative",
+      "geometryAccuracy": "osm_footprint_matched",
+      "sourceLabel": "OSM footprint + Bellway Homes Brook Meadows Site Plan (May 2026)",
+      "sourceUrl": "https://www.bellway.co.uk/new-homes/northern-home-counties/brook-meadows",
+      "isProposed": false
+    },
+    {
+      "id": "V4-BM-BUILT-1503298401",
+      "plotNumber": "BM-B13",
+      "unitCount": 1,
+      "developer": "Bellway Homes",
+      "developmentName": "Brook Meadows",
+      "village": "v4-harrowden-green",
+      "villageName": "Harrowden Green (Village 4)",
+      "parcel": "brook-meadows",
+      "parcelName": "Brook Meadows",
+      "sitePlanId": "v4-bellway-brook-meadows-2026",
+      "houseType": "Brook Meadows House (Under Construction)",
+      "propertyType": "House",
+      "bedrooms": null,
+      "storeys": 2,
+      "heightM": 5.4,
+      "widthM": 5.12,
+      "depthM": 10.06,
+      "orientationDeg": 197.0,
+      "x": -995.64,
+      "z": -65.32,
+      "footprint": [
+        [
+          -990.1,
+          -66.3
+        ],
+        [
+          -991.6,
+          -61.4
+        ],
+        [
+          -1001.2,
+          -64.4
+        ],
+        [
+          -999.7,
+          -69.2
+        ]
+      ],
+      "osmBuildingId": 1503298401,
+      "planningStatus": "reserved_matters_approved",
+      "planningNote": "OSM building footprint verified inside Bellway Homes Brook Meadows site plan (May 2026).",
+      "constructionStatus": "under_construction",
+      "geometryConfidence": "developer_illustrative",
+      "geometryAccuracy": "osm_footprint_matched",
+      "sourceLabel": "OSM footprint + Bellway Homes Brook Meadows Site Plan (May 2026)",
+      "sourceUrl": "https://www.bellway.co.uk/new-homes/northern-home-counties/brook-meadows",
+      "isProposed": false
+    },
+    {
+      "id": "V4-BM-BUILT-1503298402",
+      "plotNumber": "BM-B14",
+      "unitCount": 1,
+      "developer": "Bellway Homes",
+      "developmentName": "Brook Meadows",
+      "village": "v4-harrowden-green",
+      "villageName": "Harrowden Green (Village 4)",
+      "parcel": "brook-meadows",
+      "parcelName": "Brook Meadows",
+      "sitePlanId": "v4-bellway-brook-meadows-2026",
+      "houseType": "Brook Meadows House (Under Construction)",
+      "propertyType": "House",
+      "bedrooms": null,
+      "storeys": 2,
+      "heightM": 5.4,
+      "widthM": 6.43,
+      "depthM": 9.44,
+      "orientationDeg": 105.4,
+      "x": -991.9,
+      "z": -82.35,
+      "footprint": [
+        [
+          -986.5,
+          -84.2
+        ],
+        [
+          -988.2,
+          -78.0
+        ],
+        [
+          -997.3,
+          -80.5
+        ],
+        [
+          -995.6,
+          -86.7
+        ]
+      ],
+      "osmBuildingId": 1503298402,
+      "planningStatus": "reserved_matters_approved",
+      "planningNote": "OSM building footprint verified inside Bellway Homes Brook Meadows site plan (May 2026).",
+      "constructionStatus": "under_construction",
+      "geometryConfidence": "developer_illustrative",
+      "geometryAccuracy": "osm_footprint_matched",
+      "sourceLabel": "OSM footprint + Bellway Homes Brook Meadows Site Plan (May 2026)",
+      "sourceUrl": "https://www.bellway.co.uk/new-homes/northern-home-counties/brook-meadows",
+      "isProposed": false
+    },
+    {
+      "id": "V4-BM-BUILT-1503298403",
+      "plotNumber": "BM-B15",
+      "unitCount": 1,
+      "developer": "Bellway Homes",
+      "developmentName": "Brook Meadows",
+      "village": "v4-harrowden-green",
+      "villageName": "Harrowden Green (Village 4)",
+      "parcel": "brook-meadows",
+      "parcelName": "Brook Meadows",
+      "sitePlanId": "v4-bellway-brook-meadows-2026",
+      "houseType": "Brook Meadows House (Under Construction)",
+      "propertyType": "House",
+      "bedrooms": null,
+      "storeys": 2,
+      "heightM": 5.4,
+      "widthM": 6.43,
+      "depthM": 10.38,
+      "orientationDeg": 285.1,
+      "x": -985.85,
+      "z": -100.65,
+      "footprint": [
+        [
+          -980.0,
+          -102.4
+        ],
+        [
+          -981.7,
+          -96.2
+        ],
+        [
+          -991.7,
+          -98.9
+        ],
+        [
+          -990.0,
+          -105.1
+        ]
+      ],
+      "osmBuildingId": 1503298403,
+      "planningStatus": "reserved_matters_approved",
+      "planningNote": "OSM building footprint verified inside Bellway Homes Brook Meadows site plan (May 2026).",
+      "constructionStatus": "under_construction",
+      "geometryConfidence": "developer_illustrative",
+      "geometryAccuracy": "osm_footprint_matched",
+      "sourceLabel": "OSM footprint + Bellway Homes Brook Meadows Site Plan (May 2026)",
+      "sourceUrl": "https://www.bellway.co.uk/new-homes/northern-home-counties/brook-meadows",
+      "isProposed": false
+    },
+    {
+      "id": "V4-BM-BUILT-1503298404",
+      "plotNumber": "BM-B16",
+      "unitCount": 1,
+      "developer": "Bellway Homes",
+      "developmentName": "Brook Meadows",
+      "village": "v4-harrowden-green",
+      "villageName": "Harrowden Green (Village 4)",
+      "parcel": "brook-meadows",
+      "parcelName": "Brook Meadows",
+      "sitePlanId": "v4-bellway-brook-meadows-2026",
+      "houseType": "Brook Meadows House (Under Construction)",
+      "propertyType": "House",
+      "bedrooms": null,
+      "storeys": 2,
+      "heightM": 5.4,
+      "widthM": 4.66,
+      "depthM": 10.58,
+      "orientationDeg": 105.4,
+      "x": -977.44,
+      "z": -115.08,
+      "footprint": [
+        [
+          -973.0,
+          -111.5
+        ],
+        [
+          -983.1,
+          -114.2
+        ],
+        [
+          -981.9,
+          -118.7
+        ],
+        [
+          -971.7,
+          -115.9
+        ]
+      ],
+      "osmBuildingId": 1503298404,
+      "planningStatus": "reserved_matters_approved",
+      "planningNote": "OSM building footprint verified inside Bellway Homes Brook Meadows site plan (May 2026).",
+      "constructionStatus": "under_construction",
+      "geometryConfidence": "developer_illustrative",
+      "geometryAccuracy": "osm_footprint_matched",
+      "sourceLabel": "OSM footprint + Bellway Homes Brook Meadows Site Plan (May 2026)",
+      "sourceUrl": "https://www.bellway.co.uk/new-homes/northern-home-counties/brook-meadows",
+      "isProposed": false
+    },
+    {
+      "id": "V4-BM-BUILT-1503298405",
+      "plotNumber": "BM-B17",
+      "unitCount": 1,
+      "developer": "Bellway Homes",
+      "developmentName": "Brook Meadows",
+      "village": "v4-harrowden-green",
+      "villageName": "Harrowden Green (Village 4)",
+      "parcel": "brook-meadows",
+      "parcelName": "Brook Meadows",
+      "sitePlanId": "v4-bellway-brook-meadows-2026",
+      "houseType": "Brook Meadows House (Under Construction)",
+      "propertyType": "House",
+      "bedrooms": null,
+      "storeys": 2,
+      "heightM": 5.4,
+      "widthM": 4.46,
+      "depthM": 10.49,
+      "orientationDeg": 105.5,
+      "x": -979.77,
+      "z": -106.58,
+      "footprint": [
+        [
+          -984.2,
+          -110.1
+        ],
+        [
+          -974.1,
+          -107.3
+        ],
+        [
+          -975.3,
+          -103.1
+        ],
+        [
+          -985.4,
+          -105.8
+        ]
+      ],
+      "osmBuildingId": 1503298405,
+      "planningStatus": "reserved_matters_approved",
+      "planningNote": "OSM building footprint verified inside Bellway Homes Brook Meadows site plan (May 2026).",
+      "constructionStatus": "under_construction",
+      "geometryConfidence": "developer_illustrative",
+      "geometryAccuracy": "osm_footprint_matched",
+      "sourceLabel": "OSM footprint + Bellway Homes Brook Meadows Site Plan (May 2026)",
+      "sourceUrl": "https://www.bellway.co.uk/new-homes/northern-home-counties/brook-meadows",
+      "isProposed": false
+    },
+    {
+      "id": "V4-BM-BUILT-1503298406",
+      "plotNumber": "BM-B18",
+      "unitCount": 1,
+      "developer": "Bellway Homes",
+      "developmentName": "Brook Meadows",
+      "village": "v4-harrowden-green",
+      "villageName": "Harrowden Green (Village 4)",
+      "parcel": "brook-meadows",
+      "parcelName": "Brook Meadows",
+      "sitePlanId": "v4-bellway-brook-meadows-2026",
+      "houseType": "Brook Meadows House (Under Construction)",
+      "propertyType": "House",
+      "bedrooms": null,
+      "storeys": 2,
+      "heightM": 5.4,
+      "widthM": 4.34,
+      "depthM": 10.48,
+      "orientationDeg": 105.0,
+      "x": -978.58,
+      "z": -110.77,
+      "footprint": [
+        [
+          -983.1,
+          -114.2
+        ],
+        [
+          -973.0,
+          -111.5
+        ],
+        [
+          -974.1,
+          -107.3
+        ],
+        [
+          -984.2,
+          -110.1
+        ]
+      ],
+      "osmBuildingId": 1503298406,
+      "planningStatus": "reserved_matters_approved",
+      "planningNote": "OSM building footprint verified inside Bellway Homes Brook Meadows site plan (May 2026).",
+      "constructionStatus": "under_construction",
+      "geometryConfidence": "developer_illustrative",
+      "geometryAccuracy": "osm_footprint_matched",
+      "sourceLabel": "OSM footprint + Bellway Homes Brook Meadows Site Plan (May 2026)",
+      "sourceUrl": "https://www.bellway.co.uk/new-homes/northern-home-counties/brook-meadows",
+      "isProposed": false
+    },
+    {
+      "id": "V4-BM-BUILT-1503298407",
+      "plotNumber": "BM-B19",
+      "unitCount": 1,
+      "developer": "Bellway Homes",
+      "developmentName": "Brook Meadows",
+      "village": "v4-harrowden-green",
+      "villageName": "Harrowden Green (Village 4)",
+      "parcel": "brook-meadows",
+      "parcelName": "Brook Meadows",
+      "sitePlanId": "v4-bellway-brook-meadows-2026",
+      "houseType": "Brook Meadows House (Under Construction)",
+      "propertyType": "House",
+      "bedrooms": null,
+      "storeys": 2,
+      "heightM": 5.4,
+      "widthM": 4.63,
+      "depthM": 10.52,
+      "orientationDeg": 103.2,
+      "x": -1003.25,
+      "z": -36.75,
+      "footprint": [
+        [
+          -998.7,
+          -33.3
+        ],
+        [
+          -1008.9,
+          -35.7
+        ],
+        [
+          -1007.8,
+          -40.2
+        ],
+        [
+          -997.6,
+          -37.8
+        ]
+      ],
+      "osmBuildingId": 1503298407,
+      "planningStatus": "reserved_matters_approved",
+      "planningNote": "OSM building footprint verified inside Bellway Homes Brook Meadows site plan (May 2026).",
+      "constructionStatus": "under_construction",
+      "geometryConfidence": "developer_illustrative",
+      "geometryAccuracy": "osm_footprint_matched",
+      "sourceLabel": "OSM footprint + Bellway Homes Brook Meadows Site Plan (May 2026)",
+      "sourceUrl": "https://www.bellway.co.uk/new-homes/northern-home-counties/brook-meadows",
+      "isProposed": false
+    },
+    {
+      "id": "V4-BM-BUILT-1503298408",
+      "plotNumber": "BM-B20",
+      "unitCount": 1,
+      "developer": "Bellway Homes",
+      "developmentName": "Brook Meadows",
+      "village": "v4-harrowden-green",
+      "villageName": "Harrowden Green (Village 4)",
+      "parcel": "brook-meadows",
+      "parcelName": "Brook Meadows",
+      "sitePlanId": "v4-bellway-brook-meadows-2026",
+      "houseType": "Brook Meadows House (Under Construction)",
+      "propertyType": "House",
+      "bedrooms": null,
+      "storeys": 2,
+      "heightM": 5.4,
+      "widthM": 4.32,
+      "depthM": 10.58,
+      "orientationDeg": 283.1,
+      "x": -1004.28,
+      "z": -32.4,
+      "footprint": [
+        [
+          -1008.9,
+          -35.7
+        ],
+        [
+          -998.7,
+          -33.3
+        ],
+        [
+          -999.6,
+          -29.1
+        ],
+        [
+          -1009.9,
+          -31.5
+        ]
+      ],
+      "osmBuildingId": 1503298408,
+      "planningStatus": "reserved_matters_approved",
+      "planningNote": "OSM building footprint verified inside Bellway Homes Brook Meadows site plan (May 2026).",
+      "constructionStatus": "under_construction",
+      "geometryConfidence": "developer_illustrative",
+      "geometryAccuracy": "osm_footprint_matched",
+      "sourceLabel": "OSM footprint + Bellway Homes Brook Meadows Site Plan (May 2026)",
+      "sourceUrl": "https://www.bellway.co.uk/new-homes/northern-home-counties/brook-meadows",
+      "isProposed": false
+    },
+    {
+      "id": "V4-BM-BUILT-1503298409",
+      "plotNumber": "BM-B21",
+      "unitCount": 1,
+      "developer": "Bellway Homes",
+      "developmentName": "Brook Meadows",
+      "village": "v4-harrowden-green",
+      "villageName": "Harrowden Green (Village 4)",
+      "parcel": "brook-meadows",
+      "parcelName": "Brook Meadows",
+      "sitePlanId": "v4-bellway-brook-meadows-2026",
+      "houseType": "Brook Meadows House (Under Construction)",
+      "propertyType": "House",
+      "bedrooms": null,
+      "storeys": 2,
+      "heightM": 5.4,
+      "widthM": 4.44,
+      "depthM": 10.58,
+      "orientationDeg": 103.1,
+      "x": -1005.27,
+      "z": -28.15,
+      "footprint": [
+        [
+          -1009.9,
+          -31.5
+        ],
+        [
+          -999.6,
+          -29.1
+        ],
+        [
+          -1000.7,
+          -24.8
+        ],
+        [
+          -1010.9,
+          -27.2
+        ]
+      ],
+      "osmBuildingId": 1503298409,
+      "planningStatus": "reserved_matters_approved",
+      "planningNote": "OSM building footprint verified inside Bellway Homes Brook Meadows site plan (May 2026).",
+      "constructionStatus": "under_construction",
+      "geometryConfidence": "developer_illustrative",
+      "geometryAccuracy": "osm_footprint_matched",
+      "sourceLabel": "OSM footprint + Bellway Homes Brook Meadows Site Plan (May 2026)",
+      "sourceUrl": "https://www.bellway.co.uk/new-homes/northern-home-counties/brook-meadows",
+      "isProposed": false
+    },
+    {
+      "id": "V4-BM-BUILT-1503298410",
+      "plotNumber": "BM-B22",
+      "unitCount": 1,
+      "developer": "Bellway Homes",
+      "developmentName": "Brook Meadows",
+      "village": "v4-harrowden-green",
+      "villageName": "Harrowden Green (Village 4)",
+      "parcel": "brook-meadows",
+      "parcelName": "Brook Meadows",
+      "sitePlanId": "v4-bellway-brook-meadows-2026",
+      "houseType": "Brook Meadows House (Under Construction)",
+      "propertyType": "House",
+      "bedrooms": null,
+      "storeys": 2,
+      "heightM": 5.4,
+      "widthM": 4.63,
+      "depthM": 10.6,
+      "orientationDeg": 283.6,
+      "x": -1007.73,
+      "z": -17.1,
+      "footprint": [
+        [
+          -1003.1,
+          -13.6
+        ],
+        [
+          -1013.4,
+          -16.1
+        ],
+        [
+          -1012.3,
+          -20.6
+        ],
+        [
+          -1002.1,
+          -18.1
+        ]
+      ],
+      "osmBuildingId": 1503298410,
+      "planningStatus": "reserved_matters_approved",
+      "planningNote": "OSM building footprint verified inside Bellway Homes Brook Meadows site plan (May 2026).",
+      "constructionStatus": "under_construction",
+      "geometryConfidence": "developer_illustrative",
+      "geometryAccuracy": "osm_footprint_matched",
+      "sourceLabel": "OSM footprint + Bellway Homes Brook Meadows Site Plan (May 2026)",
+      "sourceUrl": "https://www.bellway.co.uk/new-homes/northern-home-counties/brook-meadows",
+      "isProposed": false
+    },
+    {
+      "id": "V4-BM-BUILT-1503298411",
+      "plotNumber": "BM-B23",
+      "unitCount": 1,
+      "developer": "Bellway Homes",
+      "developmentName": "Brook Meadows",
+      "village": "v4-harrowden-green",
+      "villageName": "Harrowden Green (Village 4)",
+      "parcel": "brook-meadows",
+      "parcelName": "Brook Meadows",
+      "sitePlanId": "v4-bellway-brook-meadows-2026",
+      "houseType": "Brook Meadows House (Under Construction)",
+      "propertyType": "House",
+      "bedrooms": null,
+      "storeys": 2,
+      "heightM": 5.4,
+      "widthM": 4.29,
+      "depthM": 10.6,
+      "orientationDeg": 103.6,
+      "x": -1008.74,
+      "z": -12.78,
+      "footprint": [
+        [
+          -1013.4,
+          -16.1
+        ],
+        [
+          -1003.1,
+          -13.6
+        ],
+        [
+          -1004.1,
+          -9.5
+        ],
+        [
+          -1014.3,
+          -11.9
+        ]
+      ],
+      "osmBuildingId": 1503298411,
+      "planningStatus": "reserved_matters_approved",
+      "planningNote": "OSM building footprint verified inside Bellway Homes Brook Meadows site plan (May 2026).",
+      "constructionStatus": "under_construction",
+      "geometryConfidence": "developer_illustrative",
+      "geometryAccuracy": "osm_footprint_matched",
+      "sourceLabel": "OSM footprint + Bellway Homes Brook Meadows Site Plan (May 2026)",
+      "sourceUrl": "https://www.bellway.co.uk/new-homes/northern-home-counties/brook-meadows",
+      "isProposed": false
+    },
+    {
+      "id": "V4-BM-BUILT-1503298412",
+      "plotNumber": "BM-B24",
+      "unitCount": 1,
+      "developer": "Bellway Homes",
+      "developmentName": "Brook Meadows",
+      "village": "v4-harrowden-green",
+      "villageName": "Harrowden Green (Village 4)",
+      "parcel": "brook-meadows",
+      "parcelName": "Brook Meadows",
+      "sitePlanId": "v4-bellway-brook-meadows-2026",
+      "houseType": "Brook Meadows House (Under Construction)",
+      "propertyType": "House",
+      "bedrooms": null,
+      "storeys": 2,
+      "heightM": 5.4,
+      "widthM": 4.44,
+      "depthM": 10.58,
+      "orientationDeg": 283.1,
+      "x": -1009.73,
+      "z": -8.55,
+      "footprint": [
+        [
+          -1014.3,
+          -11.9
+        ],
+        [
+          -1004.1,
+          -9.5
+        ],
+        [
+          -1005.1,
+          -5.2
+        ],
+        [
+          -1015.4,
+          -7.6
+        ]
+      ],
+      "osmBuildingId": 1503298412,
+      "planningStatus": "reserved_matters_approved",
+      "planningNote": "OSM building footprint verified inside Bellway Homes Brook Meadows site plan (May 2026).",
+      "constructionStatus": "under_construction",
+      "geometryConfidence": "developer_illustrative",
+      "geometryAccuracy": "osm_footprint_matched",
+      "sourceLabel": "OSM footprint + Bellway Homes Brook Meadows Site Plan (May 2026)",
+      "sourceUrl": "https://www.bellway.co.uk/new-homes/northern-home-counties/brook-meadows",
+      "isProposed": false
+    },
+    {
+      "id": "V4-BM-BUILT-1503328085",
+      "plotNumber": "BM-B25",
+      "unitCount": 1,
+      "developer": "Bellway Homes",
+      "developmentName": "Brook Meadows",
+      "village": "v4-harrowden-green",
+      "villageName": "Harrowden Green (Village 4)",
+      "parcel": "brook-meadows",
+      "parcelName": "Brook Meadows",
+      "sitePlanId": "v4-bellway-brook-meadows-2026",
+      "houseType": "Brook Meadows House (Under Construction)",
+      "propertyType": "House",
+      "bedrooms": null,
+      "storeys": 2,
+      "heightM": 5.4,
+      "widthM": 5.95,
+      "depthM": 8.9,
+      "orientationDeg": 63.1,
+      "x": -1006.11,
+      "z": 16.22,
+      "footprint": [
+        [
+          -1008.8,
+          20.8
+        ],
+        [
+          -1000.8,
+          16.9
+        ],
+        [
+          -1003.5,
+          11.6
+        ],
+        [
+          -1011.4,
+          15.6
+        ]
+      ],
+      "osmBuildingId": 1503328085,
+      "planningStatus": "reserved_matters_approved",
+      "planningNote": "OSM building footprint verified inside Bellway Homes Brook Meadows site plan (May 2026).",
+      "constructionStatus": "under_construction",
+      "geometryConfidence": "developer_illustrative",
+      "geometryAccuracy": "osm_footprint_matched",
+      "sourceLabel": "OSM footprint + Bellway Homes Brook Meadows Site Plan (May 2026)",
+      "sourceUrl": "https://www.bellway.co.uk/new-homes/northern-home-counties/brook-meadows",
+      "isProposed": false
+    },
+    {
+      "id": "V4-BM-BUILT-1503460143",
+      "plotNumber": "BM-B26",
+      "unitCount": 1,
+      "developer": "Bellway Homes",
+      "developmentName": "Brook Meadows",
+      "village": "v4-harrowden-green",
+      "villageName": "Harrowden Green (Village 4)",
+      "parcel": "brook-meadows",
+      "parcelName": "Brook Meadows",
+      "sitePlanId": "v4-bellway-brook-meadows-2026",
+      "houseType": "Brook Meadows House (Built/OSM)",
+      "propertyType": "House",
+      "bedrooms": null,
+      "storeys": 2,
+      "heightM": 7.4,
+      "widthM": 5.2,
+      "depthM": 9.51,
+      "orientationDeg": 247.8,
+      "x": -883.77,
+      "z": 60.9,
+      "footprint": [
+        [
+          -878.4,
+          61.5
+        ],
+        [
+          -887.2,
+          65.1
+        ],
+        [
+          -889.1,
+          60.3
+        ],
+        [
+          -880.4,
+          56.7
+        ]
+      ],
+      "osmBuildingId": 1503460143,
+      "planningStatus": "reserved_matters_approved",
+      "planningNote": "OSM building footprint verified inside Bellway Homes Brook Meadows site plan (May 2026).",
+      "constructionStatus": "completed",
+      "geometryConfidence": "developer_illustrative",
+      "geometryAccuracy": "osm_footprint_matched",
+      "sourceLabel": "OSM footprint + Bellway Homes Brook Meadows Site Plan (May 2026)",
+      "sourceUrl": "https://www.bellway.co.uk/new-homes/northern-home-counties/brook-meadows",
+      "isProposed": false
+    },
+    {
+      "id": "V4-BM-BUILT-1503460144",
+      "plotNumber": "BM-B27",
+      "unitCount": 1,
+      "developer": "Bellway Homes",
+      "developmentName": "Brook Meadows",
+      "village": "v4-harrowden-green",
+      "villageName": "Harrowden Green (Village 4)",
+      "parcel": "brook-meadows",
+      "parcelName": "Brook Meadows",
+      "sitePlanId": "v4-bellway-brook-meadows-2026",
+      "houseType": "Brook Meadows House (Built/OSM)",
+      "propertyType": "House",
+      "bedrooms": null,
+      "storeys": 2,
+      "heightM": 7.4,
+      "widthM": 5.11,
+      "depthM": 9.51,
+      "orientationDeg": 67.8,
+      "x": -881.83,
+      "z": 65.65,
+      "footprint": [
+        [
+          -887.2,
+          65.1
+        ],
+        [
+          -878.4,
+          61.5
+        ],
+        [
+          -876.5,
+          66.2
+        ],
+        [
+          -885.2,
+          69.8
+        ]
+      ],
+      "osmBuildingId": 1503460144,
+      "planningStatus": "reserved_matters_approved",
+      "planningNote": "OSM building footprint verified inside Bellway Homes Brook Meadows site plan (May 2026).",
+      "constructionStatus": "completed",
+      "geometryConfidence": "developer_illustrative",
+      "geometryAccuracy": "osm_footprint_matched",
+      "sourceLabel": "OSM footprint + Bellway Homes Brook Meadows Site Plan (May 2026)",
+      "sourceUrl": "https://www.bellway.co.uk/new-homes/northern-home-counties/brook-meadows",
+      "isProposed": false
+    },
+    {
+      "id": "V4-BM-BUILT-1503460147",
+      "plotNumber": "BM-B28",
+      "unitCount": 2,
+      "developer": "Bellway Homes",
+      "developmentName": "Brook Meadows",
+      "village": "v4-harrowden-green",
+      "villageName": "Harrowden Green (Village 4)",
+      "parcel": "brook-meadows",
+      "parcelName": "Brook Meadows",
+      "sitePlanId": "v4-bellway-brook-meadows-2026",
+      "houseType": "Brook Meadows House (Built/OSM)",
+      "propertyType": "House",
+      "bedrooms": null,
+      "storeys": 2,
+      "heightM": 7.4,
+      "widthM": 10.15,
+      "depthM": 10.91,
+      "orientationDeg": 63.8,
+      "x": -943.03,
+      "z": 119.39,
+      "footprint": [
+        [
+          -935.9,
+          121.4
+        ],
+        [
+          -945.0,
+          125.9
+        ],
+        [
+          -949.8,
+          116.1
+        ],
+        [
+          -943.9,
+          113.2
+        ],
+        [
+          -942.3,
+          116.5
+        ],
+        [
+          -939.1,
+          114.9
+        ]
+      ],
+      "osmBuildingId": 1503460147,
+      "planningStatus": "reserved_matters_approved",
+      "planningNote": "OSM building footprint verified inside Bellway Homes Brook Meadows site plan (May 2026).",
+      "constructionStatus": "completed",
+      "geometryConfidence": "developer_illustrative",
+      "geometryAccuracy": "osm_footprint_matched",
+      "sourceLabel": "OSM footprint + Bellway Homes Brook Meadows Site Plan (May 2026)",
+      "sourceUrl": "https://www.bellway.co.uk/new-homes/northern-home-counties/brook-meadows",
+      "isProposed": false
+    },
+    {
+      "id": "V4-BM-BUILT-1503460152",
+      "plotNumber": "BM-B29",
+      "unitCount": 1,
+      "developer": "Bellway Homes",
+      "developmentName": "Brook Meadows",
+      "village": "v4-harrowden-green",
+      "villageName": "Harrowden Green (Village 4)",
+      "parcel": "brook-meadows",
+      "parcelName": "Brook Meadows",
+      "sitePlanId": "v4-bellway-brook-meadows-2026",
+      "houseType": "Brook Meadows House (Built/OSM)",
+      "propertyType": "House",
+      "bedrooms": null,
+      "storeys": 2,
+      "heightM": 7.4,
+      "widthM": 8.86,
+      "depthM": 10.4,
+      "orientationDeg": 168.9,
+      "x": -908.67,
+      "z": 49.68,
+      "footprint": [
+        [
+          -912.3,
+          54.8
+        ],
+        [
+          -914.1,
+          45.7
+        ],
+        [
+          -905.4,
+          44.0
+        ],
+        [
+          -903.4,
+          54.2
+        ],
+        [
+          -908.0,
+          55.1
+        ],
+        [
+          -908.2,
+          54.0
+        ]
+      ],
+      "osmBuildingId": 1503460152,
+      "planningStatus": "reserved_matters_approved",
+      "planningNote": "OSM building footprint verified inside Bellway Homes Brook Meadows site plan (May 2026).",
+      "constructionStatus": "completed",
+      "geometryConfidence": "developer_illustrative",
+      "geometryAccuracy": "osm_footprint_matched",
+      "sourceLabel": "OSM footprint + Bellway Homes Brook Meadows Site Plan (May 2026)",
+      "sourceUrl": "https://www.bellway.co.uk/new-homes/northern-home-counties/brook-meadows",
+      "isProposed": false
+    },
+    {
+      "id": "V4-BM-BUILT-1504130977",
+      "plotNumber": "BM-B30",
+      "unitCount": 1,
+      "developer": "Bellway Homes",
+      "developmentName": "Brook Meadows",
+      "village": "v4-harrowden-green",
+      "villageName": "Harrowden Green (Village 4)",
+      "parcel": "brook-meadows",
+      "parcelName": "Brook Meadows",
+      "sitePlanId": "v4-bellway-brook-meadows-2026",
+      "houseType": "Brook Meadows House (Built/OSM)",
+      "propertyType": "House",
+      "bedrooms": null,
+      "storeys": 2,
+      "heightM": 7.4,
+      "widthM": 6.69,
+      "depthM": 9.35,
+      "orientationDeg": 324.6,
+      "x": -1028.48,
+      "z": 89.19,
+      "footprint": [
+        [
+          -1028.8,
+          83.7
+        ],
+        [
+          -1026.8,
+          86.5
+        ],
+        [
+          -1026.3,
+          86.1
+        ],
+        [
+          -1024.5,
+          88.6
+        ],
+        [
+          -1025.2,
+          89.1
+        ],
+        [
+          -1023.5,
+          91.4
+        ],
+        [
+          -1028.3,
+          94.8
+        ],
+        [
+          -1033.7,
+          87.2
+        ]
+      ],
+      "osmBuildingId": 1504130977,
+      "planningStatus": "reserved_matters_approved",
+      "planningNote": "OSM building footprint verified inside Bellway Homes Brook Meadows site plan (May 2026).",
+      "constructionStatus": "completed",
+      "geometryConfidence": "developer_illustrative",
+      "geometryAccuracy": "osm_footprint_matched",
+      "sourceLabel": "OSM footprint + Bellway Homes Brook Meadows Site Plan (May 2026)",
+      "sourceUrl": "https://www.bellway.co.uk/new-homes/northern-home-counties/brook-meadows",
+      "isProposed": false
+    },
+    {
+      "id": "V4-BM-BUILT-1504152554",
+      "plotNumber": "BM-B31",
+      "unitCount": 1,
+      "developer": "Bellway Homes",
+      "developmentName": "Brook Meadows",
+      "village": "v4-harrowden-green",
+      "villageName": "Harrowden Green (Village 4)",
+      "parcel": "brook-meadows",
+      "parcelName": "Brook Meadows",
+      "sitePlanId": "v4-bellway-brook-meadows-2026",
+      "houseType": "Brook Meadows House (Built/OSM)",
+      "propertyType": "House",
+      "bedrooms": null,
+      "storeys": 2,
+      "heightM": 7.4,
+      "widthM": 9.04,
+      "depthM": 9.6,
+      "orientationDeg": 240.5,
+      "x": -955.95,
+      "z": 103.8,
+      "footprint": [
+        [
+          -962.3,
+          102.2
+        ],
+        [
+          -954.0,
+          97.5
+        ],
+        [
+          -949.6,
+          105.4
+        ],
+        [
+          -957.9,
+          110.1
+        ]
+      ],
+      "osmBuildingId": 1504152554,
+      "planningStatus": "reserved_matters_approved",
+      "planningNote": "OSM building footprint verified inside Bellway Homes Brook Meadows site plan (May 2026).",
+      "constructionStatus": "completed",
+      "geometryConfidence": "developer_illustrative",
+      "geometryAccuracy": "osm_footprint_matched",
+      "sourceLabel": "OSM footprint + Bellway Homes Brook Meadows Site Plan (May 2026)",
+      "sourceUrl": "https://www.bellway.co.uk/new-homes/northern-home-counties/brook-meadows",
+      "isProposed": false
+    },
+    {
+      "id": "V4-BM-BUILT-1504152555",
+      "plotNumber": "BM-B32",
+      "unitCount": 1,
+      "developer": "Bellway Homes",
+      "developmentName": "Brook Meadows",
+      "village": "v4-harrowden-green",
+      "villageName": "Harrowden Green (Village 4)",
+      "parcel": "brook-meadows",
+      "parcelName": "Brook Meadows",
+      "sitePlanId": "v4-bellway-brook-meadows-2026",
+      "houseType": "Brook Meadows House (Built/OSM)",
+      "propertyType": "House",
+      "bedrooms": null,
+      "storeys": 2,
+      "heightM": 7.4,
+      "widthM": 9.14,
+      "depthM": 9.59,
+      "orientationDeg": 240.0,
+      "x": -968.31,
+      "z": 83.97,
+      "footprint": [
+        [
+          -974.7,
+          82.5
+        ],
+        [
+          -966.5,
+          77.6
+        ],
+        [
+          -961.9,
+          85.5
+        ],
+        [
+          -970.2,
+          90.3
+        ]
+      ],
+      "osmBuildingId": 1504152555,
+      "planningStatus": "reserved_matters_approved",
+      "planningNote": "OSM building footprint verified inside Bellway Homes Brook Meadows site plan (May 2026).",
+      "constructionStatus": "completed",
+      "geometryConfidence": "developer_illustrative",
+      "geometryAccuracy": "osm_footprint_matched",
+      "sourceLabel": "OSM footprint + Bellway Homes Brook Meadows Site Plan (May 2026)",
+      "sourceUrl": "https://www.bellway.co.uk/new-homes/northern-home-counties/brook-meadows",
+      "isProposed": false
+    },
+    {
+      "id": "V4-BM-BUILT-1504152556",
+      "plotNumber": "BM-B33",
+      "unitCount": 1,
+      "developer": "Bellway Homes",
+      "developmentName": "Brook Meadows",
+      "village": "v4-harrowden-green",
+      "villageName": "Harrowden Green (Village 4)",
+      "parcel": "brook-meadows",
+      "parcelName": "Brook Meadows",
+      "sitePlanId": "v4-bellway-brook-meadows-2026",
+      "houseType": "Brook Meadows House (Built/OSM)",
+      "propertyType": "House",
+      "bedrooms": null,
+      "storeys": 2,
+      "heightM": 7.4,
+      "widthM": 9.06,
+      "depthM": 9.67,
+      "orientationDeg": 60.0,
+      "x": -962.75,
+      "z": 92.7,
+      "footprint": [
+        [
+          -969.2,
+          91.2
+        ],
+        [
+          -960.9,
+          86.4
+        ],
+        [
+          -956.3,
+          94.2
+        ],
+        [
+          -964.6,
+          99.0
+        ]
+      ],
+      "osmBuildingId": 1504152556,
+      "planningStatus": "reserved_matters_approved",
+      "planningNote": "OSM building footprint verified inside Bellway Homes Brook Meadows site plan (May 2026).",
+      "constructionStatus": "completed",
+      "geometryConfidence": "developer_illustrative",
+      "geometryAccuracy": "osm_footprint_matched",
+      "sourceLabel": "OSM footprint + Bellway Homes Brook Meadows Site Plan (May 2026)",
+      "sourceUrl": "https://www.bellway.co.uk/new-homes/northern-home-counties/brook-meadows",
+      "isProposed": false
+    },
+    {
+      "id": "V4-BM-BUILT-1504152564",
+      "plotNumber": "BM-B34",
+      "unitCount": 1,
+      "developer": "Bellway Homes",
+      "developmentName": "Brook Meadows",
+      "village": "v4-harrowden-green",
+      "villageName": "Harrowden Green (Village 4)",
+      "parcel": "brook-meadows",
+      "parcelName": "Brook Meadows",
+      "sitePlanId": "v4-bellway-brook-meadows-2026",
+      "houseType": "Brook Meadows House (Built/OSM)",
+      "propertyType": "House",
+      "bedrooms": null,
+      "storeys": 2,
+      "heightM": 7.4,
+      "widthM": 5.1,
+      "depthM": 8.56,
+      "orientationDeg": 269.3,
+      "x": -871.71,
+      "z": -29.57,
+      "footprint": [
+        [
+          -867.5,
+          -32.2
+        ],
+        [
+          -875.9,
+          -32.0
+        ],
+        [
+          -876.0,
+          -27.0
+        ],
+        [
+          -867.5,
+          -27.1
+        ]
+      ],
+      "osmBuildingId": 1504152564,
+      "planningStatus": "reserved_matters_approved",
+      "planningNote": "OSM building footprint verified inside Bellway Homes Brook Meadows site plan (May 2026).",
+      "constructionStatus": "completed",
+      "geometryConfidence": "developer_illustrative",
+      "geometryAccuracy": "osm_footprint_matched",
+      "sourceLabel": "OSM footprint + Bellway Homes Brook Meadows Site Plan (May 2026)",
+      "sourceUrl": "https://www.bellway.co.uk/new-homes/northern-home-counties/brook-meadows",
+      "isProposed": false
+    },
+    {
+      "id": "V4-BM-BUILT-1504152565",
+      "plotNumber": "BM-B35",
+      "unitCount": 1,
+      "developer": "Bellway Homes",
+      "developmentName": "Brook Meadows",
+      "village": "v4-harrowden-green",
+      "villageName": "Harrowden Green (Village 4)",
+      "parcel": "brook-meadows",
+      "parcelName": "Brook Meadows",
+      "sitePlanId": "v4-bellway-brook-meadows-2026",
+      "houseType": "Brook Meadows House (Built/OSM)",
+      "propertyType": "House",
+      "bedrooms": null,
+      "storeys": 2,
+      "heightM": 7.4,
+      "widthM": 5.1,
+      "depthM": 8.42,
+      "orientationDeg": 268.6,
+      "x": -871.71,
+      "z": -34.62,
+      "footprint": [
+        [
+          -875.9,
+          -32.0
+        ],
+        [
+          -875.9,
+          -37.0
+        ],
+        [
+          -867.6,
+          -37.3
+        ],
+        [
+          -867.5,
+          -32.2
+        ]
+      ],
+      "osmBuildingId": 1504152565,
+      "planningStatus": "reserved_matters_approved",
+      "planningNote": "OSM building footprint verified inside Bellway Homes Brook Meadows site plan (May 2026).",
+      "constructionStatus": "completed",
+      "geometryConfidence": "developer_illustrative",
+      "geometryAccuracy": "osm_footprint_matched",
+      "sourceLabel": "OSM footprint + Bellway Homes Brook Meadows Site Plan (May 2026)",
+      "sourceUrl": "https://www.bellway.co.uk/new-homes/northern-home-counties/brook-meadows",
+      "isProposed": false
+    },
+    {
+      "id": "V4-BM-BUILT-1504152566",
+      "plotNumber": "BM-B36",
+      "unitCount": 1,
+      "developer": "Bellway Homes",
+      "developmentName": "Brook Meadows",
+      "village": "v4-harrowden-green",
+      "villageName": "Harrowden Green (Village 4)",
+      "parcel": "brook-meadows",
+      "parcelName": "Brook Meadows",
+      "sitePlanId": "v4-bellway-brook-meadows-2026",
+      "houseType": "Brook Meadows House (Built/OSM)",
+      "propertyType": "House",
+      "bedrooms": null,
+      "storeys": 2,
+      "heightM": 7.4,
+      "widthM": 5.0,
+      "depthM": 8.58,
+      "orientationDeg": 88.0,
+      "x": -873.1,
+      "z": -51.45,
+      "footprint": [
+        [
+          -868.9,
+          -54.1
+        ],
+        [
+          -877.4,
+          -53.8
+        ],
+        [
+          -877.3,
+          -48.8
+        ],
+        [
+          -868.8,
+          -49.1
+        ]
+      ],
+      "osmBuildingId": 1504152566,
+      "planningStatus": "reserved_matters_approved",
+      "planningNote": "OSM building footprint verified inside Bellway Homes Brook Meadows site plan (May 2026).",
+      "constructionStatus": "completed",
+      "geometryConfidence": "developer_illustrative",
+      "geometryAccuracy": "osm_footprint_matched",
+      "sourceLabel": "OSM footprint + Bellway Homes Brook Meadows Site Plan (May 2026)",
+      "sourceUrl": "https://www.bellway.co.uk/new-homes/northern-home-counties/brook-meadows",
+      "isProposed": false
+    },
+    {
+      "id": "V4-BM-BUILT-1504152567",
+      "plotNumber": "BM-B37",
+      "unitCount": 1,
+      "developer": "Bellway Homes",
+      "developmentName": "Brook Meadows",
+      "village": "v4-harrowden-green",
+      "villageName": "Harrowden Green (Village 4)",
+      "parcel": "brook-meadows",
+      "parcelName": "Brook Meadows",
+      "sitePlanId": "v4-bellway-brook-meadows-2026",
+      "houseType": "Brook Meadows House (Built/OSM)",
+      "propertyType": "House",
+      "bedrooms": null,
+      "storeys": 2,
+      "heightM": 7.4,
+      "widthM": 5.1,
+      "depthM": 8.51,
+      "orientationDeg": 268.0,
+      "x": -873.18,
+      "z": -56.47,
+      "footprint": [
+        [
+          -877.4,
+          -53.8
+        ],
+        [
+          -877.4,
+          -58.8
+        ],
+        [
+          -869.1,
+          -59.2
+        ],
+        [
+          -868.9,
+          -54.1
+        ]
+      ],
+      "osmBuildingId": 1504152567,
+      "planningStatus": "reserved_matters_approved",
+      "planningNote": "OSM building footprint verified inside Bellway Homes Brook Meadows site plan (May 2026).",
+      "constructionStatus": "completed",
+      "geometryConfidence": "developer_illustrative",
+      "geometryAccuracy": "osm_footprint_matched",
+      "sourceLabel": "OSM footprint + Bellway Homes Brook Meadows Site Plan (May 2026)",
+      "sourceUrl": "https://www.bellway.co.uk/new-homes/northern-home-counties/brook-meadows",
+      "isProposed": false
+    },
+    {
+      "id": "V4-BM-BUILT-1504152568",
+      "plotNumber": "BM-B38",
+      "unitCount": 1,
+      "developer": "Bellway Homes",
+      "developmentName": "Brook Meadows",
+      "village": "v4-harrowden-green",
+      "villageName": "Harrowden Green (Village 4)",
+      "parcel": "brook-meadows",
+      "parcelName": "Brook Meadows",
+      "sitePlanId": "v4-bellway-brook-meadows-2026",
+      "houseType": "Brook Meadows House (Built/OSM)",
+      "propertyType": "House",
+      "bedrooms": null,
+      "storeys": 2,
+      "heightM": 7.4,
+      "widthM": 5.01,
+      "depthM": 8.62,
+      "orientationDeg": 93.4,
+      "x": -873.45,
+      "z": -69.25,
+      "footprint": [
+        [
+          -869.0,
+          -71.5
+        ],
+        [
+          -877.5,
+          -72.0
+        ],
+        [
+          -877.9,
+          -67.0
+        ],
+        [
+          -869.4,
+          -66.5
+        ]
+      ],
+      "osmBuildingId": 1504152568,
+      "planningStatus": "reserved_matters_approved",
+      "planningNote": "OSM building footprint verified inside Bellway Homes Brook Meadows site plan (May 2026).",
+      "constructionStatus": "completed",
+      "geometryConfidence": "developer_illustrative",
+      "geometryAccuracy": "osm_footprint_matched",
+      "sourceLabel": "OSM footprint + Bellway Homes Brook Meadows Site Plan (May 2026)",
+      "sourceUrl": "https://www.bellway.co.uk/new-homes/northern-home-counties/brook-meadows",
+      "isProposed": false
+    },
+    {
+      "id": "V4-BM-BUILT-1504152569",
+      "plotNumber": "BM-B39",
+      "unitCount": 1,
+      "developer": "Bellway Homes",
+      "developmentName": "Brook Meadows",
+      "village": "v4-harrowden-green",
+      "villageName": "Harrowden Green (Village 4)",
+      "parcel": "brook-meadows",
+      "parcelName": "Brook Meadows",
+      "sitePlanId": "v4-bellway-brook-meadows-2026",
+      "houseType": "Brook Meadows House (Built/OSM)",
+      "propertyType": "House",
+      "bedrooms": null,
+      "storeys": 2,
+      "heightM": 7.4,
+      "widthM": 5.11,
+      "depthM": 8.51,
+      "orientationDeg": 183.4,
+      "x": -873.06,
+      "z": -74.27,
+      "footprint": [
+        [
+          -877.5,
+          -72.0
+        ],
+        [
+          -877.1,
+          -77.0
+        ],
+        [
+          -868.7,
+          -76.6
+        ],
+        [
+          -869.0,
+          -71.5
+        ]
+      ],
+      "osmBuildingId": 1504152569,
+      "planningStatus": "reserved_matters_approved",
+      "planningNote": "OSM building footprint verified inside Bellway Homes Brook Meadows site plan (May 2026).",
+      "constructionStatus": "completed",
+      "geometryConfidence": "developer_illustrative",
+      "geometryAccuracy": "osm_footprint_matched",
+      "sourceLabel": "OSM footprint + Bellway Homes Brook Meadows Site Plan (May 2026)",
+      "sourceUrl": "https://www.bellway.co.uk/new-homes/northern-home-counties/brook-meadows",
+      "isProposed": false
+    },
+    {
+      "id": "V4-BM-BUILT-1504152570",
+      "plotNumber": "BM-B40",
+      "unitCount": 1,
+      "developer": "Bellway Homes",
+      "developmentName": "Brook Meadows",
+      "village": "v4-harrowden-green",
+      "villageName": "Harrowden Green (Village 4)",
+      "parcel": "brook-meadows",
+      "parcelName": "Brook Meadows",
+      "sitePlanId": "v4-bellway-brook-meadows-2026",
+      "houseType": "Brook Meadows House (Built/OSM)",
+      "propertyType": "House",
+      "bedrooms": null,
+      "storeys": 2,
+      "heightM": 7.4,
+      "widthM": 5.05,
+      "depthM": 8.52,
+      "orientationDeg": 277.5,
+      "x": -872.01,
+      "z": -87.12,
+      "footprint": [
+        [
+          -867.5,
+          -89.1
+        ],
+        [
+          -875.8,
+          -90.1
+        ],
+        [
+          -876.6,
+          -85.2
+        ],
+        [
+          -868.2,
+          -84.1
+        ]
+      ],
+      "osmBuildingId": 1504152570,
+      "planningStatus": "reserved_matters_approved",
+      "planningNote": "OSM building footprint verified inside Bellway Homes Brook Meadows site plan (May 2026).",
+      "constructionStatus": "completed",
+      "geometryConfidence": "developer_illustrative",
+      "geometryAccuracy": "osm_footprint_matched",
+      "sourceLabel": "OSM footprint + Bellway Homes Brook Meadows Site Plan (May 2026)",
+      "sourceUrl": "https://www.bellway.co.uk/new-homes/northern-home-counties/brook-meadows",
+      "isProposed": false
+    },
+    {
+      "id": "V4-BM-BUILT-1504152571",
+      "plotNumber": "BM-B41",
+      "unitCount": 1,
+      "developer": "Bellway Homes",
+      "developmentName": "Brook Meadows",
+      "village": "v4-harrowden-green",
+      "villageName": "Harrowden Green (Village 4)",
+      "parcel": "brook-meadows",
+      "parcelName": "Brook Meadows",
+      "sitePlanId": "v4-bellway-brook-meadows-2026",
+      "houseType": "Brook Meadows House (Built/OSM)",
+      "propertyType": "House",
+      "bedrooms": null,
+      "storeys": 2,
+      "heightM": 7.4,
+      "widthM": 5.05,
+      "depthM": 8.46,
+      "orientationDeg": 276.9,
+      "x": -871.3,
+      "z": -92.1,
+      "footprint": [
+        [
+          -875.8,
+          -90.1
+        ],
+        [
+          -875.1,
+          -95.1
+        ],
+        [
+          -866.8,
+          -94.1
+        ],
+        [
+          -867.5,
+          -89.1
+        ]
+      ],
+      "osmBuildingId": 1504152571,
+      "planningStatus": "reserved_matters_approved",
+      "planningNote": "OSM building footprint verified inside Bellway Homes Brook Meadows site plan (May 2026).",
+      "constructionStatus": "completed",
+      "geometryConfidence": "developer_illustrative",
+      "geometryAccuracy": "osm_footprint_matched",
+      "sourceLabel": "OSM footprint + Bellway Homes Brook Meadows Site Plan (May 2026)",
+      "sourceUrl": "https://www.bellway.co.uk/new-homes/northern-home-counties/brook-meadows",
+      "isProposed": false
+    },
+    {
+      "id": "V4-BM-BUILT-1504152572",
+      "plotNumber": "BM-B42",
+      "unitCount": 1,
+      "developer": "Bellway Homes",
+      "developmentName": "Brook Meadows",
+      "village": "v4-harrowden-green",
+      "villageName": "Harrowden Green (Village 4)",
+      "parcel": "brook-meadows",
+      "parcelName": "Brook Meadows",
+      "sitePlanId": "v4-bellway-brook-meadows-2026",
+      "houseType": "Brook Meadows House (Built/OSM)",
+      "propertyType": "House",
+      "bedrooms": null,
+      "storeys": 2,
+      "heightM": 7.4,
+      "widthM": 5.13,
+      "depthM": 8.45,
+      "orientationDeg": 110.8,
+      "x": -857.06,
+      "z": -146.63,
+      "footprint": [
+        [
+          -852.2,
+          -147.5
+        ],
+        [
+          -860.1,
+          -150.5
+        ],
+        [
+          -861.9,
+          -145.7
+        ],
+        [
+          -854.0,
+          -142.8
+        ]
+      ],
+      "osmBuildingId": 1504152572,
+      "planningStatus": "reserved_matters_approved",
+      "planningNote": "OSM building footprint verified inside Bellway Homes Brook Meadows site plan (May 2026).",
+      "constructionStatus": "completed",
+      "geometryConfidence": "developer_illustrative",
+      "geometryAccuracy": "osm_footprint_matched",
+      "sourceLabel": "OSM footprint + Bellway Homes Brook Meadows Site Plan (May 2026)",
+      "sourceUrl": "https://www.bellway.co.uk/new-homes/northern-home-counties/brook-meadows",
+      "isProposed": false
+    },
+    {
+      "id": "V4-BM-BUILT-1504152607",
+      "plotNumber": "BM-B43",
+      "unitCount": 1,
+      "developer": "Bellway Homes",
+      "developmentName": "Brook Meadows",
+      "village": "v4-harrowden-green",
+      "villageName": "Harrowden Green (Village 4)",
+      "parcel": "brook-meadows",
+      "parcelName": "Brook Meadows",
+      "sitePlanId": "v4-bellway-brook-meadows-2026",
+      "houseType": "Brook Meadows House (Built/OSM)",
+      "propertyType": "House",
+      "bedrooms": null,
+      "storeys": 2,
+      "heightM": 7.4,
+      "widthM": 5.14,
+      "depthM": 8.46,
+      "orientationDeg": 104.4,
+      "x": -862.33,
+      "z": -126.78,
+      "footprint": [
+        [
+          -857.6,
+          -128.2
+        ],
+        [
+          -865.8,
+          -130.3
+        ],
+        [
+          -867.0,
+          -125.3
+        ],
+        [
+          -858.9,
+          -123.3
+        ]
+      ],
+      "osmBuildingId": 1504152607,
+      "planningStatus": "reserved_matters_approved",
+      "planningNote": "OSM building footprint verified inside Bellway Homes Brook Meadows site plan (May 2026).",
+      "constructionStatus": "completed",
+      "geometryConfidence": "developer_illustrative",
+      "geometryAccuracy": "osm_footprint_matched",
+      "sourceLabel": "OSM footprint + Bellway Homes Brook Meadows Site Plan (May 2026)",
+      "sourceUrl": "https://www.bellway.co.uk/new-homes/northern-home-counties/brook-meadows",
+      "isProposed": false
+    },
+    {
+      "id": "V4-BM-BUILT-1504152608",
+      "plotNumber": "BM-B44",
+      "unitCount": 1,
+      "developer": "Bellway Homes",
+      "developmentName": "Brook Meadows",
+      "village": "v4-harrowden-green",
+      "villageName": "Harrowden Green (Village 4)",
+      "parcel": "brook-meadows",
+      "parcelName": "Brook Meadows",
+      "sitePlanId": "v4-bellway-brook-meadows-2026",
+      "houseType": "Brook Meadows House (Built/OSM)",
+      "propertyType": "House",
+      "bedrooms": null,
+      "storeys": 2,
+      "heightM": 7.4,
+      "widthM": 5.04,
+      "depthM": 8.46,
+      "orientationDeg": 193.8,
+      "x": -861.09,
+      "z": -131.67,
+      "footprint": [
+        [
+          -865.8,
+          -130.3
+        ],
+        [
+          -864.6,
+          -135.1
+        ],
+        [
+          -856.4,
+          -133.1
+        ],
+        [
+          -857.6,
+          -128.2
+        ]
+      ],
+      "osmBuildingId": 1504152608,
+      "planningStatus": "reserved_matters_approved",
+      "planningNote": "OSM building footprint verified inside Bellway Homes Brook Meadows site plan (May 2026).",
+      "constructionStatus": "completed",
+      "geometryConfidence": "developer_illustrative",
+      "geometryAccuracy": "osm_footprint_matched",
+      "sourceLabel": "OSM footprint + Bellway Homes Brook Meadows Site Plan (May 2026)",
+      "sourceUrl": "https://www.bellway.co.uk/new-homes/northern-home-counties/brook-meadows",
+      "isProposed": false
+    },
+    {
+      "id": "V4-BM-BUILT-1504152609",
+      "plotNumber": "BM-B45",
+      "unitCount": 1,
+      "developer": "Bellway Homes",
+      "developmentName": "Brook Meadows",
+      "village": "v4-harrowden-green",
+      "villageName": "Harrowden Green (Village 4)",
+      "parcel": "brook-meadows",
+      "parcelName": "Brook Meadows",
+      "sitePlanId": "v4-bellway-brook-meadows-2026",
+      "houseType": "Brook Meadows House (Built/OSM)",
+      "propertyType": "House",
+      "bedrooms": null,
+      "storeys": 2,
+      "heightM": 7.4,
+      "widthM": 5.04,
+      "depthM": 8.45,
+      "orientationDeg": 103.7,
+      "x": -859.9,
+      "z": -136.55,
+      "footprint": [
+        [
+          -855.2,
+          -138.0
+        ],
+        [
+          -863.4,
+          -140.0
+        ],
+        [
+          -864.6,
+          -135.1
+        ],
+        [
+          -856.4,
+          -133.1
+        ]
+      ],
+      "osmBuildingId": 1504152609,
+      "planningStatus": "reserved_matters_approved",
+      "planningNote": "OSM building footprint verified inside Bellway Homes Brook Meadows site plan (May 2026).",
+      "constructionStatus": "completed",
+      "geometryConfidence": "developer_illustrative",
+      "geometryAccuracy": "osm_footprint_matched",
+      "sourceLabel": "OSM footprint + Bellway Homes Brook Meadows Site Plan (May 2026)",
+      "sourceUrl": "https://www.bellway.co.uk/new-homes/northern-home-counties/brook-meadows",
+      "isProposed": false
+    },
+    {
+      "id": "V4-BM-BUILT-1504152610",
+      "plotNumber": "BM-B46",
+      "unitCount": 1,
+      "developer": "Bellway Homes",
+      "developmentName": "Brook Meadows",
+      "village": "v4-harrowden-green",
+      "villageName": "Harrowden Green (Village 4)",
+      "parcel": "brook-meadows",
+      "parcelName": "Brook Meadows",
+      "sitePlanId": "v4-bellway-brook-meadows-2026",
+      "houseType": "Brook Meadows House (Built/OSM)",
+      "propertyType": "House",
+      "bedrooms": null,
+      "storeys": 2,
+      "heightM": 7.4,
+      "widthM": 5.07,
+      "depthM": 8.56,
+      "orientationDeg": 104.2,
+      "x": -865.27,
+      "z": -117.6,
+      "footprint": [
+        [
+          -860.5,
+          -119.0
+        ],
+        [
+          -868.8,
+          -121.1
+        ],
+        [
+          -870.0,
+          -116.2
+        ],
+        [
+          -861.8,
+          -114.1
+        ]
+      ],
+      "osmBuildingId": 1504152610,
+      "planningStatus": "reserved_matters_approved",
+      "planningNote": "OSM building footprint verified inside Bellway Homes Brook Meadows site plan (May 2026).",
+      "constructionStatus": "completed",
+      "geometryConfidence": "developer_illustrative",
+      "geometryAccuracy": "osm_footprint_matched",
+      "sourceLabel": "OSM footprint + Bellway Homes Brook Meadows Site Plan (May 2026)",
+      "sourceUrl": "https://www.bellway.co.uk/new-homes/northern-home-counties/brook-meadows",
+      "isProposed": false
+    },
+    {
+      "id": "V4-BM-BUILT-1504152611",
+      "plotNumber": "BM-B47",
+      "unitCount": 1,
+      "developer": "Bellway Homes",
+      "developmentName": "Brook Meadows",
+      "village": "v4-harrowden-green",
+      "villageName": "Harrowden Green (Village 4)",
+      "parcel": "brook-meadows",
+      "parcelName": "Brook Meadows",
+      "sitePlanId": "v4-bellway-brook-meadows-2026",
+      "houseType": "Brook Meadows House (Built/OSM)",
+      "propertyType": "House",
+      "bedrooms": null,
+      "storeys": 2,
+      "heightM": 7.4,
+      "widthM": 6.02,
+      "depthM": 8.46,
+      "orientationDeg": 104.5,
+      "x": -868.94,
+      "z": -104.87,
+      "footprint": [
+        [
+          -864.1,
+          -106.7
+        ],
+        [
+          -872.2,
+          -108.8
+        ],
+        [
+          -873.8,
+          -103.0
+        ],
+        [
+          -865.6,
+          -101.0
+        ]
+      ],
+      "osmBuildingId": 1504152611,
+      "planningStatus": "reserved_matters_approved",
+      "planningNote": "OSM building footprint verified inside Bellway Homes Brook Meadows site plan (May 2026).",
+      "constructionStatus": "completed",
+      "geometryConfidence": "developer_illustrative",
+      "geometryAccuracy": "osm_footprint_matched",
+      "sourceLabel": "OSM footprint + Bellway Homes Brook Meadows Site Plan (May 2026)",
+      "sourceUrl": "https://www.bellway.co.uk/new-homes/northern-home-counties/brook-meadows",
+      "isProposed": false
+    },
+    {
+      "id": "V4-BM-BUILT-1504152612",
+      "plotNumber": "BM-B48",
+      "unitCount": 1,
+      "developer": "Bellway Homes",
+      "developmentName": "Brook Meadows",
+      "village": "v4-harrowden-green",
+      "villageName": "Harrowden Green (Village 4)",
+      "parcel": "brook-meadows",
+      "parcelName": "Brook Meadows",
+      "sitePlanId": "v4-bellway-brook-meadows-2026",
+      "houseType": "Brook Meadows House (Built/OSM)",
+      "propertyType": "House",
+      "bedrooms": null,
+      "storeys": 2,
+      "heightM": 7.4,
+      "widthM": 5.6,
+      "depthM": 10.04,
+      "orientationDeg": 285.2,
+      "x": -865.85,
+      "z": -112.27,
+      "footprint": [
+        [
+          -861.8,
+          -108.3
+        ],
+        [
+          -871.4,
+          -110.9
+        ],
+        [
+          -870.0,
+          -116.2
+        ],
+        [
+          -861.8,
+          -114.1
+        ],
+        [
+          -860.3,
+          -113.6
+        ]
+      ],
+      "osmBuildingId": 1504152612,
+      "planningStatus": "reserved_matters_approved",
+      "planningNote": "OSM building footprint verified inside Bellway Homes Brook Meadows site plan (May 2026).",
+      "constructionStatus": "completed",
+      "geometryConfidence": "developer_illustrative",
+      "geometryAccuracy": "osm_footprint_matched",
+      "sourceLabel": "OSM footprint + Bellway Homes Brook Meadows Site Plan (May 2026)",
+      "sourceUrl": "https://www.bellway.co.uk/new-homes/northern-home-counties/brook-meadows",
+      "isProposed": false
+    },
+    {
+      "id": "V4-BM-BUILT-1504152618",
+      "plotNumber": "BM-B49",
+      "unitCount": 1,
+      "developer": "Bellway Homes",
+      "developmentName": "Brook Meadows",
+      "village": "v4-harrowden-green",
+      "villageName": "Harrowden Green (Village 4)",
+      "parcel": "brook-meadows",
+      "parcelName": "Brook Meadows",
+      "sitePlanId": "v4-bellway-brook-meadows-2026",
+      "houseType": "Brook Meadows House (Built/OSM)",
+      "propertyType": "House",
+      "bedrooms": null,
+      "storeys": 2,
+      "heightM": 7.4,
+      "widthM": 5.28,
+      "depthM": 8.25,
+      "orientationDeg": 30.0,
+      "x": -856.95,
+      "z": 43.55,
+      "footprint": [
+        [
+          -856.7,
+          48.4
+        ],
+        [
+          -852.6,
+          41.3
+        ],
+        [
+          -857.2,
+          38.7
+        ],
+        [
+          -861.3,
+          45.8
+        ]
+      ],
+      "osmBuildingId": 1504152618,
+      "planningStatus": "reserved_matters_approved",
+      "planningNote": "OSM building footprint verified inside Bellway Homes Brook Meadows site plan (May 2026).",
+      "constructionStatus": "completed",
+      "geometryConfidence": "developer_illustrative",
+      "geometryAccuracy": "osm_footprint_matched",
+      "sourceLabel": "OSM footprint + Bellway Homes Brook Meadows Site Plan (May 2026)",
+      "sourceUrl": "https://www.bellway.co.uk/new-homes/northern-home-counties/brook-meadows",
+      "isProposed": false
+    },
+    {
+      "id": "V4-BM-BUILT-1504574679",
+      "plotNumber": "BM-B50",
+      "unitCount": 3,
+      "developer": "Bellway Homes",
+      "developmentName": "Brook Meadows",
+      "village": "v4-harrowden-green",
+      "villageName": "Harrowden Green (Village 4)",
+      "parcel": "brook-meadows",
+      "parcelName": "Brook Meadows",
+      "sitePlanId": "v4-bellway-brook-meadows-2026",
+      "houseType": "Brook Meadows House (Built/OSM)",
+      "propertyType": "House",
+      "bedrooms": null,
+      "storeys": 2,
+      "heightM": 11.2,
+      "widthM": 11.62,
+      "depthM": 24.41,
+      "orientationDeg": 142.7,
+      "x": -902.17,
+      "z": -123.51,
+      "footprint": [
+        [
+          -894.6,
+          -122.2
+        ],
+        [
+          -895.0,
+          -113.4
+        ],
+        [
+          -902.3,
+          -113.8
+        ],
+        [
+          -902.0,
+          -119.8
+        ],
+        [
+          -903.6,
+          -122.0
+        ],
+        [
+          -905.8,
+          -120.4
+        ],
+        [
+          -907.2,
+          -122.4
+        ],
+        [
+          -909.5,
+          -122.6
+        ],
+        [
+          -909.2,
+          -125.9
+        ],
+        [
+          -911.1,
+          -126.1
+        ],
+        [
+          -910.6,
+          -132.2
+        ],
+        [
+          -901.6,
+          -131.4
+        ]
+      ],
+      "osmBuildingId": 1504574679,
+      "planningStatus": "reserved_matters_approved",
+      "planningNote": "OSM building footprint verified inside Bellway Homes Brook Meadows site plan (May 2026).",
+      "constructionStatus": "completed",
+      "geometryConfidence": "developer_illustrative",
+      "geometryAccuracy": "osm_footprint_matched",
+      "sourceLabel": "OSM footprint + Bellway Homes Brook Meadows Site Plan (May 2026)",
+      "sourceUrl": "https://www.bellway.co.uk/new-homes/northern-home-counties/brook-meadows",
+      "isProposed": false
+    },
+    {
+      "id": "V4-BM-BUILT-1504574703",
+      "plotNumber": "BM-B51",
+      "unitCount": 1,
+      "developer": "Bellway Homes",
+      "developmentName": "Brook Meadows",
+      "village": "v4-harrowden-green",
+      "villageName": "Harrowden Green (Village 4)",
+      "parcel": "brook-meadows",
+      "parcelName": "Brook Meadows",
+      "sitePlanId": "v4-bellway-brook-meadows-2026",
+      "houseType": "Brook Meadows House (Built/OSM)",
+      "propertyType": "House",
+      "bedrooms": null,
+      "storeys": 2,
+      "heightM": 7.4,
+      "widthM": 6.67,
+      "depthM": 9.56,
+      "orientationDeg": 77.0,
+      "x": -866.58,
+      "z": 7.97,
+      "footprint": [
+        [
+          -864.4,
+          2.6
+        ],
+        [
+          -862.3,
+          11.8
+        ],
+        [
+          -868.7,
+          13.4
+        ],
+        [
+          -870.9,
+          4.1
+        ]
+      ],
+      "osmBuildingId": 1504574703,
+      "planningStatus": "reserved_matters_approved",
+      "planningNote": "OSM building footprint verified inside Bellway Homes Brook Meadows site plan (May 2026).",
+      "constructionStatus": "completed",
+      "geometryConfidence": "developer_illustrative",
+      "geometryAccuracy": "osm_footprint_matched",
+      "sourceLabel": "OSM footprint + Bellway Homes Brook Meadows Site Plan (May 2026)",
+      "sourceUrl": "https://www.bellway.co.uk/new-homes/northern-home-counties/brook-meadows",
+      "isProposed": false
+    },
+    {
+      "id": "V4-BM-BUILT-1504574704",
+      "plotNumber": "BM-B52",
+      "unitCount": 1,
+      "developer": "Bellway Homes",
+      "developmentName": "Brook Meadows",
+      "village": "v4-harrowden-green",
+      "villageName": "Harrowden Green (Village 4)",
+      "parcel": "brook-meadows",
+      "parcelName": "Brook Meadows",
+      "sitePlanId": "v4-bellway-brook-meadows-2026",
+      "houseType": "Brook Meadows House (Built/OSM)",
+      "propertyType": "House",
+      "bedrooms": null,
+      "storeys": 2,
+      "heightM": 7.4,
+      "widthM": 6.64,
+      "depthM": 9.58,
+      "orientationDeg": 251.6,
+      "x": -861.55,
+      "z": 28.23,
+      "footprint": [
+        [
+          -859.9,
+          22.7
+        ],
+        [
+          -856.9,
+          31.7
+        ],
+        [
+          -863.2,
+          33.8
+        ],
+        [
+          -866.2,
+          24.7
+        ]
+      ],
+      "osmBuildingId": 1504574704,
+      "planningStatus": "reserved_matters_approved",
+      "planningNote": "OSM building footprint verified inside Bellway Homes Brook Meadows site plan (May 2026).",
+      "constructionStatus": "completed",
+      "geometryConfidence": "developer_illustrative",
+      "geometryAccuracy": "osm_footprint_matched",
+      "sourceLabel": "OSM footprint + Bellway Homes Brook Meadows Site Plan (May 2026)",
+      "sourceUrl": "https://www.bellway.co.uk/new-homes/northern-home-counties/brook-meadows",
+      "isProposed": false
+    },
+    {
+      "id": "V4-BM-BUILT-1504574735",
+      "plotNumber": "BM-B53",
+      "unitCount": 1,
+      "developer": "Bellway Homes",
+      "developmentName": "Brook Meadows",
+      "village": "v4-harrowden-green",
+      "villageName": "Harrowden Green (Village 4)",
+      "parcel": "brook-meadows",
+      "parcelName": "Brook Meadows",
+      "sitePlanId": "v4-bellway-brook-meadows-2026",
+      "houseType": "Brook Meadows House (Built/OSM)",
+      "propertyType": "House",
+      "bedrooms": null,
+      "storeys": 2,
+      "heightM": 7.4,
+      "widthM": 5.05,
+      "depthM": 8.47,
+      "orientationDeg": 82.5,
+      "x": -868.38,
+      "z": -16.95,
+      "footprint": [
+        [
+          -872.2,
+          -13.9
+        ],
+        [
+          -863.9,
+          -15.0
+        ],
+        [
+          -864.5,
+          -20.0
+        ],
+        [
+          -872.9,
+          -18.9
+        ]
+      ],
+      "osmBuildingId": 1504574735,
+      "planningStatus": "reserved_matters_approved",
+      "planningNote": "OSM building footprint verified inside Bellway Homes Brook Meadows site plan (May 2026).",
+      "constructionStatus": "completed",
+      "geometryConfidence": "developer_illustrative",
+      "geometryAccuracy": "osm_footprint_matched",
+      "sourceLabel": "OSM footprint + Bellway Homes Brook Meadows Site Plan (May 2026)",
+      "sourceUrl": "https://www.bellway.co.uk/new-homes/northern-home-counties/brook-meadows",
+      "isProposed": false
+    },
+    {
+      "id": "V4-BM-BUILT-1504574736",
+      "plotNumber": "BM-B54",
+      "unitCount": 1,
+      "developer": "Bellway Homes",
+      "developmentName": "Brook Meadows",
+      "village": "v4-harrowden-green",
+      "villageName": "Harrowden Green (Village 4)",
+      "parcel": "brook-meadows",
+      "parcelName": "Brook Meadows",
+      "sitePlanId": "v4-bellway-brook-meadows-2026",
+      "houseType": "Brook Meadows House (Built/OSM)",
+      "propertyType": "House",
+      "bedrooms": null,
+      "storeys": 2,
+      "heightM": 7.4,
+      "widthM": 4.95,
+      "depthM": 8.47,
+      "orientationDeg": 262.5,
+      "x": -867.72,
+      "z": -12.0,
+      "footprint": [
+        [
+          -863.9,
+          -15.0
+        ],
+        [
+          -863.2,
+          -10.1
+        ],
+        [
+          -871.6,
+          -9.0
+        ],
+        [
+          -872.2,
+          -13.9
+        ]
+      ],
+      "osmBuildingId": 1504574736,
+      "planningStatus": "reserved_matters_approved",
+      "planningNote": "OSM building footprint verified inside Bellway Homes Brook Meadows site plan (May 2026).",
+      "constructionStatus": "completed",
+      "geometryConfidence": "developer_illustrative",
+      "geometryAccuracy": "osm_footprint_matched",
+      "sourceLabel": "OSM footprint + Bellway Homes Brook Meadows Site Plan (May 2026)",
+      "sourceUrl": "https://www.bellway.co.uk/new-homes/northern-home-counties/brook-meadows",
+      "isProposed": false
+    },
+    {
+      "id": "V4-BM-BUILT-1504574737",
+      "plotNumber": "BM-B55",
+      "unitCount": 1,
+      "developer": "Bellway Homes",
+      "developmentName": "Brook Meadows",
+      "village": "v4-harrowden-green",
+      "villageName": "Harrowden Green (Village 4)",
+      "parcel": "brook-meadows",
+      "parcelName": "Brook Meadows",
+      "sitePlanId": "v4-bellway-brook-meadows-2026",
+      "houseType": "Brook Meadows House (Built/OSM)",
+      "propertyType": "House",
+      "bedrooms": null,
+      "storeys": 2,
+      "heightM": 7.4,
+      "widthM": 5.15,
+      "depthM": 8.49,
+      "orientationDeg": 352.2,
+      "x": -867.06,
+      "z": -7.02,
+      "footprint": [
+        [
+          -870.9,
+          -3.9
+        ],
+        [
+          -862.5,
+          -5.1
+        ],
+        [
+          -863.2,
+          -10.1
+        ],
+        [
+          -871.6,
+          -9.0
+        ]
+      ],
+      "osmBuildingId": 1504574737,
+      "planningStatus": "reserved_matters_approved",
+      "planningNote": "OSM building footprint verified inside Bellway Homes Brook Meadows site plan (May 2026).",
+      "constructionStatus": "completed",
+      "geometryConfidence": "developer_illustrative",
+      "geometryAccuracy": "osm_footprint_matched",
+      "sourceLabel": "OSM footprint + Bellway Homes Brook Meadows Site Plan (May 2026)",
+      "sourceUrl": "https://www.bellway.co.uk/new-homes/northern-home-counties/brook-meadows",
       "isProposed": false
     }
   ],
