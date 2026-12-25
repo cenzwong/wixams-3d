@@ -9,6 +9,7 @@ export async function loadWixamsData(onProgress) {
     ['plots', './data/willow-grove-plots.json', 'Willow Grove plots'],
     ['developerPlans', './data/developer-plans.json', 'Developer parcels & Town Centre'],
     ['sitePlanInventory', './data/site-plan-inventory.json', 'Site plan inventory'],
+    ['siteDetails', './data/site-details.json', 'Gardens, fences & landscaping'],
     ['sources', './data/sources-summary.json', 'Source inventory'],
   ];
 

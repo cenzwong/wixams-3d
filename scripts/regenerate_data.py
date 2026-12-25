@@ -37,6 +37,7 @@ OUTPUT_SET = [
     "public/data/developer-plans.json",
     "public/data/site-plan-inventory.json",
     "public/data/sources-summary.json",
+    "public/data/site-details.json",
     "public/data/town-zones.geojson",
     "scripts/developer_plans_locked.json",
     "docs/site-plan-inventory.md",
@@ -71,6 +72,7 @@ def run_pipeline() -> None:
         "apply_unified_layout.py",
         "finalize_sources_summary.py",
         "build_site_plan_inventory.py",
+        "build_site_details.py",
     ]
     if (SCRIPTS / "qa_road_topology.py").exists():
         steps.append("qa_road_topology.py")

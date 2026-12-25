@@ -81,8 +81,13 @@ export function createDetailPanel(container, {
   allPlots = [],
   context = null,
   zones = null,
+  siteDetails = null,
   inventoryIndex = new Map(),
 }) {
+  const gardenByPlotId = new Map();
+  for (const gd of siteDetails?.gardens || []) {
+    if (gd.plotId) gardenByPlotId.set(gd.plotId, gd);
+  }
   const panel = document.createElement('aside');
   panel.className = 'detail-panel';
   panel.hidden = true;
@@ -151,6 +156,7 @@ export function createDetailPanel(container, {
     const linkedPlan = plot.sitePlanId ? inventoryIndex.get(plot.sitePlanId) : null;
     const alignWarning = plot.alignmentWarning || linkedPlan?.alignment?.uncertaintyNote || null;
 
+    const matchedGarden = gardenByPlotId.get(plot.id);
     const specs = [
       plot.unitCount > 1 ? `${plot.unitCount} units` : null,
       plot.bedrooms ? `${plot.bedrooms} bed` : null,
@@ -158,6 +164,7 @@ export function createDetailPanel(container, {
       plot.storeys ? `${plot.storeys} storey` : null,
       plot.heightM ? `~${plot.heightM} m high` : null,
       plot.propertyType || null,
+      matchedGarden ? `~${Math.round(matchedGarden.areaM2)} m² garden · ${matchedGarden.aspectDir}-facing` : null,
     ].filter(Boolean);
     const priceLabel = formatPlotPrice(plot);
     const basisLabel = PRICE_BASIS_LABELS[plot.priceBasis] || 'Guide';

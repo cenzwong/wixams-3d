@@ -284,7 +284,7 @@ function hashId(id) {
  * - 4,200+ real OSM buildings merged into < 10 draw calls
  * - Instanced low-poly trees inside real woodland / park polygons
  */
-export function buildTownLayer(context) {
+export function buildTownLayer(context, { siteDetails = null } = {}) {
   const group = new THREE.Group();
   group.name = 'TownContextLayer';
 
@@ -619,7 +619,31 @@ export function buildTownLayer(context) {
   }
   flushBuildingBuckets(baseBuckets, osmBaseGroup, '');
 
-  // 7) Instanced architectural trees placed strictly inside OSM wood/park polygons
+  // 7) Instanced architectural trees placed strictly inside OSM wood/park polygons,
+  //    skipping any spot within 18 m of a true site-plan tree or private garden
+  const siteTreeAnchors = [];
+  if (siteDetails) {
+    for (const tr of siteDetails.trees || []) {
+      siteTreeAnchors.push([tr.x, tr.z]);
+    }
+    for (const gd of siteDetails.gardens || []) {
+      if (gd.pts?.length) {
+        const cx = gd.pts.reduce((s, p) => s + p[0], 0) / gd.pts.length;
+        const cz = gd.pts.reduce((s, p) => s + p[1], 0) / gd.pts.length;
+        siteTreeAnchors.push([cx, cz]);
+      }
+    }
+  }
+  const nearSitePlanDetail = (px, pz) => {
+    for (let i = 0; i < siteTreeAnchors.length; i++) {
+      const a = siteTreeAnchors[i];
+      const dx = px - a[0];
+      const dz = pz - a[1];
+      if (dx * dx + dz * dz < 324) return true; // 18 m radius
+    }
+    return false;
+  };
+
   const rng = mulberry32(20261222);
   const treeMatrices = [];
   const trunkMatrices = [];
@@ -646,6 +670,7 @@ export function buildTownLayer(context) {
       const x = minX + rng() * (maxX - minX);
       const zp = minZ + rng() * (maxZ - minZ);
       if (!pointInPoly(x, zp, z.pts)) continue;
+      if (siteTreeAnchors.length && nearSitePlanDetail(x, zp)) continue;
       const scale = 0.72 + rng() * 0.75;
       const rot = rng() * Math.PI * 2;
       dummy.position.set(x, 3.6 * scale, zp);

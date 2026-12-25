@@ -32,20 +32,64 @@ function isConvexRing(pts) {
   return sign !== 0;
 }
 
-function makeFootprintRoof(pts, eaveY, capH = 1.65) {
+function makeFootprintRoof(pts, eaveY, capH = 1.95, { isGarage = false, gableEnds = false } = {}) {
   if (!isConvexRing(pts)) return null;
+  const n = pts.length;
   let cx = 0;
   let cz = 0;
   for (const [x, z] of pts) {
     cx += x;
     cz += z;
   }
-  cx /= pts.length;
-  cz /= pts.length;
+  cx /= n;
+  cz /= n;
 
-  const n = pts.length;
-  const eave = pts.map(([x, z]) => [cx + (x - cx) * 1.015, cz + (z - cz) * 1.015]);
-  const inset = pts.map(([x, z]) => [cx + (x - cx) * 0.56, cz + (z - cz) * 0.56]);
+  // For 4-vertex rectangular footprints: build a true pitched gable or hipped-to-ridge roof
+  // (sharp ridge line along the long axis instead of a flat 0.56x tabletop!)
+  if (n === 4) {
+    const e0 = Math.hypot(pts[1][0] - pts[0][0], pts[1][1] - pts[0][1]);
+    const e1 = Math.hypot(pts[2][0] - pts[1][0], pts[2][1] - pts[1][1]);
+    const e2 = Math.hypot(pts[3][0] - pts[2][0], pts[3][1] - pts[2][1]);
+    const e3 = Math.hypot(pts[0][0] - pts[3][0], pts[0][1] - pts[3][1]);
+    const lenA = (e0 + e2) * 0.5;
+    const lenB = (e1 + e3) * 0.5;
+    const oScale = isGarage ? 1.025 : 1.032;
+    const eave = pts.map(([x, z]) => [cx + (x - cx) * oScale, cz + (z - cz) * oScale]);
+
+    // Choose long axis pair: 0-1 & 2-3 if lenA >= lenB, else 1-2 & 3-0
+    const along01 = lenA >= lenB;
+    const a0 = along01 ? eave[0] : eave[1];
+    const a1 = along01 ? eave[1] : eave[2];
+    const b0 = along01 ? eave[2] : eave[3];
+    const b1 = along01 ? eave[3] : eave[0];
+    // End midpoints along the long axis
+    const mStart = [(a0[0] + b1[0]) * 0.5, (a0[1] + b1[1]) * 0.5];
+    const mEnd = [(a1[0] + b0[0]) * 0.5, (a1[1] + b0[1]) * 0.5];
+    const ridgePull = (gableEnds || isGarage) ? 0.0 : Math.min(0.24, Math.max(0.10, (Math.min(lenA, lenB) * 0.42) / Math.max(1.0, Math.max(lenA, lenB))));
+    const r0 = [mStart[0] + (mEnd[0] - mStart[0]) * ridgePull, mStart[1] + (mEnd[1] - mStart[1]) * ridgePull];
+    const r1 = [mEnd[0] + (mStart[0] - mEnd[0]) * ridgePull, mEnd[1] + (mStart[1] - mEnd[1]) * ridgePull];
+    const ry = eaveY + capH;
+
+    const pos = [
+      // Front slope (a0 -> a1 -> r1 -> r0)
+      a0[0], eaveY, a0[1],  a1[0], eaveY, a1[1],  r1[0], ry, r1[1],
+      a0[0], eaveY, a0[1],  r1[0], ry, r1[1],     r0[0], ry, r0[1],
+      // Rear slope (b0 -> b1 -> r0 -> r1)
+      b0[0], eaveY, b0[1],  b1[0], eaveY, b1[1],  r0[0], ry, r0[1],
+      b0[0], eaveY, b0[1],  r0[0], ry, r0[1],     r1[0], ry, r1[1],
+      // End hip / gable triangles
+      b1[0], eaveY, b1[1],  a0[0], eaveY, a0[1],  r0[0], ry, r0[1],
+      a1[0], eaveY, a1[1],  b0[0], eaveY, b0[1],  r1[0], ry, r1[1],
+    ];
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+    geo.computeVertexNormals();
+    return geo;
+  }
+
+  // Non-rectangular 3/5/6-vertex convex footprints: tighter pitched hipped cap
+  const eave = pts.map(([x, z]) => [cx + (x - cx) * 1.028, cz + (z - cz) * 1.028]);
+  const inset = pts.map(([x, z]) => [cx + (x - cx) * 0.25, cz + (z - cz) * 0.25]);
   const pos = [];
   for (let i = 0; i < n; i++) {
     const j = (i + 1) % n;
@@ -71,13 +115,60 @@ function makeFootprintRoof(pts, eaveY, capH = 1.65) {
   return geo;
 }
 
+function makeApartmentParapet(pts, topY, parapetH = 0.42) {
+  if (!pts || pts.length < 3) return null;
+  const n = pts.length;
+  let cx = 0;
+  let cz = 0;
+  for (const [x, z] of pts) {
+    cx += x;
+    cz += z;
+  }
+  cx /= n;
+  cz /= n;
+  const inner = pts.map(([x, z]) => [cx + (x - cx) * 0.90, cz + (z - cz) * 0.90]);
+  const pos = [];
+  for (let i = 0; i < n; i++) {
+    const j = (i + 1) % n;
+    const [x0, z0] = pts[i];
+    const [x1, z1] = pts[j];
+    const [ix0, iz0] = inner[i];
+    const [ix1, iz1] = inner[j];
+    const y0 = topY;
+    const y1 = topY + parapetH;
+    // Outer wall
+    pos.push(x0, y0, z0, x1, y0, z1, x1, y1, z1, x0, y0, z0, x1, y1, z1, x0, y1, z0);
+    // Top coping rim
+    pos.push(x0, y1, z0, x1, y1, z1, ix1, y1, iz1, x0, y1, z0, ix1, y1, iz1, ix0, y1, iz0);
+    // Inner wall
+    pos.push(ix1, y0, iz1, ix0, y0, iz0, ix0, y1, iz0, ix1, y0, iz1, ix0, y1, iz0, ix1, y1, iz1);
+  }
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  geo.computeVertexNormals();
+  return geo;
+}
+
+function hashPlotId(id) {
+  let h = 2166136261;
+  const s = String(id || '');
+  for (let i = 0; i < s.length; i++) {
+    h ^= s.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return h >>> 0;
+}
+
+const NATURAL_WALL_PALETTE = [0xe3d2b9, 0xcfa68f, 0xf0ebe1, 0xe6dac7, 0xd8c3a8];
+const NATURAL_ROOF_PALETTE = [0x464d55, 0x555b62, 0x8c6252, 0x725b4e, 0x4e545b];
+
 /**
  * Builds the bespoke, recognisable 3-storey Norbury exterior for Plot 476:
  * - Structural footprint 4.06 m × 9.00 m facing 107° ESE toward Alder Street
  * - Buff-brick walls, dark slate pitched roof, front dormer, front door & glazing
  * - Rear garden pad (WNW) + tandem parking driveway strip on South side
  */
-function buildNorburyHero(plot) {
+function buildNorburyHero(plot, { hasTrueGarden = false } = {}) {
   const g = new THREE.Group();
   g.position.set(plot.x, 0, plot.z);
   const rad = ((plot.orientationDeg ?? 107) * Math.PI) / 180;
@@ -143,13 +234,17 @@ function buildNorburyHero(plot) {
     g.add(pane);
   }
 
-  const gardenMat = new THREE.MeshStandardMaterial({ color: 0xa2c286, roughness: 0.96, depthTest: false, depthWrite: false });
-  const garden = new THREE.Mesh(new THREE.PlaneGeometry(W + 3.2, 9.0), gardenMat);
-  garden.rotation.x = -Math.PI / 2;
-  garden.position.set(-0.35, 0.0, -D / 2 - 4.5);
-  garden.renderOrder = RENDER_ORDER.heroPads;
-  garden.receiveShadow = true;
-  g.add(garden);
+  const padMeshes = [];
+  if (!hasTrueGarden) {
+    const gardenMat = new THREE.MeshStandardMaterial({ color: 0xa2c286, roughness: 0.96, depthTest: false, depthWrite: false });
+    const garden = new THREE.Mesh(new THREE.PlaneGeometry(W + 3.2, 9.0), gardenMat);
+    garden.rotation.x = -Math.PI / 2;
+    garden.position.set(-0.35, 0.0, -D / 2 - 4.5);
+    garden.renderOrder = RENDER_ORDER.heroPads;
+    garden.receiveShadow = true;
+    g.add(garden);
+    padMeshes.push(garden);
+  }
 
   const driveMat = new THREE.MeshStandardMaterial({ color: 0x999d9f, roughness: 0.94, depthTest: false, depthWrite: false });
   const drive = new THREE.Mesh(new THREE.PlaneGeometry(2.7, 11.0), driveMat);
@@ -158,16 +253,16 @@ function buildNorburyHero(plot) {
   drive.renderOrder = RENDER_ORDER.heroPads;
   drive.receiveShadow = true;
   g.add(drive);
+  padMeshes.push(drive);
 
   const stripeMat = new THREE.MeshBasicMaterial({ color: 0xe4dccb, depthTest: false, depthWrite: false });
-  const bayLines = [];
   for (const bz of [-4.4, 0.85, 6.1]) {
     const line = new THREE.Mesh(new THREE.PlaneGeometry(2.55, 0.08), stripeMat);
     line.rotation.x = -Math.PI / 2;
     line.position.set(-(W / 2 + 1.45), 0.0, bz);
     line.renderOrder = RENDER_ORDER.heroPads + 0.1;
     g.add(line);
-    bayLines.push(line);
+    padMeshes.push(line);
   }
 
   const walkMat = new THREE.MeshStandardMaterial({ color: 0xd5cec0, roughness: 0.95, depthTest: false, depthWrite: false });
@@ -177,6 +272,7 @@ function buildNorburyHero(plot) {
   walk.renderOrder = RENDER_ORDER.heroPads;
   walk.receiveShadow = true;
   g.add(walk);
+  padMeshes.push(walk);
 
   const beaconGeo = new THREE.RingGeometry(6.8, 7.6, 40);
   beaconGeo.rotateX(-Math.PI / 2);
@@ -192,7 +288,7 @@ function buildNorburyHero(plot) {
   beacon.renderOrder = RENDER_ORDER.rings;
   g.add(beacon);
 
-  return { group: g, body, roof, beacon, baseWall: 0xdecbb0, baseRoof: 0x3a3f46, wallMat, roofMat, padMeshes: [garden, drive, walk, ...bayLines] };
+  return { group: g, body, roof, beacon, baseWall: 0xdecbb0, baseRoof: 0x3a3f46, wallMat, roofMat, padMeshes };
 }
 
 /**
@@ -201,9 +297,14 @@ function buildNorburyHero(plot) {
  * Uses shared pooled materials for crisp, fast rendering (~890+ plots) with clean
  * alabaster massing for planned/not-yet-built houses and zero messy ground pads.
  */
-export function buildPlotLayer(allPlots = []) {
+export function buildPlotLayer(allPlots = [], { siteDetails = null } = {}) {
   const group = new THREE.Group();
   group.name = 'WixamsPlotLayer';
+
+  const plotsWithTrueGarden = new Set();
+  for (const gd of siteDetails?.gardens || []) {
+    if (gd.plotId) plotsWithTrueGarden.add(gd.plotId);
+  }
 
   const entries = new Map();
   const pickables = [];
@@ -262,7 +363,7 @@ export function buildPlotLayer(allPlots = []) {
     let baseOpacity = 1.0;
 
     if (isHero) {
-      const hero = buildNorburyHero(plot);
+      const hero = buildNorburyHero(plot, { hasTrueGarden: plotsWithTrueGarden.has(plot.id) });
       group.add(hero.group);
       bodyMesh = hero.body;
       roofMesh = hero.roof;
@@ -284,12 +385,19 @@ export function buildPlotLayer(allPlots = []) {
         : isApt
           ? Math.max(9.6, plot.heightM || 10.2)
           : (plot.heightM || 7.6);
-      const roofCapH = isProposed ? 0 : isApt ? 0.55 : isGarage ? 0.65 : 1.55;
-      const eaveH = isProposed ? totalH : isApt ? totalH - roofCapH : Math.max(isGarage ? 2.4 : 3.6, totalH - roofCapH);
-      const roofGeo = (isProposed || isApt) ? null : makeFootprintRoof(pts, eaveH, roofCapH);
-      const wallH = roofGeo ? eaveH - 0.04 : totalH;
+      const roofCapH = isProposed ? 0 : isApt ? 0.42 : isGarage ? 0.92 : 2.15;
+      const eaveH = isProposed ? totalH : isApt ? totalH - roofCapH : Math.max(isGarage ? 2.25 : 3.7, totalH - roofCapH);
+      const hHash = hashPlotId(plot.houseType || plot.id);
+      const useGable = isGarage || (hHash & 1) === 0;
+      const roofGeo = isProposed
+        ? null
+        : isApt
+          ? makeApartmentParapet(pts, eaveH, roofCapH)
+          : makeFootprintRoof(pts, eaveH, roofCapH, { isGarage, gableEnds: useGable });
+      const wallH = roofGeo ? eaveH - 0.03 : totalH;
       const wallGeo = makeFootprintExtrusion(pts, wallH, 0.0);
 
+      const pHash = hashPlotId(plot.id);
       if (isProposed) {
         baseWall = 0xf4e4cb;
         baseRoof = 0xd48224;
@@ -300,15 +408,15 @@ export function buildPlotLayer(allPlots = []) {
         baseOpacity = 1.0;
       } else if (isPlanned) {
         const devHex = DEVELOPER_STYLES[plot.developer]?.hex || 0x7892a8;
-        baseWall = isApt ? 0xeef1f3 : isGarage ? 0xe2e3e1 : 0xf4f6f8;
-        baseRoof = new THREE.Color(devHex).lerp(new THREE.Color(0x6d7c89), 0.45).getHex();
+        baseWall = isApt ? 0xeef1f3 : isGarage ? 0xe2e3e1 : NATURAL_WALL_PALETTE[pHash % NATURAL_WALL_PALETTE.length];
+        baseRoof = isApt ? 0x6f757c : new THREE.Color(NATURAL_ROOF_PALETTE[(pHash >>> 2) % NATURAL_ROOF_PALETTE.length]).lerp(new THREE.Color(devHex), 0.14).getHex();
         baseOpacity = 1.0;
       } else if (isOsm) {
-        baseWall = 0xe8dcc8;
-        baseRoof = 0x5c626a;
+        baseWall = NATURAL_WALL_PALETTE[pHash % NATURAL_WALL_PALETTE.length];
+        baseRoof = isApt ? 0x697078 : NATURAL_ROOF_PALETTE[(pHash >>> 3) % NATURAL_ROOF_PALETTE.length];
       } else {
-        baseWall = 0xe3d6c1;
-        baseRoof = 0x8d6756;
+        baseWall = NATURAL_WALL_PALETTE[pHash % NATURAL_WALL_PALETTE.length];
+        baseRoof = isApt ? 0x6d747b : NATURAL_ROOF_PALETTE[(pHash >>> 3) % NATURAL_ROOF_PALETTE.length];
       }
 
       bodyMesh = new THREE.Mesh(wallGeo, getMat(baseWall, isPlanned ? 0.78 : 0.84, baseOpacity));

@@ -1,8 +1,10 @@
 import { loadWixamsData } from './data/loader.js';
 import { createEngine } from './scene/engine.js';
 import { buildTownLayer } from './scene/townLayer.js';
+import { buildGardenLayer } from './scene/gardenLayer.js';
 import { buildZoneLayer } from './scene/zoneLayer.js';
 import { buildPlotLayer } from './scene/plotLayer.js';
+import { buildBuildingDetailsLayer } from './scene/buildingDetails.js';
 import { buildSitePlanLayer } from './scene/sitePlanLayer.js';
 import { createCameraRig } from './scene/cameraRig.js';
 import { createLabelsOverlay } from './scene/labels.js';
@@ -60,8 +62,11 @@ async function boot() {
 
     cameraRig = createCameraRig(engine);
 
-    const townLayer = buildTownLayer(data.context);
+    const townLayer = buildTownLayer(data.context, { siteDetails: data.siteDetails });
     engine.scene.add(townLayer.group);
+
+    const gardenLayer = buildGardenLayer(data.siteDetails);
+    engine.scene.add(gardenLayer.group);
 
     const zoneLayer = buildZoneLayer(data.zones, developerParcels);
     engine.scene.add(zoneLayer.group);
@@ -71,8 +76,14 @@ async function boot() {
     });
     engine.scene.add(sitePlanLayer.group);
 
-    const plotLayer = buildPlotLayer(allPlots);
+    const plotLayer = buildPlotLayer(allPlots, { siteDetails: data.siteDetails });
     engine.scene.add(plotLayer.group);
+
+    const buildingDetailsLayer = buildBuildingDetailsLayer(allPlots, {
+      context: data.context,
+      siteDetails: data.siteDetails,
+    });
+    engine.scene.add(buildingDetailsLayer.group);
 
     const labels = createLabelsOverlay(stage, {
       onSelect({ payload }) {
@@ -90,9 +101,11 @@ async function boot() {
       engine,
       cameraRig,
       townLayer,
+      gardenLayer,
       zoneLayer,
       sitePlanLayer,
       plotLayer,
+      buildingDetailsLayer,
       labels,
       data: { ...data, allPlots, developerParcels },
     });
