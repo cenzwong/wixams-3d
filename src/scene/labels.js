@@ -22,6 +22,10 @@ export function createLabelsOverlay(container, { onSelect } = {}) {
 
   const items = [];
   const tmp = new THREE.Vector3();
+  const lastProjection = new THREE.Matrix4();
+  const projection = new THREE.Matrix4();
+  let dirty = true;
+  let previousWidth, previousHeight, previousDistance;
   let visible = true;
   let selectedItem = null;
 
@@ -63,6 +67,7 @@ export function createLabelsOverlay(container, { onSelect } = {}) {
   }
 
   function populate({ zones, plots, context, parcels = [] }) {
+    dirty = true;
     layer.replaceChildren();
     items.length = 0;
 
@@ -208,6 +213,7 @@ export function createLabelsOverlay(container, { onSelect } = {}) {
   }
 
   function setSelectedPlot(plot) {
+    dirty = true;
     if (selectedItem) {
       selectedItem.el.remove();
       const idx = items.indexOf(selectedItem);
@@ -240,6 +246,19 @@ export function createLabelsOverlay(container, { onSelect } = {}) {
     const h = container.clientHeight || window.innerHeight;
     const camDist = effectiveDist != null ? effectiveDist : camera.position.distanceTo(controls.target);
 
+    // UI updates precede renderer.render, so use this frame's camera matrices.
+    camera.updateMatrixWorld();
+    projection.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse);
+    if (!dirty && w === previousWidth && h === previousHeight &&
+        camDist === previousDistance && projection.equals(lastProjection)) return;
+    if (w !== previousWidth || h !== previousHeight) {
+      for (const it of items) it.w = it.h = 0;
+    }
+    dirty = false;
+    previousWidth = w;
+    previousHeight = h;
+    previousDistance = camDist;
+    lastProjection.copy(projection);
     const candidates = [];
     for (const it of items) {
       if (camDist < it.minDist || camDist > it.maxDist) {
@@ -298,6 +317,7 @@ export function createLabelsOverlay(container, { onSelect } = {}) {
     update,
     setSelectedPlot,
     setVisible(v) {
+      dirty = true;
       visible = Boolean(v);
       layer.style.display = visible ? '' : 'none';
     },

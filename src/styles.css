@@ -1914,3 +1914,15 @@ body.is-clean-view .detail-panel {
   font-size: 16px; cursor: pointer; color: #566560;
 }
 .svg-scale-bar { position: fixed; right: 16px; bottom: 16px; z-index: 35; }
+
+.sp-jumps { display: flex; gap: 4px; grid-column: 1 / -1; }
+.sp-jumps button {
+  flex: 1; min-height: 34px; padding: 4px; border: 1px solid #b6ccc3;
+  background: #eff6f2; color: #214b41; border-radius: 8px;
+  font-family: inherit; font-weight: 600; font-size: 11px; cursor: pointer;
+}
+.sp-jumps button:is(:hover,:focus-visible) { background: #214b41; color: white; }
+.hud-conf-pill.approx, .sp-badge.approx { background: #fff0d5; color: #854508; }
+.sp-jumps button[aria-pressed="true"] { background: #214b41; color: white; }
+.view-banner { max-width: min(58vw, 580px); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+@media (max-width: 820px) { .view-banner { max-width: 85vw; } }

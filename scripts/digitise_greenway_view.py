@@ -534,6 +534,8 @@ def main() -> None:
             rec["name"] = name
         return rec
 
+    from trace_v3 import trace_flatfords
+    trace_flatfords(buildings_out, tf_jpg)
     roads_out = [
         px_road("gv-east-spine", [(1070, 0), (1076, 128), (1092, 320), (1132, 502), (1212, 725), (1308, 912), (1345, 972), (1412, 1102), (1520, 1285), (1625, 1468), (1665, 1582)], "tertiary", "Greenway View Spine Road"),
         px_road("gv-north-loop", [(1076, 128), (792, 138), (600, 175), (405, 305), (225, 452), (62, 605), (24, 715), (55, 865), (140, 1015)], "residential"),

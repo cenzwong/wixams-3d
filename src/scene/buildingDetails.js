@@ -292,6 +292,13 @@ export function buildBuildingDetailsLayer(allPlots = [], { context = null, siteD
           const winW = isApt ? 1.18 : 1.12;
           const winH = r === 0 && isRear && !isApt ? 1.55 : 1.24;
           addWallQuad(frameGeos, ox, wy, oz, winW + 0.14, winH + 0.14, e.nx, e.nz);
+          // Illustrative front elevation joinery, batched into the existing frame mesh.
+          if (!isRear && !isApt) {
+            addWallQuad(frameGeos, ox + e.nx * 0.045, wy, oz + e.nz * 0.045,
+              0.055, winH, e.nx, e.nz);
+            if (r === 0) addWallBox(frameGeos, ox + e.nx * 0.075,
+              wy - winH / 2 - 0.06, oz + e.nz * 0.075, winW + 0.22, 0.09, 0.18, e.angleY);
+          }
           addWallQuad(glassGeos, ox + e.nx * 0.02, wy, oz + e.nz * 0.02, winW, winH, e.nx, e.nz);
         }
       }

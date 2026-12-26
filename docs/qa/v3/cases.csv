@@ -1,0 +1,128 @@
+building,parcel,previousRoad,currentRoad,previousDepthM,currentDepthM,status
+V2-BARRATT-191,r8-r9,Magnolia Way,Magnolia Way,0.187,0.187,review
+V2-BARRATT-193,r8-r9,Magnolia Way,Magnolia Way,0.835,0.835,review
+V2-BARRATT-205,r8-r9,Magnolia Way,Magnolia Way,0.138,0.138,review
+V2-BARRATT-206,r8-r9,Magnolia Way,Magnolia Way,2.75,2.75,review
+V2-BARRATT-207,r8-r9,osm,osm,1.3,1.3,review
+V2-BARRATT-208,r8-r9,osm,osm,1.3,1.3,review
+V2-BARRATT-209,r8-r9,osm,osm,1.3,1.3,review
+V2-BARRATT-210,r8-r9,osm,osm,1.163,1.163,review
+V2-BARRATT-31P1-35,barratt-31-ph1-approved,wg31b-hazel-road,wg31b-hazel-road,0.681,0.681,review
+V2-BARRATT-31P1-36,barratt-31-ph1-approved,wg31b-hazel-road,wg31b-hazel-road,2.75,2.75,review
+V2-BARRATT-31P2-12,barratt-31-ph2-approved,wg32b-middle-cross,wg32b-middle-cross,2.75,2.75,review
+V2-BARRATT-31P2-13,barratt-31-ph2-approved,wg32b-north-cross-street,wg32b-north-cross-street,2.75,2.75,review
+V2-BARRATT-31P2-15,barratt-31-ph2-approved,wg32b-west-perimeter,wg32b-west-perimeter,2.044,2.044,review
+V2-BARRATT-31P2-19,barratt-31-ph2-approved,wg32b-middle-cross,wg32b-middle-cross,2.75,2.75,review
+V2-BARRATT-31P2-23,barratt-31-ph2-approved,wg32b-west-perimeter,wg32b-west-perimeter,2.75,2.75,review
+V2-BARRATT-31P2-3,barratt-31-ph2-approved,wg32b-north-cross-street,wg32b-north-cross-street,2.75,2.75,review
+V2-BARRATT-31P2-30,barratt-31-ph2-approved,wg32b-west-perimeter,wg32b-west-perimeter,2.75,2.75,review
+V2-BARRATT-31P2-34,barratt-31-ph2-approved,wg32b-west-perimeter,wg32b-west-perimeter,2.75,2.75,review
+V2-BARRATT-31P2-35,barratt-31-ph2-approved,wg32b-mews-west,wg32b-mews-west,1.75,1.75,review
+V2-BARRATT-31P2-39,barratt-31-ph2-approved,wg32b-middle-cross,wg32b-middle-cross,2.75,2.75,review
+V2-BARRATT-31P2-4,dwh-31-ph2,Rowan Road,Rowan Road,1.367,1.367,review
+V2-BARRATT-31P2-43,barratt-31-ph2-approved,wg32b-west-perimeter,wg32b-west-perimeter,2.75,2.75,review
+V2-BARRATT-31P2-46,barratt-31-ph2-approved,wg32b-mews-west,wg32b-mews-west,1.75,1.75,review
+V2-BARRATT-31P2-49,barratt-31-ph2-approved,wg32b-lower-spine,wg32b-lower-spine,2.75,2.75,review
+V2-BARRATT-31P2-53,barratt-31-ph2-approved,wg32b-lower-spine,wg32b-lower-spine,2.75,2.75,review
+V2-BARRATT-31P2-55,barratt-31-ph2-approved,wg32b-mews-west,wg32b-mews-west,0.846,0.846,review
+V2-BARRATT-31P2-7,barratt-31-ph2-approved,wg32b-north-cross-street,wg32b-north-cross-street,2.75,2.75,review
+V2-DWH-31P1-10,dwh-31-ph1,wg31b-alder-street,wg31b-alder-street,2.75,2.75,review
+V2-DWH-31P1-11,dwh-31-ph1,wg31b-alder-street,wg31b-alder-street,1.67,1.67,review
+V2-DWH-31P1-12,dwh-31-ph1,wg31b-alder-street,wg31b-alder-street,2.75,2.75,review
+V2-DWH-31P1-13,dwh-31-ph1,wg31b-alder-street,wg31b-alder-street,2.75,2.75,review
+V2-DWH-31P1-15,dwh-31-ph1,wg31b-alder-street,wg31b-alder-street,2.75,2.75,review
+V2-DWH-31P1-26,dwh-31-ph1,wg31b-larch-drive,wg31b-larch-drive,2.75,2.75,review
+V2-DWH-31P1-33,dwh-31-ph1,wg31b-alder-street,wg31b-alder-street,0.535,0.535,review
+V3-ABBEY-1,royal-gardens,Meadow Road,Meadow Road,2.673,2.673,review
+V3-ABBEY-103,royal-gardens,rg-ph2-west,rg-ph2-west,2.75,2.75,review
+V3-ABBEY-104,royal-gardens,rg-ph2-west,rg-ph2-west,2.75,2.75,review
+V3-ABBEY-105,royal-gardens,rg-ph2-west,rg-ph2-west,2.75,2.75,review
+V3-ABBEY-141,royal-gardens,rg-north-loop,rg-north-loop,0.73,0.73,review
+V3-ABBEY-2,royal-gardens,Meadow Road,Meadow Road,2.74,2.74,review
+V3-ABBEY-6,royal-gardens,Meadow Road,Meadow Road,0.702,0.702,review
+V3-ABBEY-64,royal-gardens,rg-north-loop,rg-north-loop,0.589,0.589,review
+V3-ABBEY-7,royal-gardens,Meadow Road,Meadow Road,2.322,2.322,review
+V3-ABBEY-8,royal-gardens,osm,osm,3.265,3.265,review
+V3-ABBEY-89,royal-gardens,rg-ph2-west,rg-ph2-west,2.75,2.75,review
+V3-ABBEY-9,royal-gardens,osm,osm,3.4,3.4,review
+V3-ABBEY-90,royal-gardens,rg-ph2-west,rg-ph2-west,2.75,2.75,review
+V3-ABBEY-92,royal-gardens,rg-ph2-west,rg-ph2-west,1.642,1.642,review
+V3-ABBEY-93,royal-gardens,rg-ph2-west,rg-ph2-west,2.75,2.75,review
+V3-ABBEY-94,royal-gardens,rg-ph2-west,rg-ph2-west,2.75,2.75,review
+V3-GW-AFF-86,greenway-view,gv-cgs-west,,2.75,,cleared
+V3-GW-AFF-94,greenway-view,gv-cgs-west,,2.75,,cleared
+V3-GW-AFF-95,greenway-view,gv-cgs-west,,2.75,,cleared
+V3-GW-HOPKINS-10,greenway-view,gv-cross-cgs-s,,1.967,,cleared
+V3-GW-HOPKINS-23,greenway-view,gv-cross-mid,,2.75,,cleared
+V3-GW-HOPKINS-26,greenway-view,gv-cross-mid,,1.944,,cleared
+V3-GW-HOPKINS-27,greenway-view,gv-cross-mid,,2.75,,cleared
+V3-GW-HOPKINS-28,greenway-view,gv-cross-mid,gv-west-link,2.217,2.75,review
+V3-GW-HOPKINS-40,greenway-view,gv-cross-south,,2.553,,cleared
+V3-GW-HOPKINS-57,greenway-view,gv-cross-south,,2.75,,cleared
+V3-GW-HOPKINS-64,greenway-view,gv-cross-south,,2.75,,cleared
+V3-GW-HOPKINS-65,greenway-view,gv-cross-south,,2.129,,cleared
+V3-GW-HOPKINS-7,greenway-view,gv-cross-cgs-s,,2.75,,cleared
+V3-GW-HOPKINS-9,greenway-view,gv-cross-cgs-s,,2.75,,cleared
+V3-GW-TILIA-125,greenway-view,gv-cgs-west,,0.164,,cleared
+V3-GW-TILIA-141,greenway-view,gv-cgs-west,,2.75,,cleared
+V3-GW-TILIA-142,greenway-view,gv-cgs-west,,2.75,,cleared
+V3-GW-TILIA-143,greenway-view,gv-cgs-west,,2.75,,cleared
+V3-GW-TILIA-144,greenway-view,gv-cgs-west,,2.75,,cleared
+V3-GW-TILIA-145,greenway-view,gv-cgs-west,,2.281,,cleared
+V3-GW-TILIA-72,greenway-view,gv-cross-mid,,2.75,,cleared
+V3-GW-TILIA-74,greenway-view,gv-cross-mid,,1.663,,cleared
+V3-GW-TILIA-75,greenway-view,gv-cross-mid,,2.75,,cleared
+V3-GW-TILIA-76,greenway-view,gv-cgs-west,,2.75,,cleared
+V3-GW-TILIA-80,greenway-view,gv-north-loop,gv-north-loop,2.75,2.75,review
+V3-TW1-BLDG-11,cromwell-place-tw,Copper Close,Copper Close,2.75,2.75,review
+V3-TW1-BLDG-12,cromwell-place-tw,Fisherswood Road,Fisherswood Road,3.4,3.4,review
+V3-TW1-BLDG-13,cromwell-place-tw,Violet Road,Violet Road,1.3,1.3,review
+V3-TW1-BLDG-18,cromwell-place-tw,Fisherswood Road,Fisherswood Road,3.4,3.4,review
+V3-TW1-BLDG-21,cromwell-place-tw,Orchid Way,Orchid Way,1.3,1.3,review
+V3-TW1-BLDG-25,cromwell-place-tw,Orchid Way,Orchid Way,1.3,1.3,review
+V3-TW1-BLDG-26,cromwell-place-tw,osm,osm,1.3,1.3,review
+V3-TW1-BLDG-27,cromwell-place-tw,Orchid Way,Orchid Way,2.75,2.75,review
+V3-TW1-BLDG-28,cromwell-place-tw,osm,osm,1.3,1.3,review
+V3-TW1-BLDG-30,cromwell-place-tw,Orchid Way,Orchid Way,2.75,2.75,review
+V3-TW1-BLDG-32,cromwell-place-tw,Orchid Way,Orchid Way,1.3,1.3,review
+V3-TW1-BLDG-34,cromwell-place-tw,osm,osm,1.3,1.3,review
+V3-TW1-BLDG-35,cromwell-place-tw,osm,osm,1.75,1.75,review
+V3-TW1-BLDG-36,cromwell-place-tw,Orchid Way,Orchid Way,2.017,2.017,review
+V3-TW1-BLDG-37,cromwell-place-tw,Orchid Way,Orchid Way,0.736,0.736,review
+V3-TW1-BLDG-7,cromwell-place-tw,Violet Road,Violet Road,2.75,2.75,review
+V3-TW1-BLDG-8,cromwell-place-tw,Fisherswood Road,Fisherswood Road,3.116,3.116,review
+V3-TW1-BLDG-9,cromwell-place-tw,Fisherswood Road,Fisherswood Road,3.177,3.177,review
+V3-TW2-BLDG-24,cromwell-place-tw,tw2-mahogany-loop,,2.75,,cleared
+V3-TW2-BLDG-26,cromwell-place-tw,Fisherswood Road,Fisherswood Road,3.4,3.4,review
+V3-TW2-BLDG-27,cromwell-place-tw,tw2-mahogany-loop,,0.288,,cleared
+V3-TW2-BLDG-28,cromwell-place-tw,tw2-mahogany-loop,,0.688,,cleared
+V3-TW2-BLDG-43,cromwell-place-tw,Fisherswood Road,Fisherswood Road,1.756,1.756,review
+V3-TW2-BLDG-46,cromwell-place-tw,tw2-sage-west,,2.75,,cleared
+V3-TW2-BLDG-47,cromwell-place-tw,tw2-sage-west,,2.75,,cleared
+V3-TW2-BLDG-5,cromwell-place-tw,tw2-mahogany-loop,tw2-mahogany-loop,0.263,0.121,review
+V3-V32-BLDG-14,parcel-32,v32-lovage-drive,v32-lovage-drive,1.279,1.279,review
+V3-V32-BLDG-2,parcel-32,v32-oregano-way,v32-oregano-way,2.75,2.75,review
+V3-V32-BLDG-21,parcel-32,v32-parsley-lane,v32-parsley-lane,2.75,2.75,review
+V3-V32-BLDG-29,parcel-32,gv-east-spine,gv-east-spine,3.4,3.4,review
+V3-V32-BLDG-32,parcel-32,v32-lovage-drive,v32-lovage-drive,2.75,2.75,review
+V3-V32-BLDG-35,parcel-32,v32-lovage-drive,v32-lovage-drive,2.75,2.75,review
+V3-V32-BLDG-36,parcel-32,gv-north-loop,gv-north-loop,0.922,0.944,review
+V3-V32-BLDG-38,parcel-32,v32-basil-way,v32-basil-way,1.74,1.74,review
+V3-V32-BLDG-6,parcel-32,v32-oregano-way,v32-oregano-way,1.289,1.289,review
+V3-V32-BLDG-7,parcel-32,v32-brookside-road,v32-brookside-road,0.731,0.731,review
+V3-V32-BLDG-9,parcel-32,v32-lovage-drive,v32-lovage-drive,2.75,2.75,review
+V4-BM-BLDG-12,brook-meadows,Meadow Road,Meadow Road,3.06,3.06,review
+V4-BM-BLDG-4,brook-meadows,Meadow Road,Meadow Road,3.4,3.4,review
+V4-BM-BLDG-7,brook-meadows,Meadow Road,Meadow Road,3.4,3.4,review
+V4-BM-BUILT-1503298398,brook-meadows,bm-kendal-drive,bm-kendal-drive,0.746,0.746,review
+V4-BM-BUILT-1503298399,brook-meadows,bm-kendal-drive,bm-kendal-drive,0.552,0.552,review
+V4-BM-BUILT-1503298400,brook-meadows,bm-kendal-drive,bm-kendal-drive,1.999,1.999,review
+V4-BM-BUILT-1503298401,brook-meadows,bm-kendal-drive,bm-kendal-drive,2.008,2.008,review
+V4-BM-BUILT-1503298402,brook-meadows,bm-kendal-drive,bm-kendal-drive,0.243,0.243,review
+V4-BM-BUILT-1503298404,brook-meadows,bm-beeston-way,bm-beeston-way,2.75,2.75,review
+V4-BM-BUILT-1503298405,brook-meadows,bm-beeston-way,bm-beeston-way,2.75,2.75,review
+V4-BM-BUILT-1503298406,brook-meadows,bm-beeston-way,bm-beeston-way,2.75,2.75,review
+V4-BM-BUILT-1503460147,brook-meadows,bm-middleham-road,bm-middleham-road,2.75,2.75,review
+V4-BM-BUILT-1504152554,brook-meadows,bm-middleham-road,bm-middleham-road,1.267,1.267,review
+V4-BM-BUILT-1504152556,brook-meadows,bm-middleham-road,bm-middleham-road,0.831,0.831,review
+V4-BM-BUILT-1504574679,brook-meadows,bm-beeston-way,bm-beeston-way,2.518,2.518,review
