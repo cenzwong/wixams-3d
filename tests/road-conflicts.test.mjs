@@ -8,7 +8,10 @@ test('conflicting plan footprints remain selectable without solid buildings', ()
   const read = path => JSON.parse(readFileSync(path, 'utf8'));
   const plots = read('public/data/developer-plans.json').plots;
   const hits = read('docs/qa/geometry-audit-report.json').carriagewayHits;
-  assert.equal(markRoadConflicts(plots, hits).filter(p => p.roadConflict).length, 0);
+  const all = plots.concat(read('public/data/willow-grove-plots.json').plots);
+  assert.ok(hits.length <= 24);
+  assert.deepEqual(markRoadConflicts(all, hits).filter(p => p.roadConflict).map(p => p.id).sort(),
+    hits.map(h => h.id).sort());
   const parcels = ['cromwell-place-tw','barratt-31-ph1-approved','barratt-31-ph2-approved'];
   assert.ok(!hits.some(h => parcels.includes(h.parcel)));
   // Exercise the fallback with a simulated regression on each plan.
@@ -34,4 +37,22 @@ test('conflicting plan footprints remain selectable without solid buildings', ()
   }
   assert.equal(marked.find(p => p.id === "V3-TW2-BLDG-5").roadConflict, undefined);
   assert.ok(plots.every(p => !p.roadConflict));
+});
+
+test('476 preserves buff brick and keeps speculative PV opt-in across mode changes', () => {
+  const {plots} = JSON.parse(readFileSync('public/data/willow-grove-plots.json', 'utf8'));
+  const id = 'V2-BARRATT-476';
+  const layer = buildPlotLayer(plots.filter(p => p.id === id || p.id === 'V2-BARRATT-475'));
+  const {bodyMesh} = layer.entries.get(id);
+  const panels = bodyMesh.parent.children.filter(m => m.name === 'indicative-pv');
+  assert.equal(panels.length, 2);
+  assert.ok(panels.every(m => !m.visible));
+  layer.setSolarPreview(true);
+  layer.setVisualMode('natural');
+  assert.ok(panels.every(m => m.visible));
+  layer.setSolarPreview(false);
+  layer.setVisualMode('developer');
+  assert.ok(panels.every(m => !m.visible));
+  assert.equal(bodyMesh.material.color.getHex(), 0xdec28e);
+  assert.ok(bodyMesh.material.map);
 });

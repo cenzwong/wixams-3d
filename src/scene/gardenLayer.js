@@ -307,7 +307,7 @@ export function buildGardenLayer(siteDetails = null) {
   // away from the boundary and skip narrow or irregular corners.
   const beds = [], leaves = [], blooms = [];
   for (const garden of siteDetails.gardens) {
-    if (!garden.plotId || garden.areaM2 < 24) continue;
+    if (!garden.plotId || garden.plotId === 'V2-BARRATT-476' || garden.areaM2 < 24) continue;
     const pts = garden.pts;
     const inside = (x,z) => {
       let odd = false;

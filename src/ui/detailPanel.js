@@ -75,6 +75,7 @@ export function createDetailPanel(container, {
   onFocusPlot,
   onSelectPlot,
   onOpenNorbury,
+  onSolarPreview,
   onOverlayPlan,
   onFilterHouseType,
   sourcesIndex,
@@ -88,6 +89,7 @@ export function createDetailPanel(container, {
   for (const gd of siteDetails?.gardens || []) {
     if (gd.plotId) gardenByPlotId.set(gd.plotId, gd);
   }
+  let solarPreview = false;
   const panel = document.createElement('aside');
   panel.className = 'detail-panel';
   panel.hidden = true;
@@ -266,6 +268,12 @@ export function createDetailPanel(container, {
 
       ${specs.length ? `<div class="spec-row">${specs.map((x) => `<span class="spec-chip">${esc(x)}</span>`).join('')}</div>` : ''}
       ${plot.streetContext ? `<p class="detail-context">${esc(plot.streetContext)}</p>` : ''}
+      ${plot.id === 'V2-BARRATT-476' ? `
+        <div class="section-heading">Plot 476 · Specified finishes</div>
+        <p class="detail-context">Orion Buff brick, Iron Grey smooth Hardie Plank, grey uPVC frames, white front door and Slate Grey Grampian tiles. Colours and cladding placement are approximate.</p>
+        <p class="detail-context">Rear turf and outdoor tap included. Tap position unknown. Garden boundaries are indicative.</p>
+        <label><input type="checkbox" id="solar-preview"> Preview two rear solar panels</label>
+        <p class="detail-context">Illustration only. Panel count and roof position unverified.</p>` : ''}
       ${heroBlock}
 
       <div class="detail-actions">
@@ -330,6 +338,14 @@ export function createDetailPanel(container, {
         developer: plot.developer,
         parcel: plot.parcel,
       });
+    }
+    const solar = panel.querySelector('#solar-preview');
+    if (solar) {
+      solar.checked = solarPreview;
+      solar.onchange = () => {
+        solarPreview = solar.checked;
+        onSolarPreview?.(solarPreview);
+      };
     }
     const norbBtn = panel.querySelector('#btn-open-norbury');
     if (norbBtn) norbBtn.onclick = () => onOpenNorbury?.(plot);

@@ -6,9 +6,9 @@
 
 | Metric | Count |
 | --- | ---: |
-| Total road polylines | 1287 |
+| Total road polylines | 1285 |
 | Developer / masterplan vehicular roads | 43 (86 endpoints) |
-| Plan endpoints > 10 m from another active vehicular road | 6 |
+| Plan endpoints > 10 m from another active vehicular road | 7 |
 | Plan endpoints 2.5–10 m away (possible seam errors) | 8 |
 | Superseded OSM roads (`sup` flag; retained for Present Day) | 0 |
 | Active OSM roads with 30–60% overlap (manual review) | 1 |
@@ -18,25 +18,26 @@
 
 | Road ID | Name | Site Plan | Endpoint | Gap (m) | Nearest Active Road | XZ |
 | --- | --- | --- | --- | ---: | --- | --- |
-| `rg-ph2-west` | — | `v3-abbey-royal-gardens-svg` | start | 87.4 | rg-north-loop | `[-553.4, -422.5]` |
+| `rg-ph2-west` | — | `v3-abbey-royal-gardens-svg` | start | 135.1 | rg-north-loop | `[-512.0, -330.6]` |
+| `wg31b-alder-street` | Alder Street | `developer_site_plan` | start | 57.2 | wg31b-court-302-305 | `[-41.4, 240.5]` |
 | `tw2-sage-west` | Sage Road | `v3-taylor-wimpey-ph2` | start | 52.1 | Verde Avenue | `[-216.7, -479.4]` |
-| `wg31b-alder-street` | Alder Street | `developer_site_plan` | start | 41.5 | wg31b-court-302-305 | `[-61.1, 228.0]` |
-| `rg-north-loop` | Royal Gardens North Loop | `v3-abbey-royal-gardens-svg` | start | 20.4 | rg-ph2-west | `[-467.9, -440.5]` |
-| `v32-sorrel-lane` | Sorrel Lane | `v3-vistry-parcel32-archives-2025` | start | 20.0 | v32-oregano-way | `[-689.4, -149.4]` |
-| `v32-sorrel-lane` | Sorrel Lane | `v3-vistry-parcel32-archives-2025` | end | 12.4 | gv-north-loop | `[-686.5, 47.4]` |
+| `v32-sorrel-lane` | Sorrel Lane | `v3-vistry-parcel32-archives-2025` | start | 33.8 | v32-oregano-way | `[-674.4, -152.8]` |
+| `wg31b-court-302-305` | — | `developer_site_plan` | end | 25.6 | wg31b-alder-street | `[-98.3, 246.5]` |
+| `v32-brookside-road` | Brookside Road | `v3-vistry-parcel32-archives-2025` | start | 17.3 | osm:residential | `[-507.9, -107.0]` |
+| `v32-sorrel-lane` | Sorrel Lane | `v3-vistry-parcel32-archives-2025` | end | 15.5 | gv-north-loop | `[-706.7, 60.0]` |
 
 ## (b) Developer / Masterplan Endpoints 2.5–10 m
 
 | Road ID | Name | Site Plan | Endpoint | Gap (m) | Nearest Active Road | XZ |
 | --- | --- | --- | --- | ---: | --- | --- |
-| `wg31b-court-302-305` | — | `developer_site_plan` | end | 9.3 | wg31b-alder-street | `[-98.3, 246.5]` |
+| `rg-north-loop` | Royal Gardens North Loop | `v3-abbey-royal-gardens-svg` | end | 10.0 | Fisherswood Road | `[-341.8, -430.7]` |
+| `v32-lovage-drive` | Lovage Drive | `v3-vistry-parcel32-archives-2025` | end | 9.9 | gv-north-loop | `[-661.5, 31.3]` |
 | `tc-boulevard` | Town Centre Boulevard (Proposed) | `developer_site_plan` | start | 8.9 | osm:tertiary | `[-456.8, -114.1]` |
 | `mp25-station-approach` | Station Approach (Planned 2030) | `masterplan_2025` | end | 8.3 | osm:tertiary | `[-797.3, -294.8]` |
 | `mp25-station-approach` | Station Approach (Planned 2030) | `masterplan_2025` | start | 8.3 | osm:tertiary | `[-797.3, -294.8]` |
+| `gv-east-spine` | Greenway View Spine Road | `v3-tilia-hopkins-greenway-view-2025` | start | 7.4 | v32-brookside-road | `[-537.8, -12.3]` |
 | `wg31b-parking-460-464` | — | `developer_site_plan` | end | 3.7 | Rowan Road | `[-273.0, 294.9]` |
 | `wg31b-court-404-409` | — | `developer_site_plan` | start | 3.3 | Rowan Road | `[-238.2, 256.2]` |
-| `wg31b-larch-drive` | Larch Drive | `developer_site_plan` | start | 3.0 | Rowan Road | `[-209.9, 253.8]` |
-| `wg31b-court-302-305` | — | `developer_site_plan` | start | 2.6 | Rowan Road | `[-205.5, 250.5]` |
 
 ## (c) Superseded OSM Roads (hidden in Future Build-out, kept in Present Day)
 

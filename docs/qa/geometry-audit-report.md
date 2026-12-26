@@ -5,15 +5,15 @@
 | Metric | Value |
 | --- | ---: |
 | Total building/plot records | 1524 (341 Barratt + 1183 dev plans) |
-| Total road polylines | 1287 |
-| Carriageway collisions (>0.10 m, vertices + edges) | 60 (dev/plan: 42, osm: 18) |
-| Kerb-only overlaps (outside asphalt) | 46 |
+| Total road polylines | 1285 |
+| Carriageway collisions (>0.10 m, vertices + edges) | 24 (dev/plan: 6, osm: 18) |
+| Kerb-only overlaps (outside asphalt) | 41 |
 | Genuine building-vs-building overlaps | 31 |
 | Shared-wall terrace contacts (<0.5 m² & <5%) | 35 |
 | Zero-nudge max raw→output displacement | 0.0000 m (0/1177 >2 cm) |
 | Cross-plan duplicates dropped (>35% area) | 0 |
 | OSM roads corridor-clipped | 133 |
-| Road graph components / disconnected plan roads | 16 / 0 |
+| Road graph components / disconnected plan roads | 15 / 0 |
 | Plot 476 reaches wider Wixams network | True |
 | Dev greens crossed by vehicular roads | 0 |
 | Dev greens containing buildings | 0 |
@@ -23,13 +23,12 @@
 
 | Parcel / Plan | Count |
 | --- | ---: |
-| `brook-meadows` | 15 |
-| `dwh-31-ph1` | 7 |
+| `brook-meadows` | 5 |
 | `dwh-31-ph2` | 1 |
 | `greenway-view` | 2 |
-| `parcel-32` | 11 |
+| `parcel-32` | 2 |
 | `r8-r9` | 8 |
-| `royal-gardens` | 16 |
+| `royal-gardens` | 6 |
 
 ## Alignment QA Grades (target: check RMSE ≤ 2.0 m, max ≤ 4.0 m, ≥ 3 checks)
 

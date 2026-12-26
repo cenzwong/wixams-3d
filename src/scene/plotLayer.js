@@ -193,13 +193,35 @@ function buildNorburyHero(plot, { hasTrueGarden = false } = {}) {
   const eaveH = 6.55;
   const ridgeH = 2.85;
 
-  const wallMat = new THREE.MeshStandardMaterial({ color: 0xdecbb0, roughness: 0.78 });
+  const wallMat = new THREE.MeshStandardMaterial({ color: 0xdec28e, roughness: 0.84 });
+  if (!neighbour) {
+    // Two staggered courses. Scale each face in metres and mipmap for town view.
+    const pixels = new Uint8Array(48 * 32 * 4);
+    for (let y = 0; y < 32; y++) {
+      for (let x = 0; x < 48; x++) {
+        const joint = y % 16 < 2 || (x + (y < 16 ? 24 : 0)) % 48 < 2;
+        pixels.set(joint ? [184, 188, 203, 255] : [255, 255, 255, 255], (y*48+x)*4);
+      }
+    }
+    const map = new THREE.DataTexture(pixels, 48, 32);
+    map.wrapS = map.wrapT = THREE.RepeatWrapping;
+    map.generateMipmaps = true;
+    map.minFilter = THREE.LinearMipmapLinearFilter;
+    map.magFilter = THREE.LinearFilter;
+    map.needsUpdate = true;
+    wallMat.map = map;
+  }
   const roofMat = new THREE.MeshStandardMaterial({ color: 0x3a3f46, roughness: 0.72 });
-  const trimMat = new THREE.MeshStandardMaterial({ color: 0xf4f1ea, roughness: 0.6 });
+  const trimMat = new THREE.MeshStandardMaterial({ color: neighbour ? 0xf4f1ea : 0x90989d, roughness: 0.6 });
   const glassMat = new THREE.MeshStandardMaterial({ color: 0x628094, roughness: 0.2, metalness: 0.25 });
-  const doorMat = new THREE.MeshStandardMaterial({ color: 0x23493f, roughness: 0.55 });
+  const doorMat = new THREE.MeshStandardMaterial({ color: neighbour ? 0x23493f : 0xfaf9f5, roughness: 0.55 });
 
   const body = new THREE.Mesh(new THREE.BoxGeometry(W, eaveH, D), wallMat);
+  const { uv, normal } = body.geometry.attributes;
+  for (let i = 0; i < uv.count; i++) {
+    const width = normal.getX(i) ? D : W;
+    uv.setXY(i, uv.getX(i)*width/0.225, uv.getY(i)*eaveH/0.15);
+  }
   body.position.y = eaveH * 0.5;
   body.castShadow = true;
   body.receiveShadow = true;
@@ -224,9 +246,11 @@ function buildNorburyHero(plot, { hasTrueGarden = false } = {}) {
     const panel = new THREE.Mesh(new THREE.BoxGeometry(1.08, 0.065, 1.78), pv);
     panel.rotation.x = -Math.atan2(ridgeH, D/2+0.2);
     panel.position.set(x, eaveH+ridgeH*0.5+0.06, -(D/2+0.2)*0.5);
+    panel.name = 'indicative-pv';
+    panel.visible = false;
     g.add(panel);
   }
-  const dormer = new THREE.Mesh(new THREE.BoxGeometry(1.35, 1.45, 1.6), wallMat);
+  const dormer = new THREE.Mesh(new THREE.BoxGeometry(1.35, 1.45, 1.6), neighbour ? wallMat : new THREE.MeshStandardMaterial({color: 0x474b4f}));
   dormer.position.set(-0.90, eaveH + 1.05, D * 0.22);
   dormer.castShadow = true;
   g.add(dormer);
@@ -336,7 +360,7 @@ function buildNorburyHero(plot, { hasTrueGarden = false } = {}) {
   beacon.name = "Plot476Beacon";
   g.add(beacon);
 
-  return { group: g, body, roof, beacon, baseWall: 0xdecbb0, baseRoof: 0x3a3f46, wallMat, roofMat, padMeshes };
+  return { group: g, body, roof, beacon, baseWall: 0xdec28e, baseRoof: 0x3a3f46, wallMat, roofMat, padMeshes };
 }
 
 /**
@@ -539,7 +563,7 @@ export function buildPlotLayer(allPlots = [], { siteDetails = null } = {}) {
     let rHex = e.baseRoof;
     let op = e.baseOpacity;
 
-    if (currentMode !== 'natural') {
+    if (currentMode !== 'natural' && !(currentMode === 'developer' && e.isHero)) {
       const style = getPlotStyleForMode(e.plot, currentMode);
       const col = new THREE.Color(style ? style.hex : 0x8d9196);
       wHex = col.clone().lerp(new THREE.Color(0xffffff), 0.14).getHex();
@@ -607,6 +631,11 @@ export function buildPlotLayer(allPlots = [], { siteDetails = null } = {}) {
     group,
     pickables,
     entries,
+    setSolarPreview(visible) {
+      entries.get('V2-BARRATT-476')?.bodyMesh.parent.children.forEach(mesh => {
+        if (mesh.name === 'indicative-pv') mesh.visible = visible;
+      });
+    },
     setVisualMode(mode) {
       currentMode = mode;
       refreshAll();

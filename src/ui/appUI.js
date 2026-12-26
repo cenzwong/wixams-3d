@@ -428,6 +428,7 @@ export function mountAppUI({
     },
     onFocusPlot: (plot) => cameraRig.focusPlot(plot, { close: true }),
     onSelectPlot: (plot) => selectPlot(plot, { fly: true, close: true }),
+    onSolarPreview: visible => plotLayer.setSolarPreview(visible),
     onOpenNorbury: (plot) => openNorburyViewer(plot),
     onFilterHouseType: (ht) => {
       state.filters.houseType = ht;

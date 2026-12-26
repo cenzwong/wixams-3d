@@ -1,10 +1,10 @@
 {
   "disclaimer": "Review candidates only. Nothing is auto-snapped because cul-de-sacs, private drives, parking courts, and future phased connections are legitimate dead ends. Verify against approved site plans and independent georeferencing before changing geometry.",
   "summary": {
-    "totalRoads": 1287,
+    "totalRoads": 1285,
     "planVehicularRoads": 43,
     "planVehicularEndpoints": 86,
-    "endpointsGt10m": 6,
+    "endpointsGt10m": 7,
     "endpoints2_5To10m": 8,
     "supersededOsmRoads": 0,
     "partialOverlapOsmRoads30To60Pct": 1,
@@ -18,11 +18,24 @@
       "cls": "residential",
       "endpoint": "start",
       "xz": [
-        -553.4,
-        -422.5
+        -512.0,
+        -330.6
       ],
-      "gapM": 87.4,
+      "gapM": 135.1,
       "nearestRoad": "rg-north-loop"
+    },
+    {
+      "id": "wg31b-alder-street",
+      "name": "Alder Street",
+      "sitePlanId": "developer_site_plan",
+      "cls": "residential",
+      "endpoint": "start",
+      "xz": [
+        -41.4,
+        240.5
+      ],
+      "gapM": 57.2,
+      "nearestRoad": "wg31b-court-302-305"
     },
     {
       "id": "tw2-sage-west",
@@ -38,59 +51,18 @@
       "nearestRoad": "Verde Avenue"
     },
     {
-      "id": "wg31b-alder-street",
-      "name": "Alder Street",
-      "sitePlanId": "developer_site_plan",
-      "cls": "residential",
-      "endpoint": "start",
-      "xz": [
-        -61.1,
-        228.0
-      ],
-      "gapM": 41.5,
-      "nearestRoad": "wg31b-court-302-305"
-    },
-    {
-      "id": "rg-north-loop",
-      "name": "Royal Gardens North Loop",
-      "sitePlanId": "v3-abbey-royal-gardens-svg",
-      "cls": "residential",
-      "endpoint": "start",
-      "xz": [
-        -467.9,
-        -440.5
-      ],
-      "gapM": 20.4,
-      "nearestRoad": "rg-ph2-west"
-    },
-    {
       "id": "v32-sorrel-lane",
       "name": "Sorrel Lane",
       "sitePlanId": "v3-vistry-parcel32-archives-2025",
       "cls": "residential",
       "endpoint": "start",
       "xz": [
-        -689.4,
-        -149.4
+        -674.4,
+        -152.8
       ],
-      "gapM": 20.0,
+      "gapM": 33.8,
       "nearestRoad": "v32-oregano-way"
     },
-    {
-      "id": "v32-sorrel-lane",
-      "name": "Sorrel Lane",
-      "sitePlanId": "v3-vistry-parcel32-archives-2025",
-      "cls": "residential",
-      "endpoint": "end",
-      "xz": [
-        -686.5,
-        47.4
-      ],
-      "gapM": 12.4,
-      "nearestRoad": "gv-north-loop"
-    }
-  ],
-  "endpoints2_5To10m": [
     {
       "id": "wg31b-court-302-305",
       "name": null,
@@ -101,8 +73,62 @@
         -98.3,
         246.5
       ],
-      "gapM": 9.3,
+      "gapM": 25.6,
       "nearestRoad": "wg31b-alder-street"
+    },
+    {
+      "id": "v32-brookside-road",
+      "name": "Brookside Road",
+      "sitePlanId": "v3-vistry-parcel32-archives-2025",
+      "cls": "tertiary",
+      "endpoint": "start",
+      "xz": [
+        -507.9,
+        -107.0
+      ],
+      "gapM": 17.3,
+      "nearestRoad": "osm:residential"
+    },
+    {
+      "id": "v32-sorrel-lane",
+      "name": "Sorrel Lane",
+      "sitePlanId": "v3-vistry-parcel32-archives-2025",
+      "cls": "residential",
+      "endpoint": "end",
+      "xz": [
+        -706.7,
+        60.0
+      ],
+      "gapM": 15.5,
+      "nearestRoad": "gv-north-loop"
+    }
+  ],
+  "endpoints2_5To10m": [
+    {
+      "id": "rg-north-loop",
+      "name": "Royal Gardens North Loop",
+      "sitePlanId": "v3-abbey-royal-gardens-svg",
+      "cls": "residential",
+      "endpoint": "end",
+      "xz": [
+        -341.8,
+        -430.7
+      ],
+      "gapM": 10.0,
+      "nearestRoad": "Fisherswood Road"
+    },
+    {
+      "id": "v32-lovage-drive",
+      "name": "Lovage Drive",
+      "sitePlanId": "v3-vistry-parcel32-archives-2025",
+      "cls": "residential",
+      "endpoint": "end",
+      "xz": [
+        -661.5,
+        31.3
+      ],
+      "gapM": 9.9,
+      "nearestRoad": "gv-north-loop"
     },
     {
       "id": "tc-boulevard",
@@ -144,6 +170,19 @@
       "nearestRoad": "osm:tertiary"
     },
     {
+      "id": "gv-east-spine",
+      "name": "Greenway View Spine Road",
+      "sitePlanId": "v3-tilia-hopkins-greenway-view-2025",
+      "cls": "tertiary",
+      "endpoint": "start",
+      "xz": [
+        -537.8,
+        -12.3
+      ],
+      "gapM": 7.4,
+      "nearestRoad": "v32-brookside-road"
+    },
+    {
       "id": "wg31b-parking-460-464",
       "name": null,
       "sitePlanId": "developer_site_plan",
@@ -167,32 +206,6 @@
         256.2
       ],
       "gapM": 3.3,
-      "nearestRoad": "Rowan Road"
-    },
-    {
-      "id": "wg31b-larch-drive",
-      "name": "Larch Drive",
-      "sitePlanId": "developer_site_plan",
-      "cls": "residential",
-      "endpoint": "start",
-      "xz": [
-        -209.9,
-        253.8
-      ],
-      "gapM": 3.0,
-      "nearestRoad": "Rowan Road"
-    },
-    {
-      "id": "wg31b-court-302-305",
-      "name": null,
-      "sitePlanId": "developer_site_plan",
-      "cls": "service",
-      "endpoint": "start",
-      "xz": [
-        -205.5,
-        250.5
-      ],
-      "gapM": 2.6,
       "nearestRoad": "Rowan Road"
     }
   ],

@@ -10587,8 +10587,8 @@
     }
   },
   "droppedOsmBuildings": 381,
-  "removedOsmRoads": 83,
-  "clippedOsmRoads": 50,
+  "removedOsmRoads": 85,
+  "clippedOsmRoads": 48,
   "droppedCrossPlanDuplicates": [],
   "roadClipAudit": [
     {
@@ -10701,10 +10701,10 @@
       "cls": "residential",
       "svc": null,
       "originalLengthM": 112.3,
-      "keptLengthM": 51.1,
-      "removedLengthM": 61.2,
-      "keptParts": 1,
-      "fullyRemoved": false,
+      "keptLengthM": 0.0,
+      "removedLengthM": 112.3,
+      "keptParts": 0,
+      "fullyRemoved": true,
       "reasons": [
         "corridor:bm-middleham-road"
       ]
@@ -10898,8 +10898,8 @@
       "cls": "residential",
       "svc": null,
       "originalLengthM": 19.1,
-      "keptLengthM": 11.4,
-      "removedLengthM": 7.7,
+      "keptLengthM": 9.6,
+      "removedLengthM": 9.5,
       "keptParts": 1,
       "fullyRemoved": false,
       "reasons": [
@@ -11362,11 +11362,12 @@
       "cls": "residential",
       "svc": null,
       "originalLengthM": 18.6,
-      "keptLengthM": 4.9,
-      "removedLengthM": 13.8,
-      "keptParts": 1,
-      "fullyRemoved": false,
+      "keptLengthM": 0.0,
+      "removedLengthM": 18.6,
+      "keptParts": 0,
+      "fullyRemoved": true,
       "reasons": [
+        "corridor:bm-middleham-road",
         "coverage:parcel-brook-meadows"
       ]
     },

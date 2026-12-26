@@ -385,6 +385,8 @@ def main() -> None:
     from trace_v3 import retrace
     retrace(new_roads, all_tfs)
     all_merged_roads = kept_roads + new_roads
+    from trace_neighbourhoods import retrace_neighbourhoods
+    retrace_neighbourhoods(all_merged_roads, all_tfs)
 
     # Council drawing V41009-102-O, traced at 850 x 601. Shared
     # junctions use the same pixels.
