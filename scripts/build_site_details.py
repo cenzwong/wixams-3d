@@ -19,6 +19,50 @@ SRC = REPO / "data-src" / "digitised" / "site_details_digitised.json"
 DST = REPO / "public" / "data" / "site-details.json"
 
 
+def trace_norbury_gardens(data):
+    """Replace raster artefacts with attached garden edges on the 1B sales plan.
+
+    Garden depth is an approximate reading of the sheet, not a surveyed boundary.
+    """
+    import math
+    from georef_utils import inv_tf, apply_tf
+    tf = json.loads((REPO / "scripts/developer_plans_locked.json").read_text())["transforms"]["barratt_31_1b"]
+    plots = json.loads((DST.parent / "willow-grove-plots.json").read_text())["plots"]
+    pair = {p["plotNumber"]: p for p in plots if p["id"] in ("V2-BARRATT-475", "V2-BARRATT-476")}
+    ids = {p["id"] for p in pair.values()}
+    data["gardens"] = [g for g in data["gardens"] if g.get("plotId") not in ids]
+    def local_feature(points):
+        x, y = poly_centroid(points)
+        u, v = inv_tf(tf, x, y)
+        return 1410 < u < 1542 and 1005 < v < 1104
+    data["fences"] = [f for f in data["fences"] if not local_feature([f["p0"], f["p1"]])]
+    # Two bays beside the 476 roof, traced from the sales sheet.
+    data["driveways"] = [d for d in data["driveways"] if not local_feature(d["pts"])]
+    parking = [(1473,1085),(1521,1101),(1518,1112),(1469,1096)]
+    data["driveways"].append(dict(kind="block_paving", plotId="V2-BARRATT-476",
+        sitePlanId=pair["476"]["sitePlanId"],
+        pts=[[round(n,2) for n in apply_tf(tf,u,v)] for u,v in parking]))
+    edges = set()
+    for number in ("475", "476"):
+        p = pair[number]
+        a, b = p["footprint"][:2]
+        angle = math.radians(p["orientationDeg"])
+        dx, dz = -math.sin(angle)*8.2, math.cos(angle)*8.2
+        c = [round(b[0]+dx, 2), round(b[1]+dz, 2)]
+        d = [round(a[0]+dx, 2), round(a[1]+dz, 2)]
+        pts = [a, b, c, d]
+        area = abs(sum(x*v-u*z for (x,z),(u,v) in zip(pts, pts[1:]+pts[:1])))/2
+        data["gardens"].append(dict(id="GDN-1B-"+number, plotId=p["id"], pts=pts,
+            areaM2=round(area, 1), sitePlanId=p["sitePlanId"], tone=1,
+            aspectDeg=287, aspectDir="WNW", geometryNote="Indicative depth from 1B sales plan"))
+        for x,y in [(b,c),(c,d),(d,a)]:
+            key = tuple(sorted((tuple(x),tuple(y))))
+            if key in edges:
+                continue
+            edges.add(key)
+            data["fences"].append(dict(kind="timber_fence", p0=x, p1=y))
+
+
 def reconcile_traces(data, roads):
     """Reapply landscape clearance after road revisions, retaining rejected
     features in the digitised source and logging their original indices."""
@@ -100,6 +144,7 @@ def main() -> None:
     if not SRC.exists():
         raise FileNotFoundError(f"Missing canonical site details source: {SRC}")
     data = json.loads(SRC.read_text(encoding="utf-8"))
+    trace_norbury_gardens(data)
     reconcile_traces(data, json.loads((DST.parent / "town-context.json").read_text())["roads"])
     DST.write_text(json.dumps(data, separators=(",", ":")), encoding="utf-8")
     counts = data.get("metadata", {}).get("counts", {})

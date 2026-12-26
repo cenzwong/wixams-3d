@@ -317,34 +317,8 @@ function buildNorburyHero(plot, { hasTrueGarden = false } = {}) {
     padMeshes.push(garden);
   }
 
-  const driveMat = new THREE.MeshStandardMaterial({ color: 0x999d9f, roughness: 0.94, depthTest: false, depthWrite: false });
-  const drive = new THREE.Mesh(new THREE.PlaneGeometry(2.7, 11.0), driveMat);
-  drive.rotation.x = -Math.PI / 2;
-  drive.position.set(-(W / 2 + 1.45), 0.0, 0.8);
-  drive.renderOrder = RENDER_ORDER.heroPads;
-  drive.receiveShadow = true;
-  g.add(drive);
-  padMeshes.push(drive);
-
-  const stripeMat = new THREE.MeshBasicMaterial({ color: 0xe4dccb, depthTest: false, depthWrite: false });
-  for (const bz of [-4.4, 0.85, 6.1]) {
-    const line = new THREE.Mesh(new THREE.PlaneGeometry(2.55, 0.08), stripeMat);
-    line.rotation.x = -Math.PI / 2;
-    line.position.set(-(W / 2 + 1.45), 0.0, bz);
-    line.renderOrder = RENDER_ORDER.heroPads + 0.1;
-    g.add(line);
-    padMeshes.push(line);
-  }
-
-  const walkMat = new THREE.MeshStandardMaterial({ color: 0xd5cec0, roughness: 0.95, depthTest: false, depthWrite: false });
-  const walk = new THREE.Mesh(new THREE.PlaneGeometry(1.15, 3.8), walkMat);
-  walk.rotation.x = -Math.PI / 2;
-  walk.position.set(0.60, 0.0, D / 2 + 1.9);
-  walk.renderOrder = RENDER_ORDER.heroPads;
-  walk.receiveShadow = true;
-  g.add(walk);
-  padMeshes.push(walk);
-
+  // Parking and garden surfaces are drawn from the traced site details.
+  // Avoid adding a second, generic driveway over the plan.
   const beaconGeo = new THREE.RingGeometry(6.8, 7.6, 40);
   beaconGeo.rotateX(-Math.PI / 2);
   const beaconMat = new THREE.MeshBasicMaterial({

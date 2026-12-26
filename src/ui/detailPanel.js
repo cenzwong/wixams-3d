@@ -269,7 +269,7 @@ export function createDetailPanel(container, {
       ${specs.length ? `<div class="spec-row">${specs.map((x) => `<span class="spec-chip">${esc(x)}</span>`).join('')}</div>` : ''}
       ${plot.streetContext ? `<p class="detail-context">${esc(plot.streetContext)}</p>` : ''}
       ${plot.id === 'V2-BARRATT-476' ? `
-        <div class="section-heading">Plot 476 · Specified finishes</div>
+        <div class="section-heading">Plot 476 · Site plan and finishes</div>
         <p class="detail-context">Orion Buff brick, Iron Grey smooth Hardie Plank, grey uPVC frames, white front door and Slate Grey Grampian tiles. Colours and cladding placement are approximate.</p>
         <p class="detail-context">Rear turf and outdoor tap included. Tap position unknown. Garden boundaries are indicative.</p>
         <label><input type="checkbox" id="solar-preview"> Preview two rear solar panels</label>

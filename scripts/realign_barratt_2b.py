@@ -494,6 +494,15 @@ def main() -> None:
     # scale the neighbouring half to the visible party wall (illustrative).
     pair = {str(p["plotNumber"]): p for p in wg["plots"]}
     home, neighbour = pair["476"], pair["475"]
+    # Trace the centre of the orange roof on the 1B sales sheet. The ISP
+    # marker is a label anchor and is offset from this roof centre.
+    tf_1b_2048 = json.loads((Path(__file__).resolve().parent / "developer_plans_locked.json").read_text())["transforms"]["barratt_31_1b"]
+    hx, hz = gu.apply_tf(tf_1b_2048, 1498.5, 1076.0)
+    home.update(x=round(hx, 2), z=round(hz, 2),
+                footprint=_oriented_rect(hx, hz, 4.06, 9.0, 107.0),
+                lat=round(ORIGIN_LAT-hz/M_PER_LAT, 6),
+                lon=round(ORIGIN_LON+hx/M_PER_LON, 6),
+                geometryNote="Roof centre traced on 1B sales plan; indicative.")
     angle = math.radians(home["orientationDeg"])
     width = 4.06
     x = home["x"] - width * math.cos(angle)
