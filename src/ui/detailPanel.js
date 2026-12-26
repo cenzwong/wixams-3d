@@ -241,6 +241,7 @@ export function createDetailPanel(container, {
         <div>
           <div class="eyebrow">${eyebrowLine}</div>
           <h2>${titleLine}</h2>
+          ${plot.roadConflict ? `<p><strong>Map conflict</strong> · ${esc(plot.roadConflict)}</p>` : ''}
           <div class="mono-id">${esc(plot.id)}${plot.altId ? ` · ${esc(plot.altId)}` : ''}</div>
         </div>
         <button type="button" class="icon-btn" id="btn-close-detail" aria-label="Close panel">✕</button>

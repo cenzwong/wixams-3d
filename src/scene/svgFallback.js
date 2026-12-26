@@ -136,14 +136,14 @@ export function mountSvgFallback(stage, uiRoot, data, { reason = 'WebGL unavaila
     const color = isHero ? '#1d6f56' : (DEVELOPER_STYLES[p.developer]?.color || '#7892a8');
     const poly = el('polygon', {
       points: ptsAttr(p.footprint),
-      fill: color,
-      'fill-opacity': p.isProposed ? '0.68' : '0.92',
+      fill: p.roadConflict ? '#f59e0b' : color,
+      'fill-opacity': p.roadConflict ? '0.36' : p.isProposed ? '0.68' : '0.92',
       stroke: isHero ? '#0f3f31' : '#26302d',
       'stroke-width': isHero ? '1.8' : '0.6',
       class: 'svg-clickable',
     });
     poly.addEventListener('click', () => {
-      showCard(`Plot ${p.plotNumber} · ${p.houseType}`, p.developer, formatPlotPrice(p), p.planningNote || p.constructionNote || '');
+      showCard(`Plot ${p.plotNumber} · ${p.houseType}`, p.developer, formatPlotPrice(p), p.roadConflict || p.planningNote || p.constructionNote || '');
     });
     if (p.isProposed) proposedNodes.push(poly);
     gPlots.appendChild(poly);

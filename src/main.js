@@ -1,3 +1,5 @@
+import { carriagewayHits } from '../docs/qa/geometry-audit-report.json';
+import { markRoadConflicts } from './data/roadConflicts.js';
 import { loadWixamsData } from './data/loader.js';
 import { createEngine } from './scene/engine.js';
 import { buildTownLayer } from './scene/townLayer.js';
@@ -25,10 +27,10 @@ async function boot() {
 
     loaderText.textContent = 'Building 3D town geometry…';
 
-    const allPlots = [
+    const allPlots = markRoadConflicts([
       ...(data.plots?.plots || []),
       ...(data.developerPlans?.plots || []),
-    ];
+    ], carriagewayHits);
     const developerParcels = data.developerPlans?.parcels || [];
     const uiRoot = document.getElementById('ui-root');
     const forceSvgFallback = window.location.hash.includes('fallback=svg');

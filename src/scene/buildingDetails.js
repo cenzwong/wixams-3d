@@ -159,7 +159,7 @@ export function buildBuildingDetailsLayer(allPlots = [], { context = null, siteD
 
   // 4) Build architectural facade geometry for every eligible plot
   for (const plot of allPlots) {
-    if (plot.isHero || plot.id === 'V2-BARRATT-476' || plot.isProposed) continue;
+    if (plot.roadConflict || plot.isHero || plot.id === 'V2-BARRATT-476' || plot.isProposed) continue;
     const fp = plot.footprint;
     if (!fp || fp.length < 3 || fp.length > 8) continue;
 

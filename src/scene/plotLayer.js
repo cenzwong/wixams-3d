@@ -402,13 +402,13 @@ export function buildPlotLayer(allPlots = [], { siteDetails = null } = {}) {
       const eaveH = isProposed ? totalH : isApt ? totalH - roofCapH : Math.max(isGarage ? 2.25 : 3.7, totalH - roofCapH);
       const hHash = hashPlotId(plot.houseType || plot.id);
       const useGable = isGarage || (hHash & 1) === 0;
-      const roofGeo = isProposed
+      const roofGeo = plot.roadConflict || isProposed
         ? null
         : isApt
           ? makeApartmentParapet(pts, eaveH, roofCapH)
           : makeFootprintRoof(pts, eaveH, roofCapH, { isGarage, gableEnds: useGable });
       const wallH = roofGeo ? eaveH - 0.03 : totalH;
-      const wallGeo = makeFootprintExtrusion(pts, wallH, 0.0);
+      const wallGeo = makeFootprintExtrusion(pts, plot.roadConflict ? 0.04 : wallH, plot.roadConflict ? 0.28 : 0);
 
       const pHash = hashPlotId(plot.id);
       if (isProposed) {
@@ -432,8 +432,8 @@ export function buildPlotLayer(allPlots = [], { siteDetails = null } = {}) {
         baseRoof = isApt ? 0x6d747b : NATURAL_ROOF_PALETTE[(pHash >>> 3) % NATURAL_ROOF_PALETTE.length];
       }
 
-      bodyMesh = new THREE.Mesh(wallGeo, getMat(baseWall, isPlanned ? 0.78 : 0.84, baseOpacity));
-      bodyMesh.castShadow = !isProposed;
+      bodyMesh = new THREE.Mesh(wallGeo, plot.roadConflict ? getMat(0xf59e0b, 0.9, 0.36) : getMat(baseWall, isPlanned ? 0.78 : 0.84, baseOpacity));
+      bodyMesh.castShadow = !plot.roadConflict && !isProposed;
       bodyMesh.receiveShadow = true;
       bodyMesh.renderOrder = RENDER_ORDER.buildings;
       bodyMesh.userData = { plotId: plot.id, plot };
@@ -481,6 +481,13 @@ export function buildPlotLayer(allPlots = [], { siteDetails = null } = {}) {
     e.bodyMesh.visible = vis;
     if (e.roofMesh) e.roofMesh.visible = vis;
     if (!vis) return;
+
+    if (e.plot.roadConflict) {
+      const opacity = isSel || isHov ? 0.65 : !e.matched || buildingsFaded ? 0.12 : 0.36;
+      e.bodyMesh.material = getMat(0xf59e0b, 0.9, opacity);
+      e.bodyMesh.renderOrder = RENDER_ORDER.fadedBuildingsBase + e.orderIdx;
+      return;
+    }
 
     if (!e.matched && !isSel) {
       const filteredOrder = RENDER_ORDER.fadedBuildingsBase + e.orderIdx;
