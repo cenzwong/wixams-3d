@@ -988,8 +988,8 @@ def build_inventory() -> dict:
             },
             "alignment": overlay_align(
                 "taylor_wimpey_ph1", 1228, 2048,
-                "2D similarity fit to 5 OSM road junctions + 2 held-out check points",
-                "37 coloured building footprints extracted via raster segmentation (27 overlapping OSM buildings suppressed in Future Build-out).",
+                "Similarity fit to 8 mapped road controls, no independent checks",
+                "37 coloured building footprints extracted via raster segmentation.",
             ),
             "notes": "Covers Orchid Way, Violet Road and Copper Close area.",
         },
@@ -1022,10 +1022,10 @@ def build_inventory() -> dict:
             },
             "alignment": overlay_align(
                 "taylor_wimpey_ph2", 2048, 2048,
-                "2D similarity fit to 5 OSM road junctions + 2 held-out check points",
+                "Similarity fit to 6 mapped road controls, no independent checks",
                 "77 building footprints & 3 estate roads extracted from raster site plan. Heights/roofs are illustrative.",
             ),
-            "notes": "Sub-metre alignment across Sage Rd, Mahogany Rd, Verde Ave & Crimson Close (fit RMSE 0.32 m, check RMSE 0.60 m).",
+            "notes": "Indicative registration using Sage Road, Mahogany Road and Violet Road junctions.",
         },
         {
             "id": "v3-taylor-wimpey-parcel35-2022-planning",

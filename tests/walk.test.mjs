@@ -1,0 +1,34 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { obstacles } from '../src/scene/walk.js';
+
+test('walking respects walls, fences, lakes and open roads across grid boundaries',()=>{
+  const house = [[-21,-1],[-18,-1],[-18,2],[-21,2]];
+  const blocked = obstacles([{footprint:house}],{
+    buildings:[],waterPolys:[{pts:[[30,10],[40,10],[40,20],[30,20]]}]
+  },{ponds:[], fences:[{p0:[0,-25],p1:[0,25]}]});
+  for(const x of [-21,-20,-19,-17.8]) assert.ok(blocked(x,0));
+  assert.ok(blocked(-0.2,0));
+  assert.ok(blocked(32,15));
+  assert.ok(!blocked(3,15));
+  assert.ok(!blocked(-15,0));
+});
+
+import * as THREE from 'three';
+import { streetDetailIndex } from '../src/scene/walk.js';
+
+test('walking limits distant details and restores the complete map on exit',()=>{
+  const g = new THREE.BufferGeometry();
+  const vertices = new Float32Array(9000);
+  for(let i=4500;i<9000;i+=3) vertices[i]=500;
+  g.setAttribute('position', new THREE.BufferAttribute(vertices,3));
+  const detail=streetDetailIndex([new THREE.Mesh(g)]);
+  detail.update(0,0);
+  assert.equal(g.drawRange.count,1500);
+  assert.equal(g.index.array[0],0);
+  detail.update(500,0);
+  assert.equal(g.index.array[0],1500);
+  detail.restore();
+  assert.equal(g.index,null);
+  assert.equal(g.drawRange.count,Infinity);
+});

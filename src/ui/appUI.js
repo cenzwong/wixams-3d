@@ -41,6 +41,7 @@ function formatHour(h) {
  * URL hash state, and in-app Norbury 3D House Viewer overlay.
  */
 export function mountAppUI({
+  walk,
   engine,
   cameraRig,
   townLayer,
@@ -112,6 +113,7 @@ export function mountAppUI({
     <nav class="topbar__views" id="conceptual-views" aria-label="Conceptual views">
       <button type="button" class="view-pill is-active" data-cv="future">Future Build-out</button>
       <button type="button" class="view-pill" data-cv="source-plans">Source Site Plans</button>
+      <button type="button" class="view-pill" id="walk-start">Walk</button>
     </nav>
     <div class="topbar__meta">
       <div class="dim-toggle" id="dim-toggle" role="group" aria-label="2D or 3D camera">
@@ -736,7 +738,7 @@ export function mountAppUI({
   function setConceptualView(cv) {
     const prevCv = state.conceptualView;
     state.conceptualView = cv === 'source-plans' ? 'source-plans' : 'future';
-    header.querySelectorAll('#conceptual-views button').forEach((b) => {
+    header.querySelectorAll('#conceptual-views [data-cv]').forEach((b) => {
       b.classList.toggle('is-active', b.dataset.cv === state.conceptualView);
     });
 
@@ -1002,8 +1004,18 @@ export function mountAppUI({
     if (view) goToView(view);
   }
 
+  header.querySelector('#walk-start').onclick = () => {
+    if (state.conceptualView !== 'future') setConceptualView('future');
+    const selected = plots.find(p => p.id === state.selectedPlotId);
+    plotLayer.setVisualMode('natural');
+    townLayer.setVisualMode('natural');
+    walk.enter(selected, () => {
+      plotLayer.setVisualMode(state.mode);
+      townLayer.setVisualMode(state.mode);
+    });
+  };
   // --- Event Listeners ---
-  header.querySelectorAll('#conceptual-views button').forEach((b) => {
+  header.querySelectorAll('#conceptual-views [data-cv]').forEach((b) => {
     b.addEventListener('click', () => setConceptualView(b.dataset.cv));
   });
   header.querySelectorAll('#dim-toggle button').forEach((b) => {

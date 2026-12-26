@@ -159,7 +159,7 @@ export function buildBuildingDetailsLayer(allPlots = [], { context = null, siteD
 
   // 4) Build architectural facade geometry for every eligible plot
   for (const plot of allPlots) {
-    if (plot.roadConflict || plot.isHero || plot.id === 'V2-BARRATT-476' || plot.isProposed) continue;
+    if (plot.roadConflict || plot.id === 'V2-BARRATT-475' || plot.isHero || plot.id === 'V2-BARRATT-476' || plot.isProposed) continue;
     const fp = plot.footprint;
     if (!fp || fp.length < 3 || fp.length > 8) continue;
 
@@ -286,7 +286,17 @@ export function buildBuildingDetailsLayer(allPlots = [], { context = null, siteD
           if (r === 0 && b === doorBay && isFront && !isApt) {
             addWallQuad(frameGeos, ox, 1.08, oz, 1.12, 2.18, e.nx, e.nz);
             addWallQuad(doorDarkGeos, ox + e.nx * 0.02, 1.05, oz + e.nz * 0.02, 0.96, 2.08, e.nx, e.nz);
+            // Glazed transom, letter plate and recessed doorstep.
+            addWallQuad(glassGeos, ox+e.nx*0.04, 1.74, oz+e.nz*0.04, 0.66, 0.38, e.nx, e.nz);
+            addWallQuad(frameGeos, ox+e.nx*0.04, 0.86, oz+e.nz*0.04, 0.31, 0.07, e.nx, e.nz);
+            addWallBox(frameGeos, bx+e.nx*0.25, 0.06, bz+e.nz*0.25, 1.2, 0.12, 0.52, e.angleY);
             addWallBox(canopyGeos, bx + e.nx * 0.34, 2.26, bz + e.nz * 0.34, 1.42, 0.14, 0.68, e.angleY);
+            continue;
+          }
+          if (isRear && !isApt && r === 0 && b === 0 && e.len > 4.5 && e.len / nBays > 2.1) {
+            addWallQuad(frameGeos, ox, 1.1, oz, 1.98, 2.2, e.nx, e.nz);
+            addWallQuad(glassGeos, ox+e.nx*0.02, 1.1, oz+e.nz*0.02, 1.82, 2.04, e.nx, e.nz);
+            addWallQuad(frameGeos, ox+e.nx*0.04, 1.1, oz+e.nz*0.04, 0.08, 2.04, e.nx, e.nz);
             continue;
           }
           const winW = isApt ? 1.18 : 1.12;

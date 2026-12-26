@@ -229,8 +229,8 @@ export function createEngine(container, { onTick, onCameraMove } = {}) {
   let shadowCenterX = 0;
   let shadowCenterZ = 0;
   let shadowHalf = 1200;
-  function updateShadowBounds() {
-    const targetHalf = cameraMode === '2d'
+  function updateShadowBounds(street = false) {
+    const targetHalf = street ? 70 : cameraMode === '2d'
       ? Math.min(1600, Math.max(110, (((orthoCamera.top - orthoCamera.bottom) * 0.5) / Math.max(0.1, orthoCamera.zoom)) * 1.4))
       : Math.min(1600, Math.max(110, perspCamera.position.distanceTo(controls.target) * 0.85));
     const dx = Math.abs(controls.target.x - shadowCenterX);
@@ -299,7 +299,12 @@ export function createEngine(container, { onTick, onCameraMove } = {}) {
     if (dt > 0) fpsSmooth = fpsSmooth * 0.92 + (1 / dt) * 0.08;
     frameCount += 1;
 
-    if (onTick) onTick(dt, ts);
+    const street = onTick?.(dt, ts);
+    if (street) {
+      updateShadowBounds(true);
+      renderer.render(scene, street);
+      return;
+    }
     controls.update();
     clampTarget();
     updateShadowBounds();

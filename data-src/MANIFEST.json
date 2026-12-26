@@ -12,8 +12,8 @@
     },
     {
       "path": "data-src/digitised/dwh_digitised.json",
-      "sha256": "ebb08362f40fc9e35dcd875f6fd87a74038a471ead8c16a24ef8ac37b9789fb2",
-      "bytes": 1217761,
+      "sha256": "02cf2550a3bb757089925378d8eff667e9d3e4ee4b4c0091e88952b0f4633fe2",
+      "bytes": 1209841,
       "origin": "S2 (740e7403) / digitise_dwh_willow_grove.py",
       "description": "Digitised DWH Willow Grove R6-R7, R1a (planned + built OSM), Parcel 3.1 Ph 1 & Ph 2 enriched with live dwh.co.uk dev001897 retail plots, prices & statuses",
       "licence": "Derivative of Bedford Borough Council approved planning layout 20/02603/MAR"
@@ -44,16 +44,16 @@
     },
     {
       "path": "data-src/digitised/other_developers_digitised.json",
-      "sha256": "dc571e1dc8715c58653ba5d8440605f522992dc98000fbcbba342c9170df2ce1",
-      "bytes": 631046,
+      "sha256": "15d2f2bcff49fe7b5138c4a35820e796412f29a16a31f9c6ff21659babc27438",
+      "bytes": 628569,
       "origin": "S2 (740e7403) / digitise_other_developers.py",
       "description": "Digitised Abbey SVG, Bellway (+ built OSM), Taylor Wimpey Ph 1/2 & Vistry Parcel 3.2 vectors",
       "licence": "Derivative of developer/council site plans; third-party copyright"
     },
     {
       "path": "data-src/digitised/tf_all_locked.json",
-      "sha256": "d9efc913eff687bb8f9bd3d89e570750407f734b464a6e7961d41410b815685b",
-      "bytes": 17806,
+      "sha256": "6902b70d92632285c8345d426f11d0b98803d390e099353d11650e65fe127455",
+      "bytes": 17651,
       "origin": "S2 (740e7403) / digitise_other_developers.py",
       "description": "Locked similarity transforms & validation residuals for developer plans",
       "licence": "Original georeferencing parameters derived from GCPs"

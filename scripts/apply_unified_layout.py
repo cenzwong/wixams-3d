@@ -59,6 +59,7 @@ MANAGED_PLAN_IDS = {
 PRESERVED_ARTERIAL_NAMES = {
     "Bedford Road",
     "Southern Cross",
+    "Verde Avenue", "Sage Road", "Mahogany Road",
     "Fisherswood Road",
     "Meadow Road",
     "Rowan Road",
@@ -384,6 +385,42 @@ def main() -> None:
     from trace_v3 import retrace
     retrace(new_roads, all_tfs)
     all_merged_roads = kept_roads + new_roads
+
+    # Council drawing V41009-102-O, traced at 850 x 601. Shared
+    # junctions use the same pixels.
+    # At the join, retain the Barratt 2B street south of 567 and
+    # the Alder junction north of 515. Interpolate across the sheet seam.
+    traces = {
+        "wg32b-north-cross-street": [(429, 159), (397, 160), (325, 128), (252, 94), (230, 72), (185, 98), (176, 111), (185, 134), (174, 141), (136, 147), (117.35, 147)],
+        "wg32b-middle-cross": [(185, 134), (202, 161), (245, 183), (329, 219), (344, 231)],
+        "wg32b-lower-spine": [(344, 231), (358, 264), (368, 301)],
+        "wg32b-west-perimeter": [(87, 76), (107, 109), (114, 118), (117.35, 147), (126, 222), (131, 247), (155, 281), (181, 296), (206, 301)],
+        "wg32b-south-loop": [(206, 301), (265, 310), (309, 312), (341, 308), (368, 301), (404, 284), (442, 269), (465, 269)],
+        "wg32b-mews-west": [(245, 183), (220, 236), (206, 301)],
+    }
+    tf = all_tfs["dwh_barratt_parcel31_ph2"]
+    for road in all_merged_roads:
+        if road.get("id") in traces:
+            road["pts"] = [[round(v, 2) for v in gu.apply_tf(tf, x*2048/850, y*1449/601)]
+                           for x, y in traces[road["id"]]]
+            road["sourceLabel"] = "Council layout V41009-102-O and Barratt 2B, Parcel 3.1 Phase 2 (indicative trace)"
+            road.pop("sourceUrl", None)
+            road["sitePlanId"] = "v2-dwh-barratt-parcel31-ph2"
+
+    # Keep mapped through roads. End the plan-only branches at their
+    # mapped junctions instead of drawing parallel copies of the same road.
+    branches = {r.get("id"): r for r in all_merged_roads}
+    sage = branches["tw2-sage-west"]
+    sage["pts"] = sage["pts"][:2] + [[-268.8, -466.7]]
+    loop = branches["tw2-mahogany-loop"]
+    north = branches["tw2-north-ave"]
+    north["pts"] = [loop["pts"][0]] + north["pts"][1:-1] + loop["pts"][:6:-1] + [[-283.6, -561.7]]
+    # Orthogonal projection of the traced access onto the OSM centreline.
+    junction = [-320.93, -551.10]
+    loop["pts"] = loop["pts"][:5] + [junction]
+    for road in all_merged_roads:
+        if road.get("name") == "Mahogany Road" and len(road["pts"]) == 2:
+            road["pts"].insert(1, junction)
 
     # 2) Build developer-plans plots (Town Centre 6 conceptual blocks + all digitised developer buildings)
     tc_blocks = [p for p in dp_existing["plots"] if p.get("village") == "town-centre"]

@@ -1,6 +1,7 @@
 import { carriagewayHits } from '../docs/qa/geometry-audit-report.json';
 import { markRoadConflicts } from './data/roadConflicts.js';
 import { loadWixamsData } from './data/loader.js';
+import { createWalk } from './scene/walk.js';
 import { createEngine } from './scene/engine.js';
 import { buildTownLayer } from './scene/townLayer.js';
 import { buildGardenLayer } from './scene/gardenLayer.js';
@@ -43,11 +44,13 @@ async function boot() {
     }
 
     let uiRef = null;
-    let cameraRig = null;
+    let cameraRig = null, walk;
     let engine;
     try {
       engine = createEngine(stage, {
         onTick(dt) {
+          const street = walk?.tick(dt);
+          if (street) return street;
           if (cameraRig) cameraRig.tick(dt);
         },
         onCameraMove(camera, controls) {
@@ -99,7 +102,9 @@ async function boot() {
     });
     labels.populate({ zones: data.zones, plots: allPlots, context: data.context, parcels: developerParcels });
 
+    walk = createWalk(engine, cameraRig, allPlots, data, [plotLayer, gardenLayer, buildingDetailsLayer]);
     uiRef = mountAppUI({
+      walk,
       engine,
       cameraRig,
       townLayer,

@@ -679,7 +679,7 @@
       "modelCoverage": "complete_footprints",
       "unitCounts": {
         "plannedUnits": 285,
-        "digitisedUnits": 208,
+        "digitisedUnits": 210,
         "digitisedBuildings": 119,
         "supersededOsmBuildings": 0
       }
@@ -8446,80 +8446,41 @@
         ]
       },
       "alignment": {
-        "method": "2D similarity fit to 5 OSM road junctions + 2 held-out check points",
-        "rmseM": 0.67,
-        "independentCheckRmseM": 2.13,
-        "rotationDeg": -1.23,
-        "scale": 0.254304,
-        "gcpCount": 5,
-        "checkCount": 3,
+        "method": "Similarity fit to 8 mapped road controls, no independent checks",
+        "rmseM": 2.26,
+        "independentCheckRmseM": null,
+        "rotationDeg": 1.98,
+        "scale": 0.2015,
+        "gcpCount": 8,
+        "checkCount": 0,
         "cornersXZ": [
           [
-            -453.89,
-            -609.96
+            -397.9,
+            -566.83
           ],
           [
-            -141.67,
-            -616.65
+            -150.6,
+            -558.28
           ],
           [
-            -130.51,
-            -95.96
+            -164.86,
+            -145.86
           ],
           [
-            -442.73,
-            -89.26
+            -412.15,
+            -154.4
           ]
         ],
-        "checkDetails": [
-          {
-            "label": "VL_CP",
-            "errM": 0.71,
-            "pred": [
-              -293.7,
-              -353.4
-            ],
-            "obs": [
-              -293.3,
-              -354.0
-            ]
-          },
-          {
-            "label": "OR_308",
-            "errM": 2.62,
-            "pred": [
-              -309.3,
-              -250.6
-            ],
-            "obs": [
-              -308.3,
-              -253.0
-            ]
-          },
-          {
-            "label": "SP_mid",
-            "errM": 2.5,
-            "pred": [
-              -252.1,
-              -272.2
-            ],
-            "obs": [
-              -253.1,
-              -269.9
-            ]
-          }
-        ],
-        "checkMedianM": 2.5,
-        "warning": "37 coloured building footprints extracted via raster segmentation (27 overlapping OSM buildings suppressed in Future Build-out).",
-        "uncertaintyNote": null
+        "warning": "37 coloured building footprints extracted via raster segmentation.",
+        "uncertaintyNote": "Fit-only alignment (no independent checkpoints) \u2014 treat positions as approximate."
       },
       "notes": "Covers Orchid Way, Violet Road and Copper Close area.",
       "planCoverage": "saved_georeferenced",
       "modelCoverage": "partial_footprints",
       "unitCounts": {
         "plannedUnits": 77,
-        "digitisedUnits": 70,
-        "digitisedBuildings": 36,
+        "digitisedUnits": 74,
+        "digitisedBuildings": 37,
         "supersededOsmBuildings": 0
       }
     },
@@ -8563,62 +8524,35 @@
         ]
       },
       "alignment": {
-        "method": "2D similarity fit to 5 OSM road junctions + 2 held-out check points",
-        "rmseM": 0.32,
-        "independentCheckRmseM": 0.6,
-        "rotationDeg": -1.0,
-        "scale": 0.18302,
-        "gcpCount": 5,
-        "checkCount": 2,
+        "method": "Similarity fit to 6 mapped road controls, no independent checks",
+        "rmseM": 2.17,
+        "independentCheckRmseM": null,
+        "rotationDeg": 1.46,
+        "scale": 0.187757,
+        "gcpCount": 6,
+        "checkCount": 0,
         "cornersXZ": [
           [
-            -490.56,
-            -695.96
+            -459.74,
+            -713.57
           ],
           [
-            -115.8,
-            -702.49
+            -75.34,
+            -703.8
           ],
           [
-            -109.26,
-            -327.73
+            -85.12,
+            -319.39
           ],
           [
-            -484.03,
-            -321.19
+            -469.52,
+            -329.17
           ]
         ],
-        "checkDetails": [
-          {
-            "label": "CRIM",
-            "errM": 0.28,
-            "pred": [
-              -249.0,
-              -552.6
-            ],
-            "obs": [
-              -249.1,
-              -552.9
-            ]
-          },
-          {
-            "label": "VL_SP",
-            "errM": 0.81,
-            "pred": [
-              -251.2,
-              -342.5
-            ],
-            "obs": [
-              -250.6,
-              -343.0
-            ]
-          }
-        ],
-        "checkMedianM": 0.55,
         "warning": "77 building footprints & 3 estate roads extracted from raster site plan. Heights/roofs are illustrative.",
-        "uncertaintyNote": null
+        "uncertaintyNote": "Fit-only alignment (no independent checkpoints) \u2014 treat positions as approximate."
       },
-      "notes": "Sub-metre alignment across Sage Rd, Mahogany Rd, Verde Ave & Crimson Close (fit RMSE 0.32 m, check RMSE 0.60 m).",
+      "notes": "Indicative registration using Sage Road, Mahogany Road and Violet Road junctions.",
       "planCoverage": "saved_georeferenced",
       "modelCoverage": "complete_footprints",
       "unitCounts": {

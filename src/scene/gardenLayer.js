@@ -303,6 +303,41 @@ export function buildGardenLayer(siteDetails = null) {
   addSolidMesh(lowRailGeos, 0x9b7c5a, structuresGroup, { roughness: 0.90 });
   addSolidMesh(timberPostGeos, 0x6f573f, finePostsGroup, { roughness: 0.92, castShadow: false });
 
+  // Illustrative planting inside matched lawn polygons. Keep the planting
+  // away from the boundary and skip narrow or irregular corners.
+  const beds = [], leaves = [], blooms = [];
+  for (const garden of siteDetails.gardens) {
+    if (!garden.plotId || garden.areaM2 < 24) continue;
+    const pts = garden.pts;
+    const inside = (x,z) => {
+      let odd = false;
+      for (let i=0,j=pts.length-1; i<pts.length; j=i++) {
+        const [a,b]=pts[i], [c,d]=pts[j];
+        if ((b>z)!==(d>z) && x<a+(z-b)*(c-a)/(d-b)) odd=!odd;
+      }
+      return odd;
+    };
+    for (let i=0; i<pts.length; i++) {
+      const [a,b]=pts[i], [c,d]=pts[(i+1)%pts.length];
+      const length=Math.hypot(c-a,d-b);
+      if (length < 3) continue;
+      const u=(c-a)/length,v=(d-b)/length;
+      const side=inside((a+c)/2-v*0.6,(b+d)/2+u*0.6)?1:-1;
+      const x=(a+c)/2-side*v*0.6,z=(b+d)/2+side*u*0.6;
+      if (![-1,0,1].every(t=>[-0.38,0,0.38].every(w=>inside(x+t*u-w*v,z+t*v+w*u)))) continue;
+      beds.push(makeOrientedBox(x,0.14,z,1.92,0.28,0.66,-Math.atan2(v,u)));
+      for (const t of [-0.6,0,0.6]) {
+        const y=t===0?0.57:0.44;
+        leaves.push(prepForMerge(new THREE.IcosahedronGeometry(0.34,0).translate(x+t*u,y,z+t*v)));
+        blooms.push(prepForMerge(new THREE.IcosahedronGeometry(0.11,0).translate(x+t*u,y+0.27,z+t*v)));
+      }
+      break;
+    }
+  }
+  addSolidMesh(beds,0x935d41,finePostsGroup);
+  addSolidMesh(leaves,0x45794c,finePostsGroup);
+  addSolidMesh(blooms,0xe7b76e,finePostsGroup,{castShadow:false});
+
   // 3D Landscaped Hedges
   const hedgeGeos = [];
   for (const h of siteDetails.hedges || []) {

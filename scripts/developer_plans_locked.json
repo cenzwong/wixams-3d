@@ -204,126 +204,136 @@
       ]
     },
     "taylor_wimpey_ph1": {
-      "a": 0.2542461,
-      "b": -0.0054501,
-      "tx": -453.888,
-      "ty": -609.961,
-      "scale": 0.254304,
-      "rotationDeg": -1.228,
-      "rmseM": 0.67,
-      "maxFitResidualM": 0.85,
+      "a": 0.2013794,
+      "b": 0.006961,
+      "tx": -397.898,
+      "ty": -566.829,
+      "scale": 0.2015,
+      "rotationDeg": 1.98,
+      "rmseM": 2.26,
+      "maxFitResidualM": 3.55,
       "fitResidualsM": [
-        0.85,
-        0.39,
-        0.62,
-        0.65,
-        0.74
+        1.96,
+        1.09,
+        2.27,
+        3.55,
+        2.38,
+        2.86,
+        1.6,
+        1.22
       ],
-      "gcpCount": 5,
-      "dof": 6,
-      "fitLabels": [
-        "OR_SP",
-        "VL_SP",
-        "VL_VA",
-        "VA_SG",
-        "COPPER"
+      "gcpCount": 8,
+      "dof": 12,
+      "controlPairsPxXZ": [
+        [
+          130,
+          1388,
+          -383.3,
+          -286.8
+        ],
+        [
+          765,
+          1611,
+          -254.1,
+          -237.6
+        ],
+        [
+          779,
+          1090,
+          -250.6,
+          -343
+        ],
+        [
+          541,
+          1048,
+          -293.3,
+          -354
+        ],
+        [
+          289,
+          947,
+          -345.4,
+          -371.9
+        ],
+        [
+          495,
+          1227,
+          -308.6,
+          -314.1
+        ],
+        [
+          350,
+          490,
+          -329.4,
+          -465
+        ],
+        [
+          660,
+          480,
+          -268.8,
+          -466.7
+        ]
       ],
-      "checkCount": 3,
-      "independentCheckRmseM": 2.13,
-      "maxCheckResidualM": 2.62,
-      "checkDetails": [
-        {
-          "label": "VL_CP",
-          "errM": 0.71,
-          "pred": [
-            -293.7,
-            -353.4
-          ],
-          "obs": [
-            -293.3,
-            -354.0
-          ]
-        },
-        {
-          "label": "OR_308",
-          "errM": 2.62,
-          "pred": [
-            -309.3,
-            -250.6
-          ],
-          "obs": [
-            -308.3,
-            -253.0
-          ]
-        },
-        {
-          "label": "SP_mid",
-          "errM": 2.5,
-          "pred": [
-            -252.1,
-            -272.2
-          ],
-          "obs": [
-            -253.1,
-            -269.9
-          ]
-        }
-      ]
+      "checkCount": 0
     },
     "taylor_wimpey_ph2": {
-      "a": 0.1829926,
-      "b": -0.0031911,
-      "tx": -490.565,
-      "ty": -695.959,
-      "scale": 0.18302,
-      "rotationDeg": -0.999,
-      "rmseM": 0.32,
-      "maxFitResidualM": 0.42,
+      "a": 0.1876964,
+      "b": 0.0047732,
+      "tx": -459.744,
+      "ty": -713.572,
+      "scale": 0.187757,
+      "rotationDeg": 1.457,
+      "rmseM": 2.17,
+      "maxFitResidualM": 3.2,
       "fitResidualsM": [
-        0.42,
-        0.42,
-        0.27,
-        0.24,
-        0.19
+        1.7,
+        1.58,
+        1.24,
+        2.91,
+        3.2,
+        1.59
       ],
-      "gcpCount": 5,
-      "dof": 6,
-      "fitLabels": [
-        "VA_SG",
-        "VA_MH",
-        "MH_N",
-        "MH_W",
-        "SG_W"
+      "gcpCount": 6,
+      "dof": 8,
+      "controlPairsPxXZ": [
+        [
+          718.662,
+          1306.996,
+          -329.4,
+          -465
+        ],
+        [
+          1042.618,
+          1284.655,
+          -268.8,
+          -466.7
+        ],
+        [
+          986.764,
+          1902.778,
+          -283.4,
+          -350.5
+        ],
+        [
+          662.807,
+          1817.135,
+          -345.4,
+          -371.9
+        ],
+        [
+          651.636,
+          871.331,
+          -343.8,
+          -544.6
+        ],
+        [
+          956.975,
+          793.135,
+          -283.6,
+          -561.7
+        ]
       ],
-      "checkCount": 2,
-      "independentCheckRmseM": 0.6,
-      "maxCheckResidualM": 0.81,
-      "checkDetails": [
-        {
-          "label": "CRIM",
-          "errM": 0.28,
-          "pred": [
-            -249.0,
-            -552.6
-          ],
-          "obs": [
-            -249.1,
-            -552.9
-          ]
-        },
-        {
-          "label": "VL_SP",
-          "errM": 0.81,
-          "pred": [
-            -251.2,
-            -342.5
-          ],
-          "obs": [
-            -250.6,
-            -343.0
-          ]
-        }
-      ]
+      "checkCount": 0
     },
     "barratt_r8_r9": {
       "a": 0.0925206,
@@ -10545,7 +10555,7 @@
     },
     "v2-dwh-barratt-parcel31-ph1": {
       "buildings": 119,
-      "units": 208
+      "units": 210
     },
     "v2-dwh-barratt-parcel31-ph2": {
       "buildings": 229,
@@ -10568,26 +10578,18 @@
       "units": 98
     },
     "v3-taylor-wimpey-ph1": {
-      "buildings": 36,
-      "units": 70
+      "buildings": 37,
+      "units": 74
     },
     "tc-urban-civic-26-00991-rem": {
       "buildings": 6,
       "units": 6
     }
   },
-  "droppedOsmBuildings": 353,
-  "removedOsmRoads": 84,
-  "clippedOsmRoads": 49,
-  "droppedCrossPlanDuplicates": [
-    {
-      "droppedId": "V3-TW1-BLDG-2",
-      "sitePlanId": "v3-taylor-wimpey-ph1",
-      "keptId": "V3-TW2-BLDG-42",
-      "overlapFrac": 0.874,
-      "reason": "cross_plan_duplicate_gt_35pct_area"
-    }
-  ],
+  "droppedOsmBuildings": 381,
+  "removedOsmRoads": 83,
+  "clippedOsmRoads": 50,
+  "droppedCrossPlanDuplicates": [],
   "roadClipAudit": [
     {
       "osmIndex": 44,
@@ -11005,6 +11007,20 @@
       ]
     },
     {
+      "osmIndex": 275,
+      "name": null,
+      "cls": "path",
+      "svc": null,
+      "originalLengthM": 454.9,
+      "keptLengthM": 423.7,
+      "removedLengthM": 31.2,
+      "keptParts": 2,
+      "fullyRemoved": false,
+      "reasons": [
+        "coverage:parcel-tw2"
+      ]
+    },
+    {
       "osmIndex": 329,
       "name": null,
       "cls": "residential",
@@ -11061,45 +11077,16 @@
       ]
     },
     {
-      "osmIndex": 369,
-      "name": "Copper Close",
-      "cls": "residential",
-      "svc": null,
-      "originalLengthM": 54.0,
-      "keptLengthM": 45.0,
-      "removedLengthM": 9.0,
-      "keptParts": 1,
-      "fullyRemoved": false,
-      "reasons": [
-        "coverage:parcel-tw2"
-      ]
-    },
-    {
       "osmIndex": 370,
       "name": "Violet Road",
       "cls": "residential",
       "svc": null,
       "originalLengthM": 140.6,
-      "keptLengthM": 73.7,
-      "removedLengthM": 66.9,
+      "keptLengthM": 76.3,
+      "removedLengthM": 64.3,
       "keptParts": 2,
       "fullyRemoved": false,
       "reasons": [
-        "coverage:parcel-tw2"
-      ]
-    },
-    {
-      "osmIndex": 371,
-      "name": "Verde Avenue",
-      "cls": "residential",
-      "svc": null,
-      "originalLengthM": 300.2,
-      "keptLengthM": 7.9,
-      "removedLengthM": 292.3,
-      "keptParts": 1,
-      "fullyRemoved": false,
-      "reasons": [
-        "corridor:tw2-north-ave",
         "coverage:parcel-tw2"
       ]
     },
@@ -11109,23 +11096,8 @@
       "cls": "construction",
       "svc": null,
       "originalLengthM": 96.7,
-      "keptLengthM": 57.2,
-      "removedLengthM": 39.5,
-      "keptParts": 1,
-      "fullyRemoved": false,
-      "reasons": [
-        "corridor:tw2-sage-west",
-        "coverage:parcel-tw2"
-      ]
-    },
-    {
-      "osmIndex": 373,
-      "name": "Sage Road",
-      "cls": "residential",
-      "svc": null,
-      "originalLengthM": 60.6,
       "keptLengthM": 0.0,
-      "removedLengthM": 60.6,
+      "removedLengthM": 96.7,
       "keptParts": 0,
       "fullyRemoved": true,
       "reasons": [
@@ -11138,12 +11110,12 @@
       "cls": "service",
       "svc": "driveway",
       "originalLengthM": 60.9,
-      "keptLengthM": 42.4,
-      "removedLengthM": 18.5,
+      "keptLengthM": 9.6,
+      "removedLengthM": 51.3,
       "keptParts": 1,
       "fullyRemoved": false,
       "reasons": [
-        "corridor:tw2-north-ave"
+        "coverage:parcel-tw2"
       ]
     },
     {
@@ -11157,7 +11129,6 @@
       "keptParts": 0,
       "fullyRemoved": true,
       "reasons": [
-        "corridor:tw2-north-ave",
         "coverage:parcel-tw2"
       ]
     },
@@ -11169,20 +11140,6 @@
       "originalLengthM": 13.2,
       "keptLengthM": 0.0,
       "removedLengthM": 13.2,
-      "keptParts": 0,
-      "fullyRemoved": true,
-      "reasons": [
-        "coverage:parcel-tw2"
-      ]
-    },
-    {
-      "osmIndex": 377,
-      "name": "Mahogany Road",
-      "cls": "residential",
-      "svc": null,
-      "originalLengthM": 62.6,
-      "keptLengthM": 0.0,
-      "removedLengthM": 62.6,
       "keptParts": 0,
       "fullyRemoved": true,
       "reasons": [
@@ -11722,17 +11679,59 @@
       ]
     },
     {
+      "osmIndex": 491,
+      "name": "Violet Road",
+      "cls": "service",
+      "svc": "driveway",
+      "originalLengthM": 74.1,
+      "keptLengthM": 40.7,
+      "removedLengthM": 33.3,
+      "keptParts": 1,
+      "fullyRemoved": false,
+      "reasons": [
+        "coverage:parcel-tw2"
+      ]
+    },
+    {
       "osmIndex": 493,
       "name": null,
       "cls": "service",
       "svc": "driveway",
       "originalLengthM": 19.9,
+      "keptLengthM": 10.9,
+      "removedLengthM": 8.9,
+      "keptParts": 1,
+      "fullyRemoved": false,
+      "reasons": [
+        "coverage:parcel-tw2"
+      ]
+    },
+    {
+      "osmIndex": 494,
+      "name": null,
+      "cls": "path",
+      "svc": null,
+      "originalLengthM": 13.7,
+      "keptLengthM": 10.8,
+      "removedLengthM": 2.9,
+      "keptParts": 1,
+      "fullyRemoved": false,
+      "reasons": [
+        "coverage:parcel-tw2"
+      ]
+    },
+    {
+      "osmIndex": 495,
+      "name": null,
+      "cls": "construction",
+      "svc": null,
+      "originalLengthM": 62.9,
       "keptLengthM": 0.0,
-      "removedLengthM": 19.9,
+      "removedLengthM": 62.9,
       "keptParts": 0,
       "fullyRemoved": true,
       "reasons": [
-        "corridor:tw2-north-ave"
+        "coverage:parcel-tw2"
       ]
     },
     {

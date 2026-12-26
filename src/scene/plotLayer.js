@@ -187,6 +187,7 @@ function buildNorburyHero(plot, { hasTrueGarden = false } = {}) {
   const rad = ((plot.orientationDeg ?? 107) * Math.PI) / 180;
   g.rotation.y = Math.PI - rad;
 
+  const neighbour = plot.id === 'V2-BARRATT-475';
   const W = 4.06;
   const D = 9.00;
   const eaveH = 6.55;
@@ -217,6 +218,14 @@ function buildNorburyHero(plot, { hasTrueGarden = false } = {}) {
   roof.receiveShadow = true;
   g.add(roof);
 
+  // Illustrative two-panel array on the rear pitch.
+  const pv = new THREE.MeshStandardMaterial({color:0x203445, metalness:0.32, roughness:0.28});
+  for (const x of neighbour ? [] : [-0.58, 0.58]) {
+    const panel = new THREE.Mesh(new THREE.BoxGeometry(1.08, 0.065, 1.78), pv);
+    panel.rotation.x = -Math.atan2(ridgeH, D/2+0.2);
+    panel.position.set(x, eaveH+ridgeH*0.5+0.06, -(D/2+0.2)*0.5);
+    g.add(panel);
+  }
   const dormer = new THREE.Mesh(new THREE.BoxGeometry(1.35, 1.45, 1.6), wallMat);
   dormer.position.set(-0.90, eaveH + 1.05, D * 0.22);
   dormer.castShadow = true;
@@ -233,6 +242,9 @@ function buildNorburyHero(plot, { hasTrueGarden = false } = {}) {
   g.add(canopy);
 
   const winPositions = [
+    [0, 1.11, -D/2-0.075, 2.14, 2.05],
+    [-0.92, 4.15, -D/2-0.075, 1.02, 1.25],
+    [0.92, 4.15, -D/2-0.075, 1.02, 1.25],
     [-0.90, 1.35, D / 2 + 0.04, 1.35, 1.3],
     [-0.90, 4.15, D / 2 + 0.04, 1.05, 1.25],
     [0.85, 4.15, D / 2 + 0.04, 1.05, 1.25],
@@ -240,14 +252,36 @@ function buildNorburyHero(plot, { hasTrueGarden = false } = {}) {
   ];
   for (const [x, y, z, w, h] of winPositions) {
     const frame = new THREE.Mesh(new THREE.BoxGeometry(w + 0.14, h + 0.14, 0.1), trimMat);
-    frame.position.set(x, y, z - 0.02);
+    frame.position.set(x, y, z - Math.sign(z)*0.02);
     g.add(frame);
     const pane = new THREE.Mesh(new THREE.BoxGeometry(w, h, 0.12), glassMat);
     pane.position.set(x, y, z);
     g.add(pane);
   }
 
+  // Compact rainwater goods, door glazing, doorstep and window bars.
+  function trim(x,y,z,w,h,d,material) {
+    const mesh = new THREE.Mesh(new THREE.BoxGeometry(w,h,d),material);
+    mesh.position.set(x,y,z);
+    g.add(mesh);
+  }
+  for (const [x,y,z,w,h] of winPositions) {
+    trim(x,y,z+Math.sign(z)*0.075,0.05,h,0.04,trimMat);
+    trim(x,y+h*0.21,z+Math.sign(z)*0.075,w,0.045,0.04,trimMat);
+    trim(x,y-h/2-0.07,z+Math.sign(z)*0.06,w+0.22,0.09,0.19,trimMat);
+  }
+  trim(0.60,1.68,D/2+0.13,0.66,0.43,0.04,glassMat);
+  trim(0.60,0.9,D/2+0.13,0.31,0.07,0.04,trimMat);
+  trim(0.60,0.07,D/2+0.29,1.28,0.14,0.60,trimMat);
+  trim(0,eaveH-0.10,D/2+0.15,W,0.14,0.16,roofMat);
+  trim(-W/2+0.08,eaveH/2,D/2+0.10,0.09,eaveH,0.1,roofMat);
+  // Facade submeshes must draw after the depth-disabled road surfaces.
+  g.traverse(child => { if (child.isMesh) child.renderOrder = RENDER_ORDER.buildings; });
   const padMeshes = [];
+  if (neighbour) {
+    g.scale.x = -1;
+    return { group:g, body, roof, baseWall:0xc49370, baseRoof:0x3a3f46, padMeshes };
+  }
   if (!hasTrueGarden) {
     const gardenMat = new THREE.MeshStandardMaterial({ color: 0xa2c286, roughness: 0.96, depthTest: false, depthWrite: false });
     const garden = new THREE.Mesh(new THREE.PlaneGeometry(W + 3.2, 9.0), gardenMat);
@@ -299,6 +333,7 @@ function buildNorburyHero(plot, { hasTrueGarden = false } = {}) {
   const beacon = new THREE.Mesh(beaconGeo, beaconMat);
   beacon.position.y = LAYER_Y.rings;
   beacon.renderOrder = RENDER_ORDER.rings;
+  beacon.name = "Plot476Beacon";
   g.add(beacon);
 
   return { group: g, body, roof, beacon, baseWall: 0xdecbb0, baseRoof: 0x3a3f46, wallMat, roofMat, padMeshes };
@@ -375,7 +410,7 @@ export function buildPlotLayer(allPlots = [], { siteDetails = null } = {}) {
     let baseRoof;
     let baseOpacity = 1.0;
 
-    if (isHero) {
+    if (isHero || plot.id === "V2-BARRATT-475") {
       const hero = buildNorburyHero(plot, { hasTrueGarden: plotsWithTrueGarden.has(plot.id) });
       group.add(hero.group);
       bodyMesh = hero.body;
@@ -523,7 +558,7 @@ export function buildPlotLayer(allPlots = [], { siteDetails = null } = {}) {
     const em = isSel ? 0x144734 : isHov ? 0x6b4510 : 0x000000;
     const emI = isSel ? 0.35 : isHov ? 0.28 : 0;
 
-    if (e.isHero) {
+    if (e.isHero || e.plot.id === "V2-BARRATT-475") {
       e.bodyMesh.material.color.setHex(wHex);
       e.bodyMesh.material.transparent = op < 1.0;
       e.bodyMesh.material.opacity = op;

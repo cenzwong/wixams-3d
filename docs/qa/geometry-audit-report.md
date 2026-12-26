@@ -4,14 +4,14 @@
 
 | Metric | Value |
 | --- | ---: |
-| Total building/plot records | 1523 (341 Barratt + 1182 dev plans) |
-| Total road polylines | 1285 |
-| Carriageway collisions (>0.10 m, vertices + edges) | 99 (dev/plan: 61, osm: 38) |
-| Kerb-only overlaps (outside asphalt) | 41 |
-| Genuine building-vs-building overlaps | 38 |
+| Total building/plot records | 1524 (341 Barratt + 1183 dev plans) |
+| Total road polylines | 1287 |
+| Carriageway collisions (>0.10 m, vertices + edges) | 60 (dev/plan: 42, osm: 18) |
+| Kerb-only overlaps (outside asphalt) | 46 |
+| Genuine building-vs-building overlaps | 31 |
 | Shared-wall terrace contacts (<0.5 m² & <5%) | 35 |
-| Zero-nudge max raw→output displacement | 0.0000 m (0/1176 >2 cm) |
-| Cross-plan duplicates dropped (>35% area) | 1 |
+| Zero-nudge max raw→output displacement | 0.0000 m (0/1177 >2 cm) |
+| Cross-plan duplicates dropped (>35% area) | 0 |
 | OSM roads corridor-clipped | 133 |
 | Road graph components / disconnected plan roads | 16 / 0 |
 | Plot 476 reaches wider Wixams network | True |
@@ -23,10 +23,7 @@
 
 | Parcel / Plan | Count |
 | --- | ---: |
-| `barratt-31-ph1-approved` | 2 |
-| `barratt-31-ph2-approved` | 16 |
 | `brook-meadows` | 15 |
-| `cromwell-place-tw` | 21 |
 | `dwh-31-ph1` | 7 |
 | `dwh-31-ph2` | 1 |
 | `greenway-view` | 2 |
@@ -62,8 +59,8 @@
 | `v3-hopkins-greenway-view-key` | 0.93 | 0.97 | 2.9 | 20 | `detailed_ok` |
 | `v3-abbey-parcel34-2022-planning` | 0.95 | 0.78 | 1.63 | 45 | `detailed_ok` |
 | `v3-abbey-royal-gardens-svg` | 1.78 | 2.36 | 3.28 | 3 | `approximate_moderate` |
-| `v3-taylor-wimpey-ph1` | 0.67 | 2.13 | 2.62 | 3 | `approximate_moderate` |
-| `v3-taylor-wimpey-ph2` | 0.32 | 0.6 | 0.81 | 2 | `approximate_moderate` |
+| `v3-taylor-wimpey-ph1` | 2.26 | None | None | 0 | `approximate` |
+| `v3-taylor-wimpey-ph2` | 2.17 | None | None | 0 | `approximate` |
 | `v3-taylor-wimpey-parcel35-2022-planning` | 0.6 | 0.76 | 1.06 | 9 | `detailed_ok` |
 | `v3-vistry-parcel32-archives-2025` | 4.17 | 5.76 | 5.89 | 2 | `approximate` |
 | `v4-bellway-parcel4-2024-planning` | 0.62 | 0.39 | 0.67 | 15 | `detailed_ok` |

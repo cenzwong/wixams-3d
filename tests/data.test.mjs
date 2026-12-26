@@ -288,7 +288,18 @@ test('Vistry 3.2 North sits in its true location, zero plot overlaps, and zero o
     for (const [px, pz] of samples) {
       let best = Infinity;
       for (let j = 0; j < r2.pts.length - 1; j++) best = Math.min(best, dSeg(px, pz, r2.pts[j], r2.pts[j + 1]));
-      if (best <= thresh) hits += 1;
+      // A T junction can fill >25% of a short street's samples. Exclude
+      // only the shared node's immediate radius on perpendicular approaches.
+      const crossing = best <= thresh && [0, r2.pts.length - 1].some(k => {
+        const [x,z] = r2.pts[k];
+        if (Math.hypot(px-x,pz-z) > thresh) return false;
+        const i = r1.pts.findIndex(([u,v]) => u === x && v === z);
+        if (i <= 0 || i >= r1.pts.length-1) return false;
+        const [u,v] = r2.pts[k ? k-1 : 1];
+        return [r1.pts[i-1], r1.pts[i+1]].every(([a,b]) =>
+          Math.abs((u-x)*(a-x)+(v-z)*(b-z)) < 0.15*Math.hypot(u-x,v-z)*Math.hypot(a-x,b-z));
+      });
+      if (best <= thresh && !crossing) hits += 1;
     }
     return hits / samples.length;
   };

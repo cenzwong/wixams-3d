@@ -490,6 +490,18 @@ def main() -> None:
     wg, _ = realign_1b(wg, mp)
     wg, _ = realign_2b(wg, mp)
     wg = resolve_terrace_overlaps(wg, ctx)
+    # Shared gable on the 1B roof plan. Use the measured 476 depth and
+    # scale the neighbouring half to the visible party wall (illustrative).
+    pair = {str(p["plotNumber"]): p for p in wg["plots"]}
+    home, neighbour = pair["476"], pair["475"]
+    angle = math.radians(home["orientationDeg"])
+    width = 4.06
+    x = home["x"] - width * math.cos(angle)
+    z = home["z"] - width * math.sin(angle)
+    neighbour.update(x=round(x,2), z=round(z,2), widthM=width, depthM=9.0,
+                     orientationDeg=107.0, footprint=_oriented_rect(x,z,width,9.0,107.0),
+                     lat=round(ORIGIN_LAT-z/M_PER_LAT,6), lon=round(ORIGIN_LON+x/M_PER_LON,6),
+                     geometryNote="Shared roof with 476 on Barratt 1B. Approximate dimensions.")
     wg_path.write_text(json.dumps(wg, separators=(",", ":")), encoding="utf-8")
 
 

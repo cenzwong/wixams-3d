@@ -7,6 +7,12 @@ Interactive, geographically aligned, semi-realistic Three.js 3D model of **Wixam
 - **Detailed House Viewer (Plot 476 Norbury):** https://cenzwong.github.io/web/norbury/
 - **Developer Site Plan Inventory & Conflicts:** [`docs/site-plan-inventory.md`](docs/site-plan-inventory.md)
 
+## Walk around Wixams
+
+Select a plot or centre the map, then choose **Walk**. Drag to look around. Move with WASD or the on-screen arrows. Hold Shift to run. **Plot 476** starts on Alder Street facing the pair. **Exit** or Escape returns to the map. Walking requires WebGL.
+
+The eye height is 1.68 m on a flat model. Buildings, fences and water polygons block movement. This is a visual preview, not a pedestrian routing tool or a record of public rights of way. Window placement, planting, finishes and the two rear solar panels are illustrative. See the [alignment review](docs/qa/street-review.md).
+
 ## Key Capabilities
 
 - **Three Conceptual Views:**
@@ -15,7 +21,7 @@ Interactive, geographically aligned, semi-realistic Three.js 3D model of **Wixam
   - **Source Site Plans:** Inspect georeferenced site-plan overlays, extent frames, transparency sliders, drawing metadata, alignment warnings, and **fade-3D-geometry comparison** (with local-file drop-in on GitHub Pages so copyrighted third-party images never need to be committed).
 - **2D / 3D Camera Switching:** Seamless switch between 3D perspective orbit and North-up 2D orthographic plan view (persisted in URL hash `#dim=2d`).
 - **Buyer-Centred Plot Inspection:** Selecting any plot displays **Future Surroundings** (nearest neighbouring plots with heights/distances/compass direction, nearest streets, nearby parks & proposed land), plus the **5-tier Geometry Confidence** badge (`Verified / Approved`, `Developer Illustrative`, `Masterplan Conceptual`, `Inferred / Schematic`, `Missing Data`).
-- **Plot 476 · Barratt Norbury Reference:** Exact `4.06 × 9.00 m` 3-storey exterior with driveway/garden context and seamless in-app **Norbury 3D Interior** overlay.
+- **Plot 476 · Barratt Norbury Reference:** Indicative `4.06 × 9.00 m` 3-storey exterior with driveway/garden context and seamless in-app **Norbury 3D Interior** overlay.
 - **Honest Provenance & Progressive Disclosure:** Sales, planning, and construction statuses remain independent and progressively disclosed. Synthetic placeholder house rows (`row_plots`) are intentionally excluded rather than inventing unverified geometry. Zero-DoF stitches never report `0 m` error.
 
 ## Quick Start
