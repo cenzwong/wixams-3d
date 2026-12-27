@@ -1,8 +1,8 @@
 {
   "summary": {
-    "totalPlots": 1525,
+    "totalPlots": 1529,
     "willowGrovePlots": 341,
-    "developerPlanPlots": 1184,
+    "developerPlanPlots": 1188,
     "totalRoads": 1285,
     "carriagewayHits": 24,
     "carriagewayHitsBySource": {
@@ -12,7 +12,7 @@
     "kerbOnlyHits": 40,
     "genuineBuildingOverlaps": 30,
     "sharedWallContacts": 31,
-    "zeroNudgeChecked": 1178,
+    "zeroNudgeChecked": 1182,
     "zeroNudgeDisplaced": 0,
     "zeroNudgeMaxDeltaM": 0.0,
     "droppedCrossPlanDuplicates": 0,
@@ -563,6 +563,18 @@
       "depthM": 0.725
     },
     {
+      "id": "V2-BARRATT-575",
+      "parcel": "3-1-2b",
+      "sitePlanId": "v2-barratt-31-2b-sales",
+      "roadIndex": 1251,
+      "segmentIndex": 1,
+      "roadId": "wg32b-middle-cross",
+      "roadName": null,
+      "source": "developer_site_plan",
+      "cls": "residential",
+      "depthM": 0.685
+    },
+    {
       "id": "V3-ABBEY-134",
       "parcel": "royal-gardens",
       "sitePlanId": "v3-abbey-royal-gardens-svg",
@@ -657,18 +669,6 @@
       "source": "developer_site_plan",
       "cls": "residential",
       "depthM": 0.493
-    },
-    {
-      "id": "V2-BARRATT-575",
-      "parcel": "3-1-2b",
-      "sitePlanId": "v2-barratt-31-2b-sales",
-      "roadIndex": 1251,
-      "segmentIndex": 1,
-      "roadId": "wg32b-middle-cross",
-      "roadName": null,
-      "source": "developer_site_plan",
-      "cls": "residential",
-      "depthM": 0.487
     },
     {
       "id": "V2-BARRATT-637",
@@ -828,7 +828,7 @@
     }
   ],
   "zeroNudge": {
-    "checkedCount": 1178,
+    "checkedCount": 1182,
     "missingIds": [
       {
         "id": "V2-BARRATT-31P1-38",

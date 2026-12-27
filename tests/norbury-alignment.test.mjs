@@ -203,3 +203,23 @@ test('533–543 have separate gardens, single shared fences and two frontage bay
     assert.deepEqual(bays[0].pts.slice(1,3),[bays[1].pts[0],bays[1].pts[3]]);
   }
 });
+
+test('544 and 546–552 use individually numbered homes and split parking on the bend', () => {
+  const plots = ['willow-grove-plots','developer-plans'].flatMap(f => read('public/data/'+f+'.json').plots);
+  const {gardens,driveways} = read('public/data/site-details.json');
+  const roofs = {};
+  for (const n of [544,546,547,548,549,550,551,552]) {
+    const matches = plots.filter(p => p.id.startsWith('V2-BARRATT-') && +p.plotNumber === n);
+    assert.equal(matches.length,1,String(n));
+    const {id,footprint} = matches[0];
+    roofs[n] = footprint;
+    assert.deepEqual(gardens.find(g => g.plotId===id).pts.slice(0,2),footprint.slice(0,2));
+    const bays = driveways.filter(d => d.plotId === id);
+    assert.deepEqual(bays.map(b => b.bay),[1,2]);
+    if (n===550 || n===551) assert.ok(bays.every(b => b.layout==='single'));
+  }
+  for (const [a,b] of [[544,547],[548,549],[549,550],[551,552]]) {
+    assert.deepEqual(roofs[a][1],roofs[b][0]);
+    assert.deepEqual(roofs[a][2],roofs[b][3]);
+  }
+});

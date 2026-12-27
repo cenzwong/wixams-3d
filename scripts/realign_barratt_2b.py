@@ -572,6 +572,7 @@ def main() -> None:
         ([540], [(738,694),(701,680)], [(723,731),(686,717)]),
         ([541], [(697,678),(661,665)], [(682,715),(646,702)]),
         ([542,543], [(655,661),(635,654),(616,647)], [(641,697),(621,690),(602,683)]),
+        ([546], [(554,502),(589,478)], [(531,472),(564,447)]),
         # 526 is on a different block. The other half of 527 is labelled 110.
         # 529, 531 and 532 are council units in dwh_digitised.json.
         # Match 530's party wall to the rear and front corners of 531.

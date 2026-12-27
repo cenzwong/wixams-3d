@@ -419,7 +419,9 @@ def main() -> None:
     # Keep the junction shared as the street turns past the 528 court.
     bend = [[round(v,2) for v in gu.apply_tf(all_tfs["barratt_31_2b"],x,y)]
             for x,y in [(856,831),(935,853),(971,865),(993,882),(1007,909),(1024,974)]]
-    branches["wg32b-middle-cross"]["pts"][-2:] = bend[:4]
+    middle = branches["wg32b-middle-cross"]["pts"]
+    middle[-2:] = bend[:4]
+    middle.insert(2, [round(v,2) for v in gu.apply_tf(all_tfs["barratt_31_2b"],495,686)])
     branches["wg32b-lower-spine"]["pts"][:2] = bend[3:]
     sage = branches["tw2-sage-west"]
     sage["pts"] = sage["pts"][:2] + [[-268.8, -466.7]]

@@ -284,6 +284,14 @@ def trace_bend(data):
         541:[(655,661),(656,611),rear[0],rear[1],(699,674)],
         542:[(639,604),(656,611)],
         543:[(619,596),(639,604)],
+        544:[(578,579),(619,596),(616,647)],
+        547:[(547,625),(558,616),(578,579)],
+        548:[(560,576),(578,579),(558,616)],
+        549:[(558,553),(560,576)],
+        550:[(542,530),(558,553)],
+        551:[(529,510),(542,530),(507,563)],
+        552:[(512,485),(529,510)],
+        546:[(594,488),(578,548),(558,531),(541,517),(552,507)],
         528:[(1070,892),(1085,927),(1040,947),(1034,930)],
         529:[(936,830),(944,807),(931,803),(939,780),(970,792)],
         530:[(933,773),(939,755)],
@@ -295,15 +303,15 @@ def trace_bend(data):
     homes = {int(p["plotNumber"]):p for p in json.loads((DST.parent / "willow-grove-plots.json").read_text())["plots"]
              if p["plotNumber"] in {str(n) for n in tails}}
     homes.update({int(p["plotNumber"]):p for p in json.loads((DST.parent / "developer-plans.json").read_text())["plots"]
-                  if p["id"].startswith("V2-BARRATT-31P2-") and str(p["plotNumber"]) in ("529","531","532")})
-    old = {f"GDN-{n}" for n in (160,161,180,80,103,104,105,106,107,108,109,138,139,140,*range(141,158),*range(186,193))}
+                  if p["id"].startswith("V2-BARRATT-31P2-") and str(p["plotNumber"]) in ("529","531","532","544","547","548","549","550","551","552")})
+    old = {f"GDN-{n}" for n in (160,161,180,80,103,104,105,106,107,108,109,138,139,140,*range(141,160),*range(186,193))}
     vertices = {tuple(q) for g in data["gardens"] if g["id"] in old for q in g["pts"]}
     data["gardens"] = [g for g in data["gardens"] if g["id"] not in old]
     data["fences"] = [f for f in data["fences"] if not all(tuple(f[k]) in vertices for k in ("p0","p1"))]
-    data["driveways"] = [d for d in data["driveways"] if d.get("id") not in {"PG-105","PG-106","PG-107","PG-118","PG-123","PG-125","PG-128","PG-129","PG-138","PG-215","PG-219","PG-144","PG-154","PG-224","PG-137","PG-132","PG-133"}]
+    data["driveways"] = [d for d in data["driveways"] if d.get("id") not in {"PG-105","PG-106","PG-107","PG-118","PG-123","PG-125","PG-128","PG-129","PG-138","PG-215","PG-219","PG-144","PG-154","PG-224","PG-137","PG-121","PG-126","PG-132","PG-133"}]
     def stale(p):
         x,y = inv_tf(tf,*poly_centroid(p["pts"]))
-        return (925<x<980 and 720<y<800) or (1050<x<1210 and 880<y<1030) or (1100<x<1120 and 830<y<870) or (1120<x<1165 and 710<y<850) or (710<x<1060 and abs(y-(0.39*x+302))<12) or (560<x<710 and 220<y<380) or (590<x<690 and 540<y<585)
+        return (530<x<610 and 470<y<620) or (925<x<980 and 720<y<800) or (1050<x<1210 and 880<y<1030) or (1100<x<1120 and 830<y<870) or (1120<x<1165 and 710<y<850) or (710<x<1060 and abs(y-(0.39*x+302))<12) or (560<x<710 and 220<y<380) or (590<x<690 and 540<y<585)
     data["patios"] = [p for p in data["patios"] if not stale(p)]
     edges = {tuple(sorted((tuple(f["p0"]),tuple(f["p1"])))) for f in data["fences"]}
     for n,tail in tails.items():
@@ -379,6 +387,14 @@ def trace_bend(data):
         541:[(659,710,650,733),(671,715,662,738),(683,720,674,743)],
         542:[(617,693,608,716),(629,698,620,721),(641,703,632,726)],
         543:[(593,683,584,706),(605,688,596,711),(617,693,608,716)],
+        544:[(593,655,603,660),(583,678,593,683),(574,701,584,706)],
+        546:[(511,474,524,465),(525,495,538,486),(539,516,552,507)],
+        547:[(531,634,544,639),(522,655,535,660),(513,676,526,681)],
+        548:[(489,628,473,646),(499,637,483,655),(509,646,493,664)],
+        549:[(469,610,453,628),(479,619,463,637),(489,628,473,646)],
+        550:[(429,581,450,568),(436,592,457,579)],
+        551:[(436,592,457,579),(443,603,464,590)],
+        552:[(415,559,436,546),(422,570,443,557),(429,581,450,568)],
         528:[(1034,850,1048,844),(1045,872,1059,866),(1056,894,1070,888)],
         529:[(911,822,923,826),(919,799,931,803),(927,776,939,780)],
         530:[(973,793,969,806),(995,801,991,813),(1017,809,1013,821)],
@@ -388,11 +404,21 @@ def trace_bend(data):
     }.items():
         for i,((a,b,c,d),(e,f,g,h)) in enumerate(zip(rows,rows[1:])):
             pts = [pt(a,b),pt(c,d),pt(g,h),pt(e,f)]
-            if (n < 501 and n != 110) or n >= 533:
+            if (n < 501 and n != 110) or 533 <= n <= 543:
                 pts = pts[1:]+pts[:1]
+            tandem = 501 <= n <= 525 or n in (528,529,544,546,547)
+            layout = "single" if n in (550,551) else ("tandem" if tandem else "side-by-side")
             data["driveways"].append(dict(kind="block_paving",planNumber=n,plotId=homes[n]["id"],
-                layout="tandem" if 501 <= n <= 525 or n in (528,529) else "side-by-side",bay=i+1,
+                layout=layout,bay=i+1,
                 sitePlanId=homes[n]["sitePlanId"],pts=pts))
+
+    # Separated end bays on the turn, one per household.
+    for n,points in {
+        550:[(443,603),(464,590),(471,601),(450,614)],
+        551:[(457,579),(478,566),(485,577),(464,590)],
+    }.items():
+        data["driveways"].append(dict(kind="block_paving",planNumber=n,plotId=homes[n]["id"],
+            sitePlanId=homes[n]["sitePlanId"],layout="single",bay=2,pts=[pt(*q) for q in points]))
 
     # The third 529 bay sits beside the tandem pair on the street.
     data["driveways"].append(dict(kind="block_paving",planNumber=529,plotId=homes[529]["id"],
