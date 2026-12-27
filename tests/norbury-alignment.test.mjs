@@ -158,3 +158,26 @@ test('Alder Street corner follows the numbered pairs and shared garden corners',
     assert.equal(shared.length,2,a+' / '+b);
   }
 });
+
+test('528–532 court has five distinct homes, shared terrace walls and a connected bend', () => {
+  const plots = ['willow-grove-plots','developer-plans'].flatMap(f => read('public/data/'+f+'.json').plots);
+  const {gardens,driveways} = read('public/data/site-details.json');
+  const roofs = new Map();
+  for (let n=528; n<=532; n++) {
+    const matches = plots.filter(p => p.id.startsWith('V2-BARRATT-') && Number(p.plotNumber) === n);
+    assert.equal(matches.length,1,String(n));
+    const {id,footprint} = matches[0];
+    roofs.set(n,footprint);
+    const garden = gardens.find(g => g.plotId === id);
+    assert.deepEqual(garden.pts.slice(0,2),n===529 ? footprint.slice(1,3) : footprint.slice(0,2));
+    assert.deepEqual(driveways.filter(d => d.plotId === id).map(d => d.bay),n===529 ? [1,2,3] : [1,2]);
+  }
+  for (const n of [530,531]) {
+    assert.deepEqual(roofs.get(n)[0],roofs.get(n+1)[1]);
+    assert.deepEqual(roofs.get(n)[3],roofs.get(n+1)[2]);
+  }
+  const {roads} = read('public/data/town-context.json');
+  const street = id => roads.find(r => r.id === 'wg32b-'+id).pts;
+  assert.deepEqual(street('middle-cross').at(-1),street('lower-spine')[0]);
+  assert.ok(driveways.some(d => d.id === 'court-528'));
+});

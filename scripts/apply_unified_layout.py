@@ -416,6 +416,11 @@ def main() -> None:
     cross = branches["wg32b-north-cross-street"]
     cross["pts"][2:4] = [[round(n,2) for n in gu.apply_tf(all_tfs["barratt_31_2b"],x,y)]
                          for x,y in [(995,589),(850,536),(750,498),(660,466),(611,439),(582,410)]]
+    # Keep the junction shared as the street turns past the 528 court.
+    bend = [[round(v,2) for v in gu.apply_tf(all_tfs["barratt_31_2b"],x,y)]
+            for x,y in [(856,824),(935,845),(971,859),(993,882),(1007,909),(1024,974)]]
+    branches["wg32b-middle-cross"]["pts"][-2:] = bend[:4]
+    branches["wg32b-lower-spine"]["pts"][:2] = bend[3:]
     sage = branches["tw2-sage-west"]
     sage["pts"] = sage["pts"][:2] + [[-268.8, -466.7]]
     loop = branches["tw2-mahogany-loop"]
@@ -450,7 +455,8 @@ def main() -> None:
     covered = {"V2-BARRATT-31P1-38": (470,471), "V2-BARRATT-31P1-39": (472,473),
                "V2-BARRATT-31P1-40": (474,),
                # Phase 2 shows the same two homes either side of the drive.
-               "V2-BARRATT-31P2-41": (521,), "V2-BARRATT-31P2-50": (522,)}
+               "V2-BARRATT-31P2-41": (521,), "V2-BARRATT-31P2-50": (522,),
+               "V2-BARRATT-31P2-49": (524,525), "V2-BARRATT-31P2-53": (523,)}
     retail = {p["id"] for p in wg["plots"]}
     raw_dev_plots = [p for p in raw_dev_plots if p["id"] not in covered or
                      not all(f"V2-BARRATT-{n}" in retail for n in covered[p["id"]])]

@@ -19176,8 +19176,8 @@
       "isProposed": false
     },
     {
-      "id": "V2-BARRATT-31P2-28",
-      "plotNumber": "BH31P2-28",
+      "id": "V2-BARRATT-31P2-28-P531",
+      "plotNumber": "531",
       "unitCount": 1,
       "developer": "Barratt Homes",
       "developmentName": "Willow Grove",
@@ -19191,27 +19191,27 @@
       "bedrooms": null,
       "storeys": 2,
       "heightM": 7.8,
-      "widthM": 8.74,
-      "depthM": 13.7,
-      "orientationDeg": 116.7,
-      "x": -191.24,
-      "z": 435.1,
+      "widthM": 4.14,
+      "depthM": 7.32,
+      "orientationDeg": 109.4,
+      "x": -182.16,
+      "z": 435.19,
       "footprint": [
         [
-          -192.06,
-          427.02
+          -184.91,
+          432.05
         ],
         [
-          -184.25,
-          430.95
+          -186.41,
+          435.91
         ],
         [
-          -190.42,
-          443.18
+          -179.32,
+          438.33
         ],
         [
-          -198.23,
-          439.25
+          -178.01,
+          434.48
         ]
       ],
       "planningStatus": "reserved_matters_approved",
@@ -19221,7 +19221,61 @@
       "geometryAccuracy": "site_plan_gcp_aligned",
       "sourceLabel": "Central Bedfordshire Council CB/26/02062/VOC — Parcel 3.1 Phase 2 (V41009-102-O, Oct 2026)",
       "sourceUrl": "https://cbc.aifusion.io/planning/publicViewer.html?caseID=CB/26/02062/VOC",
-      "isProposed": false
+      "isProposed": false,
+      "lat": 52.081389,
+      "lon": -0.474463,
+      "geometryNote": "Indicative parking court roof traced on Barratt 2B and V41009-102-O."
+    },
+    {
+      "id": "V2-BARRATT-31P2-28-P532",
+      "plotNumber": "532",
+      "unitCount": 1,
+      "developer": "Barratt Homes",
+      "developmentName": "Willow Grove",
+      "village": "v2-willow-grove",
+      "villageName": "Willow Grove (Village 2)",
+      "parcel": "barratt-31-ph2-approved",
+      "parcelName": "Willow Grove · Barratt Parcel 3.1 (Ph 2 Approved)",
+      "sitePlanId": "v2-dwh-barratt-parcel31-ph2",
+      "houseType": "Parcel 3.1 House",
+      "propertyType": "House",
+      "bedrooms": null,
+      "storeys": 2,
+      "heightM": 7.8,
+      "widthM": 4.25,
+      "depthM": 7.32,
+      "orientationDeg": 109.4,
+      "x": -180.81,
+      "z": 431.24,
+      "footprint": [
+        [
+          -183.61,
+          428.0
+        ],
+        [
+          -184.91,
+          432.05
+        ],
+        [
+          -178.01,
+          434.48
+        ],
+        [
+          -176.71,
+          430.43
+        ]
+      ],
+      "planningStatus": "reserved_matters_approved",
+      "planningNote": "Digitised from Central Bedfordshire Council approved layout CB/26/02062/VOC (V41009-102-O, Oct 2026 — Parcel 3.1 Phase 2). Complements active Barratt ISP plots (3.1 2B).",
+      "constructionStatus": "planned",
+      "geometryConfidence": "verified_approved",
+      "geometryAccuracy": "site_plan_gcp_aligned",
+      "sourceLabel": "Central Bedfordshire Council CB/26/02062/VOC — Parcel 3.1 Phase 2 (V41009-102-O, Oct 2026)",
+      "sourceUrl": "https://cbc.aifusion.io/planning/publicViewer.html?caseID=CB/26/02062/VOC",
+      "isProposed": false,
+      "lat": 52.081424,
+      "lon": -0.474443,
+      "geometryNote": "Indicative parking court roof traced on Barratt 2B and V41009-102-O."
     },
     {
       "id": "V2-BARRATT-31P2-29",
@@ -19456,8 +19510,8 @@
       "isProposed": false
     },
     {
-      "id": "V2-BARRATT-31P2-32",
-      "plotNumber": "BH31P2-32",
+      "id": "V2-BARRATT-31P2-32-P529",
+      "plotNumber": "529",
       "unitCount": 1,
       "developer": "Barratt Homes",
       "developmentName": "Willow Grove",
@@ -19471,27 +19525,27 @@
       "bedrooms": null,
       "storeys": 2,
       "heightM": 7.8,
-      "widthM": 7.42,
-      "depthM": 8.96,
-      "orientationDeg": 16.5,
-      "x": -197.4,
-      "z": 445.93,
+      "widthM": 8.51,
+      "depthM": 5.6,
+      "orientationDeg": 199.5,
+      "x": -186.68,
+      "z": 446.51,
       "footprint": [
         [
-          -202.75,
-          448.21
+          -181.74,
+          445.22
         ],
         [
-          -200.64,
-          441.1
+          -189.85,
+          442.63
         ],
         [
-          -192.05,
-          443.66
+          -191.52,
+          447.69
         ],
         [
-          -194.17,
-          450.76
+          -183.61,
+          450.5
         ]
       ],
       "planningStatus": "reserved_matters_approved",
@@ -19501,7 +19555,10 @@
       "geometryAccuracy": "site_plan_gcp_aligned",
       "sourceLabel": "Central Bedfordshire Council CB/26/02062/VOC — Parcel 3.1 Phase 2 (V41009-102-O, Oct 2026)",
       "sourceUrl": "https://cbc.aifusion.io/planning/publicViewer.html?caseID=CB/26/02062/VOC",
-      "isProposed": false
+      "isProposed": false,
+      "lat": 52.081287,
+      "lon": -0.474529,
+      "geometryNote": "Indicative parking court roof traced on Barratt 2B and V41009-102-O."
     },
     {
       "id": "V2-BARRATT-31P2-33",
@@ -20013,54 +20070,6 @@
       ],
       "planningStatus": "reserved_matters_approved",
       "planningNote": "Digitised from Central Bedfordshire Council approved layout CB/26/02062/VOC (V41009-102-O, Oct 2026 — Parcel 3.1 Phase 2: 163 DWH + 200 Barratt = 363 homes). Live retail sales status unverified (dwh.co.uk gated).",
-      "constructionStatus": "planned",
-      "geometryConfidence": "verified_approved",
-      "geometryAccuracy": "site_plan_gcp_aligned",
-      "sourceLabel": "Central Bedfordshire Council CB/26/02062/VOC — Parcel 3.1 Phase 2 (V41009-102-O, Oct 2026)",
-      "sourceUrl": "https://cbc.aifusion.io/planning/publicViewer.html?caseID=CB/26/02062/VOC",
-      "isProposed": false
-    },
-    {
-      "id": "V2-BARRATT-31P2-39",
-      "plotNumber": "BH31P2-39",
-      "unitCount": 1,
-      "developer": "Barratt Homes",
-      "developmentName": "Willow Grove",
-      "village": "v2-willow-grove",
-      "villageName": "Willow Grove (Village 2)",
-      "parcel": "barratt-31-ph2-approved",
-      "parcelName": "Willow Grove · Barratt Parcel 3.1 (Ph 2 Approved)",
-      "sitePlanId": "v2-dwh-barratt-parcel31-ph2",
-      "houseType": "Parcel 3.1 House",
-      "propertyType": "House",
-      "bedrooms": null,
-      "storeys": 2,
-      "heightM": 7.8,
-      "widthM": 7.09,
-      "depthM": 9.07,
-      "orientationDeg": 163.3,
-      "x": -188.56,
-      "z": 460.22,
-      "footprint": [
-        [
-          -186.47,
-          454.85
-        ],
-        [
-          -183.86,
-          463.54
-        ],
-        [
-          -190.65,
-          465.58
-        ],
-        [
-          -193.26,
-          456.89
-        ]
-      ],
-      "planningStatus": "reserved_matters_approved",
-      "planningNote": "Digitised from Central Bedfordshire Council approved layout CB/26/02062/VOC (V41009-102-O, Oct 2026 — Parcel 3.1 Phase 2). Complements active Barratt ISP plots (3.1 2B).",
       "constructionStatus": "planned",
       "geometryConfidence": "verified_approved",
       "geometryAccuracy": "site_plan_gcp_aligned",

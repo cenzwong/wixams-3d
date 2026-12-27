@@ -1,18 +1,18 @@
 {
   "summary": {
-    "totalPlots": 1528,
+    "totalPlots": 1526,
     "willowGrovePlots": 341,
-    "developerPlanPlots": 1187,
+    "developerPlanPlots": 1185,
     "totalRoads": 1285,
     "carriagewayHits": 24,
     "carriagewayHitsBySource": {
       "osm": 18,
       "developer_site_plan": 6
     },
-    "kerbOnlyHits": 41,
+    "kerbOnlyHits": 40,
     "genuineBuildingOverlaps": 30,
     "sharedWallContacts": 31,
-    "zeroNudgeChecked": 1181,
+    "zeroNudgeChecked": 1179,
     "zeroNudgeDisplaced": 0,
     "zeroNudgeMaxDeltaM": 0.0,
     "droppedCrossPlanDuplicates": 0,
@@ -671,18 +671,6 @@
       "depthM": 0.487
     },
     {
-      "id": "V2-BARRATT-604",
-      "parcel": "3-1-2b",
-      "sitePlanId": "v2-barratt-31-2b-sales",
-      "roadIndex": 1251,
-      "segmentIndex": 2,
-      "roadId": "wg32b-middle-cross",
-      "roadName": null,
-      "source": "developer_site_plan",
-      "cls": "residential",
-      "depthM": 0.447
-    },
-    {
       "id": "V2-BARRATT-637",
       "parcel": "3-1-2b",
       "sitePlanId": "v2-barratt-31-2b-sales",
@@ -840,7 +828,7 @@
     }
   ],
   "zeroNudge": {
-    "checkedCount": 1181,
+    "checkedCount": 1179,
     "missingIds": [
       {
         "id": "V2-BARRATT-31P1-38",
@@ -859,7 +847,15 @@
         "file": "dwh_digitised.json"
       },
       {
+        "id": "V2-BARRATT-31P2-49",
+        "file": "dwh_digitised.json"
+      },
+      {
         "id": "V2-BARRATT-31P2-50",
+        "file": "dwh_digitised.json"
+      },
+      {
+        "id": "V2-BARRATT-31P2-53",
         "file": "dwh_digitised.json"
       }
     ],
