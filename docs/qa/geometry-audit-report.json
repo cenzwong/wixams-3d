@@ -1,8 +1,8 @@
 {
   "summary": {
-    "totalPlots": 1530,
+    "totalPlots": 1528,
     "willowGrovePlots": 341,
-    "developerPlanPlots": 1189,
+    "developerPlanPlots": 1187,
     "totalRoads": 1285,
     "carriagewayHits": 24,
     "carriagewayHitsBySource": {
@@ -12,7 +12,7 @@
     "kerbOnlyHits": 41,
     "genuineBuildingOverlaps": 30,
     "sharedWallContacts": 32,
-    "zeroNudgeChecked": 1183,
+    "zeroNudgeChecked": 1181,
     "zeroNudgeDisplaced": 0,
     "zeroNudgeMaxDeltaM": 0.0,
     "droppedCrossPlanDuplicates": 0,
@@ -755,18 +755,6 @@
       "depthM": 0.249
     },
     {
-      "id": "V2-BARRATT-515",
-      "parcel": "3-1-2b",
-      "sitePlanId": "v2-barratt-31-2b-sales",
-      "roadIndex": 1250,
-      "segmentIndex": 0,
-      "roadId": "wg32b-north-cross-street",
-      "roadName": null,
-      "source": "developer_site_plan",
-      "cls": "residential",
-      "depthM": 0.242
-    },
-    {
       "id": "V3-GW-TILIA-73",
       "parcel": "greenway-view",
       "sitePlanId": "v3-tilia-hopkins-greenway-view-2025",
@@ -827,6 +815,18 @@
       "depthM": 0.154
     },
     {
+      "id": "V2-BARRATT-517",
+      "parcel": "3-1-2b",
+      "sitePlanId": "v2-barratt-31-2b-sales",
+      "roadIndex": 1249,
+      "segmentIndex": 4,
+      "roadId": "wg32b-alder-street",
+      "roadName": "Alder Street",
+      "source": "developer_site_plan",
+      "cls": "residential",
+      "depthM": 0.117
+    },
+    {
       "id": "V3-TW2-BLDG-46",
       "parcel": "cromwell-place-tw",
       "sitePlanId": "v3-taylor-wimpey-ph2",
@@ -840,7 +840,7 @@
     }
   ],
   "zeroNudge": {
-    "checkedCount": 1183,
+    "checkedCount": 1181,
     "missingIds": [
       {
         "id": "V2-BARRATT-31P1-38",
@@ -852,6 +852,14 @@
       },
       {
         "id": "V2-BARRATT-31P1-40",
+        "file": "dwh_digitised.json"
+      },
+      {
+        "id": "V2-BARRATT-31P2-41",
+        "file": "dwh_digitised.json"
+      },
+      {
+        "id": "V2-BARRATT-31P2-50",
         "file": "dwh_digitised.json"
       }
     ],

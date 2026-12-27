@@ -109,11 +109,12 @@ test('2B bend preserves frontage, paired walls and both numbered bays', () => {
   }
 });
 
-test('504–513 share party walls, rear fences and tandem parking dividers', () => {
+test('504–513 and 515–519 share party walls, rear fences and tandem parking dividers', () => {
   const {gardens,driveways,fences} = read('public/data/site-details.json');
   const {plots} = read('public/data/willow-grove-plots.json');
   let previous;
-  for (let n=504; n<=513; n++) {
+  for (let n=504; n<=519; n++) {
+    if (n===514) continue;
     const id = 'V2-BARRATT-'+n;
     const plot = plots.find(p => p.id === id);
     const matches = gardens.filter(g => g.plotId === id);
@@ -124,7 +125,7 @@ test('504–513 share party walls, rear fences and tandem parking dividers', () 
     assert.deepEqual(bays.map(b => b.bay),[1,2]);
     assert.deepEqual(bays[0].pts.slice(2).reverse(),bays[1].pts.slice(0,2));
     const same = (a,b) => a[0]===b[0] && a[1]===b[1];
-    if (n%2) {
+    if ((n<=513 && n%2) || n>=518) {
       assert.deepEqual(previous.footprint[1],plot.footprint[0]);
       assert.deepEqual(previous.footprint[2],plot.footprint[3]);
     }

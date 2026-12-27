@@ -448,7 +448,9 @@ def main() -> None:
     # Phase 1 drawing shows these blocks over 470/471, 472/473 and 474.
     # Registration drift puts them in the gardens on 1B, defeating area dedup.
     covered = {"V2-BARRATT-31P1-38": (470,471), "V2-BARRATT-31P1-39": (472,473),
-               "V2-BARRATT-31P1-40": (474,)}
+               "V2-BARRATT-31P1-40": (474,),
+               # Phase 2 shows the same two homes either side of the drive.
+               "V2-BARRATT-31P2-41": (521,), "V2-BARRATT-31P2-50": (522,)}
     retail = {p["id"] for p in wg["plots"]}
     raw_dev_plots = [p for p in raw_dev_plots if p["id"] not in covered or
                      not all(f"V2-BARRATT-{n}" in retail for n in covered[p["id"]])]

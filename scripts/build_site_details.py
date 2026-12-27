@@ -252,13 +252,24 @@ def trace_bend(data):
         else:
             row.extend([pt(*returns[i//2]),pt(*bay_ends[i])])
         tails[504+i] = row
+    # Turn onto Alder Street. Share the rear corner with 513 and follow
+    # the edge of the parking court behind the Woodcote terrace.
+    for n,points in {
+        515:[(1089,723),(1109,673)],
+        516:[(1152,759),(1085,760),(1067,757),(1074,717),(1089,723),(1147,707),(1150,721)],
+        517:[(1119,802),(1105,778),(1085,760),(1152,759)],
+        518:[(1130,826),(1119,826),(1119,802)],
+        519:[(1168,861),(1171,875),(1144,873),(1130,826)],
+    }.items():
+        tails[n] = [pt(*q) for q in points]
     homes = {int(p["plotNumber"]):p for p in json.loads((DST.parent / "willow-grove-plots.json").read_text())["plots"]
              if p["plotNumber"] in {str(n) for n in tails}}
-    old = {f"GDN-{n}" for n in (80,103,104,105,106,107,108,109,138,139,140,*range(141,151))}
+    old = {f"GDN-{n}" for n in (80,103,104,105,106,107,108,109,138,139,140,*range(141,153),187)}
     vertices = {tuple(q) for g in data["gardens"] if g["id"] in old for q in g["pts"]}
     # Reuse the new fence line on the opposite lawns, replacing old raster
     # notches. Retain the existing edges nearest the southern houses.
     opposite = {
+        "GDN-192": [(1116,869),(1126,860),(1119,826),(1130,826),(1144,873),(1114,893)],
         "GDN-156": [(669,653),(656,611),*rear[:2],(705,664)],
         "GDN-155": [*rear[1:3],(766,685),(733,681),(705,664)],
         "GDN-154": [*rear[2:5],(826,709),(766,685)],
@@ -273,16 +284,16 @@ def trace_bend(data):
             g["areaM2"] = round(abs(sum(x*v-u*y for (x,y),(u,v) in zip(pts,pts[1:]+pts[:1])))/2,1)
     data["gardens"] = [g for g in data["gardens"] if g["id"] not in old]
     data["fences"] = [f for f in data["fences"] if not all(tuple(f[k]) in vertices for k in ("p0","p1"))]
-    data["driveways"] = [d for d in data["driveways"] if d.get("id") not in {"PG-105","PG-106","PG-107","PG-118","PG-123","PG-125","PG-128","PG-129"}]
+    data["driveways"] = [d for d in data["driveways"] if d.get("id") not in {"PG-105","PG-106","PG-107","PG-118","PG-123","PG-125","PG-128","PG-129","PG-138","PG-215","PG-219"}]
     def stale(p):
         x,y = inv_tf(tf,*poly_centroid(p["pts"]))
-        return (710<x<1060 and abs(y-(0.39*x+302))<12) or (560<x<710 and 220<y<380) or (590<x<690 and 540<y<585)
+        return (1120<x<1165 and 710<y<850) or (710<x<1060 and abs(y-(0.39*x+302))<12) or (560<x<710 and 220<y<380) or (590<x<690 and 540<y<585)
     data["patios"] = [p for p in data["patios"] if not stale(p)]
     edges = {tuple(sorted((tuple(f["p0"]),tuple(f["p1"])))) for f in data["fences"]}
     for name,points in opposite.items():
         # Side boundaries only. Rear fences come from the northern row.
         boundary = {"GDN-156": (1,3), "GDN-155": (0,2), "GDN-154": (0,3),
-                    "GDN-153": (0,3), "GDN-161": (0,3)}
+                    "GDN-153": (0,3), "GDN-161": (0,3), "GDN-192": (2,5)}
         start,stop = boundary[name]
         for j in (start-1,stop-1):
             a,b = pt(*points[j]),pt(*points[j+1])
@@ -328,6 +339,11 @@ def trace_bend(data):
         511:[(1006,635,1020,640),(996,660,1010,665),(986,685,1000,690)],
         512:[(1020,640,1034,645),(1010,665,1024,670),(1000,690,1014,695)],
         513:[(1080,662,1094,667),(1070,687,1084,692),(1060,712,1074,717)],
+        515:[(1094,667,1109,673),(1084,692,1099,698),(1074,717,1089,723)],
+        516:[(1149,708,1150,721),(1173,706,1174,719),(1198,704,1199,717)],
+        517:[(1152,759,1154,772),(1176,756,1178,769),(1200,753,1202,766)],
+        519:[(1165,847,1168,861),(1190,843,1193,857),(1215,839,1218,853)],
+        518:[(1168,861,1171,875),(1193,857,1196,871),(1218,853,1221,867)],
     }.items():
         for i,((a,b,c,d),(e,f,g,h)) in enumerate(zip(rows,rows[1:])):
             pts = [pt(a,b),pt(c,d),pt(g,h),pt(e,f)]
