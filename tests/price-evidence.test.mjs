@@ -26,3 +26,21 @@ test('asking prices retain observation dates and type guides have a separate tie
     if(p.priceBasis==='house_type_guide') assert.equal(getPriceTier(p),'guide_only');
   }
 });
+
+import {budgetMatch,budgetResults} from '../src/data/filters.js';
+
+test('inclusive caps use only sourced individual internal areas and full prices',()=>{
+  const p={id:'a',price:360000,priceBasis:'listed_plot_price',
+    internalArea:{unit:'ft²',value:900,source:'plan',scope:'unit',basis:'internal'}};
+  assert.equal(budgetMatch(p,{maxRate:400}).rate,400);
+  assert.equal(budgetMatch(p,{maxRate:399}).status,'outside');
+  for(const changes of [{unitCount:2},{sharePercent:25},{tenure:'shared ownership'},
+    {internalArea:null},{internalArea:{...p.internalArea,value:0}},{internalArea:{...p.internalArea,scope:'block'}}]){
+    assert.equal(budgetMatch({...p,...changes},{maxRate:400}).status,'unknown');
+  }
+  const g={...p,id:'b',priceBasis:'house_type_guide',priceGuideMin:350000,priceGuideMax:380000};
+  const result=budgetResults([p,g,{id:'c'}],{maxPrice:360000});
+  assert.deepEqual(result.rows.map(r=>r.status),['possible','asking']);
+  assert.equal(result.unknown,1);
+  assert.equal(budgetMatch(g,{minPrice:370000,maxRate:400}).status,'outside');
+});

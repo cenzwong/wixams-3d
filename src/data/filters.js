@@ -269,3 +269,51 @@ export function searchAll(query, plots, zones, streets = [], parcels = []) {
   // Keep up to 6 matching parcels guaranteed above up to 12 plot/zone/street hits
   return [...parcelHits.slice(0, 6), ...otherHits.slice(0, 12)];
 }
+
+const hasLimit = v => v != null && v !== '';
+const upperLimit = v => hasLimit(v) ? Number(v) : Infinity;
+
+// Compare a single full dwelling only. A site footprint is never an internal area.
+export function budgetMatch(p, limits = {}) {
+  const exact = p.priceBasis === 'listed_plot_price';
+  const guide = p.priceBasis === 'house_type_guide';
+  const lo = exact ? p.price : p.priceGuideMin;
+  const hi = exact ? p.price : p.priceGuideMax;
+  const unknown = {status:'unknown'};
+  if ((!exact && !guide) || !Number.isFinite(lo) || !Number.isFinite(hi) ||
+      lo <= 0 || hi < lo || p.unitCount > 1 || (p.sharePercent != null && p.sharePercent !== 100) ||
+      /shared|rent|partial/i.test(p.tenure || '') || p.partialShare) return unknown;
+  const area = p.internalArea;
+  const sqft = area?.source && area.scope === 'unit' && area.basis &&
+    (area.unit === 'm²' ? area.value * 10.7639 : area.unit === 'ft²' ? area.value : null);
+  const valid = Number.isFinite(sqft) && sqft > 0;
+  const min = Number(limits.minPrice || 0), max = upperLimit(limits.maxPrice);
+  let start = Math.max(lo,min), end = Math.min(hi,max);
+  if (start > end) return {status:'outside'};
+  if (hasLimit(limits.minRate) || hasLimit(limits.maxRate)) {
+    if (!valid) return unknown;
+    start = Math.max(start,Number(limits.minRate || 0)*sqft);
+    end = Math.min(end,upperLimit(limits.maxRate)*sqft);
+    if (start > end) return {status:'outside'};
+  }
+  return {status: exact ? 'asking' : start>lo || end<hi ? 'possible' : 'guide',
+    price:lo, rate:valid ? lo/sqft : null, highRate:valid ? hi/sqft : null};
+}
+
+export function budgetResults(plots, criteria = {}) {
+  const rows = [];
+  let unknown = 0;
+  const constrained = [criteria.minPrice,criteria.maxPrice,criteria.minRate,criteria.maxRate].some(hasLimit);
+  for (const plot of plots) {
+    if (['bedrooms','propertyType','village','developer','tenure','salesStatus'].some(k =>
+      criteria[k] && criteria[k] !== 'all' && String(plot[k]) !== criteria[k])) continue;
+    const result = budgetMatch(plot,criteria);
+    if (result.status === 'unknown') unknown++;
+    if (result.status === 'outside' || (constrained && result.status === 'unknown')) continue;
+    if (criteria.evidence && criteria.evidence !== 'all' && result.status !== criteria.evidence) continue;
+    rows.push({plot,...result});
+  }
+  const key = criteria.sort === 'rate' ? 'rate' : 'price';
+  rows.sort((a,b)=>(a[key] ?? Infinity)-(b[key] ?? Infinity) || a.plot.id.localeCompare(b.plot.id));
+  return {rows,unknown};
+}

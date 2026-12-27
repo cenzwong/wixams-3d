@@ -1,0 +1,90 @@
+import {budgetResults,formatPlotPrice} from '../data/filters.js';
+
+export function budgetPanel(plots, refresh, select, compact=false) {
+  const panel = document.createElement('details');
+  panel.className = 'budget-panel';
+  panel.innerHTML = '<summary>Budget &amp; results</summary><div class="filter-grid"></div><button type="button" class="link-btn">Clear budget filters</button><p role="status"></p><div class="budget-list"></div>';
+  const grid = panel.querySelector('.filter-grid');
+  const controls = {};
+  function field(key,title,options) {
+    const label = document.createElement('label');
+    label.textContent = title;
+    const input = document.createElement(options ? 'select' : 'input');
+    if (options) {
+      for (const value of options) {
+        const opt = document.createElement('option');
+        opt.value = value;
+        opt.textContent = value.replaceAll('-', ' ');
+        input.append(opt);
+      }
+    } else {
+      input.type = 'number';
+      input.min = '0';
+      input.placeholder = 'Any';
+    }
+    controls[key] = input;
+    input.onchange = () => refresh();
+    label.append(input);
+    grid.append(label);
+  }
+  const fields = {village:'Village',propertyType:'Property',bedrooms:'Bedrooms',tenure:'Tenure'};
+  if (compact) Object.assign(fields,{developer:'Developer',salesStatus:'Sales status'});
+  for(const [key,title] of Object.entries(fields)) {
+    const values = [...new Set(plots.map(p=>p[key]).filter(Boolean).map(String))].sort();
+    if(values.length) field(key,title,['all',...values]);
+  }
+  field('minPrice','Min £');
+  field('maxPrice','Max £');
+  if (plots.some(p => p.internalArea)) {
+    field('minRate','Min £/ft²');
+    field('maxRate','Max £/ft²');
+  } else {
+    const note = document.createElement('small');
+    note.className = 'span-2';
+    note.textContent = '£/ft² unavailable until internal areas are verified.';
+    grid.append(note);
+  }
+  field('evidence','Evidence',['all','asking','guide','possible','unknown']);
+  field('sort','Lowest first',controls.maxRate ? ['price','rate'] : ['price']);
+  const list = panel.querySelector('.budget-list');
+  function reset() {
+    for(const input of Object.values(controls)) {
+      if (input.type === 'number') input.value = '';
+      else input.selectedIndex = 0;
+    }
+  }
+  panel.querySelector('button').onclick = () => { reset(); refresh(); };
+  function update(candidates) {
+    const criteria = Object.fromEntries(Object.entries(controls).map(([k,v])=>[k,v.value]));
+    const {rows,unknown} = budgetResults(candidates,criteria);
+    panel.querySelector('p').textContent = (rows.length ? rows.length+' records' : 'No matches. Try wider limits.') +
+      ' · '+unknown+' with insufficient evidence before budget limits.';
+    let shown = 0;
+    list.replaceChildren();
+    function more() {
+      for(const row of rows.slice(shown,shown+30)) {
+        const p = row.plot;
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.textContent = (p.plotNumber || p.id)+' · '+p.houseType+' · '+(p.salesStatus || 'status unknown')+
+          ' · '+(row.status==='unknown' ? 'No comparable price' : formatPlotPrice(p))+
+          (row.status==='possible' ? ' · possible match' : '')+
+          (row.rate ? ' · £'+Math.round(row.rate)+(row.highRate!==row.rate?'–'+Math.round(row.highRate):'')+'/ft²' : '');
+        button.onclick = () => select(p);
+        list.append(button);
+      }
+      shown += 30;
+      if(shown < rows.length) {
+        const next = document.createElement('button');
+        next.type = 'button';
+        next.textContent = 'Show more';
+        next.onclick = () => { next.remove(); more(); };
+        list.append(next);
+      }
+    }
+    if(panel.open) more();
+    panel.ontoggle = () => { if(panel.open && !shown) more(); };
+    return rows.map(r=>r.plot);
+  }
+  return {panel,reset,update};
+}

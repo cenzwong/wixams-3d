@@ -1,3 +1,4 @@
+import {budgetPanel} from '../ui/budget.js';
 import {latLonToScene} from '../data/projection.js';
 import { DEVELOPER_STYLES, formatPlotPrice } from '../data/filters.js';
 
@@ -150,7 +151,7 @@ export function mountSvgFallback(stage, uiRoot, data, { reason = 'WebGL unavaila
   }
 
   let conceptualVisible = true;
-  const proposedNodes = [];
+  const plotNodes = new Map();
   for (const p of plots) {
     if (!p.footprint?.length) continue;
     const isHero = p.id === 'V2-BARRATT-476';
@@ -166,7 +167,7 @@ export function mountSvgFallback(stage, uiRoot, data, { reason = 'WebGL unavaila
     poly.addEventListener('click', () => {
       showCard(`Plot ${p.plotNumber} · ${p.houseType}`, p.developer, formatPlotPrice(p), p.roadConflict || p.planningNote || p.constructionNote || '');
     });
-    if (p.isProposed) proposedNodes.push(poly);
+    plotNodes.set(p,poly);
     gPlots.appendChild(poly);
   }
 
@@ -300,6 +301,17 @@ export function mountSvgFallback(stage, uiRoot, data, { reason = 'WebGL unavaila
   bar.querySelector('#svg-jump-476').onclick = () => navigate('476');
   picker.onchange = () => navigate(picker.value);
   bar.querySelector('#svg-jump-all').onclick = () => navigate('');
+  const budget = budgetPanel([...plotNodes.keys()], refreshBudget, p => {
+    budget.panel.open = false;
+    focusBox(p.x,p.z,130);
+    showCard('Plot '+p.plotNumber+' · '+p.houseType,p.developer,formatPlotPrice(p),p.planningNote || '');
+  },true);
+  uiRoot.appendChild(budget.panel);
+  function refreshBudget() {
+    const candidates = [...plotNodes.keys()].filter(p=>conceptualVisible || !p.isProposed);
+    const matched = new Set(budget.update(candidates));
+    for(const [plot,node] of plotNodes) node.setAttribute('display',matched.has(plot)?'inline':'none');
+  }
   const proposed = bar.querySelector('#svg-proposed');
   let selection = '';
   function restore(refocus = true) {
@@ -312,7 +324,7 @@ export function mountSvgFallback(stage, uiRoot, data, { reason = 'WebGL unavaila
     fenceToggle.checked = hash.get('fences') !== '0';
     renderFences();
     conceptualVisible = proposed.checked = hash.get('proposed') !== '0';
-    for (const n of proposedNodes) n.setAttribute('display', conceptualVisible ? '' : 'none');
+    refreshBudget();
   };
 
   proposed.onchange = () => { conceptualVisible = proposed.checked; navigate(selection, false); };

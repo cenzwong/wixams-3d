@@ -1,3 +1,4 @@
+import {budgetPanel} from './budget.js';
 import { detailedAlignment } from '../scene/sitePlanLayer.js';
 import * as THREE from 'three';
 import {
@@ -348,6 +349,8 @@ export function mountAppUI({
     </div>
   `;
   uiRoot.appendChild(sidebar);
+  const budget = budgetPanel(plots, applyFilters, plot => selectPlot(plot));
+  sidebar.querySelector('#filter-count').before(budget.panel);
 
   // Hidden file input for dropping/loading local official site-plan images
   const filePicker = document.createElement('input');
@@ -698,7 +701,7 @@ export function mountAppUI({
   }
 
   function applyFilters() {
-    const matched = filterPlots(plots, state.filters);
+    const matched = budget.update(filterPlots(plots, state.filters));
     plotLayer.setMatchedIds(new Set(matched.map((p) => p.id)));
     if (buildingDetailsLayer) buildingDetailsLayer.setFiltered(matched.length < plots.length);
     const fc = sidebar.querySelector('#filter-count');
@@ -1125,6 +1128,7 @@ export function mountAppUI({
   }
   sidebar.querySelector('#btn-reset-filters').onclick = () => {
     state.filters = { confidence: 'all', planning: 'all', construction: 'all', sales: 'all', developer: 'all', houseType: 'all', priceTier: 'all', parcel: 'all' };
+    budget.reset();
     for (const [sel] of filterBindings) sidebar.querySelector(sel).value = 'all';
     applyFilters();
     renderLegend();
