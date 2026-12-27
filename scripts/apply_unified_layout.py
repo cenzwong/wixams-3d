@@ -442,6 +442,15 @@ def main() -> None:
     court = branches["wg32b-park-court"]
     court["svc"] = "parking_aisle"
     court["pts"][0] = park[7]
+    terraces = branches["wg32b-terrace-street"]["pts"]
+    middle.insert(4, terraces[0])
+    loop_pts[1] = terraces[-1]
+    parking = branches["wg32b-terrace-court"]
+    parking["svc"] = "parking_aisle"
+    loop_pts.insert(3, parking["pts"][0])
+    flats = branches["wg32b-flats-court"]
+    flats["svc"] = "parking_aisle"
+    flats["pts"][0] = terraces[5]
     sage = branches["tw2-sage-west"]
     sage["pts"] = sage["pts"][:2] + [[-268.8, -466.7]]
     loop = branches["tw2-mahogany-loop"]
@@ -473,7 +482,9 @@ def main() -> None:
 
     # Phase 1 drawing shows these blocks over 470/471, 472/473 and 474.
     # Registration drift puts them in the gardens on 1B, defeating area dedup.
-    covered = {"V2-BARRATT-31P2-61": (26,), "V2-BARRATT-31P2-64": (25,545),
+    covered = {"V2-BARRATT-31P2-35": (602,603), "V2-BARRATT-31P2-36": (605,606),
+               "V2-BARRATT-31P2-46": (526,625,626), "V2-BARRATT-31P2-56": (254,623,624),
+               "V2-BARRATT-31P2-61": (26,), "V2-BARRATT-31P2-64": (25,545),
                "V2-BARRATT-31P2-65": (100,101), "V2-BARRATT-31P2-70": (98,),
                "V2-BARRATT-31P2-20": (542,543),
                "V2-BARRATT-31P1-38": (470,471), "V2-BARRATT-31P1-39": (472,473),

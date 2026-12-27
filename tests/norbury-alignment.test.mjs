@@ -231,7 +231,7 @@ test('southern loop connects both ends and separates the western plot pairs', ()
   const street = id => roads.find(r => r.id === 'wg32b-'+id).pts;
   const court = street('southern-court');
   assert.deepEqual(court[0],street('west-perimeter').at(-3));
-  assert.deepEqual(court.at(-1),street('south-loop')[3]);
+  assert.deepEqual(court.at(-1),street('south-loop')[4]);
   assert.deepEqual(street('mews-west').at(-1),street('south-loop')[0]);
   const roof = n => plots.find(p => p.id === 'V2-BARRATT-'+n).footprint;
   for (const n of [545,558,...Array.from({length:13},(_,i)=>25+i)]) {
@@ -312,4 +312,28 @@ test('park frontage keeps the DWH party walls and the Barratt gardens separate',
     assert.equal(driveways.filter(d=>d.plotId===g.plotId && d.bay).length,2);
   }
   assert.deepEqual(gardens.filter(g=>g.reviewStatus==='withheld' && g.conflict!=='shared block').map(g=>g.id),[]);
+});
+
+test('southern terraces share party walls and both parking courts join their streets',()=>{
+  const {roads}=read('public/data/town-context.json');
+  const road=id=>roads.find(r=>r.id==='wg32b-'+id).pts;
+  const joins=(from,to,index=0)=>assert.ok(road(to).some(q=>q.every((v,i)=>v===road(from).at(index)[i])));
+  joins('terrace-street','middle-cross');
+  joins('terrace-street','south-loop',-1);
+  joins('flats-court','terrace-street');
+  joins('terrace-court','south-loop');
+  const {plots}=read('public/data/willow-grove-plots.json');
+  const {gardens,driveways}=read('public/data/site-details.json');
+  const roof=n=>plots.find(p=>p.id==='V2-BARRATT-'+n).footprint;
+  for(const row of [[254,624,623],[622,621,620],[526,626,625],[603,602],[605,606],[514],[604]]){
+    row.forEach((n,i)=>{
+      const id='V2-BARRATT-'+n;
+      assert.equal(gardens.filter(g=>g.plotId===id && g.reviewStatus==='indicative').length,1,id);
+      assert.equal(driveways.filter(d=>d.plotId===id && d.bay).length,[514,622,623].includes(n)?1:2,id);
+      if(i){
+        assert.deepEqual(roof(row[i-1])[1],roof(n)[0]);
+        assert.deepEqual(roof(row[i-1])[2],roof(n)[3]);
+      }
+    });
+  }
 });

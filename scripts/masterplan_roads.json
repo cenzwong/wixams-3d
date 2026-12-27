@@ -773,6 +773,46 @@
       ]
     },
     {
+      "id": "wg32b-terrace-street",
+      "source": "developer_site_plan",
+      "plan": "barratt_31_2b",
+      "cls": "residential",
+      "status": "in_build",
+      "px": [
+        [799.805, 922.007],
+        [771.504, 1005.714],
+        [719.824, 1126.350],
+        [696.445, 1186.669],
+        [686.602, 1237.139],
+        [682.910, 1303.612],
+        [679.219, 1372.547],
+        [679.219, 1427.941]
+      ]
+    },
+    {
+      "id": "wg32b-flats-court",
+      "source": "developer_site_plan",
+      "plan": "barratt_31_2b",
+      "cls": "service",
+      "status": "in_build",
+      "px": [
+        [682.910, 1303.612],
+        [833.027, 1308.536]
+      ]
+    },
+    {
+      "id": "wg32b-terrace-court",
+      "source": "developer_site_plan",
+      "plan": "barratt_31_2b",
+      "cls": "service",
+      "status": "in_build",
+      "px": [
+        [994.219, 1456.254],
+        [992.988, 1329.463],
+        [995.449, 1207.595]
+      ]
+    },
+    {
       "id": "wg32b-park-court",
       "source": "developer_site_plan",
       "plan": "barratt_31_2b",
