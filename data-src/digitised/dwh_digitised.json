@@ -15702,27 +15702,27 @@
       "bedrooms": 4,
       "storeys": 2,
       "heightM": 8.4,
-      "widthM": 9.24,
-      "depthM": 12.01,
-      "orientationDeg": 22.3,
-      "x": -80.61,
-      "z": 341.82,
+      "widthM": 7.74,
+      "depthM": 8.82,
+      "orientationDeg": 20.2,
+      "x": -82.84,
+      "z": 333.47,
       "footprint": [
         [
-          -87.16,
-          345.63
+          -88.03,
+          336.41
         ],
         [
-          -82.61,
-          334.51
+          -80.79,
+          339.15
         ],
         [
-          -74.06,
-          338.01
+          -77.56,
+          330.2
         ],
         [
-          -78.61,
-          349.13
+          -84.98,
+          328.13
         ]
       ],
       "planningStatus": "reserved_matters_approved",
@@ -15758,7 +15758,8 @@
           "observedAt": "2026-12-25"
         }
       ],
-      "lastVerified": "2026-12-25"
+      "lastVerified": "2026-12-25",
+      "geometryNote": "Indicative DWH 1D sales roof registered locally against Barratt 2B park frontage."
     },
     {
       "id": "V2-DWH-31P1-42",
@@ -15776,27 +15777,27 @@
       "bedrooms": 4,
       "storeys": 2,
       "heightM": 8.4,
-      "widthM": 8.99,
-      "depthM": 11.9,
-      "orientationDeg": 200.8,
-      "x": -69.58,
-      "z": 346.26,
+      "widthM": 7.77,
+      "depthM": 8.82,
+      "orientationDeg": 20.2,
+      "x": -71.95,
+      "z": 337.19,
       "footprint": [
         [
-          -63.26,
-          342.29
+          -77.16,
+          340.25
         ],
         [
-          -67.48,
-          353.42
+          -69.81,
+          342.77
         ],
         [
-          -75.89,
-          350.23
+          -66.73,
+          333.79
         ],
         [
-          -71.68,
-          339.1
+          -74.11,
+          331.97
         ]
       ],
       "planningStatus": "reserved_matters_approved",
@@ -15832,7 +15833,8 @@
           "observedAt": "2026-12-25"
         }
       ],
-      "lastVerified": "2026-12-25"
+      "lastVerified": "2026-12-25",
+      "geometryNote": "Indicative DWH 1D sales roof registered locally against Barratt 2B park frontage."
     },
     {
       "id": "V2-BARRATT-31P1-36",
@@ -29749,27 +29751,27 @@
       "bedrooms": 3,
       "storeys": 2,
       "heightM": 8.4,
-      "widthM": 5.73,
-      "depthM": 9.55,
-      "orientationDeg": 42.7,
-      "x": -45.55,
-      "z": 361.32,
+      "widthM": 4.47,
+      "depthM": 9.01,
+      "orientationDeg": 40.5,
+      "x": -44.87,
+      "z": 349.62,
       "footprint": [
         [
-          -51.0,
-          360.19
+          -49.49,
+          351.61
         ],
         [
-          -47.12,
-          355.98
+          -46.05,
+          354.46
         ],
         [
-          -40.09,
-          362.45
+          -40.29,
+          347.67
         ],
         [
-          -43.97,
-          366.66
+          -43.64,
+          344.76
         ]
       ],
       "planningStatus": "reserved_matters_approved",
@@ -29805,7 +29807,8 @@
           "observedAt": "2026-12-25"
         }
       ],
-      "lastVerified": "2026-12-25"
+      "lastVerified": "2026-12-25",
+      "geometryNote": "Indicative DWH 1D sales roof registered locally against Barratt 2B park frontage."
     },
     {
       "id": "V2-DWH-31P1-47-P235",
@@ -29823,27 +29826,27 @@
       "bedrooms": 3,
       "storeys": 2,
       "heightM": 8.4,
-      "widthM": 5.73,
-      "depthM": 9.55,
-      "orientationDeg": 42.7,
-      "x": -41.56,
-      "z": 357.0,
+      "widthM": 4.33,
+      "depthM": 9.03,
+      "orientationDeg": 39.9,
+      "x": -48.22,
+      "z": 346.75,
       "footprint": [
         [
-          -47.02,
-          355.87
+          -52.77,
+          348.78
         ],
         [
-          -43.14,
-          351.66
+          -49.49,
+          351.61
         ],
         [
-          -36.11,
-          358.13
+          -43.64,
+          344.76
         ],
         [
-          -39.99,
-          362.34
+          -46.98,
+          341.85
         ]
       ],
       "planningStatus": "reserved_matters_approved",
@@ -29879,7 +29882,8 @@
           "observedAt": "2026-12-25"
         }
       ],
-      "lastVerified": "2026-12-25"
+      "lastVerified": "2026-12-25",
+      "geometryNote": "Indicative DWH 1D sales roof registered locally against Barratt 2B park frontage."
     },
     {
       "id": "V2-DWH-31P1-44-P237",
@@ -29897,27 +29901,27 @@
       "bedrooms": 3,
       "storeys": 2,
       "heightM": 8.4,
-      "widthM": 6.44,
-      "depthM": 9.62,
-      "orientationDeg": 23.0,
-      "x": -59.07,
-      "z": 353.22,
+      "widthM": 4.35,
+      "depthM": 8.91,
+      "orientationDeg": 18.1,
+      "x": -62.76,
+      "z": 340.11,
       "footprint": [
         [
-          -64.76,
-          354.31
+          -66.22,
+          343.62
         ],
         [
-          -62.24,
-          348.38
+          -62.1,
+          345.03
         ],
         [
-          -53.38,
-          352.14
+          -59.27,
+          336.64
         ],
         [
-          -55.9,
-          358.07
+          -63.45,
+          335.15
         ]
       ],
       "planningStatus": "reserved_matters_approved",
@@ -29953,7 +29957,8 @@
           "observedAt": "2026-12-25"
         }
       ],
-      "lastVerified": "2026-12-25"
+      "lastVerified": "2026-12-25",
+      "geometryNote": "Indicative DWH 1D sales roof registered locally against Barratt 2B park frontage."
     },
     {
       "id": "V2-DWH-31P1-44-P236",
@@ -29971,27 +29976,27 @@
       "bedrooms": 3,
       "storeys": 2,
       "heightM": 8.4,
-      "widthM": 6.44,
-      "depthM": 9.62,
-      "orientationDeg": 23.0,
-      "x": -56.5,
-      "z": 347.17,
+      "widthM": 4.38,
+      "depthM": 8.85,
+      "orientationDeg": 18.6,
+      "x": -58.63,
+      "z": 341.57,
       "footprint": [
         [
-          -62.19,
-          348.26
+          -62.1,
+          345.03
         ],
         [
-          -59.67,
-          342.33
+          -58.01,
+          346.59
         ],
         [
-          -50.81,
-          346.09
+          -55.15,
+          338.04
         ],
         [
-          -53.33,
-          352.02
+          -59.27,
+          336.64
         ]
       ],
       "planningStatus": "reserved_matters_approved",
@@ -30027,7 +30032,8 @@
           "observedAt": "2026-12-25"
         }
       ],
-      "lastVerified": "2026-12-25"
+      "lastVerified": "2026-12-25",
+      "geometryNote": "Indicative DWH 1D sales roof registered locally against Barratt 2B park frontage."
     },
     {
       "id": "V2-DWH-31P1-39-P240",

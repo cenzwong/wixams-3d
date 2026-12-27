@@ -53,6 +53,14 @@ def main():
         f"{statuses['unverified']} inferred garden records stay off the map. A null revision means the sheet revision is unconfirmed.",
         '', 'Withheld traces', ''])
     lines.extend(f"- {g['id']} ({g['conflict']})" for g in details['gardens'] if g.get('conflict'))
+    lines.extend(['', '## East park registration', '',
+        'DWH 1D plots 234–239 use a local fit to the neighbouring roofs printed in grey on Barratt 2B. '
+        'Coordinates on the 1D crop start at (805,433) and use 145% scale. '
+        'The four crop → 2B controls are (144,535) → (1410,277), (254,374) → (1518,276), '
+        '(345,315) → (1571,296) and (430,245) → (1626,315). '
+        'These are training points. The fit is indicative and should not be extrapolated to the rest of 1D.',
+        '', 'The parking aisle beside plots 252–255 terminates at the parking court on 2B. '
+        'Its far end is intentionally open in the topology report. Plot 255 has a marked bay and no identifiable private lawn.'])
     lines.extend(['', '## South edge registration', '',
         'Council sheet V41009-102-O at double resolution from pixel (282, 717), compared with Barratt 2B at 2048 px. '
         'Six training pairs (council → sales) were (82,82) → (304,1221), (155,162) → (359,1271), (261,91) → (427,1217), '

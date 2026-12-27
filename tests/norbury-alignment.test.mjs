@@ -297,3 +297,19 @@ test('eastern shared parking aisle connects to park road without inventing a coa
     assert.equal(driveways.filter(d=>d.plotId===id && d.bay).length,n===255?1:2);
   }
 });
+
+test('park frontage keeps the DWH party walls and the Barratt gardens separate',()=>{
+  const {plots}=read('public/data/developer-plans.json');
+  const {gardens,driveways}=read('public/data/site-details.json');
+  const roof=n=>plots.find(p=>p.id.startsWith('V2-DWH-31P1-') && Number(p.plotNumber)===n).footprint;
+  for(const n of [235,237]){
+    assert.deepEqual(roof(n)[1],roof(n-1)[0]);
+    assert.deepEqual(roof(n)[2],roof(n-1)[3]);
+  }
+  for(let n=242;n<=248;n++){
+    const g=gardens.find(g=>g.id==='GDN-2B-'+n);
+    assert.equal(g.reviewStatus,'indicative',g.id);
+    assert.equal(driveways.filter(d=>d.plotId===g.plotId && d.bay).length,2);
+  }
+  assert.deepEqual(gardens.filter(g=>g.reviewStatus==='withheld' && g.conflict!=='shared block').map(g=>g.id),[]);
+});

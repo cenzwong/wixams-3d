@@ -6,7 +6,7 @@ Rebuilt by `npm run data`. A linked trace has one explicitly drawn 1B or 2B gard
 |---|---:|---:|---:|
 | tc-urban-civic-26-00991-rem | 6 | 0 | 6 |
 | v2-barratt-31-1b-sales | 61 | 7 | 54 |
-| v2-barratt-31-2b-sales | 149 | 103 | 46 |
+| v2-barratt-31-2b-sales | 149 | 110 | 39 |
 | v2-barratt-r8r9-2025-sales | 142 | 0 | 142 |
 | v2-dwh-barratt-parcel31-ph1 | 116 | 0 | 116 |
 | v2-dwh-barratt-parcel31-ph2 | 217 | 10 | 207 |
@@ -22,12 +22,18 @@ Rebuilt by `npm run data`. A linked trace has one explicitly drawn 1B or 2B gard
 
 ## Private boundaries
 
-120 indicative gardens and 428 unique fence segments pass the display checks. 1445 inferred garden records stay off the map. A null revision means the sheet revision is unconfirmed.
+127 indicative gardens and 460 unique fence segments pass the display checks. 1433 inferred garden records stay off the map. A null revision means the sheet revision is unconfirmed.
 
 Withheld traces
 
 - GDN-2B-481 (shared block)
 - GDN-2B-482 (shared block)
+
+## East park registration
+
+DWH 1D plots 234–239 use a local fit to the neighbouring roofs printed in grey on Barratt 2B. Coordinates on the 1D crop start at (805,433) and use 145% scale. The four crop → 2B controls are (144,535) → (1410,277), (254,374) → (1518,276), (345,315) → (1571,296) and (430,245) → (1626,315). These are training points. The fit is indicative and should not be extrapolated to the rest of 1D.
+
+The parking aisle beside plots 252–255 terminates at the parking court on 2B. Its far end is intentionally open in the topology report. Plot 255 has a marked bay and no identifiable private lawn.
 
 ## South edge registration
 
@@ -65,10 +71,10 @@ Four separate roof corners test local sheet agreement. They cannot establish sur
 
 ### v2-barratt-31-2b-sales
 
-- V2-BARRATT-248, V2-BARRATT-254, V2-BARRATT-255, V2-BARRATT-31P2-10, V2-BARRATT-32B-242, V2-BARRATT-32B-243, V2-BARRATT-32B-244, V2-BARRATT-32B-245, V2-BARRATT-32B-246, V2-BARRATT-32B-247, V2-BARRATT-514, V2-BARRATT-526
-- V2-BARRATT-564, V2-BARRATT-565, V2-BARRATT-566, V2-BARRATT-567, V2-BARRATT-572, V2-BARRATT-573, V2-BARRATT-575, V2-BARRATT-576, V2-BARRATT-578, V2-BARRATT-579, V2-BARRATT-580, V2-BARRATT-602
-- V2-BARRATT-603, V2-BARRATT-604, V2-BARRATT-605, V2-BARRATT-606, V2-BARRATT-620, V2-BARRATT-621, V2-BARRATT-622, V2-BARRATT-623, V2-BARRATT-624, V2-BARRATT-625, V2-BARRATT-626, V2-BARRATT-627
-- V2-BARRATT-628, V2-BARRATT-629, V2-BARRATT-630, V2-BARRATT-631, V2-BARRATT-632, V2-BARRATT-633, V2-BARRATT-634, V2-BARRATT-635, V2-BARRATT-636, V2-BARRATT-637
+- V2-BARRATT-254, V2-BARRATT-255, V2-BARRATT-31P2-10, V2-BARRATT-514, V2-BARRATT-526, V2-BARRATT-564, V2-BARRATT-565, V2-BARRATT-566, V2-BARRATT-567, V2-BARRATT-572, V2-BARRATT-573, V2-BARRATT-575
+- V2-BARRATT-576, V2-BARRATT-578, V2-BARRATT-579, V2-BARRATT-580, V2-BARRATT-602, V2-BARRATT-603, V2-BARRATT-604, V2-BARRATT-605, V2-BARRATT-606, V2-BARRATT-620, V2-BARRATT-621, V2-BARRATT-622
+- V2-BARRATT-623, V2-BARRATT-624, V2-BARRATT-625, V2-BARRATT-626, V2-BARRATT-627, V2-BARRATT-628, V2-BARRATT-629, V2-BARRATT-630, V2-BARRATT-631, V2-BARRATT-632, V2-BARRATT-633, V2-BARRATT-634
+- V2-BARRATT-635, V2-BARRATT-636, V2-BARRATT-637
 
 ### v2-barratt-r8r9-2025-sales
 
