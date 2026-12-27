@@ -159,6 +159,21 @@ export function createDetailPanel(container, {
     const alignWarning = plot.alignmentWarning || linkedPlan?.alignment?.uncertaintyNote || null;
 
     const matchedGarden = gardenByPlotId.get(plot.id);
+    const bays = siteDetails?.driveways?.filter(d => d.plotId === plot.id && d.bay) || [];
+    const dimensions = bays.length && matchedGarden ? `
+      <details class="detail-disclosure">
+        <summary>Plan estimates · ${bays.length} tandem spaces</summary>
+        <p>House model · ${plot.widthM.toFixed(1)} × ${plot.depthM.toFixed(1)} m</p>
+        <p>Garden perimeter runs from the rear wall · ${matchedGarden.pts.slice(1).map((a,i) => {
+          const b = matchedGarden.pts[(i+2)%matchedGarden.pts.length];
+          return Math.hypot(a[0]-b[0], a[1]-b[1]).toFixed(1);
+        }).join(' / ')} m</p>
+        ${bays.map(({bay,pts:[a,b,c,d]}) => {
+          const length = (p,q) => Math.hypot(p[0]-q[0],p[1]-q[1]);
+          return `<p>Bay ${bay} · ${((length(a,b)+length(c,d))/2).toFixed(1)} × ${((length(a,d)+length(b,c))/2).toFixed(1)} m</p>`;
+        }).join('')}
+        <p class="detail-context">Scaled from 1B and 2B sales drawings. Garden includes paving. Bay widths are averages. Allow for drawing error.</p>
+      </details>` : '';
     const specs = [
       plot.unitCount > 1 ? `${plot.unitCount} units` : null,
       plot.bedrooms ? `${plot.bedrooms} bed` : null,
@@ -274,6 +289,7 @@ export function createDetailPanel(container, {
         <p class="detail-context">Rear turf and outdoor tap included. Tap position unknown. Garden boundaries are indicative.</p>
         <label><input type="checkbox" id="solar-preview"> Preview two rear solar panels</label>
         <p class="detail-context">Illustration only. Panel count and roof position unverified.</p>` : ''}
+      ${dimensions}
       ${heroBlock}
 
       <div class="detail-actions">

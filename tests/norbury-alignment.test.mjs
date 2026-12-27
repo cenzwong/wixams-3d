@@ -5,14 +5,22 @@ import { readFileSync } from 'node:fs';
 const read = p => JSON.parse(readFileSync(p, 'utf8'));
 test('1B paired gardens touch rear walls and share a boundary', () => {
   const plots = read('public/data/willow-grove-plots.json').plots;
-  const gardens = read('public/data/site-details.json').gardens;
-  const pair = ['475','476'].map(n => {
+  const {gardens, driveways, fences} = read('public/data/site-details.json');
+  const pair = ['475','476','474'].map(n => {
     const id = 'V2-BARRATT-' + n;
     const p = plots.find(p => p.id === id);
     const gs = gardens.filter(g => g.plotId === id);
     assert.equal(gs.length, 1);
     assert.deepEqual(gs[0].pts.slice(0,2), p.footprint.slice(0,2));
-    assert.ok(gs[0].areaM2 > 25 && gs[0].areaM2 < 40);
+    assert.equal(driveways.filter(d => d.plotId === id && d.bay).length, 2);
+    assert.ok(Math.abs(gs[0].areaM2 - ({474:106,475:48,476:78})[n]) < 1);
+    const pts = gs[0].pts;
+    for (let i=1; i<pts.length; i++) {
+      const near = (a,b) => Math.hypot(a[0]-b[0],a[1]-b[1]) < 0.04;
+      const a = pts[i], b = pts[(i+1)%pts.length];
+      assert.equal(fences.filter(f => (near(f.p0,a) && near(f.p1,b)) ||
+        (near(f.p1,a) && near(f.p0,b))).length, 1);
+    }
     return gs[0];
   });
   const shared = pair[0].pts.filter(p => pair[1].pts.some(q => Math.hypot(p[0]-q[0],p[1]-q[1]) < 0.04));

@@ -50,7 +50,7 @@ def realign_1b(wg: dict, mp: dict) -> tuple[dict, dict]:
     Fits a 6-anchor 2D similarity from ISP (configs[1]) local XZ coordinates
     into the 2048x1287 barratt_31_1b image transform stored in masterplan_roads.json,
     re-orients non-hero footprints toward the nearest 1B residential carriageway,
-    and preserves Plot 476's exact Norbury dimensions (4.06 x 9.00 m) and 107 deg bearing.
+    and preserves Plot 476's indicative Norbury dimensions (4.06 x 9.00 m) and 107 deg bearing.
     """
     mp_1b = mp["meta"]["transforms"]["barratt_31_1b"]
     tf_1b_2048 = gu.scale_transform_for_image(mp_1b, 2520, 1584, 2048, 1287)
@@ -490,13 +490,19 @@ def main() -> None:
     wg, _ = realign_1b(wg, mp)
     wg, _ = realign_2b(wg, mp)
     wg = resolve_terrace_overlaps(wg, ctx)
-    # Shared gable on the 1B roof plan. Use the measured 476 depth and
+    # Shared gable on the 1B roof plan. Use the indicative 476 depth and
     # scale the neighbouring half to the visible party wall (illustrative).
     pair = {str(p["plotNumber"]): p for p in wg["plots"]}
     home, neighbour = pair["476"], pair["475"]
     # Trace the centre of the orange roof on the 1B sales sheet. The ISP
     # marker is a label anchor and is offset from this roof centre.
-    tf_1b_2048 = json.loads((Path(__file__).resolve().parent / "developer_plans_locked.json").read_text())["transforms"]["barratt_31_1b"]
+    tf_1b_2048 = gu.scale_transform_for_image(mp["meta"]["transforms"]["barratt_31_1b"], 2520, 1584, 2048, 1287)
+    # Kingsley roof spans approximately 36 x 47 pixels on 1B.
+    kx, kz = gu.apply_tf(tf_1b_2048, 1373, 1017)
+    pair["474"].update(x=round(kx,2), z=round(kz,2), widthM=6.02, depthM=7.86,
+        orientationDeg=19, footprint=_oriented_rect(kx,kz,6.02,7.86,19),
+        lat=round(ORIGIN_LAT-kz/M_PER_LAT,6), lon=round(ORIGIN_LON+kx/M_PER_LON,6),
+        geometryNote="Indicative roof extent traced from 1B.")
     hx, hz = gu.apply_tf(tf_1b_2048, 1498.5, 1076.0)
     home.update(x=round(hx, 2), z=round(hz, 2),
                 footprint=_oriented_rect(hx, hz, 4.06, 9.0, 107.0),

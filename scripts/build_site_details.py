@@ -19,48 +19,69 @@ SRC = REPO / "data-src" / "digitised" / "site_details_digitised.json"
 DST = REPO / "public" / "data" / "site-details.json"
 
 
-def trace_norbury_gardens(data):
-    """Replace raster artefacts with attached garden edges on the 1B sales plan.
-
-    Garden depth is an approximate reading of the sheet, not a surveyed boundary.
+def trace_hazel_corner(data):
+    """1B pixels, checked against 2B ghost roofs and the Phase 1 layout.
+    The southern seam is faint on 1B. Use the visible 2B grass edge there.
     """
-    import math
-    from georef_utils import inv_tf, apply_tf
+    from georef_utils import apply_tf, inv_tf
     tf = json.loads((REPO / "scripts/developer_plans_locked.json").read_text())["transforms"]["barratt_31_1b"]
     plots = json.loads((DST.parent / "willow-grove-plots.json").read_text())["plots"]
-    pair = {p["plotNumber"]: p for p in plots if p["id"] in ("V2-BARRATT-475", "V2-BARRATT-476")}
-    ids = {p["id"] for p in pair.values()}
-    data["gardens"] = [g for g in data["gardens"] if g.get("plotId") not in ids]
-    def local_feature(points):
-        x, y = poly_centroid(points)
-        u, v = inv_tf(tf, x, y)
-        return 1410 < u < 1542 and 1005 < v < 1104
-    data["fences"] = [f for f in data["fences"] if not local_feature([f["p0"], f["p1"]])]
-    # Two bays beside the 476 roof, traced from the sales sheet.
-    data["driveways"] = [d for d in data["driveways"] if not local_feature(d["pts"])]
-    parking = [(1473,1085),(1521,1101),(1518,1112),(1469,1096)]
-    data["driveways"].append(dict(kind="block_paving", plotId="V2-BARRATT-476",
-        sitePlanId=pair["476"]["sitePlanId"],
-        pts=[[round(n,2) for n in apply_tf(tf,u,v)] for u,v in parking]))
+    homes = {p["plotNumber"]: p for p in plots if p["id"] in
+             ("V2-BARRATT-474", "V2-BARRATT-475", "V2-BARRATT-476")}
+
+    def point(u, v):
+        return [round(n, 2) for n in apply_tf(tf, u, v)]
+
+    # Replace the raster fragments including the unassigned duplicate lawn.
+    def replaced(q):
+        u, v = inv_tf(tf, *q)
+        return 1325 < u < 1540 and 1015 < v < 1106
+
+    obsolete = {tuple(q) for g in data["gardens"] if g["id"] in
+                {"GDN-96","GDN-97","GDN-98","GDN-99","GDN-100"} for q in g["pts"]}
+    data["driveways"] = [d for d in data["driveways"] if not
+                         rc.point_in_poly(*poly_centroid(d["pts"]), [point(*q) for q in
+                         [(1404,987),(1437,999),(1418,1054),(1384,1041)]])]
+    data["gardens"] = [g for g in data["gardens"] if g["id"] not in
+                       {"GDN-96", "GDN-97", "GDN-98", "GDN-99", "GDN-100"}]
+    data["fences"] = [f for f in data["fences"] if not (tuple(f["p0"]) in obsolete and tuple(f["p1"]) in obsolete) and not
+                      replaced([(a+b)/2 for a,b in zip(f["p0"], f["p1"])])]
+    data["patios"] = [p for p in data["patios"] if not replaced(poly_centroid(p["pts"]))]
+
+    # Reuse vertices along each common boundary, including the parking return.
+    split, corner, rear = point(1427,1037), point(1418,1054), point(1407,1085)
+    outlines = {
+        "474": [corner, rear, point(1401,1104), point(1325,1076)],
+        "475": [split, point(1434,1019), point(1438,1013), point(1444,1010),
+                point(1451,1010), point(1487,1024)],
+        "476": [point(1473,1084), point(1470,1099), rear, corner, split],
+    }
     edges = set()
-    for number in ("475", "476"):
-        p = pair[number]
-        a, b = p["footprint"][:2]
-        angle = math.radians(p["orientationDeg"])
-        dx, dz = -math.sin(angle)*8.2, math.cos(angle)*8.2
-        c = [round(b[0]+dx, 2), round(b[1]+dz, 2)]
-        d = [round(a[0]+dx, 2), round(a[1]+dz, 2)]
-        pts = [a, b, c, d]
+    for number, tail in outlines.items():
+        p = homes[number]
+        pts = p["footprint"][:2] + tail
         area = abs(sum(x*v-u*z for (x,z),(u,v) in zip(pts, pts[1:]+pts[:1])))/2
         data["gardens"].append(dict(id="GDN-1B-"+number, plotId=p["id"], pts=pts,
-            areaM2=round(area, 1), sitePlanId=p["sitePlanId"], tone=1,
-            aspectDeg=287, aspectDir="WNW", geometryNote="Indicative depth from 1B sales plan"))
-        for x,y in [(b,c),(c,d),(d,a)]:
-            key = tuple(sorted((tuple(x),tuple(y))))
-            if key in edges:
-                continue
-            edges.add(key)
-            data["fences"].append(dict(kind="timber_fence", p0=x, p1=y))
+            areaM2=round(area, 1), sitePlanId=p["sitePlanId"], tone=int(number)%3,
+            aspectDeg=(p["orientationDeg"]+180)%360, aspectDir="SSW" if number=="474" else "WNW",
+            geometryNote="Estimated enclosure from 1B and 2B sales plans, including paved areas."))
+        for a,b in zip(pts[1:], pts[2:]+pts[:1]):
+            key = tuple(sorted(tuple(round(v,1) for v in q) for q in (a,b)))
+            if key not in edges:
+                edges.add(key)
+                data["fences"].append(dict(kind="brick_wall" if number=="475" and a!=pts[1]
+                                           else "timber_fence", p0=a, p1=b))
+
+    # Each labelled tandem drive split at its painted divider.
+    for number, cross_sections in {
+        "474": [((1404,987),(1420,993)), ((1394,1014),(1410,1020)), ((1384,1041),(1400,1047))],
+        "475": [((1420,993),(1437,999)), ((1410,1020),(1427,1026)), ((1400,1047),(1418,1054))],
+        "476": [((1473,1084),(1470,1099)), ((1501,1093),(1498,1105)), ((1531,1100),(1527,1112))],
+    }.items():
+        p = homes[number]
+        for i, ((a,b),(c,d)) in enumerate(zip(cross_sections,cross_sections[1:])):
+            data["driveways"].append(dict(kind="block_paving", plotId=p["id"], bay=i+1,
+                sitePlanId=p["sitePlanId"], pts=[point(*q) for q in (a,b,d,c)]))
 
 
 def reconcile_traces(data, roads):
@@ -144,7 +165,7 @@ def main() -> None:
     if not SRC.exists():
         raise FileNotFoundError(f"Missing canonical site details source: {SRC}")
     data = json.loads(SRC.read_text(encoding="utf-8"))
-    trace_norbury_gardens(data)
+    trace_hazel_corner(data)
     reconcile_traces(data, json.loads((DST.parent / "town-context.json").read_text())["roads"])
     DST.write_text(json.dumps(data, separators=(",", ":")), encoding="utf-8")
     counts = data.get("metadata", {}).get("counts", {})
