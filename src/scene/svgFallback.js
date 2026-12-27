@@ -1,3 +1,4 @@
+import {latLonToScene} from '../data/projection.js';
 import { DEVELOPER_STYLES, formatPlotPrice } from '../data/filters.js';
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
@@ -12,7 +13,7 @@ function el(tag, attrs = {}, text = null) {
 }
 
 function ptsAttr(pts) {
-  return pts.map(([x, z]) => `${x.toFixed(1)},${z.toFixed(1)}`).join(' ');
+  return pts.map(([x, z]) => `${x},${z}`).join(' ');
 }
 
 function escHtml(s) {
@@ -34,6 +35,18 @@ export function mountSvgFallback(stage, uiRoot, data, { reason = 'WebGL unavaila
   const ctx = data.context || {};
   const plots = data.allPlots || [...(data.plots?.plots || []), ...(data.developerPlans?.plots || [])];
   const parcels = data.developerParcels || data.developerPlans?.parcels || [];
+
+  const villages = (data.zones?.features || []).filter(f =>
+    f.properties.category === 'village' && f.geometry.type === 'Polygon'
+  ).map(({properties,geometry}) => ({
+    ...properties, pts: geometry.coordinates[0].map(([lon,lat]) => {
+      const {x,z} = latLonToScene(lat,lon);
+      return [x,z];
+    })
+  }));
+  const greenway = parcels.filter(p => p.id.endsWith('-greenway-view'));
+  const zones = greenway.length ? [{id:'greenway-view',name:'Greenway View',pts:greenway.flatMap(p=>p.pts)}] : [];
+  const places = [...villages,...zones,...parcels];
 
   const ROAD_STYLE = {
     trunk: { w: 11.5, c: '#565e66' },
@@ -67,7 +80,15 @@ export function mountSvgFallback(stage, uiRoot, data, { reason = 'WebGL unavaila
   const gOsmBldgs = el('g', { id: 'svg-osm-bldgs' });
   const gPlots = el('g', { id: 'svg-plots' });
   const gLabels = el('g', { id: 'svg-labels' });
-  svg.append(gGreens, gWater, gParcels, gRoads, gOsmBldgs, gPlots, gLabels);
+  const lawns = el('g', {id:'svg-lawns', fill:'#accb88','pointer-events':'none'});
+  const fences = el('g', {id:'svg-fences', stroke:'#795c44','stroke-width':0.14,'pointer-events':'none'});
+  for (const g of data.siteDetails?.gardens || []) {
+    lawns.append(el('polygon', {points:ptsAttr(g.pts), 'data-plot':g.plotId}));
+  }
+  for (const f of data.siteDetails?.fences || []) {
+    fences.append(el('polyline', {points:ptsAttr([f.p0,f.p1]), fill:'none'}));
+  }
+  svg.append(gGreens, gWater, gParcels, lawns, gRoads, gOsmBldgs, fences, gPlots, gLabels);
 
   const greenColors = { grass: '#ccdab8', park: '#bad0a4', wood: '#9cb48a', pitch: '#a4c48c' };
   for (const g of ctx.greens || []) {
@@ -165,11 +186,17 @@ export function mountSvgFallback(stage, uiRoot, data, { reason = 'WebGL unavaila
     gLabels.appendChild(lbl);
   }
 
+  const villageLabels = el('g');
+  for (const v of villages) {
+    const [x,y] = v.centroidXZ;
+    villageLabels.append(el('text',{x,y,'text-anchor':'middle',class:'svg-parcel-label'},v.name.split(' - ').at(-1)));
+  }
+  svg.append(villageLabels);
   stage.appendChild(svg);
 
   // Header + notice + quick jump controls + detail card
   const bar = document.createElement('header');
-  bar.className = 'topbar';
+  bar.className = 'topbar svg-header';
   bar.innerHTML = `
     <div class="topbar__brand">
       <div>
@@ -179,13 +206,16 @@ export function mountSvgFallback(stage, uiRoot, data, { reason = 'WebGL unavaila
     </div>
     <nav class="topbar__views">
       <button type="button" class="view-pill" id="svg-jump-476">Plot 476</button>
-      <button type="button" class="view-pill" id="svg-jump-dwh">DWH R6–R7</button>
-      <button type="button" class="view-pill" id="svg-jump-dwh-r1a">DWH R1a</button>
-      <button type="button" class="view-pill" id="svg-jump-tilia">Tilia GW</button>
-      <button type="button" class="view-pill" id="svg-jump-hopkins">Hopkins GW</button>
+      <select aria-label="Go to development" id="svg-place">
+        <option value="">Whole town</option>
+        <option value="476">Plot 476</option>
+        ${[...villages,...zones].map(p => `<option value="${escHtml(p.id)}">${escHtml(p.name)}</option>`).join('')}
+        ${parcels.map(p => `<option value="${escHtml(p.id)}">${escHtml(p.name)} · ${escHtml(p.developer)}</option>`).join('')}
+      </select>
       <button type="button" class="view-pill" id="svg-jump-all">Whole Town</button>
     </nav>
     <div class="topbar__meta">
+      <label class="svg-toggle"><input type="checkbox" id="svg-fence-toggle" checked /> Indicative fences</label>
       <label class="svg-toggle"><input type="checkbox" id="svg-proposed" checked /> Proposed</label>
     </div>
   `;
@@ -216,7 +246,13 @@ export function mountSvgFallback(stage, uiRoot, data, { reason = 'WebGL unavaila
   function applyVb() {
     svg.setAttribute('viewBox', `${vb.x.toFixed(1)} ${vb.y.toFixed(1)} ${vb.w.toFixed(1)} ${vb.h.toFixed(1)}`);
     const pxPerM = (stage.clientWidth || window.innerWidth) / vb.w;
-    const targets = [25, 50, 100, 250, 500];
+    gLabels.setAttribute('display', pxPerM > 0.9 && pxPerM < 5 ? 'inline' : 'none');
+    villageLabels.setAttribute('display',pxPerM <= 0.9 ? 'inline' : 'none');
+    for (const label of [...gLabels.children,...villageLabels.children]) {
+      label.style.fontSize = (13/pxPerM)+'px';
+      label.style.strokeWidth = (3/pxPerM)+'px';
+    }
+    const targets = [2, 5, 10, 25, 50, 100, 250, 500];
     let best = 250;
     for (const m of targets) {
       if (m * pxPerM >= 55 && m * pxPerM <= 180) { best = m; break; }
@@ -231,31 +267,57 @@ export function mountSvgFallback(stage, uiRoot, data, { reason = 'WebGL unavaila
     applyVb();
   }
 
-  bar.querySelector('#svg-jump-476').onclick = () => {
+  function show476() {
     const p = plots.find((x) => x.id === 'V2-BARRATT-476');
-    if (p) { focusBox(p.x, p.z, 180); showCard(`Plot 476 · ${p.houseType}`, p.developer, formatPlotPrice(p), p.planningNote || ''); }
+    if (p) { picker.value='476'; focusBox(p.x, p.z, 180); showCard(`Plot 476 · ${p.houseType}`, p.developer, formatPlotPrice(p), p.planningNote || ''); }
   };
-  bar.querySelector('#svg-jump-dwh').onclick = () => {
-    const pr = parcels.find((x) => x.id === 'parcel-dwh-willow-grove');
-    if (pr) { focusBox(95, 25, 360); showCard(pr.name, pr.developer, `${pr.unitSummary} · ${pr.priceRangeLabel}`, pr.note); }
-  };
-  bar.querySelector('#svg-jump-dwh-r1a').onclick = () => {
-    const pr = parcels.find((x) => x.id === 'parcel-dwh-r1a');
-    if (pr) { focusBox(145, 210, 320); showCard(pr.name, pr.developer, `${pr.unitSummary} · ${pr.priceRangeLabel}`, pr.note); }
-  };
-  bar.querySelector('#svg-jump-tilia').onclick = () => {
-    const pr = parcels.find((x) => x.id === 'parcel-tilia-greenway-view');
-    if (pr) { focusBox(-585, 130, 340); showCard(pr.name, pr.developer, `${pr.unitSummary} · ${pr.priceRangeLabel}`, pr.note); }
-  };
-  bar.querySelector('#svg-jump-hopkins').onclick = () => {
-    const pr = parcels.find((x) => x.id === 'parcel-hopkins-greenway-view');
-    if (pr) { focusBox(-615, 245, 340); showCard(pr.name, pr.developer, `${pr.unitSummary} · ${pr.priceRangeLabel}`, pr.note); }
-  };
-  bar.querySelector('#svg-jump-all').onclick = () => { vb = { x: -1200, y: -900, w: 2200, h: 1700 }; applyVb(); };
-  bar.querySelector('#svg-proposed').onchange = (e) => {
-    conceptualVisible = e.target.checked;
+  const picker = bar.querySelector('#svg-place');
+  const fenceToggle = bar.querySelector('#svg-fence-toggle');
+  const renderFences = () => fences.setAttribute('display', fenceToggle.checked ? 'inline' : 'none');
+  function goToPlace(id) {
+    const parcel = places.find(p => p.id === id);
+    picker.value = parcel?.id || '';
+    card.hidden = true;
+    const points = parcel?.pts || [[-1200,-900],[1000,800],...places.flatMap(p=>p.pts || [])];
+    const xs = points.map(q=>q[0]), zs = points.map(q=>q[1]);
+    const left = Math.min(...xs), right = Math.max(...xs);
+    const top = Math.min(...zs), bottom = Math.max(...zs);
+    const w = stage.clientWidth, h = stage.clientHeight;
+    const pad = bar.getBoundingClientRect().bottom + 12;
+    const m = Math.max((right-left)/Math.max(1,w-44),(bottom-top)/Math.max(1,h-pad-52));
+    focusBox((left+right)/2,(top+bottom)/2-(pad-52)*m/2,h*m);
+  }
+  function navigate(id, refocus = true) {
+    const hash = new URLSearchParams(location.hash.slice(1));
+    hash.set('fallback','svg');
+    if (id) hash.set('place',id);
+    else hash.delete('place');
+    hash.set('proposed',conceptualVisible ? '1' : '0');
+    hash.set('fences',fenceToggle.checked ? '1' : '0');
+    history.pushState(null,'','#'+hash);
+    restore(refocus);
+  }
+  bar.querySelector('#svg-jump-476').onclick = () => navigate('476');
+  picker.onchange = () => navigate(picker.value);
+  bar.querySelector('#svg-jump-all').onclick = () => navigate('');
+  const proposed = bar.querySelector('#svg-proposed');
+  let selection = '';
+  function restore(refocus = true) {
+    const hash = new URLSearchParams(location.hash.slice(1));
+    selection = hash.get('place') || '';
+    if (refocus) {
+      if (selection === '476') show476();
+      else goToPlace(selection);
+    }
+    fenceToggle.checked = hash.get('fences') !== '0';
+    renderFences();
+    conceptualVisible = proposed.checked = hash.get('proposed') !== '0';
     for (const n of proposedNodes) n.setAttribute('display', conceptualVisible ? '' : 'none');
   };
+
+  proposed.onchange = () => { conceptualVisible = proposed.checked; navigate(selection, false); };
+  fenceToggle.onchange = () => navigate(selection, false);
+  window.addEventListener('popstate', restore);
 
   // Pan & Wheel Zoom
   let dragging = null;
@@ -284,8 +346,8 @@ export function mountSvgFallback(stage, uiRoot, data, { reason = 'WebGL unavaila
     applyVb();
   }, { passive: false });
 
-  window.addEventListener('resize', applyVb);
-  applyVb();
+  window.addEventListener('resize', () => focusBox(vb.x+vb.w/2,vb.y+vb.h/2,vb.h));
+  restore();
 
   window.__wixams = {
     mode: 'svg-fallback',

@@ -1951,3 +1951,20 @@ body.is-clean-view .detail-panel {
 #walk-hud .walk-pad button { height:50px; font-size:22px }
 .walk-pad button:first-child { grid-column:2 }
 .walk-pad button:nth-child(2) { grid-column:1 }
+
+.svg-header #svg-place {
+  min-width: 0;
+  max-width: min(32vw, 360px);
+  padding: 8px;
+  color: #1f4437;
+  background: white;
+  border: 1px solid #bacdc4;
+  border-radius: 8px;
+}
+@media (max-width: 920px) {
+  .svg-header.topbar { display: flex; flex-direction: column; height: auto; gap: 6px; }
+  .svg-header .topbar__brand { display: none; }
+  .svg-header .topbar__views { width: 100%; }
+  .svg-header #svg-place { flex: 2; max-width: 49%; }
+  .svg-header .topbar__meta { display: flex; gap: 18px; }
+}
