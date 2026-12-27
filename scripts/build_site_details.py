@@ -125,16 +125,16 @@ def trace_alder_corner(data):
         478: [pt(1149,541),bend,mid,split],
         479: [pt(1105,586),pt(1110,565),pt(1097,561),mid,bend],
         480: [pt(1144,619),pt(1112,616),pt(1104,612),pt(1100,604),pt(1105,586)],
-        481: [pt(1050,512),mid,split,end,by_id["GDN-1B-474"][-1]],
-        482: [pt(1011,492),by_id["GDN-1B-474"][-1],by_id["GDN-1B-473"][-1]],
-        483: [pt(975,475),pt(1011,492),by_id["GDN-1B-473"][-1],by_id["GDN-1B-472"][-2]],
+        481: [pt(1059,523),mid,split,end,by_id["GDN-1B-474"][-1]],
+        482: [pt(1027,511),by_id["GDN-1B-474"][-1],by_id["GDN-1B-473"][-1]],
+        483: [pt(975,475),pt(1027,511),by_id["GDN-1B-473"][-1],by_id["GDN-1B-472"][-2]],
     }
     edges = set()
     for f in data["fences"]:
         edges.add(tuple(sorted((tuple(f["p0"]),tuple(f["p1"])))))
     for n, tail in outlines.items():
         home = homes.get(n)
-        pts = home["footprint"][:2]+tail if home else [tail[0],{481:pt(1089,534),482:pt(1050,512),483:pt(1003,489)}[n]]+tail[1:]
+        pts = home["footprint"][:2]+tail if home else [tail[0],{481:pt(1092,536),482:pt(1059,523),483:pt(1011,503)}[n]]+tail[1:]
         area = abs(sum(x*v-u*y for (x,y),(u,v) in zip(pts,pts[1:]+pts[:1])))/2
         link = {"plotId":home["id"]} if home else {"blockId":"V2-BARRATT-31P2-"+("6" if n==483 else "10")}
         data["gardens"].append(dict(id=f"GDN-2B-{n}",planNumber=n,pts=pts,areaM2=round(area,1),
@@ -161,6 +161,65 @@ def trace_alder_corner(data):
                 pts = pts[1:]+pts[:1]
             data["driveways"].append(dict(kind="block_paving",planNumber=n,bay=i+1,
                 sitePlanId=homes[477]["sitePlanId"],pts=pts,**({"plotId":homes[n]["id"]} if n in homes else {})))
+
+
+def trace_west_row(data):
+    """2B pixel divisions along the north cross street and separate 489 corner."""
+    from georef_utils import apply_tf, inv_tf
+    tf = json.loads((REPO / "scripts/developer_plans_locked.json").read_text())["transforms"]["barratt_31_2b"]
+    def pt(x,y):
+        return [round(v,2) for v in apply_tf(tf,x,y)]
+
+    plots = [p for f in ("willow-grove-plots","developer-plans")
+             for p in json.loads((DST.parent / (f+".json")).read_text())["plots"]]
+    homes = {int(p["plotNumber"]):p for p in plots if p["id"].startswith("V2-BARRATT-")
+             and str(p["plotNumber"]) in {str(n) for n in [111,*range(483,494)]}}
+    old = {"GDN-124","GDN-244","GDN-2B-483"}
+    vertices = {tuple(q) for g in data["gardens"] if g["id"] in old for q in g["pts"]}
+    data["gardens"] = [g for g in data["gardens"] if g["id"] not in old]
+    data["fences"] = [f for f in data["fences"] if not all(tuple(f[k]) in vertices for k in ("p0","p1"))
+                      or any(f["p1"] in g["pts"] and f["p0"] in g["pts"]
+                             for g in data["gardens"] if g["id"].startswith("GDN-1B-"))]
+    data["patios"] = [p for p in data["patios"] if not any(850<x<1010 and 407<y<490
+                      for x,y in (inv_tf(tf,*q) for q in p["pts"]))]
+    data["driveways"] = [d for d in data["driveways"] if d.get("planNumber")!=483 and d.get("id")!="PG-117"]
+    edges = {tuple(sorted((tuple(f["p0"]),tuple(f["p1"])))) for f in data["fences"]}
+    def garden(n,tail):
+        p = homes[n]
+        pts = p["footprint"][:2]+tail
+        area = abs(sum(x*v-u*y for (x,y),(u,v) in zip(pts,pts[1:]+pts[:1])))/2
+        data["gardens"].append(dict(id=f"GDN-2B-{n}",planNumber=n,plotId=p["id"],
+            pts=pts,areaM2=round(area,1),sitePlanId=p["sitePlanId"],tone=n%3,
+            aspectDeg=(p["orientationDeg"]+180)%360,aspectDir="SSE" if n==489 else "NNE"))
+        for a,b in zip(pts[1:],pts[2:]+pts[:1]):
+            edge=tuple(sorted((tuple(a),tuple(b))))
+            if edge not in edges:
+                edges.add(edge)
+                data["fences"].append(dict(kind="timber_fence",p0=a,p1=b))
+
+    seam = {g["id"]:g["pts"] for g in data["gardens"]}
+    stations = [pt(732,335),pt(749,342),pt(779,352),pt(804,362),pt(836,375),
+                pt(880,391),pt(901,398),seam["GDN-1B-470"][-2],pt(937,393),
+                pt(959,401),seam["GDN-1B-472"][-2],seam["GDN-1B-473"][-1]]
+    for i,n in enumerate([493,111,492,491,490,488,487,486,485,484,483]):
+        garden(n,stations[i:i+2])
+    garden(489,[pt(1250,1129),pt(1269,1171),pt(1306,1154),pt(1325,1137),pt(1308,1101)])
+
+    # Parking labels read individually, including the transverse pair beside 490.
+    for n,x,y,count in [(493,683,433,2),(111,717,444,2),(492,741,453,2),
+                        (491,788,473,2),(490,814,483,2),(487,883,511,2),
+                        (486,907,520,2),(485,949,535,2),(484,973,544,2)]:
+        for i in range(count):
+            u,v=x+i*12,y+i*4.8
+            data["driveways"].append(dict(kind="block_paving",planNumber=n,plotId=homes[n]["id"],
+                layout="side-by-side",bay=i+1,sitePlanId=homes[n]["sitePlanId"],
+                pts=[pt(u,v),pt(u+12,v+4.8),pt(u+3,v+27.8),pt(u-9,v+23)]))
+    for n,sections in {489:[(1240,1084,1253,1077),(1252,1107,1265,1100),(1264,1130,1277,1123)],
+                       488:[(855,467,866,471),(846,490,857,494),(837,513,848,517)],
+                       483:[(1006,524,1018,528),(997,547,1009,551),(988,570,1000,574)]}.items():
+        for i,((a,b,c,d),(e,f,g,h)) in enumerate(zip(sections,sections[1:])):
+            data["driveways"].append(dict(kind="block_paving",planNumber=n,plotId=homes[n]["id"],
+                bay=i+1,sitePlanId=homes[n]["sitePlanId"],pts=[pt(a,b),pt(c,d),pt(g,h),pt(e,f)]))
 
 
 def reconcile_traces(data, roads):
@@ -246,6 +305,7 @@ def main() -> None:
     data = json.loads(SRC.read_text(encoding="utf-8"))
     trace_hazel_corner(data)
     trace_alder_corner(data)
+    trace_west_row(data)
     reconcile_traces(data, json.loads((DST.parent / "town-context.json").read_text())["roads"])
     DST.write_text(json.dumps(data, separators=(",", ":")), encoding="utf-8")
     counts = data.get("metadata", {}).get("counts", {})

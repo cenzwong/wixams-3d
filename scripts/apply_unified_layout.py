@@ -412,6 +412,10 @@ def main() -> None:
     # Keep mapped through roads. End the plan-only branches at their
     # mapped junctions instead of drawing parallel copies of the same road.
     branches = {r.get("id"): r for r in all_merged_roads}
+    # The 2B parking courts define the local bend between the phase junctions.
+    cross = branches["wg32b-north-cross-street"]
+    cross["pts"][2:3] = [[round(n,2) for n in gu.apply_tf(all_tfs["barratt_31_2b"],x,y)]
+                         for x,y in [(995,589),(850,536),(750,498),(660,461)]]
     sage = branches["tw2-sage-west"]
     sage["pts"] = sage["pts"][:2] + [[-268.8, -466.7]]
     loop = branches["tw2-mahogany-loop"]

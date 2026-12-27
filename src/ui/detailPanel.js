@@ -162,7 +162,7 @@ export function createDetailPanel(container, {
     const bays = siteDetails?.driveways?.filter(d => d.plotId === plot.id && d.bay) || [];
     const dimensions = bays.length && matchedGarden ? `
       <details class="detail-disclosure">
-        <summary>Plan estimates · ${bays.length} tandem spaces</summary>
+        <summary>Plan estimates · ${bays.length} parking ${bays.length === 1 ? "space" : "spaces"}</summary>
         <p>House model · ${plot.widthM.toFixed(1)} × ${plot.depthM.toFixed(1)} m</p>
         <p>Garden perimeter runs from the rear wall · ${matchedGarden.pts.slice(1).map((a,i) => {
           const b = matchedGarden.pts[(i+2)%matchedGarden.pts.length];

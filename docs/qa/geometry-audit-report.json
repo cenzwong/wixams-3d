@@ -1,8 +1,8 @@
 {
   "summary": {
-    "totalPlots": 1521,
+    "totalPlots": 1530,
     "willowGrovePlots": 341,
-    "developerPlanPlots": 1180,
+    "developerPlanPlots": 1189,
     "totalRoads": 1285,
     "carriagewayHits": 24,
     "carriagewayHitsBySource": {
@@ -12,7 +12,7 @@
     "kerbOnlyHits": 41,
     "genuineBuildingOverlaps": 30,
     "sharedWallContacts": 35,
-    "zeroNudgeChecked": 1174,
+    "zeroNudgeChecked": 1183,
     "zeroNudgeDisplaced": 0,
     "zeroNudgeMaxDeltaM": 0.0,
     "droppedCrossPlanDuplicates": 0,
@@ -639,7 +639,7 @@
       "parcel": "barratt-31-ph2-approved",
       "sitePlanId": "v2-dwh-barratt-parcel31-ph2",
       "roadIndex": 1250,
-      "segmentIndex": 8,
+      "segmentIndex": 11,
       "roadId": "wg32b-north-cross-street",
       "roadName": null,
       "source": "developer_site_plan",
@@ -687,7 +687,7 @@
       "parcel": "3-1-2b",
       "sitePlanId": "v2-barratt-31-2b-sales",
       "roadIndex": 1250,
-      "segmentIndex": 8,
+      "segmentIndex": 11,
       "roadId": "wg32b-north-cross-street",
       "roadName": null,
       "source": "developer_site_plan",
@@ -840,7 +840,7 @@
     }
   ],
   "zeroNudge": {
-    "checkedCount": 1174,
+    "checkedCount": 1183,
     "missingIds": [
       {
         "id": "V2-BARRATT-31P1-38",

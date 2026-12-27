@@ -10558,8 +10558,8 @@
       "units": 206
     },
     "v2-dwh-barratt-parcel31-ph2": {
-      "buildings": 229,
-      "units": 273
+      "buildings": 227,
+      "units": 263
     },
     "v2-dwh-willow-grove-r1a": {
       "buildings": 169,
@@ -10584,6 +10584,10 @@
     "tc-urban-civic-26-00991-rem": {
       "buildings": 6,
       "units": 6
+    },
+    "v2-barratt-31-2b-sales": {
+      "buildings": 11,
+      "units": 12
     }
   },
   "droppedOsmBuildings": 381,

@@ -57,8 +57,14 @@ test('2B enclosures have simple boundaries, two bays and no duplicated retail un
       assert.deepEqual(g.pts.slice(0,2), p.footprint.slice(0,2));
       assert.ok(p.orientationDeg > 90 && p.orientationDeg < 105);
     } else {
+      if (n === 483) {
+        const unit = blocks.find(p => p.id === g.plotId);
+        assert.equal(unit.plotNumber, '483');
+        assert.deepEqual(g.pts.slice(0,2), unit.footprint.slice(0,2));
+      } else {
       assert.ok(blocks.some(p => p.id === g.blockId));
       assert.ok(!g.plotId);
+      }
     }
     const edges = g.pts.map((p,i) => [p,g.pts[(i+1)%g.pts.length]]);
     for (const [a,b] of edges) {
@@ -67,5 +73,21 @@ test('2B enclosures have simple boundaries, two bays and no duplicated retail un
         assert.ok(!(turn(a,b,c)*turn(a,b,d)<0 && turn(c,d,a)*turn(c,d,b)<0), String(n));
       }
     }
+  }
+});
+
+test('2B north row resolves labels and separates 489 from 111', () => {
+  const {gardens,driveways} = read('public/data/site-details.json');
+  const homes = ['developer-plans','willow-grove-plots'].flatMap(name =>
+    read('public/data/'+name+'.json').plots);
+  for (const n of [111,484,485,486,487,488,489,490,491,492,493]) {
+    const matches = gardens.filter(g => g.planNumber === n);
+    assert.equal(matches.length,1);
+    const g = matches[0];
+    const p = homes.find(p => p.id === g.plotId);
+    assert.equal(String(p.plotNumber),String(n));
+    assert.deepEqual(g.pts.slice(0,2),p.footprint.slice(0,2));
+    assert.deepEqual(driveways.filter(d => d.plotId === p.id).map(d => d.bay),[1,2]);
+    assert.ok(n === 489 ? p.z > 460 : p.z < 400);
   }
 });
