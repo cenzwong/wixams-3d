@@ -984,6 +984,14 @@ def main() -> None:
     #    Collisions are reported via scripts/qa_geometry_audit.py and fixed in source space.
     all_plots_combined = list(wg["plots"]) + dev_plots
 
+    # Development ranges belong to the parcel card only. They cannot
+    # establish an asking price for a particular home or apartment block.
+    for plot in all_plots_combined:
+        if plot.get("priceBasis") == "development_guide":
+            plot.update(price=None, priceGuideMin=None, priceGuideMax=None,
+                        priceFormatted="Plot price unknown", priceBasis="not_published",
+                        priceSource=None)
+
     # Save willow-grove-plots.json (zero pipeline displacement)
     (DATA / "willow-grove-plots.json").write_text(json.dumps(wg, separators=(",", ":")), encoding="utf-8")
 

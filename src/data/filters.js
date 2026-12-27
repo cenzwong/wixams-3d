@@ -39,8 +39,8 @@ export const PRICE_STYLES = {
   '300k_400k': { label: '£300k – £400k', color: '#3d7da8', hex: 0x3d7da8 },
   '400k_500k': { label: '£400k – £500k', color: '#d18b2a', hex: 0xd18b2a },
   over_500k: { label: '£500k+', color: '#a84255', hex: 0xa84255 },
-  guide_only: { label: 'Wide Dev Guide', color: '#7b74a8', hex: 0x7b74a8 },
-  unpriced: { label: 'Affordable / TBC', color: '#8f969a', hex: 0x8f969a },
+  guide_only: { label: 'House-type guide', color: '#7b74a8', hex: 0x7b74a8 },
+  unpriced: { label: 'No plot price', color: '#8f969a', hex: 0x8f969a },
 };
 
 export const SALES_STYLES = {
@@ -77,7 +77,7 @@ export const VISUAL_MODES = [
 ];
 
 export function getPriceTier(plot) {
-  if (!plot) return 'unpriced';
+  if (!plot || plot.priceBasis === 'development_guide') return 'unpriced';
   if (typeof plot.price === 'number' && plot.price > 0) {
     if (plot.price < 300000) return 'under_300k';
     if (plot.price < 400000) return '300k_400k';
@@ -87,21 +87,17 @@ export function getPriceTier(plot) {
   const lo = plot.priceGuideMin;
   const hi = plot.priceGuideMax;
   if (typeof lo === 'number' && lo > 0 && typeof hi === 'number' && hi > 0) {
-    // Tight house-type guide (<= £80k spread): bucket by midpoint
-    if (hi - lo <= 80000) {
-      const mid = (lo + hi) * 0.5;
-      if (mid < 300000) return 'under_300k';
-      if (mid < 400000) return '300k_400k';
-      if (mid < 500000) return '400k_500k';
-      return 'over_500k';
-    }
     return 'guide_only';
   }
   return 'unpriced';
 }
 
 export function formatPlotPrice(plot) {
-  if (!plot) return 'Price TBC';
+  if (!plot || plot.priceBasis === 'development_guide') return 'Plot price unknown';
+  if (plot.priceBasis === 'listed_plot_price' && plot.price > 0) {
+    return '£' + plot.price.toLocaleString('en-GB') + ' asking' +
+      (plot.salesObservedAt ? ' · ' + plot.salesObservedAt : '');
+  }
   if (plot.priceFormatted) return plot.priceFormatted;
   if (typeof plot.price === 'number' && plot.price > 0) {
     return `£${plot.price.toLocaleString('en-GB')}`;

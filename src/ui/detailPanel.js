@@ -11,10 +11,10 @@ import { formatCoords } from '../data/projection.js';
 import { isSalesPlan, hasSalesEquivalent } from '../data/sitePlanPreference.js';
 
 const PRICE_BASIS_LABELS = {
-  listed_plot_price: 'Listed Plot Price',
+  listed_plot_price: 'Asking price',
   house_type_guide: 'House-Type Guide',
   development_guide: 'Development Guide',
-  not_published: 'On Release / Tenure TBC',
+  not_published: 'No published price',
   not_applicable: 'Non-residential',
 };
 
@@ -269,6 +269,7 @@ export function createDetailPanel(container, {
           <span class="price-callout__value">${esc(priceLabel)}</span>
           <span class="price-callout__badge">${esc(basisLabel)}</span>
         </div>
+        ${plot.priceBasis === 'not_published' && plot.propertyType === 'Apartments' ? '<div class="price-callout__src">Insufficient verified sales to estimate a flat price.</div>' : ''}
         ${plot.incentiveBanner ? `<div class="price-callout__incentive">${esc(plot.incentiveBanner)}</div>` : ''}
         ${plot.priceSource ? `<div class="price-callout__src">${esc(plot.priceSource)}</div>` : ''}
       </div>
