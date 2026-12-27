@@ -529,6 +529,18 @@ def main() -> None:
                      orientationDeg=107.0, footprint=_oriented_rect(x,z,width,9.0,107.0),
                      lat=round(ORIGIN_LAT-z/M_PER_LAT,6), lon=round(ORIGIN_LON+x/M_PER_LON,6),
                      geometryNote="Shared roof with 476 on Barratt 1B. Approximate dimensions.")
+    # 2B roofs share a party wall and face Alder Street, including 479/480.
+    tf = gu.scale_transform_for_image(mp["meta"]["transforms"]["barratt_31_2b"],2520,1764,2048,1433)
+    for first,u,v,bearing in [(477,1160,496,99),(479,1150,571,97)]:
+        x,z = gu.apply_tf(tf,u,v)
+        angle = math.radians(bearing)
+        for side in range(2):
+            cx = x + (side+.5)*4.3*math.cos(angle) + 4.65*math.sin(angle)
+            cz = z + (side+.5)*4.3*math.sin(angle) - 4.65*math.cos(angle)
+            pair[str(first+side)].update(x=round(cx,2),z=round(cz,2),widthM=4.3,depthM=9.3,
+                orientationDeg=bearing,footprint=_oriented_rect(cx,cz,4.3,9.3,bearing),
+                lat=round(ORIGIN_LAT-cz/M_PER_LAT,6),lon=round(ORIGIN_LON+cx/M_PER_LON,6),
+                geometryNote="Indicative paired roof extent from 2B.")
     wg_path.write_text(json.dumps(wg, separators=(",", ":")), encoding="utf-8")
 
 

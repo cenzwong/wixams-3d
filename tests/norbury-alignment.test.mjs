@@ -43,3 +43,29 @@ test('Hazel Road retail homes replace duplicate blocks and share rear boundaries
     previous = garden;
   }
 });
+
+test('2B enclosures have simple boundaries, two bays and no duplicated retail units', () => {
+  const {gardens,driveways} = read('public/data/site-details.json');
+  const plots = read('public/data/willow-grove-plots.json').plots;
+  const blocks = read('public/data/developer-plans.json').plots;
+  const turn = ([x,y],[u,v],[a,b]) => (u-x)*(b-y)-(v-y)*(a-x);
+  for (let n=477; n<=483; n++) {
+    const g = gardens.find(g => g.planNumber === n);
+    assert.deepEqual(driveways.filter(d => d.planNumber === n).map(d => d.bay), [1,2]);
+    if (n <= 480) {
+      const p = plots.find(p => p.id === g.plotId);
+      assert.deepEqual(g.pts.slice(0,2), p.footprint.slice(0,2));
+      assert.ok(p.orientationDeg > 90 && p.orientationDeg < 105);
+    } else {
+      assert.ok(blocks.some(p => p.id === g.blockId));
+      assert.ok(!g.plotId);
+    }
+    const edges = g.pts.map((p,i) => [p,g.pts[(i+1)%g.pts.length]]);
+    for (const [a,b] of edges) {
+      assert.notDeepEqual(a,b);
+      for (const [c,d] of edges) {
+        assert.ok(!(turn(a,b,c)*turn(a,b,d)<0 && turn(c,d,a)*turn(c,d,b)<0), String(n));
+      }
+    }
+  }
+});
