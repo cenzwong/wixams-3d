@@ -270,3 +270,18 @@ test('2B south bend gardens meet rear walls and paired homes share a full party 
     }
   }
 });
+
+test('park frontage links only to 2B and clears the garden review', () => {
+  const {plots} = read('public/data/willow-grove-plots.json');
+  const {gardens,driveways} = read('public/data/site-details.json');
+  for (let n=125;n<=131;n++) {
+    const id = 'V2-BARRATT-32B-'+n;
+    const linked = gardens.filter(g=>g.planNumber===n);
+    assert.equal(linked.length,1);
+    assert.equal(linked[0].plotId,id);
+    assert.equal(linked[0].reviewStatus,'indicative',id);
+    assert.deepEqual(linked[0].pts.slice(0,2),plots.find(p=>p.id===id).footprint.slice(0,2));
+    assert.deepEqual(driveways.filter(d=>d.plotId===id).map(d=>d.bay),[1,2]);
+    assert.ok(!plots.find(p=>p.id==='V2-BARRATT-R8-'+n).geometryNote?.includes('Barratt 2B'));
+  }
+});

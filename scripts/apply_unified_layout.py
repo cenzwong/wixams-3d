@@ -434,6 +434,10 @@ def main() -> None:
     loop_pts[:5] = [west[-1],on_2b(520,1169),on_2b(666,1178),south[-1],on_2b(983,1167)]
     loop_pts[5:7] = [on_2b(1050,1141),on_2b(1110,1114),on_2b(1180,1079),on_2b(1250,1041)]
     branches["wg32b-lower-spine"]["pts"][-1] = loop_pts[4]
+    # Follow the 2B park edge through the junction north of 130.
+    park = branches["wg32b-east-park-road"]["pts"]
+    park[-6:] = [on_2b(x,y) for x,y in [(1654,782),(1647,828),(1640,890),
+        (1587,889),(1530,896),(1475,916),(1413,949),(1350,990)]] + [loop_pts[-1]]
     sage = branches["tw2-sage-west"]
     sage["pts"] = sage["pts"][:2] + [[-268.8, -466.7]]
     loop = branches["tw2-mahogany-loop"]
@@ -474,9 +478,9 @@ def main() -> None:
                "V2-BARRATT-31P2-41": (521,), "V2-BARRATT-31P2-50": (522,),
                "V2-BARRATT-31P2-49": (524,525), "V2-BARRATT-31P2-53": (523,)}
     retail = {p["id"] for p in wg["plots"]}
-    # The two generic council roofs east of Alder Street are Barratt
-    # 125/126 on 2B. IDs here use the historic 32B prefix.
-    for block, number in [(36,125),(26,126)]:
+    # Generic council roofs along the park correspond to Barratt
+    # 125/126 and 129–131 on 2B (V41009-102-O east crescent). IDs here use the historic 32B prefix.
+    for block, number in [(36,125),(26,126),(18,129),(17,130),(19,131)]:
         if f"V2-BARRATT-32B-{number}" in retail:
             raw_dev_plots = [p for p in raw_dev_plots if p["id"] != f"V2-DWH-31P2-{block}"]
     raw_dev_plots = [p for p in raw_dev_plots if p["id"] not in covered or
