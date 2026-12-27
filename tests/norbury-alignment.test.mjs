@@ -137,3 +137,24 @@ test('504–513 and 515–519 share party walls, rear fences and tandem parking 
     previous=plot;
   }
 });
+
+test('Alder Street corner follows the numbered pairs and shared garden corners', () => {
+  const {gardens,driveways} = read('public/data/site-details.json');
+  const {plots} = read('public/data/willow-grove-plots.json');
+  const home = n => plots.find(p => p.id === 'V2-BARRATT-'+n).footprint;
+  const garden = n => gardens.find(g => g.planNumber === n).pts;
+  for (const n of [521,522,523,524,525,110,527]) {
+    assert.deepEqual(garden(n).slice(0,2), n===523 ? [home(n)[3],home(n)[0]] : home(n).slice(0,2));
+    const bays = driveways.filter(d => d.plotId === 'V2-BARRATT-'+n);
+    assert.deepEqual(bays.map(b => b.bay), [1,2]);
+    assert.ok(bays.every(b => b.layout === (n===110 || n===527 ? 'side-by-side' : 'tandem')));
+  }
+  for (const [a,b] of [[524,525],[110,527]]) {
+    assert.deepEqual(home(a)[1], home(b)[0]);
+    assert.deepEqual(home(a)[2], home(b)[3]);
+  }
+  for (const [a,b] of [[522,524],[522,525],[524,525],[527,110],[521,527],[523,522]]) {
+    const shared = garden(a).filter(([x,z]) => garden(b).some(([u,v]) => x===u && z===v));
+    assert.equal(shared.length,2,a+' / '+b);
+  }
+});

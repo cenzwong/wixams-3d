@@ -560,11 +560,18 @@ def main() -> None:
         ([516], [(1146,724),(1148,756)], [(1190,721),(1192,753)]),
         ([517,518,519], [(1154,774),(1157,798),(1160,822),(1164,845)],
                          [(1196,768),(1199,792),(1202,816),(1205,839)]),
+        ([521], [(1174,881),(1185,921)], [(1213,870),(1221,911)]),
+        # Approximate the stepped Alderney roof with its main envelope.
+        ([522], [(1199,960),(1210,998)], [(1230,944),(1246,981)]),
+        ([523], [(1110,1022),(1072,1042)], [(1122,1046),(1085,1066)]),
+        ([524,525], [(1110,986),(1101,966),(1092,947)], [(1070,1004),(1061,984),(1052,965)]),
+        # 526 is on a different block. The other half of 527 is labelled 110.
+        ([110,527], [(1076,887),(1097,877),(1119,866)], [(1058,850),(1079,840),(1101,829)]),
     ]:
         for i,n in enumerate(numbers):
             # Footprints start on the right when facing south.
             a,b,c,d = rear[i],rear[i+1],front[i+1],front[i]
-            if n < 501:
+            if n < 501 and n != 110:
                 a,b,c,d = b,a,d,c
             pts = [[round(v,2) for v in gu.apply_tf(tf,*q)] for q in (a,b,c,d)]
             x,z = [round(sum(axis)/4,2) for axis in zip(*pts)]
