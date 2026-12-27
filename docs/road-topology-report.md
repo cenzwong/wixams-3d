@@ -6,13 +6,13 @@
 
 | Metric | Count |
 | --- | ---: |
-| Total road polylines | 1286 |
-| Developer / masterplan vehicular roads | 44 (88 endpoints) |
-| Plan endpoints > 10 m from another active vehicular road | 7 |
+| Total road polylines | 1287 |
+| Developer / masterplan vehicular roads | 45 (90 endpoints) |
+| Plan endpoints > 10 m from another active vehicular road | 8 |
 | Plan endpoints 2.5–10 m away (possible seam errors) | 8 |
 | Superseded OSM roads (`sup` flag; retained for Present Day) | 0 |
 | Active OSM roads with 30–60% overlap (manual review) | 1 |
-| Minor OSM service roads (`driveway` / `parking_aisle` / `drive-through`) | 323 |
+| Minor OSM service roads (`driveway` / `parking_aisle` / `drive-through`) | 324 |
 
 ## (a) Developer / Masterplan Endpoints > 10 m
 
@@ -21,6 +21,7 @@
 | `rg-ph2-west` | — | `v3-abbey-royal-gardens-svg` | start | 135.1 | rg-north-loop | `[-512.0, -330.6]` |
 | `wg31b-alder-street` | Alder Street | `developer_site_plan` | start | 57.2 | wg31b-court-302-305 | `[-41.4, 240.5]` |
 | `tw2-sage-west` | Sage Road | `v3-taylor-wimpey-ph2` | start | 52.1 | Verde Avenue | `[-216.7, -479.4]` |
+| `wg32b-park-court` | — | `developer_site_plan` | end | 35.2 | wg32b-east-park-road | `[-18.1, 413.6]` |
 | `v32-sorrel-lane` | Sorrel Lane | `v3-vistry-parcel32-archives-2025` | start | 33.8 | v32-oregano-way | `[-674.4, -152.8]` |
 | `wg31b-court-302-305` | — | `developer_site_plan` | end | 25.6 | wg31b-alder-street | `[-98.3, 246.5]` |
 | `v32-brookside-road` | Brookside Road | `v3-vistry-parcel32-archives-2025` | start | 17.3 | osm:residential | `[-507.9, -107.0]` |

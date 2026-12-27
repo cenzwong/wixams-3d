@@ -773,6 +773,19 @@
       ]
     },
     {
+      "id": "wg32b-park-court",
+      "source": "developer_site_plan",
+      "plan": "barratt_31_2b",
+      "cls": "service",
+      "status": "in_build",
+      "px": [
+        [2033.965, 859.227],
+        [2113.945, 857.996],
+        [2171.777, 854.303],
+        [2249.297, 841.993]
+      ]
+    },
+    {
       "id": "wg32b-mews-west",
       "source": "developer_site_plan",
       "plan": "barratt_31_2b",

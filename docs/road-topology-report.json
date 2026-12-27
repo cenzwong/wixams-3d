@@ -1,14 +1,14 @@
 {
   "disclaimer": "Review candidates only. Nothing is auto-snapped because cul-de-sacs, private drives, parking courts, and future phased connections are legitimate dead ends. Verify against approved site plans and independent georeferencing before changing geometry.",
   "summary": {
-    "totalRoads": 1286,
-    "planVehicularRoads": 44,
-    "planVehicularEndpoints": 88,
-    "endpointsGt10m": 7,
+    "totalRoads": 1287,
+    "planVehicularRoads": 45,
+    "planVehicularEndpoints": 90,
+    "endpointsGt10m": 8,
     "endpoints2_5To10m": 8,
     "supersededOsmRoads": 0,
     "partialOverlapOsmRoads30To60Pct": 1,
-    "minorServiceRoads": 323
+    "minorServiceRoads": 324
   },
   "endpointsGt10m": [
     {
@@ -49,6 +49,19 @@
       ],
       "gapM": 52.1,
       "nearestRoad": "Verde Avenue"
+    },
+    {
+      "id": "wg32b-park-court",
+      "name": null,
+      "sitePlanId": "developer_site_plan",
+      "cls": "service",
+      "endpoint": "end",
+      "xz": [
+        -18.1,
+        413.6
+      ],
+      "gapM": 35.2,
+      "nearestRoad": "wg32b-east-park-road"
     },
     {
       "id": "v32-sorrel-lane",

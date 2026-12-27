@@ -285,3 +285,15 @@ test('park frontage links only to 2B and clears the garden review', () => {
     assert.ok(!plots.find(p=>p.id==='V2-BARRATT-R8-'+n).geometryNote?.includes('Barratt 2B'));
   }
 });
+
+test('eastern shared parking aisle connects to park road without inventing a coach house garden',()=>{
+  const {roads}=read('public/data/town-context.json');
+  const {gardens,driveways}=read('public/data/site-details.json');
+  const road=name=>roads.find(r=>r.id==='wg32b-'+name).pts;
+  assert.deepEqual(road('park-court')[0],road('east-park-road')[7]);
+  for(const n of [40,249,250,251,252,253,255]){
+    const id='V2-BARRATT-'+n;
+    assert.equal(gardens.filter(g=>g.plotId===id && g.reviewStatus==='indicative').length,n===255?0:1);
+    assert.equal(driveways.filter(d=>d.plotId===id && d.bay).length,n===255?1:2);
+  }
+});

@@ -438,6 +438,10 @@ def main() -> None:
     park = branches["wg32b-east-park-road"]["pts"]
     park[-6:] = [on_2b(x,y) for x,y in [(1654,782),(1647,828),(1640,890),
         (1587,889),(1530,896),(1475,916),(1413,949),(1350,990)]] + [loop_pts[-1]]
+    park[7] = on_2b(1653,698)
+    court = branches["wg32b-park-court"]
+    court["svc"] = "parking_aisle"
+    court["pts"][0] = park[7]
     sage = branches["tw2-sage-west"]
     sage["pts"] = sage["pts"][:2] + [[-268.8, -466.7]]
     loop = branches["tw2-mahogany-loop"]

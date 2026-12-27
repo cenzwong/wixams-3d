@@ -5,7 +5,7 @@
 | Metric | Value |
 | --- | ---: |
 | Total building/plot records | 1520 (341 Barratt + 1179 dev plans) |
-| Total road polylines | 1286 |
+| Total road polylines | 1287 |
 | Carriageway collisions (>0.10 m, vertices + edges) | 24 (dev/plan: 6, osm: 18) |
 | Kerb-only overlaps (outside asphalt) | 42 |
 | Genuine building-vs-building overlaps | 30 |
