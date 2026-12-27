@@ -128,7 +128,11 @@ export function buildGardenLayer(siteDetails = null) {
   treesGroup.name = 'SiteDetailsTrees';
 
   group.add(flatGroup, structuresGroup, treesGroup);
-  structuresGroup.add(finePostsGroup);
+  const fences = new THREE.Group();
+  const posts = new THREE.Group();
+  fences.name = 'IndicativeBoundaries';
+  fences.add(posts);
+  structuresGroup.add(finePostsGroup, fences);
 
   if (!siteDetails) {
     return {
@@ -297,11 +301,11 @@ export function buildGardenLayer(siteDetails = null) {
     return mesh;
   }
 
-  addSolidMesh(timberFenceGeos, 0x8e7255, structuresGroup, { roughness: 0.90 });
-  addSolidMesh(brickWallGeos, 0xbd9475, structuresGroup, { roughness: 0.86 });
-  addSolidMesh(brickCapGeos, 0xded6c8, structuresGroup, { roughness: 0.82 });
-  addSolidMesh(lowRailGeos, 0x9b7c5a, structuresGroup, { roughness: 0.90 });
-  addSolidMesh(timberPostGeos, 0x6f573f, finePostsGroup, { roughness: 0.92, castShadow: false });
+  addSolidMesh(timberFenceGeos, 0x8e7255, fences, { roughness: 0.90 });
+  addSolidMesh(brickWallGeos, 0xbd9475, fences, { roughness: 0.86 });
+  addSolidMesh(brickCapGeos, 0xded6c8, fences, { roughness: 0.82 });
+  addSolidMesh(lowRailGeos, 0x9b7c5a, fences, { roughness: 0.90 });
+  addSolidMesh(timberPostGeos, 0x6f573f, posts, { roughness: 0.92, castShadow: false });
 
   // Illustrative planting inside matched lawn polygons. Keep the planting
   // away from the boundary and skip narrow or irregular corners.
@@ -548,6 +552,8 @@ export function buildGardenLayer(siteDetails = null) {
 
   return {
     group,
+    setBoundaries(v) { fences.visible = Boolean(v); },
+    boundariesVisible() { return group.visible && structuresGroup.visible && fences.visible; },
     setVisible(v) {
       layerEnabled = Boolean(v);
       applyVisibility();
@@ -558,7 +564,7 @@ export function buildGardenLayer(siteDetails = null) {
     },
     updateLOD(cameraDist) {
       if (!layerEnabled || compareFaded) return;
-      finePostsGroup.visible = cameraDist < 550;
+      posts.visible = finePostsGroup.visible = cameraDist < 550;
       structuresGroup.visible = cameraDist < 1100;
     },
   };

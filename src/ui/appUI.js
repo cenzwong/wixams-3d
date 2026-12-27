@@ -90,7 +90,7 @@ export function mountAppUI({
     selectedZoneId: null,
     selectedParcelId: null,
     filters: { confidence: 'all', planning: 'all', construction: 'all', sales: 'all', developer: 'all', houseType: 'all', priceTier: 'all', parcel: 'all' },
-    layers: { boundaries: true, proposed: true, parcels: true, conceptualMassing: true, gardens: true, archDetails: true, authority: false, labels: true, masterplanRoads: true },
+    layers: { boundaries: true, proposed: true, parcels: true, conceptualMassing: true, gardens: true, fences: true, archDetails: true, authority: false, labels: true, masterplanRoads: true },
     sunHour: engine.getSunHour(),
   };
 
@@ -258,7 +258,9 @@ export function mountAppUI({
       <details class="panel-section sidebar-disclosure">
         <summary class="panel-label">Layers &amp; Sunlight</summary>
         <div class="toggle-list">
-          <label><input type="checkbox" id="lyr-gardens" checked /> Gardens, fences &amp; landscaping</label>
+          <label><input type="checkbox" id="lyr-gardens" checked /> Gardens &amp; landscaping</label>
+          <label><input type="checkbox" id="lyr-fences" checked /> Indicative fences</label>
+          <small>Traced from sales plans. Legal boundaries may differ.</small>
           <label><input type="checkbox" id="lyr-arch-details" checked /> Architectural facade details</label>
           <label><input type="checkbox" id="lyr-planned" checked /> Proposed / conceptual massing</label>
           <label><input type="checkbox" id="lyr-parcels" checked /> Developer parcel zones</label>
@@ -1136,11 +1138,16 @@ export function mountAppUI({
       authority: state.layers.authority,
     });
     plotLayer.setConceptualVisible(state.layers.conceptualMassing);
-    if (gardenLayer) gardenLayer.setVisible(state.layers.gardens);
+    if (gardenLayer) {
+      gardenLayer.setVisible(state.layers.gardens);
+      gardenLayer.setBoundaries?.(state.layers.fences);
+    }
+    sidebar.querySelector('#lyr-fences').disabled = !state.layers.gardens;
     if (buildingDetailsLayer) buildingDetailsLayer.setEnabled(state.layers.archDetails);
     townLayer.setMasterplanRoadsVisible(state.layers.masterplanRoads);
     labels.setVisible(state.layers.labels);
   }
+  sidebar.querySelector('#lyr-fences').onchange = (e) => { state.layers.fences = e.target.checked; updateLayers(); };
   sidebar.querySelector('#lyr-gardens').onchange = (e) => { state.layers.gardens = e.target.checked; updateLayers(); };
   sidebar.querySelector('#lyr-arch-details').onchange = (e) => { state.layers.archDetails = e.target.checked; updateLayers(); };
   sidebar.querySelector('#lyr-planned').onchange = (e) => { state.layers.conceptualMassing = e.target.checked; updateLayers(); };

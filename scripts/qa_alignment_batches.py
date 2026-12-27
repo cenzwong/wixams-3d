@@ -46,6 +46,13 @@ def main():
             pending.extend(['', f'### {key}', ''])
             for i in range(0,len(remaining),12):
                 pending.append('- ' + ', '.join(sorted(remaining)[i:i+12]))
+    statuses = Counter(g['reviewStatus'] for g in details['gardens'])
+    fences = sum(f.get('reviewStatus')=='indicative' for f in details['fences'])
+    lines.extend(['', '## Private boundaries', '',
+        f"{statuses['indicative']} indicative gardens and {fences} unique fence segments pass the display checks. "
+        f"{statuses['unverified']} inferred garden records stay off the map. A null revision means the sheet revision is unconfirmed.",
+        '', 'Withheld traces', ''])
+    lines.extend(f"- {g['id']} ({g['conflict']})" for g in details['gardens'] if g.get('conflict'))
     lines.extend(['', '## South edge registration', '',
         'Council sheet V41009-102-O at double resolution from pixel (282, 717), compared with Barratt 2B at 2048 px. '
         'Six training pairs (council → sales) were (82,82) → (304,1221), (155,162) → (359,1271), (261,91) → (427,1217), '

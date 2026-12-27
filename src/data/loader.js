@@ -28,5 +28,14 @@ export async function loadWixamsData(onProgress) {
     })
   );
 
+  results.siteDetails = reviewedSiteDetails(results.siteDetails);
   return results;
+}
+
+// Keep source candidates in the dataset for QA. All views, including walking
+// collisions and the area readout, consume the same published geometry.
+export function reviewedSiteDetails(details) {
+  const indicative = feature => feature.reviewStatus === 'indicative';
+  return {...details, gardens: details.gardens.filter(indicative),
+    fences: details.fences.filter(indicative)};
 }

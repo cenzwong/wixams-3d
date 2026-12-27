@@ -20,6 +20,15 @@ Rebuilt by `npm run data`. A linked trace has one explicitly drawn 1B or 2B gard
 | v4-bellway-brook-meadows-2026 | 90 | 0 | 90 |
 | v4-bellway-parcel4-2024-planning | 11 | 0 | 11 |
 
+## Private boundaries
+
+107 indicative gardens and 360 unique fence segments pass the display checks. 1476 inferred garden records stay off the map. A null revision means the sheet revision is unconfirmed.
+
+Withheld traces
+
+- GDN-2B-481 (shared block)
+- GDN-2B-482 (shared block)
+
 ## South edge registration
 
 Council sheet V41009-102-O at double resolution from pixel (282, 717), compared with Barratt 2B at 2048 px. Six training pairs (council → sales) were (82,82) → (304,1221), (155,162) → (359,1271), (261,91) → (427,1217), (410,103) → (530,1217), (691,139) → (723,1228) and (824,154) → (815,1230).

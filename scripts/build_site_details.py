@@ -481,6 +481,60 @@ def trace_bend(data):
         pts=[pt(923,826),pt(936,830),pt(944,807),pt(931,803)]))
 
 
+def review_gardens(data, plots, buildings, segments, cells):
+    """Only publish private outlines tied to a trace and a current home."""
+    homes = {p['id'] for p in plots}
+    traces = []
+    def edge(a, b):
+        return tuple(sorted((tuple(a), tuple(b))))
+
+    for g in data['gardens']:
+        traced = g['id'].startswith(('GDN-1B-', 'GDN-2B-'))
+        sheet = 'barratt_31_' + g['id'].split('-')[1].lower() + '.jpg' if traced else None
+        g.update(sourceSheet=sheet, revision=None, reviewStatus='unverified')
+        if not traced:
+            continue
+        pts = g['pts']
+        edges = list(zip(pts, pts[1:] + pts[:1]))
+        box = rc.bbox_pts(pts)
+        reason = None
+        if g.get('plotId') not in homes:
+            reason = 'shared block' if g.get('blockId') else 'missing home'
+        elif len(pts)<3 or rc.polygon_area(pts)<0.01 or any(a==b for a,b in edges) or any(
+                rc.min_dist_seg_to_seg(a,b,c,d)<1e-7
+                for i,(a,b) in enumerate(edges) for j,(c,d) in enumerate(edges)
+                if i+1 < j and (i,j)!=(0,len(edges)-1)):
+            reason = 'invalid ring'
+        elif any(rc.bboxes_overlap(box, bb) and rc.polygon_intersection_area(pts, poly)>1e-6
+                 for bb, poly in buildings):
+            reason = 'building'
+        elif any(rc.bboxes_overlap(box, bb) and (rc.point_in_poly(*a, pts) or
+                 any(rc.min_dist_seg_to_seg(a,b,c,d)<half for c,d in edges))
+                 for cell in cells(box) for a,b,half,bb,_ in segments.get(cell, ())):
+            reason = 'road'
+        if reason:
+            g.update(reviewStatus='withheld', conflict=reason)
+            continue
+        for other, bb, _ in traces:
+            if rc.bboxes_overlap(box, bb) and rc.polygon_intersection_area(pts, other['pts'])>1e-6:
+                for item in (g, other):
+                    item.update(reviewStatus='withheld', conflict='garden')
+        traces.append((g, box, edges))
+
+    accepted = set()
+    for g, _, edges in traces:
+        if g.get('conflict'):
+            continue
+        g['reviewStatus'] = 'indicative'
+        # First edge is the house wall, including on gable gardens.
+        accepted.update(edge(a,b) for a,b in edges[1:])
+    for fence in data['fences']:
+        key = edge(fence['p0'], fence['p1'])
+        if key in accepted:
+            fence['reviewStatus'] = 'indicative'
+            accepted.remove(key)
+
+
 def reconcile_traces(data, roads):
     """Reapply landscape clearance after road revisions, retaining rejected
     features in the digitised source and logging their original indices."""
@@ -501,7 +555,8 @@ def reconcile_traces(data, roads):
     plots = json.loads((DST.parent / 'willow-grove-plots.json').read_text())['plots']
     frontage = [p for p in plots if p['id'] in ('V2-BARRATT-475','V2-BARRATT-476')]
     buildings = [p['footprint'] for p in plots if p.get('footprint')]
-    buildings += [p['footprint'] for p in json.loads((DST.parent / 'developer-plans.json').read_text())['plots'] if p.get('footprint')]
+    developer = json.loads((DST.parent / 'developer-plans.json').read_text())['plots']
+    buildings += [p['footprint'] for p in developer if p.get('footprint')]
     buildings += [b['pts'] for b in json.loads((DST.parent / 'town-context.json').read_text())['buildings']]
     bounds_list = [(rc.bbox_pts(poly), poly) for poly in buildings]
     rejected = []
@@ -541,6 +596,7 @@ def reconcile_traces(data, roads):
         data[key] = keep
         data['metadata']['counts'][key] = len(keep)
     data['metadata']['buildingConflictsBySourceIndex'] = displaced
+    review_gardens(data, plots + developer, bounds_list, segments, cells)
     paths = []
     for index, path in enumerate(data['footpaths']):
         pts = path['pts']

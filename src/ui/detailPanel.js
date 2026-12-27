@@ -172,7 +172,7 @@ export function createDetailPanel(container, {
           const length = (p,q) => Math.hypot(p[0]-q[0],p[1]-q[1]);
           return `<p>Bay ${bay} · ${((length(a,b)+length(c,d))/2).toFixed(1)} × ${((length(a,d)+length(b,c))/2).toFixed(1)} m</p>`;
         }).join('')}
-        <p class="detail-context">Scaled from 1B and 2B sales drawings. Garden includes paving. Bay widths are averages. Allow for drawing error.</p>
+        <p class="detail-context">Scaled from 1B and 2B sales drawings. Garden includes paving. Bay widths are averages. Indicative only. Check the transfer plan for legal boundaries.</p>
       </details>` : '';
     const specs = [
       plot.unitCount > 1 ? `${plot.unitCount} units` : null,
