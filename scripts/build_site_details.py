@@ -237,18 +237,59 @@ def trace_bend(data):
     tails.update({501:[pt(640,557),pt(619,596),pt(578,579),pt(577,552)],
                   502:[pt(656,611),pt(619,596)],
                   503:[pt(702,580),pt(687,622),pt(656,611)]})
+    # The 2B northern frontage has five pairs. Use the same vertices on
+    # either side of each drive return and where the two garden rows meet.
+    returns = [(702,580),(780,609),(853,639),(925,665),(1002,696),(1074,717)]
+    rear = [(687,622),(724,627),(759,639),(800,656),(833,669),(872,685),
+            (909,700),(946,713),(988,724),(1026,739),(1067,757)]
+    # Complete the short returns along the backs of the numbered parking bays.
+    bay_ends = [(713,581),(763,597),(791,607),(837,626),(866,637),
+                (908,655),(936,665),(986,685),(1014,695),(1060,712)]
+    for i in range(10):
+        row = [pt(*rear[i+1]),pt(*rear[i])]
+        if i%2:
+            row[:0] = [pt(*bay_ends[i]),pt(*returns[i//2+1])]
+        else:
+            row.extend([pt(*returns[i//2]),pt(*bay_ends[i])])
+        tails[504+i] = row
     homes = {int(p["plotNumber"]):p for p in json.loads((DST.parent / "willow-grove-plots.json").read_text())["plots"]
              if p["plotNumber"] in {str(n) for n in tails}}
-    old = {f"GDN-{n}" for n in (80,103,104,105,106,107,108,109,138,139,140)}
+    old = {f"GDN-{n}" for n in (80,103,104,105,106,107,108,109,138,139,140,*range(141,151))}
     vertices = {tuple(q) for g in data["gardens"] if g["id"] in old for q in g["pts"]}
+    # Reuse the new fence line on the opposite lawns, replacing old raster
+    # notches. Retain the existing edges nearest the southern houses.
+    opposite = {
+        "GDN-156": [(669,653),(656,611),*rear[:2],(705,664)],
+        "GDN-155": [*rear[1:3],(766,685),(733,681),(705,664)],
+        "GDN-154": [*rear[2:5],(826,709),(766,685)],
+        "GDN-153": [*rear[4:7],(894,737),(852,727),(826,709)],
+        "GDN-161": [*rear[6:9],(973,740),(939,762),(911,740),(894,737)],
+    }
+    for g in data["gardens"]:
+        if g["id"] in opposite:
+            vertices.update(map(tuple,g["pts"]))
+            pts = [pt(*q) for q in opposite[g["id"]]]
+            g["pts"] = pts
+            g["areaM2"] = round(abs(sum(x*v-u*y for (x,y),(u,v) in zip(pts,pts[1:]+pts[:1])))/2,1)
     data["gardens"] = [g for g in data["gardens"] if g["id"] not in old]
     data["fences"] = [f for f in data["fences"] if not all(tuple(f[k]) in vertices for k in ("p0","p1"))]
-    data["driveways"] = [d for d in data["driveways"] if d.get("id") not in {"PG-105","PG-106","PG-107","PG-118"}]
+    data["driveways"] = [d for d in data["driveways"] if d.get("id") not in {"PG-105","PG-106","PG-107","PG-118","PG-123","PG-125","PG-128","PG-129"}]
     def stale(p):
         x,y = inv_tf(tf,*poly_centroid(p["pts"]))
-        return (560<x<710 and 220<y<380) or (590<x<690 and 540<y<585)
+        return (710<x<1060 and abs(y-(0.39*x+302))<12) or (560<x<710 and 220<y<380) or (590<x<690 and 540<y<585)
     data["patios"] = [p for p in data["patios"] if not stale(p)]
     edges = {tuple(sorted((tuple(f["p0"]),tuple(f["p1"])))) for f in data["fences"]}
+    for name,points in opposite.items():
+        # Side boundaries only. Rear fences come from the northern row.
+        boundary = {"GDN-156": (1,3), "GDN-155": (0,2), "GDN-154": (0,3),
+                    "GDN-153": (0,3), "GDN-161": (0,3)}
+        start,stop = boundary[name]
+        for j in (start-1,stop-1):
+            a,b = pt(*points[j]),pt(*points[j+1])
+            edge = tuple(sorted((tuple(a),tuple(b))))
+            if edge not in edges:
+                edges.add(edge)
+                data["fences"].append(dict(kind="timber_fence",p0=a,p1=b))
     for n,tail in tails.items():
         p = homes[n]
         pts = p["footprint"][:2]+tail
@@ -277,13 +318,23 @@ def trace_bend(data):
         501:[(603,482,615,487),(593,506,605,511),(583,530,595,535)],
         502:[(643,500,655,505),(634,523,646,528),(625,546,637,551)],
         503:[(705,525,717,530),(696,548,708,553),(687,571,699,576)],
+        504:[(717,530,731,535),(708,553,722,558),(699,576,713,581)],
+        505:[(783,547,797,552),(773,572,787,577),(763,597,777,602)],
+        506:[(797,552,811,557),(787,577,801,582),(777,602,791,607)],
+        507:[(857,576,871,581),(847,601,861,606),(837,626,851,631)],
+        508:[(871,581,886,587),(861,606,876,612),(851,631,866,637)],
+        509:[(928,605,942,610),(918,630,932,635),(908,655,922,660)],
+        510:[(942,610,956,615),(932,635,946,640),(922,660,936,665)],
+        511:[(1006,635,1020,640),(996,660,1010,665),(986,685,1000,690)],
+        512:[(1020,640,1034,645),(1010,665,1024,670),(1000,690,1014,695)],
+        513:[(1080,662,1094,667),(1070,687,1084,692),(1060,712,1074,717)],
     }.items():
         for i,((a,b,c,d),(e,f,g,h)) in enumerate(zip(rows,rows[1:])):
             pts = [pt(a,b),pt(c,d),pt(g,h),pt(e,f)]
-            if n not in (501,502,503):
+            if n < 501:
                 pts = pts[1:]+pts[:1]
             data["driveways"].append(dict(kind="block_paving",planNumber=n,plotId=homes[n]["id"],
-                layout="tandem" if n in (501,502,503) else "side-by-side",bay=i+1,
+                layout="tandem" if n >= 501 else "side-by-side",bay=i+1,
                 sitePlanId=homes[n]["sitePlanId"],pts=pts))
 
 
