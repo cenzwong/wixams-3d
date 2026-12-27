@@ -181,3 +181,25 @@ test('528–532 court has five distinct homes, shared terrace walls and a connec
   assert.deepEqual(street('middle-cross').at(-1),street('lower-spine')[0]);
   assert.ok(driveways.some(d => d.id === 'court-528'));
 });
+
+test('533–543 have separate gardens, single shared fences and two frontage bays each', () => {
+  const {gardens,driveways,fences} = read('public/data/site-details.json');
+  const {plots} = read('public/data/willow-grove-plots.json');
+  const edge = (a,b) => [a.join(','),b.join(',')].sort().join('|');
+  const counts = new Map();
+  for (const {p0,p1} of fences) {
+    const key = edge(p0,p1);
+    counts.set(key,(counts.get(key) || 0)+1);
+  }
+  for (let n=533; n<=543; n++) {
+    const id = 'V2-BARRATT-'+n;
+    const matches = gardens.filter(g => g.plotId === id);
+    assert.equal(matches.length,1,id);
+    const {pts} = matches[0];
+    assert.deepEqual(pts.slice(0,2),plots.find(p => p.id === id).footprint.slice(0,2));
+    for (let i=1;i<pts.length;i++) assert.equal(counts.get(edge(pts[i],pts[(i+1)%pts.length])),1,id);
+    const bays = driveways.filter(d => d.plotId === id);
+    assert.deepEqual(bays.map(b => b.bay),[1,2]);
+    assert.deepEqual(bays[0].pts.slice(1,3),[bays[1].pts[0],bays[1].pts[3]]);
+  }
+});

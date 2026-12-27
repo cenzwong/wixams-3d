@@ -237,6 +237,7 @@ def trace_bend(data):
     tails.update({501:[pt(640,557),pt(619,596),pt(578,579),pt(577,552)],
                   502:[pt(656,611),pt(619,596)],
                   503:[pt(702,580),pt(687,622),pt(656,611)]})
+    tails[502].insert(1,pt(639,604))
     # The 2B northern frontage has five pairs. Use the same vertices on
     # either side of each drive return and where the two garden rows meet.
     returns = [(702,580),(780,609),(853,639),(925,665),(1002,696),(1074,717)]
@@ -245,8 +246,13 @@ def trace_bend(data):
     # Complete the short returns along the backs of the numbered parking bays.
     bay_ends = [(713,581),(763,597),(791,607),(837,626),(866,637),
                 (908,655),(936,665),(986,685),(1014,695),(1060,712)]
+    split = {3:(816,662),6:(926,706)}
     for i in range(10):
         row = [pt(*rear[i+1]),pt(*rear[i])]
+        # The south row has more party walls than the north row.
+        # Subdivide both sides at the same fence posts.
+        if i in split:
+            row.insert(1,pt(*split[i]))
         if i%2:
             row[:0] = [pt(*bay_ends[i]),pt(*returns[i//2+1])]
         else:
@@ -267,6 +273,17 @@ def trace_bend(data):
         524:[(1143,963),(1150,985)],
         525:[(1090,939),(1114,927),(1129,920),(1136,946),(1143,963)],
         110:[(1114,927),(1090,939),(1085,927),(1070,892)],
+        533:[(926,706),rear[7],(946,733),(939,755)],
+        534:[(886,743),rear[6],(926,706)],
+        535:[(846,731),rear[5],rear[6],(886,743)],
+        536:[rear[4],rear[5],(846,731)],
+        537:[(795,705),(816,662),rear[4]],
+        538:[rear[3],(816,662),(795,705)],
+        539:[(744,686),rear[2],rear[3]],
+        540:[(699,674),rear[1],rear[2],(744,686)],
+        541:[(655,661),(656,611),rear[0],rear[1],(699,674)],
+        542:[(639,604),(656,611)],
+        543:[(619,596),(639,604)],
         528:[(1070,892),(1085,927),(1040,947),(1034,930)],
         529:[(936,830),(944,807),(931,803),(939,780),(970,792)],
         530:[(933,773),(939,755)],
@@ -279,41 +296,16 @@ def trace_bend(data):
              if p["plotNumber"] in {str(n) for n in tails}}
     homes.update({int(p["plotNumber"]):p for p in json.loads((DST.parent / "developer-plans.json").read_text())["plots"]
                   if p["id"].startswith("V2-BARRATT-31P2-") and str(p["plotNumber"]) in ("529","531","532")})
-    old = {f"GDN-{n}" for n in (161,180,80,103,104,105,106,107,108,109,138,139,140,*range(141,153),*range(186,193))}
+    old = {f"GDN-{n}" for n in (160,161,180,80,103,104,105,106,107,108,109,138,139,140,*range(141,158),*range(186,193))}
     vertices = {tuple(q) for g in data["gardens"] if g["id"] in old for q in g["pts"]}
-    # Reuse the new fence line on the opposite lawns, replacing old raster
-    # notches. Retain the existing edges nearest the southern houses.
-    opposite = {
-        "GDN-156": [(669,653),(656,611),*rear[:2],(705,664)],
-        "GDN-155": [*rear[1:3],(766,685),(733,681),(705,664)],
-        "GDN-154": [*rear[2:5],(826,709),(766,685)],
-        "GDN-153": [*rear[4:7],(894,737),(852,727),(826,709)],
-    }
-    for g in data["gardens"]:
-        if g["id"] in opposite:
-            vertices.update(map(tuple,g["pts"]))
-            pts = [pt(*q) for q in opposite[g["id"]]]
-            g["pts"] = pts
-            g["areaM2"] = round(abs(sum(x*v-u*y for (x,y),(u,v) in zip(pts,pts[1:]+pts[:1])))/2,1)
     data["gardens"] = [g for g in data["gardens"] if g["id"] not in old]
     data["fences"] = [f for f in data["fences"] if not all(tuple(f[k]) in vertices for k in ("p0","p1"))]
-    data["driveways"] = [d for d in data["driveways"] if d.get("id") not in {"PG-105","PG-106","PG-107","PG-118","PG-123","PG-125","PG-128","PG-129","PG-138","PG-215","PG-219","PG-144","PG-154","PG-224","PG-137"}]
+    data["driveways"] = [d for d in data["driveways"] if d.get("id") not in {"PG-105","PG-106","PG-107","PG-118","PG-123","PG-125","PG-128","PG-129","PG-138","PG-215","PG-219","PG-144","PG-154","PG-224","PG-137","PG-132","PG-133"}]
     def stale(p):
         x,y = inv_tf(tf,*poly_centroid(p["pts"]))
         return (925<x<980 and 720<y<800) or (1050<x<1210 and 880<y<1030) or (1100<x<1120 and 830<y<870) or (1120<x<1165 and 710<y<850) or (710<x<1060 and abs(y-(0.39*x+302))<12) or (560<x<710 and 220<y<380) or (590<x<690 and 540<y<585)
     data["patios"] = [p for p in data["patios"] if not stale(p)]
     edges = {tuple(sorted((tuple(f["p0"]),tuple(f["p1"])))) for f in data["fences"]}
-    for name,points in opposite.items():
-        # Side boundaries only. Rear fences come from the northern row.
-        boundary = {"GDN-156": (1,3), "GDN-155": (0,2), "GDN-154": (0,3),
-                    "GDN-153": (0,3)}
-        start,stop = boundary[name]
-        for j in (start-1,stop-1):
-            a,b = pt(*points[j]),pt(*points[j+1])
-            edge = tuple(sorted((tuple(a),tuple(b))))
-            if edge not in edges:
-                edges.add(edge)
-                data["fences"].append(dict(kind="timber_fence",p0=a,p1=b))
     for n,tail in tails.items():
         p = homes[n]
         pts = p["footprint"][:2]+tail
@@ -376,6 +368,17 @@ def trace_bend(data):
         524:[(1050,1015,1056,1029),(1072,1005,1078,1019),(1094,995,1100,1009)],
         525:[(1040,953,1046,966),(1062,943,1068,956),(1084,933,1090,946)],
         110:[(1075,780,1087,769),(1080,790,1095,778),(1089,801,1104,789)],
+        533:[(893,795,884,818),(906,800,897,823),(919,799,911,822)],
+        534:[(867,785,858,808),(880,790,871,813),(893,795,884,818)],
+        535:[(834,774,825,797),(846,779,837,802),(858,784,849,807)],
+        536:[(800,762,791,785),(812,767,803,790),(824,772,815,795)],
+        537:[(776,752,767,775),(788,757,779,780),(800,762,791,785)],
+        538:[(749,742,740,765),(761,747,752,770),(773,752,764,775)],
+        539:[(725,732,716,755),(737,737,728,760),(749,742,740,765)],
+        540:[(698,724,689,747),(710,729,701,752),(722,734,713,757)],
+        541:[(659,710,650,733),(671,715,662,738),(683,720,674,743)],
+        542:[(617,693,608,716),(629,698,620,721),(641,703,632,726)],
+        543:[(593,683,584,706),(605,688,596,711),(617,693,608,716)],
         528:[(1034,850,1048,844),(1045,872,1059,866),(1056,894,1070,888)],
         529:[(911,822,923,826),(919,799,931,803),(927,776,939,780)],
         530:[(973,793,969,806),(995,801,991,813),(1017,809,1013,821)],
@@ -385,7 +388,7 @@ def trace_bend(data):
     }.items():
         for i,((a,b,c,d),(e,f,g,h)) in enumerate(zip(rows,rows[1:])):
             pts = [pt(a,b),pt(c,d),pt(g,h),pt(e,f)]
-            if n < 501 and n != 110:
+            if (n < 501 and n != 110) or n >= 533:
                 pts = pts[1:]+pts[:1]
             data["driveways"].append(dict(kind="block_paving",planNumber=n,plotId=homes[n]["id"],
                 layout="tandem" if 501 <= n <= 525 or n in (528,529) else "side-by-side",bay=i+1,

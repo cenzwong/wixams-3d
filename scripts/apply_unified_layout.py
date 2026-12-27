@@ -418,7 +418,7 @@ def main() -> None:
                          for x,y in [(995,589),(850,536),(750,498),(660,466),(611,439),(582,410)]]
     # Keep the junction shared as the street turns past the 528 court.
     bend = [[round(v,2) for v in gu.apply_tf(all_tfs["barratt_31_2b"],x,y)]
-            for x,y in [(856,824),(935,845),(971,859),(993,882),(1007,909),(1024,974)]]
+            for x,y in [(856,831),(935,853),(971,865),(993,882),(1007,909),(1024,974)]]
     branches["wg32b-middle-cross"]["pts"][-2:] = bend[:4]
     branches["wg32b-lower-spine"]["pts"][:2] = bend[3:]
     sage = branches["tw2-sage-west"]
@@ -452,7 +452,8 @@ def main() -> None:
 
     # Phase 1 drawing shows these blocks over 470/471, 472/473 and 474.
     # Registration drift puts them in the gardens on 1B, defeating area dedup.
-    covered = {"V2-BARRATT-31P1-38": (470,471), "V2-BARRATT-31P1-39": (472,473),
+    covered = {"V2-BARRATT-31P2-20": (542,543),
+               "V2-BARRATT-31P1-38": (470,471), "V2-BARRATT-31P1-39": (472,473),
                "V2-BARRATT-31P1-40": (474,),
                # Phase 2 shows the same two homes either side of the drive.
                "V2-BARRATT-31P2-41": (521,), "V2-BARRATT-31P2-50": (522,),
