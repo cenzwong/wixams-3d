@@ -1,9 +1,9 @@
 {
   "disclaimer": "Review candidates only. Nothing is auto-snapped because cul-de-sacs, private drives, parking courts, and future phased connections are legitimate dead ends. Verify against approved site plans and independent georeferencing before changing geometry.",
   "summary": {
-    "totalRoads": 1285,
-    "planVehicularRoads": 43,
-    "planVehicularEndpoints": 86,
+    "totalRoads": 1286,
+    "planVehicularRoads": 44,
+    "planVehicularEndpoints": 88,
     "endpointsGt10m": 7,
     "endpoints2_5To10m": 8,
     "supersededOsmRoads": 0,

@@ -223,3 +223,33 @@ test('544 and 546–552 use individually numbered homes and split parking on the
     assert.deepEqual(roofs[a][2],roofs[b][3]);
   }
 });
+
+test('southern loop connects both ends and separates the western plot pairs', () => {
+  const {roads} = read('public/data/town-context.json');
+  const {gardens,driveways} = read('public/data/site-details.json');
+  const {plots} = read('public/data/willow-grove-plots.json');
+  const street = id => roads.find(r => r.id === 'wg32b-'+id).pts;
+  const court = street('southern-court');
+  assert.deepEqual(court[0],street('west-perimeter').at(-3));
+  assert.deepEqual(court.at(-1),street('south-loop')[3]);
+  assert.deepEqual(street('mews-west').at(-1),street('south-loop')[0]);
+  const roof = n => plots.find(p => p.id === 'V2-BARRATT-'+n).footprint;
+  for (const n of [545,558,...Array.from({length:13},(_,i)=>25+i)]) {
+    const id = 'V2-BARRATT-'+n;
+    const linked = gardens.filter(g=>g.plotId===id);
+    assert.equal(linked.length,1,id);
+    const i = n===37 ? 1 : 0;
+    assert.deepEqual(linked[0].pts.slice(0,2),roof(n).slice(i,i+2));
+    assert.deepEqual(driveways.filter(d=>d.plotId===id).map(d=>d.bay),[1,2]);
+  }
+  for (const [a,b] of [[25,545],[558,27],[27,28],[29,30],[31,32],[33,34],[35,36]]) {
+    assert.deepEqual(roof(a)[1],roof(b)[0]);
+    assert.deepEqual(roof(a)[2],roof(b)[3]);
+  }
+  for (const n of [125,126]) {
+    const get = phase => plots.find(p=>p.id==='V2-BARRATT-'+phase+'-'+n);
+    assert.equal(get('32B').parcel,'3-1-2b');
+    assert.notDeepEqual(get('32B').footprint,get('R8').footprint);
+    assert.doesNotMatch(get('R8').geometryNote || '',/Barratt 2B/);
+  }
+});

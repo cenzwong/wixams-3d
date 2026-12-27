@@ -22801,27 +22801,27 @@
       "bedrooms": null,
       "storeys": 2,
       "heightM": 8.4,
-      "widthM": 7.03,
-      "depthM": 9.8,
-      "orientationDeg": 66.2,
-      "x": -106.76,
-      "z": 513.0,
+      "widthM": 6.53,
+      "depthM": 8.9,
+      "orientationDeg": 241.5,
+      "x": -94.12,
+      "z": 499.3,
       "footprint": [
         [
-          -112.66,
-          511.76
+          -88.57,
+          499.97
         ],
         [
-          -103.69,
-          507.81
+          -91.98,
+          494.4
         ],
         [
-          -100.86,
-          514.24
+          -99.52,
+          498.63
         ],
         [
-          -109.83,
-          518.19
+          -96.39,
+          504.22
         ]
       ],
       "planningStatus": "reserved_matters_approved",
@@ -22831,7 +22831,10 @@
       "geometryAccuracy": "site_plan_gcp_aligned",
       "sourceLabel": "Central Bedfordshire Council CB/26/02062/VOC — Parcel 3.1 Phase 2 (V41009-102-O, Oct 2026)",
       "sourceUrl": "https://cbc.aifusion.io/planning/publicViewer.html?caseID=CB/26/02062/VOC",
-      "isProposed": false
+      "isProposed": false,
+      "lat": 52.080813,
+      "lon": -0.473176,
+      "geometryNote": "Indicative V41009-102-O roof, locally registered to Barratt 2B south of plots 25–37."
     },
     {
       "id": "V2-DWH-31P2-37",
@@ -22849,27 +22852,27 @@
       "bedrooms": null,
       "storeys": 2,
       "heightM": 8.4,
-      "widthM": 10.15,
-      "depthM": 10.36,
-      "orientationDeg": 336.5,
-      "x": -71.53,
-      "z": 515.26,
+      "widthM": 9.93,
+      "depthM": 9.25,
+      "orientationDeg": 150.7,
+      "x": -61.33,
+      "z": 498.06,
       "footprint": [
         [
-          -74.25,
-          521.98
+          -67.95,
+          496.44
         ],
         [
-          -78.3,
-          512.67
+          -59.23,
+          491.68
         ],
         [
-          -68.8,
-          508.54
+          -54.72,
+          499.61
         ],
         [
-          -64.75,
-          517.84
+          -63.43,
+          504.51
         ]
       ],
       "planningStatus": "reserved_matters_approved",
@@ -22899,7 +22902,10 @@
           "observedAt": "2026-12-25"
         }
       ],
-      "lastVerified": "2026-12-25"
+      "lastVerified": "2026-12-25",
+      "lat": 52.080824,
+      "lon": -0.472697,
+      "geometryNote": "Indicative V41009-102-O roof, locally registered to Barratt 2B south of plots 25–37."
     },
     {
       "id": "V2-DWH-31P2-38",
@@ -23081,27 +23087,27 @@
       "bedrooms": null,
       "storeys": 2,
       "heightM": 8.4,
-      "widthM": 10.27,
-      "depthM": 11.04,
-      "orientationDeg": 157.0,
-      "x": -81.81,
-      "z": 519.45,
+      "widthM": 9.25,
+      "depthM": 9.19,
+      "orientationDeg": 151.5,
+      "x": -70.07,
+      "z": 502.66,
       "footprint": [
         [
-          -79.24,
-          512.36
+          -76.29,
+          500.89
         ],
         [
-          -74.93,
-          522.52
+          -68.24,
+          496.34
         ],
         [
-          -84.39,
-          526.53
+          -63.85,
+          504.42
         ],
         [
-          -88.69,
-          516.37
+          -71.91,
+          508.97
         ]
       ],
       "planningStatus": "reserved_matters_approved",
@@ -23131,7 +23137,10 @@
           "observedAt": "2026-12-25"
         }
       ],
-      "lastVerified": "2026-12-25"
+      "lastVerified": "2026-12-25",
+      "lat": 52.080782,
+      "lon": -0.472824,
+      "geometryNote": "Indicative V41009-102-O roof, locally registered to Barratt 2B south of plots 25–37."
     },
     {
       "id": "V2-DWH-31P2-42",
@@ -23217,27 +23226,27 @@
       "bedrooms": null,
       "storeys": 2,
       "heightM": 8.4,
-      "widthM": 6.75,
-      "depthM": 9.22,
-      "orientationDeg": 156.2,
-      "x": -103.17,
-      "z": 522.4,
+      "widthM": 6.28,
+      "depthM": 8.29,
+      "orientationDeg": 241.7,
+      "x": -89.49,
+      "z": 507.64,
       "footprint": [
         [
-          -100.31,
-          517.46
+          -84.29,
+          508.33
         ],
         [
-          -97.59,
-          523.64
+          -87.41,
+          502.88
         ],
         [
-          -106.03,
-          527.35
+          -94.67,
+          507.07
         ],
         [
-          -108.75,
-          521.17
+          -91.59,
+          512.26
         ]
       ],
       "planningStatus": "reserved_matters_approved",
@@ -23267,7 +23276,10 @@
           "observedAt": "2026-12-25"
         }
       ],
-      "lastVerified": "2026-12-25"
+      "lastVerified": "2026-12-25",
+      "lat": 52.080738,
+      "lon": -0.473108,
+      "geometryNote": "Indicative V41009-102-O roof, locally registered to Barratt 2B south of plots 25–37."
     },
     {
       "id": "V2-BARRATT-31P2-60",
@@ -23593,27 +23605,27 @@
       "bedrooms": null,
       "storeys": 2,
       "heightM": 8.4,
-      "widthM": 10.42,
-      "depthM": 10.5,
-      "orientationDeg": 67.0,
-      "x": -135.32,
-      "z": 530.15,
+      "widthM": 9.19,
+      "depthM": 8.39,
+      "orientationDeg": 60.0,
+      "x": -119.28,
+      "z": 518.38,
       "footprint": [
         [
-          -142.19,
-          527.41
+          -125.14,
+          516.44
         ],
         [
-          -132.52,
-          523.31
+          -120.76,
+          524.52
         ],
         [
-          -128.45,
-          532.9
+          -113.35,
+          520.31
         ],
         [
-          -138.12,
-          537.0
+          -117.88,
+          512.24
         ]
       ],
       "planningStatus": "reserved_matters_approved",
@@ -23624,7 +23636,10 @@
       "sourceLabel": "Central Bedfordshire Council CB/26/02062/VOC — Parcel 3.1 Phase 2 (V41009-102-O, Oct 2026)",
       "sourceUrl": "https://cbc.aifusion.io/planning/publicViewer.html?caseID=CB/26/02062/VOC",
       "isProposed": false,
-      "isAffordable": true
+      "isAffordable": true,
+      "lat": 52.080641,
+      "lon": -0.473544,
+      "geometryNote": "Indicative V41009-102-O roof, locally registered to Barratt 2B south of plots 25–37."
     },
     {
       "id": "V2-BARRATT-31P2-63",
@@ -23778,27 +23793,27 @@
       "bedrooms": null,
       "storeys": 2,
       "heightM": 8.4,
-      "widthM": 7.82,
-      "depthM": 9.23,
-      "orientationDeg": 55.6,
-      "x": -98.9,
-      "z": 531.26,
+      "widthM": 6.31,
+      "depthM": 8.21,
+      "orientationDeg": 240.5,
+      "x": -85.02,
+      "z": 515.6,
       "footprint": [
         [
-          -104.92,
-          530.64
+          -82.9,
+          510.81
         ],
         [
-          -97.31,
-          525.42
+          -80.04,
+          516.43
         ],
         [
-          -92.88,
-          531.87
+          -87.07,
+          520.33
         ],
         [
-          -100.49,
-          537.09
+          -90.05,
+          514.85
         ]
       ],
       "planningStatus": "reserved_matters_approved",
@@ -23828,7 +23843,10 @@
           "observedAt": "2026-12-25"
         }
       ],
-      "lastVerified": "2026-12-25"
+      "lastVerified": "2026-12-25",
+      "lat": 52.080666,
+      "lon": -0.473043,
+      "geometryNote": "Indicative V41009-102-O roof, locally registered to Barratt 2B south of plots 25–37."
     },
     {
       "id": "V2-DWH-31P2-50",
@@ -24106,27 +24124,27 @@
       "bedrooms": null,
       "storeys": 2,
       "heightM": 8.4,
-      "widthM": 9.88,
-      "depthM": 10.34,
-      "orientationDeg": 67.0,
-      "x": -125.99,
-      "z": 540.97,
+      "widthM": 9.06,
+      "depthM": 9.0,
+      "orientationDeg": 59.8,
+      "x": -109.19,
+      "z": 527.62,
       "footprint": [
         [
-          -132.56,
-          538.14
+          -115.34,
+          525.89
         ],
         [
-          -123.46,
-          534.28
+          -110.97,
+          533.83
         ],
         [
-          -119.42,
-          543.8
+          -102.9,
+          529.41
         ],
         [
-          -128.52,
-          547.66
+          -107.56,
+          521.36
         ]
       ],
       "planningStatus": "reserved_matters_approved",
@@ -24137,7 +24155,10 @@
       "sourceLabel": "Central Bedfordshire Council CB/26/02062/VOC — Parcel 3.1 Phase 2 (V41009-102-O, Oct 2026)",
       "sourceUrl": "https://cbc.aifusion.io/planning/publicViewer.html?caseID=CB/26/02062/VOC",
       "isProposed": false,
-      "isAffordable": true
+      "isAffordable": true,
+      "lat": 52.080558,
+      "lon": -0.473396,
+      "geometryNote": "Indicative V41009-102-O roof, locally registered to Barratt 2B south of plots 25–37."
     },
     {
       "id": "V2-DWH-31P2-54",
@@ -24251,27 +24272,27 @@
       "bedrooms": null,
       "storeys": 2,
       "heightM": 8.4,
-      "widthM": 10.58,
-      "depthM": 10.72,
-      "orientationDeg": 67.0,
-      "x": -150.11,
-      "z": 547.17,
+      "widthM": 9.43,
+      "depthM": 9.24,
+      "orientationDeg": 148.9,
+      "x": -131.16,
+      "z": 535.14,
       "footprint": [
         [
-          -157.08,
-          544.3
+          -129.39,
+          528.86
         ],
         [
-          -147.34,
-          540.17
+          -137.56,
+          533.57
         ],
         [
-          -143.15,
-          550.04
+          -133.07,
+          541.36
         ],
         [
-          -152.89,
-          554.17
+          -124.61,
+          536.77
         ]
       ],
       "planningStatus": "reserved_matters_approved",
@@ -24282,7 +24303,10 @@
       "sourceLabel": "Central Bedfordshire Council CB/26/02062/VOC — Parcel 3.1 Phase 2 (V41009-102-O, Oct 2026)",
       "sourceUrl": "https://cbc.aifusion.io/planning/publicViewer.html?caseID=CB/26/02062/VOC",
       "isProposed": false,
-      "isAffordable": true
+      "isAffordable": true,
+      "lat": 52.080491,
+      "lon": -0.473717,
+      "geometryNote": "Indicative V41009-102-O roof, locally registered to Barratt 2B south of plots 25–37."
     },
     {
       "id": "V2-DWH-31P2-57",
@@ -24628,27 +24652,27 @@
       "bedrooms": null,
       "storeys": 2,
       "heightM": 7.8,
-      "widthM": 10.11,
-      "depthM": 10.42,
-      "orientationDeg": 337.0,
-      "x": -162.56,
-      "z": 552.95,
+      "widthM": 9.44,
+      "depthM": 8.94,
+      "orientationDeg": 150.9,
+      "x": -142.11,
+      "z": 541.89,
       "footprint": [
         [
-          -165.38,
-          559.64
+          -140.21,
+          535.77
         ],
         [
-          -169.33,
-          550.33
+          -148.39,
+          540.48
         ],
         [
-          -159.74,
-          546.26
+          -143.96,
+          547.73
         ],
         [
-          -155.79,
-          555.57
+          -135.86,
+          543.58
         ]
       ],
       "planningStatus": "reserved_matters_approved",
@@ -24659,7 +24683,10 @@
       "sourceLabel": "Central Bedfordshire Council CB/26/02062/VOC — Parcel 3.1 Phase 2 (V41009-102-O, Oct 2026)",
       "sourceUrl": "https://cbc.aifusion.io/planning/publicViewer.html?caseID=CB/26/02062/VOC",
       "isProposed": false,
-      "isAffordable": true
+      "isAffordable": true,
+      "lat": 52.08043,
+      "lon": -0.473877,
+      "geometryNote": "Indicative V41009-102-O roof, locally registered to Barratt 2B south of plots 25–37."
     },
     {
       "id": "V2-BARRATT-31P2-69",
@@ -24841,27 +24868,27 @@
       "bedrooms": null,
       "storeys": 2,
       "heightM": 7.8,
-      "widthM": 9.92,
-      "depthM": 11.09,
-      "orientationDeg": 90.2,
-      "x": -311.57,
-      "z": 557.28,
+      "widthM": 9.76,
+      "depthM": 9.04,
+      "orientationDeg": 173.5,
+      "x": -280.71,
+      "z": 560.96,
       "footprint": [
         [
-          -316.51,
-          551.72
+          -276.37,
+          556.0
         ],
         [
-          -306.59,
-          551.75
+          -286.09,
+          556.87
         ],
         [
-          -306.63,
-          562.84
+          -285.05,
+          565.99
         ],
         [
-          -316.55,
-          562.8
+          -275.34,
+          564.98
         ]
       ],
       "planningStatus": "reserved_matters_approved",
@@ -24872,7 +24899,10 @@
       "sourceLabel": "Central Bedfordshire Council CB/26/02062/VOC — Parcel 3.1 Phase 2 (V41009-102-O, Oct 2026)",
       "sourceUrl": "https://cbc.aifusion.io/planning/publicViewer.html?caseID=CB/26/02062/VOC",
       "isProposed": false,
-      "isAffordable": true
+      "isAffordable": true,
+      "lat": 52.080258,
+      "lon": -0.475904,
+      "geometryNote": "Indicative V41009-102-O roof, locally registered to Barratt 2B south of plots 25–37."
     },
     {
       "id": "V2-DWH-31P2-62",
@@ -24938,27 +24968,27 @@
       "bedrooms": null,
       "storeys": 2,
       "heightM": 7.8,
-      "widthM": 11.67,
-      "depthM": 11.96,
-      "orientationDeg": 90.2,
-      "x": -326.01,
-      "z": 558.1,
+      "widthM": 11.05,
+      "depthM": 9.53,
+      "orientationDeg": 166.8,
+      "x": -294.78,
+      "z": 563.14,
       "footprint": [
         [
-          -331.97,
-          552.24
+          -290.47,
+          557.32
         ],
         [
-          -320.01,
-          552.29
+          -301.26,
+          559.69
         ],
         [
-          -320.06,
-          563.96
+          -299.09,
+          568.96
         ],
         [
-          -332.02,
-          563.91
+          -288.3,
+          566.6
         ]
       ],
       "planningStatus": "reserved_matters_approved",
@@ -24969,7 +24999,10 @@
       "sourceLabel": "Central Bedfordshire Council CB/26/02062/VOC — Parcel 3.1 Phase 2 (V41009-102-O, Oct 2026)",
       "sourceUrl": "https://cbc.aifusion.io/planning/publicViewer.html?caseID=CB/26/02062/VOC",
       "isProposed": false,
-      "isAffordable": true
+      "isAffordable": true,
+      "lat": 52.080239,
+      "lon": -0.476109,
+      "geometryNote": "Indicative V41009-102-O roof, locally registered to Barratt 2B south of plots 25–37."
     },
     {
       "id": "V2-BARRATT-31P2-73",
@@ -24987,27 +25020,27 @@
       "bedrooms": null,
       "storeys": 2,
       "heightM": 7.8,
-      "widthM": 6.79,
-      "depthM": 9.91,
-      "orientationDeg": 97.7,
-      "x": -244.32,
-      "z": 556.32,
+      "widthM": 6.23,
+      "depthM": 8.72,
+      "orientationDeg": 90.4,
+      "x": -218.16,
+      "z": 553.66,
       "footprint": [
         [
-          -248.78,
-          552.29
+          -222.49,
+          550.53
         ],
         [
-          -238.96,
-          553.61
+          -222.75,
+          556.75
         ],
         [
-          -239.86,
-          560.34
+          -213.62,
+          556.77
         ],
         [
-          -249.68,
-          559.02
+          -213.77,
+          550.59
         ]
       ],
       "planningStatus": "reserved_matters_approved",
@@ -25037,7 +25070,10 @@
           "observedAt": "2026-12-25"
         }
       ],
-      "lastVerified": "2026-12-25"
+      "lastVerified": "2026-12-25",
+      "lat": 52.080324,
+      "lon": -0.474989,
+      "geometryNote": "Indicative V41009-102-O roof, locally registered to Barratt 2B south of plots 25–37."
     },
     {
       "id": "V2-BARRATT-31P2-74",
@@ -25055,27 +25091,27 @@
       "bedrooms": null,
       "storeys": 2,
       "heightM": 7.8,
-      "widthM": 10.49,
-      "depthM": 16.94,
-      "orientationDeg": 157.0,
-      "x": -179.08,
-      "z": 559.83,
+      "widthM": 14.28,
+      "depthM": 8.38,
+      "orientationDeg": 150.3,
+      "x": -156.33,
+      "z": 549.33,
       "footprint": [
         [
-          -173.33,
-          551.69
+          -152.2,
+          542.25
         ],
         [
-          -169.23,
-          561.35
+          -164.68,
+          549.2
         ],
         [
-          -184.82,
-          567.97
+          -160.4,
+          556.33
         ],
         [
-          -188.92,
-          558.3
+          -148.04,
+          549.53
         ]
       ],
       "planningStatus": "reserved_matters_approved",
@@ -25086,7 +25122,10 @@
       "sourceLabel": "Central Bedfordshire Council CB/26/02062/VOC — Parcel 3.1 Phase 2 (V41009-102-O, Oct 2026)",
       "sourceUrl": "https://cbc.aifusion.io/planning/publicViewer.html?caseID=CB/26/02062/VOC",
       "isProposed": false,
-      "isAffordable": true
+      "isAffordable": true,
+      "lat": 52.080363,
+      "lon": -0.474085,
+      "geometryNote": "Indicative V41009-102-O roof, locally registered to Barratt 2B south of plots 25–37."
     },
     {
       "id": "V2-BARRATT-31P2-75",
@@ -25104,27 +25143,27 @@
       "bedrooms": null,
       "storeys": 2,
       "heightM": 7.8,
-      "widthM": 9.77,
-      "depthM": 15.35,
-      "orientationDeg": 7.4,
-      "x": -294.5,
-      "z": 558.78,
+      "widthM": 14.01,
+      "depthM": 8.55,
+      "orientationDeg": 180.9,
+      "x": -264.81,
+      "z": 560.92,
       "footprint": [
         [
-          -302.74,
-          562.65
+          -257.74,
+          556.81
         ],
         [
-          -301.49,
-          552.96
+          -271.75,
+          556.48
         ],
         [
-          -286.27,
-          554.92
+          -271.88,
+          565.03
         ],
         [
-          -287.52,
-          564.61
+          -257.87,
+          565.36
         ]
       ],
       "planningStatus": "reserved_matters_approved",
@@ -25135,7 +25174,10 @@
       "sourceLabel": "Central Bedfordshire Council CB/26/02062/VOC — Parcel 3.1 Phase 2 (V41009-102-O, Oct 2026)",
       "sourceUrl": "https://cbc.aifusion.io/planning/publicViewer.html?caseID=CB/26/02062/VOC",
       "isProposed": false,
-      "isAffordable": true
+      "isAffordable": true,
+      "lat": 52.080259,
+      "lon": -0.475671,
+      "geometryNote": "Indicative V41009-102-O roof, locally registered to Barratt 2B south of plots 25–37."
     },
     {
       "id": "V2-DWH-31P2-63",
@@ -25249,27 +25291,27 @@
       "bedrooms": null,
       "storeys": 3,
       "heightM": 10.2,
-      "widthM": 10.4,
-      "depthM": 21.62,
-      "orientationDeg": 8.3,
-      "x": -273.03,
-      "z": 562.06,
+      "widthM": 20.1,
+      "depthM": 8.55,
+      "orientationDeg": 180.8,
+      "x": -244.36,
+      "z": 561.55,
       "footprint": [
         [
-          -284.48,
-          565.63
+          -234.28,
+          557.54
         ],
         [
-          -282.97,
-          555.34
+          -254.38,
+          557.15
         ],
         [
-          -261.58,
-          558.48
+          -254.4,
+          565.42
         ],
         [
-          -263.09,
-          568.77
+          -234.4,
+          566.09
         ]
       ],
       "planningStatus": "reserved_matters_approved",
@@ -25280,7 +25322,10 @@
       "sourceLabel": "Central Bedfordshire Council CB/26/02062/VOC — Parcel 3.1 Phase 2 (V41009-102-O, Oct 2026)",
       "sourceUrl": "https://cbc.aifusion.io/planning/publicViewer.html?caseID=CB/26/02062/VOC",
       "isProposed": false,
-      "isAffordable": true
+      "isAffordable": true,
+      "lat": 52.080253,
+      "lon": -0.475372,
+      "geometryNote": "Indicative V41009-102-O roof, locally registered to Barratt 2B south of plots 25–37."
     },
     {
       "id": "V2-DWH-31P2-65",
@@ -25462,27 +25507,27 @@
       "bedrooms": null,
       "storeys": 2,
       "heightM": 7.8,
-      "widthM": 10.65,
-      "depthM": 10.81,
-      "orientationDeg": 67.0,
-      "x": -193.25,
-      "z": 565.85,
+      "widthM": 9.33,
+      "depthM": 8.83,
+      "orientationDeg": 152.5,
+      "x": -170.46,
+      "z": 556.38,
       "footprint": [
         [
-          -200.26,
-          562.95
+          -168.43,
+          550.28
         ],
         [
-          -190.46,
-          558.79
+          -176.64,
+          554.71
         ],
         [
-          -186.24,
-          568.74
+          -172.44,
+          562.4
         ],
         [
-          -196.04,
-          572.9
+          -164.35,
+          558.11
         ]
       ],
       "planningStatus": "reserved_matters_approved",
@@ -25493,7 +25538,10 @@
       "sourceLabel": "Central Bedfordshire Council CB/26/02062/VOC — Parcel 3.1 Phase 2 (V41009-102-O, Oct 2026)",
       "sourceUrl": "https://cbc.aifusion.io/planning/publicViewer.html?caseID=CB/26/02062/VOC",
       "isProposed": false,
-      "isAffordable": true
+      "isAffordable": true,
+      "lat": 52.0803,
+      "lon": -0.474292,
+      "geometryNote": "Indicative V41009-102-O roof, locally registered to Barratt 2B south of plots 25–37."
     },
     {
       "id": "V2-DWH-31P2-67",
@@ -25559,27 +25607,27 @@
       "bedrooms": null,
       "storeys": 2,
       "heightM": 7.8,
-      "widthM": 10.68,
-      "depthM": 11.28,
-      "orientationDeg": 255.5,
-      "x": -340.0,
-      "z": 564.23,
+      "widthM": 9.79,
+      "depthM": 9.22,
+      "orientationDeg": 168.4,
+      "x": -307.28,
+      "z": 570.57,
       "footprint": [
         [
-          -333.2,
-          567.99
+          -303.4,
+          565.14
         ],
         [
-          -344.12,
-          570.82
+          -313.02,
+          566.97
         ],
         [
-          -346.81,
-          560.48
+          -311.15,
+          576.0
         ],
         [
-          -335.88,
-          557.64
+          -301.54,
+          574.17
         ]
       ],
       "planningStatus": "reserved_matters_approved",
@@ -25590,7 +25638,10 @@
       "sourceLabel": "Central Bedfordshire Council CB/26/02062/VOC — Parcel 3.1 Phase 2 (V41009-102-O, Oct 2026)",
       "sourceUrl": "https://cbc.aifusion.io/planning/publicViewer.html?caseID=CB/26/02062/VOC",
       "isProposed": false,
-      "isAffordable": true
+      "isAffordable": true,
+      "lat": 52.080172,
+      "lon": -0.476292,
+      "geometryNote": "Indicative V41009-102-O roof, locally registered to Barratt 2B south of plots 25–37."
     },
     {
       "id": "V2-DWH-31P2-68",
@@ -25656,27 +25707,27 @@
       "bedrooms": null,
       "storeys": 2,
       "heightM": 7.8,
-      "widthM": 10.65,
-      "depthM": 11.63,
-      "orientationDeg": 98.3,
-      "x": -246.14,
-      "z": 568.95,
+      "widthM": 9.5,
+      "depthM": 9.44,
+      "orientationDeg": 91.6,
+      "x": -218.59,
+      "z": 565.27,
       "footprint": [
         [
-          -250.57,
-          562.43
+          -223.3,
+          560.39
         ],
         [
-          -240.03,
-          563.97
+          -223.31,
+          569.89
         ],
         [
-          -241.72,
-          575.48
+          -213.88,
+          570.15
         ],
         [
-          -252.25,
-          573.94
+          -213.86,
+          560.65
         ]
       ],
       "planningStatus": "reserved_matters_approved",
@@ -25687,7 +25738,10 @@
       "sourceLabel": "Central Bedfordshire Council CB/26/02062/VOC — Parcel 3.1 Phase 2 (V41009-102-O, Oct 2026)",
       "sourceUrl": "https://cbc.aifusion.io/planning/publicViewer.html?caseID=CB/26/02062/VOC",
       "isProposed": false,
-      "isAffordable": true
+      "isAffordable": true,
+      "lat": 52.08022,
+      "lon": -0.474996,
+      "geometryNote": "Indicative V41009-102-O roof, locally registered to Barratt 2B south of plots 25–37."
     },
     {
       "id": "V2-BARRATT-31P2-81",
@@ -25957,27 +26011,27 @@
       "bedrooms": null,
       "storeys": 2,
       "heightM": 7.8,
-      "widthM": 7.79,
-      "depthM": 9.01,
-      "orientationDeg": 21.2,
-      "x": -223.74,
-      "z": 572.82,
+      "widthM": 5.71,
+      "depthM": 8.41,
+      "orientationDeg": 181.0,
+      "x": -196.1,
+      "z": 566.3,
       "footprint": [
         [
-          -229.0,
-          575.61
+          -193.21,
+          562.22
         ],
         [
-          -225.74,
-          567.21
+          -198.91,
+          561.98
         ],
         [
-          -218.48,
-          570.04
+          -198.91,
+          570.38
         ],
         [
-          -221.74,
-          578.43
+          -193.35,
+          570.63
         ]
       ],
       "planningStatus": "reserved_matters_approved",
@@ -26007,7 +26061,10 @@
           "observedAt": "2026-12-25"
         }
       ],
-      "lastVerified": "2026-12-25"
+      "lastVerified": "2026-12-25",
+      "lat": 52.08021,
+      "lon": -0.474667,
+      "geometryNote": "Indicative V41009-102-O roof, locally registered to Barratt 2B south of plots 25–37."
     },
     {
       "id": "V2-DWH-31P2-72",
@@ -26141,27 +26198,27 @@
       "bedrooms": null,
       "storeys": 2,
       "heightM": 7.8,
-      "widthM": 9.63,
-      "depthM": 10.21,
-      "orientationDeg": 90.2,
-      "x": -211.71,
-      "z": 574.71,
+      "widthM": 9.21,
+      "depthM": 8.9,
+      "orientationDeg": 172.6,
+      "x": -185.8,
+      "z": 567.09,
       "footprint": [
         [
-          -216.8,
-          569.88
+          -181.87,
+          562.14
         ],
         [
-          -206.59,
-          569.92
+          -191.02,
+          563.23
         ],
         [
-          -206.62,
-          579.55
+          -189.59,
+          572.03
         ],
         [
-          -216.83,
-          579.51
+          -180.72,
+          570.97
         ]
       ],
       "planningStatus": "reserved_matters_approved",
@@ -26172,7 +26229,10 @@
       "sourceLabel": "Central Bedfordshire Council CB/26/02062/VOC — Parcel 3.1 Phase 2 (V41009-102-O, Oct 2026)",
       "sourceUrl": "https://cbc.aifusion.io/planning/publicViewer.html?caseID=CB/26/02062/VOC",
       "isProposed": false,
-      "isAffordable": true
+      "isAffordable": true,
+      "lat": 52.080203,
+      "lon": -0.474516,
+      "geometryNote": "Indicative V41009-102-O roof, locally registered to Barratt 2B south of plots 25–37."
     },
     {
       "id": "V2-DWH-31P2-73",
@@ -36497,7 +36557,86 @@
       "lastVerified": "2026-12-25"
     }
   ],
-  "roads": [],
+  "roads": [
+    {
+      "id": "wg32b-southern-court",
+      "source": "developer_site_plan",
+      "sitePlanId": "v2-dwh-barratt-parcel31-ph2",
+      "status": "in_build",
+      "cls": "residential",
+      "sourceLabel": "Barratt 2B and V41009-102-O south of plots 25–37 (indicative)",
+      "pts": [
+        [
+          -323.93,
+          499.62
+        ],
+        [
+          -330.35,
+          507.62
+        ],
+        [
+          -330.39,
+          513.45
+        ],
+        [
+          -326.19,
+          535.43
+        ],
+        [
+          -323.31,
+          553.43
+        ],
+        [
+          -318.71,
+          575.41
+        ],
+        [
+          -316.22,
+          578.36
+        ],
+        [
+          -311.79,
+          578.84
+        ],
+        [
+          -299.11,
+          579.51
+        ],
+        [
+          -275.28,
+          576.87
+        ],
+        [
+          -239.28,
+          578.53
+        ],
+        [
+          -213.71,
+          580.66
+        ],
+        [
+          -209.73,
+          579.15
+        ],
+        [
+          -207.82,
+          575.28
+        ],
+        [
+          -207.28,
+          550.36
+        ],
+        [
+          -207.14,
+          525.44
+        ],
+        [
+          -207.7,
+          519.43
+        ]
+      ]
+    }
+  ],
   "greens": [],
   "meta": {
     "dwhRetailEnriched": {

@@ -1,18 +1,18 @@
 {
   "summary": {
-    "totalPlots": 1529,
+    "totalPlots": 1523,
     "willowGrovePlots": 341,
-    "developerPlanPlots": 1188,
-    "totalRoads": 1285,
+    "developerPlanPlots": 1182,
+    "totalRoads": 1286,
     "carriagewayHits": 24,
     "carriagewayHitsBySource": {
       "osm": 18,
       "developer_site_plan": 6
     },
-    "kerbOnlyHits": 40,
+    "kerbOnlyHits": 42,
     "genuineBuildingOverlaps": 30,
-    "sharedWallContacts": 31,
-    "zeroNudgeChecked": 1182,
+    "sharedWallContacts": 29,
+    "zeroNudgeChecked": 1176,
     "zeroNudgeDisplaced": 0,
     "zeroNudgeMaxDeltaM": 0.0,
     "droppedCrossPlanDuplicates": 0,
@@ -127,7 +127,7 @@
       "id": "V3-GW-HOPKINS-28",
       "parcel": "greenway-view",
       "sitePlanId": "v3-tilia-hopkins-greenway-view-2025",
-      "roadIndex": 1284,
+      "roadIndex": 1285,
       "segmentIndex": 1,
       "roadId": "gv-west-link",
       "roadName": null,
@@ -371,6 +371,30 @@
       "depthM": 1.115
     },
     {
+      "id": "V2-BARRATT-31P2-79",
+      "parcel": "dwh-31-ph2",
+      "sitePlanId": "v2-dwh-barratt-parcel31-ph2",
+      "roadIndex": 1284,
+      "segmentIndex": 7,
+      "roadId": "wg32b-southern-court",
+      "roadName": null,
+      "source": "developer_site_plan",
+      "cls": "residential",
+      "depthM": 1.08
+    },
+    {
+      "id": "V2-BARRATT-31P2-90",
+      "parcel": "dwh-31-ph2",
+      "sitePlanId": "v2-dwh-barratt-parcel31-ph2",
+      "roadIndex": 1284,
+      "segmentIndex": 7,
+      "roadId": "wg32b-southern-court",
+      "roadName": null,
+      "source": "developer_site_plan",
+      "cls": "residential",
+      "depthM": 1.058
+    },
+    {
       "id": "V3-TW2-BLDG-17",
       "parcel": "cromwell-place-tw",
       "sitePlanId": "v3-taylor-wimpey-ph2",
@@ -561,6 +585,18 @@
       "source": "developer_site_plan",
       "cls": "residential",
       "depthM": 0.725
+    },
+    {
+      "id": "V2-BARRATT-31P2-88",
+      "parcel": "dwh-31-ph2",
+      "sitePlanId": "v2-dwh-barratt-parcel31-ph2",
+      "roadIndex": 1284,
+      "segmentIndex": 6,
+      "roadId": "wg32b-southern-court",
+      "roadName": null,
+      "source": "developer_site_plan",
+      "cls": "residential",
+      "depthM": 0.705
     },
     {
       "id": "V2-BARRATT-575",
@@ -767,18 +803,6 @@
       "depthM": 0.195
     },
     {
-      "id": "V2-BARRATT-32B-126",
-      "parcel": "3-1-2b",
-      "sitePlanId": "v2-barratt-31-2b-sales",
-      "roadIndex": 1255,
-      "segmentIndex": 12,
-      "roadId": "wg32b-east-park-road",
-      "roadName": null,
-      "source": "developer_site_plan",
-      "cls": "residential",
-      "depthM": 0.194
-    },
-    {
       "id": "V3-V32-BLDG-30",
       "parcel": "parcel-32",
       "sitePlanId": "v3-vistry-parcel32-archives-2025",
@@ -828,7 +852,7 @@
     }
   ],
   "zeroNudge": {
-    "checkedCount": 1182,
+    "checkedCount": 1176,
     "missingIds": [
       {
         "id": "V2-BARRATT-31P1-38",
@@ -861,6 +885,30 @@
       {
         "id": "V2-BARRATT-31P2-53",
         "file": "dwh_digitised.json"
+      },
+      {
+        "id": "V2-DWH-31P2-26",
+        "file": "dwh_digitised.json"
+      },
+      {
+        "id": "V2-DWH-31P2-36",
+        "file": "dwh_digitised.json"
+      },
+      {
+        "id": "V2-BARRATT-31P2-61",
+        "file": "dwh_digitised.json"
+      },
+      {
+        "id": "V2-BARRATT-31P2-64",
+        "file": "dwh_digitised.json"
+      },
+      {
+        "id": "V2-BARRATT-31P2-65",
+        "file": "dwh_digitised.json"
+      },
+      {
+        "id": "V2-BARRATT-31P2-70",
+        "file": "dwh_digitised.json"
       }
     ],
     "displacedOver2cm": [],
@@ -868,7 +916,7 @@
   },
   "buildingOverlaps": {
     "genuineOverlaps": 30,
-    "sharedWallContacts": 31,
+    "sharedWallContacts": 29,
     "topGenuine": [
       {
         "a": "V2-BARRATT-218",
@@ -1083,13 +1131,13 @@
     ]
   },
   "roadGraph": {
-    "vehicularRoads": 944,
+    "vehicularRoads": 945,
     "componentCount": 15,
-    "mainComponentSize": 917,
+    "mainComponentSize": 918,
     "plot476Reachability": {
       "nearestRoad": "wg31b-hazel-road",
       "inMainComponent": true,
-      "componentSize": 917,
+      "componentSize": 918,
       "reachesAlderStreet": true,
       "reachesRowanRoad": true,
       "reachesWiderArterials": true

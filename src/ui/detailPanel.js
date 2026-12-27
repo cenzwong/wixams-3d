@@ -164,7 +164,7 @@ export function createDetailPanel(container, {
       <details class="detail-disclosure">
         <summary>Plan estimates · ${bays.length} parking ${bays.length === 1 ? "space" : "spaces"}</summary>
         <p>House model · ${plot.widthM.toFixed(1)} × ${plot.depthM.toFixed(1)} m</p>
-        <p>Garden boundary lengths from the ${[523,529].includes(matchedGarden.planNumber) ? "side" : "rear"} wall · ${matchedGarden.pts.slice(1).map((a,i) => {
+        <p>Garden boundary lengths from the ${[37,523,529].includes(matchedGarden.planNumber) ? "side" : "rear"} wall · ${matchedGarden.pts.slice(1).map((a,i) => {
           const b = matchedGarden.pts[(i+2)%matchedGarden.pts.length];
           return Math.hypot(a[0]-b[0], a[1]-b[1]).toFixed(1);
         }).join(' / ')} m</p>

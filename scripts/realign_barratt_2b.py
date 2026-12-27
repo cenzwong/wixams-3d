@@ -492,7 +492,7 @@ def main() -> None:
     wg = resolve_terrace_overlaps(wg, ctx)
     # Shared gable on the 1B roof plan. Use the indicative 476 depth and
     # scale the neighbouring half to the visible party wall (illustrative).
-    pair = {str(p["plotNumber"]): p for p in wg["plots"]}
+    pair = {str(p["plotNumber"]): p for p in wg["plots"] if not p["id"].startswith("V2-BARRATT-R8-")}
     home, neighbour = pair["476"], pair["475"]
     # Trace the centre of the orange roof on the 1B sales sheet. The ISP
     # marker is a label anchor and is offset from this roof centre.
@@ -572,6 +572,17 @@ def main() -> None:
         ([540], [(738,694),(701,680)], [(723,731),(686,717)]),
         ([541], [(697,678),(661,665)], [(682,715),(646,702)]),
         ([542,543], [(655,661),(635,654),(616,647)], [(641,697),(621,690),(602,683)]),
+        ([25,545], [(368,1319),(364,1295),(359,1271)], [(326,1327),(322,1303),(318,1279)]),
+        ([26], [(351,1240),(346,1214)], [(309,1247),(304,1221)]),
+        ([558,27,28], [(415,1258),(438,1265),(461,1271),(484,1278)],
+                      [(427,1217),(450,1224),(473,1230),(496,1237)]),
+        ([29,30], [(528,1262),(550,1263),(572,1264)], [(530,1217),(552,1218),(574,1219)]),
+        ([31,32], [(604,1267),(625,1268),(646,1269)], [(606,1222),(627,1223),(648,1224)]),
+        ([33,34], [(678,1271),(700,1272),(722,1273)], [(680,1227),(702,1228),(724,1229)]),
+        ([35,36], [(753,1274),(775,1275),(797,1276)], [(755,1230),(777,1231),(799,1232)]),
+        ([37], [(809,1230),(807,1274)], [(839,1231),(837,1275)]),
+        ([125], [(1462,1103),(1447,1074)], [(1427,1120),(1407,1093)]),
+        ([126], [(1422,1033),(1403,1004)], [(1387,1058),(1368,1022)]),
         ([546], [(554,502),(589,478)], [(531,472),(564,447)]),
         # 526 is on a different block. The other half of 527 is labelled 110.
         # 529, 531 and 532 are council units in dwh_digitised.json.
@@ -583,7 +594,7 @@ def main() -> None:
         for i,n in enumerate(numbers):
             # Footprints start on the right when facing south.
             a,b,c,d = rear[i],rear[i+1],front[i+1],front[i]
-            if n < 501 and n != 110:
+            if n == 55 or 493 <= n <= 500:
                 a,b,c,d = b,a,d,c
             pts = [[round(v,2) for v in gu.apply_tf(tf,*q)] for q in (a,b,c,d)]
             x,z = [round(sum(axis)/4,2) for axis in zip(*pts)]

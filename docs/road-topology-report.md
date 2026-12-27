@@ -6,8 +6,8 @@
 
 | Metric | Count |
 | --- | ---: |
-| Total road polylines | 1285 |
-| Developer / masterplan vehicular roads | 43 (86 endpoints) |
+| Total road polylines | 1286 |
+| Developer / masterplan vehicular roads | 44 (88 endpoints) |
 | Plan endpoints > 10 m from another active vehicular road | 7 |
 | Plan endpoints 2.5–10 m away (possible seam errors) | 8 |
 | Superseded OSM roads (`sup` flag; retained for Present Day) | 0 |

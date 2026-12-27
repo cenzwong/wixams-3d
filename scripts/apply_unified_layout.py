@@ -423,6 +423,16 @@ def main() -> None:
     middle[-2:] = bend[:4]
     middle.insert(2, [round(v,2) for v in gu.apply_tf(all_tfs["barratt_31_2b"],495,686)])
     branches["wg32b-lower-spine"]["pts"][:2] = bend[3:]
+    # Tie both ends of the southern court to explicit junctions on 2B.
+    south = branches["wg32b-southern-court"]["pts"]
+    def on_2b(x,y):
+        return [round(v,2) for v in gu.apply_tf(all_tfs["barratt_31_2b"],x,y)]
+    west = branches["wg32b-west-perimeter"]["pts"]
+    west[-2:] = [south[0],on_2b(355,1118),on_2b(425,1146)]
+    branches["wg32b-mews-west"]["pts"][-1] = west[-1]
+    loop_pts = branches["wg32b-south-loop"]["pts"]
+    loop_pts[:5] = [west[-1],on_2b(520,1169),on_2b(666,1178),south[-1],on_2b(983,1154)]
+    branches["wg32b-lower-spine"]["pts"][-1] = loop_pts[4]
     sage = branches["tw2-sage-west"]
     sage["pts"] = sage["pts"][:2] + [[-268.8, -466.7]]
     loop = branches["tw2-mahogany-loop"]
@@ -454,13 +464,20 @@ def main() -> None:
 
     # Phase 1 drawing shows these blocks over 470/471, 472/473 and 474.
     # Registration drift puts them in the gardens on 1B, defeating area dedup.
-    covered = {"V2-BARRATT-31P2-20": (542,543),
+    covered = {"V2-BARRATT-31P2-61": (26,), "V2-BARRATT-31P2-64": (25,545),
+               "V2-BARRATT-31P2-65": (100,101), "V2-BARRATT-31P2-70": (98,),
+               "V2-BARRATT-31P2-20": (542,543),
                "V2-BARRATT-31P1-38": (470,471), "V2-BARRATT-31P1-39": (472,473),
                "V2-BARRATT-31P1-40": (474,),
                # Phase 2 shows the same two homes either side of the drive.
                "V2-BARRATT-31P2-41": (521,), "V2-BARRATT-31P2-50": (522,),
                "V2-BARRATT-31P2-49": (524,525), "V2-BARRATT-31P2-53": (523,)}
     retail = {p["id"] for p in wg["plots"]}
+    # The two generic council roofs east of Alder Street are Barratt
+    # 125/126 on 2B. IDs here use the historic 32B prefix.
+    for block, number in [(36,125),(26,126)]:
+        if f"V2-BARRATT-32B-{number}" in retail:
+            raw_dev_plots = [p for p in raw_dev_plots if p["id"] != f"V2-DWH-31P2-{block}"]
     raw_dev_plots = [p for p in raw_dev_plots if p["id"] not in covered or
                      not all(f"V2-BARRATT-{n}" in retail for n in covered[p["id"]])]
 

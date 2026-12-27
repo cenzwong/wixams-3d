@@ -41,6 +41,7 @@ OUTPUT_SET = [
     "public/data/town-zones.geojson",
     "scripts/developer_plans_locked.json",
     "docs/site-plan-inventory.md",
+    "docs/qa/alignment-batches.md",
 ]
 
 OPTIONAL_OUTPUTS = [
@@ -73,6 +74,7 @@ def run_pipeline() -> None:
         "finalize_sources_summary.py",
         "build_site_plan_inventory.py",
         "build_site_details.py",
+        "qa_alignment_batches.py",
     ]
     if (SCRIPTS / "qa_road_topology.py").exists():
         steps.append("qa_road_topology.py")
