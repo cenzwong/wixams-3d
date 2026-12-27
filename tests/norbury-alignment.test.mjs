@@ -253,3 +253,20 @@ test('southern loop connects both ends and separates the western plot pairs', ()
     assert.doesNotMatch(get('R8').geometryNote || '',/Barratt 2B/);
   }
 });
+
+test('2B south bend gardens meet rear walls and paired homes share a full party wall', () => {
+  const {plots} = read('public/data/willow-grove-plots.json');
+  const {gardens,driveways} = read('public/data/site-details.json');
+  const roof = n => plots.find(p => p.id === 'V2-BARRATT-'+n).footprint;
+  for (let n=98; n<=109; n++) {
+    const id = 'V2-BARRATT-'+n;
+    const linked = gardens.filter(g => g.plotId === id);
+    assert.equal(linked.length,1,id);
+    assert.deepEqual(linked[0].pts.slice(0,2),roof(n).slice(0,2));
+    assert.deepEqual(driveways.filter(d => d.plotId === id).map(d => d.bay),[1,2]);
+    if (n>=100 && n%2===0) {
+      assert.deepEqual(roof(n)[1],roof(n+1)[0]);
+      assert.deepEqual(roof(n)[2],roof(n+1)[3]);
+    }
+  }
+});

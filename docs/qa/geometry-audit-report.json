@@ -11,7 +11,7 @@
     },
     "kerbOnlyHits": 42,
     "genuineBuildingOverlaps": 30,
-    "sharedWallContacts": 29,
+    "sharedWallContacts": 28,
     "zeroNudgeChecked": 1176,
     "zeroNudgeDisplaced": 0,
     "zeroNudgeMaxDeltaM": 0.0,
@@ -916,7 +916,7 @@
   },
   "buildingOverlaps": {
     "genuineOverlaps": 30,
-    "sharedWallContacts": 29,
+    "sharedWallContacts": 28,
     "topGenuine": [
       {
         "a": "V2-BARRATT-218",

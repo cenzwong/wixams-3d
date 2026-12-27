@@ -9,7 +9,7 @@
 | Carriageway collisions (>0.10 m, vertices + edges) | 24 (dev/plan: 6, osm: 18) |
 | Kerb-only overlaps (outside asphalt) | 42 |
 | Genuine building-vs-building overlaps | 30 |
-| Shared-wall terrace contacts (<0.5 m² & <5%) | 29 |
+| Shared-wall terrace contacts (<0.5 m² & <5%) | 28 |
 | Zero-nudge max raw→output displacement | 0.0000 m (0/1176 >2 cm) |
 | Cross-plan duplicates dropped (>35% area) | 0 |
 | OSM roads corridor-clipped | 133 |
