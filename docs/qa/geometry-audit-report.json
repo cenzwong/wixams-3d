@@ -11,7 +11,7 @@
     },
     "kerbOnlyHits": 41,
     "genuineBuildingOverlaps": 30,
-    "sharedWallContacts": 35,
+    "sharedWallContacts": 34,
     "zeroNudgeChecked": 1183,
     "zeroNudgeDisplaced": 0,
     "zeroNudgeMaxDeltaM": 0.0,
@@ -639,7 +639,7 @@
       "parcel": "barratt-31-ph2-approved",
       "sitePlanId": "v2-dwh-barratt-parcel31-ph2",
       "roadIndex": 1250,
-      "segmentIndex": 11,
+      "segmentIndex": 12,
       "roadId": "wg32b-north-cross-street",
       "roadName": null,
       "source": "developer_site_plan",
@@ -687,7 +687,7 @@
       "parcel": "3-1-2b",
       "sitePlanId": "v2-barratt-31-2b-sales",
       "roadIndex": 1250,
-      "segmentIndex": 11,
+      "segmentIndex": 12,
       "roadId": "wg32b-north-cross-street",
       "roadName": null,
       "source": "developer_site_plan",
@@ -860,7 +860,7 @@
   },
   "buildingOverlaps": {
     "genuineOverlaps": 30,
-    "sharedWallContacts": 35,
+    "sharedWallContacts": 34,
     "topGenuine": [
       {
         "a": "V2-BARRATT-218",

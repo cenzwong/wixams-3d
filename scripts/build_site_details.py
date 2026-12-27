@@ -222,6 +222,71 @@ def trace_west_row(data):
                 bay=i+1,sitePlanId=homes[n]["sitePlanId"],pts=[pt(a,b),pt(c,d),pt(g,h),pt(e,f)]))
 
 
+def trace_bend(data):
+    """Trace the bend on Barratt 2B, checked against V41009-102-O."""
+    from georef_utils import apply_tf, inv_tf
+    tf = json.loads((REPO / "scripts/developer_plans_locked.json").read_text())["transforms"]["barratt_31_2b"]
+    def pt(x,y):
+        return [round(v,2) for v in apply_tf(tf,x,y)]
+
+    # Ordered boundary stations run from the 55 end towards 493.
+    back = [(602,199),(619,224),(633,248),(656,286),(678,301),
+            (694,314),(709,323),(722,330),(732,335)]
+    tails = {n:[pt(*back[i]),pt(*back[i+1])] for i,n in
+             enumerate([55,500,499,498,497,496,495,494])}
+    tails.update({501:[pt(640,557),pt(619,596),pt(578,579),pt(577,552)],
+                  502:[pt(656,611),pt(619,596)],
+                  503:[pt(702,580),pt(687,622),pt(656,611)]})
+    homes = {int(p["plotNumber"]):p for p in json.loads((DST.parent / "willow-grove-plots.json").read_text())["plots"]
+             if p["plotNumber"] in {str(n) for n in tails}}
+    old = {f"GDN-{n}" for n in (80,103,104,105,106,107,108,109,138,139,140)}
+    vertices = {tuple(q) for g in data["gardens"] if g["id"] in old for q in g["pts"]}
+    data["gardens"] = [g for g in data["gardens"] if g["id"] not in old]
+    data["fences"] = [f for f in data["fences"] if not all(tuple(f[k]) in vertices for k in ("p0","p1"))]
+    data["driveways"] = [d for d in data["driveways"] if d.get("id") not in {"PG-105","PG-106","PG-107","PG-118"}]
+    def stale(p):
+        x,y = inv_tf(tf,*poly_centroid(p["pts"]))
+        return (560<x<710 and 220<y<380) or (590<x<690 and 540<y<585)
+    data["patios"] = [p for p in data["patios"] if not stale(p)]
+    edges = {tuple(sorted((tuple(f["p0"]),tuple(f["p1"])))) for f in data["fences"]}
+    for n,tail in tails.items():
+        p = homes[n]
+        pts = p["footprint"][:2]+tail
+        area = abs(sum(x*v-u*y for (x,y),(u,v) in zip(pts,pts[1:]+pts[:1])))/2
+        aspect = (p["orientationDeg"]+180)%360
+        compass = "N NNE NE ENE E ESE SE SSE S SSW SW WSW W WNW NW NNW".split()
+        data["gardens"].append(dict(id=f"GDN-2B-{n}",planNumber=n,plotId=p["id"],pts=pts,
+            areaM2=round(area,1),sitePlanId=p["sitePlanId"],tone=n%3,aspectDeg=aspect,
+            aspectDir=compass[round(aspect/22.5)%16]))
+        for a,b in zip(pts[1:],pts[2:]+pts[:1]):
+            edge=tuple(sorted((tuple(a),tuple(b))))
+            if edge not in edges:
+                edges.add(edge)
+                data["fences"].append(dict(kind="timber_fence",p0=a,p1=b))
+
+    # Cross sections at the edges and shared stripe of each pair.
+    for n,rows in {
+        55: [(505,270,526,257),(512,281,533,268),(519,292,540,279)],
+        500:[(519,292,540,279),(526,303,547,290),(533,314,554,301)],
+        499:[(537,320,558,307),(544,331,565,318),(551,342,572,329)],
+        498:[(551,342,572,329),(558,353,579,340),(565,364,586,351)],
+        497:[(579,381,598,367),(587,392,606,378),(595,403,614,389)],
+        496:[(595,403,614,389),(604,413,623,399),(614,422,633,408)],
+        495:[(626,431,638,411),(637,437,649,417),(648,443,660,423)],
+        494:[(650,444,660,423),(662,449,672,428),(674,454,684,433)],
+        501:[(603,482,615,487),(593,506,605,511),(583,530,595,535)],
+        502:[(643,500,655,505),(634,523,646,528),(625,546,637,551)],
+        503:[(705,525,717,530),(696,548,708,553),(687,571,699,576)],
+    }.items():
+        for i,((a,b,c,d),(e,f,g,h)) in enumerate(zip(rows,rows[1:])):
+            pts = [pt(a,b),pt(c,d),pt(g,h),pt(e,f)]
+            if n not in (501,502,503):
+                pts = pts[1:]+pts[:1]
+            data["driveways"].append(dict(kind="block_paving",planNumber=n,plotId=homes[n]["id"],
+                layout="tandem" if n in (501,502,503) else "side-by-side",bay=i+1,
+                sitePlanId=homes[n]["sitePlanId"],pts=pts))
+
+
 def reconcile_traces(data, roads):
     """Reapply landscape clearance after road revisions, retaining rejected
     features in the digitised source and logging their original indices."""
@@ -306,6 +371,7 @@ def main() -> None:
     trace_hazel_corner(data)
     trace_alder_corner(data)
     trace_west_row(data)
+    trace_bend(data)
     reconcile_traces(data, json.loads((DST.parent / "town-context.json").read_text())["roads"])
     DST.write_text(json.dumps(data, separators=(",", ":")), encoding="utf-8")
     counts = data.get("metadata", {}).get("counts", {})

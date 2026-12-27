@@ -541,6 +541,29 @@ def main() -> None:
                 orientationDeg=bearing,footprint=_oriented_rect(cx,cz,4.3,9.3,bearing),
                 lat=round(ORIGIN_LAT-cz/M_PER_LAT,6),lon=round(ORIGIN_LON+cx/M_PER_LON,6),
                 geometryNote="Indicative paired roof extent from 2B.")
+    # Rear and front corners in 2B pixels. Reuse party walls on the bend.
+    for numbers, rear, front in [
+        ([55,500], [(565,235),(576,252),(588,270)], [(534,255),(545,272),(557,290)]),
+        ([499], [(590,274),(609,304)], [(559,294),(578,324)]),
+        ([498], [(611,309),(630,339)], [(580,329),(599,359)]),
+        ([497,496], [(635,342),(649,357),(663,372)], [(609,366),(623,381),(637,396)]),
+        ([495,494,493], [(668,374),(687,381),(706,388),(725,395)],
+                         [(654,409),(673,416),(692,423),(711,430)]),
+        ([501], [(598,539),(627,551)], [(614,500),(643,512)]),
+        ([502,503], [(640,557),(660,565),(680,573)], [(656,517),(676,525),(696,533)]),
+    ]:
+        for i,n in enumerate(numbers):
+            # Footprints start on the right when facing south.
+            a,b,c,d = rear[i],rear[i+1],front[i+1],front[i]
+            if n not in (501,502,503):
+                a,b,c,d = b,a,d,c
+            pts = [[round(v,2) for v in gu.apply_tf(tf,*q)] for q in (a,b,c,d)]
+            x,z = [round(sum(axis)/4,2) for axis in zip(*pts)]
+            dx,dz = [v-u for u,v in zip(pts[0],pts[3])]
+            pair[str(n)].update(x=x,z=z,footprint=pts,widthM=round(math.dist(*pts[:2]),2),
+                depthM=round(math.hypot(dx,dz),2),orientationDeg=round(math.degrees(math.atan2(dx,-dz))%360,1),
+                lat=round(ORIGIN_LAT-z/M_PER_LAT,6),lon=round(ORIGIN_LON+x/M_PER_LON,6),
+                geometryNote="Indicative roof traced from Barratt 2B at the bend.")
     wg_path.write_text(json.dumps(wg, separators=(",", ":")), encoding="utf-8")
 
 

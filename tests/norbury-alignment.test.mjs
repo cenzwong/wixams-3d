@@ -91,3 +91,20 @@ test('2B north row resolves labels and separates 489 from 111', () => {
     assert.ok(n === 489 ? p.z > 460 : p.z < 400);
   }
 });
+
+test('2B bend preserves frontage, paired walls and both numbered bays', () => {
+  const {gardens,driveways} = read('public/data/site-details.json');
+  const {plots} = read('public/data/willow-grove-plots.json');
+  const home = n => plots.find(p => p.id === 'V2-BARRATT-'+n);
+  for (const n of [55, ...Array.from({length:10},(_,i) => 494+i)]) {
+    const p = home(n);
+    const matches = gardens.filter(g => g.plotId === p.id);
+    assert.equal(matches.length,1,String(n));
+    assert.deepEqual(matches[0].pts.slice(0,2),p.footprint.slice(0,2));
+    assert.deepEqual(driveways.filter(d => d.plotId === p.id).map(d => d.bay),[1,2],String(n));
+  }
+  for (const [a,b] of [[55,500],[497,496],[495,494],[494,493],[502,503]]) {
+    assert.equal(home(a).footprint.filter(p => home(b).footprint.some(q =>
+      p[0] === q[0] && p[1] === q[1])).length,2);
+  }
+});
