@@ -27,7 +27,7 @@ def trace_hazel_corner(data):
     tf = json.loads((REPO / "scripts/developer_plans_locked.json").read_text())["transforms"]["barratt_31_1b"]
     plots = json.loads((DST.parent / "willow-grove-plots.json").read_text())["plots"]
     homes = {p["plotNumber"]: p for p in plots if p["id"] in
-             ("V2-BARRATT-474", "V2-BARRATT-475", "V2-BARRATT-476")}
+             ("V2-BARRATT-470","V2-BARRATT-471","V2-BARRATT-472","V2-BARRATT-473","V2-BARRATT-474", "V2-BARRATT-475", "V2-BARRATT-476")}
 
     def point(u, v):
         return [round(n, 2) for n in apply_tf(tf, u, v)]
@@ -35,22 +35,29 @@ def trace_hazel_corner(data):
     # Replace the raster fragments including the unassigned duplicate lawn.
     def replaced(q):
         u, v = inv_tf(tf, *q)
-        return 1325 < u < 1540 and 1015 < v < 1106
+        return (1190 < u < 1326 and 987 < v < 1065) or 1325 < u < 1540 and 1015 < v < 1106
 
     obsolete = {tuple(q) for g in data["gardens"] if g["id"] in
-                {"GDN-96","GDN-97","GDN-98","GDN-99","GDN-100"} for q in g["pts"]}
-    data["driveways"] = [d for d in data["driveways"] if not
+                {"GDN-95","GDN-96","GDN-97","GDN-98","GDN-99","GDN-100"} for q in g["pts"]}
+    data["driveways"] = [d for d in data["driveways"] if d.get("id") != "PG-100" and not
                          rc.point_in_poly(*poly_centroid(d["pts"]), [point(*q) for q in
                          [(1404,987),(1437,999),(1418,1054),(1384,1041)]])]
     data["gardens"] = [g for g in data["gardens"] if g["id"] not in
-                       {"GDN-96", "GDN-97", "GDN-98", "GDN-99", "GDN-100"}]
+                       {"GDN-95","GDN-96", "GDN-97", "GDN-98", "GDN-99", "GDN-100"}]
     data["fences"] = [f for f in data["fences"] if not (tuple(f["p0"]) in obsolete and tuple(f["p1"]) in obsolete) and not
                       replaced([(a+b)/2 for a,b in zip(f["p0"], f["p1"])])]
     data["patios"] = [p for p in data["patios"] if not replaced(poly_centroid(p["pts"]))]
 
     # Reuse vertices along each common boundary, including the parking return.
     split, corner, rear = point(1427,1037), point(1418,1054), point(1407,1085)
+    # Faded 1B lawn edges constrained by the phase boundary on 2B.
+    west, middle, east = point(1195,1026), point(1238,1042), point(1283,1059)
+    return1, return2 = point(1259,994), homes["474"]["footprint"][0]
     outlines = {
+        "470": [west, point(1152,1010), point(1171,961)],
+        "471": [return1, middle, west],
+        "472": [east, middle, return1],
+        "473": [return2, point(1325,1076), east],
         "474": [corner, rear, point(1401,1104), point(1325,1076)],
         "475": [split, point(1434,1019), point(1438,1013), point(1444,1010),
                 point(1451,1010), point(1487,1024)],
@@ -63,7 +70,7 @@ def trace_hazel_corner(data):
         area = abs(sum(x*v-u*z for (x,z),(u,v) in zip(pts, pts[1:]+pts[:1])))/2
         data["gardens"].append(dict(id="GDN-1B-"+number, plotId=p["id"], pts=pts,
             areaM2=round(area, 1), sitePlanId=p["sitePlanId"], tone=int(number)%3,
-            aspectDeg=(p["orientationDeg"]+180)%360, aspectDir="SSW" if number=="474" else "WNW",
+            aspectDeg=(p["orientationDeg"]+180)%360, aspectDir="SSW" if number<="474" else "WNW",
             geometryNote="Estimated enclosure from 1B and 2B sales plans, including paved areas."))
         for a,b in zip(pts[1:], pts[2:]+pts[:1]):
             key = tuple(sorted(tuple(round(v,1) for v in q) for q in (a,b)))
@@ -74,6 +81,10 @@ def trace_hazel_corner(data):
 
     # Each labelled tandem drive split at its painted divider.
     for number, cross_sections in {
+        "470": [((1193,907),(1207,912)), ((1183,934),(1197,939)), ((1171,961),(1186,967))],
+        "471": [((1264,933),(1279,939)), ((1253,960),(1269,966)), ((1243,988),(1259,994))],
+        "472": [((1279,939),(1296,945)), ((1269,966),(1285,972)), ((1259,994),(1276,1000))],
+        "473": [((1355,968),(1371,974)), ((1344,995),(1360,1001)), ((1334,1022),(1350,1028))],
         "474": [((1404,987),(1420,993)), ((1394,1014),(1410,1020)), ((1384,1041),(1400,1047))],
         "475": [((1420,993),(1437,999)), ((1410,1020),(1427,1026)), ((1400,1047),(1418,1054))],
         "476": [((1473,1084),(1470,1099)), ((1501,1093),(1498,1105)), ((1531,1100),(1527,1112))],

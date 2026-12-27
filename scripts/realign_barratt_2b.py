@@ -497,6 +497,18 @@ def main() -> None:
     # Trace the centre of the orange roof on the 1B sales sheet. The ISP
     # marker is a label anchor and is offset from this roof centre.
     tf_1b_2048 = gu.scale_transform_for_image(mp["meta"]["transforms"]["barratt_31_1b"], 2520, 1584, 2048, 1287)
+    # Shared rear corners and party walls measured on the 2048 px 1B sheet.
+    for first, u, v in [(470,1186.5,967.5), (472,1276.5,1000.5)]:
+        x0,z0 = gu.apply_tf(tf_1b_2048,u,v)
+        angle = math.radians(19.5)
+        width,depth = 4.8,8.35
+        for offset in range(2):
+            x = x0 + (offset+0.5)*width*math.cos(angle) + depth/2*math.sin(angle)
+            z = z0 + (offset+0.5)*width*math.sin(angle) - depth/2*math.cos(angle)
+            pair[str(first+offset)].update(x=round(x,2),z=round(z,2),widthM=width,depthM=depth,
+                orientationDeg=19.5,footprint=_oriented_rect(x,z,width,depth,19.5),
+                lat=round(ORIGIN_LAT-z/M_PER_LAT,6),lon=round(ORIGIN_LON+x/M_PER_LON,6),
+                geometryNote="Paired roof traced on Barratt 1B. Indicative dimensions.")
     # Kingsley roof spans approximately 36 x 47 pixels on 1B.
     kx, kz = gu.apply_tf(tf_1b_2048, 1373, 1017)
     pair["474"].update(x=round(kx,2), z=round(kz,2), widthM=6.02, depthM=7.86,

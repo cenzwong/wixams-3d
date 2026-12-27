@@ -26,3 +26,20 @@ test('1B paired gardens touch rear walls and share a boundary', () => {
   const shared = pair[0].pts.filter(p => pair[1].pts.some(q => Math.hypot(p[0]-q[0],p[1]-q[1]) < 0.04));
   assert.equal(shared.length, 2);
 });
+
+test('Hazel Road retail homes replace duplicate blocks and share rear boundaries', () => {
+  const {gardens,driveways} = read('public/data/site-details.json');
+  const blocks = read('public/data/developer-plans.json').plots;
+  for (const n of [38,39,40]) assert.ok(!blocks.some(p => p.id === 'V2-BARRATT-31P1-'+n));
+  const plots = read('public/data/willow-grove-plots.json').plots;
+  let previous;
+  for (let n=470; n<=474; n++) {
+    const id = 'V2-BARRATT-'+n;
+    const garden = gardens.find(g => g.plotId === id);
+    assert.deepEqual(garden.pts.slice(0,2), plots.find(p => p.id === id).footprint.slice(0,2));
+    assert.deepEqual(driveways.filter(d => d.plotId === id).map(d => d.bay), [1,2]);
+    if (previous) assert.equal(previous.pts.filter(a => garden.pts.some(b =>
+      a[0] === b[0] && a[1] === b[1])).length, 2);
+    previous = garden;
+  }
+});
