@@ -1063,6 +1063,32 @@ def main() -> None:
         if changed:
             road["alignmentSource"] = "Barratt R8/R9 May 2025 sales sheet, indicative centreline"
 
+    # Rosemary Lane's straight section follows the asphalt centre, east
+    # of the old OSM line. Move shared junction nodes on every incident road.
+    rosemary_adjustments = [
+        ((1067,548),(1091,548)), ((1090,251),(1110,251)),
+        ((1100,223),(1114,223)), ((1125,199),(1133,199)),
+    ]
+    for road in all_merged_roads:
+        pts = road.get("pts") or []
+        changed = False
+        for i, point in enumerate(pts):
+            u,v = gu.inv_tf(r8_tf,*point)
+            for (ou,ov),(nu,nv) in rosemary_adjustments:
+                if math.hypot(u-ou,v-ov) < 1.5:
+                    pts[i] = [round(w,2) for w in gu.apply_tf(r8_tf,nu,nv)]
+                    changed = True
+                    break
+        if road.get("name") == "Rosemary Lane" and len(pts) >= 2:
+            u0,v0 = gu.inv_tf(r8_tf,*pts[0])
+            u1,v1 = gu.inv_tf(r8_tf,*pts[1])
+            if math.hypot(u0-1091,v0-548)<2 and math.hypot(u1-1110,v1-251)<2:
+                pts[1:1] = [[round(w,2) for w in gu.apply_tf(r8_tf,u,v)]
+                             for u,v in [(1095,500),(1099,420),(1100,355),(1108,305)]]
+                changed = True
+        if changed:
+            road["alignmentSource"] = "Barratt R8/R9 May 2025 sales sheet, indicative centreline"
+
     plan_roads = [
         r for r in all_merged_roads
         if r.get("source") in ("developer_site_plan", "masterplan_2025")
