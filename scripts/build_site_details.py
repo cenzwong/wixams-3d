@@ -385,6 +385,23 @@ def trace_r8_numbered_bays(data):
         top=((a[0]+b[0])/2,(a[1]+b[1])/2)
         bottom=((d[0]+c[0])/2,(d[1]+c[1])/2)
         bays[n]=[[a,top,bottom,d],[top,b,c,bottom]]
+    # Sunflower Road courts, including tandem spaces beside plot 154.
+    for n,x0,y0,x1,y1 in [
+        (154,1290,737,1303,779),(155,1325,678,1347,701),
+        (156,1267,609,1290,629),(157,1209,604,1233,625),
+    ]:
+        if n == 154:
+            mid=(y0+y1)/2
+            bays[n]=[[(x0,y0),(x1,y0),(x1,mid),(x0,mid)],
+                     [(x0,mid),(x1,mid),(x1,y1),(x0,y1)]]
+        elif n == 155:
+            mid=(y0+y1)/2
+            bays[n]=[[(x0,y0),(x1,y0),(x1,mid),(x0,mid)],
+                     [(x0,mid),(x1,mid),(x1,y1),(x0,y1)]]
+        else:
+            mid=(x0+x1)/2
+            bays[n]=[[(x0,y0),(mid,y0),(mid,y1),(x0,y1)],
+                     [(mid,y0),(x1,y0),(x1,y1),(mid,y1)]]
     # Two diagonal courts along the Bellflower Road bend.
     for n,a,b,c,d in [
         (142,(1463,534),(1497,556),(1490,565),(1456,543)),
