@@ -454,3 +454,10 @@ test('Larch turn 301–302 has a shared wall and separate rear parking',()=>{
     assert.deepEqual(driveways.filter(d=>d.plotId===home(n).id).map(d=>d.bay),[1,2]);
   }
 });
+
+test('Larch 300 garden attaches to the corrected rear wall',()=>{
+  const p=read('public/data/willow-grove-plots.json').plots.find(p=>p.id==='V2-BARRATT-300');
+  const g=read('public/data/site-details.json').gardens.find(g=>g.id==='GDN-1B-300');
+  assert.equal(g.reviewStatus,'indicative');
+  assert.deepEqual(g.pts.slice(0,2),p.footprint.slice(0,2));
+});

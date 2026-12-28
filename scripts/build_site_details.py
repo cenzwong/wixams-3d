@@ -83,6 +83,25 @@ def trace_larch_side_bays(data):
                 sitePlanId=p["sitePlanId"],pts=ring))
 
 
+def trace_larch_south_row(data):
+    from georef_utils import apply_tf
+    tf = json.loads((REPO / "scripts/developer_plans_locked.json").read_text())["transforms"]["barratt_31_1b"]
+    plots = json.loads((DST.parent / "willow-grove-plots.json").read_text())["plots"]
+    def pt(q):
+        return [round(v,2) for v in apply_tf(tf,*q)]
+    tails = {300: [(1386.667, 391.333), (1340.0, 382.667), (1320.0, 416.667)]}
+    for number,tail in tails.items():
+        p=next(p for p in plots if p["id"]=="V2-BARRATT-"+str(number))
+        pts=p["footprint"][:2]+[pt(q) for q in tail]
+        area=abs(sum(x*v-u*z for (x,z),(u,v) in zip(pts,pts[1:]+pts[:1])))/2
+        data["gardens"].append(dict(id="GDN-1B-"+str(number),plotId=p["id"],pts=pts,
+            areaM2=round(area,1),sitePlanId=p["sitePlanId"],tone=number%3,
+            aspectDeg=(p["orientationDeg"]+180)%360,aspectDir="S",
+            geometryNote="Indicative enclosure from Barratt 1B Larch Drive."))
+        for a,b in zip(pts[1:],pts[2:]+pts[:1]):
+            data["fences"].append(dict(kind="timber_fence",p0=a,p1=b))
+
+
 def trace_larch_turn(data):
     """Trace the shared roof and rear parking at the Larch turn."""
     from georef_utils import apply_tf
@@ -1007,6 +1026,7 @@ def main() -> None:
     if not SRC.exists():
         raise FileNotFoundError(f"Missing canonical site details source: {SRC}")
     data = json.loads(SRC.read_text(encoding="utf-8"))
+    trace_larch_south_row(data)
     trace_larch_turn(data)
     trace_larch_west(data)
     trace_larch_rear_gardens(data)

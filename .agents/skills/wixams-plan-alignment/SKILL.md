@@ -63,3 +63,5 @@ For 307–309 inspect 1B at original bounds 1490,300 to 1620,460 and the adjoini
 At 303–305 inspect the 1B crop from (1240,245), 210 × 145 px. Plot 304 is the yellow half of the shared roof and 305 the green half. Match the 1B record for 304, as R8 also contains a 304. Extend the shared rear boundary using the same vertex on both gardens. Run the 303–305 regression.
 
 At the 301–302 turn inspect 1B crop (1080,300), 220 × 170 px and the rear crop (1220,405), 100 × 100 px. The green and yellow halves share a wall. The 301 tandem parking is behind the garden, while 302 parking sits beside the roof toward 303. Check the rear path and parking separately.
+
+At plot 300 inspect the rear garden between the pink roof and 303. Use 1B crop (1240,330), 220 × 180 px at 300%. The 299 roof and the 300 parking still need individual review. Avoid treating the roof bounding rectangle as a surveyed footprint.
