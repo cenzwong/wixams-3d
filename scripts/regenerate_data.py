@@ -42,6 +42,7 @@ OUTPUT_SET = [
     "scripts/developer_plans_locked.json",
     "docs/site-plan-inventory.md",
     "docs/qa/alignment-batches.md",
+    "docs/qa/alignment-overlays.html",
     "docs/qa/geometry-conflict-register.md",
 ]
 
@@ -83,6 +84,7 @@ def run_pipeline() -> None:
         steps.append("qa_geometry_audit.py")
 
     steps.append("build_conflict_register.py")
+    steps.append("build_alignment_overlays.py")
 
     for step in steps:
         print(f"=== Running scripts/{step} ===", flush=True)
