@@ -9,7 +9,7 @@
       "osm": 47,
       "developer_site_plan": 5
     },
-    "kerbOnlyHits": 37,
+    "kerbOnlyHits": 38,
     "genuineBuildingOverlaps": 4,
     "sharedWallContacts": 24,
     "zeroNudgeChecked": 1159,
@@ -853,6 +853,18 @@
       "source": "developer_site_plan",
       "cls": "residential",
       "depthM": 0.828
+    },
+    {
+      "id": "V2-BARRATT-R8-291",
+      "parcel": "r8-r9",
+      "sitePlanId": "v2-barratt-r8r9-2025-sales",
+      "roadIndex": 288,
+      "segmentIndex": 7,
+      "roadId": null,
+      "roadName": "Rosemary Lane",
+      "source": "osm",
+      "cls": "residential",
+      "depthM": 0.802
     },
     {
       "id": "V2-DWH-R1A-7",

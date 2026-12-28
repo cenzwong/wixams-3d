@@ -303,3 +303,9 @@ Do not associate those records with the R8 sheet without parcel evidence.
 R8 272–273 retain distinct source roofs and lawns. Labels 274–276 are
 visible on the sheet but have no corresponding R8 inventory records in this
 area. Do not reuse 3.1 (2B) records for them. Nominal road warnings are 52.
+
+R8 287–295 use the northern sheet roof and lawn outlines. Preserve
+the paired edges of 290/291, 292/293 and 294/295. Clip lawn 287
+to the visible roof corner to avoid a neighbouring building conflict.
+Nominal carriageway warnings remain 52. Sheet edges and legal boundaries
+remain illustrative; these traces do not establish construction status.
