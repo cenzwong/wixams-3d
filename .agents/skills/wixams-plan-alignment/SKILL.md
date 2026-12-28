@@ -241,3 +241,7 @@ checks. The nominal road warning count is 40 pending kerb verification.
 R8 195–202 use the sales-sheet roof outlines. The 201/202 overlap is
 resolved. Lawn 196 remains withheld for building clearance. The nominal
 road warning count is 41. Review the source and road edges independently.
+
+R8 193 follows the sales-sheet roof and lawn. The 194 label is visible on
+the sheet but has no corresponding home record. Keep it unmodelled until
+its identity is verified. Do not assume every printed label is a home.

@@ -202,6 +202,19 @@
       "depthM": 2.75
     },
     {
+      "id": "V2-BARRATT-193",
+      "parcel": "r8-r9",
+      "sitePlanId": "v2-barratt-r8r9-2025-sales",
+      "roadIndex": 456,
+      "segmentIndex": 0,
+      "roadId": null,
+      "roadName": "Magnolia Way",
+      "source": "osm",
+      "cls": "residential",
+      "widthM": 5.5,
+      "depthM": 2.75
+    },
+    {
       "id": "V2-BARRATT-206",
       "parcel": "r8-r9",
       "sitePlanId": "v2-barratt-r8r9-2025-sales",
@@ -473,19 +486,6 @@
       "cls": "residential",
       "widthM": 5.5,
       "depthM": 0.944
-    },
-    {
-      "id": "V2-BARRATT-193",
-      "parcel": "r8-r9",
-      "sitePlanId": "v2-barratt-r8r9-2025-sales",
-      "roadIndex": 456,
-      "segmentIndex": 0,
-      "roadId": null,
-      "roadName": "Magnolia Way",
-      "source": "osm",
-      "cls": "residential",
-      "widthM": 5.5,
-      "depthM": 0.835
     },
     {
       "id": "V3-ABBEY-6",
