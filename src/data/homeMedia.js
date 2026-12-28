@@ -94,6 +94,7 @@ const dwhTypes = new Map([
   ['Kirkdale', 'https://www.dwh.co.uk/range/the-kirkdale/'],
   ['Holden', 'https://www.dwh.co.uk/range/the-holden/'],
   ['Ingleby', 'https://www.dwh.co.uk/range/the-ingleby/'],
+  ['Wincham 2', 'https://www.dwh.co.uk/new-homes/dev-002657-the-watlings-at-towcester/'],
   ['Wilford', 'https://www.dwh.co.uk/range/the-wilford/'],
   ['Archford', 'https://www.dwh.co.uk/range/the-archford/'],
   ['Kennett', 'https://www.dwh.co.uk/range/the-kennett/'],
