@@ -323,6 +323,10 @@ def trace_r8_south_frontage(data):
     for n,ring in gardens.items():
         p=next(p for p in plots if p["id"] in (f"V2-BARRATT-{n}",f"V2-BARRATT-R8-{n}"))
         pts=[pt(q) for q in ring]
+        if n == 196:
+            # The source lawn starts at the rear wall. Use the registered
+            # wall endpoints to avoid a thin overlap with the roof.
+            pts=[p["footprint"][-1],p["footprint"][-2],pt((566,625)),pt((538,625))]
         area=abs(sum(x*v-u*z for (x,z),(u,v) in zip(pts,pts[1:]+pts[:1])))/2
         a=p["orientationDeg"]+180
         aspect,direction=compass_dir(math.sin(math.radians(a)),-math.cos(math.radians(a)))

@@ -89,3 +89,9 @@ Traced the western courts from the printed labels and dividers. The
 current road registration withholds bay 2 at 186, 188 and 191–193.
 The conflict records remain available for later road reconciliation.
 Courts 185, 189 and 190 retain both spaces.
+
+## R8 plot 196 rear lawn
+
+The traced lawn now shares the registered rear wall endpoints. The
+previous source-pixel edge crossed the roof by a thin sliver. The rear
+corners remain source-sheet estimates.

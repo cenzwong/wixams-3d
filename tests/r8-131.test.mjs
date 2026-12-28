@@ -142,7 +142,7 @@ test('R8 195–202 preserves clearance and resolves the 201/202 overlap',()=>{
   const gardens=read('public/data/site-details.json').gardens;
   for(let n=195;n<=202;n++){
     assert.equal(plots.find(p=>p.id==='V2-BARRATT-'+n).geometryAccuracy,'site_plan_gcp_aligned');
-    assert.equal(gardens.find(g=>g.id==='GDN-R8-'+n).reviewStatus,n===196?'withheld':'indicative');
+    assert.equal(gardens.find(g=>g.id==='GDN-R8-'+n).reviewStatus,'indicative');
   }
 });
 test('R8 193 is traced without inventing a home for the 194 label',()=>{
@@ -363,4 +363,12 @@ test('R8 195 and 196 retain separate tandem parking',()=>{
   for(const n of [195,196]){
     assert.deepEqual(d.driveways.filter(b=>b.plotId==='V2-BARRATT-'+n&&b.bay).map(b=>b.bay).sort(),[1,2]);
   }
+});
+
+test('R8 196 lawn shares the registered rear wall', () => {
+  const plots = read('public/data/willow-grove-plots.json').plots;
+  const garden = read('public/data/site-details.json').gardens.find(g => g.id === 'GDN-R8-196');
+  const roof = plots.find(p => p.id === 'V2-BARRATT-196').footprint;
+  assert.equal(garden.reviewStatus, 'indicative');
+  assert.deepEqual(garden.pts.slice(0,2), [roof.at(-1),roof.at(-2)]);
 });

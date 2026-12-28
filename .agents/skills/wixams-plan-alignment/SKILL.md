@@ -398,3 +398,7 @@ access line as a parking conflict. The R8 148, 149 and 152 source-traced
 courts may overlay OSM service/driveway lines. Keep the exception restricted
 to these plots, retain overlay metadata and test carriageway and building
 clearance. Never apply the exception to residential roads or paths.
+
+For a source-traced rear lawn with a thin roof overlap, reuse the
+registered wall endpoints where the source shows the lawn meeting the
+house. Preserve the traced rear corners and rerun clearance checks.
