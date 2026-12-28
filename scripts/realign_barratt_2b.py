@@ -520,6 +520,16 @@ def main() -> None:
             depthM=round(math.hypot(dx,dz),2),orientationDeg=round(math.degrees(math.atan2(dx,-dz))%360,1),
             lat=round(ORIGIN_LAT-z/M_PER_LAT,6),lon=round(ORIGIN_LON+x/M_PER_LON,6),
             geometryNote="Indicative shared roof traced from the R8/R9 sales sheet.")
+    # The yellow end house at Bellflower Road, R8 plot 130.
+    p130 = r8["V2-BARRATT-R8-130"]
+    pts130 = [[round(v,2) for v in gu.apply_tf(tf_r8,1580+x/5,260+y/5)]
+              for x,y in [(160,350),(250,300),(110,155),(45,195)]]
+    x,z = [round(sum(axis)/4,2) for axis in zip(*pts130)]
+    dx,dz = [v-u for u,v in zip(pts130[0],pts130[3])]
+    p130.update(x=x,z=z,footprint=pts130,widthM=round(math.dist(*pts130[:2]),2),
+        depthM=round(math.hypot(dx,dz),2),orientationDeg=round(math.degrees(math.atan2(dx,-dz))%360,1),
+        lat=round(ORIGIN_LAT-z/M_PER_LAT,6),lon=round(ORIGIN_LON+x/M_PER_LON,6),
+        geometryNote="Indicative envelope of the Bellflower Road end house.")
     # Plot 123 has an L-shaped roof east of the two-column parking court.
     p123 = r8["V2-BARRATT-123"]
     pts123 = [[round(v,2) for v in gu.apply_tf(tf_r8,1730+x/6,150+y/6)]

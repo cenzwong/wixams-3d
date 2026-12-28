@@ -116,6 +116,28 @@ def trace_hazel_blue(data):
                 sitePlanId=p["sitePlanId"],pts=coords))
 
 
+def trace_r8_130(data):
+    from georef_utils import apply_tf
+    tf = json.loads((REPO / "scripts/developer_plans_locked.json").read_text())["transforms"]["barratt_r8_r9"]
+    plots = json.loads((DST.parent / "willow-grove-plots.json").read_text())["plots"]
+    p=next(p for p in plots if p["id"]=="V2-BARRATT-R8-130")
+    def pt(x,y):
+        return [round(v,2) for v in apply_tf(tf,1580+x/5,260+y/5)]
+    pts=p["footprint"][:2]+[pt(300,330),pt(240,390)]
+    area=abs(sum(x*v-u*z for (x,z),(u,v) in zip(pts,pts[1:]+pts[:1])))/2
+    data["gardens"].append(dict(id="GDN-R8-130",plotId=p["id"],pts=pts,areaM2=round(area,1),
+        sitePlanId=p["sitePlanId"],tone=1,aspectDeg=(p["orientationDeg"]+180)%360,
+        aspectDir="S",geometryNote="Indicative enclosure from Barratt R8/R9 sales sheet."))
+    for a,b in zip(pts[1:],pts[2:]+pts[:1]):
+        data["fences"].append(dict(kind="timber_fence",p0=a,p1=b))
+    a,b,c,d=[pt(*q) for q in [(330,385),(375,420),(270,560),(225,525)]]
+    m=tuple((u+v)/2 for u,v in zip(a,d))
+    n=tuple((u+v)/2 for u,v in zip(b,c))
+    for i,ring in enumerate(((a,b,n,m),(m,n,c,d))):
+        data["driveways"].append(dict(kind="block_paving",plotId=p["id"],bay=i+1,
+            sitePlanId=p["sitePlanId"],pts=ring))
+
+
 def trace_r8_next(data):
     from georef_utils import apply_tf
     tf = json.loads((REPO / "scripts/developer_plans_locked.json").read_text())["transforms"]["barratt_r8_r9"]
@@ -1256,6 +1278,7 @@ def review_gardens(data, plots, buildings, segments, cells):
     for i, (box, pts) in enumerate(parking):
         for bb, poly in buildings + parking[:i]:
             if rc.bboxes_overlap(box,bb) and overlaps(pts,poly):
+                print('COLLISION',pts,poly)
                 raise ValueError(f'Numbered bay intersects building or another bay at {pts}')
 
     def edge(a, b):
@@ -1283,6 +1306,9 @@ def review_gardens(data, plots, buildings, segments, cells):
                  for bb, poly in buildings):
             reason = 'building'
         elif any(rc.bboxes_overlap(box, bb) and overlaps(pts,poly) for bb,poly in parking):
+            if g["id"]=="GDN-R8-130":
+                for bb,poly in parking:
+                    if rc.bboxes_overlap(box,bb) and overlaps(pts,poly): print("GCONFLICT",poly)
             reason = 'numbered bay'
         elif any(rc.bboxes_overlap(box, bb) and (rc.point_in_poly(*a, pts) or
                  any(rc.min_dist_seg_to_seg(a,b,c,d)<half for c,d in edges))
@@ -1399,6 +1425,7 @@ def main() -> None:
     trace_hazel_404(data)
     trace_r8_east(data)
     trace_r8_next(data)
+    trace_r8_130(data)
     trace_hazel_shared(data)
     trace_hazel_south(data)
     trace_larch_377(data)

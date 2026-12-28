@@ -119,3 +119,8 @@ For R8 127–129 use the 600% crop at (1600,200). The two
 parking columns between the orange roofs serve 127 and 128 separately.
 Trace 129 on the opposite side of the lower roof. Check the 126/127
 garden seam for overlaps. Keep the garden bounds indicative.
+
+For R8 130 inspect the Bellflower Road end house on the crop at
+(1580,260), 500%. The two numbered spaces sit beyond the lawn near the
+garage. Trace the yellow roof envelope and keep the lawn clear of the
+parking. Check the neighbouring 129 bay after changing the roof.
