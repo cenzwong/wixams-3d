@@ -207,3 +207,9 @@ boundaries remain to be checked separately.
 R8 145–153 use the original sheet for individual roof and lawn traces.
 Review adjacent OSM matches before accepting the lawn; 152 and 153 still
 have nominal OSM road-corridor warnings. Parking is unverified in this batch.
+
+R8 154 and 156 use the sales-sheet roof outlines. The 156 lawn is removed by the building clearance filter. The 154 lawn remains
+withheld after a building conflict; inspect adjacent footprints before
+publishing. Plot 155 is labelled on the sheet but lacks a matching home
+record. Do not create a home from the label alone. The 154 nominal OSM road
+warning requires a surveyed kerb before changing the road.
