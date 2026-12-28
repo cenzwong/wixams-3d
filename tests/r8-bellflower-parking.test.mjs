@@ -68,7 +68,7 @@ test('R8 western courts preserve road conflict records', () => {
   const details = JSON.parse(readFileSync('public/data/site-details.json', 'utf8'));
   for (const n of [185,186,188,189,190,191,192,193]) {
     const id = 'V2-BARRATT-' + n;
-    const withheld = [186,188,191,192,193].includes(n);
+    const withheld = [186,188].includes(n);
     assert.deepEqual(details.driveways.filter(b => b.plotId === id && b.bay)
       .map(b => b.bay).sort(), withheld ? [1] : [1,2], String(n));
     assert.deepEqual(details.metadata.numberedBayRoadConflicts.filter(b => b.plotId === id)
