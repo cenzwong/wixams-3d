@@ -417,6 +417,28 @@ def trace_r8_numbered_bays(data):
                  [(x0,mid),(x1,mid),(x1,y1),(x0,y1)]]
     # The lower 163 mark intersects the registered OSM structure.
     bays[163]=bays[163][:1]
+    # R8 western courts. Follow the printed dividers, including tandem strips.
+    for n,x0,y0,x1,y1,axis in [
+        (185,805,578,830,600,"x"),
+        (186,861,624,898,636,"x"),
+        (188,858,676,898,690,"x"),
+        (189,849,722,863,757,"y"),
+        (190,798,720,807,758,"y"),
+        (191,745,715,755,756,"y"),
+        (192,692,710,705,753,"y"),
+    ]:
+        if axis == "x":
+            mid=(x0+x1)/2
+            bays[n]=[[(x0,y0),(mid,y0),(mid,y1),(x0,y1)],
+                     [(mid,y0),(x1,y0),(x1,y1),(mid,y1)]]
+        else:
+            mid=(y0+y1)/2
+            bays[n]=[[(x0,y0),(x1,y0),(x1,mid),(x0,mid)],
+                     [(x0,mid),(x1,mid),(x1,y1),(x0,y1)]]
+    a,b,c,d=(641,698),(655,701),(644,742),(630,739)
+    m=(635.5,718.5)
+    q=(649.5,721.5)
+    bays[193]=[[a,b,q,m],[m,q,c,d]]
     # Two diagonal courts along the Bellflower Road bend.
     for n,a,b,c,d in [
         (142,(1463,534),(1497,556),(1490,565),(1456,543)),

@@ -82,3 +82,10 @@ frontage, including the shared 167/168 court. The lower 163 bay overlaps
 a registered structure and remains withheld. Roof-edge adjustments
 at 165 and 167–170 cleared the collision checks. The generated data,
 build and tests passed in source review.
+
+## R8 plots 185–193
+
+Traced the western courts from the printed labels and dividers. The
+current road registration withholds bay 2 at 186, 188 and 191–193.
+The conflict records remain available for later road reconciliation.
+Courts 185, 189 and 190 retain both spaces.
