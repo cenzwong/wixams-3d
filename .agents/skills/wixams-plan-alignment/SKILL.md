@@ -55,3 +55,5 @@ python .agents/skills/wixams-plan-alignment/scripts/preview_frontage.py barratt_
 ```
 
 Open the SVG in a browser. Magenta marks published roof outlines, blue marks indicative gardens, orange marks numbered parking and red marks road centrelines. Hover over an outline for its record ID. The crop embeds the original sheet, so it works offline. Inspect the opposite side of the road and adjacent roofs before changing a trace. The source drawing can be schematic and the overlay cannot establish surveyed boundaries.
+
+At Larch 306–307 use the offline overlay on 1B bounds 1420 285 1580 405. The 306 tandem spaces lie between the purple and brown roofs. Trace the visible roof corners directly and keep the parking clear of the neighbouring roof. Run the 306 regression and the full geometry audit. Keep untraced neighbouring gardens unverified.

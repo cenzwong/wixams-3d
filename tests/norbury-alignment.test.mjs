@@ -410,3 +410,12 @@ test('East Larch 381–382 share a wall with separate side drives',()=>{
     assert.deepEqual(driveways.filter(d=>d.plotId===home(n).id).map(d=>d.bay),[1,2]);
   }
 });
+
+test('Larch 306 roof and tandem parking clear the neighbouring house',()=>{
+  const {gardens,driveways}=read('public/data/site-details.json');
+  const p=read('public/data/willow-grove-plots.json').plots.find(p=>p.id==='V2-BARRATT-31B-306');
+  const g=gardens.find(g=>g.id==='GDN-1B-306');
+  assert.equal(g.reviewStatus,'indicative');
+  assert.deepEqual(g.pts.slice(0,2),p.footprint.slice(0,2));
+  assert.deepEqual(driveways.filter(d=>d.plotId===p.id).map(d=>d.bay),[1,2]);
+});
