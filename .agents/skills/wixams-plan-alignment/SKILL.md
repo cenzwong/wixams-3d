@@ -45,3 +45,13 @@ On Larch Drive inspect the blue 378–380 roofs on the 1B sheet at crop 1090,470
 ### East Larch inspection
 
 The shared blue roof labelled 381–382 on the 1B sheet uses a separate trace. Inspect the crop at 1310,560, 245 × 190 pixels, enlarged 300%. Parking is on opposite sides of the roof. Before publishing, check both roof endpoints against the visible corners and test both drives against neighbouring 380. Use trace_larch_east in scripts/build_site_details.py. Move the side drives clear of both roof edges and remove sub-0.5 m duplicate corner segments. Check the shared wall and run the garden and parking regressions.
+
+### Visual overlay review
+
+Export an SVG from the repository root before editing a difficult frontage.
+
+```sh
+python .agents/skills/wixams-plan-alignment/scripts/preview_frontage.py barratt_31_1b 1400 275 1530 390 /tmp/larch-review.svg
+```
+
+Open the SVG in a browser. Magenta marks published roof outlines, blue marks indicative gardens, orange marks numbered parking and red marks road centrelines. Hover over an outline for its record ID. The crop embeds the original sheet, so it works offline. Inspect the opposite side of the road and adjacent roofs before changing a trace. The source drawing can be schematic and the overlay cannot establish surveyed boundaries.
