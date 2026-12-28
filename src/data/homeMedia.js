@@ -8,6 +8,18 @@ const types = new Map([
 
 // Plot pages and a publisher brochure are representative references only.
 const barrattTypes = new Map([
+  ['Queensville', 'https://www.barratthomes.co.uk/new-homes/dev001355-willow-grove/plot-318-h7514318/'],
+  ['Ashburton', 'https://assets.barratthomes.co.uk/pdfbrochures/dev-001118/#page=19'],
+  ['Alnmouth', 'https://www.barratthomes.co.uk/new-homes/dev-001093-king%27s-meadow/plot-1-h76831/'],
+  ['Alverton', 'https://www.barratthomes.co.uk/new-homes/dev003161-barratt-homes-%40-lakewood-meadows/plot-20-ha03420/'],
+  ['Bewdley', 'https://assets.barratthomes.co.uk/pdfbrochures/dev003183/#page=12'],
+  ['Brentford', 'https://assets.barratthomes.co.uk/pdfbrochures/dev-002621/#page=10'],
+  ['Derwent', 'https://assets.barratthomes.co.uk/pdfbrochures/dev001557.pdf#page=6'],
+  ['Haversham', 'https://assets.barratthomes.co.uk/pdfbrochures/dev000331.pdf#page=21'],
+  ['Lutterworth', 'https://assets.barratthomes.co.uk/pdfbrochures/dev001390/#page=11'],
+  ['Marlowe', 'https://assets.barratthomes.co.uk/pdfbrochures/dev002954/#page=18'],
+  ['Lamberton', 'https://assets.barratthomes.co.uk/pdfbrochures/dev-002637/#page=15'],
+  ['Richmond', 'https://assets.barratthomes.co.uk/pdfbrochures/dev001135.pdf#page=5'],
   ['Camberley', 'https://www.barratthomes.co.uk/new-homes/dev001355-willow-grove/plot-321-h7514321/'],
   ['Hale', 'https://www.barratthomes.co.uk/new-homes/dev-002642-monkton-gardens/plot-33-h813633/'],
   ['Hesketh', 'https://assets.barratthomes.co.uk/pdfbrochures/h644401.pdf#page=13'],
@@ -91,7 +103,7 @@ export function homeMediaForPlot(plot) {
       sourcePage:'Standard floor plan and illustrative images',
       alt:'Barratt Homes ' + plot.houseType + ' representative home and floor plans',
       label:plot.houseType + ' · Developer floor plans and images',
-      note:'Representative images and standard floor plans. Plot elevations and upgrades may differ.'};
+      note:'Representative publisher images or plans, which may be from an earlier development. Plot elevations and upgrades may differ.'};
   }
   const dwhUrl = dwhTypes.get(plot?.houseType);
   if (plot?.developer === 'David Wilson Homes' && dwhUrl && dwhPlans.has(plot.sitePlanId)) {
