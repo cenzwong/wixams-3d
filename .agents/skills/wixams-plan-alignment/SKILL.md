@@ -369,3 +369,6 @@ unassigned until the roof and bay edges can be checked on a clearer sheet.
 
 R8 198–202 have paired spaces along the northern side of the western
 court. Preserve the source divider and leave a small gap to roof edges.
+
+R8 195 and 196 use the two numbered spaces on the source sheet.
+The 195 court is distinct from the adjacent 194 spaces.

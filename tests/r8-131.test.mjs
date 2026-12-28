@@ -358,3 +358,9 @@ test('R8 198–202 retain the paired northern court spaces',()=>{
     assert.deepEqual(bays[0].pts[2],bays[1].pts[3]);
   }
 });
+test('R8 195 and 196 retain separate tandem parking',()=>{
+  const d=read('public/data/site-details.json');
+  for(const n of [195,196]){
+    assert.deepEqual(d.driveways.filter(b=>b.plotId==='V2-BARRATT-'+n&&b.bay).map(b=>b.bay).sort(),[1,2]);
+  }
+});
