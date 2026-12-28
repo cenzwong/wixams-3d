@@ -355,3 +355,18 @@ test('western 2B frontage has attached gardens and marked parking without a thro
   assert.equal(aisle.svc,'parking_aisle');
   assert.ok(!roads.find(r=>r.id==='wg32b-south-loop').pts.some(q=>String(q)===String(aisle.pts.at(-1))));
 });
+
+test('Rowan Road retains the corner return, party wall and twelve labelled bays',()=>{
+  const {gardens,driveways}=read('public/data/site-details.json');
+  const {plots}=read('public/data/willow-grove-plots.json');
+  const home=n=>plots.find(p=>p.id==='V2-BARRATT-'+n);
+  for(const n of [557,559,560,561,562,563]){
+    const p=home(n);
+    const g=gardens.find(g=>g.id==='GDN-1B-'+n);
+    assert.equal(g.reviewStatus,'indicative',String(n));
+    assert.deepEqual(g.pts.slice(0,2),p.footprint.slice(0,2));
+    assert.deepEqual(driveways.filter(d=>d.plotId===p.id).map(d=>d.bay),[1,2]);
+  }
+  assert.deepEqual(home(562).footprint.slice(1,3),[home(561).footprint[0],home(561).footprint[3]]);
+  assert.ok(Math.abs(Math.cos((home(562).orientationDeg-home(563).orientationDeg)*Math.PI/180))<0.1);
+});

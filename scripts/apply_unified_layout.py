@@ -414,8 +414,8 @@ def main() -> None:
     branches = {r.get("id"): r for r in all_merged_roads}
     # The 2B parking courts define the local bend between the phase junctions.
     cross = branches["wg32b-north-cross-street"]
-    cross["pts"][2:4] = [[round(n,2) for n in gu.apply_tf(all_tfs["barratt_31_2b"],x,y)]
-                         for x,y in [(995,589),(850,536),(750,498),(660,466),(611,439),(582,410)]]
+    cross["pts"][2:7] = [[round(n,2) for n in gu.apply_tf(all_tfs["barratt_31_2b"],x,y)]
+                         for x,y in [(995,589),(850,536),(750,498),(660,466),(611,439),(547,402),(527,415),(456,463),(395,503)]]
     # Keep the junction shared as the street turns past the 528 court.
     bend = [[round(v,2) for v in gu.apply_tf(all_tfs["barratt_31_2b"],x,y)]
             for x,y in [(856,831),(935,853),(971,865),(993,882),(1007,909),(1024,974)]]
@@ -487,7 +487,8 @@ def main() -> None:
 
     # Phase 1 drawing shows these blocks over 470/471, 472/473 and 474.
     # Registration drift puts them in the gardens on 1B, defeating area dedup.
-    covered = {"V2-BARRATT-31P2-15": (636,637), "V2-BARRATT-31P2-13": (573,),
+    covered = {"V2-BARRATT-31P1-31": (557,), "V2-BARRATT-31P2-2": (564,565), "V2-BARRATT-31P2-3": (546,),
+               "V2-BARRATT-31P2-15": (636,637), "V2-BARRATT-31P2-13": (573,),
                "V2-BARRATT-31P2-23": (635,634), "V2-BARRATT-31P2-30": (633,632,631),
                "V2-BARRATT-31P2-34": (630,629), "V2-BARRATT-31P2-43": (628,627,580),
                "V2-BARRATT-31P2-27": (579,), "V2-BARRATT-31P2-35": (602,603), "V2-BARRATT-31P2-36": (605,606),

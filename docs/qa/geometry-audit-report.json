@@ -1,18 +1,18 @@
 {
   "summary": {
-    "totalPlots": 1509,
+    "totalPlots": 1506,
     "willowGrovePlots": 341,
-    "developerPlanPlots": 1168,
+    "developerPlanPlots": 1165,
     "totalRoads": 1290,
     "carriagewayHits": 24,
     "carriagewayHitsBySource": {
       "osm": 18,
       "developer_site_plan": 6
     },
-    "kerbOnlyHits": 38,
+    "kerbOnlyHits": 37,
     "genuineBuildingOverlaps": 28,
     "sharedWallContacts": 27,
-    "zeroNudgeChecked": 1162,
+    "zeroNudgeChecked": 1159,
     "zeroNudgeDisplaced": 0,
     "zeroNudgeMaxDeltaM": 0.0,
     "droppedCrossPlanDuplicates": 0,
@@ -419,18 +419,6 @@
       "depthM": 1.006
     },
     {
-      "id": "V2-BARRATT-31P2-2",
-      "parcel": "barratt-31-ph2-approved",
-      "sitePlanId": "v2-dwh-barratt-parcel31-ph2",
-      "roadIndex": 433,
-      "segmentIndex": 2,
-      "roadId": null,
-      "roadName": "Rowan Road",
-      "source": "osm",
-      "cls": "residential",
-      "depthM": 1.003
-    },
-    {
       "id": "V3-TW2-BLDG-19",
       "parcel": "cromwell-place-tw",
       "sitePlanId": "v3-taylor-wimpey-ph2",
@@ -804,8 +792,12 @@
     }
   ],
   "zeroNudge": {
-    "checkedCount": 1162,
+    "checkedCount": 1159,
     "missingIds": [
+      {
+        "id": "V2-BARRATT-31P1-31",
+        "file": "dwh_digitised.json"
+      },
       {
         "id": "V2-BARRATT-31P1-38",
         "file": "dwh_digitised.json"
@@ -816,6 +808,14 @@
       },
       {
         "id": "V2-BARRATT-31P1-40",
+        "file": "dwh_digitised.json"
+      },
+      {
+        "id": "V2-BARRATT-31P2-2",
+        "file": "dwh_digitised.json"
+      },
+      {
+        "id": "V2-BARRATT-31P2-3",
         "file": "dwh_digitised.json"
       },
       {

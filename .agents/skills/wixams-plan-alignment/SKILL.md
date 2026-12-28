@@ -31,3 +31,9 @@ python .agents/skills/wixams-plan-alignment/scripts/inspect_frontage.py barratt_
 Check the resulting full plot IDs, wall endpoints, bay numbers and road vertices against barratt_31_2b.jpg at original resolution. The four bounds are left, top, right and bottom. Pass --raw to investigate withheld candidates. The helper uses bounding-box intersection, so a nearby feature can appear even if its polygon misses the crop. It reads generated data without editing it.
 
 The western aisle branches from the middle street and stops by the flats. Check 573 and 579 for three marked bays each, 578 for one and 632 for two separated bays. Validate 575 against the transverse bay beside 573. Verify all numbered bays survived road reconciliation before interpreting a zero-overlap result.
+
+### Cross-phase checks on Rowan Road
+
+Run the helper on `barratt_31_1b 220 775 595 1060` and `barratt_31_2b 125 320 590 575`. A projected council centroid can land on the wrong side of a street. Invert the original phase transform on the raw record and check the labelled roof on that sheet before replacing any record. In this example 31P1-31 corresponds to 557, 31P2-2 to 564–565 and 31P2-3 to 546. Keep 554–556 grouped unless the internal divisions are supported. Check the bend against the bays between 546 and 556 and preserve the middle street junction.
+
+For 561–562 reuse both party-wall vertices. For 562 follow the two end points of the tandem drive before returning to the rear corner. A diagonal shortcut cuts across its own parking. For 563 check the return elevation separately. Run the Rowan Road regression in tests/norbury-alignment.test.mjs and check the full road and garden reports after rebuilding.

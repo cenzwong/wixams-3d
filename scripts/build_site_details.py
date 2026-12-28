@@ -27,7 +27,9 @@ def trace_hazel_corner(data):
     tf = json.loads((REPO / "scripts/developer_plans_locked.json").read_text())["transforms"]["barratt_31_1b"]
     plots = json.loads((DST.parent / "willow-grove-plots.json").read_text())["plots"]
     homes = {p["plotNumber"]: p for p in plots if p["id"] in
-             ("V2-BARRATT-470","V2-BARRATT-471","V2-BARRATT-472","V2-BARRATT-473","V2-BARRATT-474", "V2-BARRATT-475", "V2-BARRATT-476")}
+             ("V2-BARRATT-470","V2-BARRATT-471","V2-BARRATT-472","V2-BARRATT-473","V2-BARRATT-474", "V2-BARRATT-475", "V2-BARRATT-476",
+              "V2-BARRATT-557","V2-BARRATT-559","V2-BARRATT-560","V2-BARRATT-561",
+              "V2-BARRATT-562","V2-BARRATT-563")}
 
     def point(u, v):
         return [round(n, 2) for n in apply_tf(tf, u, v)]
@@ -54,6 +56,12 @@ def trace_hazel_corner(data):
     west, middle, east = point(1195,1026), point(1238,1042), point(1283,1059)
     return1, return2 = point(1259,994), homes["474"]["footprint"][0]
     outlines = {
+        "557": [point(604,864),point(569,888),point(549,856)],
+        "559": [point(549,856),point(569,888),point(529,914),point(509,893)],
+        "560": [point(490,907),point(511,940),point(482,959)],
+        "561": [point(442,931),point(464,960),point(422,990)],
+        "562": [point(422,990),point(380,1017),point(358,982),point(371,974)],
+        "563": [point(300,960),point(317,953),point(341,989),point(295,1016)],
         "470": [west, point(1152,1010), point(1171,961)],
         "471": [return1, middle, west],
         "472": [east, middle, return1],
@@ -70,7 +78,8 @@ def trace_hazel_corner(data):
         area = abs(sum(x*v-u*z for (x,z),(u,v) in zip(pts, pts[1:]+pts[:1])))/2
         data["gardens"].append(dict(id="GDN-1B-"+number, plotId=p["id"], pts=pts,
             areaM2=round(area, 1), sitePlanId=p["sitePlanId"], tone=int(number)%3,
-            aspectDeg=(p["orientationDeg"]+180)%360, aspectDir="SSW" if number<="474" else "WNW",
+            aspectDeg=(p["orientationDeg"]+180)%360, aspectDir=("N","NNE","NE","ENE","E","ESE","SE","SSE",
+                "S","SSW","SW","WSW","W","WNW","NW","NNW")[round((p["orientationDeg"]+180)/22.5)%16],
             geometryNote="Estimated enclosure from 1B and 2B sales plans, including paved areas."))
         for a,b in zip(pts[1:], pts[2:]+pts[:1]):
             key = tuple(sorted(tuple(round(v,1) for v in q) for q in (a,b)))
@@ -81,6 +90,12 @@ def trace_hazel_corner(data):
 
     # Each labelled tandem drive split at its painted divider.
     for number, cross_sections in {
+        "557": [((513,809),(526,800)),((528,832),(541,824)),((544,857),(557,848))],
+        "559": [((458,850),(471,842)),((474,874),(487,866)),((490,898),(503,890))],
+        "560": [((409,882),(422,874)),((424,906),(437,898)),((440,930),(453,922))],
+        "561": [((394,891),(409,882)),((409,915),(424,906)),((425,939),(440,930))],
+        "562": [((327,934),(340,926)),((342,958),(355,950)),((358,982),(371,974))],
+        "563": [((312,943),(327,934)),((327,967),(342,958)),((343,991),(358,982))],
         "470": [((1193,907),(1207,912)), ((1183,934),(1197,939)), ((1171,961),(1186,967))],
         "471": [((1264,933),(1279,939)), ((1253,960),(1269,966)), ((1243,988),(1259,994))],
         "472": [((1279,939),(1296,945)), ((1269,966),(1285,972)), ((1259,994),(1276,1000))],

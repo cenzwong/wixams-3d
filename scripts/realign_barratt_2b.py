@@ -650,6 +650,22 @@ def main() -> None:
                 depthM=round(math.hypot(dx,dz),2),orientationDeg=round(math.degrees(math.atan2(dx,-dz))%360,1),
                 lat=round(ORIGIN_LAT-z/M_PER_LAT,6),lon=round(ORIGIN_LON+x/M_PER_LON,6),
                 geometryNote="Indicative roof traced from Barratt 2B at the bend.")
+    # Rowan Road on the 2048 px Barratt 1B sheet. The end house faces the return.
+    for n, a,b,c,d in [
+        (557,(560,850),(585,835),(558,792),(534,809)),
+        (559,(503,889),(545,861),(518,822),(479,853)),
+        (560,(457,922),(488,903),(462,862),(428,878)),
+        (561,(398,956),(423,940),(395,899),(371,915)),
+        (562,(374,971),(398,956),(371,915),(348,930)),
+        (563,(294,999),(278,973),(238,999),(254,1025)),
+    ]:
+        pts = [[round(v,2) for v in gu.apply_tf(tf_1b_2048,*q)] for q in (a,b,c,d)]
+        x,z = [round(sum(axis)/4,2) for axis in zip(*pts)]
+        dx,dz = [v-u for u,v in zip(pts[0],pts[3])]
+        pair[str(n)].update(x=x,z=z,footprint=pts,widthM=round(math.dist(*pts[:2]),2),
+            depthM=round(math.hypot(dx,dz),2),orientationDeg=round(math.degrees(math.atan2(dx,-dz))%360,1),
+            lat=round(ORIGIN_LAT-z/M_PER_LAT,6),lon=round(ORIGIN_LON+x/M_PER_LON,6),
+            geometryNote="Indicative roof traced from Barratt 1B along Rowan Road.")
     wg_path.write_text(json.dumps(wg, separators=(",", ":")), encoding="utf-8")
 
 
