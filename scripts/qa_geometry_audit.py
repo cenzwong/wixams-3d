@@ -132,6 +132,10 @@ def check_zero_nudge(dp_plots: list[dict]) -> dict:
         if not path.exists():
             continue
         raw = json.load(open(path, encoding="utf-8")).get("buildings", [])
+        if fn == "gw_digitised.json":
+            from trace_v3 import trace_tilia_hartwoods
+            transforms = json.loads((REPO / "scripts/developer_plans_locked.json").read_text())["transforms"]
+            trace_tilia_hartwoods(raw, transforms["tilia_greenway_view"])
         for b in raw:
             bid = b["id"]
             out = dp_by_id.get(bid)

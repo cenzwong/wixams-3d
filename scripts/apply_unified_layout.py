@@ -476,6 +476,8 @@ def main() -> None:
         + [ensure_fields(dict(b)) for b in dwh.get("buildings", [])]
         + [ensure_fields(dict(b)) for b in edrms_dig.get("buildings", [])]
     )
+    from trace_v3 import trace_tilia_hartwoods
+    trace_tilia_hartwoods(new_dev_buildings, all_tfs['tilia_greenway_view'])
     for b in new_dev_buildings:
         if b.get("sitePlanId") == "v3-vistry-parcel32-archives-2025" and b.get("propertyType") == "Garage":
             b["propertyType"] = "House"

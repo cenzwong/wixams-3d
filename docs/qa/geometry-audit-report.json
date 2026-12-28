@@ -4,10 +4,10 @@
     "willowGrovePlots": 341,
     "developerPlanPlots": 1164,
     "totalRoads": 1290,
-    "carriagewayHits": 24,
+    "carriagewayHits": 23,
     "carriagewayHitsBySource": {
       "osm": 18,
-      "developer_site_plan": 6
+      "developer_site_plan": 5
     },
     "kerbOnlyHits": 37,
     "genuineBuildingOverlaps": 27,
@@ -26,7 +26,7 @@
   "carriagewayHitsByParcel": {
     "brook-meadows": 5,
     "dwh-31-ph2": 1,
-    "greenway-view": 2,
+    "greenway-view": 1,
     "parcel-32": 2,
     "r8-r9": 8,
     "royal-gardens": 6
@@ -130,19 +130,6 @@
       "roadIndex": 1289,
       "segmentIndex": 1,
       "roadId": "gv-west-link",
-      "roadName": null,
-      "source": "developer_site_plan",
-      "cls": "residential",
-      "widthM": 5.5,
-      "depthM": 2.75
-    },
-    {
-      "id": "V3-GW-TILIA-80",
-      "parcel": "greenway-view",
-      "sitePlanId": "v3-tilia-hopkins-greenway-view-2025",
-      "roadIndex": 1267,
-      "segmentIndex": 4,
-      "roadId": "gv-north-loop",
       "roadName": null,
       "source": "developer_site_plan",
       "cls": "residential",

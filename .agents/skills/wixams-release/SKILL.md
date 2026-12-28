@@ -66,3 +66,8 @@ both renderers and check Back restores the previous filters.
 For Greenway registration, run `scripts/qa_greenway_registration.py` with
 NumPy, SciPy and Pillow. Compare both source-sheet agreement and independent
 ground controls. Reject candidates that worsen the latter.
+
+For manually reviewed roof traces, record source-sheet pixel coordinates and
+apply the registered source transform. Apply the same source trace to the
+zero-nudge audit baseline. Check overlap and carriageway reports after
+`npm run data`. See `docs/qa/greenway-roof-review.md`.

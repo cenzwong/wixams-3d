@@ -6,7 +6,7 @@
 | --- | ---: |
 | Total building/plot records | 1505 (341 Barratt + 1164 dev plans) |
 | Total road polylines | 1290 |
-| Carriageway collisions (>0.10 m, vertices + edges) | 24 (dev/plan: 6, osm: 18) |
+| Carriageway collisions (>0.10 m, vertices + edges) | 23 (dev/plan: 5, osm: 18) |
 | Kerb-only overlaps (outside asphalt) | 37 |
 | Genuine building-vs-building overlaps | 27 |
 | Shared-wall terrace contacts (<0.5 m² & <5%) | 26 |
@@ -25,7 +25,7 @@
 | --- | ---: |
 | `brook-meadows` | 5 |
 | `dwh-31-ph2` | 1 |
-| `greenway-view` | 2 |
+| `greenway-view` | 1 |
 | `parcel-32` | 2 |
 | `r8-r9` | 8 |
 | `royal-gardens` | 6 |

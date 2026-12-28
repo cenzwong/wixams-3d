@@ -56,3 +56,35 @@ def trace_flatfords(buildings, transform):
                  footprint=[[round(v, 2) for v in pt] for pt in fp],
                  sourceLabel='Hopkins Greenway View joint raster, Oct 2025 · roof outline',
                  planningNote='Illustrative roof trace from joint sales plan. Wall lines and boundaries unverified.')
+
+
+def trace_tilia_hartwoods(buildings, transform):
+    """Roof outlines traced on the 2048x1448 Tilia Greenway View sheet."""
+    import math
+    from georef_utils import polygon_centroid
+
+    # Crop (605,845), enlarged 8x for review. Keep the gap between 81 and 82.
+    crop_quads = {
+        80: [(200,112),(360,184),(250,448),(80,376)],
+        81: [(360,184),(520,260),(425,520),(250,448)],
+        82: [(545,290),(685,350),(600,590),(440,528)],
+        83: [(685,350),(845,406),(770,665),(600,590)],
+        84: [(845,406),(1008,480),(945,736),(770,665)],
+    }
+    source_quads = {n: [(605+x/8, 845+y/8) for x,y in q] for n,q in crop_quads.items()}
+    # The Chelford at 78 is north of the Hartwood row, beside its garden label.
+    source_quads[78] = [(655,793),(677,780),(697,811),(674,824)]
+    for b in buildings:
+        if b.get('developer') != 'Tilia Homes':
+            continue
+        n = int(b['plotNumber']) if str(b.get('plotNumber','')).isdigit() else None
+        if n not in source_quads or b.get('sitePlanId') != 'v3-tilia-hopkins-greenway-view-2025':
+            continue
+        fp = [[round(v,2) for v in apply_tf(transform, x, y)] for x,y in source_quads[n]]
+        x,z = polygon_centroid(fp)
+        w,d = math.dist(fp[0],fp[1]), math.dist(fp[1],fp[2])
+        bearing = math.degrees(math.atan2(fp[1][0]-fp[0][0], -(fp[1][1]-fp[0][1]))) % 360
+        b.update(footprint=fp, x=round(x,2), z=round(z,2), widthM=round(min(w,d),2),
+                 depthM=round(max(w,d),2), orientationDeg=round(bearing,1),
+                 sourceLabel='Tilia Greenway View sales sheet · indicative roof trace',
+                 planningNote='Roof traced on the Tilia sales sheet. Plot boundaries and wall lines are unverified.')
