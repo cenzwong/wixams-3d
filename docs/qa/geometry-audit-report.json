@@ -4,9 +4,9 @@
     "willowGrovePlots": 341,
     "developerPlanPlots": 1165,
     "totalRoads": 1290,
-    "carriagewayHits": 42,
+    "carriagewayHits": 41,
     "carriagewayHitsBySource": {
-      "osm": 37,
+      "osm": 36,
       "developer_site_plan": 5
     },
     "kerbOnlyHits": 37,
@@ -28,7 +28,7 @@
     "dwh-31-ph2": 1,
     "greenway-view": 1,
     "parcel-32": 2,
-    "r8-r9": 27,
+    "r8-r9": 26,
     "royal-gardens": 6
   },
   "carriagewayHits": [
@@ -423,45 +423,6 @@
       "depthM": 1.3
     },
     {
-      "id": "V2-BARRATT-208",
-      "parcel": "r8-r9",
-      "sitePlanId": "v2-barratt-r8r9-2025-sales",
-      "roadIndex": 467,
-      "segmentIndex": 0,
-      "roadId": null,
-      "roadName": null,
-      "source": "osm",
-      "cls": "service",
-      "widthM": 2.6,
-      "depthM": 1.3
-    },
-    {
-      "id": "V2-BARRATT-209",
-      "parcel": "r8-r9",
-      "sitePlanId": "v2-barratt-r8r9-2025-sales",
-      "roadIndex": 467,
-      "segmentIndex": 0,
-      "roadId": null,
-      "roadName": null,
-      "source": "osm",
-      "cls": "service",
-      "widthM": 2.6,
-      "depthM": 1.3
-    },
-    {
-      "id": "V2-BARRATT-210",
-      "parcel": "r8-r9",
-      "sitePlanId": "v2-barratt-r8r9-2025-sales",
-      "roadIndex": 467,
-      "segmentIndex": 0,
-      "roadId": null,
-      "roadName": null,
-      "source": "osm",
-      "cls": "service",
-      "widthM": 2.6,
-      "depthM": 1.163
-    },
-    {
       "id": "V2-BARRATT-165",
       "parcel": "r8-r9",
       "sitePlanId": "v2-barratt-r8r9-2025-sales",
@@ -512,6 +473,32 @@
       "cls": "residential",
       "widthM": 5.5,
       "depthM": 0.944
+    },
+    {
+      "id": "V2-BARRATT-208",
+      "parcel": "r8-r9",
+      "sitePlanId": "v2-barratt-r8r9-2025-sales",
+      "roadIndex": 467,
+      "segmentIndex": 0,
+      "roadId": null,
+      "roadName": null,
+      "source": "osm",
+      "cls": "service",
+      "widthM": 2.6,
+      "depthM": 0.851
+    },
+    {
+      "id": "V2-BARRATT-209",
+      "parcel": "r8-r9",
+      "sitePlanId": "v2-barratt-r8r9-2025-sales",
+      "roadIndex": 467,
+      "segmentIndex": 0,
+      "roadId": null,
+      "roadName": null,
+      "source": "osm",
+      "cls": "service",
+      "widthM": 2.6,
+      "depthM": 0.738
     },
     {
       "id": "V3-ABBEY-6",

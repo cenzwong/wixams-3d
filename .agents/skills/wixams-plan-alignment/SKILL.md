@@ -262,3 +262,8 @@ Check the URL, breadcrumb and selected plot together when testing Back.
 The TW2-36 label occurs on two spatially separate apartment roofs. Retain
 their distinct IDs and estimated unit counts until the plot identities are
 verified. The plot identity test checks uniqueness across both datasets.
+
+R8 208–210 follow the sales-sheet roofs. All three candidate lawns remain
+withheld for road clearance. The nominal OSM service-road corridor intersects
+208 and 209; check surveyed kerbs before changing that road. Source traces
+remain illustrative and do not establish construction status.

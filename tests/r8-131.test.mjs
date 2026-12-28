@@ -159,3 +159,15 @@ test('R8 204 follows the corner roof and hides the unverified garden',()=>{
   assert.equal(plots.find(p=>p.id==='V2-BARRATT-204').geometryAccuracy,'site_plan_gcp_aligned');
   assert.equal(gardens.find(g=>g.id==='GDN-R8-204'),undefined);
 });
+test('R8 208–210 retain source roofs while road-conflicting lawns stay hidden',()=>{
+  const plots=read('public/data/willow-grove-plots.json').plots;
+  const gardens=read('public/data/site-details.json').gardens;
+  for(const n of [208,209,210]){
+    const p=plots.find(p=>p.id==='V2-BARRATT-'+n);
+    assert.equal(p.geometryAccuracy,'site_plan_gcp_aligned');
+    assert.equal(p.constructionStatus,'unknown');
+    const garden=gardens.find(g=>g.id==='GDN-R8-'+n);
+    assert.equal(garden.reviewStatus,'withheld');
+    assert.equal(garden.conflict,'road');
+  }
+});
