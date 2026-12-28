@@ -370,3 +370,18 @@ test('Rowan Road retains the corner return, party wall and twelve labelled bays'
   assert.deepEqual(home(562).footprint.slice(1,3),[home(561).footprint[0],home(561).footprint[3]]);
   assert.ok(Math.abs(Math.cos((home(562).orientationDeg-home(563).orientationDeg)*Math.PI/180))<0.1);
 });
+
+test('459–467 turn from Rowan onto Hazel with independent gardens and labelled drives',()=>{
+  const {gardens,driveways}=read('public/data/site-details.json');
+  const {plots}=read('public/data/willow-grove-plots.json');
+  const home=n=>plots.find(p=>p.id==='V2-BARRATT-'+n);
+  for(let n=459;n<=467;n++){
+    const p=home(n);
+    const g=gardens.find(g=>g.id==='GDN-1B-'+n);
+    assert.equal(g.reviewStatus,'indicative',String(n));
+    assert.deepEqual(g.pts.slice(0,2),p.footprint.slice(0,2));
+    assert.deepEqual(driveways.filter(d=>d.plotId===p.id).map(d=>d.bay),[1,2]);
+    if(n<=463) assert.ok(Math.abs(home(459).orientationDeg-p.orientationDeg)<6);
+  }
+  assert.deepEqual(home(465).footprint.slice(1,3),[home(464).footprint[0],home(464).footprint[3]]);
+});

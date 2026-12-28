@@ -10,7 +10,7 @@
       "developer_site_plan": 6
     },
     "kerbOnlyHits": 37,
-    "genuineBuildingOverlaps": 28,
+    "genuineBuildingOverlaps": 27,
     "sharedWallContacts": 27,
     "zeroNudgeChecked": 1159,
     "zeroNudgeDisplaced": 0,
@@ -923,7 +923,7 @@
     "maxDeltaM": 0.0
   },
   "buildingOverlaps": {
-    "genuineOverlaps": 28,
+    "genuineOverlaps": 27,
     "sharedWallContacts": 27,
     "topGenuine": [
       {
@@ -994,13 +994,6 @@
         "b": "V3-TW2-BLDG-36",
         "areaM2": 5.25,
         "minAreaFrac": 0.05,
-        "samePlan": true
-      },
-      {
-        "a": "V2-BARRATT-460",
-        "b": "V2-BARRATT-461",
-        "areaM2": 5.04,
-        "minAreaFrac": 0.079,
         "samePlan": true
       },
       {

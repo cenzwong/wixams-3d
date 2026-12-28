@@ -652,6 +652,15 @@ def main() -> None:
                 geometryNote="Indicative roof traced from Barratt 2B at the bend.")
     # Rowan Road on the 2048 px Barratt 1B sheet. The end house faces the return.
     for n, a,b,c,d in [
+        (459,(653,796),(678,780),(651,739),(626,755)),
+        (460,(695,767),(724,749),(699,709),(666,724)),
+        (461,(743,736),(771,718),(746,678),(713,692)),
+        (462,(791,706),(819,688),(794,648),(761,662)),
+        (463,(835,672),(859,657),(833,614),(808,630)),
+        (464,(868,765),(852,742),(893,716),(908,738)),
+        (465,(883,789),(868,765),(908,738),(924,762)),
+        (466,(923,845),(896,804),(936,779),(959,822)),
+        (467,(985,886),(954,867),(980,828),(1013,848)),
         (557,(560,850),(585,835),(558,792),(534,809)),
         (559,(503,889),(545,861),(518,822),(479,853)),
         (560,(457,922),(488,903),(462,862),(428,878)),
@@ -665,7 +674,7 @@ def main() -> None:
         pair[str(n)].update(x=x,z=z,footprint=pts,widthM=round(math.dist(*pts[:2]),2),
             depthM=round(math.hypot(dx,dz),2),orientationDeg=round(math.degrees(math.atan2(dx,-dz))%360,1),
             lat=round(ORIGIN_LAT-z/M_PER_LAT,6),lon=round(ORIGIN_LON+x/M_PER_LON,6),
-            geometryNote="Indicative roof traced from Barratt 1B along Rowan Road.")
+            geometryNote="Indicative roof traced from Barratt 1B near Rowan and Hazel Roads.")
     wg_path.write_text(json.dumps(wg, separators=(",", ":")), encoding="utf-8")
 
 
