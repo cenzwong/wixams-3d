@@ -218,3 +218,8 @@ R8 west row 157–161 uses source-traced roofs. Only lawn 160 passes the
 current display checks. Lawns 157–159 and 161 remain withheld for building
 conflicts. Reconcile adjacent OSM buildings against independent evidence
 before releasing these lawns. Do not move the road to clear a warning.
+
+The R8 corner at 162–163 follows a bent shared roof on the sales sheet.
+The split is indicative. Lawn 162 passes display checks, while 163 remains
+withheld for a building conflict. Obtain a dimensioned plan before treating
+the party edge as a surveyed boundary.

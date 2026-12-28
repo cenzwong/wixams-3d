@@ -97,3 +97,13 @@ test('R8 west row retains source roofs and withholds conflicting lawns',()=>{
     assert.equal(gardens.find(g=>g.id==='GDN-R8-'+n).reviewStatus,n===160?'indicative':'withheld');
   }
 });
+
+test('R8 corner 162–163 keeps a common roof edge and separates garden confidence',()=>{
+  const plots=read('public/data/willow-grove-plots.json').plots;
+  const gardens=read('public/data/site-details.json').gardens;
+  const roof=n=>plots.find(p=>p.id==='V2-BARRATT-'+n).footprint;
+  assert.deepEqual(roof(162)[0],roof(163)[1]);
+  assert.deepEqual(roof(162)[5],roof(163)[2]);
+  assert.equal(gardens.find(g=>g.id==='GDN-R8-162').reviewStatus,'indicative');
+  assert.equal(gardens.find(g=>g.id==='GDN-R8-163').reviewStatus,'withheld');
+});
