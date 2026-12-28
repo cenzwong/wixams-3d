@@ -1,0 +1,32 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync, existsSync } from 'node:fs';
+import { resolve, dirname } from 'node:path';
+import { execFileSync } from 'node:child_process';
+
+test('source pixel conversion round-trips rotated and translated coordinates', () => {
+  const result = execFileSync('python3', ['-c', [
+    'import sys',
+    'sys.path.insert(0, "scripts")',
+    'from build_alignment_overlays import to_pixel',
+    't = dict(a=0.2, b=-0.03, tx=-400, ty=190)',
+    'u, v = 1234, 567',
+    'p = (t["a"]*u-t["b"]*v+t["tx"], t["b"]*u+t["a"]*v+t["ty"])',
+    'x, y = to_pixel(p, t)',
+    'assert abs(x-u) < 1e-8 and abs(y-v) < 1e-8',
+  ].join('\n')], { encoding: 'utf8' });
+  assert.equal(result, '');
+});
+
+test('local review includes paired views and existing source assets', () => {
+  const path = resolve('docs/qa/alignment-overlays.html');
+  const html = readFileSync(path, 'utf8');
+  assert.equal((html.match(/<section>/g) || []).length, 3);
+  assert.equal((html.match(/<h3>Context<\/h3>/g) || []).length, 3);
+  assert.equal((html.match(/<h3>Detail<\/h3>/g) || []).length, 3);
+  const assets = [...html.matchAll(/<image href="([^"]+)"/g)];
+  assert.equal(assets.length, 12);
+  for (const [, asset] of assets) assert.ok(existsSync(resolve(dirname(path), asset)), asset);
+  const views = [...html.matchAll(/viewBox="([^"]+)"/g)].map(m => m[1]);
+  for (let i = 0; i < views.length; i += 2) assert.equal(views[i], views[i + 1]);
+});

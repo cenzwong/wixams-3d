@@ -29,3 +29,12 @@ before treating a rate as exact.
 The shared budget panel filters both renderers by stable site-plan ID.
 Plans with the same display name include their ID in the option label.
 The filter combines with village, developer and inclusive budget limits.
+
+## Local visual review
+
+Open `docs/qa/alignment-overlays.html` through a local HTTP server to compare
+source plans with the map geometry for a corner house, terrace and shared
+roof. Each case has identical before/after crops at context and detail zooms.
+Run `python3 scripts/build_alignment_overlays.py` to regenerate the report.
+The report references existing local source assets and omits withheld garden
+boundaries. It is an illustrative review aid, not a survey or proof of ownership.

@@ -430,3 +430,10 @@ storeys and plan before extending a reference to another plot.
 Use stable site-plan IDs for the budget parcel selector. Both map
 renderers share the budget panel and filtering function. Test duplicate
 display names and inclusive £/ft² limits.
+
+### Visual review
+
+Regenerate the local comparison with `python3 scripts/build_alignment_overlays.py`.
+Inspect both zoom levels in `docs/qa/alignment-overlays.html` via a local HTTP
+server. Compare the source and overlay at identical crops. Withheld boundaries
+are omitted. Check corner, terrace and shared-roof cases after geometry edits.
