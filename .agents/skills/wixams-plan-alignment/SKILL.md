@@ -402,3 +402,8 @@ clearance. Never apply the exception to residential roads or paths.
 For a source-traced rear lawn with a thin roof overlap, reuse the
 registered wall endpoints where the source shows the lawn meeting the
 house. Preserve the traced rear corners and rerun clearance checks.
+
+For stepped rear walls, preserve the footprint corners and emit fences
+only on the exposed lawn edges. For side lawns, use the registered wall
+as the first edge and retain the source-sheet outer corners. Recheck
+roads and neighbouring structures before publishing.

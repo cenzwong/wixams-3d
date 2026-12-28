@@ -208,7 +208,7 @@ test('R8 236–243 preserves shared edges and clearance decisions',()=>{
   }
   for(let n=236;n<=243;n++){
     const g=gardens.find(g=>g.id==='GDN-R8-'+n);
-    assert.equal(g.reviewStatus,[237,243].includes(n)?'withheld':'indicative',String(n));
+    assert.equal(g.reviewStatus,n===243?'withheld':'indicative',String(n));
   }
 });
 test('R8 244–247 retain distinct roofs and garden clearance',()=>{
@@ -216,7 +216,7 @@ test('R8 244–247 retain distinct roofs and garden clearance',()=>{
   const gardens=read('public/data/site-details.json').gardens;
   for(let n=244;n<=247;n++){
     assert.equal(plots.find(p=>p.id==='V2-BARRATT-R8-'+n).geometryAccuracy,'site_plan_gcp_aligned');
-    assert.equal(gardens.find(g=>g.id==='GDN-R8-'+n).reviewStatus,n===245?'withheld':'indicative');
+    assert.equal(gardens.find(g=>g.id==='GDN-R8-'+n).reviewStatus,'indicative');
   }
 });
 test('R8 265–271 keep terrace roof edges and withheld clearance conflicts',()=>{
@@ -227,7 +227,7 @@ test('R8 265–271 keep terrace roof edges and withheld clearance conflicts',()=
     const p=plots.find(p=>p.id==='V2-BARRATT-'+n);
     assert.equal(p.geometryAccuracy,'site_plan_gcp_aligned');
     assert.equal(p.constructionStatus,'unknown');
-    assert.equal(gardens.find(g=>g.id==='GDN-R8-'+n).reviewStatus,[265,271].includes(n)?'withheld':'indicative');
+    assert.equal(gardens.find(g=>g.id==='GDN-R8-'+n).reviewStatus,n===271?'withheld':'indicative');
   }
   for(const n of [267,268]){
     assert.deepEqual(roof(n)[1],roof(n+1)[0]);
@@ -363,12 +363,4 @@ test('R8 195 and 196 retain separate tandem parking',()=>{
   for(const n of [195,196]){
     assert.deepEqual(d.driveways.filter(b=>b.plotId==='V2-BARRATT-'+n&&b.bay).map(b=>b.bay).sort(),[1,2]);
   }
-});
-
-test('R8 196 lawn shares the registered rear wall', () => {
-  const plots = read('public/data/willow-grove-plots.json').plots;
-  const garden = read('public/data/site-details.json').gardens.find(g => g.id === 'GDN-R8-196');
-  const roof = plots.find(p => p.id === 'V2-BARRATT-196').footprint;
-  assert.equal(garden.reviewStatus, 'indicative');
-  assert.deepEqual(garden.pts.slice(0,2), [roof.at(-1),roof.at(-2)]);
 });

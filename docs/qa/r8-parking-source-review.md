@@ -95,3 +95,10 @@ Courts 185, 189 and 190 retain both spaces.
 The traced lawn now shares the registered rear wall endpoints. The
 previous source-pixel edge crossed the roof by a thin sliver. The rear
 corners remain source-sheet estimates.
+
+## R8 wall-aligned lawns
+
+The 154, 237, 245 and 265 lawn outlines now follow their registered
+rear or side walls. Plot 154 remains withheld because of a road conflict.
+The other three pass clearance checks. Wall edges are excluded from
+the 154 fence segments. The outlines remain indicative.
