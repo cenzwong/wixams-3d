@@ -74,9 +74,14 @@ export function locationForPlot(groups,plot) {
 }
 
 export function plotOptions(plots,selected='') {
-  const escapeId=escape;
-  return '<option value="">Choose a plot</option>'+plots.map(p=>
-    '<option value="'+escapeId(p.id)+'"'+(p.id===selected?' selected':'')+'>'+
-      escapeId('Plot '+p.plotNumber+' · '+(p.houseType || p.developer || 'Home'))+'</option>'
-  ).join('');
+  const counts=new Map(), seen=new Map();
+  const key=p=>String(p.plotNumber);
+  for(const p of plots) counts.set(key(p),(counts.get(key(p)) || 0)+1);
+  return '<option value="">Choose a plot</option>'+plots.map(p=>{
+    const number=key(p), index=(seen.get(number) || 0)+1;
+    seen.set(number,index);
+    const suffix=counts.get(number)>1 ? ' · Record '+index+' of '+counts.get(number) : '';
+    return '<option value="'+escape(p.id)+'"'+(p.id===selected?' selected':'')+'>'+
+      escape('Plot '+number+' · '+(p.houseType || p.developer || 'Home')+suffix)+'</option>';
+  }).join('');
 }

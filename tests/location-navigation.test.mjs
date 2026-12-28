@@ -33,3 +33,10 @@ test('plot selection respects developer and parcel identity',()=>{
   assert.equal(locationForPlot(groups,plots[0]),parcels[0].id);
   assert.match(plotOptions(plots,'a'),/value="a" selected/);
 });
+
+test('duplicate plot numbers remain distinguishable in the picker',()=>{
+  const html=plotOptions([{id:'a',plotNumber:'36',houseType:'Home'},
+    {id:'b',plotNumber:'36',houseType:'Home'}],'b');
+  assert.match(html,/Record 1 of 2/);
+  assert.match(html,/value="b" selected>Plot 36 · Home · Record 2 of 2/);
+});
