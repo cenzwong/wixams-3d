@@ -67,3 +67,13 @@ test('R8 paired frontages 141–144 retain party edges and separate lawns',()=>{
     assert.equal(gardens.find(g=>g.id==='GDN-R8-'+n).reviewStatus,'indicative');
   }
 });
+test('R8 145–153 retain separate indicative lawns and traced roofs',()=>{
+  const plots=read('public/data/willow-grove-plots.json').plots;
+  const gardens=read('public/data/site-details.json').gardens;
+  for(let n=145;n<=153;n++){
+    const p=plots.find(p=>p.id==='V2-BARRATT-'+n);
+    assert.equal(p.geometryAccuracy,'site_plan_gcp_aligned');
+    assert.equal(p.constructionStatus,'unknown');
+    assert.equal(gardens.find(g=>g.id==='GDN-R8-'+n).reviewStatus,'indicative');
+  }
+});

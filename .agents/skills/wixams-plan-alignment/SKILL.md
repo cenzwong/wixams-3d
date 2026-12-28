@@ -203,3 +203,7 @@ and exclude the adjacent garage footprints from the visible garden polygons.
 The R8 141–144 pairs follow shared roof edges on the sales sheet.
 The indicative lawns exclude neighbouring roofs and garages. Parking
 boundaries remain to be checked separately.
+
+R8 145–153 use the original sheet for individual roof and lawn traces.
+Review adjacent OSM matches before accepting the lawn; 152 and 153 still
+have nominal OSM road-corridor warnings. Parking is unverified in this batch.
