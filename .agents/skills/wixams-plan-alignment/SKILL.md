@@ -271,3 +271,7 @@ remain illustrative and do not establish construction status.
 R8 214–216 use the source roof and lawn outlines. The orange pair shares
 a roof edge. The sheet labels 211 and 212, but the current home inventory
 has no matching records. Leave those identities unresolved pending evidence.
+
+R8 217–219 retain the traced terrace roof and use separate source lawns.
+Replace inferred GDN-1220 with the reviewed 217 trace. Adjacent lawn
+vertices share the same transform. Parking remains unverified.

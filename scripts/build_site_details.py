@@ -211,7 +211,12 @@ def trace_r8_south_frontage(data):
     plots=json.loads((DST.parent / "willow-grove-plots.json").read_text())["plots"]
     def pt(q):
         return [round(v,2) for v in apply_tf(tf,*q)]
+    # Replace the inferred 217 lawn with the three source-traced gardens.
+    data["gardens"]=[g for g in data["gardens"] if g["id"]!="GDN-1220"]
     gardens={
+        217: [(310,483),(328,483),(328,529),(314,529),(310,525)],
+        218: [(328,483),(345,483),(345,529),(328,529)],
+        219: [(345,483),(363,483),(363,529),(345,529)],
         135: [(1619,480),(1628,478),(1633,485),(1627,489),(1619,487)],
         136: [(1567,438),(1582,427),(1600,444),(1585,451),(1568,448)],
         137: [(1534,420),(1551,416),(1560,428),(1551,435),(1535,433)],

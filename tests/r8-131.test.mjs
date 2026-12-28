@@ -181,3 +181,11 @@ test('R8 214–216 keep separate lawns and the paired roof edge',()=>{
     assert.equal(gardens.find(g=>g.id==='GDN-R8-'+n).reviewStatus,'indicative');
   }
 });
+test('R8 217–219 replace the inferred lawn with separate source gardens',()=>{
+  const gardens=read('public/data/site-details.json').gardens;
+  assert.ok(!gardens.some(g=>g.id==='GDN-1220'));
+  const lawn=n=>gardens.find(g=>g.id==='GDN-R8-'+n);
+  for(const n of [217,218,219]) assert.equal(lawn(n).reviewStatus,'indicative');
+  assert.deepEqual(lawn(217).pts[1],lawn(218).pts[0]);
+  assert.deepEqual(lawn(218).pts[1],lawn(219).pts[0]);
+});
