@@ -83,6 +83,32 @@ def trace_larch_side_bays(data):
                 sitePlanId=p["sitePlanId"],pts=ring))
 
 
+def trace_hazel_south(data):
+    from georef_utils import apply_tf
+    tf = json.loads((REPO / "scripts/developer_plans_locked.json").read_text())["transforms"]["barratt_31_1b"]
+    plots = json.loads((DST.parent / "willow-grove-plots.json").read_text())["plots"]
+    def pt(x,y):
+        return [round(v,2) for v in apply_tf(tf,970+x/3,580+y/3)]
+    tails={401:[(650,270),(500,290)]}
+    bays={401:[(350,540),(397,555),(360,660),(313,645)]}
+    for number in tails:
+        p=next(p for p in plots if p["id"]=="V2-BARRATT-"+str(number))
+        pts=p["footprint"][:2]+[pt(*q) for q in tails[number]]
+        area=abs(sum(x*v-u*z for (x,z),(u,v) in zip(pts,pts[1:]+pts[:1])))/2
+        data["gardens"].append(dict(id="GDN-1B-"+str(number),plotId=p["id"],pts=pts,
+            areaM2=round(area,1),sitePlanId=p["sitePlanId"],tone=number%3,
+            aspectDeg=(p["orientationDeg"]+180)%360,aspectDir="N",
+            geometryNote="Indicative enclosure from Barratt 1B Hazel Road."))
+        for a,b in zip(pts[1:],pts[2:]+pts[:1]):
+            data["fences"].append(dict(kind="timber_fence",p0=a,p1=b))
+        a,b,c,d=[pt(*q) for q in bays[number]]
+        m=tuple((u+v)/2 for u,v in zip(a,b))
+        n=tuple((u+v)/2 for u,v in zip(d,c))
+        for i,ring in enumerate(((a,m,n,d),(m,b,c,n))):
+            data["driveways"].append(dict(kind="block_paving",plotId=p["id"],bay=i+1,
+                sitePlanId=p["sitePlanId"],pts=ring))
+
+
 def trace_larch_377(data):
     from georef_utils import apply_tf
     tf = json.loads((REPO / "scripts/developer_plans_locked.json").read_text())["transforms"]["barratt_31_1b"]
@@ -1191,6 +1217,7 @@ def main() -> None:
     if not SRC.exists():
         raise FileNotFoundError(f"Missing canonical site details source: {SRC}")
     data = json.loads(SRC.read_text(encoding="utf-8"))
+    trace_hazel_south(data)
     trace_larch_377(data)
     trace_larch_289(data)
     trace_larch_292(data)

@@ -535,3 +535,12 @@ test('Larch 377 retains its rear garden and paired parking',()=>{
   assert.deepEqual(g.pts.slice(0,2),p.footprint.slice(0,2));
   assert.deepEqual(driveways.filter(d=>d.plotId===p.id).map(d=>d.bay),[1,2]);
 });
+
+test('Hazel 401 keeps its rear garden and paired bays',()=>{
+  const {gardens,driveways}=read('public/data/site-details.json');
+  const p=read('public/data/willow-grove-plots.json').plots.find(p=>p.id==='V2-BARRATT-401');
+  const g=gardens.find(g=>g.id==='GDN-1B-401');
+  assert.equal(g.reviewStatus,'indicative');
+  assert.deepEqual(g.pts.slice(0,2),p.footprint.slice(0,2));
+  assert.deepEqual(driveways.filter(d=>d.plotId===p.id).map(d=>d.bay),[1,2]);
+});
