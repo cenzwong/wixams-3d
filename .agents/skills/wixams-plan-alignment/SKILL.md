@@ -41,3 +41,7 @@ For 561–562 reuse both party-wall vertices. For 562 follow the two end points 
 For the opposite corner inspect `barratt_31_1b 615 600 1040 915`. The two 459 bays are behind the house. The drive between 459 and 460 is labelled 460. Check the five front directions for 459–463 as a group, then check the change of direction and both ends of the 464–465 party wall. Preserve the parking return at 463. The faded garden ends near phase 2 are indicative and unsuitable for title or area measurement.
 
 On Larch Drive inspect the blue 378–380 roofs on the 1B sheet at crop 1090,470 with 200% zoom. Trace the two labelled bays per home and follow the rear edges. Remove sub-0.5 m duplicate corner segments when rounding the traced coordinates. Confirm attached gardens and bay counts with the Larch Drive regression.
+
+### East Larch inspection
+
+The shared blue roof labelled 381–382 on the 1B sheet needs a separate trace. Inspect the crop at 1310,560, 245 × 190 pixels, enlarged 300%. Parking is on opposite sides of the roof. Before publishing, check both roof endpoints against the visible corners and test both drives against neighbouring 380. A trial trace intersected a building and produced a short fence, so it was removed. Recheck the garden returns and party wall before adding this pair to the linked traces.
