@@ -91,6 +91,8 @@ def main() -> None:
         alignments["3-1-2b"]["alignmentWarning"] = BARRATT_2B_ALIGNMENT_WARNING
 
     bwg = summary["datasets"]["barrattWillowGrove"]
+    for key in ("totalPlots", "osmMatchedCount", "gcpAlignedOnlyCount"):
+        bwg[key] = wg_meta[key]
     bwg["dataGapNote"] = BARRATT_DATA_GAP_NOTE
     bwg["alignments"] = alignments
 
