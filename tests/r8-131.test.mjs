@@ -256,3 +256,13 @@ test('R8 287–295 retain separate source roofs and contiguous garden edges',()=
   assert.deepEqual(roof(292)[2],roof(293)[1]);
   assert.deepEqual(roof(294)[2],roof(295)[1]);
 });
+test('R8 234, 235 and 333 use source roof outlines and conservative lawns',()=>{
+  const plots=read('public/data/willow-grove-plots.json').plots;
+  const gardens=read('public/data/site-details.json').gardens;
+  for(const n of [234,235,333]){
+    assert.equal(plots.find(p=>p.id==='V2-BARRATT-'+n).geometryAccuracy,'site_plan_gcp_aligned');
+    const g=gardens.find(g=>g.id==='GDN-R8-'+n);
+    assert.equal(g.reviewStatus,n===234?'withheld':'indicative');
+    if(n===234) assert.equal(g.conflict,'road');
+  }
+});

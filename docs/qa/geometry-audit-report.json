@@ -4,9 +4,9 @@
     "willowGrovePlots": 341,
     "developerPlanPlots": 1165,
     "totalRoads": 1290,
-    "carriagewayHits": 52,
+    "carriagewayHits": 54,
     "carriagewayHitsBySource": {
-      "osm": 47,
+      "osm": 49,
       "developer_site_plan": 5
     },
     "kerbOnlyHits": 38,
@@ -28,7 +28,7 @@
     "dwh-31-ph2": 1,
     "greenway-view": 1,
     "parcel-32": 2,
-    "r8-r9": 37,
+    "r8-r9": 39,
     "royal-gardens": 6
   },
   "carriagewayHits": [
@@ -319,6 +319,19 @@
       "depthM": 2.75
     },
     {
+      "id": "V2-BARRATT-234",
+      "parcel": "r8-r9",
+      "sitePlanId": "v2-barratt-r8r9-2025-sales",
+      "roadIndex": 465,
+      "segmentIndex": 1,
+      "roadId": null,
+      "roadName": "Jasmine Lane",
+      "source": "osm",
+      "cls": "residential",
+      "widthM": 5.5,
+      "depthM": 2.75
+    },
+    {
       "id": "V2-BARRATT-271",
       "parcel": "r8-r9",
       "sitePlanId": "v2-barratt-r8r9-2025-sales",
@@ -512,6 +525,19 @@
       "cls": "residential",
       "widthM": 5.5,
       "depthM": 1.564
+    },
+    {
+      "id": "V2-BARRATT-235",
+      "parcel": "r8-r9",
+      "sitePlanId": "v2-barratt-r8r9-2025-sales",
+      "roadIndex": 455,
+      "segmentIndex": 0,
+      "roadId": null,
+      "roadName": "Magnolia Way",
+      "source": "osm",
+      "cls": "residential",
+      "widthM": 5.5,
+      "depthM": 1.509
     },
     {
       "id": "V2-BARRATT-170",

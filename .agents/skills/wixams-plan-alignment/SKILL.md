@@ -309,3 +309,9 @@ the paired edges of 290/291, 292/293 and 294/295. Clip lawn 287
 to the visible roof corner to avoid a neighbouring building conflict.
 Nominal carriageway warnings remain 52. Sheet edges and legal boundaries
 remain illustrative; these traces do not establish construction status.
+
+R8 234, 235 and 333 follow the visible roof outlines, including the
+angled 333 entrance and the 235 roof projection. Lawn 234 remains
+withheld after the building edge correction because of road clearance.
+There are 54 nominal carriageway warnings. Source sheet traces remain
+indicative and do not establish legal boundaries.
