@@ -266,3 +266,19 @@ test('R8 234, 235 and 333 use source roof outlines and conservative lawns',()=>{
     if(n===234) assert.equal(g.conflict,'road');
   }
 });
+test('Northern R8 parking courts retain two distinct numbered bays per home',()=>{
+  const d=read('public/data/site-details.json');
+  for(const id of ['V2-BARRATT-287','V2-BARRATT-288','V2-BARRATT-R8-289',
+    'V2-BARRATT-R8-290','V2-BARRATT-R8-291','V2-BARRATT-R8-292',
+    'V2-BARRATT-R8-293','V2-BARRATT-R8-294','V2-BARRATT-R8-295','V2-BARRATT-338']){
+    const bays=d.driveways.filter(b=>b.plotId===id && b.bay).sort((a,b)=>a.bay-b.bay);
+    if (['V2-BARRATT-287','V2-BARRATT-288','V2-BARRATT-R8-289'].includes(id)) {
+      assert.equal(bays.length,0,id);
+      assert.deepEqual(d.metadata.numberedBayRoadConflicts.filter(b=>b.plotId===id).map(b=>b.bay).sort(),[1,2],id);
+    } else {
+      assert.deepEqual(bays.map(b=>b.bay),[1,2],id);
+      assert.ok(bays.every(b=>b.pts.length===4));
+    }
+  }
+  assert.equal(d.gardens.find(g=>g.id==='GDN-R8-338').reviewStatus,'indicative');
+});

@@ -254,6 +254,7 @@ def trace_r8_south_frontage(data):
         234: [(326,346),(350,346),(350,361),(358,362),(358,385),(329,386),(326,381)],
         235: [(325,294),(354,294),(354,331),(325,331)],
         333: [(1319,394),(1329,390),(1350,396),(1345,411),(1334,420),(1319,420)],
+        338: [(1481,162),(1520,154),(1510,174),(1490,184),(1480,175)],
         135: [(1619,480),(1628,478),(1633,485),(1627,489),(1619,487)],
         136: [(1567,438),(1582,427),(1600,444),(1585,451),(1568,448)],
         137: [(1534,420),(1551,416),(1560,428),(1551,435),(1535,433)],
@@ -326,6 +327,40 @@ def trace_r8_south_frontage(data):
             geometryNote="Indicative lawn from the R8/R9 sheet. Legal boundaries unverified."))
         for a,b in zip(pts,pts[1:]+pts[:1]):
             data["fences"].append(dict(kind="timber_fence",p0=a,p1=b))
+
+
+def trace_r8_northern_bays(data):
+    """Numbered parking courts on the R8 sheet, in source-image pixels."""
+    from georef_utils import apply_tf
+    tf=json.loads((REPO / "scripts/developer_plans_locked.json").read_text())["transforms"]["barratt_r8_r9"]
+    plots=json.loads((DST.parent / "willow-grove-plots.json").read_text())["plots"]
+    bays={
+        292: [[(1426,61),(1448,59),(1449,69),(1427,71)],
+              [(1427,71),(1449,69),(1450,79),(1428,81)]],
+        293: [[(1428,81),(1450,79),(1451,89),(1429,91)],
+              [(1429,91),(1451,89),(1452,99),(1430,101)]],
+        294: [[(1434,106),(1457,104),(1458,115),(1435,117)],
+              [(1435,117),(1458,115),(1459,126),(1436,128)]],
+        295: [[(1446,148),(1468,147),(1469,160),(1447,161)],
+              [(1468,147),(1490,146),(1491,159),(1469,160)]],
+    }
+    # Two separately numbered spaces per home along the northern court.
+    for n,x0,y0,x1,y1 in [
+        (287,1258,149,1282,176),(288,1293,148,1317,175),
+        (289,1335,147,1358,173),(290,1359,146,1380,172),
+        (291,1381,145,1401,170),
+    ]:
+        mid=(x0+x1)/2
+        bays[n]=[[(x0,y0),(mid,y0),(mid,y1),(x0,y1)],
+                 [(mid,y0),(x1,y0),(x1,y1),(mid,y1)]]
+    bays[338]=[[(1451,195),(1463,204),(1456,214),(1444,205)],
+               [(1444,205),(1456,214),(1449,223),(1437,214)]]
+    for n,rings in bays.items():
+        p=next(p for p in plots if p["parcel"]=="r8-r9" and p["id"] in (f"V2-BARRATT-R8-{n}",f"V2-BARRATT-{n}"))
+        for i,ring in enumerate(rings):
+            pts=[[round(v,2) for v in apply_tf(tf,*q)] for q in ring]
+            data["driveways"].append(dict(kind="block_paving",plotId=p["id"],bay=i+1,
+                sitePlanId=p["sitePlanId"],pts=pts))
 
 
 def trace_r8_134(data):
@@ -1593,6 +1628,7 @@ def reconcile_traces(data, roads):
     bounds_list = [(rc.bbox_pts(poly), poly) for poly in buildings]
     rejected = []
     displaced = []
+    numbered_bay_road_conflicts = []
     for key in ('trees', 'gardens', 'fences', 'patios', 'driveways'):
         keep = []
         for index, feature in enumerate(data[key]):
@@ -1622,6 +1658,8 @@ def reconcile_traces(data, roads):
                             else rc.min_dist_seg_to_seg(*points, a, b))
                 if distance < half + (0.35 if key == 'trees' else 0):
                     rejected.append([key, index, road_id])
+                    if key == 'driveways' and feature.get('bay') and feature.get('plotId'):
+                        numbered_bay_road_conflicts.append(dict(plotId=feature['plotId'], bay=feature['bay'], roadId=road_id))
                     break
             else:
                 keep.append(feature)
@@ -1644,6 +1682,7 @@ def reconcile_traces(data, roads):
     counts['matchedPlotGardens'] = sum(bool(g.get('plotId')) for g in data['gardens'])
     counts['brickWalls'] = sum(f['kind'] == 'brick_wall' for f in data['fences'])
     data['metadata']['roadConflictsBySourceIndex'] = rejected
+    data['metadata']['numberedBayRoadConflicts'] = numbered_bay_road_conflicts
 
 
 def main() -> None:
@@ -1661,6 +1700,7 @@ def main() -> None:
     trace_r8_133(data)
     trace_r8_134(data)
     trace_r8_south_frontage(data)
+    trace_r8_northern_bays(data)
     trace_r8_138_bay(data)
     trace_hazel_shared(data)
     trace_hazel_south(data)

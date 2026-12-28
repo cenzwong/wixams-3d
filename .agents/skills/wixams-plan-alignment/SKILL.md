@@ -315,3 +315,14 @@ angled 333 entrance and the 235 roof projection. Lawn 234 remains
 withheld after the building edge correction because of road clearance.
 There are 54 nominal carriageway warnings. Source sheet traces remain
 indicative and do not establish legal boundaries.
+
+The northern R8 courts at 287–295 and 338 have two numbered bays each.
+Trace the printed bay boundaries separately from the roofs. Plot 338's
+previous OSM match included the 295 parking court, so its roof now follows
+the source sheet. The 338 garden is illustrative. No legal or occupancy
+conclusion follows from these traces.
+
+Northern R8 numbered bays at 287–295 and 338 are traced from the sales
+sheet. Bays 287–289 intersect the current Rosemary Lane road model and
+remain withheld. The published metadata records numbered bay road conflicts
+by plot and bay. Check the road kerbs before releasing these bays.
