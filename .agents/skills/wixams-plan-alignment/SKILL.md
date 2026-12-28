@@ -380,11 +380,3 @@ published geometry and any withheld numbered bays. Repeat `--plot` for
 multiple homes. Withheld bay metadata has no published polygon and is
 not filtered by the source-pixel box. Check the source before releasing
 a bay whose road conflict has been resolved.
-
-### Display and walking checks
-
-Only `indicative` gardens and boundary segments may appear in the 3D
-landscape or SVG fallback. Walking collisions use the same boundary
-predicate. Missing, unverified and withheld statuses remain hidden even
-when the boundary toggle is enabled. Check the source geometry before
-promoting a record and run the reviewed-landscape tests.
