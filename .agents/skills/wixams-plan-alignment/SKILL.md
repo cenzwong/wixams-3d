@@ -285,3 +285,10 @@ R8 236–243 use source roof traces with shared edges for the semi-detached
 pairs. Gardens 237 and 242 remain withheld for building clearance, and 243
 for road clearance. The 240/242 and 241/243 overlaps are resolved. There are
 46 nominal road warnings. R8-prefixed IDs must retain their original identity.
+
+R8 244–247 retain separate source roofs. The 244 lawn starts beyond the
+neighbouring 242 boundary. The 245 lawn remains withheld for building
+clearance. The nominal road warning count is 49 pending kerb verification.
+
+The 244 trace removes the sliver overlap with 242. Lawn 242 now passes
+display checks. Its earlier withheld status has been superseded.

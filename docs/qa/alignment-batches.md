@@ -7,7 +7,7 @@ Rebuilt by `npm run data`. Linked means one indicative garden and at least one n
 | tc-urban-civic-26-00991-rem | 6 | 0 | 0 | 6 | 0 |
 | v2-barratt-31-1b-sales | 61 | 57 | 0 | 0 | 4 |
 | v2-barratt-31-2b-sales | 149 | 147 | 0 | 0 | 2 |
-| v2-barratt-r8r9-2025-sales | 142 | 11 | 51 | 0 | 80 |
+| v2-barratt-r8r9-2025-sales | 142 | 11 | 55 | 0 | 76 |
 | v2-dwh-barratt-parcel31-ph1 | 114 | 0 | 0 | 11 | 103 |
 | v2-dwh-barratt-parcel31-ph2 | 204 | 10 | 0 | 4 | 190 |
 | v2-dwh-willow-grove | 103 | 0 | 0 | 1 | 102 |
@@ -22,13 +22,13 @@ Rebuilt by `npm run data`. Linked means one indicative garden and at least one n
 
 ## Private boundaries
 
-276 indicative gardens and 985 unique fence segments pass the display checks. 1391 inferred garden records stay off the map. A null revision means the sheet revision is unconfirmed.
+280 indicative gardens and 998 unique fence segments pass the display checks. 1390 inferred garden records stay off the map. A null revision means the sheet revision is unconfirmed.
 
 Withheld traces
 
 - GDN-R8-237 (building)
-- GDN-R8-242 (building)
 - GDN-R8-243 (road)
+- GDN-R8-245 (building)
 - GDN-R8-154 (building)
 - GDN-R8-157 (building)
 - GDN-R8-158 (building)
@@ -97,7 +97,7 @@ Four separate roof corners test local sheet agreement. They cannot establish sur
 - V2-BARRATT-148, V2-BARRATT-149, V2-BARRATT-150, V2-BARRATT-151, V2-BARRATT-152, V2-BARRATT-153, V2-BARRATT-160, V2-BARRATT-162, V2-BARRATT-167, V2-BARRATT-185, V2-BARRATT-186, V2-BARRATT-188
 - V2-BARRATT-190, V2-BARRATT-191, V2-BARRATT-192, V2-BARRATT-193, V2-BARRATT-195, V2-BARRATT-197, V2-BARRATT-198, V2-BARRATT-199, V2-BARRATT-200, V2-BARRATT-201, V2-BARRATT-202, V2-BARRATT-205
 - V2-BARRATT-214, V2-BARRATT-215, V2-BARRATT-216, V2-BARRATT-217, V2-BARRATT-218, V2-BARRATT-219, V2-BARRATT-222, V2-BARRATT-223, V2-BARRATT-224, V2-BARRATT-225, V2-BARRATT-236, V2-BARRATT-238
-- V2-BARRATT-239, V2-BARRATT-240, V2-BARRATT-241
+- V2-BARRATT-239, V2-BARRATT-240, V2-BARRATT-241, V2-BARRATT-R8-242, V2-BARRATT-R8-244, V2-BARRATT-R8-246, V2-BARRATT-R8-247
 
 ### v2-barratt-r8r9-2025-sales · unreviewed
 
@@ -106,8 +106,8 @@ Four separate roof corners test local sheet agreement. They cannot establish sur
 - V2-BARRATT-235, V2-BARRATT-237, V2-BARRATT-265, V2-BARRATT-266, V2-BARRATT-267, V2-BARRATT-268, V2-BARRATT-269, V2-BARRATT-270, V2-BARRATT-271, V2-BARRATT-272, V2-BARRATT-273, V2-BARRATT-287
 - V2-BARRATT-288, V2-BARRATT-310, V2-BARRATT-311, V2-BARRATT-312, V2-BARRATT-313, V2-BARRATT-314, V2-BARRATT-315, V2-BARRATT-316, V2-BARRATT-317, V2-BARRATT-318, V2-BARRATT-319, V2-BARRATT-320
 - V2-BARRATT-321, V2-BARRATT-322, V2-BARRATT-327, V2-BARRATT-328, V2-BARRATT-329, V2-BARRATT-330, V2-BARRATT-331, V2-BARRATT-332, V2-BARRATT-333, V2-BARRATT-334, V2-BARRATT-335, V2-BARRATT-336
-- V2-BARRATT-337, V2-BARRATT-338, V2-BARRATT-R8-242, V2-BARRATT-R8-243, V2-BARRATT-R8-244, V2-BARRATT-R8-245, V2-BARRATT-R8-246, V2-BARRATT-R8-247, V2-BARRATT-R8-289, V2-BARRATT-R8-290, V2-BARRATT-R8-291, V2-BARRATT-R8-292
-- V2-BARRATT-R8-293, V2-BARRATT-R8-294, V2-BARRATT-R8-295, V2-BARRATT-R8-304, V2-BARRATT-R8-306, V2-BARRATT-R8-307, V2-BARRATT-R8-308, V2-BARRATT-R8-309
+- V2-BARRATT-337, V2-BARRATT-338, V2-BARRATT-R8-243, V2-BARRATT-R8-245, V2-BARRATT-R8-289, V2-BARRATT-R8-290, V2-BARRATT-R8-291, V2-BARRATT-R8-292, V2-BARRATT-R8-293, V2-BARRATT-R8-294, V2-BARRATT-R8-295, V2-BARRATT-R8-304
+- V2-BARRATT-R8-306, V2-BARRATT-R8-307, V2-BARRATT-R8-308, V2-BARRATT-R8-309
 
 ### v2-dwh-barratt-parcel31-ph1 · unreviewed
 

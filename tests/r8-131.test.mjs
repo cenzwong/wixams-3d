@@ -208,6 +208,14 @@ test('R8 236–243 preserves shared edges and clearance decisions',()=>{
   }
   for(let n=236;n<=243;n++){
     const g=gardens.find(g=>g.id==='GDN-R8-'+n);
-    assert.equal(g.reviewStatus,[237,242,243].includes(n)?'withheld':'indicative',String(n));
+    assert.equal(g.reviewStatus,[237,243].includes(n)?'withheld':'indicative',String(n));
+  }
+});
+test('R8 244–247 retain distinct roofs and garden clearance',()=>{
+  const plots=read('public/data/willow-grove-plots.json').plots;
+  const gardens=read('public/data/site-details.json').gardens;
+  for(let n=244;n<=247;n++){
+    assert.equal(plots.find(p=>p.id==='V2-BARRATT-R8-'+n).geometryAccuracy,'site_plan_gcp_aligned');
+    assert.equal(gardens.find(g=>g.id==='GDN-R8-'+n).reviewStatus,n===245?'withheld':'indicative');
   }
 });

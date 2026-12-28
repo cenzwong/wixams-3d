@@ -4,9 +4,9 @@
     "willowGrovePlots": 341,
     "developerPlanPlots": 1165,
     "totalRoads": 1290,
-    "carriagewayHits": 46,
+    "carriagewayHits": 49,
     "carriagewayHitsBySource": {
-      "osm": 41,
+      "osm": 44,
       "developer_site_plan": 5
     },
     "kerbOnlyHits": 37,
@@ -28,7 +28,7 @@
     "dwh-31-ph2": 1,
     "greenway-view": 1,
     "parcel-32": 2,
-    "r8-r9": 31,
+    "r8-r9": 34,
     "royal-gardens": 6
   },
   "carriagewayHits": [
@@ -319,6 +319,19 @@
       "depthM": 2.75
     },
     {
+      "id": "V2-BARRATT-R8-246",
+      "parcel": "r8-r9",
+      "sitePlanId": "v2-barratt-r8r9-2025-sales",
+      "roadIndex": 381,
+      "segmentIndex": 0,
+      "roadId": null,
+      "roadName": "Daffodil Drive",
+      "source": "osm",
+      "cls": "residential",
+      "widthM": 5.5,
+      "depthM": 2.75
+    },
+    {
       "id": "V3-GW-HOPKINS-28",
       "parcel": "greenway-view",
       "sitePlanId": "v3-tilia-hopkins-greenway-view-2025",
@@ -343,6 +356,19 @@
       "cls": "tertiary",
       "widthM": 6.8,
       "depthM": 2.74
+    },
+    {
+      "id": "V2-BARRATT-R8-245",
+      "parcel": "r8-r9",
+      "sitePlanId": "v2-barratt-r8r9-2025-sales",
+      "roadIndex": 381,
+      "segmentIndex": 1,
+      "roadId": null,
+      "roadName": "Daffodil Drive",
+      "source": "osm",
+      "cls": "residential",
+      "widthM": 5.5,
+      "depthM": 2.734
     },
     {
       "id": "V3-ABBEY-1",
@@ -434,6 +460,19 @@
       "cls": "residential",
       "widthM": 5.5,
       "depthM": 1.71
+    },
+    {
+      "id": "V2-BARRATT-R8-247",
+      "parcel": "r8-r9",
+      "sitePlanId": "v2-barratt-r8r9-2025-sales",
+      "roadIndex": 381,
+      "segmentIndex": 0,
+      "roadId": null,
+      "roadName": "Daffodil Drive",
+      "source": "osm",
+      "cls": "residential",
+      "widthM": 5.5,
+      "depthM": 1.564
     },
     {
       "id": "V2-BARRATT-170",
