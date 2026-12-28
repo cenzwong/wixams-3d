@@ -4,9 +4,9 @@
     "willowGrovePlots": 341,
     "developerPlanPlots": 1165,
     "totalRoads": 1290,
-    "carriagewayHits": 49,
+    "carriagewayHits": 50,
     "carriagewayHitsBySource": {
-      "osm": 44,
+      "osm": 45,
       "developer_site_plan": 5
     },
     "kerbOnlyHits": 37,
@@ -28,7 +28,7 @@
     "dwh-31-ph2": 1,
     "greenway-view": 1,
     "parcel-32": 2,
-    "r8-r9": 34,
+    "r8-r9": 35,
     "royal-gardens": 6
   },
   "carriagewayHits": [
@@ -313,6 +313,19 @@
       "segmentIndex": 6,
       "roadId": null,
       "roadName": "Magnolia Way",
+      "source": "osm",
+      "cls": "residential",
+      "widthM": 5.5,
+      "depthM": 2.75
+    },
+    {
+      "id": "V2-BARRATT-271",
+      "parcel": "r8-r9",
+      "sitePlanId": "v2-barratt-r8r9-2025-sales",
+      "roadIndex": 288,
+      "segmentIndex": 0,
+      "roadId": null,
+      "roadName": "Rosemary Lane",
       "source": "osm",
       "cls": "residential",
       "widthM": 5.5,
@@ -852,18 +865,6 @@
       "depthM": 0.752
     },
     {
-      "id": "V2-BARRATT-265",
-      "parcel": "r8-r9",
-      "sitePlanId": "v2-barratt-r8r9-2025-sales",
-      "roadIndex": 381,
-      "segmentIndex": 0,
-      "roadId": null,
-      "roadName": "Daffodil Drive",
-      "source": "osm",
-      "cls": "residential",
-      "depthM": 0.74
-    },
-    {
       "id": "V3-GW-HOPKINS-13",
       "parcel": "greenway-view",
       "sitePlanId": "v3-tilia-hopkins-greenway-view-2025",
@@ -982,6 +983,18 @@
       "source": "developer_site_plan",
       "cls": "residential",
       "depthM": 0.34
+    },
+    {
+      "id": "V2-BARRATT-265",
+      "parcel": "r8-r9",
+      "sitePlanId": "v2-barratt-r8r9-2025-sales",
+      "roadIndex": 348,
+      "segmentIndex": 7,
+      "roadId": null,
+      "roadName": "Primrose Drive",
+      "source": "osm",
+      "cls": "residential",
+      "depthM": 0.328
     },
     {
       "id": "V3-GW-TILIA-125",

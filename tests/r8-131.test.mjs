@@ -219,3 +219,18 @@ test('R8 244–247 retain distinct roofs and garden clearance',()=>{
     assert.equal(gardens.find(g=>g.id==='GDN-R8-'+n).reviewStatus,n===245?'withheld':'indicative');
   }
 });
+test('R8 265–271 keep terrace roof edges and withheld clearance conflicts',()=>{
+  const plots=read('public/data/willow-grove-plots.json').plots;
+  const gardens=read('public/data/site-details.json').gardens;
+  const roof=n=>plots.find(p=>p.id==='V2-BARRATT-'+n).footprint;
+  for(let n=265;n<=271;n++){
+    const p=plots.find(p=>p.id==='V2-BARRATT-'+n);
+    assert.equal(p.geometryAccuracy,'site_plan_gcp_aligned');
+    assert.equal(p.constructionStatus,'unknown');
+    assert.equal(gardens.find(g=>g.id==='GDN-R8-'+n).reviewStatus,[265,271].includes(n)?'withheld':'indicative');
+  }
+  for(const n of [267,268]){
+    assert.deepEqual(roof(n)[1],roof(n+1)[0]);
+    assert.deepEqual(roof(n)[2],roof(n+1)[3]);
+  }
+});

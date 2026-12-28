@@ -9,7 +9,7 @@ test('conflicting plan footprints remain selectable without solid buildings', ()
   const plots = read('public/data/developer-plans.json').plots;
   const hits = read('docs/qa/geometry-audit-report.json').carriagewayHits;
   const all = plots.concat(read('public/data/willow-grove-plots.json').plots);
-  assert.ok(hits.length <= 49);
+  assert.ok(hits.length <= 50);
   assert.deepEqual(markRoadConflicts(all, hits).filter(p => p.roadConflict).map(p => p.id).sort(),
     hits.map(h => h.id).sort());
   const parcels = ['cromwell-place-tw','barratt-31-ph1-approved','barratt-31-ph2-approved'];

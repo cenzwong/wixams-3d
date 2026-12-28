@@ -292,3 +292,10 @@ clearance. The nominal road warning count is 49 pending kerb verification.
 
 The 244 trace removes the sliver overlap with 242. Lawn 242 now passes
 display checks. Its earlier withheld status has been superseded.
+
+R8 265–271 use the source roof and lawn outlines. The 267–269 terrace
+shares source vertices. Lawn 265 is withheld for building clearance and
+271 for road clearance. There are 50 nominal carriageway warnings.
+The R8 image also labels 249–253, but the live R8 inventory ends at 247
+in this area. The same numbers belong to distinct 3.1 (2B) records.
+Do not associate those records with the R8 sheet without parcel evidence.
