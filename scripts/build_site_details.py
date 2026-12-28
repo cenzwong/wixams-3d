@@ -704,7 +704,7 @@ def trace_hazel_404(data):
             sitePlanId=p["sitePlanId"],pts=ring))
 
 
-def trace_hazel_south(data):
+def trace_hazel_1b_end(data):
     from georef_utils import apply_tf
     from digitise_site_details import compass_dir
     tf=json.loads((REPO / "scripts/developer_plans_locked.json").read_text())["transforms"]["barratt_31_1b"]
@@ -1960,7 +1960,7 @@ def main() -> None:
         raise FileNotFoundError(f"Missing canonical site details source: {SRC}")
     data = json.loads(SRC.read_text(encoding="utf-8"))
     trace_hazel_blue(data)
-    trace_hazel_south(data)
+    trace_hazel_1b_end(data)
     trace_hazel_402(data)
     trace_hazel_404(data)
     trace_r8_east(data)
