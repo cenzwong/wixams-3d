@@ -73,29 +73,29 @@ Publisher links are representative resources. Exact elevations and image reuse r
 | David Wilson Homes | Wincham 2 | 4 | 0 |
 | David Wilson Homes | Wixams Falkirk | 1 | 0 |
 | Hopkins Homes | The Appleton | 2 | 0 |
-| Hopkins Homes | The Barnston | 5 | 0 |
-| Hopkins Homes | The Brundon | 4 | 0 |
+| Hopkins Homes | The Barnston | 5 | 5 |
+| Hopkins Homes | The Brundon | 4 | 4 |
 | Hopkins Homes | The Chappel | 4 | 0 |
-| Hopkins Homes | The Eaton | 14 | 0 |
-| Hopkins Homes | The Flatford | 7 | 0 |
+| Hopkins Homes | The Eaton | 14 | 14 |
+| Hopkins Homes | The Flatford | 7 | 7 |
 | Hopkins Homes | The Gosfield | 2 | 0 |
-| Hopkins Homes | The Heacham | 6 | 0 |
+| Hopkins Homes | The Heacham | 6 | 6 |
 | Hopkins Homes | The Hopton | 2 | 0 |
-| Hopkins Homes | The Keswick | 3 | 0 |
-| Hopkins Homes | The Lynford | 5 | 0 |
-| Hopkins Homes | The Southorpe | 9 | 0 |
+| Hopkins Homes | The Keswick | 3 | 3 |
+| Hopkins Homes | The Lynford | 5 | 5 |
+| Hopkins Homes | The Southorpe | 9 | 9 |
 | Taylor Wimpey | Cromwell Place (Ph 1) Apartments | 12 | 0 |
 | Taylor Wimpey | Cromwell Place (Ph 2) Apartments | 4 | 0 |
 | Tilia Homes | Hollingford House (9 Apartments) | 1 | 1 |
-| Tilia Homes | The Ashleworth | 2 | 0 |
-| Tilia Homes | The Bideford | 14 | 0 |
-| Tilia Homes | The Chelford | 2 | 0 |
-| Tilia Homes | The Glemford | 13 | 0 |
+| Tilia Homes | The Ashleworth | 2 | 2 |
+| Tilia Homes | The Bideford | 14 | 14 |
+| Tilia Homes | The Chelford | 2 | 2 |
+| Tilia Homes | The Glemford | 13 | 13 |
 | Tilia Homes | The Hartwood | 8 | 8 |
 | Tilia Homes | The Lingwood | 2 | 0 |
 | Tilia Homes | The Moulton | 2 | 0 |
-| Tilia Homes | The Rensford | 6 | 0 |
-| Tilia Homes | The Sandford | 4 | 0 |
+| Tilia Homes | The Rensford | 6 | 6 |
+| Tilia Homes | The Sandford | 4 | 4 |
 | Tilia Homes | The Wickmere | 1 | 1 |
 | Urban&Civic (Proposed) | Community Centre & Library | 1 | 0 |
 | Urban&Civic (Proposed) | Day Nursery | 1 | 0 |

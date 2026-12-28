@@ -5,7 +5,7 @@ import { homeMediaForPlot } from '../src/data/homeMedia.js';
 
 const { plots } = JSON.parse(readFileSync(new URL('../public/data/developer-plans.json', import.meta.url)));
 test('verified Greenway types link to publisher in the correct phase', () => {
-  const matches = plots.filter(p=>p.sitePlanId==='v3-tilia-hopkins-greenway-view-2025' && homeMediaForPlot(p));
+  const matches = plots.filter(p=>p.sitePlanId==='v3-tilia-hopkins-greenway-view-2025' && ['Hollingford House (9 Apartments)','The Wickmere','The Hartwood'].includes(p.houseType) && homeMediaForPlot(p));
   assert.equal(matches.length, 10);
   assert.ok(matches.some(p => p.id === 'GV-APT-HOLLINGFORD'));
   assert.ok(matches.every(p => homeMediaForPlot(p).url.startsWith('https://www.hopkinshomes.co.uk/')));
@@ -39,4 +39,10 @@ test('Barratt type links do not leak to other developers',()=>{
   const p={developer:'Barratt Homes',houseType:'Alderney',sitePlanId:'v2-barratt-r8r9-2025-sales'};
   assert.match(homeMediaForPlot(p).url,/barratthomes.co.uk/);
   assert.equal(homeMediaForPlot({...p,developer:'David Wilson Homes'}),null);
+});
+
+test('Greenway representative pages remain scoped to the matching developer',()=>{
+  const p={developer:'Tilia Homes',houseType:'The Bideford',sitePlanId:'v3-tilia-hopkins-greenway-view-2025'};
+  assert.match(homeMediaForPlot(p).url,/tiliahomes.co.uk/);
+  assert.equal(homeMediaForPlot({...p,developer:'Hopkins Homes'}),null);
 });

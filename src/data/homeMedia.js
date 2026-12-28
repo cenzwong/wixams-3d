@@ -18,6 +18,22 @@ const barrattTypes = new Map([
   ['Radleigh', 'https://www.barratthomes.co.uk/range/the-radleigh/'],
 ]);
 const barrattPlans = new Set(['v2-barratt-31-1b-sales','v2-barratt-31-2b-sales','v2-barratt-r8r9-2025-sales']);
+const greenwayTypes = new Map([
+  ["Tilia Homes|The Ashleworth", "https://www.tiliahomes.co.uk/new-homes/bedfordshire/wixams/wixams/the-ashleworth-home-85/"],
+  ["Tilia Homes|The Bideford", "https://www.tiliahomes.co.uk/new-homes/bedfordshire/wixams/wixams/the-bideford-home-128/"],
+  ["Tilia Homes|The Chelford", "https://www.tiliahomes.co.uk/new-homes/bedfordshire/wixams/wixams/the-chelford-home-78/"],
+  ["Tilia Homes|The Glemford", "https://www.tiliahomes.co.uk/new-homes/bedfordshire/wixams/wixams/the-glemford-home-77/"],
+  ["Tilia Homes|The Rensford", "https://www.tiliahomes.co.uk/new-homes/bedfordshire/wixams/wixams/the-rensford-home-126/"],
+  ["Tilia Homes|The Sandford", "https://www.tiliahomes.co.uk/new-homes/bedfordshire/wixams/wixams/sandford-home-99/"],
+  ["Hopkins Homes|The Barnston", "https://www.hopkinshomes.co.uk/developments/bedfordshire/wixams/hopkins-homes-at-wixams/the-barnston-35/"],
+  ["Hopkins Homes|The Brundon", "https://www.hopkinshomes.co.uk/developments/bedfordshire/wixams/hopkins-homes-at-wixams/the-brundon-28/"],
+  ["Hopkins Homes|The Eaton", "https://www.hopkinshomes.co.uk/developments/bedfordshire/wixams/hopkins-homes-at-wixams/the-eaton-27/"],
+  ["Hopkins Homes|The Flatford", "https://www.hopkinshomes.co.uk/developments/bedfordshire/wixams/hopkins-homes-at-wixams/the-flatford-59/"],
+  ["Hopkins Homes|The Heacham", "https://www.hopkinshomes.co.uk/developments/bedfordshire/wixams/hopkins-homes-at-wixams/the-heacham-24/"],
+  ["Hopkins Homes|The Keswick", "https://www.hopkinshomes.co.uk/developments/bedfordshire/wixams/hopkins-homes-at-wixams/the-keswick-39/"],
+  ["Hopkins Homes|The Lynford", "https://www.hopkinshomes.co.uk/developments/bedfordshire/wixams/hopkins-homes-at-wixams/the-lynford-23/"],
+  ["Hopkins Homes|The Southorpe", "https://www.hopkinshomes.co.uk/developments/bedfordshire/wixams/hopkins-homes-at-wixams/the-southorpe-55/"],
+]);
 const dwhTypes = new Map([
   ['Avondale', 'https://www.dwh.co.uk/range/the-avondale/'],
   ['Bradgate', 'https://www.dwh.co.uk/range/the-bradgate/'],
@@ -33,6 +49,14 @@ const dwhTypes = new Map([
 const dwhPlans = new Set(['v2-dwh-barratt-parcel31-ph1','v2-dwh-barratt-parcel31-ph2','v2-dwh-willow-grove']);
 
 export function homeMediaForPlot(plot) {
+  const greenwayUrl = greenwayTypes.get(plot?.developer + '|' + plot?.houseType);
+  if (plot?.sitePlanId === 'v3-tilia-hopkins-greenway-view-2025' && greenwayUrl) {
+    return {url:greenwayUrl, credit:plot.developer, rights:'Publisher link only',
+      sourcePage:'Developer home page and floor plans',
+      alt:plot.houseType + ' representative home and floor plans',
+      label:plot.houseType + ' · Developer floor plans',
+      note:'Publisher page for a representative home. Check the exact plot elevation and specification.'};
+  }
   const barrattUrl = barrattTypes.get(plot?.houseType);
   if (plot?.developer === 'Barratt Homes' && barrattUrl && barrattPlans.has(plot.sitePlanId)) {
     return {url:barrattUrl, credit:'Barratt Homes', rights:'Publisher link only',
