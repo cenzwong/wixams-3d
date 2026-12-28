@@ -573,6 +573,17 @@ def trace_r8_numbered_bays(data):
     # Reuse the divider and southern edge of the adjacent 234 row.
     bays[235]=[[(355,333),(378,333),(378,346),(359,346)],
                [(378,333),(396,333),(397,346),(378,346)]]
+    # The 319–322 strip has two numbered spaces per plot. The V
+    # spaces between 319 and 320 are visitor spaces and stay unassigned.
+    for n,x0,y0,x1,y1 in [
+        (322,1128,348,1146,368),(321,1128,369,1146,389),
+        (320,1120,400,1140,420),
+    ]:
+        mid=(y0+y1)/2
+        bays[n]=[[(x0,y0),(x1,y0),(x1,mid),(x0,mid)],
+                 [(x0,mid),(x1,mid),(x1,y1),(x0,y1)]]
+    bays[319]=[[(1120,446),(1136,446),(1136,457),(1120,457)],
+               [(1136,446),(1150,446),(1150,457),(1136,457)]]
     bays[234]=[[(359,346),(378,346),(378,359),(359,359)],
                [(378,346),(397,346),(397,359),(378,359)]]
     # The north court has two 336 labels along the western column.
