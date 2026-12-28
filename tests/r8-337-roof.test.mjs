@@ -28,3 +28,10 @@ test('Willow Grove geometry counts reflect the displayed evidence', () => {
   assert.equal(plot.osmFootprintReference.wayId, 1502853468);
   assert.equal(plot.geometryConfidence, 'developer_illustrative');
 });
+
+test('Source inventory displays the same geometry counts', () => {
+  const { metadata } = read('public/data/willow-grove-plots.json');
+  const summary = read('public/data/sources-summary.json').datasets.barrattWillowGrove;
+  for (const key of ['totalPlots', 'osmMatchedCount', 'gcpAlignedOnlyCount'])
+    assert.equal(summary[key], metadata[key]);
+});
