@@ -53,3 +53,9 @@ keep asking prices separate. Run `tests/comparable-sales.test.mjs`.
 Regenerate the named-type coverage table with
 `node scripts/report_home_media.mjs`. Run it with `--check` after changes.
 A publisher link is not permission to embed an image.
+
+## Shared budget links
+
+Budget criteria use the `bf` hash parameter in both renderers. Check
+reload, Back and reset after changing a limit. Reject malformed values and
+unknown select options when restoring links.

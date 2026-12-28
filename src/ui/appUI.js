@@ -358,7 +358,11 @@ export function mountAppUI({
     </div>
   `;
   uiRoot.appendChild(sidebar);
-  const budget = budgetPanel(plots, applyFilters, plot => selectPlot(plot));
+  const budget = budgetPanel(plots, () => {
+    history.pushState(null, '', window.location.href);
+    applyFilters();
+    syncHash();
+  }, plot => selectPlot(plot));
   sidebar.querySelector('#filter-count').before(budget.panel);
 
   // Hidden file input for dropping/loading local official site-plan images
@@ -956,6 +960,7 @@ export function mountAppUI({
     updateLocationNavigation();
     if (suppressSyncHash) return;
     const params = new URLSearchParams();
+    if (budget.serialize()) params.set('bf', budget.serialize());
     if (state.conceptualView && state.conceptualView !== 'future') params.set('cv', state.conceptualView);
     if (state.cameraDim && state.cameraDim !== '3d') params.set('dim', state.cameraDim);
     if (state.view && state.view !== 'town') params.set('view', state.view);
@@ -995,8 +1000,10 @@ export function mountAppUI({
 
   function restoreFromHash() {
     const raw = window.location.hash.replace(/^#/, '');
-    if (!raw) return;
     const params = new URLSearchParams(raw);
+    budget.restore(params.get('bf'));
+    applyFilters();
+    if (!raw) return;
     const cv = params.get('cv');
     const dim = params.get('dim');
     const mode = params.get('mode');

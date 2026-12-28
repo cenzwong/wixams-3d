@@ -325,7 +325,14 @@ export function mountSvgFallback(stage, uiRoot, data, { reason = 'WebGL unavaila
     if (button) navigate(button.dataset.location === 'town' ? '' : button.dataset.location);
   });
   bar.querySelector('#svg-jump-all').onclick = () => navigate('');
-  const budget = budgetPanel([...plotNodes.keys()], refreshBudget, p => {
+  const budget = budgetPanel([...plotNodes.keys()], () => {
+    const hash = new URLSearchParams(location.hash.slice(1));
+    if (budget.serialize()) hash.set('bf',budget.serialize());
+    else hash.delete('bf');
+    hash.set('fallback','svg');
+    history.pushState(null,'','#'+hash);
+    refreshBudget();
+  }, p => {
     budget.panel.open = false;
     focusBox(p.x,p.z,130);
     showCard('Plot '+p.plotNumber+' · '+p.houseType,p.developer,formatPlotPrice(p),p.planningNote || '',p);
@@ -354,6 +361,7 @@ export function mountSvgFallback(stage, uiRoot, data, { reason = 'WebGL unavaila
       else if (selection === '476') show476();
       else goToPlace(selection);
     }
+    budget.restore(hash.get('bf'));
     fenceToggle.checked = hash.get('fences') !== '0';
     renderFences();
     conceptualVisible = proposed.checked = hash.get('proposed') !== '0';

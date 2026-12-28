@@ -46,6 +46,28 @@ export function budgetPanel(plots, refresh, select, compact=false) {
   field('sort','Sort by',['price','rate']);
   field('direction','Order',['lowest','highest']);
   const list = panel.querySelector('.budget-list');
+  function values() {
+    return Object.fromEntries(Object.entries(controls).map(([k,v])=>[k,v.value]));
+  }
+  function restore(raw) {
+    reset();
+    if (!raw || raw.length > 2048) return;
+    let parsed;
+    try { parsed = JSON.parse(raw); } catch { return; }
+    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return;
+    for (const [key,input] of Object.entries(controls)) {
+      const value = parsed[key];
+      if (typeof value !== 'string') continue;
+      if (input.type === 'number') {
+        if (value !== '' && Number.isFinite(Number(value)) && Number(value) >= 0) input.value = value;
+      } else if ([...input.options].some(o=>o.value===value)) input.value=value;
+    }
+  }
+  function serialize() {
+    const v=values();
+    return Object.entries(v).every(([k,x]) => x === '' || x === 'all' ||
+      (k === 'sort' && x === 'price') || (k === 'direction' && x === 'lowest')) ? '' : JSON.stringify(v);
+  }
   function reset() {
     for(const input of Object.values(controls)) {
       if (input.type === 'number') input.value = '';
@@ -54,7 +76,7 @@ export function budgetPanel(plots, refresh, select, compact=false) {
   }
   panel.querySelector('button').onclick = () => { reset(); refresh(); };
   function update(candidates) {
-    const criteria = Object.fromEntries(Object.entries(controls).map(([k,v])=>[k,v.value]));
+    const criteria = values();
     const {rows,unknown} = budgetResults(candidates,criteria);
     panel.querySelector('p').textContent = (rows.length ? rows.length+' records' : 'No matches. Try wider limits.') +
       ' · '+unknown+' with insufficient evidence before budget limits.';
@@ -85,5 +107,5 @@ export function budgetPanel(plots, refresh, select, compact=false) {
     panel.ontoggle = () => { if(panel.open && !shown) more(); };
     return rows.map(r=>r.plot);
   }
-  return {panel,reset,update};
+  return {panel,reset,update,restore,serialize};
 }
