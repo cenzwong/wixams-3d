@@ -379,7 +379,7 @@ def main() -> None:
             plot["geometryNote"] = "Indicative angled roof traced from Barratt R8/R9 sales sheet beside the 336/337 parking court."
     # The 319–322 source roofs sit east of the numbered parking strip.
     # Preserve the older OSM associations separately from the display trace.
-    row = json.loads(r'''{"319":{"pixels":[[1151,424],[1187,425],[1187,446],[1150,445]],"wayId":1502853485,"footprint":[[-29.6,-240.1],[-27.1,-232.1],[-22.8,-233.5],[-25.2,-241.5]]},"320":{"pixels":[[1151,405],[1188,406],[1187,425],[1151,424]],"wayId":1502853484,"footprint":[[-18.3,-234.8],[-22.8,-233.5],[-25.2,-241.5],[-20.7,-242.9]]},"321":{"pixels":[[1153,381],[1189,382],[1188,400],[1152,399]],"wayId":1502853487,"footprint":[[-18.7,-243.5],[-16.2,-235.5],[-11.9,-236.8],[-14.4,-244.8]]},"322":{"pixels":[[1155,364],[1190,365],[1189,382],[1153,381]],"wayId":1502853486,"footprint":[[-7.4,-238.2],[-11.9,-236.8],[-14.4,-244.8],[-9.9,-246.2]]}}''')
+    row = json.loads(r'''{"319":{"pixels":[[1151,424],[1187,425],[1187,446],[1150,445]],"wayId":1502853485,"footprint":[[-29.6,-240.1],[-27.1,-232.1],[-22.8,-233.5],[-25.2,-241.5]]},"320":{"pixels":[[1151,405],[1188,406],[1187,425],[1151,424]],"wayId":1502853484,"footprint":[[-18.3,-234.8],[-22.8,-233.5],[-25.2,-241.5],[-20.7,-242.9]]},"321":{"pixels":[[1153,381],[1189,382],[1188,400],[1152,399]],"wayId":1502853487,"footprint":[[-18.7,-243.5],[-16.2,-235.5],[-11.9,-236.8],[-14.4,-244.8]]},"322":{"pixels":[[1155,364],[1190,365],[1189,382],[1153,381]],"wayId":1502853486,"footprint":[[-7.4,-238.2],[-11.9,-236.8],[-14.4,-244.8],[-9.9,-246.2]]},"330":{"pixels":[[1233,385],[1254,386],[1253,422],[1232,421]],"wayId":1502853494,"footprint":[[-9.6,-225.7],[-17.3,-223.2],[-15.8,-218.7],[-8.2,-221.2]]},"331":{"pixels":[[1254,386],[1276,387],[1275,423],[1253,422]],"wayId":1502853495,"footprint":[[-6.7,-216.7],[-14.4,-214.3],[-15.8,-218.7],[-8.2,-221.2]]},"332":{"pixels":[[1280,387],[1307,388],[1306,426],[1279,425]],"wayId":1502853493,"footprint":[[-14.4,-211.8],[-5.7,-214.3],[-4,-208.5],[-12.6,-206]]}}''')
     for plot in wg["plots"]:
         n = plot.get("plotNumber")
         if plot["id"] != f"V2-BARRATT-{n}" or n not in row:
@@ -394,7 +394,7 @@ def main() -> None:
         plot["x"], plot["z"] = [round(v, 2) for v in gu.polygon_centroid(fp)]
         plot["lat"] = round(ORIGIN_LAT - plot["z"] / M_PER_LAT, 6)
         plot["lon"] = round(ORIGIN_LON + plot["x"] / M_PER_LON, 6)
-        plot["widthM"], plot["depthM"] = 4.7, 9.0
+        plot["widthM"], plot["depthM"] = (6.6, 9.5) if n == "332" else (5.2, 9.0) if n in {"330", "331"} else (4.7, 9.0)
         plot["geometryAccuracy"] = "site_plan_gcp_aligned"
         plot["geometryConfidence"] = "developer_illustrative"
         plot["osmBuildingId"] = plot["postcode"] = plot["uprn"] = None
