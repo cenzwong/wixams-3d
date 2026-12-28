@@ -1,3 +1,4 @@
+import {locationGroups, locationOptions, trailMarkup} from '../data/locationNavigation.js';
 import {budgetPanel} from './budget.js';
 import { detailedAlignment } from '../scene/sitePlanLayer.js';
 import * as THREE from 'three';
@@ -74,6 +75,7 @@ export function mountAppUI({
     z: pts.reduce((s, p) => s + p[1], 0) / pts.length,
   }));
 
+  const locations = locationGroups((zones?.features || []).map(f => f.properties), data.developerParcels || []);
   const state = {
     conceptualView: 'future', // 'future' (default) | 'source-plans'
     cameraDim: '3d', // '3d' | '2d'
@@ -227,6 +229,10 @@ export function mountAppUI({
 
       <div class="panel-section">
         <div class="panel-label">Explore Town</div>
+        <label class="location-picker">Go to location
+          <select id="location-picker" aria-label="Go to village or development">${locationOptions(locations)}</select>
+        </label>
+        <nav id="location-trail" class="location-trail" aria-label="Location breadcrumb"></nav>
         <div class="zone-group-label">Villages</div>
         <div class="nav-list">
           <button type="button" class="nav-item" data-view="v1-lakeview"><span>Lakeview</span><small>V1 · Built</small></button>
@@ -875,6 +881,21 @@ export function mountAppUI({
     state.view = viewId;
     setActiveNavItem(viewId);
 
+    if (viewId === 'greenway-view') {
+      const members = (data.developerParcels || []).filter(p => p.id.endsWith('-greenway-view'));
+      const pts = members.flatMap(p => p.pts || []);
+      if (pts.length) {
+        const xs=pts.map(p=>p[0]), zs=pts.map(p=>p[1]);
+        const left=Math.min(...xs), right=Math.max(...xs), top=Math.min(...zs), bottom=Math.max(...zs);
+        state.selectedPlotId = state.selectedParcelId = state.selectedZoneId = null;
+        plotLayer.setSelected(null); zoneLayer.setSelected(null); zoneLayer.setSelectedParcel(null);
+        labels.setSelectedPlot(null); detailPanel.hide();
+        cameraRig.focusExtent({center:[(left+right)/2,(top+bottom)/2],spanM:Math.max(right-left,bottom-top)*1.45});
+        if (window.innerWidth <= 820) sidebar.classList.remove('is-open');
+        syncHash();
+      }
+      return;
+    }
     if (viewId === 'plot-476') {
       const hero = plots.find((p) => p.id === 'V2-BARRATT-476');
       if (hero) selectPlot(hero, { fly: true, close: true });
@@ -915,7 +936,16 @@ export function mountAppUI({
   }
 
   let suppressSyncHash = false;
+  function updateLocationNavigation() {
+    const plot = plots.find(p => p.id === state.selectedPlotId);
+    const id = state.selectedParcelId || state.selectedZoneId || plot?.village || (state.view === 'greenway-view' ? state.view : 'town');
+    const picker = sidebar.querySelector('#location-picker');
+    if (picker) picker.value = id === 'town' ? '' : id;
+    const trail = sidebar.querySelector('#location-trail');
+    if (trail) trail.innerHTML = trailMarkup(locations, id);
+  }
   function syncHash() {
+    updateLocationNavigation();
     if (suppressSyncHash) return;
     const params = new URLSearchParams();
     if (state.conceptualView && state.conceptualView !== 'future') params.set('cv', state.conceptualView);
@@ -1028,6 +1058,31 @@ export function mountAppUI({
     b.addEventListener('click', () => setCameraDim(b.dataset.dim));
   });
   header.querySelector('#btn-plot-476').onclick = () => goToView('plot-476');
+  function navigateLocation(id) {
+    history.pushState(null, '', window.location.href);
+    if (!id || id === 'town') goToView('town');
+    else if (id === 'greenway-view') goToView(id);
+    else {
+      const zone = (zones?.features || []).find(f => f.properties.id === id);
+      const parcel = (data.developerParcels || []).find(p => p.id === id);
+      if (zone) { state.view = id; selectZone(zone); }
+      else if (parcel) { state.view = id; selectParcel(parcel); }
+    }
+  }
+  sidebar.querySelector('#location-picker').addEventListener('change', e => navigateLocation(e.target.value));
+  sidebar.querySelector('#location-trail').addEventListener('click', e => {
+    const button = e.target.closest('[data-location]');
+    if (button) navigateLocation(button.dataset.location);
+  });
+  window.addEventListener('popstate', () => {
+    suppressSyncHash = true;
+    state.selectedPlotId = state.selectedParcelId = state.selectedZoneId = null;
+    state.view = 'town';
+    goToView('town');
+    restoreFromHash();
+    suppressSyncHash = false;
+    updateLocationNavigation();
+  });
   sidebar.querySelectorAll('[data-view]').forEach((b) => {
     b.addEventListener('click', () => goToView(b.dataset.view));
   });
@@ -1366,6 +1421,7 @@ export function mountAppUI({
   setConceptualView('future');
   suppressSyncHash = false;
   restoreFromHash();
+  updateLocationNavigation();
 
   return { updateHud, selectPlot, selectParcel, selectZone, goToView };
 }
