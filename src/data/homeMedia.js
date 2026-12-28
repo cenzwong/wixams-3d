@@ -7,6 +7,8 @@ const types = new Map([
 ]);
 
 const barrattTypes = new Map([
+  ['Kingsville', 'https://www.barratthomes.co.uk/range/the-kingsville/'],
+  ['Woodcote', 'https://www.barratthomes.co.uk/range/the-woodcote/'],
   ['Alderney', 'https://www.barratthomes.co.uk/range/the-alderney/'],
   ['Chester', 'https://www.barratthomes.co.uk/range/the-chester/'],
   ['Denby', 'https://www.barratthomes.co.uk/range/the-denby/'],

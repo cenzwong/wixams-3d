@@ -21,7 +21,7 @@ Publisher links are representative resources. Exact elevations and image reuse r
 | Barratt Homes | Haversham | 5 | 0 |
 | Barratt Homes | Hesketh | 27 | 0 |
 | Barratt Homes | Kingsley | 19 | 19 |
-| Barratt Homes | Kingsville | 21 | 0 |
+| Barratt Homes | Kingsville | 21 | 21 |
 | Barratt Homes | Lamberton | 12 | 0 |
 | Barratt Homes | Lutterworth | 5 | 0 |
 | Barratt Homes | Maidstone | 32 | 32 |
@@ -33,7 +33,7 @@ Publisher links are representative resources. Exact elevations and image reuse r
 | Barratt Homes | Radleigh | 16 | 16 |
 | Barratt Homes | Richmond | 2 | 0 |
 | Barratt Homes | Wincham 2 | 1 | 0 |
-| Barratt Homes | Woodcote | 3 | 0 |
+| Barratt Homes | Woodcote | 3 | 3 |
 | Bellway Homes | The Arkwright | 7 | 7 |
 | Bellway Homes | The Carlton | 2 | 2 |
 | Bellway Homes | The Claydon Apartments | 1 | 0 |

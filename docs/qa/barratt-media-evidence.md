@@ -13,3 +13,6 @@ sales sheets. Exact elevations and reuse rights remain unverified.
 - [Maidstone](https://www.barratthomes.co.uk/range/the-maidstone/)
 - [Moresby](https://www.barratthomes.co.uk/range/the-moresby/)
 - [Radleigh](https://www.barratthomes.co.uk/range/the-radleigh/)
+
+Additional standard-plan pages were verified for
+[Kingsville](https://www.barratthomes.co.uk/range/the-kingsville/) and [Woodcote](https://www.barratthomes.co.uk/range/the-woodcote/).
