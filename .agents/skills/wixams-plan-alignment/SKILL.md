@@ -340,3 +340,7 @@ The southern R8 court at 265–273 uses the numbered parking spaces on
 the source sheet. Preserve tandem and side-by-side layouts. The second
 spaces at 272 and 273 remain withheld against Rosemary Lane. The
 268 boundary is inset one source pixel to avoid the adjacent roof.
+
+Trace the two numbered spaces at 234 and the angled pair at 333.
+Keep the 333 bays above its roof edge. Plot 235 parking remains unverified
+until its individual numbered spaces can be distinguished.

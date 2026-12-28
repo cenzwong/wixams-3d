@@ -299,3 +299,10 @@ test('Southern R8 court keeps numbered bays and records road conflicts',()=>{
     assert.deepEqual(held.sort(),n>=272?[2]:[],id);
   }
 });
+test('R8 234 and 333 keep the two source-sheet parking spaces',()=>{
+  const d=read('public/data/site-details.json');
+  for(const n of [234,333]){
+    const bays=d.driveways.filter(b=>b.plotId==='V2-BARRATT-'+n&&b.bay);
+    assert.deepEqual(bays.map(b=>b.bay).sort(),[1,2]);
+  }
+});
