@@ -1,5 +1,9 @@
 import {budgetResults,formatPlotPrice} from '../data/filters.js';
 
+export function changedBudgetValues(values, defaults) {
+  return Object.fromEntries(Object.entries(values).filter(([key,value])=>value !== defaults[key]));
+}
+
 export function budgetPanel(plots, refresh, select, compact=false) {
   const panel = document.createElement('details');
   panel.className = 'budget-panel';
@@ -49,6 +53,7 @@ export function budgetPanel(plots, refresh, select, compact=false) {
   function values() {
     return Object.fromEntries(Object.entries(controls).map(([k,v])=>[k,v.value]));
   }
+  const defaults = values();
   function restore(raw) {
     reset();
     if (!raw || raw.length > 2048) return;
@@ -64,9 +69,8 @@ export function budgetPanel(plots, refresh, select, compact=false) {
     }
   }
   function serialize() {
-    const v=values();
-    return Object.entries(v).every(([k,x]) => x === '' || x === 'all' ||
-      (k === 'sort' && x === 'price') || (k === 'direction' && x === 'lowest')) ? '' : JSON.stringify(v);
+    const changed = changedBudgetValues(values(), defaults);
+    return Object.keys(changed).length ? JSON.stringify(changed) : '';
   }
   function reset() {
     for(const input of Object.values(controls)) {
