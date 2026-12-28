@@ -60,3 +60,10 @@ the 146 registration.
 ## R8 plots 148–149
 
 Traced the two printed spaces beside each roof from the R8 sales sheet in source pixels. The shared divider follows the diagonal frontage. Generated geometry passed the collision checks, build and tests in the source review workflow. The sheet remains indicative.
+
+## R8 plots 150–153
+
+Traced the two marked spaces at each court along the bend, including the
+court north of the 153 roof. Adjusted the 150–152 edges to clear the
+registered roof outlines. The generated geometry and source review tests
+pass. These are indicative positions pending an as-built survey.

@@ -43,3 +43,11 @@ test('Sunflower Road 148–149 retain both marked spaces', () => {
     assert.deepEqual(bays.map(b => b.bay).sort(), [1,2], String(n));
   }
 });
+
+test('R8 plots 150–153 retain both marked spaces', () => {
+  const details = JSON.parse(readFileSync('public/data/site-details.json', 'utf8'));
+  for (const n of [150,151,152,153]) {
+    const bays = details.driveways.filter(b => b.plotId === 'V2-BARRATT-' + n && b.bay);
+    assert.deepEqual(bays.map(b => b.bay).sort(), [1,2], String(n));
+  }
+});
