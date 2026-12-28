@@ -294,7 +294,7 @@ test('eastern shared parking aisle connects to park road without inventing a coa
   for(const n of [40,249,250,251,252,253,255]){
     const id='V2-BARRATT-'+n;
     assert.equal(gardens.filter(g=>g.plotId===id && g.reviewStatus==='indicative').length,n===255?0:1);
-    assert.equal(driveways.filter(d=>d.plotId===id && d.bay).length,n===255?1:2);
+    assert.equal(driveways.filter(d=>d.plotId===id && d.bay).length,2);
   }
 });
 

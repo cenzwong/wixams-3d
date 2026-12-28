@@ -1065,13 +1065,15 @@ def main() -> None:
                         priceFormatted="Plot price unknown", priceBasis="not_published",
                         priceSource=None)
 
-    # Reference designs from another planning application, not a measured
-    # area for Plot 476. Keep separate from verified unit internalArea.
+    # Reference designs from another planning application. These are not
+    # verified Willow Grove unit areas and must remain opt-in estimates.
     for plot in all_plots_combined:
-        if plot.get("id") == "V2-BARRATT-476" and plot.get("houseType") == "Norbury":
+        if (plot.get("developer") == "Barratt Homes" and plot.get("houseType") == "Norbury"
+            and plot.get("storeys") == 3 and plot.get("propertyType") == "House"
+            and plot.get("sitePlanId") in {"v2-barratt-31-1b-sales", "v2-barratt-31-2b-sales"}):
             plot["areaReference"] = {
                 "min": 1106, "max": 1117, "unit": "ft²",
-                "basis": "Barratt Norbury End/Mid TF planning drawings; Willow Grove variant unverified",
+                "basis": "Barratt Norbury End/Mid TF planning drawings; individual Willow Grove variant unverified",
                 "sources": [
                     "https://planning.redcar-cleveland.gov.uk/Document/Download?fileName=10.pdf&imageId=55129&isPlan=True&module=PLA&planId=45129&recordNumber=86155",
                     "https://planning.redcar-cleveland.gov.uk/Document/Download?fileName=09.pdf&imageId=55130&isPlan=True&module=PLA&planId=45130&recordNumber=86155"

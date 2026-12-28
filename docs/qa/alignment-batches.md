@@ -1,24 +1,24 @@
 # Alignment review queue
 
-Rebuilt by `npm run data`. Linked means one indicative garden and at least one numbered bay. Garden only means the lawn passed display checks and parking still needs review. Shared review covers apartments and non-residential buildings, where private lawns may not apply. Unreviewed records need source classification. Counts do not certify legal boundaries.
+Rebuilt by `npm run data`. Linked means one indicative garden and at least one numbered bay. Garden only means the lawn passed display checks and parking still needs review. Parking only means marked spaces are reviewed and no private lawn is identifiable. Shared review covers apartments, source-identified blocks and non-residential buildings. Unreviewed records need source classification. Counts do not certify legal boundaries.
 
-| Plan or parcel | Records | Linked | Garden only | Shared review | Unreviewed |
-|---|---:|---:|---:|---:|---:|
-| tc-urban-civic-26-00991-rem | 6 | 0 | 0 | 6 | 0 |
-| v2-barratt-31-1b-sales | 61 | 61 | 0 | 0 | 0 |
-| v2-barratt-31-2b-sales | 149 | 147 | 0 | 0 | 2 |
-| v2-barratt-r8r9-2025-sales | 142 | 85 | 5 | 0 | 52 |
-| v2-dwh-barratt-parcel31-ph1 | 114 | 0 | 0 | 11 | 103 |
-| v2-dwh-barratt-parcel31-ph2 | 204 | 10 | 0 | 4 | 190 |
-| v2-dwh-willow-grove | 103 | 0 | 0 | 1 | 102 |
-| v2-dwh-willow-grove-r1a | 169 | 0 | 0 | 1 | 168 |
-| v3-abbey-royal-gardens-svg | 151 | 0 | 0 | 15 | 136 |
-| v3-taylor-wimpey-ph1 | 37 | 0 | 0 | 12 | 25 |
-| v3-taylor-wimpey-ph2 | 78 | 0 | 0 | 5 | 73 |
-| v3-tilia-hopkins-greenway-view-2025 | 153 | 0 | 0 | 2 | 151 |
-| v3-vistry-parcel32-archives-2025 | 38 | 0 | 0 | 7 | 31 |
-| v4-bellway-brook-meadows-2026 | 90 | 0 | 0 | 2 | 88 |
-| v4-bellway-parcel4-2024-planning | 11 | 0 | 0 | 2 | 9 |
+| Plan or parcel | Records | Linked | Garden only | Parking only | Shared review | Unreviewed |
+|---|---:|---:|---:|---:|---:|---:|
+| tc-urban-civic-26-00991-rem | 6 | 0 | 0 | 0 | 6 | 0 |
+| v2-barratt-31-1b-sales | 61 | 61 | 0 | 0 | 0 | 0 |
+| v2-barratt-31-2b-sales | 149 | 147 | 0 | 1 | 1 | 0 |
+| v2-barratt-r8r9-2025-sales | 142 | 85 | 5 | 0 | 0 | 52 |
+| v2-dwh-barratt-parcel31-ph1 | 114 | 0 | 0 | 0 | 11 | 103 |
+| v2-dwh-barratt-parcel31-ph2 | 204 | 10 | 0 | 0 | 4 | 190 |
+| v2-dwh-willow-grove | 103 | 0 | 0 | 0 | 1 | 102 |
+| v2-dwh-willow-grove-r1a | 169 | 0 | 0 | 0 | 1 | 168 |
+| v3-abbey-royal-gardens-svg | 151 | 0 | 0 | 0 | 15 | 136 |
+| v3-taylor-wimpey-ph1 | 37 | 0 | 0 | 0 | 12 | 25 |
+| v3-taylor-wimpey-ph2 | 78 | 0 | 0 | 0 | 5 | 73 |
+| v3-tilia-hopkins-greenway-view-2025 | 153 | 0 | 0 | 0 | 2 | 151 |
+| v3-vistry-parcel32-archives-2025 | 38 | 0 | 0 | 0 | 7 | 31 |
+| v4-bellway-brook-meadows-2026 | 90 | 0 | 0 | 0 | 2 | 88 |
+| v4-bellway-parcel4-2024-planning | 11 | 0 | 0 | 0 | 2 | 9 |
 
 ## Private boundaries
 
@@ -84,9 +84,13 @@ Four separate roof corners test local sheet agreement. They cannot establish sur
 
 - TC-COMMUNITY, TC-FOODSTORE, TC-GP-SURGERY, TC-NURSERY, TC-RETAIL-A, TC-RETAIL-B
 
-### v2-barratt-31-2b-sales · unreviewed
+### v2-barratt-31-2b-sales · parking_only
 
-- V2-BARRATT-255, V2-BARRATT-31P2-10
+- V2-BARRATT-255
+
+### v2-barratt-31-2b-sales · shared_review
+
+- V2-BARRATT-31P2-10
 
 ### v2-barratt-r8r9-2025-sales · garden_only
 

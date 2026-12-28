@@ -8,6 +8,10 @@ from georef_utils import apply_tf
 
 ROOT = Path(__file__).resolve().parents[1]
 
+# Source-reviewed exceptions. A block is not an individual home.
+SHARED_BLOCKS = {'V2-BARRATT-31P2-10'}
+NO_PRIVATE_LAWN = {'V2-BARRATT-255'}
+
 
 def read(name):
     return json.loads((ROOT / 'public/data' / (name + '.json')).read_text())
@@ -37,24 +41,27 @@ def main():
     def classify(p):
         if traces[p['id']] == 1:
             return 'linked' if bays[p['id']] else 'garden_only'
-        if p.get('propertyType') in ('Apartments', 'Retail', 'Civic', 'Healthcare', 'Education'):
+        if p['id'] in SHARED_BLOCKS or p.get('propertyType') in ('Apartments', 'Retail', 'Civic', 'Healthcare', 'Education'):
             return 'shared_review'
+        if p['id'] in NO_PRIVATE_LAWN and bays[p['id']]:
+            return 'parking_only'
         return 'unreviewed'
 
     lines = [
         '# Alignment review queue', '',
         'Rebuilt by `npm run data`. Linked means one indicative garden and at least one numbered bay. '
         'Garden only means the lawn passed display checks and parking still needs review. '
-        'Shared review covers apartments and non-residential buildings, where private lawns may not apply. '
+        'Parking only means marked spaces are reviewed and no private lawn is identifiable. '
+        'Shared review covers apartments, source-identified blocks and non-residential buildings. '
         'Unreviewed records need source classification. Counts do not certify legal boundaries.',
-        '', '| Plan or parcel | Records | Linked | Garden only | Shared review | Unreviewed |',
-        '|---|---:|---:|---:|---:|---:|']
+        '', '| Plan or parcel | Records | Linked | Garden only | Parking only | Shared review | Unreviewed |',
+        '|---|---:|---:|---:|---:|---:|---:|']
     pending = []
     for key,rows in sorted(groups.items()):
         counts = Counter(classify(p) for p in rows)
         lines.append(f"| {key} | {len(rows)} | {counts['linked']} | {counts['garden_only']} | "
-                     f"{counts['shared_review']} | {counts['unreviewed']} |")
-        for status in ('garden_only', 'unreviewed', 'shared_review'):
+                     f"{counts['parking_only']} | {counts['shared_review']} | {counts['unreviewed']} |")
+        for status in ('garden_only', 'parking_only', 'unreviewed', 'shared_review'):
             remaining = sorted(p['id'] for p in rows if classify(p) == status)
             if not remaining:
                 continue

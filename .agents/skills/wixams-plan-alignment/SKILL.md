@@ -418,3 +418,11 @@ name and verify each trace is called once.
 Trace the two 406 marks individually. A single quadrilateral spanning
 both crosses the neighbouring 402 roof. Check outbuildings and source
 edges when tracing the 408–409 lawns.
+
+### Source-reviewed blocks and reference areas
+
+Classify a source-identified shared block separately from individual
+homes. Record parking-only plots when the source has marked spaces
+and no identifiable private lawn. Keep reference design areas opt-in
+and distinct from verified unit areas. Check the developer, type,
+storeys and plan before extending a reference to another plot.

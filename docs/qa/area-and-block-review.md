@@ -1,0 +1,25 @@
+# Barratt 2B block and Norbury area review
+
+## Plot 255
+
+The 2B sheet shows two 255 parking labels north of the roof. The
+existing eastern bay was retained and the adjacent western bay added.
+No private lawn boundary is identifiable at the sheet edge. The QA
+queue records this as parking only.
+
+The grey block at V2-BARRATT-31P2-10 is a shared affordable block
+on the source sheet. Its associated 481/482 lawn traces remain withheld
+as shared block geometry. The queue records it for shared review.
+
+## Norbury design references
+
+The Barratt Norbury End TF and Mid TF planning drawings give 1,106
+and 1,117 ft² respectively. These are other-site design references.
+For matching three-storey Barratt Norbury houses on the 1B and 2B
+sheets, the budget panel offers this range only when reference evidence
+is explicitly enabled. It does not establish a Willow Grove unit's
+measured internal area. Verify individual elevations and floor plans
+before treating a rate as exact.
+
+- [End TF planning drawing](https://planning.redcar-cleveland.gov.uk/Document/Download?fileName=10.pdf&imageId=55129&isPlan=True&module=PLA&planId=45129&recordNumber=86155)
+- [Mid TF planning drawing](https://planning.redcar-cleveland.gov.uk/Document/Download?fileName=09.pdf&imageId=55130&isPlan=True&module=PLA&planId=45130&recordNumber=86155)

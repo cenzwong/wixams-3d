@@ -1401,6 +1401,19 @@ def trace_west_row(data):
                 bay=i+1,sitePlanId=homes[n]["sitePlanId"],pts=[pt(a,b),pt(c,d),pt(g,h),pt(e,f)]))
 
 
+def trace_2b_255_parking(data):
+    from georef_utils import apply_tf
+    tf=json.loads((REPO / "scripts/developer_plans_locked.json").read_text())["transforms"]["barratt_31_2b"]
+    plots=json.loads((DST.parent / "willow-grove-plots.json").read_text())["plots"]
+    p=next(p for p in plots if p["id"]=="V2-BARRATT-255")
+    # The canonical data already has the eastern 255 bay. Add only its
+    # western neighbour, preserving the existing bay identity.
+    ring=[(1816,704),(1826,704),(1827,728),(1816,729)]
+    pts=[[round(v,2) for v in apply_tf(tf,*q)] for q in ring]
+    data["driveways"].append(dict(kind="block_paving",plotId=p["id"],bay=2,
+        sitePlanId=p["sitePlanId"],pts=pts))
+
+
 def trace_bend(data):
     """Trace the bend on Barratt 2B, checked against V41009-102-O."""
     from georef_utils import apply_tf, inv_tf
@@ -2000,6 +2013,7 @@ def main() -> None:
     trace_hazel_corner(data)
     trace_alder_corner(data)
     trace_west_row(data)
+    trace_2b_255_parking(data)
     trace_bend(data)
     reconcile_traces(data, json.loads((DST.parent / "town-context.json").read_text())["roads"])
     DST.write_text(json.dumps(data, separators=(",", ":")), encoding="utf-8")
