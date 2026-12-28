@@ -1089,6 +1089,30 @@ def main() -> None:
         if changed:
             road["alignmentSource"] = "Barratt R8/R9 May 2025 sales sheet, indicative centreline"
 
+    # Magnolia Way follows the curved road around the 204–225 row.
+    # Preserve shared nodes with Jasmine Lane and Primrose Drive.
+    magnolia_adjustments = [
+        ((395,316),(434,316)), ((413,375),(449,400)),
+        ((451,515),(479,515)), ((488,654),(506,654)),
+        ((485,674),(507,674)), ((480,691),(505,693)),
+        ((535,709),(535,720)), ((590,724),(590,740)),
+        ((629,733),(629,752)), ((671,741),(671,760)),
+        ((259,591),(290,660)), ((77,522),(95,615)),
+        ((138,374),(138,415)), ((280,384),(280,415)),
+    ]
+    for road in all_merged_roads:
+        pts = road.get("pts") or []
+        changed = False
+        for i, point in enumerate(pts):
+            u,v = gu.inv_tf(r8_tf,*point)
+            for (ou,ov),(nu,nv) in magnolia_adjustments:
+                if math.hypot(u-ou,v-ov)<1.5:
+                    pts[i] = [round(w,2) for w in gu.apply_tf(r8_tf,nu,nv)]
+                    changed = True
+                    break
+        if changed:
+            road["alignmentSource"] = "Barratt R8/R9 May 2025 sales sheet, indicative centreline"
+
     plan_roads = [
         r for r in all_merged_roads
         if r.get("source") in ("developer_site_plan", "masterplan_2025")

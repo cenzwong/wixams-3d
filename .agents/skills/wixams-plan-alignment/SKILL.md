@@ -483,3 +483,7 @@ A lower collision count does not establish survey accuracy.
 For the Rosemary Lane straight, compare the asphalt centre at several
 source pixels. Move shared junctions on every incident road. Recheck
 numbered bays and update conflict tests only after regeneration.
+
+For Magnolia Way, review the curved road and its Jasmine Lane approach
+against the source sheet. Adjust shared nodes together and recheck bay
+and lawn conflicts after regeneration. Keep unresolved outlines withheld.

@@ -157,7 +157,9 @@ test('R8 204 follows the corner roof and hides the unverified garden',()=>{
   const plots=read('public/data/willow-grove-plots.json').plots;
   const gardens=read('public/data/site-details.json').gardens;
   assert.equal(plots.find(p=>p.id==='V2-BARRATT-204').geometryAccuracy,'site_plan_gcp_aligned');
-  assert.equal(gardens.find(g=>g.id==='GDN-R8-204'),undefined);
+  const garden=gardens.find(g=>g.id==='GDN-R8-204');
+  assert.equal(garden.reviewStatus,'withheld');
+  assert.equal(garden.conflict,'road');
 });
 test('R8 208–210 retain source roofs while road-conflicting lawns stay hidden',()=>{
   const plots=read('public/data/willow-grove-plots.json').plots;
@@ -167,8 +169,8 @@ test('R8 208–210 retain source roofs while road-conflicting lawns stay hidden'
     assert.equal(p.geometryAccuracy,'site_plan_gcp_aligned');
     assert.equal(p.constructionStatus,'unknown');
     const garden=gardens.find(g=>g.id==='GDN-R8-'+n);
-    assert.equal(garden.reviewStatus,'withheld');
-    assert.equal(garden.conflict,[208,210].includes(n)?'numbered bay':'road');
+    assert.equal(garden.reviewStatus,n===209?'indicative':'withheld');
+    if(n!==209) assert.equal(garden.conflict,'numbered bay');
   }
 });
 test('R8 214–216 keep separate lawns and the paired roof edge',()=>{
@@ -262,8 +264,7 @@ test('R8 234, 235 and 333 use source roof outlines and conservative lawns',()=>{
   for(const n of [234,235,333]){
     assert.equal(plots.find(p=>p.id==='V2-BARRATT-'+n).geometryAccuracy,'site_plan_gcp_aligned');
     const g=gardens.find(g=>g.id==='GDN-R8-'+n);
-    assert.equal(g.reviewStatus,n===234?'withheld':'indicative');
-    if(n===234) assert.equal(g.conflict,'road');
+    assert.equal(g.reviewStatus,'indicative');
   }
 });
 test('Northern R8 parking courts retain two distinct numbered bays per home',()=>{
@@ -334,8 +335,8 @@ test('R8 222–225 preserve angled bays and report road conflicts',()=>{
   const d=read('public/data/site-details.json');
   for(let n=222;n<=225;n++){
     const id='V2-BARRATT-'+n;
-    assert.deepEqual(d.driveways.filter(b=>b.plotId===id&&b.bay).map(b=>b.bay),[1]);
-    assert.deepEqual(d.metadata.numberedBayRoadConflicts.filter(b=>b.plotId===id).map(b=>b.bay),[2]);
+    assert.deepEqual(d.driveways.filter(b=>b.plotId===id&&b.bay).map(b=>b.bay).sort(),[1,2]);
+    assert.deepEqual(d.metadata.numberedBayRoadConflicts.filter(b=>b.plotId===id).map(b=>b.bay),[]);
   }
 });
 test('R8 208–210 preserve the two marked western parking spaces',()=>{

@@ -4,12 +4,12 @@
     "willowGrovePlots": 341,
     "developerPlanPlots": 1165,
     "totalRoads": 1290,
-    "carriagewayHits": 52,
+    "carriagewayHits": 40,
     "carriagewayHitsBySource": {
-      "osm": 47,
+      "osm": 35,
       "developer_site_plan": 5
     },
-    "kerbOnlyHits": 38,
+    "kerbOnlyHits": 40,
     "genuineBuildingOverlaps": 4,
     "sharedWallContacts": 24,
     "zeroNudgeChecked": 1159,
@@ -28,7 +28,7 @@
     "dwh-31-ph2": 1,
     "greenway-view": 1,
     "parcel-32": 2,
-    "r8-r9": 37,
+    "r8-r9": 25,
     "royal-gardens": 6
   },
   "carriagewayHits": [
@@ -189,149 +189,6 @@
       "depthM": 2.75
     },
     {
-      "id": "V2-BARRATT-192",
-      "parcel": "r8-r9",
-      "sitePlanId": "v2-barratt-r8r9-2025-sales",
-      "roadIndex": 459,
-      "segmentIndex": 0,
-      "roadId": null,
-      "roadName": "Orchid Way",
-      "source": "osm",
-      "cls": "residential",
-      "widthM": 5.5,
-      "depthM": 2.75
-    },
-    {
-      "id": "V2-BARRATT-193",
-      "parcel": "r8-r9",
-      "sitePlanId": "v2-barratt-r8r9-2025-sales",
-      "roadIndex": 456,
-      "segmentIndex": 0,
-      "roadId": null,
-      "roadName": "Magnolia Way",
-      "source": "osm",
-      "cls": "residential",
-      "widthM": 5.5,
-      "depthM": 2.75
-    },
-    {
-      "id": "V2-BARRATT-204",
-      "parcel": "r8-r9",
-      "sitePlanId": "v2-barratt-r8r9-2025-sales",
-      "roadIndex": 456,
-      "segmentIndex": 4,
-      "roadId": null,
-      "roadName": "Magnolia Way",
-      "source": "osm",
-      "cls": "residential",
-      "widthM": 5.5,
-      "depthM": 2.75
-    },
-    {
-      "id": "V2-BARRATT-205",
-      "parcel": "r8-r9",
-      "sitePlanId": "v2-barratt-r8r9-2025-sales",
-      "roadIndex": 466,
-      "segmentIndex": 0,
-      "roadId": null,
-      "roadName": "Magnolia Way",
-      "source": "osm",
-      "cls": "residential",
-      "widthM": 5.5,
-      "depthM": 2.75
-    },
-    {
-      "id": "V2-BARRATT-206",
-      "parcel": "r8-r9",
-      "sitePlanId": "v2-barratt-r8r9-2025-sales",
-      "roadIndex": 466,
-      "segmentIndex": 0,
-      "roadId": null,
-      "roadName": "Magnolia Way",
-      "source": "osm",
-      "cls": "residential",
-      "widthM": 5.5,
-      "depthM": 2.75
-    },
-    {
-      "id": "V2-BARRATT-207",
-      "parcel": "r8-r9",
-      "sitePlanId": "v2-barratt-r8r9-2025-sales",
-      "roadIndex": 466,
-      "segmentIndex": 0,
-      "roadId": null,
-      "roadName": "Magnolia Way",
-      "source": "osm",
-      "cls": "residential",
-      "widthM": 5.5,
-      "depthM": 2.75
-    },
-    {
-      "id": "V2-BARRATT-222",
-      "parcel": "r8-r9",
-      "sitePlanId": "v2-barratt-r8r9-2025-sales",
-      "roadIndex": 455,
-      "segmentIndex": 1,
-      "roadId": null,
-      "roadName": "Magnolia Way",
-      "source": "osm",
-      "cls": "residential",
-      "widthM": 5.5,
-      "depthM": 2.75
-    },
-    {
-      "id": "V2-BARRATT-223",
-      "parcel": "r8-r9",
-      "sitePlanId": "v2-barratt-r8r9-2025-sales",
-      "roadIndex": 455,
-      "segmentIndex": 1,
-      "roadId": null,
-      "roadName": "Magnolia Way",
-      "source": "osm",
-      "cls": "residential",
-      "widthM": 5.5,
-      "depthM": 2.75
-    },
-    {
-      "id": "V2-BARRATT-224",
-      "parcel": "r8-r9",
-      "sitePlanId": "v2-barratt-r8r9-2025-sales",
-      "roadIndex": 456,
-      "segmentIndex": 6,
-      "roadId": null,
-      "roadName": "Magnolia Way",
-      "source": "osm",
-      "cls": "residential",
-      "widthM": 5.5,
-      "depthM": 2.75
-    },
-    {
-      "id": "V2-BARRATT-225",
-      "parcel": "r8-r9",
-      "sitePlanId": "v2-barratt-r8r9-2025-sales",
-      "roadIndex": 456,
-      "segmentIndex": 6,
-      "roadId": null,
-      "roadName": "Magnolia Way",
-      "source": "osm",
-      "cls": "residential",
-      "widthM": 5.5,
-      "depthM": 2.75
-    },
-    {
-      "id": "V2-BARRATT-234",
-      "parcel": "r8-r9",
-      "sitePlanId": "v2-barratt-r8r9-2025-sales",
-      "roadIndex": 465,
-      "segmentIndex": 1,
-      "roadId": null,
-      "roadName": "Jasmine Lane",
-      "source": "osm",
-      "cls": "residential",
-      "widthM": 5.5,
-      "depthM": 2.75
-    },
-    {
       "id": "V2-BARRATT-R8-246",
       "parcel": "r8-r9",
       "sitePlanId": "v2-barratt-r8r9-2025-sales",
@@ -397,19 +254,6 @@
       "depthM": 2.673
     },
     {
-      "id": "V2-BARRATT-195",
-      "parcel": "r8-r9",
-      "sitePlanId": "v2-barratt-r8r9-2025-sales",
-      "roadIndex": 456,
-      "segmentIndex": 2,
-      "roadId": null,
-      "roadName": "Magnolia Way",
-      "source": "osm",
-      "cls": "residential",
-      "widthM": 5.5,
-      "depthM": 2.456
-    },
-    {
       "id": "V3-ABBEY-7",
       "parcel": "royal-gardens",
       "sitePlanId": "v3-abbey-royal-gardens-svg",
@@ -462,17 +306,30 @@
       "depthM": 1.769
     },
     {
-      "id": "V2-BARRATT-R8-243",
+      "id": "V2-BARRATT-192",
       "parcel": "r8-r9",
       "sitePlanId": "v2-barratt-r8r9-2025-sales",
-      "roadIndex": 348,
+      "roadIndex": 459,
       "segmentIndex": 0,
       "roadId": null,
-      "roadName": "Primrose Drive",
+      "roadName": "Orchid Way",
       "source": "osm",
       "cls": "residential",
       "widthM": 5.5,
-      "depthM": 1.71
+      "depthM": 1.732
+    },
+    {
+      "id": "V2-BARRATT-204",
+      "parcel": "r8-r9",
+      "sitePlanId": "v2-barratt-r8r9-2025-sales",
+      "roadIndex": 466,
+      "segmentIndex": 0,
+      "roadId": null,
+      "roadName": "Magnolia Way",
+      "source": "osm",
+      "cls": "residential",
+      "widthM": 5.5,
+      "depthM": 1.62
     },
     {
       "id": "V2-BARRATT-R8-247",
@@ -488,19 +345,6 @@
       "depthM": 1.564
     },
     {
-      "id": "V2-BARRATT-235",
-      "parcel": "r8-r9",
-      "sitePlanId": "v2-barratt-r8r9-2025-sales",
-      "roadIndex": 455,
-      "segmentIndex": 0,
-      "roadId": null,
-      "roadName": "Magnolia Way",
-      "source": "osm",
-      "cls": "residential",
-      "widthM": 5.5,
-      "depthM": 1.509
-    },
-    {
       "id": "V2-BARRATT-318",
       "parcel": "r8-r9",
       "sitePlanId": "v2-barratt-r8r9-2025-sales",
@@ -512,6 +356,19 @@
       "cls": "residential",
       "widthM": 5.5,
       "depthM": 1.491
+    },
+    {
+      "id": "V2-BARRATT-R8-243",
+      "parcel": "r8-r9",
+      "sitePlanId": "v2-barratt-r8r9-2025-sales",
+      "roadIndex": 348,
+      "segmentIndex": 0,
+      "roadId": null,
+      "roadName": "Primrose Drive",
+      "source": "osm",
+      "cls": "residential",
+      "widthM": 5.5,
+      "depthM": 1.481
     },
     {
       "id": "V2-BARRATT-170",
@@ -618,32 +475,6 @@
       "depthM": 0.944
     },
     {
-      "id": "V2-BARRATT-208",
-      "parcel": "r8-r9",
-      "sitePlanId": "v2-barratt-r8r9-2025-sales",
-      "roadIndex": 467,
-      "segmentIndex": 0,
-      "roadId": null,
-      "roadName": null,
-      "source": "osm",
-      "cls": "service",
-      "widthM": 2.6,
-      "depthM": 0.851
-    },
-    {
-      "id": "V2-BARRATT-209",
-      "parcel": "r8-r9",
-      "sitePlanId": "v2-barratt-r8r9-2025-sales",
-      "roadIndex": 467,
-      "segmentIndex": 0,
-      "roadId": null,
-      "roadName": null,
-      "source": "osm",
-      "cls": "service",
-      "widthM": 2.6,
-      "depthM": 0.738
-    },
-    {
       "id": "V3-ABBEY-6",
       "parcel": "royal-gardens",
       "sitePlanId": "v3-abbey-royal-gardens-svg",
@@ -655,6 +486,19 @@
       "cls": "tertiary",
       "widthM": 6.8,
       "depthM": 0.702
+    },
+    {
+      "id": "V2-BARRATT-193",
+      "parcel": "r8-r9",
+      "sitePlanId": "v2-barratt-r8r9-2025-sales",
+      "roadIndex": 459,
+      "segmentIndex": 0,
+      "roadId": null,
+      "roadName": "Orchid Way",
+      "source": "osm",
+      "cls": "residential",
+      "widthM": 5.5,
+      "depthM": 0.664
     },
     {
       "id": "V4-BM-BLDG-19",
@@ -805,6 +649,18 @@
       "source": "developer_site_plan",
       "cls": "residential",
       "depthM": 0.974
+    },
+    {
+      "id": "V2-BARRATT-205",
+      "parcel": "r8-r9",
+      "sitePlanId": "v2-barratt-r8r9-2025-sales",
+      "roadIndex": 466,
+      "segmentIndex": 0,
+      "roadId": null,
+      "roadName": "Magnolia Way",
+      "source": "osm",
+      "cls": "residential",
+      "depthM": 0.969
     },
     {
       "id": "V3-V32-BLDG-35",
@@ -985,6 +841,18 @@
       "source": "developer_site_plan",
       "cls": "tertiary",
       "depthM": 0.541
+    },
+    {
+      "id": "V2-BARRATT-195",
+      "parcel": "r8-r9",
+      "sitePlanId": "v2-barratt-r8r9-2025-sales",
+      "roadIndex": 456,
+      "segmentIndex": 2,
+      "roadId": null,
+      "roadName": "Magnolia Way",
+      "source": "osm",
+      "cls": "residential",
+      "depthM": 0.54
     },
     {
       "id": "V3-ABBEY-139",
