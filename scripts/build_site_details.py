@@ -415,6 +415,8 @@ def trace_r8_numbered_bays(data):
         mid=(y0+y1)/2
         bays[n]=[[(x0,y0),(x1,y0),(x1,mid),(x0,mid)],
                  [(x0,mid),(x1,mid),(x1,y1),(x0,y1)]]
+    # The lower 163 mark intersects the registered OSM structure.
+    bays[163]=bays[163][:1]
     # Two diagonal courts along the Bellflower Road bend.
     for n,a,b,c,d in [
         (142,(1463,534),(1497,556),(1490,565),(1456,543)),
