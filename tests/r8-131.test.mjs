@@ -189,3 +189,12 @@ test('R8 217–219 replace the inferred lawn with separate source gardens',()=>{
   assert.deepEqual(lawn(217).pts[1],lawn(218).pts[0]);
   assert.deepEqual(lawn(218).pts[1],lawn(219).pts[0]);
 });
+test('R8 222–225 retain separate roofs and contiguous lawns',()=>{
+  const gardens=read('public/data/site-details.json').gardens;
+  const lawn=n=>gardens.find(g=>g.id==='GDN-R8-'+n);
+  for(const n of [222,223,224,225]) assert.equal(lawn(n).reviewStatus,'indicative');
+  assert.deepEqual(lawn(223).pts[3],lawn(224).pts[1]);
+  assert.deepEqual(lawn(223).pts[4],lawn(224).pts[0]);
+  assert.deepEqual(lawn(224).pts[2],lawn(225).pts[1]);
+  assert.deepEqual(lawn(224).pts[3],lawn(225).pts[0]);
+});

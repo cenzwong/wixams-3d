@@ -275,3 +275,8 @@ has no matching records. Leave those identities unresolved pending evidence.
 R8 217–219 retain the traced terrace roof and use separate source lawns.
 Replace inferred GDN-1220 with the reviewed 217 trace. Adjacent lawn
 vertices share the same transform. Parking remains unverified.
+
+R8 222–225 use distinct source roofs and lawns. Shared lawn edges are
+transformed from the same source vertices to avoid sliver overlaps.
+The 224/225 roof overlap is resolved. Four additional nominal road warnings
+remain open, giving 45 total. Verify kerbs independently.

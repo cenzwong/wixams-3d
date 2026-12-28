@@ -4,13 +4,13 @@
     "willowGrovePlots": 341,
     "developerPlanPlots": 1165,
     "totalRoads": 1290,
-    "carriagewayHits": 41,
+    "carriagewayHits": 45,
     "carriagewayHitsBySource": {
-      "osm": 36,
+      "osm": 40,
       "developer_site_plan": 5
     },
     "kerbOnlyHits": 37,
-    "genuineBuildingOverlaps": 5,
+    "genuineBuildingOverlaps": 4,
     "sharedWallContacts": 24,
     "zeroNudgeChecked": 1159,
     "zeroNudgeDisplaced": 0,
@@ -28,7 +28,7 @@
     "dwh-31-ph2": 1,
     "greenway-view": 1,
     "parcel-32": 2,
-    "r8-r9": 26,
+    "r8-r9": 30,
     "royal-gardens": 6
   },
   "carriagewayHits": [
@@ -259,6 +259,58 @@
       "sitePlanId": "v2-barratt-r8r9-2025-sales",
       "roadIndex": 466,
       "segmentIndex": 0,
+      "roadId": null,
+      "roadName": "Magnolia Way",
+      "source": "osm",
+      "cls": "residential",
+      "widthM": 5.5,
+      "depthM": 2.75
+    },
+    {
+      "id": "V2-BARRATT-222",
+      "parcel": "r8-r9",
+      "sitePlanId": "v2-barratt-r8r9-2025-sales",
+      "roadIndex": 455,
+      "segmentIndex": 1,
+      "roadId": null,
+      "roadName": "Magnolia Way",
+      "source": "osm",
+      "cls": "residential",
+      "widthM": 5.5,
+      "depthM": 2.75
+    },
+    {
+      "id": "V2-BARRATT-223",
+      "parcel": "r8-r9",
+      "sitePlanId": "v2-barratt-r8r9-2025-sales",
+      "roadIndex": 455,
+      "segmentIndex": 1,
+      "roadId": null,
+      "roadName": "Magnolia Way",
+      "source": "osm",
+      "cls": "residential",
+      "widthM": 5.5,
+      "depthM": 2.75
+    },
+    {
+      "id": "V2-BARRATT-224",
+      "parcel": "r8-r9",
+      "sitePlanId": "v2-barratt-r8r9-2025-sales",
+      "roadIndex": 456,
+      "segmentIndex": 6,
+      "roadId": null,
+      "roadName": "Magnolia Way",
+      "source": "osm",
+      "cls": "residential",
+      "widthM": 5.5,
+      "depthM": 2.75
+    },
+    {
+      "id": "V2-BARRATT-225",
+      "parcel": "r8-r9",
+      "sitePlanId": "v2-barratt-r8r9-2025-sales",
+      "roadIndex": 456,
+      "segmentIndex": 6,
       "roadId": null,
       "roadName": "Magnolia Way",
       "source": "osm",
@@ -1148,16 +1200,9 @@
     "maxDeltaM": 0.0
   },
   "buildingOverlaps": {
-    "genuineOverlaps": 5,
+    "genuineOverlaps": 4,
     "sharedWallContacts": 24,
     "topGenuine": [
-      {
-        "a": "V2-BARRATT-224",
-        "b": "V2-BARRATT-225",
-        "areaM2": 10.87,
-        "minAreaFrac": 0.298,
-        "samePlan": true
-      },
       {
         "a": "V3-GW-HOPKINS-10",
         "b": "V3-GW-HOPKINS-12",
