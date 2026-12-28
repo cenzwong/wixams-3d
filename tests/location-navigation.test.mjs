@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
 import {locationGroups, locationOptions, locationTrail, trailMarkup, plotsAtLocation, locationForPlot, plotOptions} from '../src/data/locationNavigation.js';
 
 const villages=[{id:'v3',name:'Village 3 - Cromwell Place',category:'village'}];
@@ -39,4 +40,10 @@ test('duplicate plot numbers remain distinguishable in the picker',()=>{
     {id:'b',plotNumber:'36',houseType:'Home'}],'b');
   assert.match(html,/Record 1 of 2/);
   assert.match(html,/value="b" selected>Plot 36 · Home · Record 2 of 2/);
+});
+
+test('SVG plot clicks and budget selections use the shared navigation path',()=>{
+  const svg=readFileSync('src/scene/svgFallback.js','utf8');
+  assert.match(svg,/poly\.addEventListener\('click', \(\) => navigate\('plot:'\+p\.id\)\)/);
+  assert.match(svg,/budget\.panel\.open = false;\s*navigate\('plot:'\+p\.id\);/);
 });
