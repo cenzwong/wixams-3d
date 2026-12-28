@@ -168,7 +168,7 @@ test('R8 208–210 retain source roofs while road-conflicting lawns stay hidden'
     assert.equal(p.constructionStatus,'unknown');
     const garden=gardens.find(g=>g.id==='GDN-R8-'+n);
     assert.equal(garden.reviewStatus,'withheld');
-    assert.equal(garden.conflict,'road');
+    assert.equal(garden.conflict,n===208?'numbered bay':'road');
   }
 });
 test('R8 214–216 keep separate lawns and the paired roof edge',()=>{
@@ -321,5 +321,12 @@ test('R8 236–242 retain the two marked spaces along Magnolia Way',()=>{
     const bays=d.driveways.filter(b=>b.plotId===id&&b.bay).sort((a,b)=>a.bay-b.bay);
     assert.deepEqual(bays.map(b=>b.bay),[1,2],id);
     assert.deepEqual(bays[0].pts[2],bays[1].pts[1]);
+  }
+});
+test('R8 214–219 use the numbered terrace parking courts',()=>{
+  const d=read('public/data/site-details.json');
+  for(let n=214;n<=219;n++){
+    const bays=d.driveways.filter(b=>b.plotId==='V2-BARRATT-'+n&&b.bay);
+    assert.deepEqual(bays.map(b=>b.bay).sort(),[1,2],String(n));
   }
 });

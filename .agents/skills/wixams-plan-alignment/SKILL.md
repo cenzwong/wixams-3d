@@ -351,3 +351,7 @@ pair, with bay 2 withheld against Daffodil Drive pending kerb verification.
 R8 236–242 have paired spaces along Magnolia Way. Follow each source
 roof edge and retain the common bay divider. The unnumbered visitor
 space beside 243 is excluded from private parking.
+
+R8 214–219 use the printed bay numbers. The rear court rows for
+218, 217 and 219 are ordered north to south. Keep their identities
+separate from the adjoining lawns.

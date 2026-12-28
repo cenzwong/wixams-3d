@@ -386,6 +386,17 @@ def trace_r8_numbered_bays(data):
         def west(q):
             return (q[0]-17,q[1]+4)
         bays[n]=[[west(a),a,m,west(m)],[west(m),m,b,west(b)]]
+    bays[214]=[[(235,445),(248,445),(248,464),(235,464)],
+               [(235,464),(248,464),(248,483),(235,483)]]
+    # Shared parking court behind the 215–219 terrace. The printed
+    # numbers identify each row, including the non-sequential 218/217/219.
+    for n,x0,y0,x1,y1 in [
+        (215,240,526,284,539),(216,240,539,284,552),
+        (218,320,530,365,542),(217,320,542,365,554),(219,320,554,365,566),
+    ]:
+        mid=(x0+x1)/2
+        bays[n]=[[(x0,y0),(mid,y0),(mid,y1),(x0,y1)],
+                 [(mid,y0),(x1,y0),(x1,y1),(mid,y1)]]
     # The three tandem courts and the adjacent side-by-side pair.
     for n,x0,y0,x1,y1 in [(244,651,455,664,493),(245,665,455,678,494),(246,681,455,695,495)]:
         mid=(y0+y1)/2
