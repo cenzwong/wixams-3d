@@ -8,6 +8,7 @@ public/data/site-details.json.
 from __future__ import annotations
 
 import json
+import math
 from pathlib import Path
 
 from digitise_site_details import poly_centroid
@@ -188,6 +189,35 @@ def trace_r8_next(data):
             data["driveways"].append(dict(kind="block_paving",plotId=p["id"],bay=i+1,
                 sitePlanId=p["sitePlanId"],pts=ring))
 
+
+
+def trace_r8_131(data):
+    """Bellflower Road lawn and the two labelled 131 parking bays."""
+    from georef_utils import apply_tf
+    tf=json.loads((REPO / "scripts/developer_plans_locked.json").read_text())["transforms"]["barratt_r8_r9"]
+    def pt(x,y):
+        return [round(v,2) for v in apply_tf(tf,x,y)]
+    plots=json.loads((DST.parent / "willow-grove-plots.json").read_text())["plots"]
+    p=next(p for p in plots if p["id"]=="V2-BARRATT-R8-131")
+    pts=[pt(*q) for q in [(1660,358),(1675,350),(1691,365),(1692,371),
+                          (1684,377),(1676,384),(1663,375)]]
+    area=abs(sum(x*v-u*z for (x,z),(u,v) in zip(pts,pts[1:]+pts[:1])))/2
+    aspect=(p["orientationDeg"]+180)%360
+    from digitise_site_details import compass_dir
+    _,direction=compass_dir(math.sin(math.radians(aspect)), -math.cos(math.radians(aspect)))
+    data["gardens"].append(dict(id="GDN-R8-131",plotId=p["id"],pts=pts,
+        areaM2=round(area,1),sitePlanId=p["sitePlanId"],tone=1,
+        aspectDeg=aspect,aspectDir=direction,
+        geometryNote="Indicative lawn on the R8/R9 sales sheet. Legal boundaries unverified."))
+    for a,b in zip(pts,pts[1:]+pts[:1]):
+        data["fences"].append(dict(kind="timber_fence",p0=a,p1=b))
+    # Split the labelled parking court along the painted bay divider.
+    for i,ring in enumerate([
+        [(1712,357),(1718,351),(1728,361),(1722,367)],
+        [(1705,364),(1711,358),(1721,368),(1715,374)]
+    ]):
+        data["driveways"].append(dict(kind="block_paving",plotId=p["id"],bay=i+1,
+            sitePlanId=p["sitePlanId"],pts=[pt(*q) for q in ring]))
 
 def trace_r8_east(data):
     from georef_utils import apply_tf
@@ -1449,6 +1479,7 @@ def main() -> None:
     trace_r8_next(data)
     trace_r8_130(data)
     trace_r8_132(data)
+    trace_r8_131(data)
     trace_hazel_shared(data)
     trace_hazel_south(data)
     trace_larch_377(data)

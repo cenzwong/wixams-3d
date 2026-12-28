@@ -558,6 +558,21 @@ def main() -> None:
             depthM=round(math.hypot(dx,dz),2),orientationDeg=round(math.degrees(math.atan2(dx,-dz))%360,1),
             lat=round(ORIGIN_LAT-z/M_PER_LAT,6),lon=round(ORIGIN_LON+x/M_PER_LON,6),
             geometryNote="Indicative roof envelope from the R8/R9 sales sheet.")
+    # Plot 131 follows the L-shaped purple roof, not the old envelope
+    # extending across the garden. Vertices are original R8 sheet pixels.
+    p131 = r8["V2-BARRATT-R8-131"]
+    pts131 = [[round(v,2) for v in gu.apply_tf(tf_r8,*q)]
+              for q in [(1677,388),(1684,379),(1692,385),(1702,371),
+                        (1710,371),(1733,393),(1713,418),(1697,418)]]
+    x,z = [round(v,2) for v in gu.polygon_centroid(pts131)]
+    _,w,d,_ = gu.min_area_rect([tuple(q) for q in pts131])
+    dx,dz = [v-u for u,v in zip(pts131[0],pts131[1])]
+    gx,gz = gu.apply_tf(tf_r8,1675,367)
+    front = (math.degrees(math.atan2(gx-x, -(gz-z)))+180)%360
+    p131.update(x=x,z=z,footprint=pts131,widthM=round(min(w,d),2),
+        depthM=round(max(w,d),2),orientationDeg=round(front,1),
+        lat=round(ORIGIN_LAT-z/M_PER_LAT,6),lon=round(ORIGIN_LON+x/M_PER_LON,6),
+        geometryNote="Indicative L-shaped roof traced on the R8/R9 sheet. Boundaries unverified.")
     # Plot 123 has an L-shaped roof east of the two-column parking court.
     p123 = r8["V2-BARRATT-123"]
     pts123 = [[round(v,2) for v in gu.apply_tf(tf_r8,1730+x/6,150+y/6)]

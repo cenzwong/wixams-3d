@@ -175,3 +175,8 @@ the same trace to the raw DWH records.
 Cromwell Phase 2 component 36 spans two separate roofs. The trace publishes
 two parts with the same total estimated unit count. Confirm the approved
 unit schedule before treating either part as a verified plot.
+
+For R8 Plot 131, use the original 2048px sales sheet to trace the L-shaped
+roof in `realign_barratt_2b.py` and the lawn and numbered bays in
+`build_site_details.py`. The adjacent small building is excluded from the
+lawn. Keep the road warning until the OSM centreline and kerb are reconciled.

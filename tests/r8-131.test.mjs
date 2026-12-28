@@ -1,0 +1,18 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+const read=p=>JSON.parse(readFileSync(p,'utf8'));
+test('R8 131 uses the L-shaped roof and a reviewed lawn with two bays',()=>{
+  const p=read('public/data/willow-grove-plots.json').plots.find(p=>p.id==='V2-BARRATT-R8-131');
+  const t=read('scripts/developer_plans_locked.json').transforms.barratt_r8_r9;
+  const d=t.a*t.a+t.b*t.b;
+  const expected=[[1677,388],[1684,379],[1692,385],[1702,371],[1710,371],[1733,393],[1713,418],[1697,418]];
+  assert.equal(p.footprint.length,expected.length);
+  p.footprint.forEach(([x,z],i)=>{
+    const u=(t.a*(x-t.tx)+t.b*(z-t.ty))/d,v=(-t.b*(x-t.tx)+t.a*(z-t.ty))/d;
+    assert.ok(Math.hypot(u-expected[i][0],v-expected[i][1])<0.05);
+  });
+  const details=read('public/data/site-details.json');
+  assert.equal(details.gardens.find(g=>g.id==='GDN-R8-131').reviewStatus,'indicative');
+  assert.equal(details.driveways.filter(d=>d.plotId===p.id&&d.bay).length,2);
+});
