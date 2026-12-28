@@ -49,3 +49,12 @@ test('R8 148–153 records road conflicts and publishes clear courts', () => {
       .map(b => b.bay).sort(), [1,2]);
   }
 });
+
+test('R8 154 and 156–162 retain marked bays; 155 lacks a parcel', () => {
+  const details = JSON.parse(readFileSync('public/data/site-details.json', 'utf8'));
+  for (const n of [154,156,157,158,159,160,161,162]) {
+    assert.deepEqual(details.driveways.filter(b => b.plotId === 'V2-BARRATT-' + n && b.bay)
+      .map(b => b.bay).sort(), [1,2], String(n));
+  }
+  assert.equal(details.driveways.filter(b => b.plotId === 'V2-BARRATT-155' && b.bay).length, 0);
+});

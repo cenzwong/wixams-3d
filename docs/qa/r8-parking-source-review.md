@@ -66,3 +66,11 @@ current OSM road geometry intersects them. Their source traces remain in
 the script and the conflicts are recorded in generated metadata. Courts
 150, 151 and 153 are published. Resolve the road registration against a
 reliable current plan before releasing the withheld spaces.
+
+## R8 plots 154 and 156–162
+
+Traced tandem and side-by-side spaces from the printed dividers. The
+161 roof edge required a shorter trace. Plot 155 has printed spaces but
+no matching parcel in the current plot dataset, so its spaces remain
+unassigned pending parcel reconciliation. All eight assigned courts pass
+the generated-data checks.
