@@ -25,6 +25,7 @@ const barrattTypes = new Map([
   ['Hesketh', 'https://assets.barratthomes.co.uk/pdfbrochures/h644401.pdf#page=13'],
   ['Ennerdale', 'https://www.barratthomes.co.uk/new-homes/dev003000-kensington-gate/plot-85-ha40985/'],
   ['Kingsville', 'https://www.barratthomes.co.uk/range/the-kingsville/'],
+  ['Wincham 2', 'https://www.barratthomes.co.uk/new-homes/dev-002613-barratt-homes-at-priors-hall-park/plot-146-h8703146/'],
   ['Woodcote', 'https://www.barratthomes.co.uk/range/the-woodcote/'],
   ['Alderney', 'https://www.barratthomes.co.uk/range/the-alderney/'],
   ['Chester', 'https://www.barratthomes.co.uk/range/the-chester/'],
