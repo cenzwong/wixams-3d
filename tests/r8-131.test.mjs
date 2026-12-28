@@ -272,13 +272,20 @@ test('Northern R8 parking courts retain two distinct numbered bays per home',()=
     'V2-BARRATT-R8-290','V2-BARRATT-R8-291','V2-BARRATT-R8-292',
     'V2-BARRATT-R8-293','V2-BARRATT-R8-294','V2-BARRATT-R8-295','V2-BARRATT-338']){
     const bays=d.driveways.filter(b=>b.plotId===id && b.bay).sort((a,b)=>a.bay-b.bay);
-    if (['V2-BARRATT-287','V2-BARRATT-288','V2-BARRATT-R8-289'].includes(id)) {
-      assert.equal(bays.length,0,id);
-      assert.deepEqual(d.metadata.numberedBayRoadConflicts.filter(b=>b.plotId===id).map(b=>b.bay).sort(),[1,2],id);
-    } else {
-      assert.deepEqual(bays.map(b=>b.bay),[1,2],id);
-      assert.ok(bays.every(b=>b.pts.length===4));
-    }
+    assert.deepEqual(bays.map(b=>b.bay),[1,2],id);
+    assert.ok(bays.every(b=>b.pts.length===4));
   }
   assert.equal(d.gardens.find(g=>g.id==='GDN-R8-338').reviewStatus,'indicative');
+});
+test('Rosemary Lane court and its south arm share the reviewed junction',()=>{
+  const roads=read('public/data/town-context.json').roads.filter(r=>r.name==='Rosemary Lane' && r.alignmentSource);
+  assert.equal(roads.length,2);
+  const same=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1])<0.02;
+  assert.ok(roads[0].pts.some(a=>roads[1].pts.some(b=>same(a,b))));
+  const d=read('public/data/site-details.json');
+  for(const n of [287,288]) assert.equal(d.driveways.filter(b=>b.plotId==='V2-BARRATT-'+n&&b.bay).length,2);
+  for(const n of [334,335,336]) {
+    const p=read('public/data/willow-grove-plots.json').plots.find(p=>p.id==='V2-BARRATT-'+n);
+    assert.equal(p.geometryAccuracy,'site_plan_gcp_aligned');
+  }
 });

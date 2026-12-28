@@ -972,6 +972,35 @@ def main() -> None:
         tw2_poly = _hull_for_plots(tw2_plots, pad=6.0)
         coverage_entries.append(("parcel-tw2", tw2_poly, _bbox(tw2_poly, 1.0)))
 
+    # Rosemary Lane north court. The OSM centreline crosses the numbered bays.
+    # Align only the shared nodes visible on the 2048px R8 sales sheet.
+    # The adjoining branch uses the same junction, preserving connectivity.
+    r8_tf = json.loads((REPO / "scripts/developer_plans_locked.json").read_text())["transforms"]["barratt_r8_r9"]
+    rosemary_nodes = [(1220,173,1220,195),(1288,171,1288,190),(1407,170,1407,185)]
+    for road in all_merged_roads:
+        if road.get("source") != "osm" or road.get("name") != "Rosemary Lane":
+            continue
+        changed = False
+        for i, point in enumerate(road["pts"]):
+            u,v = gu.inv_tf(r8_tf,*point)
+            for old_u,old_v,new_u,new_v in rosemary_nodes:
+                if math.hypot(u-old_u,v-old_v) < 2:
+                    road["pts"][i] = [round(w,2) for w in gu.apply_tf(r8_tf,new_u,new_v)]
+                    changed = True
+                    break
+        # The south arm bends east around the 329 garden. Its north
+        # endpoint is shared with the horizontal court above.
+        pts = road["pts"]
+        if len(pts) == 3:
+            u0,v0 = gu.inv_tf(r8_tf,*pts[0])
+            u1,v1 = gu.inv_tf(r8_tf,*pts[-1])
+            if abs(u1-1288)<2 and abs(v1-190)<2 and v0>320:
+                pts[1:1] = [[round(w,2) for w in gu.apply_tf(r8_tf,u,v)]
+                            for u,v in [(1307,245),(1308,220)]]
+                changed = True
+        if changed:
+            road["alignmentSource"] = "Barratt R8/R9 May 2025 sales sheet, indicative centreline"
+
     plan_roads = [
         r for r in all_merged_roads
         if r.get("source") in ("developer_site_plan", "masterplan_2025")

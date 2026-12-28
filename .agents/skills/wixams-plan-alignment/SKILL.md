@@ -326,3 +326,12 @@ Northern R8 numbered bays at 287–295 and 338 are traced from the sales
 sheet. Bays 287–289 intersect the current Rosemary Lane road model and
 remain withheld. The published metadata records numbered bay road conflicts
 by plot and bay. Check the road kerbs before releasing these bays.
+
+The R8 sheet shows Rosemary Lane's north court at source pixels
+(1220,195), (1288,190), (1407,185). Align the shared OSM junction and
+south arm to the local sheet centreline. This releases the 287–289 bays
+previously withheld against the old road. Trace adjacent 328, 329, 334,
+335 and 336 roofs to avoid relying on misassigned OSM envelopes.
+The nominal carriageway warning count is 55, including 329. Lawn 328
+remains withheld for road clearance. Verify kerbs before treating this
+local alignment as surveyed geometry.

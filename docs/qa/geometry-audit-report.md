@@ -6,8 +6,8 @@
 | --- | ---: |
 | Total building/plot records | 1506 (341 Barratt + 1165 dev plans) |
 | Total road polylines | 1290 |
-| Carriageway collisions (>0.10 m, vertices + edges) | 54 (dev/plan: 5, osm: 49) |
-| Kerb-only overlaps (outside asphalt) | 38 |
+| Carriageway collisions (>0.10 m, vertices + edges) | 55 (dev/plan: 5, osm: 50) |
+| Kerb-only overlaps (outside asphalt) | 39 |
 | Genuine building-vs-building overlaps | 4 |
 | Shared-wall terrace contacts (<0.5 m² & <5%) | 24 |
 | Zero-nudge max raw→output displacement | 0.0000 m (0/1159 >2 cm) |
@@ -27,7 +27,7 @@
 | `dwh-31-ph2` | 1 |
 | `greenway-view` | 1 |
 | `parcel-32` | 2 |
-| `r8-r9` | 39 |
+| `r8-r9` | 40 |
 | `royal-gardens` | 6 |
 
 ## Alignment QA Grades (target: check RMSE ≤ 2.0 m, max ≤ 4.0 m, ≥ 3 checks)
