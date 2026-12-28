@@ -267,3 +267,7 @@ R8 208–210 follow the sales-sheet roofs. All three candidate lawns remain
 withheld for road clearance. The nominal OSM service-road corridor intersects
 208 and 209; check surveyed kerbs before changing that road. Source traces
 remain illustrative and do not establish construction status.
+
+R8 214–216 use the source roof and lawn outlines. The orange pair shares
+a roof edge. The sheet labels 211 and 212, but the current home inventory
+has no matching records. Leave those identities unresolved pending evidence.

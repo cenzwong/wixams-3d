@@ -171,3 +171,13 @@ test('R8 208–210 retain source roofs while road-conflicting lawns stay hidden'
     assert.equal(garden.conflict,'road');
   }
 });
+test('R8 214–216 keep separate lawns and the paired roof edge',()=>{
+  const plots=read('public/data/willow-grove-plots.json').plots;
+  const gardens=read('public/data/site-details.json').gardens;
+  const roof=n=>plots.find(p=>p.id==='V2-BARRATT-'+n).footprint;
+  assert.deepEqual(roof(215)[1],roof(216)[0]);
+  assert.deepEqual(roof(215)[2],roof(216)[3]);
+  for(const n of [214,215,216]){
+    assert.equal(gardens.find(g=>g.id==='GDN-R8-'+n).reviewStatus,'indicative');
+  }
+});
