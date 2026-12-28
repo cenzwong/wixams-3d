@@ -299,3 +299,7 @@ shares source vertices. Lawn 265 is withheld for building clearance and
 The R8 image also labels 249–253, but the live R8 inventory ends at 247
 in this area. The same numbers belong to distinct 3.1 (2B) records.
 Do not associate those records with the R8 sheet without parcel evidence.
+
+R8 272–273 retain distinct source roofs and lawns. Labels 274–276 are
+visible on the sheet but have no corresponding R8 inventory records in this
+area. Do not reuse 3.1 (2B) records for them. Nominal road warnings are 52.

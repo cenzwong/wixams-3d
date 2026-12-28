@@ -234,3 +234,11 @@ test('R8 265–271 keep terrace roof edges and withheld clearance conflicts',()=
     assert.deepEqual(roof(n)[2],roof(n+1)[3]);
   }
 });
+test('R8 272–273 retain separate source roofs and lawns',()=>{
+  const plots=read('public/data/willow-grove-plots.json').plots;
+  const gardens=read('public/data/site-details.json').gardens;
+  for(const n of [272,273]){
+    assert.equal(plots.find(p=>p.id==='V2-BARRATT-'+n).geometryAccuracy,'site_plan_gcp_aligned');
+    assert.equal(gardens.find(g=>g.id==='GDN-R8-'+n).reviewStatus,'indicative');
+  }
+});
