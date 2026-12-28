@@ -116,6 +116,35 @@ def trace_hazel_blue(data):
                 sitePlanId=p["sitePlanId"],pts=coords))
 
 
+def trace_r8_next(data):
+    from georef_utils import apply_tf
+    tf = json.loads((REPO / "scripts/developer_plans_locked.json").read_text())["transforms"]["barratt_r8_r9"]
+    plots = json.loads((DST.parent / "willow-grove-plots.json").read_text())["plots"]
+    def pt(x,y):
+        return [round(v,2) for v in apply_tf(tf,1600+x/6,200+y/6)]
+    traces = {
+        127: ([(620,365),(555,425)], [(270,242),(310,204),(485,376),(445,418)]),
+        128: ([(505,580),(425,650)], [(230,280),(270,242),(445,418),(405,460)]),
+        129: ([(425,650),(355,725)], [(12,510),(76,475),(218,651),(154,686)]),
+    }
+    for number,(tail,bay) in traces.items():
+        p=next(p for p in plots if p["id"]=="V2-BARRATT-R8-"+str(number))
+        pts=p["footprint"][:2]+[pt(*q) for q in tail]
+        area=abs(sum(x*v-u*z for (x,z),(u,v) in zip(pts,pts[1:]+pts[:1])))/2
+        data["gardens"].append(dict(id="GDN-R8-"+str(number),plotId=p["id"],pts=pts,
+            areaM2=round(area,1),sitePlanId=p["sitePlanId"],tone=number%3,
+            aspectDeg=(p["orientationDeg"]+180)%360,aspectDir="S",
+            geometryNote="Indicative enclosure from Barratt R8/R9 sales sheet."))
+        for a,b in zip(pts[1:],pts[2:]+pts[:1]):
+            data["fences"].append(dict(kind="timber_fence",p0=a,p1=b))
+        a,b,c,d=[pt(*q) for q in bay]
+        m=tuple((u+v)/2 for u,v in zip(a,d))
+        n=tuple((u+v)/2 for u,v in zip(b,c))
+        for i,ring in enumerate(((a,b,n,m),(m,n,c,d))):
+            data["driveways"].append(dict(kind="block_paving",plotId=p["id"],bay=i+1,
+                sitePlanId=p["sitePlanId"],pts=ring))
+
+
 def trace_r8_east(data):
     from georef_utils import apply_tf
     tf = json.loads((REPO / "scripts/developer_plans_locked.json").read_text())["transforms"]["barratt_r8_r9"]
@@ -1369,6 +1398,7 @@ def main() -> None:
     trace_hazel_402(data)
     trace_hazel_404(data)
     trace_r8_east(data)
+    trace_r8_next(data)
     trace_hazel_shared(data)
     trace_hazel_south(data)
     trace_larch_377(data)

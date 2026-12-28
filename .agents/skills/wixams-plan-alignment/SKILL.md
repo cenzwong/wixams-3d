@@ -114,3 +114,8 @@ For R8 124 and 126, check the individual parking columns against the
 neighbouring garages as well as the roofs. The 126 rear boundary must stop
 before the garage footprints. A source-labelled bay and a clear polygon are
 both required for the linked trace queue. Run the R8 regression after changes.
+
+For R8 127–129 use the 600% crop at (1600,200). The two
+parking columns between the orange roofs serve 127 and 128 separately.
+Trace 129 on the opposite side of the lower roof. Check the 126/127
+garden seam for overlaps. Keep the garden bounds indicative.

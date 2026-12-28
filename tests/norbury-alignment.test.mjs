@@ -600,3 +600,12 @@ test('R8 124 and 126 preserve traced gardens and labelled bays',()=>{
     assert.deepEqual(driveways.filter(d=>d.plotId===g.plotId).map(d=>d.bay),[1,2]);
   }
 });
+
+test('R8 127–129 retain separate gardens and parking columns',()=>{
+  const {gardens,driveways}=read('public/data/site-details.json');
+  for(const n of [127,128,129]){
+    const g=gardens.find(g=>g.id==='GDN-R8-'+n);
+    assert.equal(g.reviewStatus,'indicative');
+    assert.deepEqual(driveways.filter(d=>d.plotId===g.plotId).map(d=>d.bay),[1,2]);
+  }
+});
