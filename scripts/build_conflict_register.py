@@ -18,6 +18,17 @@ REVIEW_NOTES = {
 
 
 
+# The corridor audit uses a nominal width. These source-sheet reviews do not
+# establish surveyed kerbs or legal plot boundaries.
+ROAD_REVIEW_NOTES = {
+    'V3-V32-BLDG-29': 'Blocked on seam registration: the Vistry B terrace is adjacent to the separately registered Greenway spine. Reconcile the two approved layouts at the junction before moving either.',
+    'V3-V32-BLDG-36': 'Blocked on seam registration: the Vistry B roof is beside the Greenway north loop. Verify the shared road edge against both revisions.',
+    'V3-GW-HOPKINS-28': 'Blocked on roof identity: the projected diamond straddles the road bend on the joint sheet. Confirm the roof against the original CAD polygon and plot schedule.',
+    'V4-BM-BLDG-18': 'The May 2026 sheet shows paired roofs behind the frontage. The nominal road corridor reaches the frontage; confirm the kerb and parking edge before changing it.',
+    'V4-BM-BLDG-19': 'The May 2026 sheet shows a roof beside the frontage parking. The nominal road corridor is not a surveyed kerb; verify the edge before changing it.',
+}
+
+
 def read(path):
     return json.loads((ROOT / path).read_text())
 
@@ -58,6 +69,8 @@ def render():
         need = ('Check the surveyed road edge against the plan registration; OSM centreline is not a surveyed kerb.'
                 if hit['source'] == 'osm' else
                 'Check the road and roof on the matching plan revision before changing either.')
+        if hit['source'] != 'osm':
+            need = ROAD_REVIEW_NOTES.get(hit['id'], need)
         lines.append(f"| {hit['id']} | {label} ({hit['source']}) | {hit['depthM']} | "
                      f"{evidence(hit['id'])} | {need} |")
     lines += ['', '## Review limits', '',
