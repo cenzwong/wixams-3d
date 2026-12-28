@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {locationGroups, locationOptions, locationTrail, trailMarkup} from '../src/data/locationNavigation.js';
+import {locationGroups, locationOptions, locationTrail, trailMarkup, plotsAtLocation, locationForPlot, plotOptions} from '../src/data/locationNavigation.js';
 
 const villages=[{id:'v3',name:'Village 3 - Cromwell Place',category:'village'}];
 const parcels=[
@@ -20,4 +20,16 @@ test('unknown locations return town and labels are escaped',()=>{
   assert.deepEqual(locationTrail(groups,'missing').map(x=>x.id),['town']);
   assert.match(locationOptions(groups),/&lt;Village&gt;/);
   assert.doesNotMatch(trailMarkup(groups,'v'),/<Village>/);
+});
+
+test('plot selection respects developer and parcel identity',()=>{
+  const groups=locationGroups(villages,parcels.map((p,i)=>({...p,pts:[[0,0],[10,0],[10,10],[0,10]],sitePlanId:'s'+i})));
+  const plots=[
+    {id:'a',village:'v3',developer:'Tilia Homes',sitePlanId:'s0',x:4,z:4,plotNumber:'130'},
+    {id:'b',village:'v3',developer:'Hopkins Homes',sitePlanId:'s1',x:6,z:4,plotNumber:'129'}
+  ];
+  assert.deepEqual(plotsAtLocation(groups,parcels[0].id,plots).map(p=>p.id),['a']);
+  assert.equal(plotsAtLocation(groups,'greenway-view',plots).length,2);
+  assert.equal(locationForPlot(groups,plots[0]),parcels[0].id);
+  assert.match(plotOptions(plots,'a'),/value="a" selected/);
 });
