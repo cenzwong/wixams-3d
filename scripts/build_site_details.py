@@ -569,6 +569,10 @@ def trace_r8_numbered_bays(data):
     bays[247]=[[(735,450),(755,450),(755,468),(735,468)],
                [(755,450),(775,450),(775,468),(755,468)]]
     # The two bays below 234 and the angled pair north of 333.
+    # Plot 235 occupies the two separately labelled northern bays.
+    # Reuse the divider and southern edge of the adjacent 234 row.
+    bays[235]=[[(355,333),(378,333),(378,346),(359,346)],
+               [(378,333),(396,333),(397,346),(378,346)]]
     bays[234]=[[(359,346),(378,346),(378,359),(359,359)],
                [(378,346),(397,346),(397,359),(378,359)]]
     bays[333]=[[(1330,339),(1346,343),(1343,353),(1327,349)],
