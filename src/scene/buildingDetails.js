@@ -1,4 +1,3 @@
-import { isReviewedGarden } from '../data/reviewedLandscape.js';
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { RENDER_ORDER } from './layerStack.js';
@@ -85,7 +84,7 @@ export function buildBuildingDetailsLayer(allPlots = [], { context = null, siteD
   // 1) Index garden centroids by plotId for true rear-facade detection
   const gardenByPlot = new Map();
   for (const gd of siteDetails?.gardens || []) {
-    if (isReviewedGarden(gd) && gd.plotId && gd.pts?.length >= 3) {
+    if (gd.plotId && gd.pts?.length >= 3) {
       gardenByPlot.set(gd.plotId, polyCentroid(gd.pts));
     }
   }
