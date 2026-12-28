@@ -42,6 +42,7 @@ OUTPUT_SET = [
     "scripts/developer_plans_locked.json",
     "docs/site-plan-inventory.md",
     "docs/qa/alignment-batches.md",
+    "docs/qa/geometry-conflict-register.md",
 ]
 
 OPTIONAL_OUTPUTS = [
@@ -80,6 +81,8 @@ def run_pipeline() -> None:
         steps.append("qa_road_topology.py")
     if (SCRIPTS / "qa_geometry_audit.py").exists():
         steps.append("qa_geometry_audit.py")
+
+    steps.append("build_conflict_register.py")
 
     for step in steps:
         print(f"=== Running scripts/{step} ===", flush=True)

@@ -145,3 +145,9 @@ The shared roof was traced in `scripts/realign_barratt_2b.py`.
 Run `node --test tests/r8-roofs.test.mjs` and the geometry audit after edits.
 The sales sheet registration is approximate (held-out RMSE 5.14m).
 Do not infer legal boundaries or move OSM roads to eliminate a conflict.
+
+After a geometry audit, regenerate the conflict register with
+`python3 scripts/build_conflict_register.py`. It lists every detected
+overlap and carriageway conflict with source links and evidence requirements.
+Use `--check` to verify it. Add a specific review note only after examining
+the matching source. Do not treat a raster component ID as a sales plot number.
