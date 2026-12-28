@@ -245,3 +245,7 @@ road warning count is 41. Review the source and road edges independently.
 R8 193 follows the sales-sheet roof and lawn. The 194 label is visible on
 the sheet but has no corresponding home record. Keep it unmodelled until
 its identity is verified. Do not assume every printed label is a home.
+
+R8 204 follows the corner roof on the sales sheet. Its candidate garden
+is removed by building clearance, and the road warning remains open.
+Check adjacent geometry before publishing the garden.

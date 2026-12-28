@@ -152,3 +152,10 @@ test('R8 193 is traced without inventing a home for the 194 label',()=>{
   assert.equal(gardens.find(g=>g.id==='GDN-R8-193').reviewStatus,'indicative');
   assert.ok(!plots.some(p=>p.sitePlanId==='v2-barratt-r8r9-2025-sales' && String(p.plotNumber)==='194'));
 });
+
+test('R8 204 follows the corner roof and hides the unverified garden',()=>{
+  const plots=read('public/data/willow-grove-plots.json').plots;
+  const gardens=read('public/data/site-details.json').gardens;
+  assert.equal(plots.find(p=>p.id==='V2-BARRATT-204').geometryAccuracy,'site_plan_gcp_aligned');
+  assert.equal(gardens.find(g=>g.id==='GDN-R8-204'),undefined);
+});
