@@ -5,7 +5,7 @@ Rebuilt by `npm run data`. Linked means one indicative garden and at least one n
 | Plan or parcel | Records | Linked | Garden only | Shared review | Unreviewed |
 |---|---:|---:|---:|---:|---:|
 | tc-urban-civic-26-00991-rem | 6 | 0 | 0 | 6 | 0 |
-| v2-barratt-31-1b-sales | 61 | 57 | 0 | 0 | 4 |
+| v2-barratt-31-1b-sales | 61 | 58 | 1 | 0 | 2 |
 | v2-barratt-31-2b-sales | 149 | 147 | 0 | 0 | 2 |
 | v2-barratt-r8r9-2025-sales | 142 | 85 | 5 | 0 | 52 |
 | v2-dwh-barratt-parcel31-ph1 | 114 | 0 | 0 | 11 | 103 |
@@ -22,7 +22,7 @@ Rebuilt by `npm run data`. Linked means one indicative garden and at least one n
 
 ## Private boundaries
 
-304 indicative gardens and 1076 unique fence segments pass the display checks. 1388 inferred garden records stay off the map. A null revision means the sheet revision is unconfirmed.
+306 indicative gardens and 1089 unique fence segments pass the display checks. 1388 inferred garden records stay off the map. A null revision means the sheet revision is unconfirmed.
 
 Withheld traces
 
@@ -84,9 +84,13 @@ Four separate roof corners test local sheet agreement. They cannot establish sur
 
 - TC-COMMUNITY, TC-FOODSTORE, TC-GP-SURGERY, TC-NURSERY, TC-RETAIL-A, TC-RETAIL-B
 
+### v2-barratt-31-1b-sales · garden_only
+
+- V2-BARRATT-406
+
 ### v2-barratt-31-1b-sales · unreviewed
 
-- V2-BARRATT-406, V2-BARRATT-407, V2-BARRATT-408, V2-BARRATT-409
+- V2-BARRATT-408, V2-BARRATT-409
 
 ### v2-barratt-31-2b-sales · unreviewed
 

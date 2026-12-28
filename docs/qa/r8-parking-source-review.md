@@ -102,3 +102,9 @@ The 154, 237, 245 and 265 lawn outlines now follow their registered
 rear or side walls. Plot 154 remains withheld because of a road conflict.
 The other three pass clearance checks. Wall edges are excluded from
 the 154 fence segments. The outlines remain indicative.
+
+## Barratt 1B Hazel Road, 406–409
+
+Traced the 406–407 lawns against the rear walls and the two labelled
+parking spaces at 407–409. The 407 court was inset to clear both roofs.
+The 406 parking marks and 408–409 lawns remain for separate review.

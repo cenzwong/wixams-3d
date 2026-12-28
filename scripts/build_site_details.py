@@ -704,6 +704,43 @@ def trace_hazel_404(data):
             sitePlanId=p["sitePlanId"],pts=ring))
 
 
+def trace_hazel_1b_end(data):
+    from georef_utils import apply_tf
+    from digitise_site_details import compass_dir
+    tf=json.loads((REPO / "scripts/developer_plans_locked.json").read_text())["transforms"]["barratt_31_1b"]
+    plots=json.loads((DST.parent / "willow-grove-plots.json").read_text())["plots"]
+    def pt(q):
+        return [round(v,2) for v in apply_tf(tf,*q)]
+    tails={
+        406: [(969,596),(974,593),(994,621),(979,633),(961,640),(945,638),(931,626)],
+        407: [(1013,568),(1026,594),(1001,622),(974,593),(969,596)],
+    }
+    for n,tail in tails.items():
+        p=next(p for p in plots if p["id"]==f"V2-BARRATT-{n}")
+        pts=p["footprint"][:2]+[pt(q) for q in tail]
+        area=abs(sum(x*v-u*z for (x,z),(u,v) in zip(pts,pts[1:]+pts[:1])))/2
+        aspect,direction=compass_dir(math.sin(math.radians(p["orientationDeg"]+180)),
+                                     -math.cos(math.radians(p["orientationDeg"]+180)))
+        data["gardens"].append(dict(id=f"GDN-1B-{n}",plotId=p["id"],pts=pts,
+            areaM2=round(area,1),sitePlanId=p["sitePlanId"],tone=n%3,
+            aspectDeg=aspect,aspectDir=direction,
+            geometryNote="Indicative rear lawn from Barratt 1B Hazel Road."))
+        for a,b in zip(pts[1:],pts[2:]+pts[:1]):
+            data["fences"].append(dict(kind="timber_fence",p0=a,p1=b))
+    for n,corners in [
+        (407,[(930,536),(940,527),(975,578),(964,588)]),
+        (408,[(978,510),(991,501),(1020,546),(1007,556)]),
+        (409,[(1037,468),(1050,460),(1078,513),(1065,521)]),
+    ]:
+        p=next(p for p in plots if p["id"]==f"V2-BARRATT-{n}")
+        a,b,c,d=[pt(q) for q in corners]
+        m=tuple((u+v)/2 for u,v in zip(a,d))
+        k=tuple((u+v)/2 for u,v in zip(b,c))
+        for i,ring in enumerate(((a,b,k,m),(m,k,c,d))):
+            data["driveways"].append(dict(kind="block_paving",plotId=p["id"],bay=i+1,
+                sitePlanId=p["sitePlanId"],pts=ring))
+
+
 def trace_hazel_402(data):
     from georef_utils import apply_tf
     tf = json.loads((REPO / "scripts/developer_plans_locked.json").read_text())["transforms"]["barratt_31_1b"]
@@ -1923,6 +1960,7 @@ def main() -> None:
         raise FileNotFoundError(f"Missing canonical site details source: {SRC}")
     data = json.loads(SRC.read_text(encoding="utf-8"))
     trace_hazel_blue(data)
+    trace_hazel_1b_end(data)
     trace_hazel_402(data)
     trace_hazel_404(data)
     trace_r8_east(data)

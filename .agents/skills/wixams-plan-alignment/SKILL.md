@@ -407,3 +407,10 @@ For stepped rear walls, preserve the footprint corners and emit fences
 only on the exposed lawn edges. For side lawns, use the registered wall
 as the first edge and retain the source-sheet outer corners. Recheck
 roads and neighbouring structures before publishing.
+
+### Hazel Road 406–409
+
+Keep the 1B source transform separate from R8. Trace the stepped 406–407
+lawn boundary and the numbered 407–409 tandem courts. Check the narrow
+roof gaps against both adjoining footprints. Use a unique trace function
+name and verify each trace is called once.
