@@ -7,7 +7,7 @@ Rebuilt by `npm run data`. Linked means one indicative garden and at least one n
 | tc-urban-civic-26-00991-rem | 6 | 0 | 0 | 0 | 6 | 0 |
 | v2-barratt-31-1b-sales | 61 | 61 | 0 | 0 | 0 | 0 |
 | v2-barratt-31-2b-sales | 149 | 147 | 0 | 1 | 1 | 0 |
-| v2-barratt-r8r9-2025-sales | 142 | 88 | 2 | 0 | 0 | 52 |
+| v2-barratt-r8r9-2025-sales | 142 | 94 | 3 | 0 | 0 | 45 |
 | v2-dwh-barratt-parcel31-ph1 | 114 | 0 | 0 | 0 | 11 | 103 |
 | v2-dwh-barratt-parcel31-ph2 | 204 | 10 | 0 | 0 | 4 | 190 |
 | v2-dwh-willow-grove | 103 | 0 | 0 | 0 | 1 | 102 |
@@ -22,7 +22,7 @@ Rebuilt by `npm run data`. Linked means one indicative garden and at least one n
 
 ## Private boundaries
 
-308 indicative gardens and 1097 unique fence segments pass the display checks. 1387 inferred garden records stay off the map. A null revision means the sheet revision is unconfirmed.
+315 indicative gardens and 1115 unique fence segments pass the display checks. 1387 inferred garden records stay off the map. A null revision means the sheet revision is unconfirmed.
 
 Withheld traces
 
@@ -94,15 +94,14 @@ Four separate roof corners test local sheet agreement. They cannot establish sur
 
 ### v2-barratt-r8r9-2025-sales · garden_only
 
-- V2-BARRATT-146, V2-BARRATT-197
+- V2-BARRATT-146, V2-BARRATT-197, V2-BARRATT-319
 
 ### v2-barratt-r8r9-2025-sales · unreviewed
 
 - V2-BARRATT-123, V2-BARRATT-138, V2-BARRATT-154, V2-BARRATT-156, V2-BARRATT-157, V2-BARRATT-158, V2-BARRATT-159, V2-BARRATT-161, V2-BARRATT-163, V2-BARRATT-164, V2-BARRATT-165, V2-BARRATT-166
 - V2-BARRATT-168, V2-BARRATT-169, V2-BARRATT-170, V2-BARRATT-189, V2-BARRATT-204, V2-BARRATT-205, V2-BARRATT-206, V2-BARRATT-207, V2-BARRATT-208, V2-BARRATT-209, V2-BARRATT-210, V2-BARRATT-234
-- V2-BARRATT-271, V2-BARRATT-310, V2-BARRATT-311, V2-BARRATT-312, V2-BARRATT-313, V2-BARRATT-314, V2-BARRATT-315, V2-BARRATT-316, V2-BARRATT-317, V2-BARRATT-318, V2-BARRATT-319, V2-BARRATT-320
-- V2-BARRATT-321, V2-BARRATT-322, V2-BARRATT-327, V2-BARRATT-328, V2-BARRATT-329, V2-BARRATT-330, V2-BARRATT-331, V2-BARRATT-332, V2-BARRATT-334, V2-BARRATT-337, V2-BARRATT-R8-243, V2-BARRATT-R8-304
-- V2-BARRATT-R8-306, V2-BARRATT-R8-307, V2-BARRATT-R8-308, V2-BARRATT-R8-309
+- V2-BARRATT-271, V2-BARRATT-310, V2-BARRATT-311, V2-BARRATT-312, V2-BARRATT-313, V2-BARRATT-314, V2-BARRATT-315, V2-BARRATT-316, V2-BARRATT-317, V2-BARRATT-318, V2-BARRATT-327, V2-BARRATT-328
+- V2-BARRATT-329, V2-BARRATT-334, V2-BARRATT-337, V2-BARRATT-R8-243, V2-BARRATT-R8-304, V2-BARRATT-R8-306, V2-BARRATT-R8-307, V2-BARRATT-R8-308, V2-BARRATT-R8-309
 
 ### v2-dwh-barratt-parcel31-ph1 · unreviewed
 

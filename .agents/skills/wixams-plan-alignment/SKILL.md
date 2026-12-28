@@ -464,3 +464,7 @@ For R8 330–332, trace the paired roof divider and the numbered parking
 strips independently. Check the neighbouring 333 lawn against the outer
 edge of the 332 bays. Keep OSM matches as references and verify the
 regenerated geometry before publishing.
+
+For 319–322 and 330–332, start each lawn at the registered roof edge.
+Omit fences along the house wall and check the remaining outline against
+roads, numbered bays and neighbouring roofs. Treat these as indicative lawns.
