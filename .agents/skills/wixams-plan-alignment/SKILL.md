@@ -223,3 +223,9 @@ The R8 corner at 162–163 follows a bent shared roof on the sales sheet.
 The split is indicative. Lawn 162 passes display checks, while 163 remains
 withheld for a building conflict. Obtain a dimensioned plan before treating
 the party edge as a surveyed boundary.
+
+R8 south row 164–170 now uses the original sales-sheet roof traces.
+Only lawn 167 passes clearance. The others remain withheld for building
+conflicts. Five new nominal road warnings remain open. Tracing 167 also
+resolves the previous 166/167 overlap. Check surveyed road edges and
+adjacent building provenance before changing the remaining conflicts.

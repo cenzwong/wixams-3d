@@ -107,3 +107,12 @@ test('R8 corner 162–163 keeps a common roof edge and separates garden confiden
   assert.equal(gardens.find(g=>g.id==='GDN-R8-162').reviewStatus,'indicative');
   assert.equal(gardens.find(g=>g.id==='GDN-R8-163').reviewStatus,'withheld');
 });
+
+test('R8 south row 164–170 retains source roofs and clearance decisions',()=>{
+  const plots=read('public/data/willow-grove-plots.json').plots;
+  const gardens=read('public/data/site-details.json').gardens;
+  for(let n=164;n<=170;n++){
+    assert.equal(plots.find(p=>p.id==='V2-BARRATT-'+n).geometryAccuracy,'site_plan_gcp_aligned');
+    assert.equal(gardens.find(g=>g.id==='GDN-R8-'+n).reviewStatus,n===167?'indicative':'withheld');
+  }
+});

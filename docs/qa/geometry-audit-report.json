@@ -4,9 +4,9 @@
     "willowGrovePlots": 341,
     "developerPlanPlots": 1165,
     "totalRoads": 1290,
-    "carriagewayHits": 29,
+    "carriagewayHits": 34,
     "carriagewayHitsBySource": {
-      "osm": 24,
+      "osm": 29,
       "developer_site_plan": 5
     },
     "kerbOnlyHits": 37,
@@ -28,7 +28,7 @@
     "dwh-31-ph2": 1,
     "greenway-view": 1,
     "parcel-32": 2,
-    "r8-r9": 14,
+    "r8-r9": 19,
     "royal-gardens": 6
   },
   "carriagewayHits": [
@@ -202,6 +202,32 @@
       "depthM": 1.957
     },
     {
+      "id": "V2-BARRATT-164",
+      "parcel": "r8-r9",
+      "sitePlanId": "v2-barratt-r8r9-2025-sales",
+      "roadIndex": 350,
+      "segmentIndex": 0,
+      "roadId": null,
+      "roadName": null,
+      "source": "osm",
+      "cls": "residential",
+      "widthM": 5.5,
+      "depthM": 1.769
+    },
+    {
+      "id": "V2-BARRATT-170",
+      "parcel": "r8-r9",
+      "sitePlanId": "v2-barratt-r8r9-2025-sales",
+      "roadIndex": 378,
+      "segmentIndex": 2,
+      "roadId": null,
+      "roadName": "Sunflower Road",
+      "source": "osm",
+      "cls": "residential",
+      "widthM": 5.5,
+      "depthM": 1.377
+    },
+    {
       "id": "V2-BARRATT-31P2-4",
       "parcel": "dwh-31-ph2",
       "sitePlanId": "v2-dwh-barratt-parcel31-ph2",
@@ -293,6 +319,19 @@
       "depthM": 1.163
     },
     {
+      "id": "V2-BARRATT-165",
+      "parcel": "r8-r9",
+      "sitePlanId": "v2-barratt-r8r9-2025-sales",
+      "roadIndex": 350,
+      "segmentIndex": 0,
+      "roadId": null,
+      "roadName": null,
+      "source": "osm",
+      "cls": "residential",
+      "widthM": 5.5,
+      "depthM": 1.126
+    },
+    {
       "id": "V2-BARRATT-R8-131",
       "parcel": "r8-r9",
       "sitePlanId": "v2-barratt-r8r9-2025-sales",
@@ -369,6 +408,32 @@
       "cls": "residential",
       "widthM": 5.5,
       "depthM": 0.62
+    },
+    {
+      "id": "V2-BARRATT-166",
+      "parcel": "r8-r9",
+      "sitePlanId": "v2-barratt-r8r9-2025-sales",
+      "roadIndex": 350,
+      "segmentIndex": 0,
+      "roadId": null,
+      "roadName": null,
+      "source": "osm",
+      "cls": "residential",
+      "widthM": 5.5,
+      "depthM": 0.469
+    },
+    {
+      "id": "V2-BARRATT-167",
+      "parcel": "r8-r9",
+      "sitePlanId": "v2-barratt-r8r9-2025-sales",
+      "roadIndex": 350,
+      "segmentIndex": 0,
+      "roadId": null,
+      "roadName": null,
+      "source": "osm",
+      "cls": "residential",
+      "widthM": 5.5,
+      "depthM": 0.442
     },
     {
       "id": "V2-BARRATT-191",
