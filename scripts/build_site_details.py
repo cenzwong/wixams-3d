@@ -582,8 +582,8 @@ def trace_r8_numbered_bays(data):
         mid=(y0+y1)/2
         bays[n]=[[(x0,y0),(x1,y0),(x1,mid),(x0,mid)],
                  [(x0,mid),(x1,mid),(x1,y1),(x0,y1)]]
-    bays[319]=[[(1120,446),(1136,446),(1136,457),(1120,457)],
-               [(1136,446),(1150,446),(1150,457),(1136,457)]]
+    # The 319 marks overlap an unassigned OSM building in this registration.
+    # Retain them for review until that building is identified.
     bays[234]=[[(359,346),(378,346),(378,359),(359,359)],
                [(378,346),(397,346),(397,359),(378,359)]]
     # The north court has two 336 labels along the western column.
