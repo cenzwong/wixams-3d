@@ -31,7 +31,7 @@ at top left. These are inspection windows, not survey boundaries.
   from the large lawn label or assign both lower rows to 140.
 
 The 139–141 rows have passed the generated-data and collision checks.
-The 135–138 court remains a candidate pending individual tracing.
+The 136–138 pairs and one 135 bay now pass the generated-data checks. The second 135 bay intersects the corner roof in this registration and remains withheld pending a clearer source. No legal boundary is inferred.
 
 ## Release checks
 
