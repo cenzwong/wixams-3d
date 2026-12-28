@@ -255,3 +255,10 @@ generated alignment review queue. Keep per-frontage tests for specific
 geometry decisions. This avoids coupling an unrelated frontage test to
 the changing global list of withheld records. Run the same tests in CI
 before treating a local pass as deployment evidence.
+
+SVG map clicks, budget results and the Plot 476 shortcut now resolve through
+the same plot navigation path. Legacy place=476 links remain supported.
+Check the URL, breadcrumb and selected plot together when testing Back.
+The TW2-36 label occurs on two spatially separate apartment roofs. Retain
+their distinct IDs and estimated unit counts until the plot identities are
+verified. The plot identity test checks uniqueness across both datasets.
