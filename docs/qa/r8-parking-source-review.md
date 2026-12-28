@@ -56,3 +56,7 @@ The traced pair overlaps OSM garage 1502853447, so it remains unassigned.
 The (1455,720)–(1495,761) crop shows the diagonal 147 pair, which
 passes the collision checks. Verify the garage identity before changing
 the 146 registration.
+
+## R8 plots 148–149
+
+Traced the two printed spaces beside each roof from the R8 sales sheet in source pixels. The shared divider follows the diagonal frontage. Generated geometry passed the collision checks, build and tests in the source review workflow. The sheet remains indicative.

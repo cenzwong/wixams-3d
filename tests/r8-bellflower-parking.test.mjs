@@ -35,3 +35,11 @@ test('Sunflower Road 147 has two bays and 146 remains unassigned', () => {
   assert.deepEqual(bays(147).map(b => b.bay).sort(), [1,2]);
   assert.equal(bays(146).length, 0);
 });
+
+test('Sunflower Road 148–149 retain both marked spaces', () => {
+  const details = JSON.parse(readFileSync('public/data/site-details.json', 'utf8'));
+  for (const n of [148,149]) {
+    const bays = details.driveways.filter(b => b.plotId === 'V2-BARRATT-' + n && b.bay);
+    assert.deepEqual(bays.map(b => b.bay).sort(), [1,2], String(n));
+  }
+});
