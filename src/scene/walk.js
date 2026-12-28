@@ -1,4 +1,3 @@
-import { isReviewedBoundary } from '../data/reviewedLandscape.js';
 import * as THREE from 'three';
 
 function closest(x,z,[a,b],[c,d]) {
@@ -25,7 +24,6 @@ export function obstacles(plots,context,details,showFences=()=>true) {
   for(const p of plots) if(!p.roadConflict) add(p.footprint);
   for(const b of [...context.buildings,...context.waterPolys,...details.ponds]) add(b.pts);
   for(const f of details.fences) {
-    if (!isReviewedBoundary(f)) continue;
     const line=[f.p0,f.p1];
     fences.add(line);
     add(line);
