@@ -343,6 +343,19 @@ def _build_parcel_summary(plots: list[dict], *, extra_types: list[str] | None = 
 def main() -> None:
     dp_existing = json.load(open(DATA / "developer-plans.json", encoding="utf-8"))
     wg = json.load(open(DATA / "willow-grove-plots.json", encoding="utf-8"))
+    # Explicit source trace of the angled R8 plot 337 roof. The old
+    # footprint included part of the neighbouring numbered parking court.
+    # Reapply from source pixels on every run to keep regeneration stable.
+    roof_tf = json.load(open(REPO / "scripts/developer_plans_locked.json", encoding="utf-8"))["transforms"]["barratt_r8_r9"]
+    for plot in wg["plots"]:
+        if plot["id"] == "V2-BARRATT-337":
+            pixels = [(1400,216),(1418,216),(1421,212),(1441,229),
+                      (1441,232),(1426,247),(1417,240),(1400,240)]
+            fp = [[round(v, 2) for v in gu.apply_tf(roof_tf, *q)] for q in pixels]
+            plot["footprint"] = fp
+            plot["x"], plot["z"] = [round(v, 2) for v in gu.polygon_centroid(fp)]
+            plot["widthM"], plot["depthM"] = 10.0, 8.6
+            plot["geometryNote"] = "Indicative angled roof traced from Barratt R8/R9 sales sheet beside the 336/337 parking court."
     ctx = json.load(open(DATA / "town-context.json", encoding="utf-8"))
     gw = json.load(open(SCRATCH / "gw_digitised.json", encoding="utf-8"))
     other = json.load(open(SCRATCH / "other_developers_digitised.json", encoding="utf-8"))
