@@ -35,3 +35,15 @@ test('Source inventory displays the same geometry counts', () => {
   for (const key of ['totalPlots', 'osmMatchedCount', 'gcpAlignedOnlyCount'])
     assert.equal(summary[key], metadata[key]);
 });
+
+test('Angled 337 lawn meets its roof and remains clear of the parking court', () => {
+  const d = read('public/data/site-details.json');
+  const garden = d.gardens.find(g => g.id === 'GDN-R8-337');
+  assert.ok(garden);
+  assert.equal(garden.reviewStatus, 'indicative', garden.conflict);
+  assert.equal(garden.plotId, 'V2-BARRATT-337');
+  const roof = read('public/data/willow-grove-plots.json').plots.find(p => p.id === garden.plotId);
+  assert.deepEqual(garden.pts[0], roof.footprint[7]);
+  assert.deepEqual(garden.pts[1], roof.footprint[6]);
+  assert.deepEqual(garden.pts[2], roof.footprint[5]);
+});
