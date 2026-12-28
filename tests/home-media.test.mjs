@@ -19,3 +19,10 @@ test('same number or name elsewhere cannot inherit media', () => {
   }
   assert.equal(homeMediaForPlot(null), null);
 });
+
+test('Norbury links are restricted to the Barratt sales sheets',()=>{
+  const p={developer:'Barratt Homes',houseType:'Norbury',sitePlanId:'v2-barratt-31-1b-sales'};
+  assert.match(homeMediaForPlot(p).url,/barratthomes.co.uk/);
+  assert.equal(homeMediaForPlot({...p,developer:'David Wilson Homes'}),null);
+  assert.equal(homeMediaForPlot({...p,sitePlanId:'other'}),null);
+});

@@ -7,11 +7,27 @@ const types = new Map([
 ]);
 
 export function homeMediaForPlot(plot) {
+  if (plot?.developer === 'Barratt Homes' && plot.houseType === 'Norbury' &&
+      ['v2-barratt-31-1b-sales','v2-barratt-31-2b-sales'].includes(plot.sitePlanId)) {
+    return {
+      url: 'https://www.barratthomes.co.uk/range/the-norbury/',
+      credit: 'Barratt Homes',
+      rights: 'Publisher link only',
+      sourcePage: 'Standard floor plans and illustrative images',
+      alt: 'Barratt Homes Norbury representative home and floor plans',
+      label: 'Norbury · Developer floor plans and images',
+      note: 'Representative images and standard floor plans. Plot elevations and upgrades may differ.',
+    };
+  }
   if (!plot || plot.sitePlanId !== 'v3-tilia-hopkins-greenway-view-2025' ||
       plot.developer !== 'Tilia Homes' ||
       !types.get(plot.houseType)?.has(String(plot.plotNumber))) return null;
   return {
     url: brochure,
+    credit: 'Tilia Homes and Hopkins Homes',
+    rights: 'Publisher link only',
+    sourcePage: 'Site legend, page 8',
+    alt: plot.houseType + ' indicative developer brochure',
     label: 'Greenway View · Developer brochure (PDF)',
     note: 'Indicative type information. Check the plot-specific elevation and specification with the developer.',
   };

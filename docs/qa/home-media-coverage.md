@@ -1,0 +1,103 @@
+# Home-type resource coverage
+
+Publisher links are representative resources. Exact elevations and image reuse rights remain unverified. Generic records are excluded.
+
+| Developer | Type | Records | Publisher links |
+| --- | --- | ---: | ---: |
+| Barratt Homes | Alderney | 6 | 0 |
+| Barratt Homes | Alnmouth | 6 | 0 |
+| Barratt Homes | Alverton | 3 | 0 |
+| Barratt Homes | Ashburton | 6 | 0 |
+| Barratt Homes | Bewdley | 7 | 0 |
+| Barratt Homes | Brentford | 4 | 0 |
+| Barratt Homes | Camberley | 9 | 0 |
+| Barratt Homes | Chester | 18 | 0 |
+| Barratt Homes | Denby | 3 | 0 |
+| Barratt Homes | Denford | 18 | 0 |
+| Barratt Homes | Derwent | 5 | 0 |
+| Barratt Homes | Ellerton | 29 | 0 |
+| Barratt Homes | Ennerdale | 4 | 0 |
+| Barratt Homes | Hale | 19 | 0 |
+| Barratt Homes | Haversham | 5 | 0 |
+| Barratt Homes | Hesketh | 27 | 0 |
+| Barratt Homes | Kingsley | 19 | 0 |
+| Barratt Homes | Kingsville | 21 | 0 |
+| Barratt Homes | Lamberton | 12 | 0 |
+| Barratt Homes | Lutterworth | 5 | 0 |
+| Barratt Homes | Maidstone | 32 | 0 |
+| Barratt Homes | Marlowe | 5 | 0 |
+| Barratt Homes | Moresby | 8 | 0 |
+| Barratt Homes | Norbury | 22 | 22 |
+| Barratt Homes | Oxford | 2 | 0 |
+| Barratt Homes | Queensville | 24 | 0 |
+| Barratt Homes | Radleigh | 16 | 0 |
+| Barratt Homes | Richmond | 2 | 0 |
+| Barratt Homes | Wincham 2 | 1 | 0 |
+| Barratt Homes | Woodcote | 3 | 0 |
+| Bellway Homes | The Arkwright | 7 | 0 |
+| Bellway Homes | The Carlton | 2 | 0 |
+| Bellway Homes | The Claydon Apartments | 1 | 0 |
+| Bellway Homes | The Coppersmith | 3 | 0 |
+| Bellway Homes | The Faber | 1 | 0 |
+| Bellway Homes | The Goldsmith | 4 | 0 |
+| Bellway Homes | The Harper | 8 | 0 |
+| Bellway Homes | The Sculptor | 2 | 0 |
+| Bellway Homes | The Tailor | 2 | 0 |
+| Bellway Homes | The Tanner | 2 | 0 |
+| Bellway Homes | The Wainwright | 1 | 0 |
+| Bellway Homes | The Weaver | 2 | 0 |
+| David Wilson Homes | Archford | 6 | 0 |
+| David Wilson Homes | Avondale | 9 | 0 |
+| David Wilson Homes | Bayswater | 16 | 0 |
+| David Wilson Homes | Belstead | 4 | 0 |
+| David Wilson Homes | Blyford | 2 | 0 |
+| David Wilson Homes | Bradgate | 5 | 0 |
+| David Wilson Homes | Buckingham | 11 | 0 |
+| David Wilson Homes | Cannington | 10 | 0 |
+| David Wilson Homes | Easthorpe | 4 | 0 |
+| David Wilson Homes | Exeter | 4 | 0 |
+| David Wilson Homes | Fairway | 1 | 0 |
+| David Wilson Homes | Greenwood | 44 | 0 |
+| David Wilson Homes | Hadley | 6 | 0 |
+| David Wilson Homes | Hereford | 1 | 0 |
+| David Wilson Homes | Hertford | 18 | 0 |
+| David Wilson Homes | Holden | 25 | 0 |
+| David Wilson Homes | Ingleby | 24 | 0 |
+| David Wilson Homes | Kennett | 15 | 0 |
+| David Wilson Homes | Kirkdale | 8 | 0 |
+| David Wilson Homes | Manning | 10 | 0 |
+| David Wilson Homes | Moreton | 17 | 0 |
+| David Wilson Homes | Parkin | 3 | 0 |
+| David Wilson Homes | Wilford | 3 | 0 |
+| David Wilson Homes | Willow Grove Semi / Terrace | 3 | 0 |
+| David Wilson Homes | Wincham 2 | 4 | 0 |
+| David Wilson Homes | Wixams Falkirk | 1 | 0 |
+| Hopkins Homes | The Appleton | 2 | 0 |
+| Hopkins Homes | The Barnston | 5 | 0 |
+| Hopkins Homes | The Brundon | 4 | 0 |
+| Hopkins Homes | The Chappel | 4 | 0 |
+| Hopkins Homes | The Eaton | 14 | 0 |
+| Hopkins Homes | The Flatford | 7 | 0 |
+| Hopkins Homes | The Gosfield | 2 | 0 |
+| Hopkins Homes | The Heacham | 6 | 0 |
+| Hopkins Homes | The Hopton | 2 | 0 |
+| Hopkins Homes | The Keswick | 3 | 0 |
+| Hopkins Homes | The Lynford | 5 | 0 |
+| Hopkins Homes | The Southorpe | 9 | 0 |
+| Taylor Wimpey | Cromwell Place (Ph 1) Apartments | 12 | 0 |
+| Taylor Wimpey | Cromwell Place (Ph 2) Apartments | 4 | 0 |
+| Tilia Homes | Hollingford House (9 Apartments) | 1 | 1 |
+| Tilia Homes | The Ashleworth | 2 | 0 |
+| Tilia Homes | The Bideford | 14 | 0 |
+| Tilia Homes | The Chelford | 2 | 0 |
+| Tilia Homes | The Glemford | 13 | 0 |
+| Tilia Homes | The Hartwood | 8 | 8 |
+| Tilia Homes | The Lingwood | 2 | 0 |
+| Tilia Homes | The Moulton | 2 | 0 |
+| Tilia Homes | The Rensford | 6 | 0 |
+| Tilia Homes | The Sandford | 4 | 0 |
+| Tilia Homes | The Wickmere | 1 | 1 |
+| Urban&Civic (Proposed) | Community Centre & Library | 1 | 0 |
+| Urban&Civic (Proposed) | Day Nursery | 1 | 0 |
+| Urban&Civic (Proposed) | Food Store / Supermarket | 1 | 0 |
+| Urban&Civic (Proposed) | GP Surgery | 1 | 0 |

@@ -49,3 +49,7 @@ development guide as a dwelling price. Run `tests/price-evidence.test.mjs`.
 Follow `docs/qa/comparable-sales.md` before adding transactions. Match
 dwelling attributes independently, deduplicate, exclude partial shares and
 keep asking prices separate. Run `tests/comparable-sales.test.mjs`.
+
+Regenerate the named-type coverage table with
+`node scripts/report_home_media.mjs`. Run it with `--check` after changes.
+A publisher link is not permission to embed an image.
