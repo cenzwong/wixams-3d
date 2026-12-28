@@ -1,0 +1,33 @@
+name: R8 source review
+on:
+  push:
+    branches: [qa/r8-bellflower-parking-review]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - name: Regenerate and verify
+        run: |
+          npm run data
+          npm test
+          npm run data:check
+          npm run build
+      - name: Export generated review files
+        run: |
+          python3 - <<'PY'
+          import base64, gzip, subprocess
+          from pathlib import Path
+          paths = subprocess.check_output(['git','diff','--name-only'], text=True).splitlines()
+          for path in paths:
+              encoded = base64.b64encode(gzip.compress(Path(path).read_bytes(), mtime=0)).decode()
+              chunks = [encoded[i:i+6000] for i in range(0,len(encoded),6000)]
+              for i, chunk in enumerate(chunks):
+                  print(f'WIXAMS_FILE {path} {i}/{len(chunks)} {chunk}')
+          PY
