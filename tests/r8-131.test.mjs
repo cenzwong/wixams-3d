@@ -45,3 +45,13 @@ test('R8 138 keeps the roof clear of the road and leaves the garden unverified',
   assert.equal(details.driveways.filter(d=>d.plotId===p.id&&d.bay).length,1);
   assert.ok(!details.gardens.some(g=>g.plotId===p.id&&g.reviewStatus==='indicative'));
 });
+test('R8 139 and 140 share a roof edge and keep separate lawns',()=>{
+  const plots=read('public/data/willow-grove-plots.json').plots;
+  const gardens=read('public/data/site-details.json').gardens;
+  const roof=n=>plots.find(p=>p.id==='V2-BARRATT-'+n).footprint;
+  assert.deepEqual(roof(139)[3],roof(140)[0]);
+  assert.deepEqual(roof(139)[2],roof(140)[1]);
+  for(const n of [139,140]){
+    assert.equal(gardens.find(g=>g.id==='GDN-R8-'+n).reviewStatus,'indicative');
+  }
+});

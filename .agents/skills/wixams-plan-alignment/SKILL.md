@@ -196,3 +196,6 @@ The review queue distinguishes linked traces, garden-only records,
 shared or non-residential review, and unreviewed records. A shared review
 entry still needs source verification. R8 138 has a roof and one bay
 trace. Its private garden remains unverified.
+
+R8 139–140 share the traced roof edge. Keep the two lawns separate
+and exclude the adjacent garage footprints from the visible garden polygons.
