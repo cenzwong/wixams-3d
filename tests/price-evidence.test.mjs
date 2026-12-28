@@ -56,3 +56,18 @@ test('budget sorting keeps unknowns last in both directions and combines type fi
   assert.equal(budgetMatch(base,{maxRate:'invalid'}).status,'outside');
   assert.equal(budgetMatch(base,{minPrice:-1}).status,'outside');
 });
+
+
+test('Norbury planning references remain opt-in and never become verified plot areas',()=>{
+  const plots=JSON.parse(readFileSync('public/data/willow-grove-plots.json','utf8')).plots;
+  const p=plots.find(p=>p.id==='V2-BARRATT-476');
+  assert.equal(p.internalArea,undefined);
+  assert.equal(p.areaReference.sources.length,2);
+  assert.equal(budgetMatch(p,{maxRate:'400'}).status,'unknown');
+  const r=budgetMatch(p,{maxRate:'400',areaMode:'reference'});
+  assert.equal(r.status,'possible');
+  assert.equal(r.areaEstimated,true);
+  assert.equal(r.rate,409995/1117);
+  assert.equal(r.highRate,409995/1106);
+  assert.equal(budgetMatch(p,{maxRate:'350',areaMode:'reference'}).status,'outside');
+});

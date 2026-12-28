@@ -288,7 +288,13 @@ export function budgetMatch(p, limits = {}) {
   const sqft = area?.source && area.scope === 'unit' && area.basis &&
     Number.isFinite(area.value) &&
     (area.unit === 'm²' ? area.value * 10.7639 : area.unit === 'ft²' ? area.value : null);
-  const valid = Number.isFinite(sqft) && sqft > 0;
+  const ref = p.areaReference;
+  const useRef = !(Number.isFinite(sqft) && sqft > 0) && limits.areaMode === 'reference' &&
+    ref?.unit === 'ft²' && ref.sources?.length && ref.basis &&
+    Number.isFinite(ref.min) && Number.isFinite(ref.max) && ref.min > 0 && ref.max >= ref.min;
+  const areaLow = useRef ? ref.min : sqft;
+  const areaHigh = useRef ? ref.max : sqft;
+  const valid = Number.isFinite(areaLow) && areaLow > 0;
   const values = [limits.minPrice,limits.maxPrice,limits.minRate,limits.maxRate].filter(hasLimit).map(Number);
   if (values.some(v => !Number.isFinite(v) || v < 0)) return {status:'outside'};
   const min = Number(limits.minPrice || 0), max = upperLimit(limits.maxPrice);
@@ -296,12 +302,12 @@ export function budgetMatch(p, limits = {}) {
   if (start > end) return {status:'outside'};
   if (hasLimit(limits.minRate) || hasLimit(limits.maxRate)) {
     if (!valid) return unknown;
-    start = Math.max(start,Number(limits.minRate || 0)*sqft);
-    end = Math.min(end,upperLimit(limits.maxRate)*sqft);
+    start = Math.max(start,Number(limits.minRate || 0)*areaLow);
+    end = Math.min(end,upperLimit(limits.maxRate)*areaHigh);
     if (start > end) return {status:'outside'};
   }
-  return {status: exact ? 'asking' : start>lo || end<hi ? 'possible' : 'guide',
-    price:lo, rate:valid ? lo/sqft : null, highRate:valid ? hi/sqft : null};
+  return {status: useRef && (hasLimit(limits.minRate) || hasLimit(limits.maxRate)) ? 'possible' : exact ? 'asking' : start>lo || end<hi ? 'possible' : 'guide',
+    price:lo, areaEstimated:Boolean(useRef), rate:valid ? lo/areaHigh : null, highRate:valid ? hi/areaLow : null};
 }
 
 export function budgetResults(plots, criteria = {}) {

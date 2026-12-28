@@ -12,7 +12,7 @@ Run the development or built site, including a URL ending in #fallback=svg. At 3
 ## Protect evidence quality
 
 - Keep development ranges on parcel cards. Retain dated asking prices, guides and verified achieved sales as separate categories. Sold status alone does not establish a sale amount.
-- In src/data/filters.js and src/ui/budget.js compare one full dwelling at a time. Exclude partial shares and block prices. Require a sourced unit-level internal area and measurement basis. Convert m² to ft² with 10.7639. Missing or zero area remains unknown.
+- In src/data/filters.js and src/ui/budget.js compare one full dwelling at a time. Exclude partial shares and block prices. Require a sourced unit-level internal area and measurement basis. Convert m² to ft² with 10.7639. Missing or zero area remains unknown. Reference designs from other applications may only be used with explicit opt-in, an estimated range and source links. They never establish a verified plot area.
 - Check that £360,000 / 900 ft² passes an inclusive £400 cap. Count unknowns separately, mark a range crossing a limit as possible, and verify that the list and map select the same IDs. Test clear filters and no results.
 
 Run node --test tests/garden-review.test.mjs tests/svg-navigation.test.mjs tests/price-evidence.test.mjs and the full suite. Reference commits 38d0359, 73a82db, a991c1e and 703b1c7 cover the original changes.

@@ -40,10 +40,11 @@ export function budgetPanel(plots, refresh, select, compact=false) {
   field('maxPrice','Max £');
   field('minRate','Min £/ft²');
   field('maxRate','Max £/ft²');
+  field('areaMode','Area evidence',['verified','reference']);
   if (!plots.some(p => p.internalArea)) {
     const note = document.createElement('small');
     note.className = 'span-2';
-    note.textContent = 'No verified internal areas in this view. £/ft² filters exclude unknowns.';
+    note.textContent = 'No verified internal areas in this view. Reference estimates are opt-in and may differ from the plot.';
     grid.append(note);
   }
   field('evidence','Evidence',['all','asking','guide','possible','unknown']);
@@ -94,6 +95,7 @@ export function budgetPanel(plots, refresh, select, compact=false) {
         button.textContent = (p.plotNumber || p.id)+' · '+p.houseType+' · '+(p.salesStatus || 'status unknown')+
           ' · '+(row.status==='unknown' ? 'No comparable price' : formatPlotPrice(p))+
           (row.status==='possible' ? ' · possible match' : '')+
+          (row.areaEstimated ? ' · reference area estimate' : '')+
           (row.rate ? ' · £'+Math.round(row.rate)+(row.highRate!==row.rate?'–'+Math.round(row.highRate):'')+'/ft²' : '');
         button.onclick = () => select(p);
         list.append(button);

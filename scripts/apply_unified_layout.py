@@ -1026,6 +1026,19 @@ def main() -> None:
                         priceFormatted="Plot price unknown", priceBasis="not_published",
                         priceSource=None)
 
+    # Reference designs from another planning application, not a measured
+    # area for Plot 476. Keep separate from verified unit internalArea.
+    for plot in all_plots_combined:
+        if plot.get("id") == "V2-BARRATT-476" and plot.get("houseType") == "Norbury":
+            plot["areaReference"] = {
+                "min": 1106, "max": 1117, "unit": "ft²",
+                "basis": "Barratt Norbury End/Mid TF planning drawings; Willow Grove variant unverified",
+                "sources": [
+                    "https://planning.redcar-cleveland.gov.uk/Document/Download?fileName=10.pdf&imageId=55129&isPlan=True&module=PLA&planId=45129&recordNumber=86155",
+                    "https://planning.redcar-cleveland.gov.uk/Document/Download?fileName=09.pdf&imageId=55130&isPlan=True&module=PLA&planId=45130&recordNumber=86155"
+                ]
+            }
+
     # Save willow-grove-plots.json (zero pipeline displacement)
     (DATA / "willow-grove-plots.json").write_text(json.dumps(wg, separators=(",", ":")), encoding="utf-8")
 
