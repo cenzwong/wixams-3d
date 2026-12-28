@@ -74,3 +74,11 @@ Traced tandem and side-by-side spaces from the printed dividers. The
 no matching parcel in the current plot dataset, so its spaces remain
 unassigned pending parcel reconciliation. All eight assigned courts pass
 the generated-data checks.
+
+## R8 plots 163–170
+
+Traced the tandem parking marks along Orchid Way and the southern
+frontage, including the shared 167/168 court. The lower 163 bay overlaps
+a registered structure and remains withheld. Roof-edge adjustments
+at 165 and 167–170 cleared the collision checks. The generated data,
+build and tests passed in source review.

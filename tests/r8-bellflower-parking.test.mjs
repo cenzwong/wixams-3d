@@ -58,3 +58,11 @@ test('R8 154 and 156–162 retain marked bays; 155 lacks a parcel', () => {
   }
   assert.equal(details.driveways.filter(b => b.plotId === 'V2-BARRATT-155' && b.bay).length, 0);
 });
+
+test('R8 southern courts retain clear bays and withhold the 163 conflict', () => {
+  const details = JSON.parse(readFileSync('public/data/site-details.json', 'utf8'));
+  for (const n of [163,164,165,166,167,168,169,170]) {
+    assert.deepEqual(details.driveways.filter(b => b.plotId === 'V2-BARRATT-' + n && b.bay)
+      .map(b => b.bay).sort(), n === 163 ? [1] : [1,2], String(n));
+  }
+});
