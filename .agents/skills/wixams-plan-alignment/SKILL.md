@@ -437,3 +437,6 @@ Regenerate the local comparison with `python3 scripts/build_alignment_overlays.p
 Inspect both zoom levels in `docs/qa/alignment-overlays.html` via a local HTTP
 server. Compare the source and overlay at identical crops. Withheld boundaries
 are omitted. Check corner, terrace and shared-roof cases after geometry edits.
+
+For the Magnolia Way 234–235 court, trace the two printed 235 bays north
+of the 234 row. Keep the shared row edge and bay dividers consistent.

@@ -38,3 +38,9 @@ roof. Each case has identical before/after crops at context and detail zooms.
 Run `python3 scripts/build_alignment_overlays.py` to regenerate the report.
 The report references existing local source assets and omits withheld garden
 boundaries. It is an illustrative review aid, not a survey or proof of ownership.
+
+## Magnolia Way · R8 Plot 235
+
+The R8 sales sheet labels two side-by-side bays 235, immediately north of
+both 234 bays. The shared divider is retained. The trace uses the same
+source transform as the lawn, and passes the road and building checks.

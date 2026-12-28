@@ -7,7 +7,7 @@ Rebuilt by `npm run data`. Linked means one indicative garden and at least one n
 | tc-urban-civic-26-00991-rem | 6 | 0 | 0 | 0 | 6 | 0 |
 | v2-barratt-31-1b-sales | 61 | 61 | 0 | 0 | 0 | 0 |
 | v2-barratt-31-2b-sales | 149 | 147 | 0 | 1 | 1 | 0 |
-| v2-barratt-r8r9-2025-sales | 142 | 85 | 5 | 0 | 0 | 52 |
+| v2-barratt-r8r9-2025-sales | 142 | 86 | 4 | 0 | 0 | 52 |
 | v2-dwh-barratt-parcel31-ph1 | 114 | 0 | 0 | 0 | 11 | 103 |
 | v2-dwh-barratt-parcel31-ph2 | 204 | 10 | 0 | 0 | 4 | 190 |
 | v2-dwh-willow-grove | 103 | 0 | 0 | 0 | 1 | 102 |
@@ -94,7 +94,7 @@ Four separate roof corners test local sheet agreement. They cannot establish sur
 
 ### v2-barratt-r8r9-2025-sales · garden_only
 
-- V2-BARRATT-146, V2-BARRATT-197, V2-BARRATT-235, V2-BARRATT-335, V2-BARRATT-336
+- V2-BARRATT-146, V2-BARRATT-197, V2-BARRATT-335, V2-BARRATT-336
 
 ### v2-barratt-r8r9-2025-sales · unreviewed
 
