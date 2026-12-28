@@ -19,3 +19,12 @@ git diff --stat
 4. Review docs/qa/geometry-audit-report.md and docs/road-topology-report.md against the baseline. Verify numbered parking, shared walls, roads and walk connectivity. After staging only intended changes run git diff --cached --check and npm run data:check. Confirm outputs match and inspect git status again. Fix generation at its source.
 5. When authorised, commit and push to origin main without force. If using the GitHub connector, verify staged blob hashes and the exact git write-tree hash, create a commit with the expected parent and update main conditionally. Fetch and verify the remote SHA and working tree. Check the Pages workflow for that same commit before reporting deployment.
 6. Report affected plots, test counts, remaining conflicts and missing evidence. Keep unfinished issues open. Include a reproducible test and update the applicable skill if the workflow changed.
+
+## Location navigation checks
+
+Keep the WebGL and SVG location pickers on the shared hierarchy in
+`src/data/locationNavigation.js`. Verify Whole town → Cromwell Place →
+Greenway View → Tilia or Hopkins, then use browser Back and the breadcrumb.
+Check the SVG fallback at 390px and desktop. Run
+`tests/location-navigation.test.mjs` with the full test suite. Developer
+names distinguish adjacent parcels with the same development name.
