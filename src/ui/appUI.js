@@ -1,4 +1,4 @@
-import {locationGroups, locationOptions, trailMarkup} from '../data/locationNavigation.js';
+import {locationGroups, locationOptions, trailMarkup, plotsAtLocation, locationForPlot, plotOptions} from '../data/locationNavigation.js';
 import {budgetPanel} from './budget.js';
 import { detailedAlignment } from '../scene/sitePlanLayer.js';
 import * as THREE from 'three';
@@ -233,6 +233,9 @@ export function mountAppUI({
           <select id="location-picker" aria-label="Go to village or development">${locationOptions(locations)}</select>
         </label>
         <nav id="location-trail" class="location-trail" aria-label="Location breadcrumb"></nav>
+        <label class="location-picker" id="location-plot-label" hidden>Go to plot
+          <select id="location-plot-picker" aria-label="Go to plot"></select>
+        </label>
         <div class="zone-group-label">Villages</div>
         <div class="nav-list">
           <button type="button" class="nav-item" data-view="v1-lakeview"><span>Lakeview</span><small>V1 · Built</small></button>
@@ -938,11 +941,16 @@ export function mountAppUI({
   let suppressSyncHash = false;
   function updateLocationNavigation() {
     const plot = plots.find(p => p.id === state.selectedPlotId);
-    const id = state.selectedParcelId || state.selectedZoneId || plot?.village || (state.view === 'greenway-view' ? state.view : 'town');
+    const id = state.selectedParcelId || state.selectedZoneId || (plot ? locationForPlot(locations,plot) : '') || (state.view === 'greenway-view' ? state.view : 'town');
     const picker = sidebar.querySelector('#location-picker');
     if (picker) picker.value = id === 'town' ? '' : id;
     const trail = sidebar.querySelector('#location-trail');
     if (trail) trail.innerHTML = trailMarkup(locations, id);
+    const plotLabel = sidebar.querySelector('#location-plot-label');
+    const plotPicker = sidebar.querySelector('#location-plot-picker');
+    const members = plotsAtLocation(locations,id,plots);
+    if (plotLabel) plotLabel.hidden = !members.length;
+    if (plotPicker) plotPicker.innerHTML = plotOptions(members,plot?.id);
   }
   function syncHash() {
     updateLocationNavigation();
@@ -1070,6 +1078,10 @@ export function mountAppUI({
     }
   }
   sidebar.querySelector('#location-picker').addEventListener('change', e => navigateLocation(e.target.value));
+  sidebar.querySelector('#location-plot-picker').addEventListener('change', e => {
+    const plot = plots.find(p=>p.id===e.target.value);
+    if (plot) { history.pushState(null,'',window.location.href); selectPlot(plot,{close:true}); }
+  });
   sidebar.querySelector('#location-trail').addEventListener('click', e => {
     const button = e.target.closest('[data-location]');
     if (button) navigateLocation(button.dataset.location);
