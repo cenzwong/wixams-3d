@@ -83,6 +83,39 @@ def trace_larch_side_bays(data):
                 sitePlanId=p["sitePlanId"],pts=ring))
 
 
+def trace_hazel_blue(data):
+    from georef_utils import apply_tf
+    tf = json.loads((REPO / "scripts/developer_plans_locked.json").read_text())["transforms"]["barratt_31_1b"]
+    plots = json.loads((DST.parent / "willow-grove-plots.json").read_text())["plots"]
+    def pt(x,y):
+        return [round(v,2) for v in apply_tf(tf,970+x/3,580+y/3)]
+    tails={405:[(205,100),(135,80)],403:[(355,190),(205,100)]}
+    for number,tail in tails.items():
+        p=next(p for p in plots if p["id"]=="V2-BARRATT-"+str(number))
+        pts=p["footprint"][:2]+[pt(*q) for q in tail]
+        area=abs(sum(x*v-u*z for (x,z),(u,v) in zip(pts,pts[1:]+pts[:1])))/2
+        data["gardens"].append(dict(id="GDN-1B-"+str(number),plotId=p["id"],pts=pts,
+            areaM2=round(area,1),sitePlanId=p["sitePlanId"],tone=number%3,
+            aspectDeg=(p["orientationDeg"]+180)%360,aspectDir="N",
+            geometryNote="Indicative enclosure from Barratt 1B Hazel Road."))
+        for a,b in zip(pts[1:],pts[2:]+pts[:1]):
+            data["fences"].append(dict(kind="timber_fence",p0=a,p1=b))
+
+    # Parking labels on the 400% crop, with one polygon per labelled bay.
+    bays = {
+        405: [[(0,207),(64,170),(85,207),(20,245)],
+              [(20,245),(85,207),(106,245),(42,283)]],
+        403: [[(42,283),(106,245),(128,283),(64,321)],
+              [(64,321),(128,283),(150,321),(86,359)]],
+    }
+    for number, rings in bays.items():
+        p=next(p for p in plots if p["id"]=="V2-BARRATT-"+str(number))
+        for i,ring in enumerate(rings):
+            coords=[tuple(round(v,2) for v in apply_tf(tf,970+x/4,610+y/4)) for x,y in ring]
+            data["driveways"].append(dict(kind="block_paving",plotId=p["id"],bay=i+1,
+                sitePlanId=p["sitePlanId"],pts=coords))
+
+
 def trace_hazel_shared(data):
     from georef_utils import apply_tf
     tf = json.loads((REPO / "scripts/developer_plans_locked.json").read_text())["transforms"]["barratt_31_1b"]
@@ -1256,6 +1289,7 @@ def main() -> None:
     if not SRC.exists():
         raise FileNotFoundError(f"Missing canonical site details source: {SRC}")
     data = json.loads(SRC.read_text(encoding="utf-8"))
+    trace_hazel_blue(data)
     trace_hazel_shared(data)
     trace_hazel_south(data)
     trace_larch_377(data)

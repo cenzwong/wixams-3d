@@ -85,3 +85,10 @@ At 377 inspect 1B crop (1110,510), 160 × 160 px. The pink roof and its two bays
 At Hazel 401–402 inspect 1B bounds (970,580) to (1250,780). Trace 401 separately. The 402 garden and parking require a fresh check against the neighbouring blue roof before publishing.
 
 For Hazel 398–400 inspect 1B bounds (1120,665), 240 × 165 px and the parking crop (1160,780), 155 × 85 px. The blue roof is divided between 398 and 399. Reuse the shared garden edge and check each pair of side-by-side bays.
+
+For Hazel 403 and 405 inspect 1B crop (970,610), 135 × 130 px at 400%.
+The blue roof is split at the transverse line. Trace each labelled pair of bays
+on the street side and reuse the shared rear edge. Garden boundaries remain
+indicative. Plot 402 has a projecting wing and needs a separate trace against
+the blue roof before its footprint is changed. Run the Hazel regression and
+the geometry audit after regeneration.
