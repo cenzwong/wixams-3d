@@ -1,4 +1,4 @@
-import {budgetResults,formatPlotPrice} from '../data/filters.js';
+import {budgetResults,formatPlotPrice,sitePlanOptions} from '../data/filters.js';
 
 export function changedBudgetValues(values, defaults) {
   return Object.fromEntries(Object.entries(values).filter(([key,value])=>value !== defaults[key]));
@@ -19,7 +19,7 @@ export function budgetPanel(plots, refresh, select, compact=false) {
   panel.innerHTML = '<summary>Budget &amp; results</summary><div class="filter-grid"></div><button type="button" class="link-btn">Clear budget filters</button><p role="status"></p><div class="budget-list"></div>';
   const grid = panel.querySelector('.filter-grid');
   const controls = {};
-  function field(key,title,options) {
+  function field(key,title,options,labels = new Map()) {
     const label = document.createElement('label');
     label.textContent = title;
     const input = document.createElement(options ? 'select' : 'input');
@@ -27,7 +27,7 @@ export function budgetPanel(plots, refresh, select, compact=false) {
       for (const value of options) {
         const opt = document.createElement('option');
         opt.value = value;
-        opt.textContent = value.replaceAll('-', ' ');
+        opt.textContent = labels.get(value) || value.replaceAll('-', ' ');
         input.append(opt);
       }
     } else {
@@ -45,6 +45,9 @@ export function budgetPanel(plots, refresh, select, compact=false) {
     const values = [...new Set(plots.map(p=>p[key]).filter(Boolean).map(String))].sort();
     if(values.length) field(key,title,['all',...values]);
   }
+  const plans = sitePlanOptions(plots);
+  if (plans.length) field('sitePlanId','Site plan / parcel', ['all',...plans.map(p=>p.value)],
+    new Map(plans.map(p=>[p.value,p.label])));
   field('minPrice','Min £');
   field('maxPrice','Max £');
   field('minRate','Min £/ft²');
