@@ -580,3 +580,13 @@ test('Hazel 402 and 404 retain indicative gardens and paired bays',()=>{
     assert.deepEqual(driveways.filter(d=>d.plotId===p.id).map(d=>d.bay),[1,2]);
   }
 });
+
+test('R8 125 uses its own plot identity and paired parking',()=>{
+  const {gardens,driveways}=read('public/data/site-details.json');
+  const p=read('public/data/willow-grove-plots.json').plots.find(p=>p.id==='V2-BARRATT-R8-125');
+  const g=gardens.find(g=>g.id==='GDN-R8-125');
+  assert.equal(g.plotId,p.id);
+  assert.equal(g.reviewStatus,'indicative');
+  assert.deepEqual(g.pts.slice(0,2),p.footprint.slice(0,2));
+  assert.deepEqual(driveways.filter(d=>d.plotId===p.id).map(d=>d.bay),[1,2]);
+});

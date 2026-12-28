@@ -28,14 +28,14 @@ def main():
     plots = read('willow-grove-plots')['plots'] + read('developer-plans')['plots']
     details = read('site-details')
     traces = Counter(g['plotId'] for g in details['gardens']
-                     if g.get('plotId') and g['id'].startswith(('GDN-1B-', 'GDN-2B-')))
+                     if g.get('plotId') and g['id'].startswith(('GDN-1B-', 'GDN-2B-', 'GDN-R8-')))
     bays = Counter(b['plotId'] for b in details['driveways'] if b.get('plotId') and b.get('bay'))
     groups = defaultdict(list)
     for p in plots:
         groups[p.get('sitePlanId') or p.get('parcel') or 'Unassigned'].append(p)
     lines = [
         '# Alignment review queue', '',
-        'Rebuilt by `npm run data`. A linked trace has one explicitly drawn 1B or 2B garden and at least one numbered bay. '
+        'Rebuilt by `npm run data`. A linked trace has one explicitly drawn 1B, 2B or R8 garden and at least one numbered bay. '
         'This checks coverage only. Other records need classification, including flats, shared blocks, garages and proposals where a private garden may not apply.',
         '', '| Plan or parcel | Records | Linked traces | To classify |', '|---|---:|---:|---:|']
     pending = []

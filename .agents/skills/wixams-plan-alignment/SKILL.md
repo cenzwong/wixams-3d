@@ -100,3 +100,12 @@ parking labels between 404 and 409 against both footprints. The north
 roof outlines 406–409 have been aligned on the 875,415 crop at 400%.
 Their garden and parking traces still need separate review. Do not force
 a bay into a neighbouring footprint to make the coverage count rise.
+
+For the R8/R9 east frontage inspect the sales sheet crop (1550,140) at
+400%, and the crop (1730,150) at 600%. Plot labels sit in gardens and
+parking labels are arranged in adjacent columns. Keep R8 IDs distinct
+from 1B IDs when numbers repeat. Trace the party wall once for 124–125
+and 126–127. Plot 123 has an L-shaped roof, so its current rectangular
+envelope remains indicative. Only publish a bay when its labelled column
+clears both neighbouring footprints. Check the independent geometry
+audit and regenerate the queue.

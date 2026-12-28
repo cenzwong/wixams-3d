@@ -1,13 +1,13 @@
 # Alignment review queue
 
-Rebuilt by `npm run data`. A linked trace has one explicitly drawn 1B or 2B garden and at least one numbered bay. This checks coverage only. Other records need classification, including flats, shared blocks, garages and proposals where a private garden may not apply.
+Rebuilt by `npm run data`. A linked trace has one explicitly drawn 1B, 2B or R8 garden and at least one numbered bay. This checks coverage only. Other records need classification, including flats, shared blocks, garages and proposals where a private garden may not apply.
 
 | Plan or parcel | Records | Linked traces | To classify |
 |---|---:|---:|---:|
 | tc-urban-civic-26-00991-rem | 6 | 0 | 6 |
 | v2-barratt-31-1b-sales | 61 | 57 | 4 |
 | v2-barratt-31-2b-sales | 149 | 147 | 2 |
-| v2-barratt-r8r9-2025-sales | 142 | 0 | 142 |
+| v2-barratt-r8r9-2025-sales | 142 | 1 | 141 |
 | v2-dwh-barratt-parcel31-ph1 | 114 | 0 | 114 |
 | v2-dwh-barratt-parcel31-ph2 | 204 | 10 | 194 |
 | v2-dwh-willow-grove | 103 | 0 | 103 |
@@ -22,7 +22,7 @@ Rebuilt by `npm run data`. A linked trace has one explicitly drawn 1B or 2B gard
 
 ## Private boundaries
 
-214 indicative gardens and 777 unique fence segments pass the display checks. 1397 inferred garden records stay off the map. A null revision means the sheet revision is unconfirmed.
+215 indicative gardens and 780 unique fence segments pass the display checks. 1397 inferred garden records stay off the map. A null revision means the sheet revision is unconfirmed.
 
 Withheld traces
 
@@ -80,9 +80,9 @@ Four separate roof corners test local sheet agreement. They cannot establish sur
 - V2-BARRATT-225, V2-BARRATT-234, V2-BARRATT-235, V2-BARRATT-236, V2-BARRATT-237, V2-BARRATT-238, V2-BARRATT-239, V2-BARRATT-240, V2-BARRATT-241, V2-BARRATT-265, V2-BARRATT-266, V2-BARRATT-267
 - V2-BARRATT-268, V2-BARRATT-269, V2-BARRATT-270, V2-BARRATT-271, V2-BARRATT-272, V2-BARRATT-273, V2-BARRATT-287, V2-BARRATT-288, V2-BARRATT-310, V2-BARRATT-311, V2-BARRATT-312, V2-BARRATT-313
 - V2-BARRATT-314, V2-BARRATT-315, V2-BARRATT-316, V2-BARRATT-317, V2-BARRATT-318, V2-BARRATT-319, V2-BARRATT-320, V2-BARRATT-321, V2-BARRATT-322, V2-BARRATT-327, V2-BARRATT-328, V2-BARRATT-329
-- V2-BARRATT-330, V2-BARRATT-331, V2-BARRATT-332, V2-BARRATT-333, V2-BARRATT-334, V2-BARRATT-335, V2-BARRATT-336, V2-BARRATT-337, V2-BARRATT-338, V2-BARRATT-R8-125, V2-BARRATT-R8-126, V2-BARRATT-R8-127
-- V2-BARRATT-R8-128, V2-BARRATT-R8-129, V2-BARRATT-R8-130, V2-BARRATT-R8-131, V2-BARRATT-R8-242, V2-BARRATT-R8-243, V2-BARRATT-R8-244, V2-BARRATT-R8-245, V2-BARRATT-R8-246, V2-BARRATT-R8-247, V2-BARRATT-R8-289, V2-BARRATT-R8-290
-- V2-BARRATT-R8-291, V2-BARRATT-R8-292, V2-BARRATT-R8-293, V2-BARRATT-R8-294, V2-BARRATT-R8-295, V2-BARRATT-R8-304, V2-BARRATT-R8-306, V2-BARRATT-R8-307, V2-BARRATT-R8-308, V2-BARRATT-R8-309
+- V2-BARRATT-330, V2-BARRATT-331, V2-BARRATT-332, V2-BARRATT-333, V2-BARRATT-334, V2-BARRATT-335, V2-BARRATT-336, V2-BARRATT-337, V2-BARRATT-338, V2-BARRATT-R8-126, V2-BARRATT-R8-127, V2-BARRATT-R8-128
+- V2-BARRATT-R8-129, V2-BARRATT-R8-130, V2-BARRATT-R8-131, V2-BARRATT-R8-242, V2-BARRATT-R8-243, V2-BARRATT-R8-244, V2-BARRATT-R8-245, V2-BARRATT-R8-246, V2-BARRATT-R8-247, V2-BARRATT-R8-289, V2-BARRATT-R8-290, V2-BARRATT-R8-291
+- V2-BARRATT-R8-292, V2-BARRATT-R8-293, V2-BARRATT-R8-294, V2-BARRATT-R8-295, V2-BARRATT-R8-304, V2-BARRATT-R8-306, V2-BARRATT-R8-307, V2-BARRATT-R8-308, V2-BARRATT-R8-309
 
 ### v2-dwh-barratt-parcel31-ph1
 

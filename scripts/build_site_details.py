@@ -116,6 +116,33 @@ def trace_hazel_blue(data):
                 sitePlanId=p["sitePlanId"],pts=coords))
 
 
+def trace_r8_east(data):
+    from georef_utils import apply_tf
+    tf = json.loads((REPO / "scripts/developer_plans_locked.json").read_text())["transforms"]["barratt_r8_r9"]
+    plots = json.loads((DST.parent / "willow-grove-plots.json").read_text())["plots"]
+    def pt(x,y):
+        return [round(v,2) for v in apply_tf(tf,1550+x/4,140+y/4)]
+    traces = {
+        "V2-BARRATT-R8-125": ([(860,440),(795,470)], [(660,218),(692,209),(750,374),(718,387)]),
+    }
+    for key,(tail,bay) in traces.items():
+        p=next(p for p in plots if p["id"]==key)
+        pts=p["footprint"][:2]+[pt(*q) for q in tail]
+        area=abs(sum(x*v-u*z for (x,z),(u,v) in zip(pts,pts[1:]+pts[:1])))/2
+        data["gardens"].append(dict(id="GDN-R8-"+str(p["plotNumber"]),plotId=key,pts=pts,
+            areaM2=round(area,1),sitePlanId=p["sitePlanId"],tone=int(p["plotNumber"])%3,
+            aspectDeg=(p["orientationDeg"]+180)%360,aspectDir="S",
+            geometryNote="Indicative enclosure from Barratt R8/R9 sales sheet."))
+        for a,b in zip(pts[1:],pts[2:]+pts[:1]):
+            data["fences"].append(dict(kind="timber_fence",p0=a,p1=b))
+        a,b,c,d=[pt(*q) for q in bay]
+        m=tuple((u+v)/2 for u,v in zip(a,d))
+        n=tuple((u+v)/2 for u,v in zip(b,c))
+        for i,ring in enumerate(((a,b,n,m),(m,n,c,d))):
+            data["driveways"].append(dict(kind="block_paving",plotId=key,bay=i+1,
+                sitePlanId=p["sitePlanId"],pts=ring))
+
+
 def trace_hazel_404(data):
     from georef_utils import apply_tf
     tf = json.loads((REPO / "scripts/developer_plans_locked.json").read_text())["transforms"]["barratt_31_1b"]
@@ -1204,8 +1231,9 @@ def review_gardens(data, plots, buildings, segments, cells):
         return tuple(sorted((tuple(a), tuple(b))))
 
     for g in data['gardens']:
-        traced = g['id'].startswith(('GDN-1B-', 'GDN-2B-'))
-        sheet = 'barratt_31_' + g['id'].split('-')[1].lower() + '.jpg' if traced else None
+        traced = g['id'].startswith(('GDN-1B-', 'GDN-2B-', 'GDN-R8-'))
+        sheet = ('barratt_r8_r9.jpg' if g['id'].startswith('GDN-R8-') else
+                 'barratt_31_' + g['id'].split('-')[1].lower() + '.jpg' if traced else None)
         g.update(sourceSheet=sheet, revision=None, reviewStatus='unverified')
         if not traced:
             continue
@@ -1338,6 +1366,7 @@ def main() -> None:
     trace_hazel_blue(data)
     trace_hazel_402(data)
     trace_hazel_404(data)
+    trace_r8_east(data)
     trace_hazel_shared(data)
     trace_hazel_south(data)
     trace_larch_377(data)

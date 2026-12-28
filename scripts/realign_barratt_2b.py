@@ -490,6 +490,33 @@ def main() -> None:
     wg, _ = realign_1b(wg, mp)
     wg, _ = realign_2b(wg, mp)
     wg = resolve_terrace_overlaps(wg, ctx)
+    # R8/R9 sales sheet, eastern frontage. Coordinates on the 400% crop
+    # at (1550,140). Keep the separate R8 identity where numbers repeat.
+    tf_r8 = json.loads((REPO / "scripts/developer_plans_locked.json").read_text())["transforms"]["barratt_r8_r9"]
+    r8 = {p["id"]: p for p in wg["plots"] if p.get("parcel") == "r8-r9"}
+    for key, corners in {
+        "V2-BARRATT-124": [(825,365),(898,347),(852,182),(783,199)],
+        "V2-BARRATT-R8-125": [(755,385),(825,365),(783,199),(714,217)],
+        "V2-BARRATT-R8-126": [(600,442),(658,404),(562,273),(509,309)],
+        "V2-BARRATT-R8-127": [(550,480),(600,442),(509,309),(455,345)],
+    }.items():
+        pts = [[round(v,2) for v in gu.apply_tf(tf_r8,1550+x/4,140+y/4)] for x,y in corners]
+        x,z = [round(sum(axis)/4,2) for axis in zip(*pts)]
+        dx,dz = [v-u for u,v in zip(pts[0],pts[3])]
+        r8[key].update(x=x,z=z,footprint=pts,widthM=round(math.dist(*pts[:2]),2),
+            depthM=round(math.hypot(dx,dz),2),orientationDeg=round(math.degrees(math.atan2(dx,-dz))%360,1),
+            lat=round(ORIGIN_LAT-z/M_PER_LAT,6),lon=round(ORIGIN_LON+x/M_PER_LON,6),
+            geometryNote="Indicative shared roof traced from the R8/R9 sales sheet.")
+    # Plot 123 has an L-shaped roof east of the two-column parking court.
+    p123 = r8["V2-BARRATT-123"]
+    pts123 = [[round(v,2) for v in gu.apply_tf(tf_r8,1730+x/6,150+y/6)]
+              for x,y in [(560,320),(728,275),(650,55),(420,140)]]
+    x,z = [round(sum(axis)/4,2) for axis in zip(*pts123)]
+    dx,dz = [v-u for u,v in zip(pts123[0],pts123[3])]
+    p123.update(x=x,z=z,footprint=pts123,widthM=round(math.dist(*pts123[:2]),2),
+        depthM=round(math.hypot(dx,dz),2),orientationDeg=round(math.degrees(math.atan2(dx,-dz))%360,1),
+        lat=round(ORIGIN_LAT-z/M_PER_LAT,6),lon=round(ORIGIN_LON+x/M_PER_LON,6),
+        geometryNote="Indicative envelope of the L-shaped R8/R9 roof.")
     # Shared gable on the 1B roof plan. Use the indicative 476 depth and
     # scale the neighbouring half to the visible party wall (illustrative).
     pair = {str(p["plotNumber"]): p for p in wg["plots"] if not p["id"].startswith("V2-BARRATT-R8-")}
