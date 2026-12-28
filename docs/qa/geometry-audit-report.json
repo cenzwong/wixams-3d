@@ -9,9 +9,9 @@
       "osm": 18,
       "developer_site_plan": 6
     },
-    "kerbOnlyHits": 36,
+    "kerbOnlyHits": 37,
     "genuineBuildingOverlaps": 27,
-    "sharedWallContacts": 27,
+    "sharedWallContacts": 26,
     "zeroNudgeChecked": 1158,
     "zeroNudgeDisplaced": 0,
     "zeroNudgeMaxDeltaM": 0.0,
@@ -767,6 +767,18 @@
       "depthM": 0.117
     },
     {
+      "id": "V2-BARRATT-404",
+      "parcel": "3-1-1b",
+      "sitePlanId": "v2-barratt-31-1b-sales",
+      "roadIndex": 1245,
+      "segmentIndex": 1,
+      "roadId": "wg31b-larch-drive",
+      "roadName": "Larch Drive",
+      "source": "developer_site_plan",
+      "cls": "residential",
+      "depthM": 0.11
+    },
+    {
       "id": "V3-TW2-BLDG-46",
       "parcel": "cromwell-place-tw",
       "sitePlanId": "v3-taylor-wimpey-ph2",
@@ -916,7 +928,7 @@
   },
   "buildingOverlaps": {
     "genuineOverlaps": 27,
-    "sharedWallContacts": 27,
+    "sharedWallContacts": 26,
     "topGenuine": [
       {
         "a": "V2-BARRATT-218",

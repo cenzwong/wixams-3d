@@ -92,3 +92,11 @@ on the street side and reuse the shared rear edge. Garden boundaries remain
 indicative. Plot 402 has a projecting wing and needs a separate trace against
 the blue roof before its footprint is changed. Run the Hazel regression and
 the geometry audit after regeneration.
+
+For Hazel 402 inspect crop (970,610), 240 × 220 px at 300%. Trace the
+pink roof's main envelope and label its projecting wing as indicative.
+For 404 inspect crop (1030,410), 160 × 140 px at 400%. Check the two
+parking labels between 404 and 409 against both footprints. The north
+roof outlines 406–409 have been aligned on the 875,415 crop at 400%.
+Their garden and parking traces still need separate review. Do not force
+a bay into a neighbouring footprint to make the coverage count rise.

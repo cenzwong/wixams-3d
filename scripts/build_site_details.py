@@ -116,6 +116,52 @@ def trace_hazel_blue(data):
                 sitePlanId=p["sitePlanId"],pts=coords))
 
 
+def trace_hazel_404(data):
+    from georef_utils import apply_tf
+    tf = json.loads((REPO / "scripts/developer_plans_locked.json").read_text())["transforms"]["barratt_31_1b"]
+    plots = json.loads((DST.parent / "willow-grove-plots.json").read_text())["plots"]
+    p = next(p for p in plots if p["id"] == "V2-BARRATT-404")
+    def pt(x,y):
+        return [round(v,2) for v in apply_tf(tf,1030+x/4,410+y/4)]
+    pts=p["footprint"][:2]+[pt(580,350),pt(480,420)]
+    area=abs(sum(x*v-u*z for (x,z),(u,v) in zip(pts,pts[1:]+pts[:1])))/2
+    data["gardens"].append(dict(id="GDN-1B-404",plotId=p["id"],pts=pts,
+        areaM2=round(area,1),sitePlanId=p["sitePlanId"],tone=1,
+        aspectDeg=(p["orientationDeg"]+180)%360,aspectDir="N",
+        geometryNote="Indicative enclosure from Barratt 1B Hazel Road."))
+    for a,b in zip(pts[1:],pts[2:]+pts[:1]):
+        data["fences"].append(dict(kind="timber_fence",p0=a,p1=b))
+    a,b,c,d=[pt(*q) for q in [(225,125),(275,95),(378,261),(328,291)]]
+    m=tuple((u+v)/2 for u,v in zip(a,d))
+    n=tuple((u+v)/2 for u,v in zip(b,c))
+    for i,ring in enumerate(((a,b,n,m),(m,n,c,d))):
+        data["driveways"].append(dict(kind="block_paving",plotId=p["id"],bay=i+1,
+            sitePlanId=p["sitePlanId"],pts=ring))
+
+
+def trace_hazel_402(data):
+    from georef_utils import apply_tf
+    tf = json.loads((REPO / "scripts/developer_plans_locked.json").read_text())["transforms"]["barratt_31_1b"]
+    plots = json.loads((DST.parent / "willow-grove-plots.json").read_text())["plots"]
+    p = next(p for p in plots if p["id"] == "V2-BARRATT-402")
+    def pt(x,y):
+        return [round(v,2) for v in apply_tf(tf,970+x/3,610+y/3)]
+    pts = p["footprint"][:2] + [pt(470,205),pt(365,100)]
+    area = abs(sum(x*v-u*z for (x,z),(u,v) in zip(pts,pts[1:]+pts[:1])))/2
+    data["gardens"].append(dict(id="GDN-1B-402",plotId=p["id"],pts=pts,
+        areaM2=round(area,1),sitePlanId=p["sitePlanId"],tone=0,
+        aspectDeg=(p["orientationDeg"]+180)%360,aspectDir="N",
+        geometryNote="Indicative enclosure from Barratt 1B Hazel Road."))
+    for a,b in zip(pts[1:],pts[2:]+pts[:1]):
+        data["fences"].append(dict(kind="timber_fence",p0=a,p1=b))
+    a,b,c,d = pt(115,340),pt(187,283),pt(237,365),pt(165,422)
+    m = tuple((u+v)/2 for u,v in zip(a,d))
+    n = tuple((u+v)/2 for u,v in zip(b,c))
+    for i,ring in enumerate(((a,b,n,m),(m,n,c,d))):
+        data["driveways"].append(dict(kind="block_paving",plotId=p["id"],bay=i+1,
+            sitePlanId=p["sitePlanId"],pts=ring))
+
+
 def trace_hazel_shared(data):
     from georef_utils import apply_tf
     tf = json.loads((REPO / "scripts/developer_plans_locked.json").read_text())["transforms"]["barratt_31_1b"]
@@ -1290,6 +1336,8 @@ def main() -> None:
         raise FileNotFoundError(f"Missing canonical site details source: {SRC}")
     data = json.loads(SRC.read_text(encoding="utf-8"))
     trace_hazel_blue(data)
+    trace_hazel_402(data)
+    trace_hazel_404(data)
     trace_hazel_shared(data)
     trace_hazel_south(data)
     trace_larch_377(data)

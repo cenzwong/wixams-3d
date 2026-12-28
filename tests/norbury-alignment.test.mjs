@@ -568,3 +568,15 @@ test('Hazel 403 and 405 retain separate gardens and labelled bays',()=>{
     assert.deepEqual(driveways.filter(d=>d.plotId===p.id).map(d=>d.bay),[1,2]);
   }
 });
+
+test('Hazel 402 and 404 retain indicative gardens and paired bays',()=>{
+  const {gardens,driveways}=read('public/data/site-details.json');
+  const {plots}=read('public/data/willow-grove-plots.json');
+  for(const n of [402,404]){
+    const p=plots.find(p=>p.id==='V2-BARRATT-'+n);
+    const g=gardens.find(g=>g.id==='GDN-1B-'+n);
+    assert.equal(g.reviewStatus,'indicative');
+    assert.deepEqual(g.pts.slice(0,2),p.footprint.slice(0,2));
+    assert.deepEqual(driveways.filter(d=>d.plotId===p.id).map(d=>d.bay),[1,2]);
+  }
+});
