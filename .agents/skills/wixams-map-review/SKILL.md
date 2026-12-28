@@ -1,0 +1,18 @@
+---
+name: wixams-map-review
+description: Use when changing or testing Wixams 3D, SVG fallback, walking, plot details, prices, filters or shared links.
+---
+
+# Review the buyer experience
+
+Use src/data/loader.js as the shared publication boundary. Preserve raw candidates for QA while passing only indicative gardens and fence segments to renderers. In src/scene/gardenLayer.js keep public landscaping independent of fence visibility. Exercise src/scene/walk.js with fences shown, hidden and restored. A hidden fence must not obstruct movement. Check the same coordinates in src/scene/svgFallback.js. Include Plot 476, a terrace, a corner and a shared block.
+
+Run the development or built site, including a URL ending in #fallback=svg. At 390 and 1440 px test Whole town → Cromwell Place → Greenway View → Tilia, Back and reset. Verify keyboard and touch, label legibility, selection padding, plot cards and zoom. Compare overhead and street views. Report separately what was verified with browser rendering and what was simulated by Node tests.
+
+## Protect evidence quality
+
+- Keep development ranges on parcel cards. Retain dated asking prices, guides and verified achieved sales as separate categories. Sold status alone does not establish a sale amount.
+- In src/data/filters.js and src/ui/budget.js compare one full dwelling at a time. Exclude partial shares and block prices. Require a sourced unit-level internal area and measurement basis. Convert m² to ft² with 10.7639. Missing or zero area remains unknown.
+- Check that £360,000 / 900 ft² passes an inclusive £400 cap. Count unknowns separately, mark a range crossing a limit as possible, and verify that the list and map select the same IDs. Test clear filters and no results.
+
+Run node --test tests/garden-review.test.mjs tests/svg-navigation.test.mjs tests/price-evidence.test.mjs and the full suite. Reference commits 38d0359, 73a82db, a991c1e and 703b1c7 cover the original changes.

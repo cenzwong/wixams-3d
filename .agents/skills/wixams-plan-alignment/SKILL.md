@@ -1,0 +1,21 @@
+---
+name: wixams-plan-alignment
+description: Use when tracing Wixams houses, gardens, parking or roads, reconciling developer and council plans, or investigating overlapping plots.
+---
+
+# Align one street at a time
+
+Read docs/qa/alignment-batches.md and the current geometry and road topology reports. Pick a contiguous frontage and record the baseline counts. Inspect both sides of the street, including the adjoining sheet and nearby shared blocks. Use public/data/site-plan-inventory.json to identify sources and revisions. Keep unknown revisions null.
+
+## Work in source coordinates
+
+1. Inspect the original sheet under public/site-plans. Record the original image size, crop origin and resize factor. Convert a crop point to original pixels with origin + point / resize factor. Use the actual image dimensions for each sheet.
+2. Use scripts/georef_utils.py apply_tf and inv_tf with the corresponding scripts/developer_plans_locked.json transform. The Barratt 2B image is 2048 × 1433 while masterplan_roads.json uses 2520 × 1764 for that sheet. Scale both axes separately. For local registration use distributed controls, reserve other points to measure drift, and report residuals in metres. See the southern and eastern examples in the queue. Do not extrapolate a fit across phases.
+3. Match developer, parcel and plot together. R8 and 2B share numbers 125–131. Treat label anchors separately from roof centres. Check dimensions against the matching house variant and floor plan. A roof is only an indicative footprint. Never infer internal area or title boundaries from it.
+4. For 2B use scripts/realign_barratt_2b.py for roof stations and scripts/build_site_details.py for garden tails and numbered bay sections. Reuse party-wall vertices at both ends. Start each garden on its actual wall, including gable exceptions. Omit unconfirmed private divisions. Share the same coordinates on each side of a fence. Keep original bay numbers and distinguish tandem, transverse and separate bays.
+5. For council blocks update the canonical digitised input and corresponding bytes and SHA-256 in data-src/MANIFEST.json. Record source and reasoning. Suppress a duplicate in scripts/apply_unified_layout.py only after matching the source roof and confirming its replacements exist. Keep named neighbouring homes visible.
+6. Record new roads in the canonical input. Share exact junction vertices, distinguish parking aisles and through roads, and confirm any dead end on the sheet.
+
+Run the release checks. Inspect the actual gardens and numbered bays remaining after reconciliation. A dropped record can make collision totals look better. Check for crossings, positive-area overlap, wall attachment and duplicated fences. Review carriageway and kerb counts separately. Add regression tests for the street, including incorrectly matched neighbours.
+
+Examples in Git history include b414e3b for a bend, 80d38d9 for repeated numbers, c6d6a7a for the DWH seam and ddf1bff for shared courts.

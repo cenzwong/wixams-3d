@@ -1,0 +1,21 @@
+---
+name: wixams-release
+description: Use when resuming Wixams batches, rebuilding generated data, checking regressions or publishing an authorised change to GitHub Pages.
+---
+
+# Resume and publish a batch
+
+1. Check git status -sb, git log -5 --oneline, git fetch origin main and git log --left-right --oneline HEAD...origin/main. Restored workspaces can lag behind published work. Preserve local changes and compare them to the published commits before integrating. Never assume a previous temporary script still exists.
+2. Review docs/qa/alignment-batches.md and GitHub issues 3–8. Select the next unresolved street or feature. Record evidence gaps explicitly. A linked trace is a coverage indicator only.
+3. Run the following sequentially from the repository root. Rebuilding writes intermediate files, so do not read them in concurrent tests.
+
+```sh
+npm run data
+npm run build
+npm test
+git diff --stat
+```
+
+4. Review docs/qa/geometry-audit-report.md and docs/road-topology-report.md against the baseline. Verify numbered parking, shared walls, roads and walk connectivity. After staging only intended changes run git diff --cached --check and npm run data:check. Confirm outputs match and inspect git status again. Fix generation at its source.
+5. When authorised, commit and push to origin main without force. If using the GitHub connector, verify staged blob hashes and the exact git write-tree hash, create a commit with the expected parent and update main conditionally. Fetch and verify the remote SHA and working tree. Check the Pages workflow for that same commit before reporting deployment.
+6. Report affected plots, test counts, remaining conflicts and missing evidence. Keep unfinished issues open. Include a reproducible test and update the applicable skill if the workflow changed.
