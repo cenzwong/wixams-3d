@@ -4,9 +4,9 @@
     "willowGrovePlots": 341,
     "developerPlanPlots": 1165,
     "totalRoads": 1290,
-    "carriagewayHits": 54,
+    "carriagewayHits": 52,
     "carriagewayHitsBySource": {
-      "osm": 49,
+      "osm": 47,
       "developer_site_plan": 5
     },
     "kerbOnlyHits": 38,
@@ -28,7 +28,7 @@
     "dwh-31-ph2": 1,
     "greenway-view": 1,
     "parcel-32": 2,
-    "r8-r9": 39,
+    "r8-r9": 37,
     "royal-gardens": 6
   },
   "carriagewayHits": [
@@ -332,45 +332,6 @@
       "depthM": 2.75
     },
     {
-      "id": "V2-BARRATT-271",
-      "parcel": "r8-r9",
-      "sitePlanId": "v2-barratt-r8r9-2025-sales",
-      "roadIndex": 288,
-      "segmentIndex": 0,
-      "roadId": null,
-      "roadName": "Rosemary Lane",
-      "source": "osm",
-      "cls": "residential",
-      "widthM": 5.5,
-      "depthM": 2.75
-    },
-    {
-      "id": "V2-BARRATT-272",
-      "parcel": "r8-r9",
-      "sitePlanId": "v2-barratt-r8r9-2025-sales",
-      "roadIndex": 288,
-      "segmentIndex": 0,
-      "roadId": null,
-      "roadName": "Rosemary Lane",
-      "source": "osm",
-      "cls": "residential",
-      "widthM": 5.5,
-      "depthM": 2.75
-    },
-    {
-      "id": "V2-BARRATT-273",
-      "parcel": "r8-r9",
-      "sitePlanId": "v2-barratt-r8r9-2025-sales",
-      "roadIndex": 288,
-      "segmentIndex": 0,
-      "roadId": null,
-      "roadName": "Rosemary Lane",
-      "source": "osm",
-      "cls": "residential",
-      "widthM": 5.5,
-      "depthM": 2.75
-    },
-    {
       "id": "V2-BARRATT-R8-246",
       "parcel": "r8-r9",
       "sitePlanId": "v2-barratt-r8r9-2025-sales",
@@ -538,6 +499,19 @@
       "cls": "residential",
       "widthM": 5.5,
       "depthM": 1.509
+    },
+    {
+      "id": "V2-BARRATT-318",
+      "parcel": "r8-r9",
+      "sitePlanId": "v2-barratt-r8r9-2025-sales",
+      "roadIndex": 288,
+      "segmentIndex": 0,
+      "roadId": null,
+      "roadName": "Rosemary Lane",
+      "source": "osm",
+      "cls": "residential",
+      "widthM": 5.5,
+      "depthM": 1.491
     },
     {
       "id": "V2-BARRATT-170",
@@ -885,7 +859,7 @@
       "parcel": "r8-r9",
       "sitePlanId": "v2-barratt-r8r9-2025-sales",
       "roadIndex": 288,
-      "segmentIndex": 7,
+      "segmentIndex": 11,
       "roadId": null,
       "roadName": "Rosemary Lane",
       "source": "osm",

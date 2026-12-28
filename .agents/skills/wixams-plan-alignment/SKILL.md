@@ -479,3 +479,7 @@ adding a link. Keep matching-plot navigation available without a resource.
 For the Rosemary Lane south arm, insert the source waypoints immediately
 before the shared north junction. Test their order and the road graph.
 A lower collision count does not establish survey accuracy.
+
+For the Rosemary Lane straight, compare the asphalt centre at several
+source pixels. Move shared junctions on every incident road. Recheck
+numbered bays and update conflict tests only after regeneration.
