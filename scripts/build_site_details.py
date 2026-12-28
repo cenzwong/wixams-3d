@@ -116,6 +116,28 @@ def trace_hazel_blue(data):
                 sitePlanId=p["sitePlanId"],pts=coords))
 
 
+def trace_r8_132(data):
+    from georef_utils import apply_tf
+    tf=json.loads((REPO / "scripts/developer_plans_locked.json").read_text())["transforms"]["barratt_r8_r9"]
+    plots=json.loads((DST.parent / "willow-grove-plots.json").read_text())["plots"]
+    p=next(p for p in plots if p["id"]=="V2-BARRATT-132")
+    def pt(x,y):
+        return [round(v,2) for v in apply_tf(tf,1650+x/5,245+y/5)]
+    pts=p["footprint"][:2]+[pt(350,285),pt(245,390)]
+    area=abs(sum(x*v-u*z for (x,z),(u,v) in zip(pts,pts[1:]+pts[:1])))/2
+    data["gardens"].append(dict(id="GDN-R8-132",plotId=p["id"],pts=pts,areaM2=round(area,1),
+        sitePlanId=p["sitePlanId"],tone=0,aspectDeg=(p["orientationDeg"]+180)%360,
+        aspectDir="S",geometryNote="Indicative enclosure from Barratt R8/R9 sales sheet."))
+    for a,b in zip(pts[1:],pts[2:]+pts[:1]):
+        data["fences"].append(dict(kind="timber_fence",p0=a,p1=b))
+    a,b,c,d=[pt(*q) for q in [(410,280),(450,240),(600,390),(560,430)]]
+    m=tuple((u+v)/2 for u,v in zip(a,d))
+    n=tuple((u+v)/2 for u,v in zip(b,c))
+    for i,ring in enumerate(((a,b,n,m),(m,n,c,d))):
+        data["driveways"].append(dict(kind="block_paving",plotId=p["id"],bay=i+1,
+            sitePlanId=p["sitePlanId"],pts=ring))
+
+
 def trace_r8_130(data):
     from georef_utils import apply_tf
     tf = json.loads((REPO / "scripts/developer_plans_locked.json").read_text())["transforms"]["barratt_r8_r9"]
@@ -1426,6 +1448,7 @@ def main() -> None:
     trace_r8_east(data)
     trace_r8_next(data)
     trace_r8_130(data)
+    trace_r8_132(data)
     trace_hazel_shared(data)
     trace_hazel_south(data)
     trace_larch_377(data)

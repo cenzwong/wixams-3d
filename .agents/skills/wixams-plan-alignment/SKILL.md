@@ -124,3 +124,8 @@ For R8 130 inspect the Bellflower Road end house on the crop at
 (1580,260), 500%. The two numbered spaces sit beyond the lawn near the
 garage. Trace the yellow roof envelope and keep the lawn clear of the
 parking. Check the neighbouring 129 bay after changing the roof.
+
+For R8 131–133 inspect crop (1650,245), 190 × 190 px at 500%.
+The 132 roof and parking have a linked trace. Trial envelopes for 131
+and 133 crossed mapped roads, so their roof changes were withdrawn.
+Review the L-shaped 131 roof and the service lane beside 133 separately.
