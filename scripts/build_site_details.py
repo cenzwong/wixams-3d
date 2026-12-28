@@ -386,6 +386,17 @@ def trace_r8_numbered_bays(data):
         def west(q):
             return (q[0]-17,q[1]+4)
         bays[n]=[[west(a),a,m,west(m)],[west(m),m,b,west(b)]]
+    # Northern side of the western court, following the printed bays.
+    for n,a,b,c,d in [
+        (198,(616,550),(640,556),(637,573),(612,568)),
+        (199,(650,556),(675,562),(671,579),(648,574)),
+        (200,(691,568),(715,574),(711,593),(687,587)),
+        (201,(725,576),(751,582),(747,600),(721,595)),
+        (202,(761,584),(790,586),(790,602),(761,600)),
+    ]:
+        top=((a[0]+b[0])/2,(a[1]+b[1])/2)
+        bottom=((d[0]+c[0])/2,(d[1]+c[1])/2)
+        bays[n]=[[a,top,bottom,d],[top,b,c,bottom]]
     # Parking beside the western access on Magnolia Way.
     bays[206]=[[(354,590),(365,589),(367,607),(355,608)],
                [(365,589),(377,588),(379,606),(367,607)]]

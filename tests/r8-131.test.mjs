@@ -349,3 +349,12 @@ test('R8 206 keeps its two marked spaces; 207 remains unassigned',()=>{
   assert.deepEqual(d.driveways.filter(b=>b.plotId==='V2-BARRATT-206'&&b.bay).map(b=>b.bay).sort(),[1,2]);
   assert.equal(d.driveways.filter(b=>b.plotId==='V2-BARRATT-207'&&b.bay).length,0);
 });
+test('R8 198–202 retain the paired northern court spaces',()=>{
+  const d=read('public/data/site-details.json');
+  for(let n=198;n<=202;n++){
+    const bays=d.driveways.filter(b=>b.plotId==='V2-BARRATT-'+n&&b.bay).sort((a,b)=>a.bay-b.bay);
+    assert.deepEqual(bays.map(b=>b.bay),[1,2]);
+    assert.deepEqual(bays[0].pts[1],bays[1].pts[0]);
+    assert.deepEqual(bays[0].pts[2],bays[1].pts[3]);
+  }
+});

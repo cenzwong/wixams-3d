@@ -7,7 +7,7 @@ Rebuilt by `npm run data`. Linked means one indicative garden and at least one n
 | tc-urban-civic-26-00991-rem | 6 | 0 | 0 | 6 | 0 |
 | v2-barratt-31-1b-sales | 61 | 57 | 0 | 0 | 4 |
 | v2-barratt-31-2b-sales | 149 | 147 | 0 | 0 | 2 |
-| v2-barratt-r8r9-2025-sales | 142 | 48 | 38 | 0 | 56 |
+| v2-barratt-r8r9-2025-sales | 142 | 53 | 33 | 0 | 56 |
 | v2-dwh-barratt-parcel31-ph1 | 114 | 0 | 0 | 11 | 103 |
 | v2-dwh-barratt-parcel31-ph2 | 204 | 10 | 0 | 4 | 190 |
 | v2-dwh-willow-grove | 103 | 0 | 0 | 1 | 102 |
@@ -100,8 +100,7 @@ Four separate roof corners test local sheet agreement. They cannot establish sur
 
 - V2-BARRATT-135, V2-BARRATT-136, V2-BARRATT-137, V2-BARRATT-139, V2-BARRATT-140, V2-BARRATT-141, V2-BARRATT-142, V2-BARRATT-143, V2-BARRATT-144, V2-BARRATT-145, V2-BARRATT-146, V2-BARRATT-147
 - V2-BARRATT-148, V2-BARRATT-149, V2-BARRATT-150, V2-BARRATT-151, V2-BARRATT-152, V2-BARRATT-153, V2-BARRATT-160, V2-BARRATT-162, V2-BARRATT-167, V2-BARRATT-185, V2-BARRATT-186, V2-BARRATT-188
-- V2-BARRATT-190, V2-BARRATT-191, V2-BARRATT-192, V2-BARRATT-193, V2-BARRATT-195, V2-BARRATT-197, V2-BARRATT-198, V2-BARRATT-199, V2-BARRATT-200, V2-BARRATT-201, V2-BARRATT-202, V2-BARRATT-235
-- V2-BARRATT-335, V2-BARRATT-336
+- V2-BARRATT-190, V2-BARRATT-191, V2-BARRATT-192, V2-BARRATT-193, V2-BARRATT-195, V2-BARRATT-197, V2-BARRATT-235, V2-BARRATT-335, V2-BARRATT-336
 
 ### v2-barratt-r8r9-2025-sales · unreviewed
 

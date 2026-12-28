@@ -366,3 +366,6 @@ parking edges clear of the neighbouring roof outlines.
 Plot 206 has two marked spaces beside the western access. The apparent
 207 parking pair overlaps the adjacent roof when traced. Leave it
 unassigned until the roof and bay edges can be checked on a clearer sheet.
+
+R8 198–202 have paired spaces along the northern side of the western
+court. Preserve the source divider and leave a small gap to roof edges.
