@@ -330,3 +330,11 @@ test('R8 214–219 use the numbered terrace parking courts',()=>{
     assert.deepEqual(bays.map(b=>b.bay).sort(),[1,2],String(n));
   }
 });
+test('R8 222–225 preserve angled bays and report road conflicts',()=>{
+  const d=read('public/data/site-details.json');
+  for(let n=222;n<=225;n++){
+    const id='V2-BARRATT-'+n;
+    assert.deepEqual(d.driveways.filter(b=>b.plotId===id&&b.bay).map(b=>b.bay),[1]);
+    assert.deepEqual(d.metadata.numberedBayRoadConflicts.filter(b=>b.plotId===id).map(b=>b.bay),[2]);
+  }
+});

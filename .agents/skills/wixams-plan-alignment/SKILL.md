@@ -355,3 +355,7 @@ space beside 243 is excluded from private parking.
 R8 214–219 use the printed bay numbers. The rear court rows for
 218, 217 and 219 are ordered north to south. Keep their identities
 separate from the adjoining lawns.
+
+At the Magnolia Way turn, 222–225 have angled pairs. Bay 2 for each
+intersects the current road model and stays withheld. Verify the kerbs
+against the source before releasing those spaces.
