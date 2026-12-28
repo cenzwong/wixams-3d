@@ -380,3 +380,9 @@ published geometry and any withheld numbered bays. Repeat `--plot` for
 multiple homes. Withheld bay metadata has no published polygon and is
 not filtered by the source-pixel box. Check the source before releasing
 a bay whose road conflict has been resolved.
+
+### Street view transitions
+
+Enter perspective mode before walking from the 2D map. Preserve the
+orthographic bounds, zoom, camera transform and map target on exit.
+Run the walk-view regression alongside the navigation tests.
