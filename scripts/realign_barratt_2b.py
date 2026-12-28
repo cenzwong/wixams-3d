@@ -573,6 +573,35 @@ def main() -> None:
         depthM=round(max(w,d),2),orientationDeg=round(front,1),
         lat=round(ORIGIN_LAT-z/M_PER_LAT,6),lon=round(ORIGIN_LON+x/M_PER_LON,6),
         geometryNote="Indicative L-shaped roof traced on the R8/R9 sheet. Boundaries unverified.")
+    # Plot 133: the old matched outline extends into the adjacent parking court.
+    p133 = r8["V2-BARRATT-133"]
+    pts133 = [[round(v,2) for v in gu.apply_tf(tf_r8,*q)]
+              for q in [(1773,308),(1794,280),(1823,304),(1800,332)]]
+    x,z = [round(v,2) for v in gu.polygon_centroid(pts133)]
+    gx,gz = gu.apply_tf(tf_r8,1768,280)
+    front = (math.degrees(math.atan2(gx-x, -(gz-z)))+180)%360
+    p133.update(x=x,z=z,footprint=pts133,widthM=round(min(math.dist(pts133[0],pts133[1]),math.dist(pts133[1],pts133[2])),2),
+        depthM=round(max(math.dist(pts133[0],pts133[1]),math.dist(pts133[1],pts133[2])),2),
+        orientationDeg=round(front,1),lat=round(ORIGIN_LAT-z/M_PER_LAT,6),lon=round(ORIGIN_LON+x/M_PER_LON,6),
+        geometryAccuracy="site_plan_gcp_aligned",geometryConfidence="developer_illustrative",
+        constructionStatus="unknown",constructionObservedAt=None,
+        constructionNote="Nearby OSM footprint does not establish this plot’s completion.",
+        geometryNote="Indicative roof traced on the R8/R9 sales sheet. The earlier OSM match included adjacent parking.")
+    # Plot 134 follows the purple L-shaped roof beside the corner lawn.
+    p134 = r8["V2-BARRATT-134"]
+    pts134 = [[round(v,2) for v in gu.apply_tf(tf_r8,*q)]
+              for q in [(1832,257),(1851,250),(1849,236),(1864,233),
+                        (1878,275),(1842,287)]]
+    x,z = [round(v,2) for v in gu.polygon_centroid(pts134)]
+    gx,gz = gu.apply_tf(tf_r8,1830,239)
+    front = (math.degrees(math.atan2(gx-x, -(gz-z)))+180)%360
+    p134.update(x=x,z=z,footprint=pts134,widthM=round(math.dist(pts134[0],pts134[1]),2),
+        depthM=round(math.dist(pts134[3],pts134[4]),2),orientationDeg=round(front,1),
+        lat=round(ORIGIN_LAT-z/M_PER_LAT,6),lon=round(ORIGIN_LON+x/M_PER_LON,6),
+        geometryAccuracy="site_plan_gcp_aligned",geometryConfidence="developer_illustrative",
+        constructionStatus="unknown",constructionObservedAt=None,
+        constructionNote="Nearby OSM footprint does not establish this plot’s completion.",
+        geometryNote="Indicative L-shaped roof from the R8/R9 sales sheet. Boundaries unverified.")
     # Plot 123 has an L-shaped roof east of the two-column parking court.
     p123 = r8["V2-BARRATT-123"]
     pts123 = [[round(v,2) for v in gu.apply_tf(tf_r8,1730+x/6,150+y/6)]

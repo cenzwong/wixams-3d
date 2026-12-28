@@ -42,6 +42,7 @@ Shared-wall contacts classified separately by the audit are excluded.
 | V4-BM-BLDG-19 | bm-kendal-drive (developer_site_plan) | 0.62 | [v4-bellway-brook-meadows-2026](https://cms.bellway.co.uk/media/resized-images/division/northern-home-counties/brook-meadows/siteplans/_huge/3213670/Brook_Meadows_Site_Plan_2026-05-01-144111_pfcj.webp) | The May 2026 sheet shows a roof beside the frontage parking. The nominal road corridor is not a surveyed kerb; verify the edge before changing it. |
 | V2-BARRATT-191 | Magnolia Way (osm) | 0.187 | [v2-barratt-r8r9-2025-sales](https://www.barratthomes.co.uk/new-homes/dev001355-willow-grove/) | Check the surveyed road edge against the plan registration; OSM centreline is not a surveyed kerb. |
 | V2-BARRATT-205 | Magnolia Way (osm) | 0.138 | [v2-barratt-r8r9-2025-sales](https://www.barratthomes.co.uk/new-homes/dev001355-willow-grove/) | Check the surveyed road edge against the plan registration; OSM centreline is not a surveyed kerb. |
+| V2-BARRATT-133 | road index 1167 (osm) | 0.113 | [v2-barratt-r8r9-2025-sales](https://www.barratthomes.co.uk/new-homes/dev001355-willow-grove/) | Check the surveyed road edge against the plan registration; OSM centreline is not a surveyed kerb. |
 
 ## Review limits
 

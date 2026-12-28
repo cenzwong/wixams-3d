@@ -16,3 +16,15 @@ test('R8 131 uses the L-shaped roof and a reviewed lawn with two bays',()=>{
   assert.equal(details.gardens.find(g=>g.id==='GDN-R8-131').reviewStatus,'indicative');
   assert.equal(details.driveways.filter(d=>d.plotId===p.id&&d.bay).length,2);
 });
+test('R8 133 and 134 preserve separate roofs and reviewed lawns',()=>{
+  const plots=read('public/data/willow-grove-plots.json').plots;
+  const details=read('public/data/site-details.json');
+  for(const n of [133,134]){
+    const id='V2-BARRATT-'+n;
+    const p=plots.find(p=>p.id===id);
+    assert.equal(p.geometryAccuracy,'site_plan_gcp_aligned');
+    assert.equal(details.gardens.find(g=>g.id==='GDN-R8-'+n).reviewStatus,'indicative');
+    assert.equal(details.driveways.filter(d=>d.plotId===id&&d.bay).length,1);
+  }
+  assert.equal(plots.find(p=>p.id==='V2-BARRATT-134').footprint.length,6);
+});

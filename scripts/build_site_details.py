@@ -191,6 +191,49 @@ def trace_r8_next(data):
 
 
 
+
+
+def trace_r8_134(data):
+    from georef_utils import apply_tf
+    from digitise_site_details import compass_dir
+    tf=json.loads((REPO / "scripts/developer_plans_locked.json").read_text())["transforms"]["barratt_r8_r9"]
+    def pt(x,y):
+        return [round(v,2) for v in apply_tf(tf,x,y)]
+    p=next(p for p in json.loads((DST.parent / "willow-grove-plots.json").read_text())["plots"]
+           if p["id"]=="V2-BARRATT-134")
+    pts=[pt(*q) for q in [(1810,233),(1848,223),(1849,236),(1851,250),(1832,257),(1816,247)]]
+    area=abs(sum(x*v-u*z for (x,z),(u,v) in zip(pts,pts[1:]+pts[:1])))/2
+    a=p["orientationDeg"]+180
+    aspect,direction=compass_dir(math.sin(math.radians(a)),-math.cos(math.radians(a)))
+    data["gardens"].append(dict(id="GDN-R8-134",plotId=p["id"],pts=pts,areaM2=round(area,1),
+        sitePlanId=p["sitePlanId"],tone=0,aspectDeg=aspect,aspectDir=direction,
+        geometryNote="Indicative lawn from the R8/R9 sheet. Legal boundaries unverified."))
+    for a,b in zip(pts,pts[1:]+pts[:1]):
+        data["fences"].append(dict(kind="timber_fence",p0=a,p1=b))
+    data["driveways"].append(dict(kind="block_paving",plotId=p["id"],bay=1,
+        sitePlanId=p["sitePlanId"],pts=[pt(*q) for q in [(1806,270),(1813,263),(1824,274),(1817,281)]]))
+
+def trace_r8_133(data):
+    """Trace the lawn and clearly numbered bay beside the Lamberton."""
+    from georef_utils import apply_tf
+    from digitise_site_details import compass_dir
+    tf=json.loads((REPO / "scripts/developer_plans_locked.json").read_text())["transforms"]["barratt_r8_r9"]
+    def pt(x,y):
+        return [round(v,2) for v in apply_tf(tf,x,y)]
+    p=next(p for p in json.loads((DST.parent / "willow-grove-plots.json").read_text())["plots"]
+           if p["id"]=="V2-BARRATT-133")
+    pts=[pt(*q) for q in [(1754,280),(1768,267),(1780,282),(1773,306),(1756,294)]]
+    area=abs(sum(x*v-u*z for (x,z),(u,v) in zip(pts,pts[1:]+pts[:1])))/2
+    aspect,direction=compass_dir(math.sin(math.radians(p["orientationDeg"]+180)),
+                                -math.cos(math.radians(p["orientationDeg"]+180)))
+    data["gardens"].append(dict(id="GDN-R8-133",plotId=p["id"],pts=pts,areaM2=round(area,1),
+        sitePlanId=p["sitePlanId"],tone=2,aspectDeg=aspect,aspectDir=direction,
+        geometryNote="Indicative lawn from the R8/R9 sheet. Legal boundaries unverified."))
+    for a,b in zip(pts,pts[1:]+pts[:1]):
+        data["fences"].append(dict(kind="timber_fence",p0=a,p1=b))
+    data["driveways"].append(dict(kind="block_paving",plotId=p["id"],bay=1,
+        sitePlanId=p["sitePlanId"],pts=[pt(*q) for q in [(1760,308),(1766,302),(1772,309),(1766,315)]]))
+
 def trace_r8_131(data):
     """Bellflower Road lawn and the two labelled 131 parking bays."""
     from georef_utils import apply_tf
@@ -1480,6 +1523,8 @@ def main() -> None:
     trace_r8_130(data)
     trace_r8_132(data)
     trace_r8_131(data)
+    trace_r8_133(data)
+    trace_r8_134(data)
     trace_hazel_shared(data)
     trace_hazel_south(data)
     trace_larch_377(data)
