@@ -1,0 +1,62 @@
+import { chromium } from 'playwright';
+import assert from 'node:assert/strict';
+
+const browser = await chromium.launch({
+  headless: true,
+  args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'],
+});
+try {
+  for (const viewport of [{ width: 390, height: 844 }, { width: 1440, height: 900 }]) {
+    for (const mode of ['svg', 'webgl']) {
+      const mobile = viewport.width < 600;
+      const context = await browser.newContext({ viewport, hasTouch: mobile });
+      const page = await context.newPage();
+      page.setDefaultTimeout(30000);
+      const errors = [];
+      page.on('pageerror', e => errors.push(e.message));
+      await page.goto('http://127.0.0.1:4173/' + (mode === 'svg' ? '#fallback=svg' : ''), { waitUntil: 'domcontentloaded' });
+      const picker = page.locator(mode === 'svg' ? '#svg-place' : '#location-picker');
+      await picker.waitFor({ state: 'attached', timeout: 60000 });
+      if (mode === 'webgl') {
+        assert.equal(await page.locator('#svg-place').count(), 0, 'WebGL must not silently fall back');
+        assert.ok(await page.locator('canvas').count(), 'WebGL canvas missing');
+      }
+      const openPanel = async () => {
+        if (mode !== 'webgl' || !mobile) return;
+        const toggle = page.locator('#btn-toggle-sidebar');
+        const sidebar = page.locator('#location-picker').locator('xpath=ancestor::aside[1]');
+        if (await sidebar.count() && !(await sidebar.getAttribute('class') || '').includes('is-open'))
+          await toggle.tap();
+      };
+      await openPanel();
+      for (const place of ['v3-cromwell-place', 'greenway-view', 'parcel-tilia-greenway-view']) {
+        await picker.selectOption(place, { force: true });
+        await page.waitForFunction(({ mode, place }) => {
+          const h = new URLSearchParams(location.hash.slice(1));
+          return h.get(mode === 'svg' ? 'place' : 'view') === place;
+        }, { mode, place });
+        await openPanel();
+        const trail = page.locator(mode === 'svg' ? '#svg-location-trail' : '#location-trail');
+        assert.ok((await trail.textContent()).includes('Cromwell Place'));
+      }
+      await page.reload({ waitUntil: 'domcontentloaded' });
+      await picker.waitFor({ state: 'attached', timeout: 60000 });
+      assert.equal(await picker.inputValue(), 'parcel-tilia-greenway-view');
+      await openPanel();
+      const trail = page.locator(mode === 'svg' ? '#svg-location-trail' : '#location-trail');
+      const town = trail.locator('[data-location="town"]');
+      if (mobile) await town.tap();
+      else { await town.focus(); await page.keyboard.press('Enter'); }
+      await page.waitForFunction(() => !new URLSearchParams(location.hash.slice(1)).get('place')
+        && !new URLSearchParams(location.hash.slice(1)).get('view'));
+      await page.goBack();
+      await picker.waitFor({ state: 'attached' });
+      assert.equal(await picker.inputValue(), 'parcel-tilia-greenway-view');
+      assert.deepEqual(errors, [], mode + ' page errors');
+      await context.close();
+      console.log('Navigation passed:', mode, viewport.width);
+    }
+  }
+} finally {
+  await browser.close();
+}
