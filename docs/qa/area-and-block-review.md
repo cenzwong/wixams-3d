@@ -60,3 +60,11 @@ old OSM footprint as a separate reference. Plot identity, construction status,
 postcode and UPRN remain unverified. Two 337 bays are traced. The garden
 boundary still needs review. Source inventory counts are calculated from the
 published geometry classifications.
+
+### Plot 337 garden conflict
+
+The candidate rear lawn on the sales sheet intersects the nearby OSM
+building way 1501405668 in the current registration. Its legal boundary and
+building identity remain unverified. No 337 lawn or fence is published.
+Both renderers now display only indicative reviewed garden and boundary records;
+other landscape records remain available for source review in the data.

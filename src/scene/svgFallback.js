@@ -1,3 +1,4 @@
+import { reviewedGardens, reviewedBoundaries } from '../data/planEvidence.js';
 import { comparableEstimate } from '../data/comparableSales.js';
 import comparableSales from '../data/comparable-sales.json' with { type: 'json' };
 import { homeMediaForPlot } from '../data/homeMedia.js';
@@ -88,10 +89,10 @@ export function mountSvgFallback(stage, uiRoot, data, { reason = 'WebGL unavaila
   const gLabels = el('g', { id: 'svg-labels' });
   const lawns = el('g', {id:'svg-lawns', fill:'#accb88','pointer-events':'none'});
   const fences = el('g', {id:'svg-fences', stroke:'#795c44','stroke-width':0.14,'pointer-events':'none'});
-  for (const g of data.siteDetails?.gardens || []) {
+  for (const g of reviewedGardens(data.siteDetails?.gardens)) {
     lawns.append(el('polygon', {points:ptsAttr(g.pts), 'data-plot':g.plotId}));
   }
-  for (const f of data.siteDetails?.fences || []) {
+  for (const f of reviewedBoundaries(data.siteDetails?.fences)) {
     fences.append(el('polyline', {points:ptsAttr([f.p0,f.p1]), fill:'none'}));
   }
   svg.append(gGreens, gWater, gParcels, lawns, gRoads, gOsmBldgs, fences, gPlots, gLabels);

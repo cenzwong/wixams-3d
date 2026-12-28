@@ -447,3 +447,10 @@ For the northern R8 court, separate the 336 column from the neighbouring
 For the angled R8 337 roof, compare the source roof and both parking columns.
 Keep previous OSM evidence separate when replacing a footprint with a
 schematic trace. Update geometry classifications and source summary counts.
+
+### Display reviewed private outlines
+
+Use the shared reviewed garden and boundary selectors in both renderers,
+including planting. Unreviewed and withheld geometry must remain hidden.
+For R8 337, the candidate rear lawn intersects nearby OSM way 1501405668.
+Resolve the source registration and building identity before publishing it.
