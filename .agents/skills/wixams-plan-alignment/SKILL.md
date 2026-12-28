@@ -390,3 +390,11 @@ Run the walk-view regression alongside the navigation tests.
 For the R8 Bellflower Road parking review, see
 `docs/qa/r8-parking-source-review.md` for crop coordinates, row identities
 and release checks. Candidate extents are not published polygons.
+
+### Reviewed driveway overlays
+
+Check the OSM road class and the source markings before treating an
+access line as a parking conflict. The R8 148, 149 and 152 source-traced
+courts may overlay OSM service/driveway lines. Keep the exception restricted
+to these plots, retain overlay metadata and test carriageway and building
+clearance. Never apply the exception to residential roads or paths.

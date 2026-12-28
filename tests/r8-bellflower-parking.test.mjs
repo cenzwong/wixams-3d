@@ -36,17 +36,14 @@ test('Sunflower Road 147 has two bays and 146 remains unassigned', () => {
   assert.equal(bays(146).length, 0);
 });
 
-test('R8 148–153 records road conflicts and publishes clear courts', () => {
+test('R8 148–153 distinguish driveway access from carriageways', () => {
   const details = JSON.parse(readFileSync('public/data/site-details.json', 'utf8'));
-  for (const n of [148,149,152]) {
+  for (const n of [148,149,150,151,152,153]) {
     const plotId = 'V2-BARRATT-' + n;
-    assert.equal(details.driveways.filter(b => b.plotId === plotId && b.bay).length, 0);
-    assert.deepEqual(details.metadata.numberedBayRoadConflicts.filter(b => b.plotId === plotId)
+    assert.deepEqual(details.driveways.filter(b => b.plotId === plotId && b.bay)
       .map(b => b.bay).sort(), [1,2]);
-  }
-  for (const n of [150,151,153]) {
-    assert.deepEqual(details.driveways.filter(b => b.plotId === 'V2-BARRATT-' + n && b.bay)
-      .map(b => b.bay).sort(), [1,2]);
+    assert.deepEqual(details.metadata.numberedBayDrivewayOverlays.filter(b => b.plotId === plotId)
+      .map(b => b.bay).sort(), [148,149,152].includes(n) ? [1,2] : []);
   }
 });
 

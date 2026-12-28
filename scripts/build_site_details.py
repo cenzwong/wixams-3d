@@ -379,7 +379,7 @@ def trace_r8_numbered_bays(data):
     for n,a,b,c,d in [
         (150,(1554,659),(1572,645),(1588,660),(1569,675)),
         (151,(1589,620),(1600,606),(1616,619),(1604,635)),
-        (152,(1606,591),(1617,581),(1632,593),(1620,608)),
+        (152,(1608,594),(1619,584),(1634,596),(1622,611)),
         (153,(1600,494),(1632,508),(1641,519),(1609,505)),
     ]:
         top=((a[0]+b[0])/2,(a[1]+b[1])/2)
@@ -1812,8 +1812,14 @@ def reconcile_traces(data, roads):
             for j in range(int(bb[2]//32), int(bb[3]//32)+1):
                 yield i, j
 
+    # OSM driveway centre lines can run through the marked parking courts.
+    # Keep this exception limited to source-traced courts reviewed against R8.
+    private_driveway_segments = set()
     segments = defaultdict(list)
     for road in roads:
+        if road.get('source') == 'osm' and road.get('cls') == 'service' and road.get('svc') == 'driveway':
+            private_driveway_segments.update((tuple(a),tuple(b)) for a,b in zip(road['pts'],road['pts'][1:]))
+
         half = (rc.road_width_m(road) or 0) / 2
         if not half:
             continue
@@ -1831,6 +1837,7 @@ def reconcile_traces(data, roads):
     rejected = []
     displaced = []
     numbered_bay_road_conflicts = []
+    driveway_overlays = set()
     for key in ('trees', 'gardens', 'fences', 'patios', 'driveways'):
         keep = []
         for index, feature in enumerate(data[key]):
@@ -1859,6 +1866,11 @@ def reconcile_traces(data, roads):
                 distance = (rc.dist_pt_seg(*points[0], a, b) if len(points) == 1
                             else rc.min_dist_seg_to_seg(*points, a, b))
                 if distance < half + (0.35 if key == 'trees' else 0):
+                    if (key == 'driveways' and feature.get('bay') and
+                        feature.get('plotId') in {'V2-BARRATT-148','V2-BARRATT-149','V2-BARRATT-152'} and
+                        (tuple(a),tuple(b)) in private_driveway_segments):
+                        driveway_overlays.add((feature['plotId'],feature['bay']))
+                        continue
                     rejected.append([key, index, road_id])
                     if key == 'driveways' and feature.get('bay') and feature.get('plotId'):
                         numbered_bay_road_conflicts.append(dict(plotId=feature['plotId'], bay=feature['bay'], roadId=road_id))
@@ -1885,6 +1897,7 @@ def reconcile_traces(data, roads):
     counts['brickWalls'] = sum(f['kind'] == 'brick_wall' for f in data['fences'])
     data['metadata']['roadConflictsBySourceIndex'] = rejected
     data['metadata']['numberedBayRoadConflicts'] = numbered_bay_road_conflicts
+    data['metadata']['numberedBayDrivewayOverlays'] = [dict(plotId=p,bay=b) for p,b in sorted(driveway_overlays)]
 
 
 def main() -> None:

@@ -59,13 +59,13 @@ the 146 registration.
 
 ## R8 plots 148–153
 
-Traced both printed spaces at each court, including the court north of
-the 153 roof. Roof-edge adjustments cleared building checks. The road
-reconciliation withholds both spaces at 148, 149 and 152 because the
-current OSM road geometry intersects them. Their source traces remain in
-the script and the conflicts are recorded in generated metadata. Courts
-150, 151 and 153 are published. Resolve the road registration against a
-reliable current plan before releasing the withheld spaces.
+Traced the printed spaces and checked building clearance. At 148, 149
+and 152 the intersecting OSM lines are tagged service/driveway, with
+the sales sheet showing marked parking in the access court. The reviewed
+courts are published with explicit driveway-overlay metadata. All other
+road classes retain the normal clearance checks. This exception is limited
+to these three plots. The traces are indicative.
+
 
 ## R8 plots 154 and 156–162
 
