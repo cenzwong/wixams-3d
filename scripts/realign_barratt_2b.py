@@ -505,6 +505,22 @@ def main() -> None:
             depthM=round(math.hypot(dx,dz),2),orientationDeg=round(math.degrees(math.atan2(dx,-dz))%360,1),
             lat=round(ORIGIN_LAT-z/M_PER_LAT,6),lon=round(ORIGIN_LON+x/M_PER_LON,6),
             geometryNote="Indicative shared roof traced from the R8/R9 sales sheet.")
+    # R8/R9 sales sheet, Jasmine Lane. The Denford terrace is one
+    # continuous roof with three shared edges. Coordinates are on the
+    # original 2048px sheet.
+    for number, corners in {
+        217: [(310,448),(328,448),(328,483),(310,483)],
+        218: [(328,448),(345,448),(345,483),(328,483)],
+        219: [(345,448),(363,448),(363,483),(345,483)],
+    }.items():
+        pts = [[round(v,2) for v in gu.apply_tf(tf_r8,*q)] for q in corners]
+        x,z = [round(sum(axis)/4,2) for axis in zip(*pts)]
+        dx,dz = [v-u for u,v in zip(pts[0],pts[3])]
+        r8[f"V2-BARRATT-{number}"].update(x=x,z=z,footprint=pts,
+            widthM=round(math.dist(*pts[:2]),2),depthM=round(math.hypot(dx,dz),2),
+            orientationDeg=round(math.degrees(math.atan2(dx,-dz))%360,1),
+            lat=round(ORIGIN_LAT-z/M_PER_LAT,6),lon=round(ORIGIN_LON+x/M_PER_LON,6),
+            geometryNote="Indicative roof traced from the R8/R9 sales sheet. Boundaries unverified.")
     # Shared roofs on the next R8 frontage, measured on the (1600,200) crop.
     for number, corners in {
         126: [(595,296),(685,245),(555,48),(500,109)],

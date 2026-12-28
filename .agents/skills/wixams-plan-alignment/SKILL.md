@@ -138,3 +138,10 @@ This optional tool requires Pillow. The left panel shows candidates before
 filtering, the right shows published indicative geometry. Review the embedded
 source and the status labels before treating a boundary as verified.
 See docs/qa/garden-overlays/README.md for the comparisons.
+
+For R8/R9 Jasmine Lane, compare the 217–219 Denford roof with
+`public/site-plans/barratt_r8_r9.jpg` at original 2048px coordinates.
+The shared roof was traced in `scripts/realign_barratt_2b.py`.
+Run `node --test tests/r8-roofs.test.mjs` and the geometry audit after edits.
+The sales sheet registration is approximate (held-out RMSE 5.14m).
+Do not infer legal boundaries or move OSM roads to eliminate a conflict.
