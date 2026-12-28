@@ -289,3 +289,13 @@ test('Rosemary Lane court and its south arm share the reviewed junction',()=>{
     assert.equal(p.geometryAccuracy,'site_plan_gcp_aligned');
   }
 });
+test('Southern R8 court keeps numbered bays and records road conflicts',()=>{
+  const d=read('public/data/site-details.json');
+  for(let n=265;n<=273;n++){
+    const id='V2-BARRATT-'+n;
+    const shown=d.driveways.filter(b=>b.plotId===id&&b.bay).map(b=>b.bay);
+    const held=d.metadata.numberedBayRoadConflicts.filter(b=>b.plotId===id).map(b=>b.bay);
+    assert.deepEqual(shown.sort(),n>=272?[1]:[1,2],id);
+    assert.deepEqual(held.sort(),n>=272?[2]:[],id);
+  }
+});

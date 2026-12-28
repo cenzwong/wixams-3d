@@ -335,3 +335,8 @@ previously withheld against the old road. Trace adjacent 328, 329, 334,
 The nominal carriageway warning count is 55, including 329. Lawn 328
 remains withheld for road clearance. Verify kerbs before treating this
 local alignment as surveyed geometry.
+
+The southern R8 court at 265–273 uses the numbered parking spaces on
+the source sheet. Preserve tandem and side-by-side layouts. The second
+spaces at 272 and 273 remain withheld against Rosemary Lane. The
+268 boundary is inset one source pixel to avoid the adjacent roof.

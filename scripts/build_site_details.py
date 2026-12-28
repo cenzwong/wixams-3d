@@ -333,7 +333,7 @@ def trace_r8_south_frontage(data):
             data["fences"].append(dict(kind="timber_fence",p0=a,p1=b))
 
 
-def trace_r8_northern_bays(data):
+def trace_r8_numbered_bays(data):
     """Numbered parking courts on the R8 sheet, in source-image pixels."""
     from georef_utils import apply_tf
     tf=json.loads((REPO / "scripts/developer_plans_locked.json").read_text())["transforms"]["barratt_r8_r9"]
@@ -354,6 +354,20 @@ def trace_r8_northern_bays(data):
         (289,1335,147,1358,173),(290,1359,146,1380,172),
         (291,1381,145,1401,170),
     ]:
+        mid=(x0+x1)/2
+        bays[n]=[[(x0,y0),(mid,y0),(mid,y1),(x0,y1)],
+                 [(mid,y0),(x1,y0),(x1,y1),(mid,y1)]]
+    # The southern court has tandem spaces beside each roof.
+    for n,x0,y0,x1,y1 in [
+        (265,850,479,860,519),(266,889,479,900,520),
+        (267,901,483,913,523),(268,984,489,995,527),
+        (269,970,486,983,527),(270,1025,489,1037,530),
+        (271,1038,490,1048,529),
+    ]:
+        mid=(y0+y1)/2
+        bays[n]=[[(x0,y0),(x1,y0),(x1,mid),(x0,mid)],
+                 [(x0,mid),(x1,mid),(x1,y1),(x0,y1)]]
+    for n,x0,y0,x1,y1 in [(272,1040,441,1078,452),(273,1041,403,1080,413)]:
         mid=(x0+x1)/2
         bays[n]=[[(x0,y0),(mid,y0),(mid,y1),(x0,y1)],
                  [(mid,y0),(x1,y0),(x1,y1),(mid,y1)]]
@@ -1704,7 +1718,7 @@ def main() -> None:
     trace_r8_133(data)
     trace_r8_134(data)
     trace_r8_south_frontage(data)
-    trace_r8_northern_bays(data)
+    trace_r8_numbered_bays(data)
     trace_r8_138_bay(data)
     trace_hazel_shared(data)
     trace_hazel_south(data)
