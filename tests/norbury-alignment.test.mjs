@@ -544,3 +544,15 @@ test('Hazel 401 keeps its rear garden and paired bays',()=>{
   assert.deepEqual(g.pts.slice(0,2),p.footprint.slice(0,2));
   assert.deepEqual(driveways.filter(d=>d.plotId===p.id).map(d=>d.bay),[1,2]);
 });
+
+test('Hazel 398–400 retain separate gardens and paired parking',()=>{
+  const {gardens,driveways}=read('public/data/site-details.json');
+  const {plots}=read('public/data/willow-grove-plots.json');
+  for(const n of [398,399,400]){
+    const p=plots.find(p=>p.id==='V2-BARRATT-'+n);
+    const g=gardens.find(g=>g.id==='GDN-1B-'+n);
+    assert.equal(g.reviewStatus,'indicative');
+    assert.deepEqual(g.pts.slice(0,2),p.footprint.slice(0,2));
+    assert.deepEqual(driveways.filter(d=>d.plotId===p.id).map(d=>d.bay),[1,2]);
+  }
+});

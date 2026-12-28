@@ -83,3 +83,5 @@ At 289 inspect 1B crop (1710,350), 140 × 140 px. The roof has a projecting wing
 At 377 inspect 1B crop (1110,510), 160 × 160 px. The pink roof and its two bays sit above the blue 378 roof. Check the L-shaped roof return before placing the parking. Run the 377 regression.
 
 At Hazel 401–402 inspect 1B bounds (970,580) to (1250,780). Trace 401 separately. The 402 garden and parking require a fresh check against the neighbouring blue roof before publishing.
+
+For Hazel 398–400 inspect 1B bounds (1120,665), 240 × 165 px and the parking crop (1160,780), 155 × 85 px. The blue roof is divided between 398 and 399. Reuse the shared garden edge and check each pair of side-by-side bays.
