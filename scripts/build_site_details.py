@@ -348,6 +348,17 @@ def trace_r8_numbered_bays(data):
         295: [[(1446,148),(1468,147),(1469,160),(1447,161)],
               [(1468,147),(1490,146),(1491,159),(1469,160)]],
     }
+    # Bellflower Road, two rows per court. Trace each printed pair
+    # across the diagonal frontage, preserving the shared divider.
+    for n,a,b,c,d in [
+        (136,(1600,448),(1631,417),(1640,426),(1609,457)),
+        (135,(1609,457),(1640,426),(1648,434),(1617,466)),
+        (138,(1545,390),(1572,362),(1581,371),(1553,398)),
+        (137,(1553,398),(1581,371),(1590,379),(1562,407)),
+    ]:
+        top=((a[0]+b[0])/2,(a[1]+b[1])/2)
+        bottom=((d[0]+c[0])/2,(d[1]+c[1])/2)
+        bays[n]=[[a,top,bottom,d],[top,b,c,bottom]]
     # Bellflower Road: the court above 139 and the two rows below
     # 140 carry separate printed plot numbers on the R8 sales sheet.
     for n,a,b,c,d in [
@@ -1802,7 +1813,6 @@ def main() -> None:
     trace_r8_134(data)
     trace_r8_south_frontage(data)
     trace_r8_numbered_bays(data)
-    trace_r8_138_bay(data)
     trace_hazel_shared(data)
     trace_hazel_south(data)
     trace_larch_377(data)
