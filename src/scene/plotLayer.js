@@ -1,3 +1,4 @@
+import { isReviewedGarden } from '../data/reviewedLandscape.js';
 import * as THREE from 'three';
 import { getPlotStyleForMode, DEVELOPER_STYLES } from '../data/filters.js';
 import { LAYER_Y, RENDER_ORDER } from './layerStack.js';
@@ -181,7 +182,7 @@ const NATURAL_ROOF_PALETTE = [0x464d55, 0x555b62, 0x8c6252, 0x725b4e, 0x4e545b];
  * - Buff-brick walls, dark slate pitched roof, front dormer, front door & glazing
  * - Rear garden pad (WNW) + tandem parking driveway strip on South side
  */
-function buildNorburyHero(plot, { hasTrueGarden = false } = {}) {
+function buildNorburyHero(plot) {
   const g = new THREE.Group();
   g.position.set(plot.x, 0, plot.z);
   const rad = ((plot.orientationDeg ?? 107) * Math.PI) / 180;
@@ -306,17 +307,6 @@ function buildNorburyHero(plot, { hasTrueGarden = false } = {}) {
     g.scale.x = -1;
     return { group:g, body, roof, baseWall:0xc49370, baseRoof:0x3a3f46, padMeshes };
   }
-  if (!hasTrueGarden) {
-    const gardenMat = new THREE.MeshStandardMaterial({ color: 0xa2c286, roughness: 0.96, depthTest: false, depthWrite: false });
-    const garden = new THREE.Mesh(new THREE.PlaneGeometry(W + 3.2, 9.0), gardenMat);
-    garden.rotation.x = -Math.PI / 2;
-    garden.position.set(-0.35, 0.0, -D / 2 - 4.5);
-    garden.renderOrder = RENDER_ORDER.heroPads;
-    garden.receiveShadow = true;
-    g.add(garden);
-    padMeshes.push(garden);
-  }
-
   // Parking and garden surfaces are drawn from the traced site details.
   // Avoid adding a second, generic driveway over the plan.
   const beaconGeo = new THREE.RingGeometry(6.8, 7.6, 40);
@@ -347,10 +337,6 @@ export function buildPlotLayer(allPlots = [], { siteDetails = null } = {}) {
   const group = new THREE.Group();
   group.name = 'WixamsPlotLayer';
 
-  const plotsWithTrueGarden = new Set();
-  for (const gd of siteDetails?.gardens || []) {
-    if (gd.plotId) plotsWithTrueGarden.add(gd.plotId);
-  }
 
   const entries = new Map();
   const pickables = [];
@@ -409,7 +395,7 @@ export function buildPlotLayer(allPlots = [], { siteDetails = null } = {}) {
     let baseOpacity = 1.0;
 
     if (isHero || plot.id === "V2-BARRATT-475") {
-      const hero = buildNorburyHero(plot, { hasTrueGarden: plotsWithTrueGarden.has(plot.id) });
+      const hero = buildNorburyHero(plot);
       group.add(hero.group);
       bodyMesh = hero.body;
       roofMesh = hero.roof;
