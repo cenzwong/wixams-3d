@@ -136,3 +136,12 @@ test('R8 189–192 keeps the road-conflicting lawn withheld',()=>{
     assert.equal(gardens.find(g=>g.id==='GDN-R8-'+n).reviewStatus,n===189?'withheld':'indicative');
   }
 });
+
+test('R8 195–202 preserves clearance and resolves the 201/202 overlap',()=>{
+  const plots=read('public/data/willow-grove-plots.json').plots;
+  const gardens=read('public/data/site-details.json').gardens;
+  for(let n=195;n<=202;n++){
+    assert.equal(plots.find(p=>p.id==='V2-BARRATT-'+n).geometryAccuracy,'site_plan_gcp_aligned');
+    assert.equal(gardens.find(g=>g.id==='GDN-R8-'+n).reviewStatus,n===196?'withheld':'indicative');
+  }
+});

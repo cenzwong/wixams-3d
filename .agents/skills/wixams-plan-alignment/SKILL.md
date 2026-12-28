@@ -237,3 +237,7 @@ warnings require kerb evidence. None of these traces establishes legal title.
 R8 189–192 now follow the source roofs. The 191/192 overlap is resolved.
 Lawn 189 remains withheld for road clearance. Lawns 190–192 pass display
 checks. The nominal road warning count is 40 pending kerb verification.
+
+R8 195–202 use the sales-sheet roof outlines. The 201/202 overlap is
+resolved. Lawn 196 remains withheld for building clearance. The nominal
+road warning count is 41. Review the source and road edges independently.
