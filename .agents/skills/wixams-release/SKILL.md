@@ -59,3 +59,6 @@ A publisher link is not permission to embed an image.
 Budget criteria use the `bf` hash parameter in both renderers. Check
 reload, Back and reset after changing a limit. Reject malformed values and
 unknown select options when restoring links.
+
+The matching-plots action filters by both developer and type. Verify it in
+both renderers and check Back restores the previous filters.

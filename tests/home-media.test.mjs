@@ -34,3 +34,9 @@ test('DWH resources match developer and phase, without claiming an elevation',()
     assert.equal(homeMediaForPlot({...p,developer:'Barratt Homes'}),null);
   }
 });
+
+test('Barratt type links do not leak to other developers',()=>{
+  const p={developer:'Barratt Homes',houseType:'Alderney',sitePlanId:'v2-barratt-r8r9-2025-sales'};
+  assert.match(homeMediaForPlot(p).url,/barratthomes.co.uk/);
+  assert.equal(homeMediaForPlot({...p,developer:'David Wilson Homes'}),null);
+});

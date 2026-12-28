@@ -6,6 +6,18 @@ const types = new Map([
   ['The Hartwood', new Set(['80','81','82','83','84','111','144','145'])],
 ]);
 
+const barrattTypes = new Map([
+  ['Alderney', 'https://www.barratthomes.co.uk/range/the-alderney/'],
+  ['Chester', 'https://www.barratthomes.co.uk/range/the-chester/'],
+  ['Denby', 'https://www.barratthomes.co.uk/range/the-denby/'],
+  ['Denford', 'https://www.barratthomes.co.uk/range/the-denford/'],
+  ['Ellerton', 'https://www.barratthomes.co.uk/range/the-ellerton/'],
+  ['Kingsley', 'https://www.barratthomes.co.uk/range/the-kingsley/'],
+  ['Maidstone', 'https://www.barratthomes.co.uk/range/the-maidstone/'],
+  ['Moresby', 'https://www.barratthomes.co.uk/range/the-moresby/'],
+  ['Radleigh', 'https://www.barratthomes.co.uk/range/the-radleigh/'],
+]);
+const barrattPlans = new Set(['v2-barratt-31-1b-sales','v2-barratt-31-2b-sales','v2-barratt-r8r9-2025-sales']);
 const dwhTypes = new Map([
   ['Avondale', 'https://www.dwh.co.uk/range/the-avondale/'],
   ['Bradgate', 'https://www.dwh.co.uk/range/the-bradgate/'],
@@ -21,6 +33,14 @@ const dwhTypes = new Map([
 const dwhPlans = new Set(['v2-dwh-barratt-parcel31-ph1','v2-dwh-barratt-parcel31-ph2','v2-dwh-willow-grove']);
 
 export function homeMediaForPlot(plot) {
+  const barrattUrl = barrattTypes.get(plot?.houseType);
+  if (plot?.developer === 'Barratt Homes' && barrattUrl && barrattPlans.has(plot.sitePlanId)) {
+    return {url:barrattUrl, credit:'Barratt Homes', rights:'Publisher link only',
+      sourcePage:'Standard floor plan and illustrative images',
+      alt:'Barratt Homes ' + plot.houseType + ' representative home and floor plans',
+      label:plot.houseType + ' · Developer floor plans and images',
+      note:'Representative images and standard floor plans. Plot elevations and upgrades may differ.'};
+  }
   const dwhUrl = dwhTypes.get(plot?.houseType);
   if (plot?.developer === 'David Wilson Homes' && dwhUrl && dwhPlans.has(plot.sitePlanId)) {
     return {

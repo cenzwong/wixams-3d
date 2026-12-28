@@ -4,33 +4,33 @@ Publisher links are representative resources. Exact elevations and image reuse r
 
 | Developer | Type | Records | Publisher links |
 | --- | --- | ---: | ---: |
-| Barratt Homes | Alderney | 6 | 0 |
+| Barratt Homes | Alderney | 6 | 6 |
 | Barratt Homes | Alnmouth | 6 | 0 |
 | Barratt Homes | Alverton | 3 | 0 |
 | Barratt Homes | Ashburton | 6 | 0 |
 | Barratt Homes | Bewdley | 7 | 0 |
 | Barratt Homes | Brentford | 4 | 0 |
 | Barratt Homes | Camberley | 9 | 0 |
-| Barratt Homes | Chester | 18 | 0 |
-| Barratt Homes | Denby | 3 | 0 |
-| Barratt Homes | Denford | 18 | 0 |
+| Barratt Homes | Chester | 18 | 18 |
+| Barratt Homes | Denby | 3 | 3 |
+| Barratt Homes | Denford | 18 | 18 |
 | Barratt Homes | Derwent | 5 | 0 |
-| Barratt Homes | Ellerton | 29 | 0 |
+| Barratt Homes | Ellerton | 29 | 29 |
 | Barratt Homes | Ennerdale | 4 | 0 |
 | Barratt Homes | Hale | 19 | 0 |
 | Barratt Homes | Haversham | 5 | 0 |
 | Barratt Homes | Hesketh | 27 | 0 |
-| Barratt Homes | Kingsley | 19 | 0 |
+| Barratt Homes | Kingsley | 19 | 19 |
 | Barratt Homes | Kingsville | 21 | 0 |
 | Barratt Homes | Lamberton | 12 | 0 |
 | Barratt Homes | Lutterworth | 5 | 0 |
-| Barratt Homes | Maidstone | 32 | 0 |
+| Barratt Homes | Maidstone | 32 | 32 |
 | Barratt Homes | Marlowe | 5 | 0 |
-| Barratt Homes | Moresby | 8 | 0 |
+| Barratt Homes | Moresby | 8 | 8 |
 | Barratt Homes | Norbury | 22 | 22 |
 | Barratt Homes | Oxford | 2 | 0 |
 | Barratt Homes | Queensville | 24 | 0 |
-| Barratt Homes | Radleigh | 16 | 0 |
+| Barratt Homes | Radleigh | 16 | 16 |
 | Barratt Homes | Richmond | 2 | 0 |
 | Barratt Homes | Wincham 2 | 1 | 0 |
 | Barratt Homes | Woodcote | 3 | 0 |

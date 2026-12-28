@@ -251,8 +251,20 @@ export function mountSvgFallback(stage, uiRoot, data, { reason = 'WebGL unavaila
       <div class="svg-card-meta">${escHtml(meta)}</div>
       ${note ? `<p>${escHtml(note)}</p>` : ''}
       ${estimate.status === 'estimate' ? `<p>Comparable sales estimate · ${money(estimate.median)} median · ${money(estimate.lower)}–${money(estimate.upper)} middle 50% · ${estimate.count} sales · ${escHtml(estimate.scope)} · ${estimate.from} to ${estimate.to} · ${escHtml(estimate.sources.join(' / '))}</p>` : ''}
-      ${media ? `<p><a href="${escHtml(media.url)}" target="_blank" rel="noopener noreferrer">${escHtml(media.label)}</a></p><p>${escHtml(media.note)}</p>` : ''}
+      ${media ? `<p><a href="${escHtml(media.url)}" target="_blank" rel="noopener noreferrer">${escHtml(media.label)}</a></p><p>${escHtml(media.note)}</p>
+        <button type="button" class="svg-matching-types">Show matching plots</button>` : ''}
     `;
+    const matching = card.querySelector('.svg-matching-types');
+    if (matching && plot) matching.onclick = () => {
+      const hash = new URLSearchParams(location.hash.slice(1));
+      const criteria = JSON.stringify({developer:plot.developer,houseType:plot.houseType});
+      hash.set('bf',criteria);
+      hash.set('fallback','svg');
+      history.pushState(null,'','#'+hash);
+      budget.restore(criteria);
+      refreshBudget();
+      budget.panel.open = true;
+    };
     card.querySelector('.svg-card-close').onclick = () => { card.hidden = true; };
   }
 

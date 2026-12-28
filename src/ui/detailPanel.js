@@ -299,7 +299,8 @@ export function createDetailPanel(container, {
         <p class="detail-context">Illustration only. Panel count and roof position unverified.</p>` : ''}
       ${media ? `<div class="section-heading">Home type resources</div>
         <p><a href="${esc(media.url)}" target="_blank" rel="noopener noreferrer">${esc(media.label)}</a></p>
-        <p class="detail-context">${esc(media.note)}</p>` : ''}
+        <p class="detail-context">${esc(media.note)}</p>
+        <button type="button" class="btn-secondary" id="btn-matching-types">Show matching plots</button>` : ''}
       ${dimensions}
       ${heroBlock}
 
@@ -355,6 +356,8 @@ export function createDetailPanel(container, {
       </details>
     `;
 
+    const matching = panel.querySelector('#btn-matching-types');
+    if (matching) matching.onclick = () => onFilterHouseType?.(plot.houseType, plot.developer);
     panel.querySelector('#btn-close-detail').onclick = () => onClose?.();
     panel.querySelector('#btn-focus-plot').onclick = () => onFocusPlot?.(plot);
     const overlayBtn = panel.querySelector('#btn-overlay-plan');
@@ -440,6 +443,8 @@ export function createDetailPanel(container, {
       ${linkedSources ? `<div class="section-heading">Curated Sources</div><ul class="source-list">${linkedSources}</ul>` : ''}
     `;
 
+    const matching = panel.querySelector('#btn-matching-types');
+    if (matching) matching.onclick = () => onFilterHouseType?.(plot.houseType, plot.developer);
     panel.querySelector('#btn-close-detail').onclick = () => onClose?.();
   }
 
@@ -487,6 +492,8 @@ export function createDetailPanel(container, {
       ${htHtml}
     `;
 
+    const matching = panel.querySelector('#btn-matching-types');
+    if (matching) matching.onclick = () => onFilterHouseType?.(plot.houseType, plot.developer);
     panel.querySelector('#btn-close-detail').onclick = () => onClose?.();
     const overlayBtn = panel.querySelector('#btn-overlay-plan');
     if (overlayBtn && linkedPlan) {

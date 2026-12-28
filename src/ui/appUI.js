@@ -448,11 +448,18 @@ export function mountAppUI({
     onSelectPlot: (plot) => selectPlot(plot, { fly: true, close: true }),
     onSolarPreview: visible => plotLayer.setSolarPreview(visible),
     onOpenNorbury: (plot) => openNorburyViewer(plot),
-    onFilterHouseType: (ht) => {
+    onFilterHouseType: (ht, developer) => {
+      if (developer) {
+        state.filters = { confidence:'all', planning:'all', construction:'all', sales:'all',
+          developer, houseType:ht, priceTier:'all', parcel:'all' };
+        for (const [selector,key] of filterBindings) sidebar.querySelector(selector).value = state.filters[key];
+        budget.reset();
+      }
       state.filters.houseType = ht;
       const el = sidebar.querySelector('#filter-house');
       if (el) el.value = ht;
       commitFilterChange();
+      renderLegend();
     },
     onOverlayPlan: (planId, ctx = {}) => {
       const targetId = resolveOverlayId(planId, ctx);
