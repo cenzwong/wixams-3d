@@ -61,3 +61,5 @@ At Larch 306–307 use the offline overlay on 1B bounds 1420 285 1580 405. The 3
 For 307–309 inspect 1B at original bounds 1490,300 to 1620,460 and the adjoining crop at 1560,310 to 1685,445. The 307 and 308 tandem drives run beside each other behind the houses. Check 309 separately across the next roof gap. Use the shared source transform and test all six labelled bays.
 
 At 303–305 inspect the 1B crop from (1240,245), 210 × 145 px. Plot 304 is the yellow half of the shared roof and 305 the green half. Match the 1B record for 304, as R8 also contains a 304. Extend the shared rear boundary using the same vertex on both gardens. Run the 303–305 regression.
+
+At the 301–302 turn inspect 1B crop (1080,300), 220 × 170 px and the rear crop (1220,405), 100 × 100 px. The green and yellow halves share a wall. The 301 tandem parking is behind the garden, while 302 parking sits beside the roof toward 303. Check the rear path and parking separately.

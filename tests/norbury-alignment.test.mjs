@@ -443,3 +443,14 @@ test('Larch 303–305 preserve the shared roof and separate gardens',()=>{
     assert.deepEqual(driveways.filter(d=>d.plotId===ids[i]).map(d=>d.bay),[1,2]);
   }
 });
+
+test('Larch turn 301–302 has a shared wall and separate rear parking',()=>{
+  const {gardens,driveways}=read('public/data/site-details.json');
+  const {plots}=read('public/data/willow-grove-plots.json');
+  const home=n=>plots.find(p=>p.id==='V2-BARRATT-'+n);
+  assert.deepEqual(home(301).footprint.slice(1,3),[home(302).footprint[0],home(302).footprint[3]]);
+  for(const n of [301,302]){
+    assert.equal(gardens.find(g=>g.id==='GDN-1B-'+n).reviewStatus,'indicative');
+    assert.deepEqual(driveways.filter(d=>d.plotId===home(n).id).map(d=>d.bay),[1,2]);
+  }
+});

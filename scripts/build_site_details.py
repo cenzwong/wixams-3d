@@ -83,6 +83,33 @@ def trace_larch_side_bays(data):
                 sitePlanId=p["sitePlanId"],pts=ring))
 
 
+def trace_larch_turn(data):
+    """Trace the shared roof and rear parking at the Larch turn."""
+    from georef_utils import apply_tf
+    tf = json.loads((REPO / "scripts/developer_plans_locked.json").read_text())["transforms"]["barratt_31_1b"]
+    plots = json.loads((DST.parent / "willow-grove-plots.json").read_text())["plots"]
+    def pt(q):
+        return [round(v,2) for v in apply_tf(tf,*q)]
+    tails = {301: [(1277.714, 440.571), (1265.714, 461.429), (1235.714, 457.143), (1220.0, 440.0)], 302: [(1280.0, 410.0), (1282.286, 439.143), (1277.714, 440.571), (1257.143, 420.857)]}
+    bays = {301: [(1256.0, 493.2), (1270.0, 493.2), (1303.0, 438.2), (1289.0, 438.2)], 302: [(1237.143, 345.429), (1250.0, 336.0), (1278.571, 381.143), (1265.714, 390.286)]}
+    for number in tails:
+        p=next(p for p in plots if p["id"]=="V2-BARRATT-"+str(number))
+        pts=p["footprint"][:2]+[pt(q) for q in tails[number]]
+        area=abs(sum(x*v-u*z for (x,z),(u,v) in zip(pts,pts[1:]+pts[:1])))/2
+        data["gardens"].append(dict(id="GDN-1B-"+str(number),plotId=p["id"],pts=pts,
+            areaM2=round(area,1),sitePlanId=p["sitePlanId"],tone=number%3,
+            aspectDeg=(p["orientationDeg"]+180)%360,aspectDir="S",
+            geometryNote="Indicative enclosure from Barratt 1B Larch Drive."))
+        for a,b in zip(pts[1:],pts[2:]+pts[:1]):
+            data["fences"].append(dict(kind="timber_fence",p0=a,p1=b))
+        a,b,c,d=[pt(q) for q in bays[number]]
+        m=tuple((u+v)/2 for u,v in zip(a,d))
+        n=tuple((u+v)/2 for u,v in zip(b,c))
+        for i,ring in enumerate(((a,b,n,m),(m,n,c,d))):
+            data["driveways"].append(dict(kind="block_paving",plotId=p["id"],bay=i+1,
+                sitePlanId=p["sitePlanId"],pts=ring))
+
+
 def trace_larch_west(data):
     """Trace Larch Drive 303 and the shared roof at 304–305."""
     from georef_utils import apply_tf
@@ -980,6 +1007,7 @@ def main() -> None:
     if not SRC.exists():
         raise FileNotFoundError(f"Missing canonical site details source: {SRC}")
     data = json.loads(SRC.read_text(encoding="utf-8"))
+    trace_larch_turn(data)
     trace_larch_west(data)
     trace_larch_rear_gardens(data)
     trace_larch_side_bays(data)
