@@ -426,3 +426,7 @@ homes. Record parking-only plots when the source has marked spaces
 and no identifiable private lawn. Keep reference design areas opt-in
 and distinct from verified unit areas. Check the developer, type,
 storeys and plan before extending a reference to another plot.
+
+Use stable site-plan IDs for the budget parcel selector. Both map
+renderers share the budget panel and filtering function. Test duplicate
+display names and inclusive £/ft² limits.

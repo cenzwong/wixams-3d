@@ -23,3 +23,9 @@ before treating a rate as exact.
 
 - [End TF planning drawing](https://planning.redcar-cleveland.gov.uk/Document/Download?fileName=10.pdf&imageId=55129&isPlan=True&module=PLA&planId=45129&recordNumber=86155)
 - [Mid TF planning drawing](https://planning.redcar-cleveland.gov.uk/Document/Download?fileName=09.pdf&imageId=55130&isPlan=True&module=PLA&planId=45130&recordNumber=86155)
+
+## Budget filter
+
+The shared budget panel filters both renderers by stable site-plan ID.
+Plans with the same display name include their ID in the option label.
+The filter combines with village, developer and inclusive budget limits.

@@ -310,12 +310,25 @@ export function budgetMatch(p, limits = {}) {
     price:lo, areaEstimated:Boolean(useRef), rate:valid ? lo/areaHigh : null, highRate:valid ? hi/areaLow : null};
 }
 
+// Site-plan IDs distinguish phases even when their display names coincide.
+export function sitePlanOptions(plots) {
+  const plans = new Map();
+  for (const p of plots) {
+    if (!p.sitePlanId) continue;
+    if (!plans.has(p.sitePlanId)) plans.set(p.sitePlanId, p.parcelName || p.developmentName || p.sitePlanId.replaceAll('-', ' '));
+  }
+  const counts = new Map();
+  for (const label of plans.values()) counts.set(label, (counts.get(label) || 0) + 1);
+  return [...plans].map(([value,label]) => ({value, label:counts.get(label) > 1 ? label+' · '+value : label}))
+    .sort((a,b) => a.label.localeCompare(b.label) || a.value.localeCompare(b.value));
+}
+
 export function budgetResults(plots, criteria = {}) {
   const rows = [];
   let unknown = 0;
   const constrained = [criteria.minPrice,criteria.maxPrice,criteria.minRate,criteria.maxRate].some(hasLimit);
   for (const plot of plots) {
-    if (['bedrooms','propertyType','houseType','village','developer','tenure','salesStatus'].some(k =>
+    if (['bedrooms','propertyType','houseType','village','sitePlanId','developer','tenure','salesStatus'].some(k =>
       criteria[k] && criteria[k] !== 'all' && String(plot[k]) !== criteria[k])) continue;
     const result = budgetMatch(plot,criteria);
     if (result.status === 'unknown') unknown++;

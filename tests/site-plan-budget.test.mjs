@@ -1,0 +1,26 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {budgetMatch, budgetResults, sitePlanOptions} from '../src/data/filters.js';
+
+const plots = [
+  {id:'a', village:'v2', sitePlanId:'p1', parcelName:'Willow', developer:'Barratt',
+   priceBasis:'listed_plot_price', price:360000,
+   internalArea:{value:900,unit:'ft²',scope:'unit',basis:'floor plan',source:'publisher'}},
+  {id:'b', village:'v3', sitePlanId:'p2', parcelName:'Willow', developer:'DWH',
+   priceBasis:'listed_plot_price', price:360000},
+  {id:'c', village:'v2', sitePlanId:'p1', parcelName:'Willow', developer:'DWH',
+   priceBasis:'listed_plot_price', price:360000},
+];
+test('site plans with the same label remain distinct', () => {
+  const options = sitePlanOptions(plots);
+  assert.deepEqual(options.map(x=>x.value).sort(), ['p1','p2']);
+  assert.notEqual(options[0].label, options[1].label);
+});
+test('site plan combines with village, developer and inclusive rate limits', () => {
+  assert.deepEqual(budgetResults(plots,{sitePlanId:'p1',village:'v2',developer:'Barratt',maxRate:'400'})
+    .rows.map(x=>x.plot.id), ['a']);
+  assert.equal(budgetMatch(plots[0],{maxRate:'400'}).rate,400);
+  const result=budgetResults(plots,{sitePlanId:'p2',maxRate:'400'});
+  assert.equal(result.rows.length,0);
+  assert.equal(result.unknown,1);
+});
