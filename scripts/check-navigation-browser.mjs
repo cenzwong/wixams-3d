@@ -28,6 +28,10 @@ try {
         if (await sidebar.count() && !(await sidebar.getAttribute('class') || '').includes('is-open'))
           await toggle.tap();
       };
+      if (mode === 'webgl') {
+        await page.locator('[data-dim="2d"]').click();
+        await page.waitForFunction(() => new URLSearchParams(location.hash.slice(1)).get('dim') === '2d');
+      }
       await openPanel();
       for (const place of ['v3-cromwell-place', 'greenway-view', 'parcel-tilia-greenway-view']) {
         await picker.selectOption(place, { force: true });
@@ -52,6 +56,12 @@ try {
       await page.goBack();
       await picker.waitFor({ state: 'attached' });
       assert.equal(await picker.inputValue(), 'parcel-tilia-greenway-view');
+      if (mode === 'webgl') {
+        await page.locator('[data-dim="3d"]').click();
+        await page.waitForFunction(() => !new URLSearchParams(location.hash.slice(1)).get('dim'));
+        await openPanel();
+        assert.equal(await picker.inputValue(), 'parcel-tilia-greenway-view');
+      }
       assert.deepEqual(errors, [], mode + ' page errors');
       await context.close();
       console.log('Navigation passed:', mode, viewport.width);
