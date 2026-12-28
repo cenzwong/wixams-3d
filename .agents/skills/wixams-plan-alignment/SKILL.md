@@ -109,3 +109,8 @@ and 126–127. Plot 123 has an L-shaped roof, so its current rectangular
 envelope remains indicative. Only publish a bay when its labelled column
 clears both neighbouring footprints. Check the independent geometry
 audit and regenerate the queue.
+
+For R8 124 and 126, check the individual parking columns against the
+neighbouring garages as well as the roofs. The 126 rear boundary must stop
+before the garage footprints. A source-labelled bay and a clear polygon are
+both required for the linked trace queue. Run the R8 regression after changes.

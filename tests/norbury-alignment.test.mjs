@@ -590,3 +590,13 @@ test('R8 125 uses its own plot identity and paired parking',()=>{
   assert.deepEqual(g.pts.slice(0,2),p.footprint.slice(0,2));
   assert.deepEqual(driveways.filter(d=>d.plotId===p.id).map(d=>d.bay),[1,2]);
 });
+
+test('R8 124 and 126 preserve traced gardens and labelled bays',()=>{
+  const {gardens,driveways}=read('public/data/site-details.json');
+  for(const n of [124,126]){
+    const g=gardens.find(g=>g.id==='GDN-R8-'+n);
+    assert.equal(g.reviewStatus,'indicative');
+    assert.equal(g.sourceSheet,'barratt_r8_r9.jpg');
+    assert.deepEqual(driveways.filter(d=>d.plotId===g.plotId).map(d=>d.bay),[1,2]);
+  }
+});
