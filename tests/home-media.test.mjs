@@ -5,7 +5,7 @@ import { homeMediaForPlot } from '../src/data/homeMedia.js';
 
 const { plots } = JSON.parse(readFileSync(new URL('../public/data/developer-plans.json', import.meta.url)));
 test('verified Greenway types link to publisher in the correct phase', () => {
-  const matches = plots.filter(homeMediaForPlot);
+  const matches = plots.filter(p=>p.sitePlanId==='v3-tilia-hopkins-greenway-view-2025' && homeMediaForPlot(p));
   assert.equal(matches.length, 10);
   assert.ok(matches.some(p => p.id === 'GV-APT-HOLLINGFORD'));
   assert.ok(matches.every(p => homeMediaForPlot(p).url.startsWith('https://www.hopkinshomes.co.uk/')));
@@ -25,4 +25,12 @@ test('Norbury links are restricted to the Barratt sales sheets',()=>{
   assert.match(homeMediaForPlot(p).url,/barratthomes.co.uk/);
   assert.equal(homeMediaForPlot({...p,developer:'David Wilson Homes'}),null);
   assert.equal(homeMediaForPlot({...p,sitePlanId:'other'}),null);
+});
+
+test('DWH resources match developer and phase, without claiming an elevation',()=>{
+  for (const houseType of ['Kennett','Greenwood']) {
+    const p={developer:'David Wilson Homes',houseType,sitePlanId:'v2-dwh-barratt-parcel31-ph1'};
+    assert.match(homeMediaForPlot(p).url,/^https:\/\/www\.dwh\.co\.uk\/range\//);
+    assert.equal(homeMediaForPlot({...p,developer:'Barratt Homes'}),null);
+  }
 });

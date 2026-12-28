@@ -57,13 +57,13 @@ Publisher links are representative resources. Exact elevations and image reuse r
 | David Wilson Homes | Easthorpe | 4 | 0 |
 | David Wilson Homes | Exeter | 4 | 0 |
 | David Wilson Homes | Fairway | 1 | 0 |
-| David Wilson Homes | Greenwood | 44 | 0 |
+| David Wilson Homes | Greenwood | 44 | 44 |
 | David Wilson Homes | Hadley | 6 | 0 |
 | David Wilson Homes | Hereford | 1 | 0 |
 | David Wilson Homes | Hertford | 18 | 0 |
 | David Wilson Homes | Holden | 25 | 0 |
 | David Wilson Homes | Ingleby | 24 | 0 |
-| David Wilson Homes | Kennett | 15 | 0 |
+| David Wilson Homes | Kennett | 15 | 15 |
 | David Wilson Homes | Kirkdale | 8 | 0 |
 | David Wilson Homes | Manning | 10 | 0 |
 | David Wilson Homes | Moreton | 17 | 0 |

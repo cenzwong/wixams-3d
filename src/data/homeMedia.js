@@ -6,7 +6,23 @@ const types = new Map([
   ['The Hartwood', new Set(['80','81','82','83','84','111','144','145'])],
 ]);
 
+const dwhTypes = new Map([
+  ['Kennett', 'https://www.dwh.co.uk/range/the-kennett/'],
+  ['Greenwood', 'https://www.dwh.co.uk/range/the-greenwood/'],
+]);
+const dwhPlans = new Set(['v2-dwh-barratt-parcel31-ph1','v2-dwh-barratt-parcel31-ph2','v2-dwh-willow-grove']);
+
 export function homeMediaForPlot(plot) {
+  const dwhUrl = dwhTypes.get(plot?.houseType);
+  if (plot?.developer === 'David Wilson Homes' && dwhUrl && dwhPlans.has(plot.sitePlanId)) {
+    return {
+      url: dwhUrl, credit: 'David Wilson Homes', rights: 'Publisher link only',
+      sourcePage: 'Standard floor plan and illustrative images',
+      alt: 'David Wilson Homes ' + plot.houseType + ' representative home and floor plans',
+      label: plot.houseType + ' · Developer floor plans and images',
+      note: 'Representative images and standard floor plans. Plot elevations and upgrades may differ.',
+    };
+  }
   if (plot?.developer === 'Barratt Homes' && plot.houseType === 'Norbury' &&
       ['v2-barratt-31-1b-sales','v2-barratt-31-2b-sales'].includes(plot.sitePlanId)) {
     return {
