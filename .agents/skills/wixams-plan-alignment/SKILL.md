@@ -229,3 +229,7 @@ Only lawn 167 passes clearance. The others remain withheld for building
 conflicts. Five new nominal road warnings remain open. Tracing 167 also
 resolves the previous 166/167 overlap. Check surveyed road edges and
 adjacent building provenance before changing the remaining conflicts.
+
+R8 185, 186 and 188 use the sales sheet. The two halves of the brown roof
+share an edge and their lawns remain separate. Three additional nominal road
+warnings require kerb evidence. None of these traces establishes legal title.

@@ -116,3 +116,14 @@ test('R8 south row 164–170 retains source roofs and clearance decisions',()=>{
     assert.equal(gardens.find(g=>g.id==='GDN-R8-'+n).reviewStatus,n===167?'indicative':'withheld');
   }
 });
+
+test('R8 185, 186 and 188 preserve separate source roofs and lawns',()=>{
+  const plots=read('public/data/willow-grove-plots.json').plots;
+  const gardens=read('public/data/site-details.json').gardens;
+  const roof=n=>plots.find(p=>p.id==='V2-BARRATT-'+n).footprint;
+  assert.deepEqual(roof(186)[3],roof(188)[0]);
+  assert.deepEqual(roof(186)[2],roof(188)[1]);
+  for(const n of [185,186,188]){
+    assert.equal(gardens.find(g=>g.id==='GDN-R8-'+n).reviewStatus,'indicative');
+  }
+});

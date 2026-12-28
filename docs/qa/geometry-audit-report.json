@@ -4,9 +4,9 @@
     "willowGrovePlots": 341,
     "developerPlanPlots": 1165,
     "totalRoads": 1290,
-    "carriagewayHits": 34,
+    "carriagewayHits": 37,
     "carriagewayHitsBySource": {
-      "osm": 29,
+      "osm": 32,
       "developer_site_plan": 5
     },
     "kerbOnlyHits": 37,
@@ -28,7 +28,7 @@
     "dwh-31-ph2": 1,
     "greenway-view": 1,
     "parcel-32": 2,
-    "r8-r9": 19,
+    "r8-r9": 22,
     "royal-gardens": 6
   },
   "carriagewayHits": [
@@ -124,6 +124,32 @@
       "depthM": 2.75
     },
     {
+      "id": "V2-BARRATT-186",
+      "parcel": "r8-r9",
+      "sitePlanId": "v2-barratt-r8r9-2025-sales",
+      "roadIndex": 287,
+      "segmentIndex": 0,
+      "roadId": null,
+      "roadName": "Orchid Way",
+      "source": "osm",
+      "cls": "residential",
+      "widthM": 5.5,
+      "depthM": 2.75
+    },
+    {
+      "id": "V2-BARRATT-188",
+      "parcel": "r8-r9",
+      "sitePlanId": "v2-barratt-r8r9-2025-sales",
+      "roadIndex": 287,
+      "segmentIndex": 0,
+      "roadId": null,
+      "roadName": "Orchid Way",
+      "source": "osm",
+      "cls": "residential",
+      "widthM": 5.5,
+      "depthM": 2.75
+    },
+    {
       "id": "V2-BARRATT-206",
       "parcel": "r8-r9",
       "sitePlanId": "v2-barratt-r8r9-2025-sales",
@@ -187,6 +213,19 @@
       "cls": "tertiary",
       "widthM": 6.8,
       "depthM": 2.322
+    },
+    {
+      "id": "V2-BARRATT-185",
+      "parcel": "r8-r9",
+      "sitePlanId": "v2-barratt-r8r9-2025-sales",
+      "roadIndex": 287,
+      "segmentIndex": 1,
+      "roadId": null,
+      "roadName": "Orchid Way",
+      "source": "osm",
+      "cls": "residential",
+      "widthM": 5.5,
+      "depthM": 2.264
     },
     {
       "id": "V2-BARRATT-135",
