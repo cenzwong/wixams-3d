@@ -62,3 +62,11 @@ test('additional Barratt references stay within the mapped developer and sales p
     assert.equal(homeMediaForPlot({...p,developer:'David Wilson Homes'}),null);
   }
 });
+
+test('DWH plot references retain their developer and phase restrictions',()=>{
+  for(const houseType of ['Bayswater','Belstead','Blyford','Buckingham','Cannington','Easthorpe','Exeter','Fairway','Hereford','Hertford','Manning','Moreton','Parkin']) {
+    const p={developer:'David Wilson Homes',houseType,sitePlanId:'v2-dwh-willow-grove'};
+    assert.match(homeMediaForPlot(p).url,/^https:\/\/www\.dwh\.co\.uk\/new-homes\//);
+    assert.equal(homeMediaForPlot({...p,sitePlanId:'other'}),null);
+  }
+});

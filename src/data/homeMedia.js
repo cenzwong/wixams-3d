@@ -67,6 +67,20 @@ const bellwayTypes = new Map([
   ["The Weaver", "https://www.bellway.co.uk/new-homes/northern-home-counties/brook-meadows/the-weaver-4-bedroom-detached-home"],
 ]);
 const dwhTypes = new Map([
+  ["Belstead", "https://www.dwh.co.uk/new-homes/dev001897-willow-grove/plot-21-h751821/"],
+  ["Blyford", "https://www.dwh.co.uk/new-homes/dev-002647-the-catkins/plot-586-h8961586/"],
+  ["Buckingham", "https://www.dwh.co.uk/new-homes/dev001897-willow-grove/plot-60-h751860/"],
+  ["Cannington", "https://www.dwh.co.uk/new-homes/dev002896-peacock-grove/plot-2-h93802/"],
+  ["Fairway", "https://www.dwh.co.uk/new-homes/dev003209-high-flyer-reach/plot-159-hb697159/"],
+  ["Hereford", "https://www.dwh.co.uk/new-homes/dev003209-high-flyer-reach/plot-188-hb697188/"],
+  ["Hertford", "https://www.dwh.co.uk/new-homes/dev-002617-the-poppies/plot-458-h8559458/"],
+  ["Manning", "https://www.dwh.co.uk/new-homes/dev003065-the-nook/plot-7-hb6207/"],
+  ["Moreton", "https://www.dwh.co.uk/new-homes/dev000170-dwh-at-romans-quarter/plot-590-h7760590/"],
+  ["Parkin", "https://www.dwh.co.uk/new-homes/dev-002640-the-waterside/plot-1-h91121/"],
+  ["Bayswater", "https://www.dwh.co.uk/new-homes/dev-002615-david-wilson-homes-at-priors-hall-park/plot-217-h8704217/"],
+  ["Easthorpe", "https://www.dwh.co.uk/new-homes/dev001897-willow-grove/plot-30-h751830/"],
+  ["Exeter", "https://www.dwh.co.uk/new-homes/dev002495-dwh-at-darwin-green/plot-140-h7885140/"],
+
   ['Avondale', 'https://www.dwh.co.uk/range/the-avondale/'],
   ['Bradgate', 'https://www.dwh.co.uk/range/the-bradgate/'],
   ['Hadley', 'https://www.dwh.co.uk/range/the-hadley/'],
@@ -109,10 +123,10 @@ export function homeMediaForPlot(plot) {
   if (plot?.developer === 'David Wilson Homes' && dwhUrl && dwhPlans.has(plot.sitePlanId)) {
     return {
       url: dwhUrl, credit: 'David Wilson Homes', rights: 'Publisher link only',
-      sourcePage: 'Standard floor plan and illustrative images',
+      sourcePage: 'Publisher home or plot reference',
       alt: 'David Wilson Homes ' + plot.houseType + ' representative home and floor plans',
       label: plot.houseType + ' · Developer floor plans and images',
-      note: 'Representative images and standard floor plans. Plot elevations and upgrades may differ.',
+      note: 'Representative publisher images or plans. The linked plot may have a different elevation or specification.',
     };
   }
   if (plot?.developer === 'Barratt Homes' && plot.houseType === 'Norbury' &&
@@ -124,7 +138,7 @@ export function homeMediaForPlot(plot) {
       sourcePage: 'Standard floor plans and illustrative images',
       alt: 'Barratt Homes Norbury representative home and floor plans',
       label: 'Norbury · Developer floor plans and images',
-      note: 'Representative images and standard floor plans. Plot elevations and upgrades may differ.',
+      note: 'Representative publisher images or plans. The linked plot may have a different elevation or specification.',
     };
   }
   if (!plot || plot.sitePlanId !== 'v3-tilia-hopkins-greenway-view-2025' ||
