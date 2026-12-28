@@ -15,3 +15,6 @@ images for [Holden](https://www.dwh.co.uk/range/the-holden/),
 [Wilford](https://www.dwh.co.uk/range/the-wilford/) and
 [Archford](https://www.dwh.co.uk/range/the-archford/). These are standard
 type resources. Mirrored variants and exact elevations remain unverified.
+
+Additional standard floor-plan and exterior pages were checked for
+[Avondale](https://www.dwh.co.uk/range/the-avondale/), [Bradgate](https://www.dwh.co.uk/range/the-bradgate/), [Hadley](https://www.dwh.co.uk/range/the-hadley/), [Kirkdale](https://www.dwh.co.uk/range/the-kirkdale/). Publisher links remain illustrative.

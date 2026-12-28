@@ -28,7 +28,7 @@ test('Norbury links are restricted to the Barratt sales sheets',()=>{
 });
 
 test('DWH resources match developer and phase, without claiming an elevation',()=>{
-  for (const houseType of ['Kennett','Greenwood','Holden','Ingleby','Wilford','Archford']) {
+  for (const houseType of ['Kennett','Greenwood','Holden','Ingleby','Wilford','Archford','Avondale','Bradgate','Hadley','Kirkdale']) {
     const p={developer:'David Wilson Homes',houseType,sitePlanId:'v2-dwh-barratt-parcel31-ph1'};
     assert.match(homeMediaForPlot(p).url,/^https:\/\/www\.dwh\.co\.uk\/range\//);
     assert.equal(homeMediaForPlot({...p,developer:'Barratt Homes'}),null);
