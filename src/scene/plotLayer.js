@@ -1,4 +1,3 @@
-import { isReviewedGarden } from '../data/reviewedLandscape.js';
 import * as THREE from 'three';
 import { getPlotStyleForMode, DEVELOPER_STYLES } from '../data/filters.js';
 import { LAYER_Y, RENDER_ORDER } from './layerStack.js';
