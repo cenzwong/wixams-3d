@@ -371,6 +371,21 @@ def trace_r8_numbered_bays(data):
         mid=(x0+x1)/2
         bays[n]=[[(x0,y0),(mid,y0),(mid,y1),(x0,y1)],
                  [(mid,y0),(x1,y0),(x1,y1),(mid,y1)]]
+    # Two marked spaces run along the west-facing edge of each R8 roof.
+    # Use the source edge direction to preserve the bend of Magnolia Way.
+    for n,a,b in [
+        (236,(478,308),(485,333)),(237,(486,336),(492,362)),
+        (238,(496,367),(500,392)),(239,(500,392),(503,409)),
+        (240,(508,413),(512,433)),(241,(512,433),(517,453)),
+        (242,(520,458),(525,478)),
+    ]:
+        # Leave a small gap to the roof and use the same divider for both bays.
+        a=(a[0]-2,a[1]+1)
+        b=(b[0]-2,b[1]-1)
+        m=((a[0]+b[0])/2,(a[1]+b[1])/2)
+        def west(q):
+            return (q[0]-17,q[1]+4)
+        bays[n]=[[west(a),a,m,west(m)],[west(m),m,b,west(b)]]
     # The three tandem courts and the adjacent side-by-side pair.
     for n,x0,y0,x1,y1 in [(244,651,455,664,493),(245,665,455,678,494),(246,681,455,695,495)]:
         mid=(y0+y1)/2

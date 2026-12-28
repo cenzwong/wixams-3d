@@ -347,3 +347,7 @@ until its individual numbered spaces can be distinguished.
 
 R8 244–246 have two tandem spaces each. Plot 247 has a side-by-side
 pair, with bay 2 withheld against Daffodil Drive pending kerb verification.
+
+R8 236–242 have paired spaces along Magnolia Way. Follow each source
+roof edge and retain the common bay divider. The unnumbered visitor
+space beside 243 is excluded from private parking.

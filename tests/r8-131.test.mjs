@@ -314,3 +314,12 @@ test('R8 244–247 distinguish tandem courts and the Daffodil Drive conflict',()
     assert.deepEqual(d.metadata.numberedBayRoadConflicts.filter(b=>b.plotId===id).map(b=>b.bay),n===247?[2]:[]);
   }
 });
+test('R8 236–242 retain the two marked spaces along Magnolia Way',()=>{
+  const d=read('public/data/site-details.json');
+  for(let n=236;n<=242;n++){
+    const id=(n===242?'V2-BARRATT-R8-':'V2-BARRATT-')+n;
+    const bays=d.driveways.filter(b=>b.plotId===id&&b.bay).sort((a,b)=>a.bay-b.bay);
+    assert.deepEqual(bays.map(b=>b.bay),[1,2],id);
+    assert.deepEqual(bays[0].pts[2],bays[1].pts[1]);
+  }
+});
