@@ -41,3 +41,42 @@ export function trailMarkup(groups,id) {
     : '<button type="button" data-location="'+escape(item.id)+'">'+escape(item.name)+'</button>'
   ).join('<span aria-hidden="true"> / </span>');
 }
+
+function containsPoint(points,x,z) {
+  if(!points || points.length<3 || !Number.isFinite(x) || !Number.isFinite(z)) return false;
+  let inside=false;
+  for(let i=0,j=points.length-1;i<points.length;j=i++){
+    const [a,b]=points[i], [c,d]=points[j];
+    if((b>z)!==(d>z) && x<(c-a)*(z-b)/(d-b)+a) inside=!inside;
+  }
+  return inside;
+}
+
+export function plotsAtLocation(groups,id,plots) {
+  const group=groups.find(g=>g.id===id);
+  if(group) return plots.filter(p=>p.village===group.id);
+  const parcels=groups.flatMap(g=>g.parcels).filter(p=>p.id===id ||
+    (id==='greenway-view' && isGreenway(p)));
+  if(!parcels.length) return [];
+  return plots.filter(p=>parcels.some(q=>
+    (p.sitePlanId && p.sitePlanId===q.sitePlanId) ||
+    (p.village===q.village && p.developer===q.developer && containsPoint(q.pts,p.x,p.z))
+  )).sort((a,b)=>String(a.plotNumber).localeCompare(String(b.plotNumber),undefined,{numeric:true}) || a.id.localeCompare(b.id));
+}
+
+export function locationForPlot(groups,plot) {
+  if(!plot) return '';
+  const parcels=groups.flatMap(g=>g.parcels);
+  const exact=parcels.find(p=>p.sitePlanId && p.sitePlanId===plot.sitePlanId);
+  const spatial=parcels.find(p=>p.village===plot.village && p.developer===plot.developer &&
+    containsPoint(p.pts,plot.x,plot.z));
+  return spatial?.id || exact?.id || plot.village || '';
+}
+
+export function plotOptions(plots,selected='') {
+  const escapeId=escape;
+  return '<option value="">Choose a plot</option>'+plots.map(p=>
+    '<option value="'+escapeId(p.id)+'"'+(p.id===selected?' selected':'')+'>'+
+      escapeId('Plot '+p.plotNumber+' · '+(p.houseType || p.developer || 'Home'))+'</option>'
+  ).join('');
+}
