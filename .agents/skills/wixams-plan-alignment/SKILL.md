@@ -129,3 +129,12 @@ For R8 131–133 inspect crop (1650,245), 190 × 190 px at 500%.
 The 132 roof and parking have a linked trace. Trial envelopes for 131
 and 133 crossed mapped roads, so their roof changes were withdrawn.
 Review the L-shaped 131 roof and the service lane beside 133 separately.
+
+### Garden review evidence
+
+Run `python3 scripts/qa_garden_overlays.py` after data regeneration to
+rebuild the corner, terrace and shared-block comparisons at two zooms.
+This optional tool requires Pillow. The left panel shows candidates before
+filtering, the right shows published indicative geometry. Review the embedded
+source and the status labels before treating a boundary as verified.
+See docs/qa/garden-overlays/README.md for the comparisons.

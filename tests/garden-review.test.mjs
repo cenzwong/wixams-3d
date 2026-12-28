@@ -34,3 +34,14 @@ test('hidden fences do not block walking or hide the landscape', () => {
   layer.setVisible(false);
   assert.equal(blocked(1,0),false);
 });
+
+test('source overlays cover corner, terrace and shared block at two zooms', () => {
+  for (const name of ['corner-476', 'terrace-470', 'shared-481']) {
+    for (const scale of ['detail', 'context']) {
+      const svg = readFileSync(`docs/qa/garden-overlays/${name}-${scale}.svg`, 'utf8');
+      assert.match(svg, /Candidates before filtering/);
+      assert.match(svg, /Published indicative boundaries/);
+      assert.match(svg, /data:image\/jpeg;base64,/);
+    }
+  }
+});
