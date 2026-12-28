@@ -348,6 +348,16 @@ def trace_r8_numbered_bays(data):
         295: [[(1446,148),(1468,147),(1469,160),(1447,161)],
               [(1468,147),(1490,146),(1491,159),(1469,160)]],
     }
+    # Bellflower Road: the court above 139 and the two rows below
+    # 140 carry separate printed plot numbers on the R8 sales sheet.
+    for n,a,b,c,d in [
+        (139,(1505,431),(1550,445),(1546,456),(1501,445)),
+        (140,(1498,481),(1534,492),(1530,501),(1494,490)),
+        (141,(1494,490),(1530,501),(1526,510),(1490,499)),
+    ]:
+        top=((a[0]+b[0])/2,(a[1]+b[1])/2)
+        bottom=((d[0]+c[0])/2,(d[1]+c[1])/2)
+        bays[n]=[[a,top,bottom,d],[top,b,c,bottom]]
     # Two separately numbered spaces per home along the northern court.
     for n,x0,y0,x1,y1 in [
         (287,1258,149,1282,176),(288,1293,148,1317,175),

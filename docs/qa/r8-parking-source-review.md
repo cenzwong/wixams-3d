@@ -30,6 +30,9 @@ at top left. These are inspection windows, not survey boundaries.
 - Use the painted dividers for each pair. Do not infer the plot number
   from the large lawn label or assign both lower rows to 140.
 
+The 139–141 rows have passed the generated-data and collision checks.
+The 135–138 court remains a candidate pending individual tracing.
+
 ## Release checks
 
 These observations identify candidate spaces only. Trace each quadrilateral

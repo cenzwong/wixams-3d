@@ -1,0 +1,14 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+
+test('Bellflower Road 139–141 retain their separate numbered parking pairs', () => {
+  const details = JSON.parse(readFileSync('public/data/site-details.json', 'utf8'));
+  for (const n of [139, 140, 141]) {
+    const bays = details.driveways.filter(b => b.plotId === 'V2-BARRATT-' + n && b.bay)
+      .sort((a,b) => a.bay-b.bay);
+    assert.deepEqual(bays.map(b => b.bay), [1,2]);
+    assert.deepEqual(bays[0].pts[1], bays[1].pts[0]);
+    assert.deepEqual(bays[0].pts[2], bays[1].pts[3]);
+  }
+});
