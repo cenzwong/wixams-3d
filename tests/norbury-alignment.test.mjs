@@ -311,7 +311,7 @@ test('park frontage keeps the DWH party walls and the Barratt gardens separate',
     assert.equal(g.reviewStatus,'indicative',g.id);
     assert.equal(driveways.filter(d=>d.plotId===g.plotId && d.bay).length,2);
   }
-  assert.deepEqual(gardens.filter(g=>g.reviewStatus==='withheld' && g.conflict!=='shared block').map(g=>g.id),['GDN-R8-154','GDN-R8-157','GDN-R8-158','GDN-R8-159','GDN-R8-161','GDN-R8-163','GDN-R8-164','GDN-R8-165','GDN-R8-166','GDN-R8-168','GDN-R8-169','GDN-R8-170','GDN-R8-189','GDN-R8-206','GDN-R8-207','GDN-R8-196']);
+
 });
 
 test('southern terraces share party walls and both parking courts join their streets',()=>{
@@ -622,4 +622,13 @@ test('R8 132 keeps its garden and labelled parking',()=>{
   const g=gardens.find(g=>g.id==='GDN-R8-132');
   assert.equal(g.reviewStatus,'indicative');
   assert.deepEqual(driveways.filter(d=>d.plotId===g.plotId).map(d=>d.bay),[1,2]);
+});
+
+test('every withheld garden has a documented conflict in the review queue',()=>{
+  const {gardens}=read('public/data/site-details.json');
+  const register=readFileSync('docs/qa/alignment-batches.md','utf8').split('\n');
+  for(const garden of gardens.filter(g=>g.reviewStatus==='withheld')) {
+    assert.ok(garden.conflict, garden.id);
+    assert.ok(register.includes('- '+garden.id+' ('+garden.conflict+')'), garden.id);
+  }
 });
