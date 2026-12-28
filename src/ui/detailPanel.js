@@ -7,6 +7,7 @@ import {
   DEVELOPER_STYLES,
   formatPlotPrice,
 } from '../data/filters.js';
+import { homeMediaForPlot } from '../data/homeMedia.js';
 import { formatCoords } from '../data/projection.js';
 import { isSalesPlan, hasSalesEquivalent } from '../data/sitePlanPreference.js';
 
@@ -183,6 +184,7 @@ export function createDetailPanel(container, {
       plot.propertyType || null,
       matchedGarden ? `~${Math.round(matchedGarden.areaM2)} m² garden · ${matchedGarden.aspectDir}-facing` : null,
     ].filter(Boolean);
+    const media = homeMediaForPlot(plot);
     const priceLabel = formatPlotPrice(plot);
     const basisLabel = PRICE_BASIS_LABELS[plot.priceBasis] || 'Guide';
     const devColor = DEVELOPER_STYLES[plot.developer]?.color || '#23493f';
@@ -290,6 +292,9 @@ export function createDetailPanel(container, {
         <p class="detail-context">Rear turf and outdoor tap included. Tap position unknown. Garden boundaries are indicative.</p>
         <label><input type="checkbox" id="solar-preview"> Preview two rear solar panels</label>
         <p class="detail-context">Illustration only. Panel count and roof position unverified.</p>` : ''}
+      ${media ? `<div class="section-heading">Home type resources</div>
+        <p><a href="${esc(media.url)}" target="_blank" rel="noopener noreferrer">${esc(media.label)}</a></p>
+        <p class="detail-context">${esc(media.note)}</p>` : ''}
       ${dimensions}
       ${heroBlock}
 

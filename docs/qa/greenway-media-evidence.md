@@ -17,3 +17,11 @@ Link to the publisher's brochure until image reuse rights and the exact elevatio
 ## Remaining verification
 
 Check the current mapped developer and phase for each home, then compare the brochure's floor-plan page and elevation to the matching type. Check mirrored variants and any newer revisions. Keep missing media explicit. The [original issue](https://github.com/cenzwong/wixams-3d/issues/6) remains open until coverage and tests are in place.
+
+## Implemented scope
+
+The inspector and SVG plot cards now link to the publisher for ten mapped
+Tilia records covering the three types above. The grouped Hollingford record
+represents nine apartments. The link does not assert an exact elevation.
+Other types remain unlinked pending verification. Tests reject mismatched
+developer, plan, type and number combinations.

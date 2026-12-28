@@ -28,3 +28,11 @@ Greenway View → Tilia or Hopkins, then use browser Back and the breadcrumb.
 Check the SVG fallback at 390px and desktop. Run
 `tests/location-navigation.test.mjs` with the full test suite. Developer
 names distinguish adjacent parcels with the same development name.
+
+## Home-type resources
+
+Use `homeMediaForPlot` for both inspector and SVG cards. Match the plan,
+developer, type and verified plot number together. Link to the publisher
+when image reuse rights and exact elevations are unconfirmed. Run
+`tests/home-media.test.mjs` and record source scope in
+`docs/qa/greenway-media-evidence.md` before expanding coverage.

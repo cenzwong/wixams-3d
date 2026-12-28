@@ -1,3 +1,4 @@
+import { homeMediaForPlot } from '../data/homeMedia.js';
 import {locationGroups, locationOptions, trailMarkup, plotsAtLocation, locationForPlot, plotOptions} from '../data/locationNavigation.js';
 import {budgetPanel} from '../ui/budget.js';
 import {latLonToScene} from '../data/projection.js';
@@ -167,7 +168,7 @@ export function mountSvgFallback(stage, uiRoot, data, { reason = 'WebGL unavaila
       class: 'svg-clickable',
     });
     poly.addEventListener('click', () => {
-      showCard(`Plot ${p.plotNumber} · ${p.houseType}`, p.developer, formatPlotPrice(p), p.roadConflict || p.planningNote || p.constructionNote || '');
+      showCard(`Plot ${p.plotNumber} · ${p.houseType}`, p.developer, formatPlotPrice(p), p.roadConflict || p.planningNote || p.constructionNote || '', p);
     });
     plotNodes.set(p,poly);
     gPlots.appendChild(poly);
@@ -236,7 +237,8 @@ export function mountSvgFallback(stage, uiRoot, data, { reason = 'WebGL unavaila
   scaleEl.innerHTML = `<div class="scale-bar__line"></div><span>250 m</span>`;
   uiRoot.appendChild(scaleEl);
 
-  function showCard(title, sub, meta, note) {
+  function showCard(title, sub, meta, note, plot = null) {
+    const media = homeMediaForPlot(plot);
     card.hidden = false;
     card.innerHTML = `
       <button type="button" class="svg-card-close" aria-label="Close">×</button>
@@ -244,6 +246,7 @@ export function mountSvgFallback(stage, uiRoot, data, { reason = 'WebGL unavaila
       <div class="svg-card-sub">${escHtml(sub)}</div>
       <div class="svg-card-meta">${escHtml(meta)}</div>
       ${note ? `<p>${escHtml(note)}</p>` : ''}
+      ${media ? `<p><a href="${escHtml(media.url)}" target="_blank" rel="noopener noreferrer">${escHtml(media.label)}</a></p><p>${escHtml(media.note)}</p>` : ''}
     `;
     card.querySelector('.svg-card-close').onclick = () => { card.hidden = true; };
   }
@@ -276,7 +279,7 @@ export function mountSvgFallback(stage, uiRoot, data, { reason = 'WebGL unavaila
     const p=plots.find(x=>x.id===id);
     if (!p) return;
     focusBox(p.x,p.z,180);
-    showCard('Plot '+p.plotNumber+' · '+p.houseType,p.developer,formatPlotPrice(p),p.planningNote || '');
+    showCard('Plot '+p.plotNumber+' · '+p.houseType,p.developer,formatPlotPrice(p),p.planningNote || '',p);
   }
   function show476() {
     const p = plots.find((x) => x.id === 'V2-BARRATT-476');
@@ -320,7 +323,7 @@ export function mountSvgFallback(stage, uiRoot, data, { reason = 'WebGL unavaila
   const budget = budgetPanel([...plotNodes.keys()], refreshBudget, p => {
     budget.panel.open = false;
     focusBox(p.x,p.z,130);
-    showCard('Plot '+p.plotNumber+' · '+p.houseType,p.developer,formatPlotPrice(p),p.planningNote || '');
+    showCard('Plot '+p.plotNumber+' · '+p.houseType,p.developer,formatPlotPrice(p),p.planningNote || '',p);
   },true);
   uiRoot.appendChild(budget.panel);
   function refreshBudget() {
