@@ -1,8 +1,8 @@
 {
   "summary": {
-    "totalPlots": 1506,
+    "totalPlots": 1505,
     "willowGrovePlots": 341,
-    "developerPlanPlots": 1165,
+    "developerPlanPlots": 1164,
     "totalRoads": 1290,
     "carriagewayHits": 24,
     "carriagewayHitsBySource": {
@@ -12,7 +12,7 @@
     "kerbOnlyHits": 36,
     "genuineBuildingOverlaps": 27,
     "sharedWallContacts": 27,
-    "zeroNudgeChecked": 1159,
+    "zeroNudgeChecked": 1158,
     "zeroNudgeDisplaced": 0,
     "zeroNudgeMaxDeltaM": 0.0,
     "droppedCrossPlanDuplicates": 0,
@@ -780,8 +780,12 @@
     }
   ],
   "zeroNudge": {
-    "checkedCount": 1159,
+    "checkedCount": 1158,
     "missingIds": [
+      {
+        "id": "V2-DWH-31P1-15",
+        "file": "dwh_digitised.json"
+      },
       {
         "id": "V2-BARRATT-31P1-31",
         "file": "dwh_digitised.json"

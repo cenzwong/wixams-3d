@@ -501,6 +501,10 @@ def main() -> None:
                # Phase 2 shows the same two homes either side of the drive.
                "V2-BARRATT-31P2-41": (521,), "V2-BARRATT-31P2-50": (522,),
                "V2-BARRATT-31P2-49": (524,525), "V2-BARRATT-31P2-53": (523,)}
+    # Phase 1 council block 15 shows the same labelled 289 roof on the
+    # sales sheet. Keep the 31B retail record and its parking.
+    if any(p["id"] == "V2-BARRATT-31B-289" for p in wg["plots"]):
+        raw_dev_plots = [p for p in raw_dev_plots if p["id"] != "V2-DWH-31P1-15"]
     retail = {p["id"] for p in wg["plots"]}
     # Generic council roofs along the park correspond to Barratt
     # 125/126 and 129–131 on 2B (V41009-102-O east crescent). IDs here use the historic 32B prefix.

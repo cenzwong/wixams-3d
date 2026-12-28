@@ -69,3 +69,7 @@ At plot 300 inspect the rear garden between the pink roof and 303. Use 1B crop (
 For the 298–299 south row inspect the 1B crop at (1320,365), 280 × 180 px and parking crop at (1350,490), 160 × 105 px. Trace the side-by-side bays below the roof edges. Check the neighbouring roof before accepting the rear garden. Run the 298–299 regression.
 
 For the yellow and blue shared roofs at 294–297 inspect 1B bounds (1460,465) to (1650,595). Parking is side-by-side, with two labels per plot. Use the separate parking crop at (1460,540), 150 × 90 px. Match 294–295 to the 31B IDs and keep the R8 records separate. Review the 298–297 garden seam before accepting the trace.
+
+For 290 inspect 1B crop (1570,340), 220 × 210 px. Match the 31B record and verify parking against the roof. The next blue roof needs independent identification before tracing. A trial 291 trace placed the garden inside the 292 footprint, so it was withdrawn.
+
+At 289–290 compare the 1B crop (1570,340), 220 × 210 px with council phase 1 crop (1180,470), 160 × 120 px. Council block 31P1-15 corresponds to the labelled 289 roof. Retain the 31B-289 retail record when suppressing the duplicate. Check both 290 bays survive reconciliation. The next blue roof remains unclassified pending a clear plot match.

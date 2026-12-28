@@ -486,3 +486,22 @@ test('Larch 294–297 shared roofs retain separate rear gardens and parking',()=
     assert.deepEqual(driveways.filter(d=>d.plotId===id).map(d=>d.bay),[1,2]);
   }
 });
+
+test('Larch 290 uses its 31B record and has two clear side bays',()=>{
+  const {gardens,driveways}=read('public/data/site-details.json');
+  const {plots}=read('public/data/willow-grove-plots.json');
+  const p=plots.find(p=>p.id==='V2-BARRATT-31B-290');
+  const g=gardens.find(g=>g.id==='GDN-1B-290');
+  assert.equal(g.reviewStatus,'indicative');
+  assert.deepEqual(g.pts.slice(0,2),p.footprint.slice(0,2));
+  assert.deepEqual(driveways.filter(d=>d.plotId===p.id).map(d=>d.bay),[1,2]);
+});
+
+test('Larch 289 council duplicate does not obscure the 290 side bays',()=>{
+  const {plots}=read('public/data/developer-plans.json');
+  const {gardens,driveways}=read('public/data/site-details.json');
+  assert.ok(!plots.some(p=>p.id==='V2-DWH-31P1-15'));
+  const id='V2-BARRATT-31B-290';
+  assert.equal(gardens.find(g=>g.id==='GDN-1B-290').reviewStatus,'indicative');
+  assert.deepEqual(driveways.filter(d=>d.plotId===id).map(d=>d.bay),[1,2]);
+});
