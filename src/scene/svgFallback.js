@@ -18,7 +18,7 @@ function el(tag, attrs = {}, text = null) {
   return node;
 }
 
-function ptsAttr(pts) {
+export function ptsAttr(pts) {
   return pts.map(([x, z]) => `${x},${z}`).join(' ');
 }
 
