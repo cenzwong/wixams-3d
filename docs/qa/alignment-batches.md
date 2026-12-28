@@ -50,7 +50,7 @@ Withheld traces
 - GDN-R8-207 (numbered bay)
 - GDN-R8-208 (numbered bay)
 - GDN-R8-209 (road)
-- GDN-R8-210 (road)
+- GDN-R8-210 (numbered bay)
 - GDN-R8-196 (building)
 - GDN-2B-481 (shared block)
 - GDN-2B-482 (shared block)

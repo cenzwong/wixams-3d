@@ -359,3 +359,6 @@ separate from the adjoining lawns.
 At the Magnolia Way turn, 222–225 have angled pairs. Bay 2 for each
 intersects the current road model and stays withheld. Verify the kerbs
 against the source before releasing those spaces.
+
+R8 208–210 use the two marked western spaces per plot. Keep the
+parking edges clear of the neighbouring roof outlines.
