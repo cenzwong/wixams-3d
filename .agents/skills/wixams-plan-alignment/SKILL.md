@@ -155,3 +155,8 @@ the matching source. Do not treat a raster component ID as a sales plot number.
 Raster apartment counts are estimated from component area. Preserve
 `unitCountBasis` in published records and show the estimate label in plot
 and source-plan views. Use approved schedules for verified unit counts.
+
+For Cromwell Phase 2, the reviewed 27/31 raster envelopes use source
+vertices on `taylor_wimpey_cromwell_ph2.jpg`. Apply the same trace in
+the zero-nudge audit and test the inverse projection with
+`tests/cromwell-roofs.test.mjs`. Component IDs do not certify plot identity.

@@ -111,3 +111,29 @@ def trace_tilia_hartwoods(buildings, transform):
                  depthM=round(max(w,d),2), orientationDeg=round(bearing,1),
                  sourceLabel='Tilia Greenway View sales sheet · indicative roof trace',
                  planningNote='Roof traced on the Tilia sales sheet. Plot boundaries and wall lines are unverified.')
+
+
+def trace_cromwell_ph2_roofs(buildings, transform):
+    """Correct two oversized raster envelopes on the Phase 2 sheet.
+
+    Component IDs remain synthetic. Vertices follow the visible coloured
+    roof outlines in the 2048px source, not legal walls or plot boundaries.
+    """
+    import math
+    from georef_utils import polygon_centroid
+
+    roofs = {
+        'V3-TW2-BLDG-27': [(1171,875),(1222,865),(1231,909),(1179,919)],
+        'V3-TW2-BLDG-31': [(1156,923),(1175,919),(1183,957),(1164,961)],
+    }
+    for b in buildings:
+        if b.get('id') not in roofs or b.get('sitePlanId') != 'v3-taylor-wimpey-ph2':
+            continue
+        fp = [[round(v,2) for v in apply_tf(transform,x,y)] for x,y in roofs[b['id']]]
+        x,z = polygon_centroid(fp)
+        dx,dz = fp[1][0]-fp[0][0], fp[1][1]-fp[0][1]
+        b.update(x=round(x,2), z=round(z,2), footprint=fp,
+                 widthM=round(min(math.dist(fp[0],fp[1]),math.dist(fp[1],fp[2])),2),
+                 depthM=round(max(math.dist(fp[0],fp[1]),math.dist(fp[1],fp[2])),2),
+                 orientationDeg=round(math.degrees(math.atan2(dx,-dz))%360,1),
+                 geometryNote='Indicative roof outline traced from the Cromwell Place Phase 2 sheet. Component identity and walls unverified.')

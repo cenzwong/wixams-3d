@@ -136,6 +136,10 @@ def check_zero_nudge(dp_plots: list[dict]) -> dict:
             from trace_v3 import trace_tilia_hartwoods
             transforms = json.loads((REPO / "scripts/developer_plans_locked.json").read_text())["transforms"]
             trace_tilia_hartwoods(raw, transforms["tilia_greenway_view"])
+        if fn == "other_developers_digitised.json":
+            from trace_v3 import trace_cromwell_ph2_roofs
+            transforms = json.loads((REPO / "scripts/developer_plans_locked.json").read_text())["transforms"]
+            trace_cromwell_ph2_roofs(raw, transforms["taylor_wimpey_ph2"])
         for b in raw:
             bid = b["id"]
             out = dp_by_id.get(bid)

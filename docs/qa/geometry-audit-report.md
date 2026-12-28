@@ -8,7 +8,7 @@
 | Total road polylines | 1290 |
 | Carriageway collisions (>0.10 m, vertices + edges) | 23 (dev/plan: 5, osm: 18) |
 | Kerb-only overlaps (outside asphalt) | 37 |
-| Genuine building-vs-building overlaps | 21 |
+| Genuine building-vs-building overlaps | 20 |
 | Shared-wall terrace contacts (<0.5 m² & <5%) | 25 |
 | Zero-nudge max raw→output displacement | 0.0000 m (0/1158 >2 cm) |
 | Cross-plan duplicates dropped (>35% area) | 0 |

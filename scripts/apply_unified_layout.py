@@ -482,8 +482,9 @@ def main() -> None:
     for b in new_dev_buildings:
         if b.get('id', '').startswith(raster_prefixes) and (b.get('unitCount') or 0) > 1:
             b['unitCountBasis'] = 'estimated_from_raster_area'
-    from trace_v3 import trace_tilia_hartwoods
+    from trace_v3 import trace_tilia_hartwoods, trace_cromwell_ph2_roofs
     trace_tilia_hartwoods(new_dev_buildings, all_tfs['tilia_greenway_view'])
+    trace_cromwell_ph2_roofs(new_dev_buildings, all_tfs['taylor_wimpey_ph2'])
     for b in new_dev_buildings:
         if b.get("sitePlanId") == "v3-vistry-parcel32-archives-2025" and b.get("propertyType") == "Garage":
             b["propertyType"] = "House"
