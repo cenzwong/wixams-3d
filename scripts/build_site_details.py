@@ -194,6 +194,16 @@ def trace_r8_next(data):
 
 
 
+
+def trace_r8_138_bay(data):
+    from georef_utils import apply_tf
+    tf=json.loads((REPO / "scripts/developer_plans_locked.json").read_text())["transforms"]["barratt_r8_r9"]
+    p=next(p for p in json.loads((DST.parent / "willow-grove-plots.json").read_text())["plots"]
+           if p["id"]=="V2-BARRATT-138")
+    data["driveways"].append(dict(kind="block_paving",plotId=p["id"],bay=1,
+        sitePlanId=p["sitePlanId"],pts=[[round(v,2) for v in apply_tf(tf,*q)]
+        for q in [(1550,386),(1557,379),(1568,390),(1561,397)]]))
+
 def trace_r8_south_frontage(data):
     from georef_utils import apply_tf
     from digitise_site_details import compass_dir
@@ -1552,6 +1562,7 @@ def main() -> None:
     trace_r8_133(data)
     trace_r8_134(data)
     trace_r8_south_frontage(data)
+    trace_r8_138_bay(data)
     trace_hazel_shared(data)
     trace_hazel_south(data)
     trace_larch_377(data)

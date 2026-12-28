@@ -28,24 +28,39 @@ def main():
     plots = read('willow-grove-plots')['plots'] + read('developer-plans')['plots']
     details = read('site-details')
     traces = Counter(g['plotId'] for g in details['gardens']
-                     if g.get('plotId') and g['id'].startswith(('GDN-1B-', 'GDN-2B-', 'GDN-R8-')))
+                     if g.get('plotId') and g.get('reviewStatus') == 'indicative')
     bays = Counter(b['plotId'] for b in details['driveways'] if b.get('plotId') and b.get('bay'))
     groups = defaultdict(list)
     for p in plots:
         groups[p.get('sitePlanId') or p.get('parcel') or 'Unassigned'].append(p)
+
+    def classify(p):
+        if traces[p['id']] == 1:
+            return 'linked' if bays[p['id']] else 'garden_only'
+        if p.get('propertyType') in ('Apartments', 'Retail', 'Civic', 'Healthcare', 'Education'):
+            return 'shared_review'
+        return 'unreviewed'
+
     lines = [
         '# Alignment review queue', '',
-        'Rebuilt by `npm run data`. A linked trace has one explicitly drawn 1B, 2B or R8 garden and at least one numbered bay. '
-        'This checks coverage only. Other records need classification, including flats, shared blocks, garages and proposals where a private garden may not apply.',
-        '', '| Plan or parcel | Records | Linked traces | To classify |', '|---|---:|---:|---:|']
+        'Rebuilt by `npm run data`. Linked means one indicative garden and at least one numbered bay. '
+        'Garden only means the lawn passed display checks and parking still needs review. '
+        'Shared review covers apartments and non-residential buildings, where private lawns may not apply. '
+        'Unreviewed records need source classification. Counts do not certify legal boundaries.',
+        '', '| Plan or parcel | Records | Linked | Garden only | Shared review | Unreviewed |',
+        '|---|---:|---:|---:|---:|---:|']
     pending = []
     for key,rows in sorted(groups.items()):
-        remaining = [p['id'] for p in rows if traces[p['id']] != 1 or not bays[p['id']]]
-        lines.append(f'| {key} | {len(rows)} | {len(rows)-len(remaining)} | {len(remaining)} |')
-        if remaining:
-            pending.extend(['', f'### {key}', ''])
+        counts = Counter(classify(p) for p in rows)
+        lines.append(f"| {key} | {len(rows)} | {counts['linked']} | {counts['garden_only']} | "
+                     f"{counts['shared_review']} | {counts['unreviewed']} |")
+        for status in ('garden_only', 'unreviewed', 'shared_review'):
+            remaining = sorted(p['id'] for p in rows if classify(p) == status)
+            if not remaining:
+                continue
+            pending.extend(['', f'### {key} · {status}', ''])
             for i in range(0,len(remaining),12):
-                pending.append('- ' + ', '.join(sorted(remaining)[i:i+12]))
+                pending.append('- ' + ', '.join(remaining[i:i+12]))
     statuses = Counter(g['reviewStatus'] for g in details['gardens'])
     fences = sum(f.get('reviewStatus')=='indicative' for f in details['fences'])
     lines.extend(['', '## Private boundaries', '',

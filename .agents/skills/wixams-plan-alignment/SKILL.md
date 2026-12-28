@@ -191,3 +191,8 @@ The garden polygons cover the identifiable lawn only. Do not publish parking
 bays until their labels and edges can be matched without intersecting roofs.
 The source-sheet trace supersedes the earlier OSM match for geometry, and
 construction status remains unknown pending independent plot evidence.
+
+The review queue distinguishes linked traces, garden-only records,
+shared or non-residential review, and unreviewed records. A shared review
+entry still needs source verification. R8 138 has a roof and one bay
+trace. Its private garden remains unverified.
