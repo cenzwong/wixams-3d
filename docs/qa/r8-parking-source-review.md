@@ -48,3 +48,11 @@ R8 plot ID and parcel. Reject overlaps with roofs, other bays, gardens and
 road surfaces. If a road conflict remains, retain the withheld metadata.
 Run `npm run data`, `npm test`, `npm run data:check` and `npm run build`.
 The sales sheet does not establish legal boundaries or construction status.
+
+## Sunflower Road, 146–147
+
+The (1380,650)–(1410,682) crop shows a stacked pair marked 146.
+The traced pair overlaps OSM garage 1502853447, so it remains unassigned.
+The (1455,720)–(1495,761) crop shows the diagonal 147 pair, which
+passes the collision checks. Verify the garage identity before changing
+the 146 registration.
