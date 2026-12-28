@@ -1406,14 +1406,12 @@ def trace_2b_255_parking(data):
     tf=json.loads((REPO / "scripts/developer_plans_locked.json").read_text())["transforms"]["barratt_31_2b"]
     plots=json.loads((DST.parent / "willow-grove-plots.json").read_text())["plots"]
     p=next(p for p in plots if p["id"]=="V2-BARRATT-255")
-    # Two distinct 255 labels on the north side of the roof.
-    for i,ring in enumerate([
-        [(1812,703),(1825,703),(1825,728),(1812,728)],
-        [(1825,703),(1838,703),(1838,728),(1825,728)],
-    ]):
-        pts=[[round(v,2) for v in apply_tf(tf,*q)] for q in ring]
-        data["driveways"].append(dict(kind="block_paving",plotId=p["id"],bay=i+1,
-            sitePlanId=p["sitePlanId"],pts=pts))
+    # The canonical data already has the eastern 255 bay. Add only its
+    # western neighbour, preserving the existing bay identity.
+    ring=[(1816,704),(1826,704),(1827,728),(1816,729)]
+    pts=[[round(v,2) for v in apply_tf(tf,*q)] for q in ring]
+    data["driveways"].append(dict(kind="block_paving",plotId=p["id"],bay=2,
+        sitePlanId=p["sitePlanId"],pts=pts))
 
 
 def trace_bend(data):
