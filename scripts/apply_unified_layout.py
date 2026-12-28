@@ -368,6 +368,11 @@ def main() -> None:
             plot["geometryAccuracy"] = "site_plan_gcp_aligned"
             plot["geometryConfidence"] = "developer_illustrative"
             plot["osmBuildingId"] = None
+            plot["postcode"] = None
+            plot["uprn"] = None
+            for source in plot.get("sources", []):
+                if source.get("url") == "https://www.openstreetmap.org/way/1502853468":
+                    source["label"] = "Nearby OpenStreetMap construction reference (identity unverified)"
             plot["constructionStatus"] = "unknown"
             plot["constructionObservedAt"] = None
             plot["constructionNote"] = "Nearby OSM construction feature is retained as a reference; plot identity is unverified."
@@ -1109,6 +1114,8 @@ def main() -> None:
                 ]
             }
 
+    wg["metadata"]["osmMatchedCount"] = sum(p.get("geometryAccuracy") == "osm_footprint_matched" for p in wg["plots"])
+    wg["metadata"]["gcpAlignedOnlyCount"] = sum(p.get("geometryAccuracy") == "site_plan_gcp_aligned" for p in wg["plots"])
     # Save willow-grove-plots.json (zero pipeline displacement)
     (DATA / "willow-grove-plots.json").write_text(json.dumps(wg, separators=(",", ":")), encoding="utf-8")
 
