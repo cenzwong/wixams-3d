@@ -164,3 +164,14 @@ the zero-nudge audit and test the inverse projection with
 For Brook Meadows, the reviewed pink block excludes the adjacent yellow
 roof. Reproduce the source trace in `trace_brook_meadows_block` and run
 `tests/brook-meadows-roof.test.mjs`. Its raster ID does not identify a sales plot.
+
+For Parcel 31 Phase 2, reviewed roof contours live in
+`data-src/digitised/parcel31_ph2_reviewed_roofs.json` in original image pixels.
+They follow the terracotta fill rather than the enclosing rectangle.
+Run `tests/parcel31-roofs.test.mjs` after changing them. The IDs refer to model
+records and do not establish legal boundaries. The zero-nudge audit must apply
+the same trace to the raw DWH records.
+
+Cromwell Phase 2 component 36 spans two separate roofs. The trace publishes
+two parts with the same total estimated unit count. Confirm the approved
+unit schedule before treating either part as a verified plot.

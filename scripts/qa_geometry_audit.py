@@ -132,6 +132,10 @@ def check_zero_nudge(dp_plots: list[dict]) -> dict:
         if not path.exists():
             continue
         raw = json.load(open(path, encoding="utf-8")).get("buildings", [])
+        if fn == "dwh_digitised.json":
+            from trace_v3 import trace_parcel31_ph2_roofs
+            transforms = json.loads((REPO / "scripts/developer_plans_locked.json").read_text())["transforms"]
+            trace_parcel31_ph2_roofs(raw, transforms["dwh_barratt_parcel31_ph2"])
         if fn == "gw_digitised.json":
             from trace_v3 import trace_tilia_hartwoods
             transforms = json.loads((REPO / "scripts/developer_plans_locked.json").read_text())["transforms"]
@@ -140,6 +144,8 @@ def check_zero_nudge(dp_plots: list[dict]) -> dict:
             from trace_v3 import trace_cromwell_ph2_roofs, trace_brook_meadows_block
             transforms = json.loads((REPO / "scripts/developer_plans_locked.json").read_text())["transforms"]
             trace_cromwell_ph2_roofs(raw, transforms["taylor_wimpey_ph2"])
+            from trace_v3 import trace_parcel31_ph2_roofs
+            trace_parcel31_ph2_roofs(raw, transforms["dwh_barratt_parcel31_ph2"])
             trace_brook_meadows_block(raw, transforms["bellway_brook_meadows"])
         for b in raw:
             bid = b["id"]

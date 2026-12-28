@@ -8,6 +8,8 @@ ROOT = Path(__file__).resolve().parents[1]
 
 # Decisions from the visual review. These do not certify legal boundaries.
 REVIEW_NOTES = {
+    'V3-GW-AFF-88 / V3-GW-AFF-91': 'Blocked on source registration: the projected edges fall across the pale garden and road corner on the joint sheet. Reconcile the CAD polygon and joint-image registration before moving either unit.',
+    'V3-GW-AFF-93 / V3-GW-AFF-94': 'Blocked on source registration: the projected edges cross the garden labels on the joint sheet. Check the original CAD polygons and plot schedule before adjusting the shared block.',
     'V4-BM-BLDG-2 / V4-BM-BLDG-3': 'Blocked on plot identity: raster IDs do not identify sales plots. The [April 2025 brochure](https://d2xokewp4q7xcs.cloudfront.net/properties/1746011254_Brook_Meadows_Wixams_brochure_%28April_2025%29.pdf#page=3) predates the May 2026 sheet. Confirm the blue terrace and adjacent block against the matching approved plot schedule.',
     'V2-BARRATT-224 / V2-BARRATT-225': 'Blocked on roof identity: the sales sheet has nearby garden labels and parking. Confirm which roof belongs to each Queensville before tracing.',
     'V3-GW-HOPKINS-10 / V3-GW-HOPKINS-12': 'Blocked on roof identity: confirm the Brundon and Southorpe against a plot-level drawing; nearby parking labels are ambiguous.',

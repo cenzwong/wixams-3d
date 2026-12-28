@@ -26,8 +26,11 @@ test('zero-nudge invariant: digitised raw buildings match developer-plans.json w
       // older joint-sheet matches. Their exact transform is tested separately.
       if (file === 'gw_digitised.json' && (b.id === 'GV-APT-156-163' ||
           /^V3-GW-TILIA-(78|80|81|82|83|84|151|152|153|154|155)$/.test(b.id))) continue;
-      if (file === 'other_developers_digitised.json' && /^V3-TW2-BLDG-(27|31)$/.test(b.id)) continue;
+      if (file === 'other_developers_digitised.json' && /^V3-TW2-BLDG-(13|14|27|31|33|36)$/.test(b.id)) continue;
       if (file === 'other_developers_digitised.json' && b.id === 'V4-BM-BLDG-3') continue;
+      if (file === 'dwh_digitised.json' &&
+          (['V2-DWH-31P2-30','V2-DWH-31P2-34'].includes(b.id) ||
+           Object.hasOwn(readJson('data-src/digitised/parcel31_ph2_reviewed_roofs.json').roofs,b.id))) continue;
       const q = outById.get(b.id);
       if (!q) continue; // dropped cross-plan duplicate
       const delta = Math.hypot((b.x ?? 0) - (q.x ?? 0), (b.z ?? 0) - (q.z ?? 0));

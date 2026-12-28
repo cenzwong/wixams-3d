@@ -1,6 +1,6 @@
 {
   "policy": "Canonical versioned inputs for reproducible data generation. Digitised vectors are frozen inputs; optional re-digitisation uses $WIXAMS_DIGITISE_WORKDIR.",
-  "fileCount": 22,
+  "fileCount": 23,
   "files": [
     {
       "path": "data-src/digitised/council_approved_digitised.json",
@@ -177,6 +177,14 @@
       "licence": "Derived from developer site plans, third-party copyright",
       "sha256": "79a408fe9fc5ea6d59fb2994ad5577175ba0b310ebcf66b50b76ac46ac962804",
       "bytes": 5693
+    },
+    {
+      "path": "data-src/digitised/parcel31_ph2_reviewed_roofs.json",
+      "sha256": "b0bf5a521e3c9d4b2f2c2ecfa3a3db2bc287cb8edc5f7c6c5e62a0b3ad479078",
+      "bytes": 7325,
+      "origin": "Visual review of Parcel 31 Phase 2 joint sheet",
+      "description": "Indicative roof colour contours in original image pixels, reviewed against the joint sheet. Model IDs are not legal plot boundaries.",
+      "licence": "Derivative of public planning layout CB/26/02062/VOC"
     }
   ]
 }
