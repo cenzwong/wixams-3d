@@ -301,8 +301,8 @@ export function createDetailPanel(container, {
         <p class="detail-context">Illustration only. Panel count and roof position unverified.</p>` : ''}
       ${media ? `<div class="section-heading">Home type resources</div>
         <p><a href="${esc(media.url)}" target="_blank" rel="noopener noreferrer">${esc(media.label)}</a></p>
-        <p class="detail-context">${esc(media.note)}</p>
-        <button type="button" class="btn-secondary" id="btn-matching-types">Show matching plots</button>` : ''}
+        <p class="detail-context">${esc(media.note)}</p>` : ''}
+      ${plot.houseType ? '<button type="button" class="btn-secondary" id="btn-matching-types">Show matching plots</button>' : ''}
       ${dimensions}
       ${heroBlock}
 

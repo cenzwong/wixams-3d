@@ -468,3 +468,10 @@ regenerated geometry before publishing.
 For 319–322 and 330–332, start each lawn at the registered roof edge.
 Omit fences along the house wall and check the remaining outline against
 roads, numbered bays and neighbouring roofs. Treat these as indicative lawns.
+
+### Home type resources
+
+Regenerate the resource coverage report with the data pipeline. Keep
+publisher links scoped to developer and plan. Generic planning labels do
+not establish a house type. Check bedroom counts and variants before
+adding a link. Keep matching-plot navigation available without a resource.
