@@ -16,3 +16,7 @@ Run the development or built site, including a URL ending in #fallback=svg. At 3
 - Check that £360,000 / 900 ft² passes an inclusive £400 cap. Count unknowns separately, mark a range crossing a limit as possible, and verify that the list and map select the same IDs. Test clear filters and no results.
 
 Run node --test tests/garden-review.test.mjs tests/svg-navigation.test.mjs tests/price-evidence.test.mjs and the full suite. Reference commits 38d0359, 73a82db, a991c1e and 703b1c7 cover the original changes.
+
+Record browser checks in `docs/qa/navigation-browser-review.md` with viewport,
+renderer, navigation steps and remaining device checks. Browser automation
+selection does not establish physical touch or screen-reader behaviour.
