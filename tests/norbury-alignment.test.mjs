@@ -419,3 +419,15 @@ test('Larch 306 roof and tandem parking clear the neighbouring house',()=>{
   assert.deepEqual(g.pts.slice(0,2),p.footprint.slice(0,2));
   assert.deepEqual(driveways.filter(d=>d.plotId===p.id).map(d=>d.bay),[1,2]);
 });
+
+test('Larch 307–309 retain rear gardens and separate tandem bays',()=>{
+  const {gardens,driveways}=read('public/data/site-details.json');
+  const {plots}=read('public/data/willow-grove-plots.json');
+  for(const n of [307,308,309]){
+    const p=plots.find(p=>p.id==='V2-BARRATT-31B-'+n);
+    const g=gardens.find(g=>g.id==='GDN-1B-'+n);
+    assert.equal(g.reviewStatus,'indicative');
+    assert.deepEqual(g.pts.slice(0,2),p.footprint.slice(0,2));
+    assert.deepEqual(driveways.filter(d=>d.plotId===p.id).map(d=>d.bay),[1,2]);
+  }
+});

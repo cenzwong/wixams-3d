@@ -63,6 +63,46 @@ def trace_larch_drive(data):
                 sitePlanId=p["sitePlanId"],pts=[pt(*q) for q in ring]))
 
 
+def trace_larch_side_bays(data):
+    """Numbered tandem bays behind the 307 and 308 houses."""
+    from georef_utils import apply_tf
+    tf = json.loads((REPO / "scripts/developer_plans_locked.json").read_text())["transforms"]["barratt_31_1b"]
+    plots = json.loads((DST.parent / "willow-grove-plots.json").read_text())["plots"]
+    for number, corners in {
+        307: [(1539.5,365.8),(1558.8,373.2),(1539,429),(1518.6,422.2)],
+        308: [(1560,375),(1573.4,379.6),(1556.2,434.6),(1540,429)],
+        309: [(1625,361),(1639.25,365.25),(1619.25,418.75),(1605.25,415.25)],
+    }.items():
+        p=next(p for p in plots if p["id"]=="V2-BARRATT-31B-"+str(number) or
+               p["id"]=="V2-BARRATT-"+str(number))
+        a,b,c,d=[tuple(round(v,2) for v in apply_tf(tf,*q)) for q in corners]
+        m=tuple((u+v)/2 for u,v in zip(a,d))
+        n=tuple((u+v)/2 for u,v in zip(b,c))
+        for i,ring in enumerate(((a,b,n,m),(m,n,c,d))):
+            data["driveways"].append(dict(kind="block_paving",plotId=p["id"],bay=i+1,
+                sitePlanId=p["sitePlanId"],pts=ring))
+
+
+def trace_larch_rear_gardens(data):
+    from georef_utils import apply_tf
+    tf = json.loads((REPO / "scripts/developer_plans_locked.json").read_text())["transforms"]["barratt_31_1b"]
+    plots = json.loads((DST.parent / "willow-grove-plots.json").read_text())["plots"]
+    for number,tail in {
+        307: [(1518.6,422.2),(1491,414),(1477,398),(1487,377)],
+        308: [(1592,438),(1556.2,434.6)],
+        309: [(1658,462),(1620,448),(1619.25,418.75)],
+    }.items():
+        p=next(p for p in plots if p["id"]=="V2-BARRATT-31B-"+str(number))
+        pts=p["footprint"][:2]+[[round(v,2) for v in apply_tf(tf,*q)] for q in tail]
+        area=abs(sum(x*v-u*z for (x,z),(u,v) in zip(pts,pts[1:]+pts[:1])))/2
+        data["gardens"].append(dict(id="GDN-1B-"+str(number),plotId=p["id"],pts=pts,
+            areaM2=round(area,1),sitePlanId=p["sitePlanId"],tone=number%3,
+            aspectDeg=(p["orientationDeg"]+180)%360,aspectDir="S",
+            geometryNote="Indicative rear enclosure from Barratt 1B Larch Drive."))
+        for a,b in zip(pts[1:],pts[2:]+pts[:1]):
+            data["fences"].append(dict(kind="timber_fence",p0=a,p1=b))
+
+
 def trace_larch_306(data):
     from georef_utils import apply_tf
     tf = json.loads((REPO / "scripts/developer_plans_locked.json").read_text())["transforms"]["barratt_31_1b"]
@@ -904,6 +944,8 @@ def main() -> None:
     if not SRC.exists():
         raise FileNotFoundError(f"Missing canonical site details source: {SRC}")
     data = json.loads(SRC.read_text(encoding="utf-8"))
+    trace_larch_rear_gardens(data)
+    trace_larch_side_bays(data)
     trace_larch_306(data)
     trace_larch_east(data)
     trace_larch_drive(data)
