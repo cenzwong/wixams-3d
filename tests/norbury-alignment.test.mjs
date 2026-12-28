@@ -506,3 +506,14 @@ test('Larch 289 council duplicate does not obscure the 290 side bays',()=>{
   assert.equal(gardens.find(g=>g.id==='GDN-1B-290').reviewStatus,'indicative');
   assert.deepEqual(driveways.filter(d=>d.plotId===id).map(d=>d.bay),[1,2]);
 });
+
+test('Larch 291–293 distinguish the two blue halves from the green roof',()=>{
+  const {gardens,driveways}=read('public/data/site-details.json');
+  const {plots}=read('public/data/willow-grove-plots.json');
+  const home=n=>plots.find(p=>p.id==='V2-BARRATT-31B-'+n);
+  assert.deepEqual(home(291).footprint.slice(1,3),[home(292).footprint[0],home(292).footprint[3]]);
+  for(const n of [291,292,293]){
+    assert.equal(gardens.find(g=>g.id==='GDN-1B-'+n).reviewStatus,'indicative');
+    assert.deepEqual(driveways.filter(d=>d.plotId===home(n).id).map(d=>d.bay),[1,2]);
+  }
+});

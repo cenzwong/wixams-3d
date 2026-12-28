@@ -83,6 +83,34 @@ def trace_larch_side_bays(data):
                 sitePlanId=p["sitePlanId"],pts=ring))
 
 
+def trace_larch_292(data):
+    from georef_utils import apply_tf
+    tf = json.loads((REPO / "scripts/developer_plans_locked.json").read_text())["transforms"]["barratt_31_1b"]
+    plots = json.loads((DST.parent / "willow-grove-plots.json").read_text())["plots"]
+    def pt(x,y):
+        return [round(v,2) for v in apply_tf(tf,1590+x/3.5,475+y/3.5)]
+    tails={291:[(120,275),(190,92)],292:[(50,380),(120,275)],293:[(-10,500),(50,380)]}
+    bays={291:[(375,83),(565,153),(550,198),(360,130)],
+          292:[(265,330),(465,410),(440,470),(240,395)],
+          293:[(240,395),(440,470),(420,520),(215,450)]}
+    for number in tails:
+        p=next(p for p in plots if p["id"]=="V2-BARRATT-31B-"+str(number))
+        pts=p["footprint"][:2]+[pt(*q) for q in tails[number]]
+        area=abs(sum(x*v-u*z for (x,z),(u,v) in zip(pts,pts[1:]+pts[:1])))/2
+        data["gardens"].append(dict(id="GDN-1B-"+str(number),plotId=p["id"],pts=pts,
+            areaM2=round(area,1),sitePlanId=p["sitePlanId"],tone=number%3,
+            aspectDeg=(p["orientationDeg"]+180)%360,aspectDir="S",
+            geometryNote="Indicative enclosure from Barratt 1B Larch Drive."))
+        for a,b in zip(pts[1:],pts[2:]+pts[:1]):
+            data["fences"].append(dict(kind="timber_fence",p0=a,p1=b))
+        a,b,c,d=[pt(*q) for q in bays[number]]
+        m=tuple((u+v)/2 for u,v in zip(a,b))
+        n=tuple((u+v)/2 for u,v in zip(d,c))
+        for i,ring in enumerate(((a,m,n,d),(m,b,c,n))):
+            data["driveways"].append(dict(kind="block_paving",plotId=p["id"],bay=i+1,
+                sitePlanId=p["sitePlanId"],pts=ring))
+
+
 def trace_larch_290(data):
     from georef_utils import apply_tf
     tf = json.loads((REPO / "scripts/developer_plans_locked.json").read_text())["transforms"]["barratt_31_1b"]
@@ -1119,6 +1147,7 @@ def main() -> None:
     if not SRC.exists():
         raise FileNotFoundError(f"Missing canonical site details source: {SRC}")
     data = json.loads(SRC.read_text(encoding="utf-8"))
+    trace_larch_292(data)
     trace_larch_290(data)
     trace_larch_pairs(data)
     trace_larch_south_pair(data)

@@ -75,3 +75,5 @@ For 290 inspect 1B crop (1570,340), 220 × 210 px. Match the 31B record and veri
 At 289–290 compare the 1B crop (1570,340), 220 × 210 px with council phase 1 crop (1180,470), 160 × 120 px. Council block 31P1-15 corresponds to the labelled 289 roof. Retain the 31B-289 retail record when suppressing the duplicate. Check both 290 bays survive reconciliation. The next blue roof remains unclassified pending a clear plot match.
 
 At 300 inspect the parking crop at (1240,460), 110 × 100 px. The spaces are side-by-side. Keep the traced bays clear of the L-shaped roof's bounding rectangle and run the 300 regression.
+
+At 291–293 inspect 1B crop (1590,475), 180 × 185 px. The blue roof has two halves separated by the transverse ridge. The green roof is 293. Use the same rear boundary vertex for 291 and 292. Check the three pairs of side-by-side bays and the 31B IDs before running the regression.
