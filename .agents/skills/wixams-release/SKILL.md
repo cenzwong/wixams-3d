@@ -43,3 +43,9 @@ Check both map modes with the same budget fields. Use only full-value prices
 and sourced unit internal areas for £/ft². Keep unknowns last when sorting
 in either direction. Do not infer internal area from a footprint or treat a
 development guide as a dwelling price. Run `tests/price-evidence.test.mjs`.
+
+## Comparable sales
+
+Follow `docs/qa/comparable-sales.md` before adding transactions. Match
+dwelling attributes independently, deduplicate, exclude partial shares and
+keep asking prices separate. Run `tests/comparable-sales.test.mjs`.

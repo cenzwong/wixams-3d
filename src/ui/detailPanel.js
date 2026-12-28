@@ -1,3 +1,5 @@
+import { comparableEstimate } from '../data/comparableSales.js';
+import comparableSales from '../data/comparable-sales.json' with { type: 'json' };
 import {
   PLANNING_STYLES,
   CONSTRUCTION_STYLES,
@@ -185,6 +187,8 @@ export function createDetailPanel(container, {
       matchedGarden ? `~${Math.round(matchedGarden.areaM2)} m² garden · ${matchedGarden.aspectDir}-facing` : null,
     ].filter(Boolean);
     const media = homeMediaForPlot(plot);
+    const estimate = comparableEstimate(plot, comparableSales, new Date().toISOString().slice(0,10));
+    const money = n => '£'+Math.round(n).toLocaleString('en-GB');
     const priceLabel = formatPlotPrice(plot);
     const basisLabel = PRICE_BASIS_LABELS[plot.priceBasis] || 'Guide';
     const devColor = DEVELOPER_STYLES[plot.developer]?.color || '#23493f';
@@ -271,7 +275,8 @@ export function createDetailPanel(container, {
           <span class="price-callout__value">${esc(priceLabel)}</span>
           <span class="price-callout__badge">${esc(basisLabel)}</span>
         </div>
-        ${plot.priceBasis === 'not_published' && plot.propertyType === 'Apartments' ? '<div class="price-callout__src">Insufficient verified sales to estimate a flat price.</div>' : ''}
+        ${estimate.status === 'estimate' ? `<div class="price-callout__src">Comparable sales estimate · ${money(estimate.median)} median · ${money(estimate.lower)}–${money(estimate.upper)} middle 50% · ${estimate.count} sales · ${esc(estimate.scope)} · ${estimate.from} to ${estimate.to} · ${esc(estimate.sources.join(' / '))}</div>` :
+          plot.propertyType === 'Apartments' || plot.propertyType === 'House' ? '<div class="price-callout__src">Insufficient verified comparable sales for an estimate.</div>' : ''}
         ${plot.incentiveBanner ? `<div class="price-callout__incentive">${esc(plot.incentiveBanner)}</div>` : ''}
         ${plot.priceSource ? `<div class="price-callout__src">${esc(plot.priceSource)}</div>` : ''}
       </div>

@@ -1,3 +1,5 @@
+import { comparableEstimate } from '../data/comparableSales.js';
+import comparableSales from '../data/comparable-sales.json' with { type: 'json' };
 import { homeMediaForPlot } from '../data/homeMedia.js';
 import {locationGroups, locationOptions, trailMarkup, plotsAtLocation, locationForPlot, plotOptions} from '../data/locationNavigation.js';
 import {budgetPanel} from '../ui/budget.js';
@@ -239,6 +241,8 @@ export function mountSvgFallback(stage, uiRoot, data, { reason = 'WebGL unavaila
 
   function showCard(title, sub, meta, note, plot = null) {
     const media = homeMediaForPlot(plot);
+    const estimate = comparableEstimate(plot, comparableSales, new Date().toISOString().slice(0,10));
+    const money = n => '£'+Math.round(n).toLocaleString('en-GB');
     card.hidden = false;
     card.innerHTML = `
       <button type="button" class="svg-card-close" aria-label="Close">×</button>
@@ -246,6 +250,7 @@ export function mountSvgFallback(stage, uiRoot, data, { reason = 'WebGL unavaila
       <div class="svg-card-sub">${escHtml(sub)}</div>
       <div class="svg-card-meta">${escHtml(meta)}</div>
       ${note ? `<p>${escHtml(note)}</p>` : ''}
+      ${estimate.status === 'estimate' ? `<p>Comparable sales estimate · ${money(estimate.median)} median · ${money(estimate.lower)}–${money(estimate.upper)} middle 50% · ${estimate.count} sales · ${escHtml(estimate.scope)} · ${estimate.from} to ${estimate.to} · ${escHtml(estimate.sources.join(' / '))}</p>` : ''}
       ${media ? `<p><a href="${escHtml(media.url)}" target="_blank" rel="noopener noreferrer">${escHtml(media.label)}</a></p><p>${escHtml(media.note)}</p>` : ''}
     `;
     card.querySelector('.svg-card-close').onclick = () => { card.hidden = true; };
