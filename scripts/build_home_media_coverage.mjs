@@ -8,7 +8,9 @@ const cell = value => String(value ?? '').replaceAll('|','\\|').replaceAll('\n',
 export function homeMediaCoverage(plots) {
   const groups = new Map();
   for (const plot of plots) {
-    if (!plot.houseType || !plot.developer || plot.isProposed) continue;
+    // Planning blocks and generic tenure labels do not identify a house type.
+    if (!plot.houseType || !plot.developer || plot.isProposed ||
+        /(?:^| )(?:house|houses|apartments|block|blocks|semi\s*\/\s*terrace)$/i.test(plot.houseType)) continue;
     const variant = plot.elevationVariant || null;
     const key = JSON.stringify([plot.developer, plot.houseType, variant]);
     if (!groups.has(key)) groups.set(key, {
