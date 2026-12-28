@@ -233,3 +233,7 @@ adjacent building provenance before changing the remaining conflicts.
 R8 185, 186 and 188 use the sales sheet. The two halves of the brown roof
 share an edge and their lawns remain separate. Three additional nominal road
 warnings require kerb evidence. None of these traces establishes legal title.
+
+R8 189–192 now follow the source roofs. The 191/192 overlap is resolved.
+Lawn 189 remains withheld for road clearance. Lawns 190–192 pass display
+checks. The nominal road warning count is 40 pending kerb verification.
