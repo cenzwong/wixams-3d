@@ -55,3 +55,15 @@ test('R8 139 and 140 share a roof edge and keep separate lawns',()=>{
     assert.equal(gardens.find(g=>g.id==='GDN-R8-'+n).reviewStatus,'indicative');
   }
 });
+test('R8 paired frontages 141–144 retain party edges and separate lawns',()=>{
+  const plots=read('public/data/willow-grove-plots.json').plots;
+  const gardens=read('public/data/site-details.json').gardens;
+  const roof=n=>plots.find(p=>p.id==='V2-BARRATT-'+n).footprint;
+  assert.deepEqual(roof(141)[3],roof(142)[0]);
+  assert.deepEqual(roof(141)[2],roof(142)[1]);
+  assert.deepEqual(roof(143)[0],roof(144)[1]);
+  assert.deepEqual(roof(143)[3],roof(144)[2]);
+  for(const n of [141,142,143,144]){
+    assert.equal(gardens.find(g=>g.id==='GDN-R8-'+n).reviewStatus,'indicative');
+  }
+});

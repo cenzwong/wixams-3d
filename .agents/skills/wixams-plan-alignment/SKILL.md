@@ -199,3 +199,7 @@ trace. Its private garden remains unverified.
 
 R8 139–140 share the traced roof edge. Keep the two lawns separate
 and exclude the adjacent garage footprints from the visible garden polygons.
+
+The R8 141–144 pairs follow shared roof edges on the sales sheet.
+The indicative lawns exclude neighbouring roofs and garages. Parking
+boundaries remain to be checked separately.
