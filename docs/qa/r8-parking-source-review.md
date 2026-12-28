@@ -1,0 +1,40 @@
+# R8/R9 parking source review
+
+Source: [Barratt R8/R9 sales sheet](../../public/site-plans/barratt_r8_r9.jpg),
+2048 × 1433 pixels. Coordinates below refer to the original image, origin
+at top left. These are inspection windows, not survey boundaries.
+
+## Bellflower Road, 135–138
+
+- Inspect (1590,410)–(1660,475) at 6× and rotate 45° clockwise.
+  The court between the 136 roof and the 135 corner roof has two rows.
+  The row adjoining 136 carries 136 twice. The next row carries 135 twice.
+  The approximate source extent is (1600,417)–(1648,466).
+- Inspect (1540,370)–(1605,430) at 6× and rotate 45° clockwise.
+  The adjacent court carries 138 and 137 on separate rows. The approximate
+  source extent is (1543,362)–(1590,408). Extend the crop upwards to
+  include the full 138 row before tracing it.
+- The published data already has one numbered bay for 138. Compare its
+  polygon with the source before adding a second. Check the other rows
+  against the roof edges and Bellflower Road surface.
+
+## Western frontage, 139–141
+
+- Inspect (1480,420)–(1575,510) at 6×. Above the paired 139/140 roof,
+  the two marked spaces carry 139. The court below the roof has a row
+  marked 140 and a second row marked 141. The latter belongs to the
+  neighbouring frontage, not the 140 roof.
+- The upper court is approximately (1499,430)–(1551,457). The lower
+  court is approximately (1488,480)–(1535,510). Inspect
+  (1460,475)–(1550,545) at 5× to distinguish the rows.
+- Use the painted dividers for each pair. Do not infer the plot number
+  from the large lawn label or assign both lower rows to 140.
+
+## Release checks
+
+These observations identify candidate spaces only. Trace each quadrilateral
+in source pixels, transform with `barratt_r8_r9`, and check the matching
+R8 plot ID and parcel. Reject overlaps with roofs, other bays, gardens and
+road surfaces. If a road conflict remains, retain the withheld metadata.
+Run `npm run data`, `npm test`, `npm run data:check` and `npm run build`.
+The sales sheet does not establish legal boundaries or construction status.
