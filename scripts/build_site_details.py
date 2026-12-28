@@ -386,6 +386,9 @@ def trace_r8_numbered_bays(data):
         def west(q):
             return (q[0]-17,q[1]+4)
         bays[n]=[[west(a),a,m,west(m)],[west(m),m,b,west(b)]]
+    # Parking beside the western access on Magnolia Way.
+    bays[206]=[[(354,590),(365,589),(367,607),(355,608)],
+               [(365,589),(377,588),(379,606),(367,607)]]
     # Western end of the R8 frontage.
     bays[210]=[[(121,540),(133,543),(128,559),(116,556)],
                [(133,543),(145,546),(140,562),(128,559)]]

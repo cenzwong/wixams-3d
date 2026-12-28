@@ -362,3 +362,7 @@ against the source before releasing those spaces.
 
 R8 208–210 use the two marked western spaces per plot. Keep the
 parking edges clear of the neighbouring roof outlines.
+
+Plot 206 has two marked spaces beside the western access. The apparent
+207 parking pair overlaps the adjacent roof when traced. Leave it
+unassigned until the roof and bay edges can be checked on a clearer sheet.
