@@ -360,9 +360,9 @@ def trace_r8_numbered_bays(data):
         bottom=((d[0]+c[0])/2,(d[1]+c[1])/2)
         # The eastern 135 bay intersects the corner roof in this registration.
         bays[n]=[[a,top,bottom,d]] if n == 135 else [[a,top,bottom,d],[top,b,c,bottom]]
-    # Sunflower Road: 146 has a stacked pair; 147 has a diagonal pair.
-    bays[146]=[[(1383,654),(1407,654),(1407,666),(1383,666)],
-               [(1383,666),(1407,666),(1407,679),(1383,679)]]
+    # The 146 parking marks overlap OSM garage 1502853447. Leave
+    # them unassigned until the garage and sales-sheet identities agree.
+    # Sunflower Road 147 has a diagonal pair.
     a,b,c,d=(1458,738),(1473,727),(1490,744),(1475,760)
     top=((a[0]+b[0])/2,(a[1]+b[1])/2)
     bottom=((d[0]+c[0])/2,(d[1]+c[1])/2)
