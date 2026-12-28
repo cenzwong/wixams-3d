@@ -38,6 +38,12 @@ const barrattTypes = new Map([
 ]);
 const barrattPlans = new Set(['v2-barratt-31-1b-sales','v2-barratt-31-2b-sales','v2-barratt-r8r9-2025-sales']);
 const greenwayTypes = new Map([
+  ["Hopkins Homes|The Appleton", "https://www.hopkinshomes.co.uk/media/s4hlhq4q/59267_hopkins-homes_abbots-vale_brochure-webfile_nh_v5.pdf#page=29"],
+  ["Hopkins Homes|The Chappel", brochure + "#page=8"],
+  ["Hopkins Homes|The Gosfield", "https://www.hopkinshomes.co.uk/developments/the-tanners-quarter-north-walsham/the-gosfield-80/"],
+  ["Hopkins Homes|The Hopton", "https://www.hopkinshomes.co.uk/media/htrhpnoz/loddon-rise-brochure-march-2026.pdf#page=14"],
+  ["Tilia Homes|The Lingwood", "https://www.tiliahomes.co.uk/new-homes/devon/exeter/brook-manor/the-lingwood-end-terrace-95/"],
+  ["Tilia Homes|The Moulton", "https://www.tiliahomes.co.uk/new-homes/hertfordshire/bishops-stortford/stortford-fields/the-moulton-home-12/"],
   ["Tilia Homes|The Ashleworth", "https://www.tiliahomes.co.uk/new-homes/bedfordshire/wixams/wixams/the-ashleworth-home-85/"],
   ["Tilia Homes|The Bideford", "https://www.tiliahomes.co.uk/new-homes/bedfordshire/wixams/wixams/the-bideford-home-128/"],
   ["Tilia Homes|The Chelford", "https://www.tiliahomes.co.uk/new-homes/bedfordshire/wixams/wixams/the-chelford-home-78/"],
@@ -106,7 +112,7 @@ export function homeMediaForPlot(plot) {
   const greenwayUrl = greenwayTypes.get(plot?.developer + '|' + plot?.houseType);
   if (plot?.sitePlanId === 'v3-tilia-hopkins-greenway-view-2025' && greenwayUrl) {
     return {url:greenwayUrl, credit:plot.developer, rights:'Publisher link only',
-      sourcePage:'Developer home page and floor plans',
+      sourcePage:'Publisher home or brochure reference',
       alt:plot.houseType + ' representative home and floor plans',
       label:plot.houseType + ' · Developer floor plans',
       note:'Publisher page for a representative home. Check the exact plot elevation and specification.'};

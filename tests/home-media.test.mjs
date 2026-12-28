@@ -70,3 +70,15 @@ test('DWH plot references retain their developer and phase restrictions',()=>{
     assert.equal(homeMediaForPlot({...p,sitePlanId:'other'}),null);
   }
 });
+
+test('additional Greenway resources match both developer and type',()=>{
+  for(const [developer,houseType] of [
+    ['Hopkins Homes','The Appleton'],['Hopkins Homes','The Chappel'],
+    ['Hopkins Homes','The Gosfield'],['Hopkins Homes','The Hopton'],
+    ['Tilia Homes','The Lingwood'],['Tilia Homes','The Moulton']
+  ]) {
+    const p={developer,houseType,sitePlanId:'v3-tilia-hopkins-greenway-view-2025'};
+    assert.ok(homeMediaForPlot(p)?.url);
+    assert.equal(homeMediaForPlot({...p,sitePlanId:'other'}),null);
+  }
+});
