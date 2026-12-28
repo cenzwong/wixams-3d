@@ -296,10 +296,6 @@ export function mountSvgFallback(stage, uiRoot, data, { reason = 'WebGL unavaila
     focusBox(p.x,p.z,180);
     showCard('Plot '+p.plotNumber+' · '+p.houseType,p.developer,formatPlotPrice(p),p.roadConflict || p.planningNote || p.constructionNote || '',p);
   }
-  function show476() {
-    const p = plots.find((x) => x.id === 'V2-BARRATT-476');
-    if (p) { picker.value='476'; focusBox(p.x, p.z, 180); showCard(`Plot 476 · ${p.houseType}`, p.developer, formatPlotPrice(p), p.planningNote || ''); }
-  };
   const picker = bar.querySelector('#svg-place');
   const fenceToggle = bar.querySelector('#svg-fence-toggle');
   const renderFences = () => fences.setAttribute('display', fenceToggle.checked ? 'inline' : 'none');
@@ -319,6 +315,7 @@ export function mountSvgFallback(stage, uiRoot, data, { reason = 'WebGL unavaila
   function navigate(id, refocus = true) {
     const hash = new URLSearchParams(location.hash.slice(1));
     hash.set('fallback','svg');
+    if (id === '476') id = 'plot:V2-BARRATT-476';
     if (id) hash.set('place',id);
     else hash.delete('place');
     hash.set('proposed',conceptualVisible ? '1' : '0');
@@ -356,7 +353,8 @@ export function mountSvgFallback(stage, uiRoot, data, { reason = 'WebGL unavaila
   let selection = '';
   function restore(refocus = true) {
     const hash = new URLSearchParams(location.hash.slice(1));
-    selection = hash.get('place') || '';
+    const place = hash.get('place') || '';
+    selection = place === '476' ? 'plot:V2-BARRATT-476' : place;
     const plot = selection.startsWith('plot:') ? plots.find(p=>p.id===selection.slice(5)) : null;
     const scope = plot ? locationForPlot(locationIndex,plot) : selection;
     const members=plotsAtLocation(locationIndex,scope,plots);
@@ -364,10 +362,9 @@ export function mountSvgFallback(stage, uiRoot, data, { reason = 'WebGL unavaila
     plotPicker.hidden=!members.length;
     plotPicker.innerHTML=plotOptions(members,plot?.id);
     const trail = bar.querySelector('#svg-location-trail');
-    trail.innerHTML = selection === '476' ? '<button type="button" data-location="town">Whole town</button> / <span aria-current="location">Plot 476</span>' : trailMarkup(locationIndex, scope);
+    trail.innerHTML = trailMarkup(locationIndex, scope);
     if (refocus) {
       if (plot) { picker.value=scope; showPlot(plot.id); }
-      else if (selection === '476') show476();
       else goToPlace(selection);
     }
     budget.restore(hash.get('bf'));
