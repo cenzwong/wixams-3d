@@ -276,3 +276,7 @@ Four separate roof corners test local sheet agreement. They cannot establish sur
 ### v4-bellway-parcel4-2024-planning · shared_review
 
 - V4-BM-2301008-14, V4-BM-2301008-2
+
+### R8 330–332 roof and parking review
+
+Trace the shared 330/331 roof divider and the separate 332 roof from the sales sheet. Assign two north-side bays to each of 330 and 331 and two east-side bays to 332. Retain the former OSM matches as unverified references. The 333 lawn starts east of the 332 bay edge; a one-pixel overlap in the earlier trace caused it to be withheld. Survey boundaries remain unverified.

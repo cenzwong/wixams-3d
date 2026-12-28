@@ -459,3 +459,8 @@ publishing a garden boundary.
 For the 319–322 row, trace the paired roofs and numbered spaces separately.
 Keep the 319 marks withheld while they intersect OSM way 1502853458.
 Do not assign the intervening V spaces to private plots.
+
+For R8 330–332, trace the paired roof divider and the numbered parking
+strips independently. Check the neighbouring 333 lawn against the outer
+edge of the 332 bays. Keep OSM matches as references and verify the
+regenerated geometry before publishing.
