@@ -20,3 +20,11 @@ test('Bellflower Road 135–138 keeps the corner conflict withheld', () => {
     assert.deepEqual(bays.map(b => b.bay).sort(), n === 135 ? [1] : [1,2], String(n));
   }
 });
+
+test('Bellflower Road 142–145 retain both marked spaces', () => {
+  const details = JSON.parse(readFileSync('public/data/site-details.json', 'utf8'));
+  for (const n of [142,143,144,145]) {
+    const bays = details.driveways.filter(b => b.plotId === 'V2-BARRATT-' + n && b.bay);
+    assert.deepEqual(bays.map(b => b.bay).sort(), [1,2], String(n));
+  }
+});

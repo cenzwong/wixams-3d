@@ -33,6 +33,13 @@ at top left. These are inspection windows, not survey boundaries.
 The 139–141 rows have passed the generated-data and collision checks.
 The 136–138 pairs and one 135 bay now pass the generated-data checks. The second 135 bay intersects the corner roof in this registration and remains withheld pending a clearer source. No legal boundary is inferred.
 
+## Bellflower Road bend, 142–145
+
+Inspect (1440,520)–(1515,570) and (1390,565)–(1465,625) at 6×.
+The first court has rows marked 142 and 143. The next court has rows
+marked 144 and 145. Each row has two spaces. The traced pairs pass the
+generated-data collision checks.
+
 ## Release checks
 
 These observations identify candidate spaces only. Trace each quadrilateral
