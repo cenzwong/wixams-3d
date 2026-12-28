@@ -74,7 +74,30 @@ def trace_tilia_hartwoods(buildings, transform):
     source_quads = {n: [(605+x/8, 845+y/8) for x,y in q] for n,q in crop_quads.items()}
     # The Chelford at 78 is north of the Hartwood row, beside its garden label.
     source_quads[78] = [(655,793),(677,780),(697,811),(674,824)]
+    # Separate the Bideford pair from the three Glemford roofs north of it.
+    source_quads.update({
+        151: [(480,349),(515,349),(515,371),(480,371)],
+        152: [(480,327),(515,327),(515,349),(480,349)],
+        153: [(478,294),(514,294),(515,315),(479,315)],
+        154: [(478,271),(513,271),(514,294),(478,294)],
+        155: [(478,250),(512,250),(513,271),(478,271)],
+    })
     for b in buildings:
+        if b.get('id') == 'GV-APT-156-163':
+            # The affordable block is L-shaped. The old rectangle included
+            # parking and the neighbouring Glemford roofs.
+            from georef_utils import min_area_rect
+            outline = [(445,173),(468,151),(480,151),(480,146),(507,146),
+                       (509,180),(518,182),(518,194),(510,194),(510,229),
+                       (484,229),(484,195),(478,180),(461,191)]
+            fp = [[round(v,2) for v in apply_tf(transform,x,y)] for x,y in outline]
+            x,z = polygon_centroid(fp)
+            _,w,d,_ = min_area_rect([tuple(p) for p in fp])
+            b.update(footprint=fp, x=round(x,2), z=round(z,2), widthM=round(min(w,d),2),
+                     depthM=round(max(w,d),2),
+                     sourceLabel='Tilia Greenway View sales sheet · indicative block outline',
+                     planningNote='Shared block 156–163. Indicative outline from the Tilia sheet; individual unit boundaries are unverified.')
+            continue
         if b.get('developer') != 'Tilia Homes':
             continue
         n = int(b['plotNumber']) if str(b.get('plotNumber','')).isdigit() else None

@@ -10,8 +10,8 @@
       "developer_site_plan": 5
     },
     "kerbOnlyHits": 37,
-    "genuineBuildingOverlaps": 27,
-    "sharedWallContacts": 26,
+    "genuineBuildingOverlaps": 23,
+    "sharedWallContacts": 25,
     "zeroNudgeChecked": 1158,
     "zeroNudgeDisplaced": 0,
     "zeroNudgeMaxDeltaM": 0.0,
@@ -914,21 +914,14 @@
     "maxDeltaM": 0.0
   },
   "buildingOverlaps": {
-    "genuineOverlaps": 27,
-    "sharedWallContacts": 26,
+    "genuineOverlaps": 23,
+    "sharedWallContacts": 25,
     "topGenuine": [
       {
         "a": "V2-BARRATT-218",
         "b": "V2-BARRATT-219",
         "areaM2": 15.23,
         "minAreaFrac": 0.32,
-        "samePlan": true
-      },
-      {
-        "a": "V3-GW-TILIA-151",
-        "b": "V3-GW-TILIA-153",
-        "areaM2": 14.47,
-        "minAreaFrac": 0.574,
         "samePlan": true
       },
       {
@@ -967,20 +960,6 @@
         "samePlan": true
       },
       {
-        "a": "GV-APT-156-163",
-        "b": "V3-GW-TILIA-154",
-        "areaM2": 7.36,
-        "minAreaFrac": 0.102,
-        "samePlan": true
-      },
-      {
-        "a": "GV-APT-156-163",
-        "b": "V3-GW-TILIA-155",
-        "areaM2": 6.57,
-        "minAreaFrac": 0.091,
-        "samePlan": true
-      },
-      {
         "a": "V3-TW2-BLDG-33",
         "b": "V3-TW2-BLDG-36",
         "areaM2": 5.25,
@@ -999,13 +978,6 @@
         "b": "V2-BARRATT-31P2-31",
         "areaM2": 2.17,
         "minAreaFrac": 0.04,
-        "samePlan": true
-      },
-      {
-        "a": "V3-GW-TILIA-151",
-        "b": "V3-GW-TILIA-152",
-        "areaM2": 2.16,
-        "minAreaFrac": 0.086,
         "samePlan": true
       },
       {

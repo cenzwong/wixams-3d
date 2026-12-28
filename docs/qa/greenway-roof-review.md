@@ -14,3 +14,10 @@ The zero-nudge audit applies these documented source traces before comparing
 the regenerated output. The geometry audit reports 23 carriageway conflicts,
 down from 24, with no additional genuine building overlap. Other conflicts
 remain open for review.
+
+## Second review
+
+Tilia 151–155 now follow the two Bideford and three Glemford roof outlines
+on the same sheet. The grouped 156–163 affordable block uses an indicative
+L-shaped outline, excluding the adjacent yellow roofs and parking.
+The eight units remain grouped. No unit boundary has been inferred.
