@@ -1,3 +1,4 @@
+import { reviewedBoundaries } from '../data/planEvidence.js';
 import { prepareWalkView } from './walkView.js';
 import * as THREE from 'three';
 
@@ -24,7 +25,7 @@ export function obstacles(plots,context,details,showFences=()=>true) {
   }
   for(const p of plots) if(!p.roadConflict) add(p.footprint);
   for(const b of [...context.buildings,...context.waterPolys,...details.ponds]) add(b.pts);
-  for(const f of details.fences) {
+  for(const f of reviewedBoundaries(details.fences)) {
     const line=[f.p0,f.p1];
     fences.add(line);
     add(line);
