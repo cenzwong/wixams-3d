@@ -358,7 +358,8 @@ def trace_r8_numbered_bays(data):
     ]:
         top=((a[0]+b[0])/2,(a[1]+b[1])/2)
         bottom=((d[0]+c[0])/2,(d[1]+c[1])/2)
-        bays[n]=[[a,top,bottom,d],[top,b,c,bottom]]
+        # The eastern 135 bay intersects the corner roof in this registration.
+        bays[n]=[[a,top,bottom,d]] if n == 135 else [[a,top,bottom,d],[top,b,c,bottom]]
     # Bellflower Road: the court above 139 and the two rows below
     # 140 carry separate printed plot numbers on the R8 sales sheet.
     for n,a,b,c,d in [
