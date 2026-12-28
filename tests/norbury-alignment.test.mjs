@@ -431,3 +431,15 @@ test('Larch 307–309 retain rear gardens and separate tandem bays',()=>{
     assert.deepEqual(driveways.filter(d=>d.plotId===p.id).map(d=>d.bay),[1,2]);
   }
 });
+
+test('Larch 303–305 preserve the shared roof and separate gardens',()=>{
+  const {gardens,driveways}=read('public/data/site-details.json');
+  const {plots}=read('public/data/willow-grove-plots.json');
+  const ids=['V2-BARRATT-303','V2-BARRATT-31B-304','V2-BARRATT-305'];
+  for(let i=0;i<ids.length;i++){
+    const g=gardens.find(g=>g.id==='GDN-1B-'+(303+i));
+    assert.equal(g.reviewStatus,'indicative');
+    assert.deepEqual(g.pts.slice(0,2),plots.find(p=>p.id===ids[i]).footprint.slice(0,2));
+    assert.deepEqual(driveways.filter(d=>d.plotId===ids[i]).map(d=>d.bay),[1,2]);
+  }
+});

@@ -59,3 +59,5 @@ Open the SVG in a browser. Magenta marks published roof outlines, blue marks ind
 At Larch 306–307 use the offline overlay on 1B bounds 1420 285 1580 405. The 306 tandem spaces lie between the purple and brown roofs. Trace the visible roof corners directly and keep the parking clear of the neighbouring roof. Run the 306 regression and the full geometry audit. Keep untraced neighbouring gardens unverified.
 
 For 307–309 inspect 1B at original bounds 1490,300 to 1620,460 and the adjoining crop at 1560,310 to 1685,445. The 307 and 308 tandem drives run beside each other behind the houses. Check 309 separately across the next roof gap. Use the shared source transform and test all six labelled bays.
+
+At 303–305 inspect the 1B crop from (1240,245), 210 × 145 px. Plot 304 is the yellow half of the shared roof and 305 the green half. Match the 1B record for 304, as R8 also contains a 304. Extend the shared rear boundary using the same vertex on both gardens. Run the 303–305 regression.

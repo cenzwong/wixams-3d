@@ -5,7 +5,7 @@ Rebuilt by `npm run data`. A linked trace has one explicitly drawn 1B or 2B gard
 | Plan or parcel | Records | Linked traces | To classify |
 |---|---:|---:|---:|
 | tc-urban-civic-26-00991-rem | 6 | 0 | 6 |
-| v2-barratt-31-1b-sales | 61 | 31 | 30 |
+| v2-barratt-31-1b-sales | 61 | 34 | 27 |
 | v2-barratt-31-2b-sales | 149 | 147 | 2 |
 | v2-barratt-r8r9-2025-sales | 142 | 0 | 142 |
 | v2-dwh-barratt-parcel31-ph1 | 115 | 0 | 115 |
@@ -22,7 +22,7 @@ Rebuilt by `npm run data`. A linked trace has one explicitly drawn 1B or 2B gard
 
 ## Private boundaries
 
-188 indicative gardens and 692 unique fence segments pass the display checks. 1397 inferred garden records stay off the map. A null revision means the sheet revision is unconfirmed.
+191 indicative gardens and 703 unique fence segments pass the display checks. 1397 inferred garden records stay off the map. A null revision means the sheet revision is unconfirmed.
 
 Withheld traces
 
@@ -63,9 +63,9 @@ Four separate roof corners test local sheet agreement. They cannot establish sur
 
 ### v2-barratt-31-1b-sales
 
-- V2-BARRATT-296, V2-BARRATT-297, V2-BARRATT-298, V2-BARRATT-299, V2-BARRATT-300, V2-BARRATT-301, V2-BARRATT-302, V2-BARRATT-303, V2-BARRATT-305, V2-BARRATT-31B-289, V2-BARRATT-31B-290, V2-BARRATT-31B-291
-- V2-BARRATT-31B-292, V2-BARRATT-31B-293, V2-BARRATT-31B-294, V2-BARRATT-31B-295, V2-BARRATT-31B-304, V2-BARRATT-377, V2-BARRATT-398, V2-BARRATT-399, V2-BARRATT-400, V2-BARRATT-401, V2-BARRATT-402, V2-BARRATT-403
-- V2-BARRATT-404, V2-BARRATT-405, V2-BARRATT-406, V2-BARRATT-407, V2-BARRATT-408, V2-BARRATT-409
+- V2-BARRATT-296, V2-BARRATT-297, V2-BARRATT-298, V2-BARRATT-299, V2-BARRATT-300, V2-BARRATT-301, V2-BARRATT-302, V2-BARRATT-31B-289, V2-BARRATT-31B-290, V2-BARRATT-31B-291, V2-BARRATT-31B-292, V2-BARRATT-31B-293
+- V2-BARRATT-31B-294, V2-BARRATT-31B-295, V2-BARRATT-377, V2-BARRATT-398, V2-BARRATT-399, V2-BARRATT-400, V2-BARRATT-401, V2-BARRATT-402, V2-BARRATT-403, V2-BARRATT-404, V2-BARRATT-405, V2-BARRATT-406
+- V2-BARRATT-407, V2-BARRATT-408, V2-BARRATT-409
 
 ### v2-barratt-31-2b-sales
 

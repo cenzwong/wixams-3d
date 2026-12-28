@@ -83,6 +83,42 @@ def trace_larch_side_bays(data):
                 sitePlanId=p["sitePlanId"],pts=ring))
 
 
+def trace_larch_west(data):
+    """Trace Larch Drive 303 and the shared roof at 304–305."""
+    from georef_utils import apply_tf
+    tf = json.loads((REPO / "scripts/developer_plans_locked.json").read_text())["transforms"]["barratt_31_1b"]
+    plots = json.loads((DST.parent / "willow-grove-plots.json").read_text())["plots"]
+    def pt(x,y):
+        return [round(v,2) for v in apply_tf(tf,x,y)]
+    tails={
+        303: [(1334,350),(1322,378),(1295,390),(1289,377)],
+        304: [(1392,335),(1360,357),(1343.5,339.75)],
+        305: [(1401.5,323.5),(1392,335)],
+    }
+    bays={
+        303: [(1253,325),(1265,318),(1298,369),(1284,379)],
+        304: [(1311.5,292.5),(1323.25,285.5),(1354,331),(1343.5,339.75)],
+        305: [(1412.5,291),(1425,295),(1414,328),(1401.5,323.5)],
+    }
+    for number in tails:
+        id={303:"V2-BARRATT-303",304:"V2-BARRATT-31B-304",305:"V2-BARRATT-305"}[number]
+        p=next(p for p in plots if p["id"]==id)
+        pts=p["footprint"][:2]+[pt(*q) for q in tails[number]]
+        area=abs(sum(x*v-u*z for (x,z),(u,v) in zip(pts,pts[1:]+pts[:1])))/2
+        data["gardens"].append(dict(id="GDN-1B-"+str(number),plotId=id,pts=pts,
+            areaM2=round(area,1),sitePlanId=p["sitePlanId"],tone=number%3,
+            aspectDeg=(p["orientationDeg"]+180)%360,aspectDir="S",
+            geometryNote="Indicative enclosure from Barratt 1B Larch Drive."))
+        for a,b in zip(pts[1:],pts[2:]+pts[:1]):
+            data["fences"].append(dict(kind="timber_fence",p0=a,p1=b))
+        a,b,c,d=[pt(*q) for q in bays[number]]
+        m=[(u+v)/2 for u,v in zip(a,d)]
+        n=[(u+v)/2 for u,v in zip(b,c)]
+        for i,ring in enumerate(((a,b,n,m),(m,n,c,d))):
+            data["driveways"].append(dict(kind="block_paving",plotId=id,bay=i+1,
+                sitePlanId=p["sitePlanId"],pts=ring))
+
+
 def trace_larch_rear_gardens(data):
     from georef_utils import apply_tf
     tf = json.loads((REPO / "scripts/developer_plans_locked.json").read_text())["transforms"]["barratt_31_1b"]
@@ -944,6 +980,7 @@ def main() -> None:
     if not SRC.exists():
         raise FileNotFoundError(f"Missing canonical site details source: {SRC}")
     data = json.loads(SRC.read_text(encoding="utf-8"))
+    trace_larch_west(data)
     trace_larch_rear_gardens(data)
     trace_larch_side_bays(data)
     trace_larch_306(data)

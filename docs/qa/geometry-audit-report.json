@@ -9,7 +9,7 @@
       "osm": 18,
       "developer_site_plan": 6
     },
-    "kerbOnlyHits": 37,
+    "kerbOnlyHits": 36,
     "genuineBuildingOverlaps": 27,
     "sharedWallContacts": 27,
     "zeroNudgeChecked": 1159,
@@ -597,18 +597,6 @@
       "source": "developer_site_plan",
       "cls": "residential",
       "depthM": 0.611
-    },
-    {
-      "id": "V2-BARRATT-305",
-      "parcel": "3-1-1b",
-      "sitePlanId": "v2-barratt-31-1b-sales",
-      "roadIndex": 433,
-      "segmentIndex": 0,
-      "roadId": null,
-      "roadName": "Rowan Road",
-      "source": "osm",
-      "cls": "residential",
-      "depthM": 0.592
     },
     {
       "id": "V3-TW2-BLDG-75",
