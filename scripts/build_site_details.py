@@ -1414,6 +1414,27 @@ def trace_west_row(data):
                 bay=i+1,sitePlanId=homes[n]["sitePlanId"],pts=[pt(a,b),pt(c,d),pt(g,h),pt(e,f)]))
 
 
+def trace_r8_337_garden(data):
+    """Trace the exposed angled lawn behind the corrected 337 roof."""
+    from georef_utils import apply_tf
+    tf=json.loads((REPO / "scripts/developer_plans_locked.json").read_text())["transforms"]["barratt_r8_r9"]
+    plots=json.loads((DST.parent / "willow-grove-plots.json").read_text())["plots"]
+    p=next(p for p in plots if p["id"]=="V2-BARRATT-337")
+    # The first three points follow the rear roof wall. The notch leaves
+    # the numbered parking court open. The diagonal meets the 307 lawn.
+    pixels=[(1400,240),(1417,240),(1426,247),(1397,290),
+            (1390,290),(1390,250),(1400,250)]
+    pts=[[round(v,2) for v in apply_tf(tf,*q)] for q in pixels]
+    area=abs(sum(x*v-u*z for (x,z),(u,v) in zip(pts,pts[1:]+pts[:1])))/2
+    data["gardens"].append(dict(id="GDN-R8-337",plotId=p["id"],pts=pts,
+        areaM2=round(area,1),sitePlanId=p["sitePlanId"],tone=1,
+        aspectDeg=(p["orientationDeg"]+180)%360,aspectDir="S",
+        geometryNote="Indicative rear lawn on the Barratt R8/R9 sales sheet."))
+    # Only the exposed diagonal and rear edge are shown as fences.
+    for i in (2,3,4):
+        data["fences"].append(dict(kind="timber_fence",p0=pts[i],p1=pts[i+1]))
+
+
 def trace_2b_255_parking(data):
     from georef_utils import apply_tf
     tf=json.loads((REPO / "scripts/developer_plans_locked.json").read_text())["transforms"]["barratt_31_2b"]
@@ -2027,6 +2048,7 @@ def main() -> None:
     trace_alder_corner(data)
     trace_west_row(data)
     trace_2b_255_parking(data)
+    trace_r8_337_garden(data)
     trace_bend(data)
     reconcile_traces(data, json.loads((DST.parent / "town-context.json").read_text())["roads"])
     DST.write_text(json.dumps(data, separators=(",", ":")), encoding="utf-8")
