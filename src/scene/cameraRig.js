@@ -92,6 +92,11 @@ export const CAMERA_PRESETS = {
  * Smooth cubic-eased camera flight controller supporting both 3D Perspective
  * and 2D Orthographic top-down camera modes.
  */
+// Extent fits must allow for portrait viewports as well as landscape.
+export function extentViewScale(aspect) {
+  return Number.isFinite(aspect) && aspect > 0 ? Math.max(1, 1 / aspect) : 1;
+}
+
 export function createCameraRig(engine) {
   const { controls, perspCamera, orthoCamera } = engine;
   let anim = null;
@@ -172,10 +177,11 @@ export function createCameraRig(engine) {
 
   function focusExtent({ center, spanM }, duration = 0.8) {
     const span = Math.max(120, Math.min(3400, spanM || 400));
+    const fitted = span * extentViewScale(perspCamera.aspect);
     flyTo({
       target: [center[0], 0, center[1]],
-      offset: [span * 0.16, span * 1.15, span * 0.72],
-      orthoHalfH: span * 0.62,
+      offset: [fitted * 0.16, fitted * 1.15, fitted * 0.72],
+      orthoHalfH: fitted * 0.62,
       duration,
     });
   }

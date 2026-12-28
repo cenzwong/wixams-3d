@@ -13,3 +13,7 @@ The SVG run used touch emulation at 390px. Selection was driven through
 the browser automation API. Physical touch, screen-reader operation and
 GPU-specific rendering remain unverified. Camera padding and label
 legibility still need visual checks at the target device scale.
+
+After the review, extent fitting was adjusted to expand camera distance
+and orthographic height for portrait aspect ratios. The scale calculation
+has a unit test. Physical-device framing remains to be checked.
