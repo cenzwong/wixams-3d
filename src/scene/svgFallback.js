@@ -1,4 +1,4 @@
-import {locationGroups, locationOptions, trailMarkup} from '../data/locationNavigation.js';
+import {locationGroups, locationOptions, trailMarkup, plotsAtLocation, locationForPlot, plotOptions} from '../data/locationNavigation.js';
 import {budgetPanel} from '../ui/budget.js';
 import {latLonToScene} from '../data/projection.js';
 import { DEVELOPER_STYLES, formatPlotPrice } from '../data/filters.js';
@@ -218,6 +218,7 @@ export function mountSvgFallback(stage, uiRoot, data, { reason = 'WebGL unavaila
       <button type="button" class="view-pill" id="svg-jump-all">Whole Town</button>
     </nav>
     <nav id="svg-location-trail" class="location-trail" aria-label="Location breadcrumb"></nav>
+    <select id="svg-plot" aria-label="Go to plot" hidden></select>
     <div class="topbar__meta">
       <label class="svg-toggle"><input type="checkbox" id="svg-fence-toggle" checked /> Indicative fences</label>
       <label class="svg-toggle"><input type="checkbox" id="svg-proposed" checked /> Proposed</label>
@@ -271,6 +272,12 @@ export function mountSvgFallback(stage, uiRoot, data, { reason = 'WebGL unavaila
     applyVb();
   }
 
+  function showPlot(id) {
+    const p=plots.find(x=>x.id===id);
+    if (!p) return;
+    focusBox(p.x,p.z,180);
+    showCard('Plot '+p.plotNumber+' · '+p.houseType,p.developer,formatPlotPrice(p),p.planningNote || '');
+  }
   function show476() {
     const p = plots.find((x) => x.id === 'V2-BARRATT-476');
     if (p) { picker.value='476'; focusBox(p.x, p.z, 180); showCard(`Plot 476 · ${p.houseType}`, p.developer, formatPlotPrice(p), p.planningNote || ''); }
@@ -303,6 +310,8 @@ export function mountSvgFallback(stage, uiRoot, data, { reason = 'WebGL unavaila
   }
   bar.querySelector('#svg-jump-476').onclick = () => navigate('476');
   picker.onchange = () => navigate(picker.value);
+  const plotPicker=bar.querySelector('#svg-plot');
+  plotPicker.onchange=()=>{ if(plotPicker.value) navigate('plot:'+plotPicker.value); };
   bar.querySelector('#svg-location-trail').addEventListener('click', e => {
     const button = e.target.closest('[data-location]');
     if (button) navigate(button.dataset.location === 'town' ? '' : button.dataset.location);
@@ -324,10 +333,17 @@ export function mountSvgFallback(stage, uiRoot, data, { reason = 'WebGL unavaila
   function restore(refocus = true) {
     const hash = new URLSearchParams(location.hash.slice(1));
     selection = hash.get('place') || '';
+    const plot = selection.startsWith('plot:') ? plots.find(p=>p.id===selection.slice(5)) : null;
+    const scope = plot ? locationForPlot(locationIndex,plot) : selection;
+    const members=plotsAtLocation(locationIndex,scope,plots);
+    const plotPicker=bar.querySelector('#svg-plot');
+    plotPicker.hidden=!members.length;
+    plotPicker.innerHTML=plotOptions(members,plot?.id);
     const trail = bar.querySelector('#svg-location-trail');
-    trail.innerHTML = selection === '476' ? '<button type="button" data-location="town">Whole town</button> / <span aria-current="location">Plot 476</span>' : trailMarkup(locationIndex, selection);
+    trail.innerHTML = selection === '476' ? '<button type="button" data-location="town">Whole town</button> / <span aria-current="location">Plot 476</span>' : trailMarkup(locationIndex, scope);
     if (refocus) {
-      if (selection === '476') show476();
+      if (plot) { picker.value=scope; showPlot(plot.id); }
+      else if (selection === '476') show476();
       else goToPlace(selection);
     }
     fenceToggle.checked = hash.get('fences') !== '0';
