@@ -19,6 +19,50 @@ SRC = REPO / "data-src" / "digitised" / "site_details_digitised.json"
 DST = REPO / "public" / "data" / "site-details.json"
 
 
+def trace_larch_drive(data):
+    """Trace the three blue houses on the 1B Larch Drive frontage."""
+    from georef_utils import apply_tf, inv_tf
+    tf = json.loads((REPO / "scripts/developer_plans_locked.json").read_text())["transforms"]["barratt_31_1b"]
+    plots = json.loads((DST.parent / "willow-grove-plots.json").read_text())["plots"]
+    homes = {int(p["plotNumber"]): p for p in plots if p["id"] in
+             ("V2-BARRATT-378", "V2-BARRATT-379", "V2-BARRATT-380")}
+
+    def pt(x,y):
+        return [round(v,2) for v in apply_tf(tf,1090+x/2,470+y/2)]
+
+    # Coordinates on the 200% crop of the original sheet.
+    tails = {
+        378: [(274,324),(275,366),(202,342),(177,290)],
+        379: [(373,347),(369,393),(280,368),(274,324)],
+        380: [(472,375),(454,422),(369,393),(373,347)],
+    }
+    bays = {
+        378: [(280,145),(310,157),(340,170),(322,217),(292,205),(262,192)],
+        379: [(340,170),(371,183),(401,196),(383,243),(353,230),(322,217)],
+        380: [(465,220),(493,231),(522,243),(505,287),(477,276),(449,265)],
+    }
+    for n,p in homes.items():
+        pts = p["footprint"][:2] + [pt(*q) for q in tails[n]]
+        cleaned = []
+        for q in pts:
+            if not cleaned or sum((a-b)**2 for a,b in zip(q,cleaned[-1])) >= 0.25:
+                cleaned.append(q)
+        if sum((a-b)**2 for a,b in zip(cleaned[0],cleaned[-1])) < 0.25:
+            cleaned.pop()
+        pts = cleaned
+        area = abs(sum(x*v-u*z for (x,z),(u,v) in zip(pts,pts[1:]+pts[:1])))/2
+        data["gardens"].append(dict(id="GDN-1B-"+str(n),plotId=p["id"],pts=pts,
+            areaM2=round(area,1),sitePlanId=p["sitePlanId"],tone=n%3,
+            aspectDeg=(p["orientationDeg"]+180)%360,aspectDir="S",
+            geometryNote="Indicative enclosure from Barratt 1B Larch Drive."))
+        for a,b in zip(pts[1:],pts[2:]+pts[:1]):
+            data["fences"].append(dict(kind="timber_fence",p0=a,p1=b))
+        a,b,c,d,e,f=bays[n]
+        for i,ring in enumerate(((a,b,e,f),(b,c,d,e))):
+            data["driveways"].append(dict(kind="block_paving",plotId=p["id"],bay=i+1,
+                sitePlanId=p["sitePlanId"],pts=[pt(*q) for q in ring]))
+
+
 def trace_hazel_corner(data):
     """1B pixels, checked against 2B ghost roofs and the Phase 1 layout.
     The southern seam is faint on 1B. Use the visible 2B grass edge there.
@@ -802,6 +846,7 @@ def main() -> None:
     if not SRC.exists():
         raise FileNotFoundError(f"Missing canonical site details source: {SRC}")
     data = json.loads(SRC.read_text(encoding="utf-8"))
+    trace_larch_drive(data)
     trace_hazel_corner(data)
     trace_alder_corner(data)
     trace_west_row(data)

@@ -39,3 +39,5 @@ Run the helper on `barratt_31_1b 220 775 595 1060` and `barratt_31_2b 125 320 59
 For 561–562 reuse both party-wall vertices. For 562 follow the two end points of the tandem drive before returning to the rear corner. A diagonal shortcut cuts across its own parking. For 563 check the return elevation separately. Run the Rowan Road regression in tests/norbury-alignment.test.mjs and check the full road and garden reports after rebuilding.
 
 For the opposite corner inspect `barratt_31_1b 615 600 1040 915`. The two 459 bays are behind the house. The drive between 459 and 460 is labelled 460. Check the five front directions for 459–463 as a group, then check the change of direction and both ends of the 464–465 party wall. Preserve the parking return at 463. The faded garden ends near phase 2 are indicative and unsuitable for title or area measurement.
+
+On Larch Drive inspect the blue 378–380 roofs on the 1B sheet at crop 1090,470 with 200% zoom. Trace the two labelled bays per home and follow the rear edges. Remove sub-0.5 m duplicate corner segments when rounding the traced coordinates. Confirm attached gardens and bay counts with the Larch Drive regression.

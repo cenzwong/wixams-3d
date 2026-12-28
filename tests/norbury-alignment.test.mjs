@@ -385,3 +385,15 @@ test('459–467 turn from Rowan onto Hazel with independent gardens and labelled
   }
   assert.deepEqual(home(465).footprint.slice(1,3),[home(464).footprint[0],home(464).footprint[3]]);
 });
+
+test('Larch Drive 378–380 retain attached gardens and paired parking',()=>{
+  const {gardens,driveways}=read('public/data/site-details.json');
+  const {plots}=read('public/data/willow-grove-plots.json');
+  for(const n of [378,379,380]){
+    const id='V2-BARRATT-'+n;
+    const g=gardens.find(g=>g.id==='GDN-1B-'+n);
+    assert.equal(g.reviewStatus,'indicative');
+    assert.deepEqual(g.pts.slice(0,2),plots.find(p=>p.id===id).footprint.slice(0,2));
+    assert.deepEqual(driveways.filter(d=>d.plotId===id).map(d=>d.bay),[1,2]);
+  }
+});
