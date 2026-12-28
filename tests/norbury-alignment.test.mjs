@@ -526,3 +526,12 @@ test('Larch 289 L-shaped house retains a rear enclosure and two bays',()=>{
   assert.deepEqual(g.pts.slice(0,2),p.footprint.slice(0,2));
   assert.deepEqual(driveways.filter(d=>d.plotId===p.id).map(d=>d.bay),[1,2]);
 });
+
+test('Larch 377 retains its rear garden and paired parking',()=>{
+  const {gardens,driveways}=read('public/data/site-details.json');
+  const p=read('public/data/willow-grove-plots.json').plots.find(p=>p.id==='V2-BARRATT-377');
+  const g=gardens.find(g=>g.id==='GDN-1B-377');
+  assert.equal(g.reviewStatus,'indicative');
+  assert.deepEqual(g.pts.slice(0,2),p.footprint.slice(0,2));
+  assert.deepEqual(driveways.filter(d=>d.plotId===p.id).map(d=>d.bay),[1,2]);
+});

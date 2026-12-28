@@ -79,3 +79,5 @@ At 300 inspect the parking crop at (1240,460), 110 × 100 px. The spaces are sid
 At 291–293 inspect 1B crop (1590,475), 180 × 185 px. The blue roof has two halves separated by the transverse ridge. The green roof is 293. Use the same rear boundary vertex for 291 and 292. Check the three pairs of side-by-side bays and the 31B IDs before running the regression.
 
 At 289 inspect 1B crop (1710,350), 140 × 140 px. The roof has a projecting wing. Its rectangular model remains indicative. Trace the main wall and two adjacent bays, and check against 290 before publishing.
+
+At 377 inspect 1B crop (1110,510), 160 × 160 px. The pink roof and its two bays sit above the blue 378 roof. Check the L-shaped roof return before placing the parking. Run the 377 regression.
