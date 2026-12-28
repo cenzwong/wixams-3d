@@ -169,9 +169,7 @@ export function mountSvgFallback(stage, uiRoot, data, { reason = 'WebGL unavaila
       'stroke-width': isHero ? '1.8' : '0.6',
       class: 'svg-clickable',
     });
-    poly.addEventListener('click', () => {
-      showCard(`Plot ${p.plotNumber} · ${p.houseType}`, p.developer, formatPlotPrice(p), p.roadConflict || p.planningNote || p.constructionNote || '', p);
-    });
+    poly.addEventListener('click', () => navigate('plot:'+p.id));
     plotNodes.set(p,poly);
     gPlots.appendChild(poly);
   }
@@ -296,7 +294,7 @@ export function mountSvgFallback(stage, uiRoot, data, { reason = 'WebGL unavaila
     const p=plots.find(x=>x.id===id);
     if (!p) return;
     focusBox(p.x,p.z,180);
-    showCard('Plot '+p.plotNumber+' · '+p.houseType,p.developer,formatPlotPrice(p),p.planningNote || '',p);
+    showCard('Plot '+p.plotNumber+' · '+p.houseType,p.developer,formatPlotPrice(p),p.roadConflict || p.planningNote || p.constructionNote || '',p);
   }
   function show476() {
     const p = plots.find((x) => x.id === 'V2-BARRATT-476');
@@ -346,8 +344,7 @@ export function mountSvgFallback(stage, uiRoot, data, { reason = 'WebGL unavaila
     refreshBudget();
   }, p => {
     budget.panel.open = false;
-    focusBox(p.x,p.z,130);
-    showCard('Plot '+p.plotNumber+' · '+p.houseType,p.developer,formatPlotPrice(p),p.planningNote || '',p);
+    navigate('plot:'+p.id);
   },true);
   uiRoot.appendChild(budget.panel);
   function refreshBudget() {
