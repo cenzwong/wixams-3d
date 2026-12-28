@@ -1,4 +1,3 @@
-import { reviewedGardens, reviewedBoundaries } from '../data/planEvidence.js';
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { RENDER_ORDER } from './layerStack.js';
@@ -198,7 +197,7 @@ export function buildGardenLayer(siteDetails = null) {
 
   // Private plot gardens in 3 subtle natural lawn tones so neighboring plots read distinctly
   const gBuckets = [[], [], []];
-  for (const gd of reviewedGardens(siteDetails.gardens)) {
+  for (const gd of siteDetails.gardens || []) {
     const geo = makeFlatPoly(gd.pts, 0.0);
     if (geo) gBuckets[(gd.tone ?? 0) % 3].push(geo);
   }
@@ -251,7 +250,7 @@ export function buildGardenLayer(siteDetails = null) {
   const brickCapGeos = [];
   const lowRailGeos = [];
 
-  for (const f of reviewedBoundaries(siteDetails.fences)) {
+  for (const f of siteDetails.fences || []) {
     const p0 = f.p0;
     const p1 = f.p1;
     const dx = p1[0] - p0[0];
@@ -312,7 +311,7 @@ export function buildGardenLayer(siteDetails = null) {
   // Illustrative planting inside matched lawn polygons. Keep the planting
   // away from the boundary and skip narrow or irregular corners.
   const beds = [], leaves = [], blooms = [];
-  for (const garden of reviewedGardens(siteDetails.gardens)) {
+  for (const garden of siteDetails.gardens) {
     if (!garden.plotId || garden.plotId === 'V2-BARRATT-476' || garden.areaM2 < 24) continue;
     const pts = garden.pts;
     const inside = (x,z) => {
