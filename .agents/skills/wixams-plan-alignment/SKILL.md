@@ -386,3 +386,7 @@ a bay whose road conflict has been resolved.
 Enter perspective mode before walking from the 2D map. Preserve the
 orthographic bounds, zoom, camera transform and map target on exit.
 Run the walk-view regression alongside the navigation tests.
+
+For the R8 Bellflower Road parking review, see
+`docs/qa/r8-parking-source-review.md` for crop coordinates, row identities
+and release checks. Candidate extents are not published polygons.
