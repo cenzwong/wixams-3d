@@ -1,3 +1,4 @@
+import { prepareWalkView } from './walkView.js';
 import * as THREE from 'three';
 
 function closest(x,z,[a,b],[c,d]) {
@@ -96,7 +97,7 @@ export function createWalk(engine,rig,plots,data,layers) {
     <div class="walk-pad">${['w','a','s','d'].map((k,i)=>'<button data-move="'+k+'" aria-label="'+['Forward','Left','Back','Right'][i]+'">'+['↑','←','↓','→'][i]+'</button>').join('')}</div>`;
   document.body.append(hud);
   const keys=new Set(),pos=camera.position;
-  let active=false,yaw=0,pitch=0,drag=null,oldTarget,restoreView,elapsed=0;
+  let active=false,yaw=0,pitch=0,drag=null,restoreCamera,restoreView,elapsed=0;
   function nearest(x,z,spawnPoint=false,street=null) {
     let best=Infinity,hit;
     for(const r of roads) if(!street||r.name===street) for(let i=1;i<r.pts.length;i++){
@@ -122,7 +123,8 @@ export function createWalk(engine,rig,plots,data,layers) {
   function enter(selected,restore){
     if(active) return;
     rig.cancel();
-    oldTarget=engine.controls.target.clone();
+    const oldTarget=engine.controls.target.clone();
+    restoreCamera=prepareWalkView(engine);
     engine.controls.enabled=false;
     active=true;
     if(beacon) beacon.visible=false;
@@ -136,8 +138,8 @@ export function createWalk(engine,rig,plots,data,layers) {
     active=false;keys.clear();drag=null;
     detail.restore();
     if(beacon) beacon.visible=true;
+    restoreCamera();
     restoreView();
-    engine.controls.target.copy(oldTarget);
     engine.controls.enabled=true;
     document.body.classList.remove('walking');
   }
