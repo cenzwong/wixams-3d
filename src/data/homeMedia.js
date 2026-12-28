@@ -34,6 +34,19 @@ const greenwayTypes = new Map([
   ["Hopkins Homes|The Lynford", "https://www.hopkinshomes.co.uk/developments/bedfordshire/wixams/hopkins-homes-at-wixams/the-lynford-23/"],
   ["Hopkins Homes|The Southorpe", "https://www.hopkinshomes.co.uk/developments/bedfordshire/wixams/hopkins-homes-at-wixams/the-southorpe-55/"],
 ]);
+const bellwayTypes = new Map([
+  ["The Arkwright", "https://www.bellway.co.uk/new-homes/northern-home-counties/brook-meadows/the-arkwright-4-bedroom-detached-home"],
+  ["The Carlton", "https://www.bellway.co.uk/new-homes/northern-home-counties/brook-meadows/the-carlton-3-bedroom-detached-home"],
+  ["The Coppersmith", "https://www.bellway.co.uk/new-homes/northern-home-counties/brook-meadows/the-coppersmith-3-bedroom-detached-home"],
+  ["The Faber", "https://www.bellway.co.uk/new-homes/northern-home-counties/brook-meadows/the-faber-3-bedroom-semi-detached-home/plot-286"],
+  ["The Goldsmith", "https://www.bellway.co.uk/new-homes/northern-home-counties/brook-meadows/the-goldsmith-4-bedroom-detached-home"],
+  ["The Harper", "https://www.bellway.co.uk/new-homes/northern-home-counties/brook-meadows/the-harper-3-bedroom-semi-detached-home"],
+  ["The Sculptor", "https://www.bellway.co.uk/new-homes/northern-home-counties/brook-meadows/the-sculptor-4-bedroom-detached-home"],
+  ["The Tailor", "https://www.bellway.co.uk/new-homes/northern-home-counties/brook-meadows/the-tailor-3-bedroom-end-terrace-home"],
+  ["The Tanner", "https://www.bellway.co.uk/new-homes/northern-home-counties/brook-meadows/the-tanner-3-bedroom-semi-detached-home"],
+  ["The Wainwright", "https://www.bellway.co.uk/new-homes/northern-home-counties/brook-meadows/the-wainwright-4-bedroom-semi-detached-home"],
+  ["The Weaver", "https://www.bellway.co.uk/new-homes/northern-home-counties/brook-meadows/the-weaver-4-bedroom-detached-home"],
+]);
 const dwhTypes = new Map([
   ['Avondale', 'https://www.dwh.co.uk/range/the-avondale/'],
   ['Bradgate', 'https://www.dwh.co.uk/range/the-bradgate/'],
@@ -49,6 +62,14 @@ const dwhTypes = new Map([
 const dwhPlans = new Set(['v2-dwh-barratt-parcel31-ph1','v2-dwh-barratt-parcel31-ph2','v2-dwh-willow-grove']);
 
 export function homeMediaForPlot(plot) {
+  const bellwayUrl = bellwayTypes.get(plot?.houseType);
+  if (plot?.developer === 'Bellway Homes' && plot.sitePlanId === 'v4-bellway-brook-meadows-2026' && bellwayUrl) {
+    return {url:bellwayUrl, credit:'Bellway Homes', rights:'Publisher link only',
+      sourcePage:'Brook Meadows home page and floor plan',
+      alt:plot.houseType + ' representative home and floor plan',
+      label:plot.houseType + ' · Developer floor plans',
+      note:'Publisher page for a representative home. Check the exact plot elevation and specification.'};
+  }
   const greenwayUrl = greenwayTypes.get(plot?.developer + '|' + plot?.houseType);
   if (plot?.sitePlanId === 'v3-tilia-hopkins-greenway-view-2025' && greenwayUrl) {
     return {url:greenwayUrl, credit:plot.developer, rights:'Publisher link only',

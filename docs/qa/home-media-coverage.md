@@ -34,18 +34,18 @@ Publisher links are representative resources. Exact elevations and image reuse r
 | Barratt Homes | Richmond | 2 | 0 |
 | Barratt Homes | Wincham 2 | 1 | 0 |
 | Barratt Homes | Woodcote | 3 | 0 |
-| Bellway Homes | The Arkwright | 7 | 0 |
-| Bellway Homes | The Carlton | 2 | 0 |
+| Bellway Homes | The Arkwright | 7 | 7 |
+| Bellway Homes | The Carlton | 2 | 2 |
 | Bellway Homes | The Claydon Apartments | 1 | 0 |
-| Bellway Homes | The Coppersmith | 3 | 0 |
-| Bellway Homes | The Faber | 1 | 0 |
-| Bellway Homes | The Goldsmith | 4 | 0 |
-| Bellway Homes | The Harper | 8 | 0 |
-| Bellway Homes | The Sculptor | 2 | 0 |
-| Bellway Homes | The Tailor | 2 | 0 |
-| Bellway Homes | The Tanner | 2 | 0 |
-| Bellway Homes | The Wainwright | 1 | 0 |
-| Bellway Homes | The Weaver | 2 | 0 |
+| Bellway Homes | The Coppersmith | 3 | 3 |
+| Bellway Homes | The Faber | 1 | 1 |
+| Bellway Homes | The Goldsmith | 4 | 4 |
+| Bellway Homes | The Harper | 8 | 8 |
+| Bellway Homes | The Sculptor | 2 | 2 |
+| Bellway Homes | The Tailor | 2 | 2 |
+| Bellway Homes | The Tanner | 2 | 2 |
+| Bellway Homes | The Wainwright | 1 | 1 |
+| Bellway Homes | The Weaver | 2 | 2 |
 | David Wilson Homes | Archford | 6 | 6 |
 | David Wilson Homes | Avondale | 9 | 9 |
 | David Wilson Homes | Bayswater | 16 | 0 |

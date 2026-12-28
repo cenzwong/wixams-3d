@@ -46,3 +46,9 @@ test('Greenway representative pages remain scoped to the matching developer',()=
   assert.match(homeMediaForPlot(p).url,/tiliahomes.co.uk/);
   assert.equal(homeMediaForPlot({...p,developer:'Hopkins Homes'}),null);
 });
+
+test('Brook Meadows resources remain scoped to Bellway',()=>{
+  const p={developer:'Bellway Homes',houseType:'The Arkwright',sitePlanId:'v4-bellway-brook-meadows-2026'};
+  assert.match(homeMediaForPlot(p).url,/bellway.co.uk/);
+  assert.equal(homeMediaForPlot({...p,sitePlanId:'other'}),null);
+});
