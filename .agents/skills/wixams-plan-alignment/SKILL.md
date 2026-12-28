@@ -185,3 +185,9 @@ R8 Plots 133 and 134 use separate source-sheet roof and lawn traces.
 The existing OSM match for 133 extended into parking. Keep the adjacent
 garage outside the lawn and share the 134 rear roof edge with its garden.
 Only one clearly located bay per plot is published in this batch.
+
+For R8 135–137, trace the southern Bellflower Road frontage separately.
+The garden polygons cover the identifiable lawn only. Do not publish parking
+bays until their labels and edges can be matched without intersecting roofs.
+The source-sheet trace supersedes the earlier OSM match for geometry, and
+construction status remains unknown pending independent plot evidence.

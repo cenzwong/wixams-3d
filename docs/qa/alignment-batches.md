@@ -22,7 +22,7 @@ Rebuilt by `npm run data`. A linked trace has one explicitly drawn 1B, 2B or R8 
 
 ## Private boundaries
 
-225 indicative gardens and 814 unique fence segments pass the display checks. 1398 inferred garden records stay off the map. A null revision means the sheet revision is unconfirmed.
+228 indicative gardens and 826 unique fence segments pass the display checks. 1398 inferred garden records stay off the map. A null revision means the sheet revision is unconfirmed.
 
 Withheld traces
 

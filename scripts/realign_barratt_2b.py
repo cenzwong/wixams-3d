@@ -602,6 +602,24 @@ def main() -> None:
         constructionStatus="unknown",constructionObservedAt=None,
         constructionNote="Nearby OSM footprint does not establish this plot’s completion.",
         geometryNote="Indicative L-shaped roof from the R8/R9 sales sheet. Boundaries unverified.")
+    # Bellflower Road south frontage. Original R8 sheet coordinates.
+    for number, corners, rear in [
+        (135, [(1631,446),(1646,436),(1675,464),(1646,491),(1631,476),(1642,465)], (1627,489)),
+        (136, [(1585,428),(1609,402),(1627,418),(1604,445)], (1581,455)),
+        (137, [(1564,408),(1588,382),(1606,397),(1583,424)], (1550,431)),
+    ]:
+        p = r8[f"V2-BARRATT-{number}"]
+        fp = [[round(v,2) for v in gu.apply_tf(tf_r8,*q)] for q in corners]
+        x,z = [round(v,2) for v in gu.polygon_centroid(fp)]
+        gx,gz = gu.apply_tf(tf_r8,*rear)
+        front = (math.degrees(math.atan2(gx-x, -(gz-z)))+180)%360
+        _,w,d,_ = gu.min_area_rect([tuple(q) for q in fp])
+        p.update(x=x,z=z,footprint=fp,widthM=round(min(w,d),2),depthM=round(max(w,d),2),
+            orientationDeg=round(front,1),lat=round(ORIGIN_LAT-z/M_PER_LAT,6),
+            lon=round(ORIGIN_LON+x/M_PER_LON,6),geometryAccuracy="site_plan_gcp_aligned",
+            geometryConfidence="developer_illustrative",constructionStatus="unknown",
+            constructionObservedAt=None,constructionNote="Nearby OSM match does not establish plot completion.",
+            geometryNote="Indicative roof traced on the R8/R9 sales sheet. Boundaries unverified.")
     # Plot 123 has an L-shaped roof east of the two-column parking court.
     p123 = r8["V2-BARRATT-123"]
     pts123 = [[round(v,2) for v in gu.apply_tf(tf_r8,1730+x/6,150+y/6)]

@@ -193,6 +193,32 @@ def trace_r8_next(data):
 
 
 
+
+def trace_r8_south_frontage(data):
+    from georef_utils import apply_tf
+    from digitise_site_details import compass_dir
+    tf=json.loads((REPO / "scripts/developer_plans_locked.json").read_text())["transforms"]["barratt_r8_r9"]
+    plots=json.loads((DST.parent / "willow-grove-plots.json").read_text())["plots"]
+    def pt(q):
+        return [round(v,2) for v in apply_tf(tf,*q)]
+    gardens={
+        135: [(1619,480),(1628,478),(1633,485),(1627,489),(1619,487)],
+        136: [(1567,438),(1582,427),(1600,444),(1585,451),(1568,448)],
+        137: [(1534,420),(1551,416),(1560,428),(1551,435),(1535,433)],
+    }
+    for n,ring in gardens.items():
+        p=next(p for p in plots if p["id"]==f"V2-BARRATT-{n}")
+        pts=[pt(q) for q in ring]
+        area=abs(sum(x*v-u*z for (x,z),(u,v) in zip(pts,pts[1:]+pts[:1])))/2
+        a=p["orientationDeg"]+180
+        aspect,direction=compass_dir(math.sin(math.radians(a)),-math.cos(math.radians(a)))
+        data["gardens"].append(dict(id=f"GDN-R8-{n}",plotId=p["id"],pts=pts,areaM2=round(area,1),
+            sitePlanId=p["sitePlanId"],tone=n%3,aspectDeg=aspect,aspectDir=direction,
+            geometryNote="Indicative lawn from the R8/R9 sheet. Legal boundaries unverified."))
+        for a,b in zip(pts,pts[1:]+pts[:1]):
+            data["fences"].append(dict(kind="timber_fence",p0=a,p1=b))
+
+
 def trace_r8_134(data):
     from georef_utils import apply_tf
     from digitise_site_details import compass_dir
@@ -1525,6 +1551,7 @@ def main() -> None:
     trace_r8_131(data)
     trace_r8_133(data)
     trace_r8_134(data)
+    trace_r8_south_frontage(data)
     trace_hazel_shared(data)
     trace_hazel_south(data)
     trace_larch_377(data)

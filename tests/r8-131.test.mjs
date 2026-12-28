@@ -28,3 +28,13 @@ test('R8 133 and 134 preserve separate roofs and reviewed lawns',()=>{
   }
   assert.equal(plots.find(p=>p.id==='V2-BARRATT-134').footprint.length,6);
 });
+test('Bellflower Road south frontage keeps three distinct reviewed lawns',()=>{
+  const plots=read('public/data/willow-grove-plots.json').plots;
+  const gardens=read('public/data/site-details.json').gardens;
+  for(const n of [135,136,137]){
+    const p=plots.find(p=>p.id==='V2-BARRATT-'+n);
+    assert.equal(p.geometryAccuracy,'site_plan_gcp_aligned');
+    assert.equal(p.constructionStatus,'unknown');
+    assert.equal(gardens.find(g=>g.id==='GDN-R8-'+n).reviewStatus,'indicative');
+  }
+});
