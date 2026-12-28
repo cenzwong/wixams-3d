@@ -452,7 +452,7 @@ export function mountAppUI({
       state.filters.houseType = ht;
       const el = sidebar.querySelector('#filter-house');
       if (el) el.value = ht;
-      applyFilters();
+      commitFilterChange();
     },
     onOverlayPlan: (planId, ctx = {}) => {
       const targetId = resolveOverlayId(planId, ctx);
@@ -687,7 +687,7 @@ export function mountAppUI({
           const sel = sidebar.querySelector('#filter-price');
           if (sel) sel.value = state.filters.priceTier;
         }
-        applyFilters();
+        commitFilterChange();
         renderLegend();
       });
     });
@@ -961,6 +961,8 @@ export function mountAppUI({
     if (suppressSyncHash) return;
     const params = new URLSearchParams();
     if (budget.serialize()) params.set('bf', budget.serialize());
+    const activeFilters = Object.fromEntries(Object.entries(state.filters).filter(([,v]) => v && v !== 'all'));
+    if (Object.keys(activeFilters).length) params.set('f', JSON.stringify(activeFilters));
     if (state.conceptualView && state.conceptualView !== 'future') params.set('cv', state.conceptualView);
     if (state.cameraDim && state.cameraDim !== '3d') params.set('dim', state.cameraDim);
     if (state.view && state.view !== 'town') params.set('view', state.view);
@@ -1002,7 +1004,19 @@ export function mountAppUI({
     const raw = window.location.hash.replace(/^#/, '');
     const params = new URLSearchParams(raw);
     budget.restore(params.get('bf'));
+    let saved = {};
+    try {
+      const rawFilters = params.get('f');
+      if (rawFilters && rawFilters.length < 2048) saved = JSON.parse(rawFilters) || {};
+    } catch { /* Ignore malformed shared filters. */ }
+    for (const [selector,key] of filterBindings) {
+      const input = sidebar.querySelector(selector);
+      const value = [...input.options].some(o => o.value === saved[key]) ? saved[key] : 'all';
+      state.filters[key] = input.value = value;
+    }
+    state.filters.parcel = 'all';
     applyFilters();
+    renderLegend();
     if (!raw) return;
     const cv = params.get('cv');
     const dim = params.get('dim');
@@ -1193,10 +1207,15 @@ export function mountAppUI({
     ['#filter-sales', 'sales'],
     ['#filter-house', 'houseType'],
   ];
+  function commitFilterChange() {
+    history.pushState(null, '', window.location.href);
+    applyFilters();
+    syncHash();
+  }
   for (const [sel, key] of filterBindings) {
     sidebar.querySelector(sel).addEventListener('change', (ev) => {
       state.filters[key] = ev.target.value;
-      applyFilters();
+      commitFilterChange();
       if (key === 'developer' || key === 'priceTier') renderLegend();
     });
   }
@@ -1204,7 +1223,7 @@ export function mountAppUI({
     state.filters = { confidence: 'all', planning: 'all', construction: 'all', sales: 'all', developer: 'all', houseType: 'all', priceTier: 'all', parcel: 'all' };
     budget.reset();
     for (const [sel] of filterBindings) sidebar.querySelector(sel).value = 'all';
-    applyFilters();
+    commitFilterChange();
     renderLegend();
   };
 
