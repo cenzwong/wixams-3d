@@ -5,7 +5,7 @@ Rebuilt by `npm run data`. A linked trace has one explicitly drawn 1B or 2B gard
 | Plan or parcel | Records | Linked traces | To classify |
 |---|---:|---:|---:|
 | tc-urban-civic-26-00991-rem | 6 | 0 | 6 |
-| v2-barratt-31-1b-sales | 61 | 47 | 14 |
+| v2-barratt-31-1b-sales | 61 | 48 | 13 |
 | v2-barratt-31-2b-sales | 149 | 147 | 2 |
 | v2-barratt-r8r9-2025-sales | 142 | 0 | 142 |
 | v2-dwh-barratt-parcel31-ph1 | 114 | 0 | 114 |
@@ -22,7 +22,7 @@ Rebuilt by `npm run data`. A linked trace has one explicitly drawn 1B or 2B gard
 
 ## Private boundaries
 
-204 indicative gardens and 747 unique fence segments pass the display checks. 1397 inferred garden records stay off the map. A null revision means the sheet revision is unconfirmed.
+205 indicative gardens and 751 unique fence segments pass the display checks. 1397 inferred garden records stay off the map. A null revision means the sheet revision is unconfirmed.
 
 Withheld traces
 
@@ -63,8 +63,8 @@ Four separate roof corners test local sheet agreement. They cannot establish sur
 
 ### v2-barratt-31-1b-sales
 
-- V2-BARRATT-31B-289, V2-BARRATT-377, V2-BARRATT-398, V2-BARRATT-399, V2-BARRATT-400, V2-BARRATT-401, V2-BARRATT-402, V2-BARRATT-403, V2-BARRATT-404, V2-BARRATT-405, V2-BARRATT-406, V2-BARRATT-407
-- V2-BARRATT-408, V2-BARRATT-409
+- V2-BARRATT-377, V2-BARRATT-398, V2-BARRATT-399, V2-BARRATT-400, V2-BARRATT-401, V2-BARRATT-402, V2-BARRATT-403, V2-BARRATT-404, V2-BARRATT-405, V2-BARRATT-406, V2-BARRATT-407, V2-BARRATT-408
+- V2-BARRATT-409
 
 ### v2-barratt-31-2b-sales
 

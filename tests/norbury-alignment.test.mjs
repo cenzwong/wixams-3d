@@ -517,3 +517,12 @@ test('Larch 291–293 distinguish the two blue halves from the green roof',()=>{
     assert.deepEqual(driveways.filter(d=>d.plotId===home(n).id).map(d=>d.bay),[1,2]);
   }
 });
+
+test('Larch 289 L-shaped house retains a rear enclosure and two bays',()=>{
+  const {gardens,driveways}=read('public/data/site-details.json');
+  const p=read('public/data/willow-grove-plots.json').plots.find(p=>p.id==='V2-BARRATT-31B-289');
+  const g=gardens.find(g=>g.id==='GDN-1B-289');
+  assert.equal(g.reviewStatus,'indicative');
+  assert.deepEqual(g.pts.slice(0,2),p.footprint.slice(0,2));
+  assert.deepEqual(driveways.filter(d=>d.plotId===p.id).map(d=>d.bay),[1,2]);
+});
