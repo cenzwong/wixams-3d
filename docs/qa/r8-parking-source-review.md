@@ -57,13 +57,12 @@ The (1455,720)–(1495,761) crop shows the diagonal 147 pair, which
 passes the collision checks. Verify the garage identity before changing
 the 146 registration.
 
-## R8 plots 148–149
+## R8 plots 148–153
 
-Traced the two printed spaces beside each roof from the R8 sales sheet in source pixels. The shared divider follows the diagonal frontage. Generated geometry passed the collision checks, build and tests in the source review workflow. The sheet remains indicative.
-
-## R8 plots 150–153
-
-Traced the two marked spaces at each court along the bend, including the
-court north of the 153 roof. Adjusted the 150–152 edges to clear the
-registered roof outlines. The generated geometry and source review tests
-pass. These are indicative positions pending an as-built survey.
+Traced both printed spaces at each court, including the court north of
+the 153 roof. Roof-edge adjustments cleared building checks. The road
+reconciliation withholds both spaces at 148, 149 and 152 because the
+current OSM road geometry intersects them. Their source traces remain in
+the script and the conflicts are recorded in generated metadata. Courts
+150, 151 and 153 are published. Resolve the road registration against a
+reliable current plan before releasing the withheld spaces.
