@@ -41,6 +41,7 @@ OUTPUT_SET = [
     "public/data/town-zones.geojson",
     "scripts/developer_plans_locked.json",
     "docs/site-plan-inventory.md",
+    "docs/qa/home-media-coverage.md",
     "docs/qa/alignment-batches.md",
     "docs/qa/alignment-overlays.html",
     "docs/qa/geometry-conflict-register.md",
@@ -89,6 +90,8 @@ def run_pipeline() -> None:
     for step in steps:
         print(f"=== Running scripts/{step} ===", flush=True)
         subprocess.run([sys.executable, str(SCRIPTS / step)], cwd=REPO, env=env, check=True)
+
+    subprocess.run(["node", str(SCRIPTS / "build_home_media_coverage.mjs")], cwd=REPO, env=env, check=True)
 
 
 def main() -> int:
