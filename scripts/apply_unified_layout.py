@@ -377,6 +377,34 @@ def main() -> None:
             plot["constructionObservedAt"] = None
             plot["constructionNote"] = "Nearby OSM construction feature is retained as a reference; plot identity is unverified."
             plot["geometryNote"] = "Indicative angled roof traced from Barratt R8/R9 sales sheet beside the 336/337 parking court."
+    # The 319–322 source roofs sit east of the numbered parking strip.
+    # Preserve the older OSM associations separately from the display trace.
+    row = json.loads(r'''{"319":{"pixels":[[1151,424],[1187,425],[1187,446],[1150,445]],"wayId":1502853485,"footprint":[[-29.6,-240.1],[-27.1,-232.1],[-22.8,-233.5],[-25.2,-241.5]]},"320":{"pixels":[[1151,405],[1188,406],[1187,425],[1151,424]],"wayId":1502853484,"footprint":[[-18.3,-234.8],[-22.8,-233.5],[-25.2,-241.5],[-20.7,-242.9]]},"321":{"pixels":[[1153,381],[1189,382],[1188,400],[1152,399]],"wayId":1502853487,"footprint":[[-18.7,-243.5],[-16.2,-235.5],[-11.9,-236.8],[-14.4,-244.8]]},"322":{"pixels":[[1155,364],[1190,365],[1189,382],[1153,381]],"wayId":1502853486,"footprint":[[-7.4,-238.2],[-11.9,-236.8],[-14.4,-244.8],[-9.9,-246.2]]}}''')
+    for plot in wg["plots"]:
+        n = plot.get("plotNumber")
+        if plot["id"] != f"V2-BARRATT-{n}" or n not in row:
+            continue
+        entry = row[n]
+        fp = [[round(v, 2) for v in gu.apply_tf(roof_tf, *q)] for q in entry["pixels"]]
+        plot["osmFootprintReference"] = {
+            "wayId": entry["wayId"], "footprint": entry["footprint"],
+            "note": "Previous nearby construction match; plot identity requires verification."
+        }
+        plot["footprint"] = fp
+        plot["x"], plot["z"] = [round(v, 2) for v in gu.polygon_centroid(fp)]
+        plot["lat"] = round(ORIGIN_LAT - plot["z"] / M_PER_LAT, 6)
+        plot["lon"] = round(ORIGIN_LON + plot["x"] / M_PER_LON, 6)
+        plot["widthM"], plot["depthM"] = 4.7, 9.0
+        plot["geometryAccuracy"] = "site_plan_gcp_aligned"
+        plot["geometryConfidence"] = "developer_illustrative"
+        plot["osmBuildingId"] = plot["postcode"] = plot["uprn"] = None
+        plot["constructionStatus"] = "unknown"
+        plot["constructionObservedAt"] = None
+        plot["constructionNote"] = "Nearby OSM construction feature is a reference; plot identity is unverified."
+        plot["geometryNote"] = "Indicative R8/R9 sales-sheet roof beside the numbered parking strip."
+        for source in plot.get("sources", []):
+            if source.get("url") == f'https://www.openstreetmap.org/way/{entry["wayId"]}':
+                source["label"] = "Nearby OpenStreetMap construction reference (identity unverified)"
     ctx = json.load(open(DATA / "town-context.json", encoding="utf-8"))
     gw = json.load(open(SCRATCH / "gw_digitised.json", encoding="utf-8"))
     other = json.load(open(SCRATCH / "other_developers_digitised.json", encoding="utf-8"))

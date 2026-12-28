@@ -68,3 +68,12 @@ way 1501405668 in the current registration. Building identity and the
 legal boundary remain unverified. No 337 lawn or fence is displayed.
 The shared data loader validates source-backed garden outlines and only
 publishes unique exposed fence edges to all views and walking collisions.
+
+## R8 Plots 319–322
+
+The sales sheet shows two paired roofs east of the numbered parking strip.
+The display traces retain the former OSM footprints as references and mark
+construction and plot identity unverified. Six marked bays for 320–322 pass
+clearance. The two 319 marks overlap nearby OSM way 1502853458 in the current
+registration and remain unassigned. Visitor spaces marked V are excluded.
+Private gardens in this row still need review.

@@ -455,3 +455,7 @@ source sheet and valid coordinates. Match each boundary to a unique exposed
 edge of a reviewed garden. Walk collisions consume the same loaded data.
 For R8 337, resolve the overlap with nearby OSM way 1501405668 before
 publishing a garden boundary.
+
+For the 319–322 row, trace the paired roofs and numbered spaces separately.
+Keep the 319 marks withheld while they intersect OSM way 1502853458.
+Do not assign the intervening V spaces to private plots.
