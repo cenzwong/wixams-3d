@@ -14,7 +14,7 @@ function prepForMerge(geo) {
   return g;
 }
 
-function makeFlatPoly(pts, y = 0) {
+export function makeFlatPoly(pts, y = 0) {
   if (!pts || pts.length < 3) return null;
   const shape = new THREE.Shape();
   shape.moveTo(pts[0][0], -pts[0][1]);
