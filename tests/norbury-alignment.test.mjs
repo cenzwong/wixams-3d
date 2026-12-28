@@ -460,6 +460,7 @@ test('Larch 300 garden attaches to the corrected rear wall',()=>{
   const g=read('public/data/site-details.json').gardens.find(g=>g.id==='GDN-1B-300');
   assert.equal(g.reviewStatus,'indicative');
   assert.deepEqual(g.pts.slice(0,2),p.footprint.slice(0,2));
+  assert.deepEqual(read('public/data/site-details.json').driveways.filter(d=>d.plotId===p.id).map(d=>d.bay),[1,2]);
 });
 
 test('Larch 298–299 retain separate side-by-side parking and rear gardens',()=>{

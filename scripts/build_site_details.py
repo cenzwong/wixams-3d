@@ -185,6 +185,15 @@ def trace_larch_south_row(data):
         for a,b in zip(pts[1:],pts[2:]+pts[:1]):
             data["fences"].append(dict(kind="timber_fence",p0=a,p1=b))
 
+    # Two adjacent spaces beside the entrance to 300.
+    p=next(p for p in plots if p["id"]=="V2-BARRATT-300")
+    a,b,c,d=[pt((1240+x/5,460+y/5)) for x,y in [(242,214),(379,266),(431,160),(300,110)]]
+    m=tuple((u+v)/2 for u,v in zip(a,b))
+    n=tuple((u+v)/2 for u,v in zip(d,c))
+    for i,ring in enumerate(((a,m,n,d),(m,b,c,n))):
+        data["driveways"].append(dict(kind="block_paving",plotId=p["id"],bay=i+1,
+            sitePlanId=p["sitePlanId"],pts=ring))
+
 
 def trace_larch_turn(data):
     """Trace the shared roof and rear parking at the Larch turn."""

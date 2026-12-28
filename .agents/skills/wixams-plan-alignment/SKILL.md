@@ -64,7 +64,7 @@ At 303–305 inspect the 1B crop from (1240,245), 210 × 145 px. Plot 304 is the
 
 At the 301–302 turn inspect 1B crop (1080,300), 220 × 170 px and the rear crop (1220,405), 100 × 100 px. The green and yellow halves share a wall. The 301 tandem parking is behind the garden, while 302 parking sits beside the roof toward 303. Check the rear path and parking separately.
 
-At plot 300 inspect the rear garden between the pink roof and 303. Use 1B crop (1240,330), 220 × 180 px at 300%. The 299 roof and the 300 parking still need individual review. Avoid treating the roof bounding rectangle as a surveyed footprint.
+At plot 300 inspect the rear garden between the pink roof and 303. Use 1B crop (1240,330), 220 × 180 px at 300%. The 299 roof and 300 parking now have separate traces. Avoid treating the roof bounding rectangle as a surveyed footprint.
 
 For the 298–299 south row inspect the 1B crop at (1320,365), 280 × 180 px and parking crop at (1350,490), 160 × 105 px. Trace the side-by-side bays below the roof edges. Check the neighbouring roof before accepting the rear garden. Run the 298–299 regression.
 
@@ -73,3 +73,5 @@ For the yellow and blue shared roofs at 294–297 inspect 1B bounds (1460,465) t
 For 290 inspect 1B crop (1570,340), 220 × 210 px. Match the 31B record and verify parking against the roof. The next blue roof needs independent identification before tracing. A trial 291 trace placed the garden inside the 292 footprint, so it was withdrawn.
 
 At 289–290 compare the 1B crop (1570,340), 220 × 210 px with council phase 1 crop (1180,470), 160 × 120 px. Council block 31P1-15 corresponds to the labelled 289 roof. Retain the 31B-289 retail record when suppressing the duplicate. Check both 290 bays survive reconciliation. The next blue roof remains unclassified pending a clear plot match.
+
+At 300 inspect the parking crop at (1240,460), 110 × 100 px. The spaces are side-by-side. Keep the traced bays clear of the L-shaped roof's bounding rectangle and run the 300 regression.
