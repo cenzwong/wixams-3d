@@ -27,25 +27,24 @@ export function budgetPanel(plots, refresh, select, compact=false) {
     label.append(input);
     grid.append(label);
   }
-  const fields = {village:'Village',propertyType:'Property',bedrooms:'Bedrooms',tenure:'Tenure'};
-  if (compact) Object.assign(fields,{developer:'Developer',salesStatus:'Sales status'});
+  const fields = {village:'Village',developer:'Developer',propertyType:'Property',houseType:'Home type',bedrooms:'Bedrooms',tenure:'Tenure',salesStatus:'Sales status'};
   for(const [key,title] of Object.entries(fields)) {
     const values = [...new Set(plots.map(p=>p[key]).filter(Boolean).map(String))].sort();
     if(values.length) field(key,title,['all',...values]);
   }
   field('minPrice','Min £');
   field('maxPrice','Max £');
-  if (plots.some(p => p.internalArea)) {
-    field('minRate','Min £/ft²');
-    field('maxRate','Max £/ft²');
-  } else {
+  field('minRate','Min £/ft²');
+  field('maxRate','Max £/ft²');
+  if (!plots.some(p => p.internalArea)) {
     const note = document.createElement('small');
     note.className = 'span-2';
-    note.textContent = '£/ft² unavailable until internal areas are verified.';
+    note.textContent = 'No verified internal areas in this view. £/ft² filters exclude unknowns.';
     grid.append(note);
   }
   field('evidence','Evidence',['all','asking','guide','possible','unknown']);
-  field('sort','Lowest first',controls.maxRate ? ['price','rate'] : ['price']);
+  field('sort','Sort by',['price','rate']);
+  field('direction','Order',['lowest','highest']);
   const list = panel.querySelector('.budget-list');
   function reset() {
     for(const input of Object.values(controls)) {

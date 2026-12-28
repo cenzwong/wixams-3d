@@ -275,6 +275,7 @@ const upperLimit = v => hasLimit(v) ? Number(v) : Infinity;
 
 // Compare a single full dwelling only. A site footprint is never an internal area.
 export function budgetMatch(p, limits = {}) {
+  if (!p) return {status:'unknown'};
   const exact = p.priceBasis === 'listed_plot_price';
   const guide = p.priceBasis === 'house_type_guide';
   const lo = exact ? p.price : p.priceGuideMin;
@@ -285,8 +286,11 @@ export function budgetMatch(p, limits = {}) {
       /shared|rent|partial/i.test(p.tenure || '') || p.partialShare) return unknown;
   const area = p.internalArea;
   const sqft = area?.source && area.scope === 'unit' && area.basis &&
+    Number.isFinite(area.value) &&
     (area.unit === 'm²' ? area.value * 10.7639 : area.unit === 'ft²' ? area.value : null);
   const valid = Number.isFinite(sqft) && sqft > 0;
+  const values = [limits.minPrice,limits.maxPrice,limits.minRate,limits.maxRate].filter(hasLimit).map(Number);
+  if (values.some(v => !Number.isFinite(v) || v < 0)) return {status:'outside'};
   const min = Number(limits.minPrice || 0), max = upperLimit(limits.maxPrice);
   let start = Math.max(lo,min), end = Math.min(hi,max);
   if (start > end) return {status:'outside'};
@@ -305,7 +309,7 @@ export function budgetResults(plots, criteria = {}) {
   let unknown = 0;
   const constrained = [criteria.minPrice,criteria.maxPrice,criteria.minRate,criteria.maxRate].some(hasLimit);
   for (const plot of plots) {
-    if (['bedrooms','propertyType','village','developer','tenure','salesStatus'].some(k =>
+    if (['bedrooms','propertyType','houseType','village','developer','tenure','salesStatus'].some(k =>
       criteria[k] && criteria[k] !== 'all' && String(plot[k]) !== criteria[k])) continue;
     const result = budgetMatch(plot,criteria);
     if (result.status === 'unknown') unknown++;
@@ -314,6 +318,12 @@ export function budgetResults(plots, criteria = {}) {
     rows.push({plot,...result});
   }
   const key = criteria.sort === 'rate' ? 'rate' : 'price';
-  rows.sort((a,b)=>(a[key] ?? Infinity)-(b[key] ?? Infinity) || a.plot.id.localeCompare(b.plot.id));
+  const direction = criteria.direction === 'highest' ? -1 : 1;
+  rows.sort((a,b) => {
+    const x = a[key], y = b[key];
+    if (x == null && y != null) return 1;
+    if (y == null && x != null) return -1;
+    return (x != null && y != null ? direction * (x-y) : 0) || a.plot.id.localeCompare(b.plot.id);
+  });
   return {rows,unknown};
 }

@@ -44,3 +44,15 @@ test('inclusive caps use only sourced individual internal areas and full prices'
   assert.equal(result.unknown,1);
   assert.equal(budgetMatch(g,{minPrice:370000,maxRate:400}).status,'outside');
 });
+
+test('budget sorting keeps unknowns last in both directions and combines type filters',()=>{
+  const base={priceBasis:'listed_plot_price',houseType:'Norbury',price:360000,
+    internalArea:{unit:'ft²',value:900,source:'plan',scope:'unit',basis:'internal'}};
+  const list=[{...base,id:'a'},{...base,id:'b',price:450000},{id:'c',houseType:'Norbury'},
+    {...base,id:'d',houseType:'Other'}];
+  assert.deepEqual(budgetResults(list,{houseType:'Norbury',sort:'rate',direction:'highest'}).rows.map(r=>r.plot.id),['b','a','c']);
+  assert.deepEqual(budgetResults(list,{houseType:'Norbury',sort:'rate'}).rows.map(r=>r.plot.id),['a','b','c']);
+  assert.equal(budgetMatch({...base,internalArea:{...base.internalArea,value:'900'}},{maxRate:400}).status,'unknown');
+  assert.equal(budgetMatch(base,{maxRate:'invalid'}).status,'outside');
+  assert.equal(budgetMatch(base,{minPrice:-1}).status,'outside');
+});

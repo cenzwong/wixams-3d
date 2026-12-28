@@ -36,3 +36,10 @@ developer, type and verified plot number together. Link to the publisher
 when image reuse rights and exact elevations are unconfirmed. Run
 `tests/home-media.test.mjs` and record source scope in
 `docs/qa/greenway-media-evidence.md` before expanding coverage.
+
+## Budget review
+
+Check both map modes with the same budget fields. Use only full-value prices
+and sourced unit internal areas for £/ft². Keep unknowns last when sorting
+in either direction. Do not infer internal area from a footprint or treat a
+development guide as a dwelling price. Run `tests/price-evidence.test.mjs`.
