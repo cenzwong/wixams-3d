@@ -18,3 +18,13 @@ test('R8 plot 337 roof and numbered bays follow the sales sheet', () => {
   for (const bay of bays) assert.ok(bay.pts.map(pixel).every(([x]) => x <= 1400.2));
   assert.ok(plot.x !== 44.21 || plot.z !== -196.8);
 });
+
+test('Willow Grove geometry counts reflect the displayed evidence', () => {
+  const { plots, metadata } = read('public/data/willow-grove-plots.json');
+  assert.equal(metadata.osmMatchedCount, plots.filter(p => p.geometryAccuracy === 'osm_footprint_matched').length);
+  assert.equal(metadata.gcpAlignedOnlyCount, plots.filter(p => p.geometryAccuracy === 'site_plan_gcp_aligned').length);
+  const plot = plots.find(p => p.id === 'V2-BARRATT-337');
+  assert.equal(plot.osmBuildingId, null);
+  assert.equal(plot.osmFootprintReference.wayId, 1502853468);
+  assert.equal(plot.geometryConfidence, 'developer_illustrative');
+});
