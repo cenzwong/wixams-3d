@@ -397,3 +397,16 @@ test('Larch Drive 378–380 retain attached gardens and paired parking',()=>{
     assert.deepEqual(driveways.filter(d=>d.plotId===id).map(d=>d.bay),[1,2]);
   }
 });
+
+test('East Larch 381–382 share a wall with separate side drives',()=>{
+  const {gardens,driveways}=read('public/data/site-details.json');
+  const {plots}=read('public/data/willow-grove-plots.json');
+  const home=n=>plots.find(p=>p.id==='V2-BARRATT-'+n);
+  assert.deepEqual(home(381).footprint.slice(1,3),[home(382).footprint[0],home(382).footprint[3]]);
+  for(const n of [381,382]){
+    const g=gardens.find(g=>g.id==='GDN-1B-'+n);
+    assert.equal(g.reviewStatus,'indicative');
+    assert.deepEqual(g.pts.slice(0,2),home(n).footprint.slice(0,2));
+    assert.deepEqual(driveways.filter(d=>d.plotId===home(n).id).map(d=>d.bay),[1,2]);
+  }
+});

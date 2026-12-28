@@ -44,4 +44,4 @@ On Larch Drive inspect the blue 378–380 roofs on the 1B sheet at crop 1090,470
 
 ### East Larch inspection
 
-The shared blue roof labelled 381–382 on the 1B sheet needs a separate trace. Inspect the crop at 1310,560, 245 × 190 pixels, enlarged 300%. Parking is on opposite sides of the roof. Before publishing, check both roof endpoints against the visible corners and test both drives against neighbouring 380. A trial trace intersected a building and produced a short fence, so it was removed. Recheck the garden returns and party wall before adding this pair to the linked traces.
+The shared blue roof labelled 381–382 on the 1B sheet uses a separate trace. Inspect the crop at 1310,560, 245 × 190 pixels, enlarged 300%. Parking is on opposite sides of the roof. Before publishing, check both roof endpoints against the visible corners and test both drives against neighbouring 380. Use trace_larch_east in scripts/build_site_details.py. Move the side drives clear of both roof edges and remove sub-0.5 m duplicate corner segments. Check the shared wall and run the garden and parking regressions.
