@@ -4,11 +4,11 @@
     "totalRoads": 1290,
     "planVehicularRoads": 48,
     "planVehicularEndpoints": 96,
-    "endpointsGt10m": 10,
+    "endpointsGt10m": 12,
     "endpoints2_5To10m": 8,
     "supersededOsmRoads": 0,
     "partialOverlapOsmRoads30To60Pct": 1,
-    "minorServiceRoads": 326
+    "minorServiceRoads": 327
   },
   "endpointsGt10m": [
     {
@@ -103,6 +103,19 @@
       "nearestRoad": "wg31b-alder-street"
     },
     {
+      "id": "wg32b-mews-west",
+      "name": null,
+      "sitePlanId": "v2-dwh-barratt-parcel31-ph2",
+      "cls": "service",
+      "endpoint": "end",
+      "xz": [
+        -298.9,
+        487.5
+      ],
+      "gapM": 24.1,
+      "nearestRoad": "wg32b-west-perimeter"
+    },
+    {
       "id": "wg32b-flats-court",
       "name": null,
       "sitePlanId": "developer_site_plan",
@@ -140,6 +153,19 @@
       ],
       "gapM": 15.5,
       "nearestRoad": "gv-north-loop"
+    },
+    {
+      "id": "wg32b-north-cross-street",
+      "name": null,
+      "sitePlanId": "v2-dwh-barratt-parcel31-ph2",
+      "cls": "residential",
+      "endpoint": "end",
+      "xz": [
+        -361.0,
+        401.1
+      ],
+      "gapM": 10.6,
+      "nearestRoad": "wg32b-west-perimeter"
     }
   ],
   "endpoints2_5To10m": [

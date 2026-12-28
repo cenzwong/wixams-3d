@@ -19,3 +19,15 @@ Read docs/qa/alignment-batches.md and the current geometry and road topology rep
 Run the release checks. Inspect the actual gardens and numbered bays remaining after reconciliation. A dropped record can make collision totals look better. Check for crossings, positive-area overlap, wall attachment and duplicated fences. Review carriageway and kerb counts separately. Add regression tests for the street, including incorrectly matched neighbours.
 
 Examples in Git history include b414e3b for a bend, 80d38d9 for repeated numbers, c6d6a7a for the DWH seam and ddf1bff for shared courts.
+
+## Reproduce the western court inspection
+
+From the repository root run
+
+```sh
+python .agents/skills/wixams-plan-alignment/scripts/inspect_frontage.py barratt_31_2b 340 665 555 820
+```
+
+Check the resulting full plot IDs, wall endpoints, bay numbers and road vertices against barratt_31_2b.jpg at original resolution. The four bounds are left, top, right and bottom. Pass --raw to investigate withheld candidates. The helper uses bounding-box intersection, so a nearby feature can appear even if its polygon misses the crop. It reads generated data without editing it.
+
+The western aisle branches from the middle street and stops by the flats. Check 573 and 579 for three marked bays each, 578 for one and 632 for two separated bays. Validate 575 against the transverse bay beside 573. Verify all numbered bays survived road reconciliation before interpreting a zero-overlap result.

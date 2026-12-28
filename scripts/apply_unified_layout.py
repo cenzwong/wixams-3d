@@ -429,7 +429,6 @@ def main() -> None:
         return [round(v,2) for v in gu.apply_tf(all_tfs["barratt_31_2b"],x,y)]
     west = branches["wg32b-west-perimeter"]["pts"]
     west[-2:] = [south[0],on_2b(355,1118),on_2b(425,1146)]
-    branches["wg32b-mews-west"]["pts"][-1] = west[-1]
     loop_pts = branches["wg32b-south-loop"]["pts"]
     loop_pts[:5] = [west[-1],on_2b(520,1169),on_2b(666,1178),south[-1],on_2b(983,1167)]
     loop_pts[5:7] = [on_2b(1050,1141),on_2b(1110,1114),on_2b(1180,1079),on_2b(1250,1041)]
@@ -451,6 +450,12 @@ def main() -> None:
     flats = branches["wg32b-flats-court"]
     flats["svc"] = "parking_aisle"
     flats["pts"][0] = terraces[5]
+    west[3:-3] = [on_2b(x,y) for x,y in [(183,570),(201,644),(228,809),(250,923),(273,998)]]
+    cross[-1] = west[3]
+    cross[-2] = on_2b(278,554)
+    middle[1:4] = [on_2b(x,y) for x,y in [(409,601),(462,667),(511,721),(566,737)]]
+    branches["wg32b-mews-west"].update(cls="service",svc="parking_aisle",
+        pts=[middle[3]] + [on_2b(x,y) for x,y in [(479,755),(465,788),(448,833),(432,874),(441,927),(432,967),(420,1015)]])
     sage = branches["tw2-sage-west"]
     sage["pts"] = sage["pts"][:2] + [[-268.8, -466.7]]
     loop = branches["tw2-mahogany-loop"]
@@ -482,7 +487,10 @@ def main() -> None:
 
     # Phase 1 drawing shows these blocks over 470/471, 472/473 and 474.
     # Registration drift puts them in the gardens on 1B, defeating area dedup.
-    covered = {"V2-BARRATT-31P2-35": (602,603), "V2-BARRATT-31P2-36": (605,606),
+    covered = {"V2-BARRATT-31P2-15": (636,637), "V2-BARRATT-31P2-13": (573,),
+               "V2-BARRATT-31P2-23": (635,634), "V2-BARRATT-31P2-30": (633,632,631),
+               "V2-BARRATT-31P2-34": (630,629), "V2-BARRATT-31P2-43": (628,627,580),
+               "V2-BARRATT-31P2-27": (579,), "V2-BARRATT-31P2-35": (602,603), "V2-BARRATT-31P2-36": (605,606),
                "V2-BARRATT-31P2-46": (526,625,626), "V2-BARRATT-31P2-56": (254,623,624),
                "V2-BARRATT-31P2-61": (26,), "V2-BARRATT-31P2-64": (25,545),
                "V2-BARRATT-31P2-65": (100,101), "V2-BARRATT-31P2-70": (98,),

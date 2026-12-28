@@ -8,11 +8,11 @@
 | --- | ---: |
 | Total road polylines | 1290 |
 | Developer / masterplan vehicular roads | 48 (96 endpoints) |
-| Plan endpoints > 10 m from another active vehicular road | 10 |
+| Plan endpoints > 10 m from another active vehicular road | 12 |
 | Plan endpoints 2.5–10 m away (possible seam errors) | 8 |
 | Superseded OSM roads (`sup` flag; retained for Present Day) | 0 |
 | Active OSM roads with 30–60% overlap (manual review) | 1 |
-| Minor OSM service roads (`driveway` / `parking_aisle` / `drive-through`) | 326 |
+| Minor OSM service roads (`driveway` / `parking_aisle` / `drive-through`) | 327 |
 
 ## (a) Developer / Masterplan Endpoints > 10 m
 
@@ -25,9 +25,11 @@
 | `v32-sorrel-lane` | Sorrel Lane | `v3-vistry-parcel32-archives-2025` | start | 33.8 | v32-oregano-way | `[-674.4, -152.8]` |
 | `wg32b-terrace-court` | — | `developer_site_plan` | end | 31.3 | wg32b-flats-court | `[-221.0, 478.7]` |
 | `wg31b-court-302-305` | — | `developer_site_plan` | end | 25.6 | wg31b-alder-street | `[-98.3, 246.5]` |
+| `wg32b-mews-west` | — | `v2-dwh-barratt-parcel31-ph2` | end | 24.1 | wg32b-west-perimeter | `[-298.9, 487.5]` |
 | `wg32b-flats-court` | — | `developer_site_plan` | end | 23.0 | wg32b-south-loop | `[-247.1, 495.9]` |
 | `v32-brookside-road` | Brookside Road | `v3-vistry-parcel32-archives-2025` | start | 17.3 | osm:residential | `[-507.9, -107.0]` |
 | `v32-sorrel-lane` | Sorrel Lane | `v3-vistry-parcel32-archives-2025` | end | 15.5 | gv-north-loop | `[-706.7, 60.0]` |
+| `wg32b-north-cross-street` | — | `v2-dwh-barratt-parcel31-ph2` | end | 10.6 | wg32b-west-perimeter | `[-361.0, 401.1]` |
 
 ## (b) Developer / Masterplan Endpoints 2.5–10 m
 

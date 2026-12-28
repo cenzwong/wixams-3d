@@ -19781,8 +19781,8 @@
     },
     {
       "id": "V2-BARRATT-31P2-33",
-      "plotNumber": "BH31P2-33",
-      "unitCount": 2,
+      "plotNumber": "583–585",
+      "unitCount": 3,
       "developer": "Barratt Homes",
       "developmentName": "Willow Grove",
       "village": "v2-willow-grove",
@@ -19795,27 +19795,27 @@
       "bedrooms": null,
       "storeys": 2,
       "heightM": 7.8,
-      "widthM": 10.0,
-      "depthM": 15.67,
-      "orientationDeg": 22.4,
-      "x": -298.59,
-      "z": 451.44,
+      "widthM": 13.8,
+      "depthM": 9.02,
+      "orientationDeg": 109.4,
+      "x": -284.91,
+      "z": 461.62,
       "footprint": [
         [
-          -306.2,
-          456.78
+          -286.78,
+          453.63
         ],
         [
-          -300.23,
-          442.29
+          -291.46,
+          466.61
         ],
         [
-          -290.98,
-          446.1
+          -283.14,
+          469.61
         ],
         [
-          -296.94,
-          460.59
+          -278.27,
+          456.62
         ]
       ],
       "planningStatus": "reserved_matters_approved",
@@ -19826,7 +19826,8 @@
       "sourceLabel": "Central Bedfordshire Council CB/26/02062/VOC — Parcel 3.1 Phase 2 (V41009-102-O, Oct 2026)",
       "sourceUrl": "https://cbc.aifusion.io/planning/publicViewer.html?caseID=CB/26/02062/VOC",
       "isProposed": false,
-      "isAffordable": true
+      "isAffordable": true,
+      "geometryNote": "Block outline and unit labels from Barratt 2B and V41009-102-O. No internal subdivisions inferred."
     },
     {
       "id": "V2-BARRATT-31P2-34",
@@ -20298,8 +20299,8 @@
     },
     {
       "id": "V2-BARRATT-31P2-40",
-      "plotNumber": "BH31P2-40",
-      "unitCount": 1,
+      "plotNumber": "586–587",
+      "unitCount": 2,
       "developer": "Barratt Homes",
       "developmentName": "Willow Grove",
       "village": "v2-willow-grove",
@@ -20312,27 +20313,27 @@
       "bedrooms": null,
       "storeys": 2,
       "heightM": 7.8,
-      "widthM": 10.05,
-      "depthM": 11.35,
-      "orientationDeg": 116.7,
-      "x": -305.89,
-      "z": 465.66,
+      "widthM": 8.8,
+      "depthM": 9.09,
+      "orientationDeg": 110.5,
+      "x": -289.22,
+      "z": 475.39,
       "footprint": [
         [
-          -308.7,
-          458.62
+          -291.78,
+          469.64
         ],
         [
-          -298.56,
-          463.73
+          -295.18,
+          477.76
         ],
         [
-          -303.09,
-          472.7
+          -286.65,
+          481.35
         ],
         [
-          -313.22,
-          467.59
+          -283.26,
+          472.82
         ]
       ],
       "planningStatus": "reserved_matters_approved",
@@ -20343,7 +20344,8 @@
       "sourceLabel": "Central Bedfordshire Council CB/26/02062/VOC — Parcel 3.1 Phase 2 (V41009-102-O, Oct 2026)",
       "sourceUrl": "https://cbc.aifusion.io/planning/publicViewer.html?caseID=CB/26/02062/VOC",
       "isProposed": false,
-      "isAffordable": true
+      "isAffordable": true,
+      "geometryNote": "Block outline and unit labels from Barratt 2B and V41009-102-O. No internal subdivisions inferred."
     },
     {
       "id": "V2-BARRATT-31P2-41",

@@ -12,10 +12,10 @@
     },
     {
       "path": "data-src/digitised/dwh_digitised.json",
-      "sha256": "109e7a74dcc4a89da443a962a0d87150b242fe66788eb567e14ab939d9feabaa",
-      "bytes": 1238126,
+      "sha256": "2c63f6e4ed05c0bc0a93088e4534f6665b4710c934713050347413dce0fe6651",
+      "bytes": 1238375,
       "origin": "S2 (740e7403) / digitise_dwh_willow_grove.py",
-      "description": "Digitised DWH Willow Grove R6-R7, R1a (planned + built OSM), Parcel 3.1 Ph 1 & Ph 2 enriched with live dwh.co.uk dev001897 retail plots, prices & statuses; Barratt 2B north row and 528\u2013532 court and 544\u2013552 bend roof divisions checked against V41009-102-O. South edge registration and access road per V41009-102-O and Barratt 2B. DWH 1D plots 234\u2013239 locally aligned to the shared 2B frontage. Blocks 596\u2013601 and 609\u2013611 traced on Barratt 2B.",
+      "description": "Digitised DWH Willow Grove R6-R7, R1a (planned + built OSM), Parcel 3.1 Ph 1 & Ph 2 enriched with live dwh.co.uk dev001897 retail plots, prices & statuses; Barratt 2B north row and 528\u2013532 court and 544\u2013552 bend roof divisions checked against V41009-102-O. South edge registration and access road per V41009-102-O and Barratt 2B. DWH 1D plots 234\u2013239 locally aligned to the shared 2B frontage. Blocks 596\u2013601 and 609\u2013611 traced on Barratt 2B. Blocks 583\u2013585 and 586\u2013587 traced on Barratt 2B.",
       "licence": "Derivative of Bedford Borough Council approved planning layout 20/02603/MAR"
     },
     {

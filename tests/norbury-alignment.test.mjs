@@ -232,7 +232,7 @@ test('southern loop connects both ends and separates the western plot pairs', ()
   const court = street('southern-court');
   assert.deepEqual(court[0],street('west-perimeter').at(-3));
   assert.deepEqual(court.at(-1),street('south-loop')[4]);
-  assert.deepEqual(street('mews-west').at(-1),street('south-loop')[0]);
+  assert.deepEqual(street('mews-west')[0],street('middle-cross')[3]);
   const roof = n => plots.find(p => p.id === 'V2-BARRATT-'+n).footprint;
   for (const n of [545,558,...Array.from({length:13},(_,i)=>25+i)]) {
     const id = 'V2-BARRATT-'+n;
@@ -336,4 +336,22 @@ test('southern terraces share party walls and both parking courts join their str
       }
     });
   }
+});
+
+test('western 2B frontage has attached gardens and marked parking without a through road',()=>{
+  const {roads}=read('public/data/town-context.json');
+  const {plots}=read('public/data/willow-grove-plots.json');
+  const {gardens,driveways}=read('public/data/site-details.json');
+  for(const n of [564,565,566,567,572,573,575,576,578,579,580,...Array.from({length:11},(_,i)=>627+i)]){
+    const id='V2-BARRATT-'+n;
+    const plot=plots.find(p=>p.id===id);
+    const garden=gardens.find(g=>g.plotId===id && g.reviewStatus==='indicative');
+    assert.ok(garden,id);
+    assert.deepEqual(garden.pts.slice(0,2),plot.footprint.slice(0,2));
+    const spaces=driveways.filter(b=>b.plotId===id && b.bay);
+    assert.equal(spaces.length,[573,579].includes(n)?3:n===578?1:2,id);
+  }
+  const aisle=roads.find(r=>r.id==='wg32b-mews-west');
+  assert.equal(aisle.svc,'parking_aisle');
+  assert.ok(!roads.find(r=>r.id==='wg32b-south-loop').pts.some(q=>String(q)===String(aisle.pts.at(-1))));
 });
