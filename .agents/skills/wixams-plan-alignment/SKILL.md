@@ -249,3 +249,9 @@ its identity is verified. Do not assume every printed label is a home.
 R8 204 follows the corner roof on the sales sheet. Its candidate garden
 is removed by building clearance, and the road warning remains open.
 Check adjacent geometry before publishing the garden.
+
+The withheld-garden regression test checks each conflict against the
+generated alignment review queue. Keep per-frontage tests for specific
+geometry decisions. This avoids coupling an unrelated frontage test to
+the changing global list of withheld records. Run the same tests in CI
+before treating a local pass as deployment evidence.
