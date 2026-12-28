@@ -93,7 +93,7 @@ export function mountAppUI({
     selectedZoneId: null,
     selectedParcelId: null,
     filters: { confidence: 'all', planning: 'all', construction: 'all', sales: 'all', developer: 'all', houseType: 'all', priceTier: 'all', parcel: 'all' },
-    layers: { boundaries: true, proposed: true, parcels: true, conceptualMassing: true, gardens: true, fences: true, archDetails: true, authority: false, labels: true, masterplanRoads: true },
+    layers: { boundaries: true, proposed: true, parcels: true, conceptualMassing: true, gardens: true, fences: false, archDetails: true, authority: false, labels: true, masterplanRoads: true },
     sunHour: engine.getSunHour(),
   };
 
@@ -269,8 +269,8 @@ export function mountAppUI({
         <summary class="panel-label">Layers &amp; Sunlight</summary>
         <div class="toggle-list">
           <label><input type="checkbox" id="lyr-gardens" checked /> Gardens &amp; landscaping</label>
-          <label><input type="checkbox" id="lyr-fences" checked /> Indicative fences</label>
-          <small>Traced from sales plans. Legal boundaries may differ.</small>
+          <label><input type="checkbox" id="lyr-fences" /> Indicative fences</label>
+          <small>Indicative sales-plan edges only. Legal boundaries may differ.</small>
           <label><input type="checkbox" id="lyr-arch-details" checked /> Architectural facade details</label>
           <label><input type="checkbox" id="lyr-planned" checked /> Proposed / conceptual massing</label>
           <label><input type="checkbox" id="lyr-parcels" checked /> Developer parcel zones</label>

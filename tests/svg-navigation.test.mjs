@@ -33,6 +33,10 @@ for (const width of [390,1440]) test('SVG parcel fit and history at '+width+'px'
     assert.ok((b-y)*844/h>110 && (b-y)*844/h<800);
   }
   const toggle=nodes.get('#svg-fence-toggle');
+  assert.equal(nodes.get('#svg-fences').display,'none');
+  toggle.checked=true;
+  toggle.onchange();
+  assert.equal(nodes.get('#svg-fences').display,'inline');
   toggle.checked=false;
   toggle.onchange();
   assert.equal(nodes.get('#svg-fences').display,'none');
@@ -41,5 +45,5 @@ for (const width of [390,1440]) test('SVG parcel fit and history at '+width+'px'
   location.hash=selected;
   events.popstate();
   assert.equal(picker.value,'tilia');
-  assert.equal(nodes.get('#svg-fences').display,'inline');
+  assert.equal(nodes.get('#svg-fences').display,'none');
 });

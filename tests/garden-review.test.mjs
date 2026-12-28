@@ -25,6 +25,8 @@ test('hidden fences do not block walking or hide the landscape', () => {
   const details = {fences:[{kind:'timber_fence',p0:[0,0],p1:[3,0]}],ponds:[],gardens:[]};
   const layer = buildGardenLayer(details);
   const blocked = obstacles([],{buildings:[],waterPolys:[]},details,layer.boundariesVisible);
+  assert.equal(blocked(1,0),false);
+  layer.setBoundaries(true);
   assert.ok(blocked(1,0));
   layer.setBoundaries(false);
   assert.ok(layer.group.visible);
@@ -44,4 +46,14 @@ test('source overlays cover corner, terrace and shared block at two zooms', () =
       assert.match(svg, /data:image\/jpeg;base64,/);
     }
   }
+});
+
+
+test('both map interfaces opt in to indicative fences', () => {
+  const ui=readFileSync('src/ui/appUI.js','utf8');
+  const svg=readFileSync('src/scene/svgFallback.js','utf8');
+  assert.match(ui,/gardens: true, fences: false/);
+  assert.match(ui,/id="lyr-fences" \/>/);
+  assert.match(svg,/id="svg-fence-toggle" \/>/);
+  assert.match(svg,/fenceToggle\.checked = hash\.get\('fences'\) === '1'/);
 });

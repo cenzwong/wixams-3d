@@ -131,6 +131,7 @@ export function buildGardenLayer(siteDetails = null) {
   const fences = new THREE.Group();
   const posts = new THREE.Group();
   fences.name = 'IndicativeBoundaries';
+  fences.visible = false;
   fences.add(posts);
   structuresGroup.add(finePostsGroup, fences);
 

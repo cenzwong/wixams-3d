@@ -223,7 +223,7 @@ export function mountSvgFallback(stage, uiRoot, data, { reason = 'WebGL unavaila
     <nav id="svg-location-trail" class="location-trail" aria-label="Location breadcrumb"></nav>
     <select id="svg-plot" aria-label="Go to plot" hidden></select>
     <div class="topbar__meta">
-      <label class="svg-toggle"><input type="checkbox" id="svg-fence-toggle" checked /> Indicative fences</label>
+      <label class="svg-toggle"><input type="checkbox" id="svg-fence-toggle" /> Indicative fences</label>
       <label class="svg-toggle"><input type="checkbox" id="svg-proposed" checked /> Proposed</label>
     </div>
   `;
@@ -374,7 +374,7 @@ export function mountSvgFallback(stage, uiRoot, data, { reason = 'WebGL unavaila
       else goToPlace(selection);
     }
     budget.restore(hash.get('bf'));
-    fenceToggle.checked = hash.get('fences') !== '0';
+    fenceToggle.checked = hash.get('fences') === '1';
     renderFences();
     conceptualVisible = proposed.checked = hash.get('proposed') !== '0';
     refreshBudget();
