@@ -1057,7 +1057,7 @@ def main() -> None:
             u0,v0 = gu.inv_tf(r8_tf,*pts[0])
             u1,v1 = gu.inv_tf(r8_tf,*pts[-1])
             if abs(u1-1288)<2 and abs(v1-190)<2 and v0>320:
-                pts[1:1] = [[round(w,2) for w in gu.apply_tf(r8_tf,u,v)]
+                pts[-1:-1] = [[round(w,2) for w in gu.apply_tf(r8_tf,u,v)]
                             for u,v in [(1307,245),(1308,220)]]
                 changed = True
         if changed:

@@ -475,3 +475,7 @@ Regenerate the resource coverage report with the data pipeline. Keep
 publisher links scoped to developer and plan. Generic planning labels do
 not establish a house type. Check bedroom counts and variants before
 adding a link. Keep matching-plot navigation available without a resource.
+
+For the Rosemary Lane south arm, insert the source waypoints immediately
+before the shared north junction. Test their order and the road graph.
+A lower collision count does not establish survey accuracy.
