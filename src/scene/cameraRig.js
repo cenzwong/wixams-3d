@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import {latLonToScene} from '../data/projection.js';
 
 export const CAMERA_PRESETS = {
   town: {
@@ -97,6 +98,19 @@ export function extentViewScale(aspect) {
   return Number.isFinite(aspect) && aspect > 0 ? Math.max(1, 1 / aspect) : 1;
 }
 
+export function zoneExtent(feature) {
+  const geometry = feature?.geometry;
+  const polygons = geometry?.type === 'Polygon' ? [geometry.coordinates] :
+    geometry?.type === 'MultiPolygon' ? geometry.coordinates : [];
+  const points = polygons.flatMap(polygon => polygon[0] || [])
+    .filter(([lon,lat]) => Number.isFinite(lon) && Number.isFinite(lat))
+    .map(([lon,lat]) => latLonToScene(lat,lon));
+  if (!points.length) return null;
+  const xs=points.map(p=>p.x), zs=points.map(p=>p.z);
+  const left=Math.min(...xs), right=Math.max(...xs), top=Math.min(...zs), bottom=Math.max(...zs);
+  return {center:[(left+right)/2,(top+bottom)/2],spanM:Math.max(right-left,bottom-top)*1.45};
+}
+
 export function createCameraRig(engine) {
   const { controls, perspCamera, orthoCamera } = engine;
   let anim = null;
@@ -159,20 +173,9 @@ export function createCameraRig(engine) {
   }
 
   function focusZone(feature) {
-    const [cx, cz] = feature.properties?.centroidXZ || [0, 0];
-    const preset = CAMERA_PRESETS[feature.properties?.id];
-    if (preset) {
-      flyToPreset(feature.properties.id);
-      return;
-    }
-    const ring = feature.geometry?.coordinates?.[0] || [];
-    const span = Math.max(220, Math.min(900, ring.length * 10 + 180));
-    flyTo({
-      target: [cx, 0, cz],
-      offset: [span * 0.35, span * 0.72, span * 0.82],
-      orthoHalfH: span * 0.55,
-      duration: 0.85,
-    });
+    const extent = zoneExtent(feature);
+    if (extent) focusExtent(extent);
+    else if (CAMERA_PRESETS[feature?.properties?.id]) flyToPreset(feature.properties.id);
   }
 
   function focusExtent({ center, spanM }, duration = 0.8) {
