@@ -1,3 +1,4 @@
+import {hasRasterUnitEstimates} from '../data/unitEvidence.js';
 import {locationGroups, locationOptions, trailMarkup, plotsAtLocation, locationForPlot, plotOptions} from '../data/locationNavigation.js';
 import {budgetPanel} from './budget.js';
 import { detailedAlignment } from '../scene/sitePlanLayer.js';
@@ -556,8 +557,9 @@ export function mountAppUI({
         const planCovLabel = (p.planCoverage || p.coverageStatus || 'unknown').replaceAll('_', ' ');
         const modelCovLabel = (p.modelCoverage || 'none').replaceAll('_', ' ');
         const uc = p.unitCounts;
+        const unitEstimateNote = hasRasterUnitEstimates(p.id) ? ' · includes area estimates' : '';
         const unitLabel = uc && (uc.digitisedUnits != null || uc.plannedUnits != null)
-          ? `${uc.digitisedUnits ?? 0}${uc.plannedUnits ? ` / ${uc.plannedUnits}` : ''} units`
+          ? `${uc.digitisedUnits ?? 0}${uc.plannedUnits ? ` / ${uc.plannedUnits}` : ''} units${unitEstimateNote}`
           : '';
         const isWarn = Boolean(al.warning) || p.coverageStatus === 'superseded' || p.coverageStatus === 'missing_plan';
         const statusLabel = st?.textureStatus === 'loaded'

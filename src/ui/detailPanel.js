@@ -1,3 +1,4 @@
+import {unitCountLabel} from '../data/unitEvidence.js';
 import { comparableEstimate } from '../data/comparableSales.js';
 import comparableSales from '../data/comparable-sales.json' with { type: 'json' };
 import {
@@ -178,7 +179,7 @@ export function createDetailPanel(container, {
         <p class="detail-context">Scaled from 1B and 2B sales drawings. Garden includes paving. Bay widths are averages. Indicative only. Check the transfer plan for legal boundaries.</p>
       </details>` : '';
     const specs = [
-      plot.unitCount > 1 ? `${plot.unitCount} units` : null,
+      unitCountLabel(plot),
       plot.bedrooms ? `${plot.bedrooms} bed` : null,
       plot.plotConfiguration || null,
       plot.storeys ? `${plot.storeys} storey` : null,

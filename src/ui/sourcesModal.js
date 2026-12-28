@@ -1,3 +1,4 @@
+import {hasRasterUnitEstimates} from '../data/unitEvidence.js';
 function esc(s) {
   return String(s ?? '')
     .replaceAll('&', '&amp;')
@@ -68,7 +69,7 @@ export function createSourcesModal(summary, sitePlanInventory = null) {
       const mCov = (p.modelCoverage || 'none').replaceAll('_', ' ');
       const uc = p.unitCounts;
       const unitSub = uc && (uc.digitisedUnits != null || uc.plannedUnits != null)
-        ? `<div class="tbl-sub">${esc(uc.digitisedUnits ?? 0)}${uc.plannedUnits ? ` / ${esc(uc.plannedUnits)}` : ''} units</div>`
+        ? `<div class="tbl-sub">${esc(uc.digitisedUnits ?? 0)}${uc.plannedUnits ? ` / ${esc(uc.plannedUnits)}` : ''} units${hasRasterUnitEstimates(p.id) ? ' · includes area estimates' : ''}</div>`
         : '';
       return `
         <tr>

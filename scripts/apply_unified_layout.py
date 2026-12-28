@@ -476,6 +476,12 @@ def main() -> None:
         + [ensure_fields(dict(b)) for b in dwh.get("buildings", [])]
         + [ensure_fields(dict(b)) for b in edrms_dig.get("buildings", [])]
     )
+    # Raster extraction estimates apartment counts from roof area. These
+    # components are not a verified schedule of individual dwellings.
+    raster_prefixes = ('V4-BM-BLDG-', 'V3-TW1-BLDG-', 'V3-TW2-BLDG-', 'V3-V32-BLDG-')
+    for b in new_dev_buildings:
+        if b.get('id', '').startswith(raster_prefixes) and (b.get('unitCount') or 0) > 1:
+            b['unitCountBasis'] = 'estimated_from_raster_area'
     from trace_v3 import trace_tilia_hartwoods
     trace_tilia_hartwoods(new_dev_buildings, all_tfs['tilia_greenway_view'])
     for b in new_dev_buildings:

@@ -151,3 +151,7 @@ After a geometry audit, regenerate the conflict register with
 overlap and carriageway conflict with source links and evidence requirements.
 Use `--check` to verify it. Add a specific review note only after examining
 the matching source. Do not treat a raster component ID as a sales plot number.
+
+Raster apartment counts are estimated from component area. Preserve
+`unitCountBasis` in published records and show the estimate label in plot
+and source-plan views. Use approved schedules for verified unit counts.
