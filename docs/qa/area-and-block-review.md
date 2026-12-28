@@ -50,3 +50,13 @@ source transform as the lawn, and passes the road and building checks.
 The sales sheet shows one labelled 335 bay west of the yellow roof and
 two 336 bays in the western column of the adjoining north court. The
 neighbouring column is excluded from 336. All three pass display checks.
+
+## R8 Plot 337 angled roof
+
+The sales sheet places the angled roof east of the 336/337 parking court.
+The previous nearby OSM match covered part of that court in the sheet
+projection. The display trace now follows the printed roof and retains the
+old OSM footprint as a separate reference. Plot identity, construction status,
+postcode and UPRN remain unverified. Two 337 bays are traced. The garden
+boundary still needs review. Source inventory counts are calculated from the
+published geometry classifications.

@@ -343,6 +343,40 @@ def _build_parcel_summary(plots: list[dict], *, extra_types: list[str] | None = 
 def main() -> None:
     dp_existing = json.load(open(DATA / "developer-plans.json", encoding="utf-8"))
     wg = json.load(open(DATA / "willow-grove-plots.json", encoding="utf-8"))
+    # Explicit source trace of the angled R8 plot 337 roof. The old
+    # footprint included part of the neighbouring numbered parking court.
+    # Reapply from source pixels on every run to keep regeneration stable.
+    roof_tf = json.load(open(REPO / "scripts/developer_plans_locked.json", encoding="utf-8"))["transforms"]["barratt_r8_r9"]
+    for plot in wg["plots"]:
+        if plot["id"] == "V2-BARRATT-337":
+            pixels = [(1400,216),(1418,216),(1421,212),(1441,229),
+                      (1441,232),(1426,247),(1417,240),(1400,240)]
+            fp = [[round(v, 2) for v in gu.apply_tf(roof_tf, *q)] for q in pixels]
+            # Keep the OSM evidence separate from the illustrative display trace.
+            # The old OSM match does not establish the identity of this roof.
+            plot["osmFootprintReference"] = {
+                "wayId": 1502853468,
+                "footprint": [[45.9,-191.8],[40.8,-193.6],[41.9,-196.6],
+                              [40.4,-199.5],[45.2,-202.0],[47.7,-197.2]],
+                "note": "Previous nearby construction match; plot identity requires verification."
+            }
+            plot["footprint"] = fp
+            plot["x"], plot["z"] = [round(v, 2) for v in gu.polygon_centroid(fp)]
+            plot["lat"] = round(ORIGIN_LAT - plot["z"] / M_PER_LAT, 6)
+            plot["lon"] = round(ORIGIN_LON + plot["x"] / M_PER_LON, 6)
+            plot["widthM"], plot["depthM"] = 10.0, 8.6
+            plot["geometryAccuracy"] = "site_plan_gcp_aligned"
+            plot["geometryConfidence"] = "developer_illustrative"
+            plot["osmBuildingId"] = None
+            plot["postcode"] = None
+            plot["uprn"] = None
+            for source in plot.get("sources", []):
+                if source.get("url") == "https://www.openstreetmap.org/way/1502853468":
+                    source["label"] = "Nearby OpenStreetMap construction reference (identity unverified)"
+            plot["constructionStatus"] = "unknown"
+            plot["constructionObservedAt"] = None
+            plot["constructionNote"] = "Nearby OSM construction feature is retained as a reference; plot identity is unverified."
+            plot["geometryNote"] = "Indicative angled roof traced from Barratt R8/R9 sales sheet beside the 336/337 parking court."
     ctx = json.load(open(DATA / "town-context.json", encoding="utf-8"))
     gw = json.load(open(SCRATCH / "gw_digitised.json", encoding="utf-8"))
     other = json.load(open(SCRATCH / "other_developers_digitised.json", encoding="utf-8"))
@@ -1080,6 +1114,8 @@ def main() -> None:
                 ]
             }
 
+    wg["metadata"]["osmMatchedCount"] = sum(p.get("geometryAccuracy") == "osm_footprint_matched" for p in wg["plots"])
+    wg["metadata"]["gcpAlignedOnlyCount"] = sum(p.get("geometryAccuracy") == "site_plan_gcp_aligned" for p in wg["plots"])
     # Save willow-grove-plots.json (zero pipeline displacement)
     (DATA / "willow-grove-plots.json").write_text(json.dumps(wg, separators=(",", ":")), encoding="utf-8")
 

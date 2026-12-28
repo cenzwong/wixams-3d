@@ -443,3 +443,7 @@ of the 234 row. Keep the shared row edge and bay dividers consistent.
 
 For the northern R8 court, separate the 336 column from the neighbouring
 337 marks. Plot 335 has one identifiable marked bay west of the yellow roof.
+
+For the angled R8 337 roof, compare the source roof and both parking columns.
+Keep previous OSM evidence separate when replacing a footprint with a
+schematic trace. Update geometry classifications and source summary counts.
