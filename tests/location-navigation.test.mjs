@@ -47,3 +47,9 @@ test('SVG plot clicks and budget selections use the shared navigation path',()=>
   assert.match(svg,/poly\.addEventListener\('click', \(\) => navigate\('plot:'\+p\.id\)\)/);
   assert.match(svg,/budget\.panel\.open = false;\s*navigate\('plot:'\+p\.id\);/);
 });
+
+test('SVG Plot 476 shortcut resolves to the same plot location as a direct selection',()=>{
+  const svg=readFileSync('src/scene/svgFallback.js','utf8');
+  assert.match(svg,/if \(id === '476'\) id = 'plot:V2-BARRATT-476'/);
+  assert.match(svg,/selection = place === '476' \? 'plot:V2-BARRATT-476' : place/);
+});
