@@ -67,3 +67,5 @@ At the 301–302 turn inspect 1B crop (1080,300), 220 × 170 px and the rear cro
 At plot 300 inspect the rear garden between the pink roof and 303. Use 1B crop (1240,330), 220 × 180 px at 300%. The 299 roof and the 300 parking still need individual review. Avoid treating the roof bounding rectangle as a surveyed footprint.
 
 For the 298–299 south row inspect the 1B crop at (1320,365), 280 × 180 px and parking crop at (1350,490), 160 × 105 px. Trace the side-by-side bays below the roof edges. Check the neighbouring roof before accepting the rear garden. Run the 298–299 regression.
+
+For the yellow and blue shared roofs at 294–297 inspect 1B bounds (1460,465) to (1650,595). Parking is side-by-side, with two labels per plot. Use the separate parking crop at (1460,540), 150 × 90 px. Match 294–295 to the 31B IDs and keep the R8 records separate. Review the 298–297 garden seam before accepting the trace.

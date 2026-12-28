@@ -83,6 +83,42 @@ def trace_larch_side_bays(data):
                 sitePlanId=p["sitePlanId"],pts=ring))
 
 
+def trace_larch_pairs(data):
+    from georef_utils import apply_tf
+    tf = json.loads((REPO / "scripts/developer_plans_locked.json").read_text())["transforms"]["barratt_31_1b"]
+    plots = json.loads((DST.parent / "willow-grove-plots.json").read_text())["plots"]
+    def pt(q):
+        return [round(v,2) for v in apply_tf(tf,*q)]
+    tails = {297: [(1526.25, 471.25), (1496.25, 465.0), (1480.0, 477.5)], 296: [(1555.0, 485.0), (1526.25, 471.25)], 295: [(1587.5, 500.0), (1560.0, 489.5), (1555.0, 502.5)], 294: [(1615.0, 517.5), (1587.5, 500.0)]}
+    for number,tail in tails.items():
+        id="V2-BARRATT-"+("31B-" if number in (294,295) else "")+str(number)
+        p=next(p for p in plots if p["id"]==id)
+        pts=p["footprint"][:2]+[pt(q) for q in tail]
+        area=abs(sum(x*v-u*z for (x,z),(u,v) in zip(pts,pts[1:]+pts[:1])))/2
+        data["gardens"].append(dict(id="GDN-1B-"+str(number),plotId=p["id"],pts=pts,
+            areaM2=round(area,1),sitePlanId=p["sitePlanId"],tone=number%3,
+            aspectDeg=(p["orientationDeg"]+180)%360,aspectDir="S",
+            geometryNote="Indicative enclosure from Barratt 1B Larch Drive."))
+        for a,b in zip(pts[1:],pts[2:]+pts[:1]):
+            data["fences"].append(dict(kind="timber_fence",p0=a,p1=b))
+
+    # The source labels two adjacent spaces for each house.
+    for number,corners in {
+        297: [(20,24),(140,66),(101,179),(-20,137)],
+        296: [(147,68),(260,108),(220,221),(106,180)],
+        295: [(291,126),(400,164),(359,280),(250,240)],
+        294: [(403,166),(510,204),(469,317),(362,279)],
+    }.items():
+        id="V2-BARRATT-"+("31B-" if number in (294,295) else "")+str(number)
+        p=next(p for p in plots if p["id"]==id)
+        a,b,c,d=[pt((1460+x/4,540+y/4)) for x,y in corners]
+        m=[(u+v)/2 for u,v in zip(a,b)]
+        n=[(u+v)/2 for u,v in zip(d,c)]
+        for i,ring in enumerate(((a,m,n,d),(m,b,c,n))):
+            data["driveways"].append(dict(kind="block_paving",plotId=id,bay=i+1,
+                sitePlanId=p["sitePlanId"],pts=ring))
+
+
 def trace_larch_south_pair(data):
     """Trace the south-facing pink houses and their side-by-side bays."""
     from georef_utils import apply_tf
@@ -90,7 +126,7 @@ def trace_larch_south_pair(data):
     plots = json.loads((DST.parent / "willow-grove-plots.json").read_text())["plots"]
     def pt(x,y):
         return [round(v,2) for v in apply_tf(tf,1320+x/3,365+y/3)]
-    tails={299:[(426,182),(305,153)],298:[(510,248),(426,182)]}
+    tails={299:[(426,182),(305,153)],298:[(480,337.5),(426,182)]}
     bays={298:[(315.0, 502.5), (371.25, 520.5), (431.25, 541.5), (399.0, 618.75), (352.5, 603.0), (307.5, 585.0)],299:[(153,445),(194,461),(234,477),(202,549),(161,533),(120,517)],
           298:[(314,516),(355,533),(396,549),(364,619),(323,603),(282,586)]}
     for number,tail in tails.items():
@@ -1052,6 +1088,7 @@ def main() -> None:
     if not SRC.exists():
         raise FileNotFoundError(f"Missing canonical site details source: {SRC}")
     data = json.loads(SRC.read_text(encoding="utf-8"))
+    trace_larch_pairs(data)
     trace_larch_south_pair(data)
     trace_larch_south_row(data)
     trace_larch_turn(data)

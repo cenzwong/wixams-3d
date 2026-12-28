@@ -473,3 +473,16 @@ test('Larch 298–299 retain separate side-by-side parking and rear gardens',()=
     assert.deepEqual(driveways.filter(d=>d.plotId===p.id).map(d=>d.bay),[1,2]);
   }
 });
+
+test('Larch 294–297 shared roofs retain separate rear gardens and parking',()=>{
+  const {gardens,driveways}=read('public/data/site-details.json');
+  const {plots}=read('public/data/willow-grove-plots.json');
+  for(const n of [294,295,296,297]){
+    const id='V2-BARRATT-'+(n<=295?'31B-':'')+n;
+    const p=plots.find(p=>p.id===id);
+    const g=gardens.find(g=>g.id==='GDN-1B-'+n);
+    assert.equal(g.reviewStatus,'indicative');
+    assert.deepEqual(g.pts.slice(0,2),p.footprint.slice(0,2));
+    assert.deepEqual(driveways.filter(d=>d.plotId===id).map(d=>d.bay),[1,2]);
+  }
+});
