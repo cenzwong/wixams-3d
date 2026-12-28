@@ -306,3 +306,11 @@ test('R8 234 and 333 keep the two source-sheet parking spaces',()=>{
     assert.deepEqual(bays.map(b=>b.bay).sort(),[1,2]);
   }
 });
+test('R8 244–247 distinguish tandem courts and the Daffodil Drive conflict',()=>{
+  const d=read('public/data/site-details.json');
+  for(let n=244;n<=247;n++){
+    const id='V2-BARRATT-R8-'+n;
+    assert.deepEqual(d.driveways.filter(b=>b.plotId===id&&b.bay).map(b=>b.bay).sort(),n===247?[1]:[1,2]);
+    assert.deepEqual(d.metadata.numberedBayRoadConflicts.filter(b=>b.plotId===id).map(b=>b.bay),n===247?[2]:[]);
+  }
+});

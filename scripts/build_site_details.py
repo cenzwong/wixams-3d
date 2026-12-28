@@ -371,6 +371,13 @@ def trace_r8_numbered_bays(data):
         mid=(x0+x1)/2
         bays[n]=[[(x0,y0),(mid,y0),(mid,y1),(x0,y1)],
                  [(mid,y0),(x1,y0),(x1,y1),(mid,y1)]]
+    # The three tandem courts and the adjacent side-by-side pair.
+    for n,x0,y0,x1,y1 in [(244,651,455,664,493),(245,665,455,678,494),(246,681,455,695,495)]:
+        mid=(y0+y1)/2
+        bays[n]=[[(x0,y0),(x1,y0),(x1,mid),(x0,mid)],
+                 [(x0,mid),(x1,mid),(x1,y1),(x0,y1)]]
+    bays[247]=[[(735,450),(755,450),(755,468),(735,468)],
+               [(755,450),(775,450),(775,468),(755,468)]]
     # The two bays below 234 and the angled pair north of 333.
     bays[234]=[[(359,346),(378,346),(378,359),(359,359)],
                [(378,346),(397,346),(397,359),(378,359)]]

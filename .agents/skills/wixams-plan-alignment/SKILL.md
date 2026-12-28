@@ -344,3 +344,6 @@ spaces at 272 and 273 remain withheld against Rosemary Lane. The
 Trace the two numbered spaces at 234 and the angled pair at 333.
 Keep the 333 bays above its roof edge. Plot 235 parking remains unverified
 until its individual numbered spaces can be distinguished.
+
+R8 244–246 have two tandem spaces each. Plot 247 has a side-by-side
+pair, with bay 2 withheld against Daffodil Drive pending kerb verification.
