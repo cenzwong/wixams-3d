@@ -198,3 +198,16 @@ test('R8 222–225 retain separate roofs and contiguous lawns',()=>{
   assert.deepEqual(lawn(224).pts[2],lawn(225).pts[1]);
   assert.deepEqual(lawn(224).pts[3],lawn(225).pts[0]);
 });
+test('R8 236–243 preserves shared edges and clearance decisions',()=>{
+  const plots=read('public/data/willow-grove-plots.json').plots;
+  const gardens=read('public/data/site-details.json').gardens;
+  const roof=n=>plots.find(p=>p.id===(n>=242?'V2-BARRATT-R8-':'V2-BARRATT-')+n).footprint;
+  for(const [a,b] of [[238,239],[240,241]]){
+    assert.deepEqual(roof(a)[3],roof(b)[0]);
+    assert.deepEqual(roof(a)[2],roof(b)[1]);
+  }
+  for(let n=236;n<=243;n++){
+    const g=gardens.find(g=>g.id==='GDN-R8-'+n);
+    assert.equal(g.reviewStatus,[237,242,243].includes(n)?'withheld':'indicative',String(n));
+  }
+});

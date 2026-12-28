@@ -280,3 +280,8 @@ R8 222–225 use distinct source roofs and lawns. Shared lawn edges are
 transformed from the same source vertices to avoid sliver overlaps.
 The 224/225 roof overlap is resolved. Four additional nominal road warnings
 remain open, giving 45 total. Verify kerbs independently.
+
+R8 236–243 use source roof traces with shared edges for the semi-detached
+pairs. Gardens 237 and 242 remain withheld for building clearance, and 243
+for road clearance. The 240/242 and 241/243 overlaps are resolved. There are
+46 nominal road warnings. R8-prefixed IDs must retain their original identity.
