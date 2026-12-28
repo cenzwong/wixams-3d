@@ -44,3 +44,9 @@ boundaries. It is an illustrative review aid, not a survey or proof of ownership
 The R8 sales sheet labels two side-by-side bays 235, immediately north of
 both 234 bays. The shared divider is retained. The trace uses the same
 source transform as the lawn, and passes the road and building checks.
+
+## Northern R8 parking court
+
+The sales sheet shows one labelled 335 bay west of the yellow roof and
+two 336 bays in the western column of the adjoining north court. The
+neighbouring column is excluded from 336. All three pass display checks.

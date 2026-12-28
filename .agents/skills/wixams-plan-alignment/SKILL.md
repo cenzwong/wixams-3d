@@ -440,3 +440,6 @@ are omitted. Check corner, terrace and shared-roof cases after geometry edits.
 
 For the Magnolia Way 234–235 court, trace the two printed 235 bays north
 of the 234 row. Keep the shared row edge and bay dividers consistent.
+
+For the northern R8 court, separate the 336 column from the neighbouring
+337 marks. Plot 335 has one identifiable marked bay west of the yellow roof.
