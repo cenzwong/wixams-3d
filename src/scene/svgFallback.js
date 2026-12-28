@@ -1,3 +1,4 @@
+import {locationGroups, locationOptions, trailMarkup} from '../data/locationNavigation.js';
 import {budgetPanel} from '../ui/budget.js';
 import {latLonToScene} from '../data/projection.js';
 import { DEVELOPER_STYLES, formatPlotPrice } from '../data/filters.js';
@@ -48,6 +49,7 @@ export function mountSvgFallback(stage, uiRoot, data, { reason = 'WebGL unavaila
   const greenway = parcels.filter(p => p.id.endsWith('-greenway-view'));
   const zones = greenway.length ? [{id:'greenway-view',name:'Greenway View',pts:greenway.flatMap(p=>p.pts)}] : [];
   const places = [...villages,...zones,...parcels];
+  const locationIndex = locationGroups(villages, parcels);
 
   const ROAD_STYLE = {
     trunk: { w: 11.5, c: '#565e66' },
@@ -210,11 +212,12 @@ export function mountSvgFallback(stage, uiRoot, data, { reason = 'WebGL unavaila
       <select aria-label="Go to development" id="svg-place">
         <option value="">Whole town</option>
         <option value="476">Plot 476</option>
-        ${[...villages,...zones].map(p => `<option value="${escHtml(p.id)}">${escHtml(p.name)}</option>`).join('')}
-        ${parcels.map(p => `<option value="${escHtml(p.id)}">${escHtml(p.name)} · ${escHtml(p.developer)}</option>`).join('')}
+        ${locationOptions(locationIndex).replace('<option value="">Whole town</option>', '')}
+
       </select>
       <button type="button" class="view-pill" id="svg-jump-all">Whole Town</button>
     </nav>
+    <nav id="svg-location-trail" class="location-trail" aria-label="Location breadcrumb"></nav>
     <div class="topbar__meta">
       <label class="svg-toggle"><input type="checkbox" id="svg-fence-toggle" checked /> Indicative fences</label>
       <label class="svg-toggle"><input type="checkbox" id="svg-proposed" checked /> Proposed</label>
@@ -300,6 +303,10 @@ export function mountSvgFallback(stage, uiRoot, data, { reason = 'WebGL unavaila
   }
   bar.querySelector('#svg-jump-476').onclick = () => navigate('476');
   picker.onchange = () => navigate(picker.value);
+  bar.querySelector('#svg-location-trail').addEventListener('click', e => {
+    const button = e.target.closest('[data-location]');
+    if (button) navigate(button.dataset.location === 'town' ? '' : button.dataset.location);
+  });
   bar.querySelector('#svg-jump-all').onclick = () => navigate('');
   const budget = budgetPanel([...plotNodes.keys()], refreshBudget, p => {
     budget.panel.open = false;
@@ -317,6 +324,8 @@ export function mountSvgFallback(stage, uiRoot, data, { reason = 'WebGL unavaila
   function restore(refocus = true) {
     const hash = new URLSearchParams(location.hash.slice(1));
     selection = hash.get('place') || '';
+    const trail = bar.querySelector('#svg-location-trail');
+    trail.innerHTML = selection === '476' ? '<button type="button" data-location="town">Whole town</button> / <span aria-current="location">Plot 476</span>' : trailMarkup(locationIndex, selection);
     if (refocus) {
       if (selection === '476') show476();
       else goToPlace(selection);
