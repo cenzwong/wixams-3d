@@ -46,7 +46,7 @@ Publisher links are representative resources. Exact elevations and image reuse r
 | Bellway Homes | The Tanner | 2 | 0 |
 | Bellway Homes | The Wainwright | 1 | 0 |
 | Bellway Homes | The Weaver | 2 | 0 |
-| David Wilson Homes | Archford | 6 | 0 |
+| David Wilson Homes | Archford | 6 | 6 |
 | David Wilson Homes | Avondale | 9 | 0 |
 | David Wilson Homes | Bayswater | 16 | 0 |
 | David Wilson Homes | Belstead | 4 | 0 |
@@ -61,14 +61,14 @@ Publisher links are representative resources. Exact elevations and image reuse r
 | David Wilson Homes | Hadley | 6 | 0 |
 | David Wilson Homes | Hereford | 1 | 0 |
 | David Wilson Homes | Hertford | 18 | 0 |
-| David Wilson Homes | Holden | 25 | 0 |
-| David Wilson Homes | Ingleby | 24 | 0 |
+| David Wilson Homes | Holden | 25 | 25 |
+| David Wilson Homes | Ingleby | 24 | 24 |
 | David Wilson Homes | Kennett | 15 | 15 |
 | David Wilson Homes | Kirkdale | 8 | 0 |
 | David Wilson Homes | Manning | 10 | 0 |
 | David Wilson Homes | Moreton | 17 | 0 |
 | David Wilson Homes | Parkin | 3 | 0 |
-| David Wilson Homes | Wilford | 3 | 0 |
+| David Wilson Homes | Wilford | 3 | 3 |
 | David Wilson Homes | Willow Grove Semi / Terrace | 3 | 0 |
 | David Wilson Homes | Wincham 2 | 4 | 0 |
 | David Wilson Homes | Wixams Falkirk | 1 | 0 |

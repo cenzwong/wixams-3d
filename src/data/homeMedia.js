@@ -7,6 +7,10 @@ const types = new Map([
 ]);
 
 const dwhTypes = new Map([
+  ['Holden', 'https://www.dwh.co.uk/range/the-holden/'],
+  ['Ingleby', 'https://www.dwh.co.uk/range/the-ingleby/'],
+  ['Wilford', 'https://www.dwh.co.uk/range/the-wilford/'],
+  ['Archford', 'https://www.dwh.co.uk/range/the-archford/'],
   ['Kennett', 'https://www.dwh.co.uk/range/the-kennett/'],
   ['Greenwood', 'https://www.dwh.co.uk/range/the-greenwood/'],
 ]);
