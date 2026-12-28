@@ -1985,3 +1985,6 @@ body.is-clean-view .detail-panel {
 .location-trail { display: flex; align-items: center; flex-wrap: wrap; gap: 4px; margin: 7px 0; font-size: 11px; color: #52675d; }
 .location-trail button { border: 0; background: transparent; color: #276a56; text-decoration: underline; cursor: pointer; padding: 3px; font: inherit; }
 .location-trail [aria-current] { font-weight: 650; }
+
+.location-picker[hidden] { display: none; }
+#svg-plot { max-width: 100%; padding: 6px; }
