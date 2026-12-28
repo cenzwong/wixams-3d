@@ -375,6 +375,15 @@ def trace_r8_numbered_bays(data):
         top=((a[0]+b[0])/2,(a[1]+b[1])/2)
         bottom=((d[0]+c[0])/2,(d[1]+c[1])/2)
         bays[n]=[[a,top,bottom,d],[top,b,c,bottom]]
+    # R8 courts at the bend, each with two printed spaces.
+    for n,a,b,c,d in [
+        (150,(1552,657),(1570,643),(1586,658),(1567,673)),
+        (151,(1587,618),(1598,604),(1614,617),(1602,633)),
+        (152,(1604,589),(1615,579),(1630,591),(1618,606)),
+    ]:
+        top=((a[0]+b[0])/2,(a[1]+b[1])/2)
+        bottom=((d[0]+c[0])/2,(d[1]+c[1])/2)
+        bays[n]=[[a,top,bottom,d],[top,b,c,bottom]]
     # Two diagonal courts along the Bellflower Road bend.
     for n,a,b,c,d in [
         (142,(1463,534),(1497,556),(1490,565),(1456,543)),
