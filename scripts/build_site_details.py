@@ -323,6 +323,9 @@ def trace_r8_south_frontage(data):
         320: [(1188,406),(1187,425),(1231,425),(1232,405)],
         321: [(1189,382),(1188,400),(1232,402),(1232,382)],
         322: [(1190,365),(1189,382),(1232,382),(1232,365)],
+        330: [(1232,421),(1253,422),(1253,458),(1232,457)],
+        331: [(1253,422),(1275,423),(1278,459),(1253,458)],
+        332: [(1279,425),(1306,426),(1310,460),(1278,459)],
     }
     for n,ring in gardens.items():
         p=next(p for p in plots if p["id"] in (f"V2-BARRATT-{n}",f"V2-BARRATT-R8-{n}"))
@@ -335,6 +338,9 @@ def trace_r8_south_frontage(data):
             # Use the registered rear wall as the shared garden edge.
             f=p["footprint"]
             pts=[f[1],f[2],pts[2],pts[3]]
+        if n in (330, 331, 332):
+            f=p["footprint"]
+            pts=[f[3],f[2],pts[2],pts[3]]
         if n == 154:
             f=p["footprint"]
             pts=[f[3],f[2],f[1],f[0],pt((1304,706)),pt((1343,706))]
@@ -354,7 +360,7 @@ def trace_r8_south_frontage(data):
             sitePlanId=p["sitePlanId"],tone=n%3,aspectDeg=aspect,aspectDir=direction,
             geometryNote="Indicative lawn from the R8/R9 sheet. Legal boundaries unverified."))
         for i,(a,b) in enumerate(zip(pts,pts[1:]+pts[:1])):
-            if n == 154 and i < 3:
+            if (n in (319, 320, 321, 322, 330, 331, 332) and i == 0) or (n == 154 and i < 3):
                 continue
             data["fences"].append(dict(kind="timber_fence",p0=a,p1=b))
 
