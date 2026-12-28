@@ -108,3 +108,10 @@ the 154 fence segments. The outlines remain indicative.
 Traced the 406–407 lawns against the rear walls and the two labelled
 parking spaces at 407–409. The 407 court was inset to clear both roofs.
 The 406 parking marks and 408–409 lawns remain for separate review.
+
+## Hazel Road 406–409 follow-up
+
+The 408–409 lawns follow the registered rear walls and source-sheet
+outer edges. Plot 406 has two separate parking marks beside 402; tracing
+them individually avoids crossing its roof. All four lawns and parking
+pairs pass the display checks.

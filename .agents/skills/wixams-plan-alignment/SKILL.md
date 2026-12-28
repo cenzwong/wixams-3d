@@ -414,3 +414,7 @@ Keep the 1B source transform separate from R8. Trace the stepped 406–407
 lawn boundary and the numbered 407–409 tandem courts. Check the narrow
 roof gaps against both adjoining footprints. Use a unique trace function
 name and verify each trace is called once.
+
+Trace the two 406 marks individually. A single quadrilateral spanning
+both crosses the neighbouring 402 roof. Check outbuildings and source
+edges when tracing the 408–409 lawns.

@@ -714,6 +714,8 @@ def trace_hazel_1b_end(data):
     tails={
         406: [(969,596),(974,593),(994,621),(979,633),(961,640),(945,638),(931,626)],
         407: [(1013,568),(1026,594),(1001,622),(974,593),(969,596)],
+        408: [(1087,559),(1053,581),(1033,550)],
+        409: [(1145,533),(1109,557),(1088,521)],
     }
     for n,tail in tails.items():
         p=next(p for p in plots if p["id"]==f"V2-BARRATT-{n}")
@@ -727,6 +729,13 @@ def trace_hazel_1b_end(data):
             geometryNote="Indicative rear lawn from Barratt 1B Hazel Road."))
         for a,b in zip(pts[1:],pts[2:]+pts[:1]):
             data["fences"].append(dict(kind="timber_fence",p0=a,p1=b))
+    p=next(p for p in plots if p["id"]=="V2-BARRATT-406")
+    for i,ring in enumerate([
+        [(950,654),(965,643),(976,652),(961,664)],
+        [(982,633),(999,620),(1009,630),(995,641)],
+    ]):
+        data["driveways"].append(dict(kind="block_paving",plotId=p["id"],bay=i+1,
+            sitePlanId=p["sitePlanId"],pts=[pt(q) for q in ring]))
     for n,corners in [
         (407,[(930,536),(940,527),(975,578),(964,588)]),
         (408,[(978,510),(991,501),(1020,546),(1007,556)]),
