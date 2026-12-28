@@ -213,3 +213,8 @@ withheld after a building conflict; inspect adjacent footprints before
 publishing. Plot 155 is labelled on the sheet but lacks a matching home
 record. Do not create a home from the label alone. The 154 nominal OSM road
 warning requires a surveyed kerb before changing the road.
+
+R8 west row 157–161 uses source-traced roofs. Only lawn 160 passes the
+current display checks. Lawns 157–159 and 161 remain withheld for building
+conflicts. Reconcile adjacent OSM buildings against independent evidence
+before releasing these lawns. Do not move the road to clear a warning.

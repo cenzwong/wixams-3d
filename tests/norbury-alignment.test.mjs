@@ -311,7 +311,7 @@ test('park frontage keeps the DWH party walls and the Barratt gardens separate',
     assert.equal(g.reviewStatus,'indicative',g.id);
     assert.equal(driveways.filter(d=>d.plotId===g.plotId && d.bay).length,2);
   }
-  assert.deepEqual(gardens.filter(g=>g.reviewStatus==='withheld' && g.conflict!=='shared block').map(g=>g.id),['GDN-R8-154']);
+  assert.deepEqual(gardens.filter(g=>g.reviewStatus==='withheld' && g.conflict!=='shared block').map(g=>g.id),['GDN-R8-154','GDN-R8-157','GDN-R8-158','GDN-R8-159','GDN-R8-161']);
 });
 
 test('southern terraces share party walls and both parking courts join their streets',()=>{
