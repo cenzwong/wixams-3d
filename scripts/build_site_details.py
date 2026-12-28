@@ -327,13 +327,27 @@ def trace_r8_south_frontage(data):
             # The source lawn starts at the rear wall. Use the registered
             # wall endpoints to avoid a thin overlap with the roof.
             pts=[p["footprint"][-1],p["footprint"][-2],pt((566,625)),pt((538,625))]
+        if n == 154:
+            f=p["footprint"]
+            pts=[f[3],f[2],f[1],f[0],pt((1304,706)),pt((1343,706))]
+        elif n == 237:
+            f=p["footprint"]
+            pts=[f[2],f[1],pt((562,318)),pt((568,345))]
+        elif n == 245:
+            f=p["footprint"]
+            pts=[f[0],f[3],pt((698,520)),pt((697,499))]
+        elif n == 265:
+            f=p["footprint"]
+            pts=[f[0],f[1],pt((850,478)),pt((850,443)),pt((820,443))]
         area=abs(sum(x*v-u*z for (x,z),(u,v) in zip(pts,pts[1:]+pts[:1])))/2
         a=p["orientationDeg"]+180
         aspect,direction=compass_dir(math.sin(math.radians(a)),-math.cos(math.radians(a)))
         data["gardens"].append(dict(id=f"GDN-R8-{n}",plotId=p["id"],pts=pts,areaM2=round(area,1),
             sitePlanId=p["sitePlanId"],tone=n%3,aspectDeg=aspect,aspectDir=direction,
             geometryNote="Indicative lawn from the R8/R9 sheet. Legal boundaries unverified."))
-        for a,b in zip(pts,pts[1:]+pts[:1]):
+        for i,(a,b) in enumerate(zip(pts,pts[1:]+pts[:1])):
+            if n == 154 and i < 3:
+                continue
             data["fences"].append(dict(kind="timber_fence",p0=a,p1=b))
 
 
