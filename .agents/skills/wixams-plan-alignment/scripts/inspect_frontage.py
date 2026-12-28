@@ -18,7 +18,10 @@ def main():
     parser.add_argument('sheet', help='Transform key, e.g. barratt_31_2b')
     parser.add_argument('box', nargs=4, type=float, metavar='PX', help='left top right bottom')
     parser.add_argument('--raw', action='store_true', help='Include withheld and inferred lawns')
+    parser.add_argument('--plot', action='append', default=[], help='Exact plot ID; repeat to select multiple plots')
+    parser.add_argument('--conflicts', action='store_true', help='Report withheld numbered bays from metadata')
     args = parser.parse_args()
+    selected = set(args.plot)
     transforms = read('scripts/developer_plans_locked.json')['transforms']
     if args.sheet not in transforms:
         parser.error('Unknown sheet. Available keys include ' + ', '.join(sorted(transforms)))
@@ -38,14 +41,27 @@ def main():
 
     for name in ('willow-grove-plots', 'developer-plans'):
         for p in read(f'public/data/{name}.json')['plots']:
-            show(p['id'], p.get('footprint'))
+            if not selected or p['id'] in selected:
+                show(p['id'], p.get('footprint'))
     details = read('public/data/site-details.json')
     for g in details['gardens']:
+        if selected and g.get('plotId') not in selected:
+            continue
         if args.raw or g.get('reviewStatus') == 'indicative':
             show(f"{g['id']} {g.get('plotId')} {g.get('reviewStatus')} {g.get('conflict','')}", g['pts'])
     for d in details['driveways']:
+        if selected and d.get('plotId') not in selected:
+            continue
         if d.get('bay'):
             show(f"{d.get('plotId') or d.get('blockId')} bay {d['bay']}", d['pts'])
+    if args.conflicts:
+        # Withheld bays have no published polygon. Their metadata cannot be
+        # spatially filtered by the box, so identify them explicitly.
+        for conflict in details.get('metadata', {}).get('numberedBayRoadConflicts', []):
+            if selected and conflict.get('plotId') not in selected:
+                continue
+            print(f"Withheld bay {conflict['plotId']} bay {conflict['bay']} "
+                  f"road {conflict['roadId']} (metadata only; outside box filter)")
     for road in read('public/data/town-context.json')['roads']:
         show(f"Road {road.get('id',road.get('name'))}",road['pts'])
 
