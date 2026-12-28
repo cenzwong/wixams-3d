@@ -4,6 +4,15 @@ export function changedBudgetValues(values, defaults) {
   return Object.fromEntries(Object.entries(values).filter(([key,value])=>value !== defaults[key]));
 }
 
+// Only link to web sources. Area references remain explicitly unverified.
+export function areaEvidenceLinks(reference) {
+  if (!Array.isArray(reference?.sources)) return [];
+  return [...new Set(reference.sources)].filter(source => {
+    if (typeof source !== 'string') return false;
+    try { return new URL(source).protocol === 'https:'; } catch { return false; }
+  });
+}
+
 export function budgetPanel(plots, refresh, select, compact=false) {
   const panel = document.createElement('details');
   panel.className = 'budget-panel';
@@ -99,6 +108,24 @@ export function budgetPanel(plots, refresh, select, compact=false) {
           (row.rate ? ' · £'+Math.round(row.rate)+(row.highRate!==row.rate?'–'+Math.round(row.highRate):'')+'/ft²' : '');
         button.onclick = () => select(p);
         list.append(button);
+        if (row.areaEstimated && p.areaReference) {
+          const evidence = document.createElement('details');
+          const summary = document.createElement('summary');
+          summary.textContent = 'Area evidence';
+          evidence.append(summary);
+          const note = document.createElement('p');
+          note.textContent = p.areaReference.basis || 'Reference area, unverified for this plot.';
+          evidence.append(note);
+          for (const [index, url] of areaEvidenceLinks(p.areaReference).entries()) {
+            const link = document.createElement('a');
+            link.href = url;
+            link.textContent = 'Source '+(index+1);
+            link.target = '_blank';
+            link.rel = 'noopener noreferrer';
+            evidence.append(link, document.createTextNode(' '));
+          }
+          list.append(evidence);
+        }
       }
       shown += 30;
       if(shown < rows.length) {
