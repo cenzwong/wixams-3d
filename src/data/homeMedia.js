@@ -6,7 +6,12 @@ const types = new Map([
   ['The Hartwood', new Set(['80','81','82','83','84','111','144','145'])],
 ]);
 
+// Plot pages and a publisher brochure are representative references only.
 const barrattTypes = new Map([
+  ['Camberley', 'https://www.barratthomes.co.uk/new-homes/dev001355-willow-grove/plot-321-h7514321/'],
+  ['Hale', 'https://www.barratthomes.co.uk/new-homes/dev-002642-monkton-gardens/plot-33-h813633/'],
+  ['Hesketh', 'https://assets.barratthomes.co.uk/pdfbrochures/h644401.pdf#page=13'],
+  ['Ennerdale', 'https://www.barratthomes.co.uk/new-homes/dev003000-kensington-gate/plot-85-ha40985/'],
   ['Kingsville', 'https://www.barratthomes.co.uk/range/the-kingsville/'],
   ['Woodcote', 'https://www.barratthomes.co.uk/range/the-woodcote/'],
   ['Alderney', 'https://www.barratthomes.co.uk/range/the-alderney/'],

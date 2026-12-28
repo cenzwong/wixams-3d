@@ -52,3 +52,13 @@ test('Brook Meadows resources remain scoped to Bellway',()=>{
   assert.match(homeMediaForPlot(p).url,/bellway.co.uk/);
   assert.equal(homeMediaForPlot({...p,sitePlanId:'other'}),null);
 });
+
+
+test('additional Barratt references stay within the mapped developer and sales plans',()=>{
+  for(const houseType of ['Camberley','Hale','Hesketh','Ennerdale']) {
+    const p={developer:'Barratt Homes',houseType,sitePlanId:'v2-barratt-r8r9-2025-sales'};
+    assert.match(homeMediaForPlot(p).url,/barratthomes.co.uk/);
+    assert.equal(homeMediaForPlot({...p,sitePlanId:'other'}),null);
+    assert.equal(homeMediaForPlot({...p,developer:'David Wilson Homes'}),null);
+  }
+});
