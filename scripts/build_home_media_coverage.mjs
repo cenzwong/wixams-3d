@@ -10,6 +10,7 @@ export function homeMediaCoverage(plots) {
   for (const plot of plots) {
     // Planning blocks and generic tenure labels do not identify a house type.
     if (!plot.houseType || !plot.developer || plot.isProposed ||
+        /\((?:Built\/OSM|Under Construction)\)|^Affordable (?:Home|Apartments)\b/i.test(plot.houseType) ||
         /(?:^| )(?:house|houses|apartments|block|blocks|semi\s*\/\s*terrace)$/i.test(plot.houseType)) continue;
     const variant = plot.elevationVariant || null;
     const key = JSON.stringify([plot.developer, plot.houseType, variant]);
