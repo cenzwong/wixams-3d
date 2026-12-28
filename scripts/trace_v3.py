@@ -137,3 +137,22 @@ def trace_cromwell_ph2_roofs(buildings, transform):
                  depthM=round(max(math.dist(fp[0],fp[1]),math.dist(fp[1],fp[2])),2),
                  orientationDeg=round(math.degrees(math.atan2(dx,-dz))%360,1),
                  geometryNote='Indicative roof outline traced from the Cromwell Place Phase 2 sheet. Component identity and walls unverified.')
+
+
+def trace_brook_meadows_block(buildings, transform):
+    """Exclude the adjacent yellow roof from the pink Brook Meadows block."""
+    import math
+    from georef_utils import polygon_centroid
+
+    corners = [(641,631),(695,629),(698,690),(644,692)]
+    for b in buildings:
+        if b.get('id') != 'V4-BM-BLDG-3' or b.get('sitePlanId') != 'v4-bellway-brook-meadows-2026':
+            continue
+        fp = [[round(v,2) for v in apply_tf(transform,x,y)] for x,y in corners]
+        x,z = polygon_centroid(fp)
+        dx,dz = fp[1][0]-fp[0][0], fp[1][1]-fp[0][1]
+        b.update(x=round(x,2), z=round(z,2), footprint=fp,
+                 widthM=round(min(math.dist(fp[0],fp[1]),math.dist(fp[1],fp[2])),2),
+                 depthM=round(max(math.dist(fp[0],fp[1]),math.dist(fp[1],fp[2])),2),
+                 orientationDeg=round(math.degrees(math.atan2(dx,-dz))%360,1),
+                 geometryNote='Indicative pink roof block traced on the May 2026 sales sheet. Plot identity and wall lines unverified.')

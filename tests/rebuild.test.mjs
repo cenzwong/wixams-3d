@@ -27,6 +27,7 @@ test('zero-nudge invariant: digitised raw buildings match developer-plans.json w
       if (file === 'gw_digitised.json' && (b.id === 'GV-APT-156-163' ||
           /^V3-GW-TILIA-(78|80|81|82|83|84|151|152|153|154|155)$/.test(b.id))) continue;
       if (file === 'other_developers_digitised.json' && /^V3-TW2-BLDG-(27|31)$/.test(b.id)) continue;
+      if (file === 'other_developers_digitised.json' && b.id === 'V4-BM-BLDG-3') continue;
       const q = outById.get(b.id);
       if (!q) continue; // dropped cross-plan duplicate
       const delta = Math.hypot((b.x ?? 0) - (q.x ?? 0), (b.z ?? 0) - (q.z ?? 0));

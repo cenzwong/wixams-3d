@@ -10,7 +10,7 @@
       "developer_site_plan": 5
     },
     "kerbOnlyHits": 37,
-    "genuineBuildingOverlaps": 20,
+    "genuineBuildingOverlaps": 19,
     "sharedWallContacts": 25,
     "zeroNudgeChecked": 1158,
     "zeroNudgeDisplaced": 0,
@@ -914,16 +914,9 @@
     "maxDeltaM": 0.0
   },
   "buildingOverlaps": {
-    "genuineOverlaps": 20,
+    "genuineOverlaps": 19,
     "sharedWallContacts": 25,
     "topGenuine": [
-      {
-        "a": "V4-BM-BLDG-2",
-        "b": "V4-BM-BLDG-3",
-        "areaM2": 11.17,
-        "minAreaFrac": 0.083,
-        "samePlan": true
-      },
       {
         "a": "V2-BARRATT-224",
         "b": "V2-BARRATT-225",

@@ -160,3 +160,7 @@ For Cromwell Phase 2, the reviewed 27/31 raster envelopes use source
 vertices on `taylor_wimpey_cromwell_ph2.jpg`. Apply the same trace in
 the zero-nudge audit and test the inverse projection with
 `tests/cromwell-roofs.test.mjs`. Component IDs do not certify plot identity.
+
+For Brook Meadows, the reviewed pink block excludes the adjacent yellow
+roof. Reproduce the source trace in `trace_brook_meadows_block` and run
+`tests/brook-meadows-roof.test.mjs`. Its raster ID does not identify a sales plot.
