@@ -450,7 +450,8 @@ schematic trace. Update geometry classifications and source summary counts.
 
 ### Display reviewed private outlines
 
-Use the shared reviewed garden and boundary selectors in both renderers,
-including planting. Unreviewed and withheld geometry must remain hidden.
-For R8 337, the candidate rear lawn intersects nearby OSM way 1501405668.
-Resolve the source registration and building identity before publishing it.
+Validate private outlines in the shared data loader. Require a plot ID,
+source sheet and valid coordinates. Match each boundary to a unique exposed
+edge of a reviewed garden. Walk collisions consume the same loaded data.
+For R8 337, resolve the overlap with nearby OSM way 1501405668 before
+publishing a garden boundary.

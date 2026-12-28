@@ -20,10 +20,9 @@ for (const width of [390,1440]) test('SVG parcel fit and history at '+width+'px'
   const points = [[1.23,2.34],[121,0],[110,220]];
   mountSvgFallback(stage,node(),{
     developerParcels:[{id:'tilia',name:'Greenway View',pts:points}],
-    siteDetails:{gardens:[{pts:points,reviewStatus:'indicative'},{pts:points,reviewStatus:'withheld'}],fences:[{p0:points[0],p1:points[1],reviewStatus:'indicative'}]}
+    siteDetails:{gardens:[{pts:points}],fences:[{p0:points[0],p1:points[1]}]}
   });
   assert.equal(nodes.get('#svg-lawns').children[0].points,'1.23,2.34 121,0 110,220');
-  assert.equal(nodes.get('#svg-lawns').children.length, 1);
   const picker=nodes.get('#svg-place');
   picker.value='tilia';
   picker.onchange();

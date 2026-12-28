@@ -63,8 +63,8 @@ published geometry classifications.
 
 ### Plot 337 garden conflict
 
-The candidate rear lawn on the sales sheet intersects the nearby OSM
-building way 1501405668 in the current registration. Its legal boundary and
-building identity remain unverified. No 337 lawn or fence is published.
-Both renderers now display only indicative reviewed garden and boundary records;
-other landscape records remain available for source review in the data.
+The candidate rear lawn on the sales sheet intersects nearby OSM building
+way 1501405668 in the current registration. Building identity and the
+legal boundary remain unverified. No 337 lawn or fence is displayed.
+The shared data loader validates source-backed garden outlines and only
+publishes unique exposed fence edges to all views and walking collisions.

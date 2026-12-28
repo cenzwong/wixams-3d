@@ -35,7 +35,19 @@ export async function loadWixamsData(onProgress) {
 // Keep source candidates in the dataset for QA. All views, including walking
 // collisions and the area readout, consume the same published geometry.
 export function reviewedSiteDetails(details) {
-  const indicative = feature => feature.reviewStatus === 'indicative';
-  return {...details, gardens: details.gardens.filter(indicative),
-    fences: details.fences.filter(indicative)};
+  const point = p => Array.isArray(p) && p.length === 2 && p.every(Number.isFinite);
+  const key = (a,b) => JSON.stringify([a,b].sort());
+  const gardens = (details.gardens || []).filter(g =>
+    g.reviewStatus === 'indicative' && g.plotId && g.sourceSheet &&
+    !g.conflict && !g.blockId && Array.isArray(g.pts) &&
+    g.pts.length >= 3 && g.pts.every(point));
+  // The first edge is the house wall. Only exposed edges may be fences.
+  const exposed = new Set();
+  for (const {pts} of gardens) {
+    for (let i=1; i<pts.length; i++) exposed.add(key(pts[i],pts[(i+1)%pts.length]));
+  }
+  const fences = (details.fences || []).filter(f =>
+    f.reviewStatus === 'indicative' && point(f.p0) && point(f.p1) &&
+    exposed.delete(key(f.p0,f.p1)));
+  return {...details, gardens, fences};
 }
