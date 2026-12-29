@@ -1174,6 +1174,27 @@ def main() -> None:
                 pts[i] = [round(w,2) for w in gu.apply_tf(r8_tf,1110,797)]
                 road.setdefault("alignmentSource", "Barratt R8/R9 May 2025 sales sheet, indicative access junction")
 
+    # Sunflower Road turns east at the 154 court. The old centreline
+    # crosses the roof; retain the shared corner on the source asphalt.
+    sunflower_adjustments = [
+        ((1331,798),(1360,805)), ((1335,697),(1360,697)),
+        ((1340,652),(1360,652)), ((1331,600),(1355,600)),
+        ((1314,567),(1320,570)), ((1378,799),(1378,805)),
+        ((1399,792),(1399,800)), ((1274,796),(1274,805)),
+    ]
+    for road in all_merged_roads:
+        pts = road.get("pts") or []
+        changed = False
+        for i, point in enumerate(pts):
+            u,v = gu.inv_tf(r8_tf,*point)
+            for (ou,ov),(nu,nv) in sunflower_adjustments:
+                if math.hypot(u-ou,v-ov)<1.5:
+                    pts[i] = [round(w,2) for w in gu.apply_tf(r8_tf,nu,nv)]
+                    changed = True
+                    break
+        if changed:
+            road.setdefault("alignmentSource", "Barratt R8/R9 May 2025 sales sheet, local indicative centreline")
+
     plan_roads = [
         r for r in all_merged_roads
         if r.get("source") in ("developer_site_plan", "masterplan_2025")

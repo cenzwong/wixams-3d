@@ -4,12 +4,12 @@
     "willowGrovePlots": 341,
     "developerPlanPlots": 1165,
     "totalRoads": 1290,
-    "carriagewayHits": 30,
+    "carriagewayHits": 28,
     "carriagewayHitsBySource": {
-      "osm": 25,
+      "osm": 23,
       "developer_site_plan": 5
     },
-    "kerbOnlyHits": 43,
+    "kerbOnlyHits": 44,
     "genuineBuildingOverlaps": 4,
     "sharedWallContacts": 24,
     "zeroNudgeChecked": 1159,
@@ -28,7 +28,7 @@
     "dwh-31-ph2": 1,
     "greenway-view": 1,
     "parcel-32": 2,
-    "r8-r9": 15,
+    "r8-r9": 13,
     "royal-gardens": 6
   },
   "carriagewayHits": [
@@ -109,19 +109,6 @@
       "cls": "tertiary",
       "widthM": 6.8,
       "depthM": 3.06
-    },
-    {
-      "id": "V2-BARRATT-154",
-      "parcel": "r8-r9",
-      "sitePlanId": "v2-barratt-r8r9-2025-sales",
-      "roadIndex": 366,
-      "segmentIndex": 0,
-      "roadId": null,
-      "roadName": "Sunflower Road",
-      "source": "osm",
-      "cls": "residential",
-      "widthM": 5.5,
-      "depthM": 2.75
     },
     {
       "id": "V2-BARRATT-190",
@@ -278,19 +265,6 @@
       "cls": "residential",
       "widthM": 5.5,
       "depthM": 1.481
-    },
-    {
-      "id": "V2-BARRATT-170",
-      "parcel": "r8-r9",
-      "sitePlanId": "v2-barratt-r8r9-2025-sales",
-      "roadIndex": 378,
-      "segmentIndex": 2,
-      "roadId": null,
-      "roadName": "Sunflower Road",
-      "source": "osm",
-      "cls": "residential",
-      "widthM": 5.5,
-      "depthM": 1.377
     },
     {
       "id": "V2-BARRATT-31P2-4",
@@ -783,6 +757,18 @@
       "source": "developer_site_plan",
       "cls": "residential",
       "depthM": 0.493
+    },
+    {
+      "id": "V2-BARRATT-170",
+      "parcel": "r8-r9",
+      "sitePlanId": "v2-barratt-r8r9-2025-sales",
+      "roadIndex": 378,
+      "segmentIndex": 2,
+      "roadId": null,
+      "roadName": "Sunflower Road",
+      "source": "osm",
+      "cls": "residential",
+      "depthM": 0.342
     },
     {
       "id": "V3-GW-TILIA-85",

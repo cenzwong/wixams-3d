@@ -77,7 +77,7 @@ test('R8 145–153 retain separate indicative lawns and traced roofs',()=>{
     assert.equal(gardens.find(g=>g.id==='GDN-R8-'+n).reviewStatus,'indicative');
   }
 });
-test('R8 154 and 156 use source roofs with a withheld conflicting lawn',()=>{
+test('R8 154 and 156 use source roofs with conservative lawns',()=>{
   const plots=read('public/data/willow-grove-plots.json').plots;
   const gardens=read('public/data/site-details.json').gardens;
   for(const n of [154,156]){
@@ -86,7 +86,7 @@ test('R8 154 and 156 use source roofs with a withheld conflicting lawn',()=>{
     assert.equal(p.constructionStatus,'unknown');
   }
   assert.equal(gardens.find(g=>g.id==='GDN-R8-156'),undefined);
-  assert.equal(gardens.find(g=>g.id==='GDN-R8-154').reviewStatus,'withheld');
+  assert.equal(gardens.find(g=>g.id==='GDN-R8-154').reviewStatus,'indicative');
 });
 
 test('R8 west row retains source roofs and withholds conflicting lawns',()=>{

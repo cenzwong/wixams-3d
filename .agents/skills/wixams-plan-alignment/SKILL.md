@@ -498,3 +498,6 @@ test conflict formatting and keep live checks for the published bays.
 
 Trace the access lane behind 164–167 along the source carriageway.
 Keep the shared east junction connected and audit the roof clearance.
+
+For the Sunflower Road corner, compare the asphalt around 154 and 170.
+Move the shared corner nodes and recheck lawn visibility after regeneration.
