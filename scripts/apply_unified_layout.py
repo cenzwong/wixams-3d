@@ -1152,6 +1152,19 @@ def main() -> None:
         if changed:
             road["alignmentSource"] = "Barratt R8/R9 May 2025 sales sheet, local indicative centreline"
 
+    # The unlabelled access lane south of 164–167 follows the brown
+    # carriageway, not the straight OSM chord across the rear roof edges.
+    for road in all_merged_roads:
+        pts = road.get("pts") or []
+        if road.get("name") or road.get("cls") != "residential" or len(pts) != 2:
+            continue
+        uv = [gu.inv_tf(r8_tf,*p) for p in pts]
+        ends = [(1110,791),(918,775)]
+        if all(math.hypot(u-x,v-y)<2 for (u,v),(x,y) in zip(uv,ends)):
+            pts[1:1] = [[round(w,2) for w in gu.apply_tf(r8_tf,u,v)]
+                        for u,v in [(1060,794),(1010,792),(965,790),(934,784)]]
+            road["alignmentSource"] = "Barratt R8/R9 May 2025 sales sheet, indicative access lane"
+
     plan_roads = [
         r for r in all_merged_roads
         if r.get("source") in ("developer_site_plan", "masterplan_2025")
