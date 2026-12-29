@@ -7,7 +7,7 @@ Snapshot date: **2026-12-22** | Version `1.0`
 - **Total catalogued plans / gaps:** 47
 - **Georeferenced raster overlays:** 35 (committed under `public/site-plans/`)
 - **Plan Coverage:** saved+georef=35, saved_only=4, url_only=4, missing=2, superseded=2
-- **Model Coverage:** complete=17, partial=11, roads/parcel=3, outline=1, conceptual=2, none=13
+- **Model Coverage:** complete=16, partial=11, roads/parcel=3, outline=2, conceptual=2, none=13
 - **Superseded OSM buildings (hidden in Future Build-out, preserved for Present Day):** 0
 - **Partially georeferenced (roads / conceptual blocks):** 0
 - **Catalogued, not yet georeferenced:** 8

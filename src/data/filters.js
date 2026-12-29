@@ -62,6 +62,7 @@ export const CONFIDENCE_STYLES = {
 };
 
 export const ACCURACY_STYLES = {
+  site_plan_plot_boundary: { label: 'Site-plan plot boundary', color: '#728b82', hex: 0x728b82 },
   osm_footprint_matched: { label: 'OSM Footprint Matched', color: '#236b54', hex: 0x236b54 },
   site_plan_gcp_aligned: { label: 'Site-Plan GCP Aligned', color: '#c4832b', hex: 0xc4832b },
   masterplan_conceptual: { label: 'Masterplan Conceptual', color: '#5c7f99', hex: 0x5c7f99 },

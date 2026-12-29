@@ -25,10 +25,10 @@
         "superseded": 2
       },
       "modelCoverage": {
-        "completeFootprints": 17,
+        "completeFootprints": 16,
         "partialFootprints": 11,
         "roadsAndParcelOnly": 3,
-        "parcelOutlineOnly": 1,
+        "parcelOutlineOnly": 2,
         "conceptualMassing": 2,
         "none": 13
       },
@@ -8319,7 +8319,7 @@
       "coverageStatus": "georeferenced_overlay",
       "geometryConfidence": "developer_illustrative",
       "planningStatus": "reserved_matters_approved",
-      "plotDigitisationStatus": "complete_footprints",
+      "plotDigitisationStatus": "plot_boundaries_only",
       "overlayAsset": {
         "localPath": "./site-plans/abbey_royal_gardens_ph1_2.jpg",
         "imageSize": [
@@ -8399,12 +8399,12 @@
           }
         ],
         "checkMedianM": 1.88,
-        "warning": "151 exact vector building polygons extracted from #landmark-plots (46 overlapping OSM buildings suppressed in Future Build-out). Roofs/heights are schematic.",
+        "warning": "151 vector plot boundaries from #landmark-plots. Separate roof outlines and heights are unverified.",
         "uncertaintyNote": null
       },
       "notes": "Original vector SVG 06253-03 committed in public/site-plans/ alongside rasterised overlay.",
       "planCoverage": "saved_georeferenced",
-      "modelCoverage": "complete_footprints",
+      "modelCoverage": "parcel_outline_only",
       "unitCounts": {
         "plannedUnits": 203,
         "digitisedUnits": 196,

@@ -949,7 +949,7 @@ def build_inventory() -> dict:
             "coverageStatus": "georeferenced_overlay",
             "geometryConfidence": "developer_illustrative",
             "planningStatus": "reserved_matters_approved",
-            "plotDigitisationStatus": "complete_footprints",
+            "plotDigitisationStatus": "plot_boundaries_only",
             "overlayAsset": {
                 "localPath": "./site-plans/abbey_royal_gardens_ph1_2.jpg",
                 "imageSize": [1243, 2048],
@@ -958,7 +958,7 @@ def build_inventory() -> dict:
             "alignment": overlay_align(
                 "abbey_royal_gardens", 1243, 2048,
                 "2D similarity fit to 6 OSM road junctions + 3 held-out check points",
-                "151 exact vector building polygons extracted from #landmark-plots (46 overlapping OSM buildings suppressed in Future Build-out). Roofs/heights are schematic.",
+                "151 vector plot boundaries from #landmark-plots. Separate roof outlines and heights are unverified.",
             ),
             "notes": "Original vector SVG 06253-03 committed in public/site-plans/ alongside rasterised overlay.",
         },
@@ -1692,7 +1692,7 @@ def build_inventory() -> dict:
         "v3-tilia-hopkins-greenway-view-2025": ("complete_footprints", 168),
         "v3-tilia-greenway-view-key": ("complete_footprints", 63),
         "v3-hopkins-greenway-view-key": ("complete_footprints", 63),
-        "v3-abbey-royal-gardens-svg": ("complete_footprints", 203),
+        "v3-abbey-royal-gardens-svg": ("parcel_outline_only", 203),
         "v3-taylor-wimpey-ph1": ("partial_footprints", 77),
         "v3-taylor-wimpey-ph2": ("complete_footprints", 90),
         "v3-vistry-parcel32-archives-2025": ("partial_footprints", 133),

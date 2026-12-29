@@ -552,7 +552,7 @@ registered OSM garage conflicts. Inspect the 319 garage conflict
 before assigning its spaces. Keep single marked spaces such as 334
 separate from paired spaces.
 
-For Abbey Royal Gardens, match SVG lawn polygons to a unique house
-by a substantial shared edge. Check for competing buildings and
-multiple lawns per house. Retain the source revision and withhold
-any polygon failing the display checks. Do not infer fences.
+For Abbey Royal Gardens, inspect the source layers visually before
+classifying landmark-plots. These polygons describe whole plots.
+Keep them flat and selectable until roof and lawn outlines can be
+verified separately. Adjacency alone cannot establish ownership.

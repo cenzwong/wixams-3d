@@ -409,6 +409,7 @@ export function buildPlotLayer(allPlots = [], { siteDetails = null } = {}) {
     } else {
       const pts = plot.footprint;
       if (!pts || pts.length < 3) continue;
+      const isPlotBoundary = plot.geometryAccuracy === 'site_plan_plot_boundary';
       const isApt = plot.propertyType === 'Apartments';
       const isGarage = plot.propertyType === 'Garage';
       const totalH = isGarage
@@ -420,13 +421,13 @@ export function buildPlotLayer(allPlots = [], { siteDetails = null } = {}) {
       const eaveH = isProposed ? totalH : isApt ? totalH - roofCapH : Math.max(isGarage ? 2.25 : 3.7, totalH - roofCapH);
       const hHash = hashPlotId(plot.houseType || plot.id);
       const useGable = isGarage || (hHash & 1) === 0;
-      const roofGeo = plot.roadConflict || isProposed
+      const roofGeo = plot.roadConflict || isProposed || isPlotBoundary
         ? null
         : isApt
           ? makeApartmentParapet(pts, eaveH, roofCapH)
           : makeFootprintRoof(pts, eaveH, roofCapH, { isGarage, gableEnds: useGable });
       const wallH = roofGeo ? eaveH - 0.03 : totalH;
-      const wallGeo = makeFootprintExtrusion(pts, plot.roadConflict ? 0.04 : wallH, plot.roadConflict ? 0.28 : 0);
+      const wallGeo = makeFootprintExtrusion(pts, isPlotBoundary ? 0.05 : plot.roadConflict ? 0.04 : wallH, plot.roadConflict ? 0.28 : 0);
 
       const pHash = hashPlotId(plot.id);
       if (isProposed) {
@@ -499,6 +500,11 @@ export function buildPlotLayer(allPlots = [], { siteDetails = null } = {}) {
     e.bodyMesh.visible = vis;
     if (e.roofMesh) e.roofMesh.visible = vis;
     if (!vis) return;
+
+    if (e.plot.geometryAccuracy === 'site_plan_plot_boundary') {
+      e.bodyMesh.material = getMat(0x728b82, 0.9, isSel || isHov ? 0.75 : 0.25);
+      return;
+    }
 
     if (e.plot.roadConflict) {
       const opacity = isSel || isHov ? 0.65 : !e.matched || buildingsFaded ? 0.12 : 0.36;

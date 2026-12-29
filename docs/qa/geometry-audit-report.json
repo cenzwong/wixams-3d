@@ -4,14 +4,14 @@
     "willowGrovePlots": 341,
     "developerPlanPlots": 1165,
     "totalRoads": 1290,
-    "carriagewayHits": 13,
+    "carriagewayHits": 7,
     "carriagewayHitsBySource": {
-      "osm": 10,
-      "developer_site_plan": 3
+      "developer_site_plan": 3,
+      "osm": 4
     },
-    "kerbOnlyHits": 47,
+    "kerbOnlyHits": 41,
     "genuineBuildingOverlaps": 4,
-    "sharedWallContacts": 24,
+    "sharedWallContacts": 14,
     "zeroNudgeChecked": 1159,
     "zeroNudgeDisplaced": 0,
     "zeroNudgeMaxDeltaM": 0.0,
@@ -27,23 +27,9 @@
     "dwh-31-ph2": 1,
     "greenway-view": 1,
     "parcel-32": 2,
-    "r8-r9": 3,
-    "royal-gardens": 6
+    "r8-r9": 3
   },
   "carriagewayHits": [
-    {
-      "id": "V3-ABBEY-9",
-      "parcel": "royal-gardens",
-      "sitePlanId": "v3-abbey-royal-gardens-svg",
-      "roadIndex": 105,
-      "segmentIndex": 1,
-      "roadId": null,
-      "roadName": null,
-      "source": "osm",
-      "cls": "tertiary",
-      "widthM": 6.8,
-      "depthM": 3.4
-    },
     {
       "id": "V3-V32-BLDG-29",
       "parcel": "parcel-32",
@@ -58,19 +44,6 @@
       "depthM": 3.4
     },
     {
-      "id": "V3-ABBEY-8",
-      "parcel": "royal-gardens",
-      "sitePlanId": "v3-abbey-royal-gardens-svg",
-      "roadIndex": 105,
-      "segmentIndex": 1,
-      "roadId": null,
-      "roadName": null,
-      "source": "osm",
-      "cls": "tertiary",
-      "widthM": 6.8,
-      "depthM": 3.265
-    },
-    {
       "id": "V3-GW-HOPKINS-28",
       "parcel": "greenway-view",
       "sitePlanId": "v3-tilia-hopkins-greenway-view-2025",
@@ -82,45 +55,6 @@
       "cls": "residential",
       "widthM": 5.5,
       "depthM": 2.75
-    },
-    {
-      "id": "V3-ABBEY-2",
-      "parcel": "royal-gardens",
-      "sitePlanId": "v3-abbey-royal-gardens-svg",
-      "roadIndex": 118,
-      "segmentIndex": 11,
-      "roadId": null,
-      "roadName": "Meadow Road",
-      "source": "osm",
-      "cls": "tertiary",
-      "widthM": 6.8,
-      "depthM": 2.74
-    },
-    {
-      "id": "V3-ABBEY-1",
-      "parcel": "royal-gardens",
-      "sitePlanId": "v3-abbey-royal-gardens-svg",
-      "roadIndex": 118,
-      "segmentIndex": 11,
-      "roadId": null,
-      "roadName": "Meadow Road",
-      "source": "osm",
-      "cls": "tertiary",
-      "widthM": 6.8,
-      "depthM": 2.673
-    },
-    {
-      "id": "V3-ABBEY-7",
-      "parcel": "royal-gardens",
-      "sitePlanId": "v3-abbey-royal-gardens-svg",
-      "roadIndex": 118,
-      "segmentIndex": 10,
-      "roadId": null,
-      "roadName": "Meadow Road",
-      "source": "osm",
-      "cls": "tertiary",
-      "widthM": 6.8,
-      "depthM": 2.322
     },
     {
       "id": "V2-BARRATT-31P2-4",
@@ -160,19 +94,6 @@
       "cls": "residential",
       "widthM": 5.5,
       "depthM": 0.944
-    },
-    {
-      "id": "V3-ABBEY-6",
-      "parcel": "royal-gardens",
-      "sitePlanId": "v3-abbey-royal-gardens-svg",
-      "roadIndex": 118,
-      "segmentIndex": 9,
-      "roadId": null,
-      "roadName": "Meadow Road",
-      "source": "osm",
-      "cls": "tertiary",
-      "widthM": 6.8,
-      "depthM": 0.702
     },
     {
       "id": "V2-BARRATT-190",
@@ -323,18 +244,6 @@
       "depthM": 0.966
     },
     {
-      "id": "V3-ABBEY-5",
-      "parcel": "royal-gardens",
-      "sitePlanId": "v3-abbey-royal-gardens-svg",
-      "roadIndex": 118,
-      "segmentIndex": 9,
-      "roadId": null,
-      "roadName": "Meadow Road",
-      "source": "osm",
-      "cls": "tertiary",
-      "depthM": 0.931
-    },
-    {
       "id": "V3-GW-TILIA-128",
       "parcel": "greenway-view",
       "sitePlanId": "v3-tilia-hopkins-greenway-view-2025",
@@ -407,18 +316,6 @@
       "depthM": 0.759
     },
     {
-      "id": "V3-ABBEY-140",
-      "parcel": "royal-gardens",
-      "sitePlanId": "v3-abbey-royal-gardens-svg",
-      "roadIndex": 1274,
-      "segmentIndex": 6,
-      "roadId": "rg-north-loop",
-      "roadName": "Royal Gardens North Loop",
-      "source": "developer_site_plan",
-      "cls": "residential",
-      "depthM": 0.752
-    },
-    {
       "id": "V2-BARRATT-164",
       "parcel": "r8-r9",
       "sitePlanId": "v2-barratt-r8r9-2025-sales",
@@ -467,18 +364,6 @@
       "depthM": 0.705
     },
     {
-      "id": "V3-ABBEY-134",
-      "parcel": "royal-gardens",
-      "sitePlanId": "v3-abbey-royal-gardens-svg",
-      "roadIndex": 1274,
-      "segmentIndex": 5,
-      "roadId": "rg-north-loop",
-      "roadName": "Royal Gardens North Loop",
-      "source": "developer_site_plan",
-      "cls": "residential",
-      "depthM": 0.639
-    },
-    {
       "id": "V4-BM-BUILT-1504152554",
       "parcel": "brook-meadows",
       "sitePlanId": "v4-bellway-brook-meadows-2026",
@@ -525,18 +410,6 @@
       "source": "osm",
       "cls": "residential",
       "depthM": 0.54
-    },
-    {
-      "id": "V3-ABBEY-139",
-      "parcel": "royal-gardens",
-      "sitePlanId": "v3-abbey-royal-gardens-svg",
-      "roadIndex": 1274,
-      "segmentIndex": 6,
-      "roadId": "rg-north-loop",
-      "roadName": "Royal Gardens North Loop",
-      "source": "developer_site_plan",
-      "cls": "residential",
-      "depthM": 0.534
     },
     {
       "id": "V2-BARRATT-165",
@@ -659,18 +532,6 @@
       "depthM": 0.289
     },
     {
-      "id": "V3-ABBEY-138",
-      "parcel": "royal-gardens",
-      "sitePlanId": "v3-abbey-royal-gardens-svg",
-      "roadIndex": 1274,
-      "segmentIndex": 6,
-      "roadId": "rg-north-loop",
-      "roadName": "Royal Gardens North Loop",
-      "source": "developer_site_plan",
-      "cls": "residential",
-      "depthM": 0.264
-    },
-    {
       "id": "V2-DWH-R1A-5",
       "parcel": "dwh-r1a",
       "sitePlanId": "v2-dwh-willow-grove-r1a",
@@ -717,18 +578,6 @@
       "source": "developer_site_plan",
       "cls": "residential",
       "depthM": 0.171
-    },
-    {
-      "id": "V3-ABBEY-4",
-      "parcel": "royal-gardens",
-      "sitePlanId": "v3-abbey-royal-gardens-svg",
-      "roadIndex": 118,
-      "segmentIndex": 9,
-      "roadId": null,
-      "roadName": "Meadow Road",
-      "source": "osm",
-      "cls": "tertiary",
-      "depthM": 0.154
     },
     {
       "id": "V2-BARRATT-517",
@@ -904,7 +753,7 @@
   },
   "buildingOverlaps": {
     "genuineOverlaps": 4,
-    "sharedWallContacts": 24,
+    "sharedWallContacts": 14,
     "topGenuine": [
       {
         "a": "V3-GW-HOPKINS-10",

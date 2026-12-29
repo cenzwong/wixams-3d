@@ -551,6 +551,10 @@ def main() -> None:
     trace_parcel31_ph2_roofs(new_dev_buildings, all_tfs['dwh_barratt_parcel31_ph2'])
     trace_brook_meadows_block(new_dev_buildings, all_tfs['bellway_brook_meadows'])
     for b in new_dev_buildings:
+        if b.get("sitePlanId") == "v3-abbey-royal-gardens-svg":
+            b["geometryAccuracy"] = "site_plan_plot_boundary"
+            b["geometryNote"] = "SVG landmark-plots is a plot boundary. Roof and garden outlines require separate verification."
+            b["planningNote"] = "Approved layout 06253-03 plot boundary. Roof geometry and height are unverified."
         if b.get("sitePlanId") == "v3-vistry-parcel32-archives-2025" and b.get("propertyType") == "Garage":
             b["propertyType"] = "House"
             b["houseType"] = "Parcel 3.2 North House"
@@ -628,6 +632,8 @@ def main() -> None:
         dup_frac = 0.0
         for op, obb, area_o in kept_dev_bbs:
             if op.get("sitePlanId") == p.get("sitePlanId"):
+                continue
+            if "site_plan_plot_boundary" in (p.get("geometryAccuracy"), op.get("geometryAccuracy")):
                 continue
             if bb[1] < obb[0] or obb[1] < bb[0] or bb[3] < obb[2] or obb[3] < bb[2]:
                 continue
@@ -1474,7 +1480,7 @@ def main() -> None:
         fp = p.get("footprint")
         if not fp or len(fp) < 3:
             continue
-        if p.get("geometryAccuracy") == "osm_footprint_matched":
+        if p.get("geometryAccuracy") in ("osm_footprint_matched", "site_plan_plot_boundary"):
             continue
         xs = [pt[0] for pt in fp]; zs = [pt[1] for pt in fp]
         dev_polys.append((p.get("sitePlanId") or "dev", fp, min(xs), max(xs), min(zs), max(zs)))

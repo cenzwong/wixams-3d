@@ -63,6 +63,8 @@ def check_building_vs_roads(plots: list[dict], roads: list[dict]) -> tuple[list[
     kerb_only_hits: list[dict] = []
 
     for p in plots:
+        if p.get("geometryAccuracy") == "site_plan_plot_boundary":
+            continue
         fp = p.get("footprint")
         if not fp or len(fp) < 3:
             continue
@@ -172,6 +174,8 @@ def check_building_overlaps(plots: list[dict]) -> dict:
     """Compute exact intersection areas for all plot/building pairs."""
     bbs = []
     for p in plots:
+        if p.get("geometryAccuracy") == "site_plan_plot_boundary":
+            continue
         fp = p.get("footprint")
         if fp and len(fp) >= 3:
             bbs.append((p, rc.bbox_pts(fp, 0.0), rc.polygon_area(fp)))

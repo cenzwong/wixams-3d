@@ -342,7 +342,7 @@ test('Zero active Future Build-out OSM buildings overlap digitised developer foo
   const supCount = ctx.buildings.filter((b) => Boolean(b.sup)).length;
   assert.equal(supCount, 0, 'Future-only town-context.json should not ship superseded OSM buildings');
 
-  const devBbs = dp.plots.map((p) => {
+  const devBbs = dp.plots.filter(p => p.geometryAccuracy !== 'site_plan_plot_boundary').map((p) => {
     const xs = p.footprint.map((pt) => pt[0]);
     const zs = p.footprint.map((pt) => pt[1]);
     return { id: p.id, fp: p.footprint, x0: Math.min(...xs), x1: Math.max(...xs), z0: Math.min(...zs), z1: Math.max(...zs) };

@@ -17,6 +17,7 @@ test('published audit exposes outstanding plan review flags',()=>{
   const plots=['willow-grove-plots','developer-plans'].flatMap(name=>
     JSON.parse(readFileSync('public/data/'+name+'.json','utf8')).plots);
   const counts=planReviewCounts(audit,plots);
-  assert.ok(counts.get('v3-abbey-royal-gardens-svg')?.roads>0);
+  assert.equal(counts.get('v3-abbey-royal-gardens-svg')?.roads ?? 0, 0);
+  assert.ok([...counts.values()].some(c=>c.roads>0));
   assert.ok([...counts.values()].some(c=>c.roofs>0));
 });

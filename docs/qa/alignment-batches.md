@@ -12,7 +12,7 @@ Rebuilt by `npm run data`. Linked means one indicative garden and at least one n
 | v2-dwh-barratt-parcel31-ph2 | 204 | 10 | 0 | 0 | 4 | 190 |
 | v2-dwh-willow-grove | 103 | 0 | 0 | 0 | 1 | 102 |
 | v2-dwh-willow-grove-r1a | 169 | 0 | 0 | 0 | 1 | 168 |
-| v3-abbey-royal-gardens-svg | 151 | 0 | 2 | 0 | 15 | 134 |
+| v3-abbey-royal-gardens-svg | 151 | 0 | 0 | 0 | 15 | 136 |
 | v3-taylor-wimpey-ph1 | 37 | 0 | 0 | 0 | 12 | 25 |
 | v3-taylor-wimpey-ph2 | 78 | 0 | 0 | 0 | 5 | 73 |
 | v3-tilia-hopkins-greenway-view-2025 | 153 | 0 | 0 | 0 | 2 | 151 |
@@ -22,15 +22,10 @@ Rebuilt by `npm run data`. Linked means one indicative garden and at least one n
 
 ## Private boundaries
 
-325 indicative gardens and 1153 unique fence segments pass the display checks. 1374 inferred garden records stay off the map. A null revision means the sheet revision is unconfirmed.
+323 indicative gardens and 1141 unique fence segments pass the display checks. 1380 inferred garden records stay off the map. A null revision means the sheet revision is unconfirmed.
 
 Withheld traces
 
-- GDN-ABBEY-V3-ABBEY-74 (building)
-- GDN-ABBEY-V3-ABBEY-8 (building)
-- GDN-ABBEY-V3-ABBEY-1 (building)
-- GDN-ABBEY-V3-ABBEY-6 (building)
-- GDN-ABBEY-V3-ABBEY-3 (building)
 - GDN-R8-271 (numbered bay)
 - GDN-R8-328 (building)
 - GDN-R8-329 (building)
@@ -181,10 +176,6 @@ Four separate roof corners test local sheet agreement. They cannot establish sur
 
 - V2-DWH-R1A-BUILT-1502768024
 
-### v3-abbey-royal-gardens-svg · garden_only
-
-- V3-ABBEY-50, V3-ABBEY-65
-
 ### v3-abbey-royal-gardens-svg · unreviewed
 
 - V3-ABBEY-1, V3-ABBEY-10, V3-ABBEY-100, V3-ABBEY-101, V3-ABBEY-102, V3-ABBEY-103, V3-ABBEY-104, V3-ABBEY-106, V3-ABBEY-108, V3-ABBEY-109, V3-ABBEY-11, V3-ABBEY-110
@@ -194,11 +185,11 @@ Four separate roof corners test local sheet agreement. They cannot establish sur
 - V3-ABBEY-146, V3-ABBEY-147, V3-ABBEY-148, V3-ABBEY-149, V3-ABBEY-15, V3-ABBEY-150, V3-ABBEY-151, V3-ABBEY-16, V3-ABBEY-18, V3-ABBEY-19, V3-ABBEY-2, V3-ABBEY-20
 - V3-ABBEY-21, V3-ABBEY-23, V3-ABBEY-24, V3-ABBEY-25, V3-ABBEY-26, V3-ABBEY-28, V3-ABBEY-29, V3-ABBEY-3, V3-ABBEY-30, V3-ABBEY-31, V3-ABBEY-32, V3-ABBEY-33
 - V3-ABBEY-35, V3-ABBEY-36, V3-ABBEY-37, V3-ABBEY-38, V3-ABBEY-39, V3-ABBEY-4, V3-ABBEY-40, V3-ABBEY-41, V3-ABBEY-42, V3-ABBEY-43, V3-ABBEY-44, V3-ABBEY-45
-- V3-ABBEY-46, V3-ABBEY-47, V3-ABBEY-48, V3-ABBEY-49, V3-ABBEY-5, V3-ABBEY-51, V3-ABBEY-52, V3-ABBEY-54, V3-ABBEY-55, V3-ABBEY-56, V3-ABBEY-57, V3-ABBEY-6
-- V3-ABBEY-60, V3-ABBEY-61, V3-ABBEY-62, V3-ABBEY-63, V3-ABBEY-64, V3-ABBEY-66, V3-ABBEY-67, V3-ABBEY-68, V3-ABBEY-7, V3-ABBEY-71, V3-ABBEY-72, V3-ABBEY-73
-- V3-ABBEY-74, V3-ABBEY-75, V3-ABBEY-76, V3-ABBEY-77, V3-ABBEY-78, V3-ABBEY-79, V3-ABBEY-8, V3-ABBEY-80, V3-ABBEY-81, V3-ABBEY-82, V3-ABBEY-83, V3-ABBEY-84
-- V3-ABBEY-85, V3-ABBEY-86, V3-ABBEY-87, V3-ABBEY-88, V3-ABBEY-89, V3-ABBEY-9, V3-ABBEY-90, V3-ABBEY-92, V3-ABBEY-93, V3-ABBEY-95, V3-ABBEY-96, V3-ABBEY-97
-- V3-ABBEY-98, V3-ABBEY-99
+- V3-ABBEY-46, V3-ABBEY-47, V3-ABBEY-48, V3-ABBEY-49, V3-ABBEY-5, V3-ABBEY-50, V3-ABBEY-51, V3-ABBEY-52, V3-ABBEY-54, V3-ABBEY-55, V3-ABBEY-56, V3-ABBEY-57
+- V3-ABBEY-6, V3-ABBEY-60, V3-ABBEY-61, V3-ABBEY-62, V3-ABBEY-63, V3-ABBEY-64, V3-ABBEY-65, V3-ABBEY-66, V3-ABBEY-67, V3-ABBEY-68, V3-ABBEY-7, V3-ABBEY-71
+- V3-ABBEY-72, V3-ABBEY-73, V3-ABBEY-74, V3-ABBEY-75, V3-ABBEY-76, V3-ABBEY-77, V3-ABBEY-78, V3-ABBEY-79, V3-ABBEY-8, V3-ABBEY-80, V3-ABBEY-81, V3-ABBEY-82
+- V3-ABBEY-83, V3-ABBEY-84, V3-ABBEY-85, V3-ABBEY-86, V3-ABBEY-87, V3-ABBEY-88, V3-ABBEY-89, V3-ABBEY-9, V3-ABBEY-90, V3-ABBEY-92, V3-ABBEY-93, V3-ABBEY-95
+- V3-ABBEY-96, V3-ABBEY-97, V3-ABBEY-98, V3-ABBEY-99
 
 ### v3-abbey-royal-gardens-svg · shared_review
 

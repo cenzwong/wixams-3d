@@ -160,13 +160,15 @@ export function mountSvgFallback(stage, uiRoot, data, { reason = 'WebGL unavaila
   for (const p of plots) {
     if (!p.footprint?.length) continue;
     const isHero = p.id === 'V2-BARRATT-476';
+    const isPlotBoundary = p.geometryAccuracy === 'site_plan_plot_boundary';
     const color = isHero ? '#1d6f56' : (DEVELOPER_STYLES[p.developer]?.color || '#7892a8');
     const poly = el('polygon', {
       points: ptsAttr(p.footprint),
       fill: p.roadConflict ? '#f59e0b' : color,
-      'fill-opacity': p.roadConflict ? '0.36' : p.isProposed ? '0.68' : '0.92',
+      'fill-opacity': isPlotBoundary ? '0.25' : p.roadConflict ? '0.36' : p.isProposed ? '0.68' : '0.92',
       stroke: isHero ? '#0f3f31' : '#26302d',
       'stroke-width': isHero ? '1.8' : '0.6',
+      'stroke-dasharray': isPlotBoundary ? '2 2' : null,
       class: 'svg-clickable',
     });
     poly.addEventListener('click', () => navigate('plot:'+p.id));

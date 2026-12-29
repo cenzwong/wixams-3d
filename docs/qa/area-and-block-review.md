@@ -78,11 +78,10 @@ clearance. The two 319 marks overlap nearby OSM way 1502853458 in the current
 registration and remain unassigned. Visitor spaces marked V are excluded.
 Private gardens in this row still need review.
 
-## Royal Gardens vector lawn review
+## Royal Gardens vector boundary review
 
-The Abbey 06253-03 SVG contains lawn polygons and building outlines.
-The publisher links a lawn only when one house shares at least 2 m
-of a near-collinear edge and the house has only one candidate lawn.
-The display checks still withhold polygons intersecting buildings,
-roads or another garden. The linked shape is indicative and does
-not establish ownership. No fences are inferred from the colour fill.
+The Abbey 06253-03 SVG landmark-plots polygons describe whole plots.
+They cannot establish roof or private lawn geometry. A visual overlay
+confirmed that adjacent green polygons can belong to a different
+numbered plot. Keep these records as flat plot outlines until separate
+roof and garden geometry can be verified.

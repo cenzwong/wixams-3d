@@ -22,7 +22,7 @@ export function obstacles(plots,context,details,showFences=()=>true) {
         grid.get(k).push(poly);
       }
   }
-  for(const p of plots) if(!p.roadConflict) add(p.footprint);
+  for(const p of plots) if(!p.roadConflict && p.geometryAccuracy !== 'site_plan_plot_boundary') add(p.footprint);
   for(const b of [...context.buildings,...context.waterPolys,...details.ponds]) add(b.pts);
   for(const f of details.fences) {
     const line=[f.p0,f.p1];

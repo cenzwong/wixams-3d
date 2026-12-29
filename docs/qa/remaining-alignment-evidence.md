@@ -6,14 +6,16 @@ The generated [geometry audit](geometry-audit-report.md) and [conflict register]
 
 | Model records | Evidence needed before changing geometry |
 | --- | --- |
-| V3-ABBEY-1, V3-ABBEY-2, V3-ABBEY-6, V3-ABBEY-7 | Royal Gardens roof polygons come from the Abbey vector. Meadow Road is an OSM centreline with a nominal width. Obtain the matching vector carriageway edges and register them against the local roofs before moving the road. |
-| V3-ABBEY-8, V3-ABBEY-9 | The unnamed tertiary road also intersects the model roofs. Check the original vector road extent and phase boundary against OSM way geometry. Do not shift the registered roofs to clear an unverified centreline. |
 | V3-V32-BLDG-29, V3-V32-BLDG-36 | Compare the Vistry approved layout and Greenway View spine / north-loop drawings at the seam. Separate registrations can disagree. Obtain matching revisions and shared control points before moving either network. |
 | V3-GW-HOPKINS-28 | Confirm the roof identity against the original plot schedule and west-link road edge. The joint raster alone does not establish a reliable unit assignment. |
 | V2-BARRATT-318 | The matched OSM building is close to Rosemary Lane. Compare the surveyed kerb and the current building outline; the sales sheet and nominal road width cannot establish the remaining clearance. |
 | V2-BARRATT-31P2-4 | Check the Rowan Road junction on approved drawing V41009-102-O. The OSM spur crosses the model frontage; confirm whether it represents carriageway, access or paving before clipping it. |
 | V2-BARRATT-189, V2-BARRATT-190 | The east-west Orchid court follows the brown strip on the sales sheet. Obtain kerb edges to resolve the shallow residual against the nominal road width. |
 | V2-BARRATT-193 | The Magnolia approach has been traced locally. Check the shared corner kerb and the matched roof before adjusting the remaining shallow contact. |
+
+## Royal Gardens
+
+The 06253-03 landmark-plots layer contains whole plot boundaries. These are excluded from roof and carriageway checks until separate roof outlines are verified. The former Abbey roof/road flags cannot establish building conflicts.
 
 ## Roof review
 

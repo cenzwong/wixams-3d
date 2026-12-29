@@ -347,7 +347,7 @@ export function createDetailPanel(container, {
         <div class="prov-box">
           <dl class="kv-grid">
             <dt>Coordinates</dt><dd><code>${esc(formatCoords(plot.lat, plot.lon, 5))}</code></dd>
-            <dt>Footprint</dt><dd><code>${esc(plot.widthM)} × ${esc(plot.depthM)} m</code> (${esc(plot.orientationDeg)}°)</dd>
+            <dt>${plot.geometryAccuracy === 'site_plan_plot_boundary' ? 'Plot extent' : 'Footprint'}</dt><dd><code>${esc(plot.widthM)} × ${esc(plot.depthM)} m</code> (${esc(plot.orientationDeg)}°)${plot.geometryAccuracy === 'site_plan_plot_boundary' ? ' · Roof geometry unverified' : ''}</dd>
             ${linkedPlan ? `<dt>Source Plan</dt><dd><code>${esc(linkedPlan.drawingRef || linkedPlan.id)}</code></dd>` : ''}
             ${plot.postcode ? `<dt>Postcode</dt><dd><code>${esc(plot.postcode)}</code></dd>` : ''}
             ${plot.uprn ? `<dt>UPRN</dt><dd><code>${esc(plot.uprn)}</code></dd>` : ''}
