@@ -70,3 +70,12 @@ test('Cromwell 125–127 retain six separately labelled bays across the path', (
     assert.deepEqual(details.driveways.filter(b => b.plotId === id).map(b => b.bay).sort(), [1, 2]);
   }
 });
+
+test('Cromwell 128–130 retain the separate court and east parking pairs', () => {
+  const details = read('site-details');
+  for (const n of [128, 129, 130]) {
+    const id = 'V3-TW1-P' + n;
+    assert.equal(details.gardens.find(g => g.plotId === id)?.reviewStatus, 'indicative');
+    assert.deepEqual(details.driveways.filter(b => b.plotId === id).map(b => b.bay).sort(), [1, 2]);
+  }
+});

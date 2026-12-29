@@ -15652,52 +15652,151 @@
       "geometryNote": "Indicative yellow roof traced on the Cromwell Place Phase 1 sheet. Wall lines unverified."
     },
     {
-      "id": "V3-TW1-BLDG-11",
-      "plotNumber": "TW1-11",
-      "unitCount": 4,
+      "id": "V3-TW1-P128",
+      "plotNumber": "128",
+      "unitCount": 1,
       "developer": "Taylor Wimpey",
       "developmentName": "Cromwell Place (Ph 1)",
       "village": "v3-cromwell-place",
       "villageName": "Cromwell Place (Village 3)",
       "parcel": "cromwell-place-tw",
-      "parcelName": "Cromwell Place · Ph 1",
+      "parcelName": "Cromwell Place \u00b7 Ph 1",
       "sitePlanId": "v3-taylor-wimpey-ph1",
-      "houseType": "Cromwell Place (Ph 1) Apartments",
-      "propertyType": "Apartments",
+      "houseType": "Cromwell Place (Ph 1) House",
+      "propertyType": "House",
       "bedrooms": null,
-      "storeys": 3,
-      "heightM": 10.2,
-      "widthM": 9.86,
-      "depthM": 15.69,
-      "orientationDeg": 294.6,
-      "x": -285.86,
-      "z": -339.36,
+      "storeys": 2,
+      "heightM": 7.8,
+      "widthM": 4.08,
+      "depthM": 4.71,
+      "orientationDeg": 111.9,
+      "x": -289.2,
+      "z": -342.8,
       "footprint": [
         [
-          -280.79,
-          -331.61
+          -290.62,
+          -345.57
         ],
         [
-          -295.05,
-          -338.14
+          -286.25,
+          -343.81
         ],
         [
-          -290.94,
-          -347.1
+          -287.79,
+          -340.03
         ],
         [
-          -276.68,
-          -340.57
+          -292.16,
+          -341.8
         ]
       ],
       "planningStatus": "reserved_matters_approved",
-      "planningNote": "Digitised from georeferenced Taylor Wimpey — Cromwell Place Phase 1 Site Plan. Roof/height schematic pending detailed elevations.",
+      "planningNote": "Digitised from georeferenced Taylor Wimpey \u2014 Cromwell Place Phase 1 Site Plan. Roof/height schematic pending detailed elevations.",
       "constructionStatus": "planned",
       "geometryConfidence": "developer_illustrative",
       "geometryAccuracy": "site_plan_gcp_aligned",
-      "sourceLabel": "Taylor Wimpey — Cromwell Place Phase 1 Site Plan",
+      "sourceLabel": "Taylor Wimpey \u2014 Cromwell Place Phase 1 Site Plan",
       "sourceUrl": "https://www.taylorwimpey.co.uk/new-homes/wixams/cromwell-place-at-wixams",
-      "isProposed": false
+      "isProposed": false,
+      "geometryNote": "Indicative yellow roof traced on the Cromwell Place Phase 1 sheet. Wall lines unverified."
+    },
+    {
+      "id": "V3-TW1-P129",
+      "plotNumber": "129",
+      "unitCount": 1,
+      "developer": "Taylor Wimpey",
+      "developmentName": "Cromwell Place (Ph 1)",
+      "village": "v3-cromwell-place",
+      "villageName": "Cromwell Place (Village 3)",
+      "parcel": "cromwell-place-tw",
+      "parcelName": "Cromwell Place \u00b7 Ph 1",
+      "sitePlanId": "v3-taylor-wimpey-ph1",
+      "houseType": "Cromwell Place (Ph 1) House",
+      "propertyType": "House",
+      "bedrooms": null,
+      "storeys": 2,
+      "heightM": 7.8,
+      "widthM": 4.15,
+      "depthM": 4.71,
+      "orientationDeg": 111.9,
+      "x": -284.68,
+      "z": -340.84,
+      "footprint": [
+        [
+          -286.05,
+          -343.6
+        ],
+        [
+          -281.68,
+          -341.84
+        ],
+        [
+          -283.42,
+          -338.07
+        ],
+        [
+          -287.6,
+          -339.82
+        ]
+      ],
+      "planningStatus": "reserved_matters_approved",
+      "planningNote": "Digitised from georeferenced Taylor Wimpey \u2014 Cromwell Place Phase 1 Site Plan. Roof/height schematic pending detailed elevations.",
+      "constructionStatus": "planned",
+      "geometryConfidence": "developer_illustrative",
+      "geometryAccuracy": "site_plan_gcp_aligned",
+      "sourceLabel": "Taylor Wimpey \u2014 Cromwell Place Phase 1 Site Plan",
+      "sourceUrl": "https://www.taylorwimpey.co.uk/new-homes/wixams/cromwell-place-at-wixams",
+      "isProposed": false,
+      "geometryNote": "Indicative yellow roof traced on the Cromwell Place Phase 1 sheet. Wall lines unverified."
+    },
+    {
+      "id": "V3-TW1-P130",
+      "plotNumber": "130",
+      "unitCount": 1,
+      "developer": "Taylor Wimpey",
+      "developmentName": "Cromwell Place (Ph 1)",
+      "village": "v3-cromwell-place",
+      "villageName": "Cromwell Place (Village 3)",
+      "parcel": "cromwell-place-tw",
+      "parcelName": "Cromwell Place \u00b7 Ph 1",
+      "sitePlanId": "v3-taylor-wimpey-ph1",
+      "houseType": "Cromwell Place (Ph 1) House",
+      "propertyType": "House",
+      "bedrooms": null,
+      "storeys": 2,
+      "heightM": 7.8,
+      "widthM": 4.15,
+      "depthM": 4.71,
+      "orientationDeg": 112.0,
+      "x": -280.17,
+      "z": -338.86,
+      "footprint": [
+        [
+          -281.48,
+          -341.63
+        ],
+        [
+          -277.11,
+          -339.86
+        ],
+        [
+          -278.85,
+          -336.09
+        ],
+        [
+          -283.23,
+          -337.86
+        ]
+      ],
+      "planningStatus": "reserved_matters_approved",
+      "planningNote": "Digitised from georeferenced Taylor Wimpey \u2014 Cromwell Place Phase 1 Site Plan. Roof/height schematic pending detailed elevations.",
+      "constructionStatus": "planned",
+      "geometryConfidence": "developer_illustrative",
+      "geometryAccuracy": "site_plan_gcp_aligned",
+      "sourceLabel": "Taylor Wimpey \u2014 Cromwell Place Phase 1 Site Plan",
+      "sourceUrl": "https://www.taylorwimpey.co.uk/new-homes/wixams/cromwell-place-at-wixams",
+      "isProposed": false,
+      "geometryNote": "Indicative yellow roof traced on the Cromwell Place Phase 1 sheet. Wall lines unverified."
     },
     {
       "id": "V3-TW1-BLDG-12",

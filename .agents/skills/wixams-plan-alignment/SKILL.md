@@ -589,3 +589,7 @@ Visitor spaces east of 162 remain unassigned.
 For Cromwell 125–127, keep the three yellow roofs separate. The six
 numbered bays lie across the path from the gardens. Preserve the
 printed pairs and leave roadside visitor spaces unassigned.
+
+For Cromwell 128–130, trace the separate yellow roofs and the two bays
+per label. The 128 and 129 bays are across the path. Follow the step
+in the 130 garden around the 129 parking court.
