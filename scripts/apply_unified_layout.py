@@ -1113,6 +1113,27 @@ def main() -> None:
         if changed:
             road["alignmentSource"] = "Barratt R8/R9 May 2025 sales sheet, indicative centreline"
 
+    # Orchid Way beside the 185–189 court. The sheet ends near the
+    # southern transition, so retain the original network beyond it.
+    orchid_adjustments = [
+        ((914,564),(917,564)), ((895,632),(920,632)),
+        ((886,775),(918,775)), ((881,815),(920,815)),
+        ((871,939),(920,939)), ((868,981),(916,981)),
+        ((866,1002),(895,1002)),
+    ]
+    for road in all_merged_roads:
+        pts = road.get("pts") or []
+        changed = False
+        for i, point in enumerate(pts):
+            u,v = gu.inv_tf(r8_tf,*point)
+            for (ou,ov),(nu,nv) in orchid_adjustments:
+                if math.hypot(u-ou,v-ov)<1.5:
+                    pts[i] = [round(w,2) for w in gu.apply_tf(r8_tf,nu,nv)]
+                    changed = True
+                    break
+        if changed:
+            road["alignmentSource"] = "Barratt R8/R9 May 2025 sales sheet, local indicative centreline; southern transition approximate"
+
     plan_roads = [
         r for r in all_merged_roads
         if r.get("source") in ("developer_site_plan", "masterplan_2025")
