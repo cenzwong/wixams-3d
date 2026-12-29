@@ -34,6 +34,28 @@ Use these independent evidence fields when selecting work. Garage records requir
 | V3-TW1-P102 | Residential | Indicative roof | Boundary unverified | Unassigned |
 | V3-TW1-P133 | Residential | Indicative roof | Boundary unverified | Unassigned |
 
+## Evidence coverage by plan
+
+Columns overlap. A numbered bay indicates at least one linked bay. Shared and ancillary use require separate source review. Multiple gardens require investigation.
+
+| Plan | Records | Ancillary | Shared | Garden | Numbered bay | Multiple gardens |
+|---|---:|---:|---:|---:|---:|---:|
+| tc-urban-civic-26-00991-rem | 6 | 0 | 0 | 0 | 0 | 0 |
+| v2-barratt-31-1b-sales | 61 | 0 | 0 | 61 | 61 | 0 |
+| v2-barratt-31-2b-sales | 149 | 0 | 1 | 147 | 148 | 0 |
+| v2-barratt-r8r9-2025-sales | 142 | 0 | 0 | 105 | 137 | 0 |
+| v2-dwh-barratt-parcel31-ph1 | 114 | 0 | 11 | 0 | 0 | 0 |
+| v2-dwh-barratt-parcel31-ph2 | 204 | 0 | 4 | 10 | 10 | 0 |
+| v2-dwh-willow-grove | 103 | 0 | 1 | 0 | 0 | 0 |
+| v2-dwh-willow-grove-r1a | 169 | 0 | 1 | 0 | 0 | 0 |
+| v3-abbey-royal-gardens-svg | 151 | 0 | 15 | 0 | 0 | 0 |
+| v3-taylor-wimpey-ph1 | 69 | 3 | 8 | 46 | 28 | 0 |
+| v3-taylor-wimpey-ph2 | 78 | 0 | 5 | 0 | 0 | 0 |
+| v3-tilia-hopkins-greenway-view-2025 | 153 | 0 | 2 | 0 | 0 | 0 |
+| v3-vistry-parcel32-archives-2025 | 38 | 0 | 7 | 0 | 0 | 0 |
+| v4-bellway-brook-meadows-2026 | 90 | 0 | 2 | 0 | 0 | 0 |
+| v4-bellway-parcel4-2024-planning | 11 | 0 | 2 | 0 | 0 | 0 |
+
 ## Private boundaries
 
 369 indicative gardens and 1303 unique fence segments pass the display checks. 1381 inferred garden records stay off the map. A null revision means the sheet revision is unconfirmed.
