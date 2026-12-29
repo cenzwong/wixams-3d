@@ -95,6 +95,9 @@ def main():
         'Source plot labels 150, 140, 139 and 124 identify four garden enclosures and two parking bays each on the Taylor Wimpey Phase 1 sales sheet. '
         'The associated map IDs are raster components. The garden edges follow the visible green areas and the bays follow the numbered rectangles. '
         'These are indicative traces. Legal boundaries and wall lines remain unverified.'])
+    lines.extend(['', '## Cromwell west row', '',
+        'The Phase 1 sheet shows separate pink roofs and green enclosures for 148 and 149. '
+        'The two bays labelled 149 are traced. Parking for 148 is left unassigned pending a clearer frontage review.'])
     lines.extend(['', '## Review order', '',
         '- Check southern court kerbs at council records 79, 88 and 90 against both frontage rows. Keep DWH 162 visible.',
         '- Resolve Barratt 2B east and west streets, then the remaining 1B and R8/R9 records. Check adjacent council blocks before publishing each row.',

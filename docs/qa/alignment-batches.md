@@ -13,7 +13,7 @@ Rebuilt by `npm run data`. Linked means one indicative garden and at least one n
 | v2-dwh-willow-grove | 103 | 0 | 0 | 0 | 1 | 102 |
 | v2-dwh-willow-grove-r1a | 169 | 0 | 0 | 0 | 1 | 168 |
 | v3-abbey-royal-gardens-svg | 151 | 0 | 0 | 0 | 15 | 136 |
-| v3-taylor-wimpey-ph1 | 38 | 4 | 0 | 0 | 12 | 22 |
+| v3-taylor-wimpey-ph1 | 40 | 5 | 1 | 0 | 12 | 22 |
 | v3-taylor-wimpey-ph2 | 78 | 0 | 0 | 0 | 5 | 73 |
 | v3-tilia-hopkins-greenway-view-2025 | 153 | 0 | 0 | 0 | 2 | 151 |
 | v3-vistry-parcel32-archives-2025 | 38 | 0 | 0 | 0 | 7 | 31 |
@@ -22,7 +22,7 @@ Rebuilt by `npm run data`. Linked means one indicative garden and at least one n
 
 ## Private boundaries
 
-327 indicative gardens and 1156 unique fence segments pass the display checks. 1380 inferred garden records stay off the map. A null revision means the sheet revision is unconfirmed.
+329 indicative gardens and 1162 unique fence segments pass the display checks. 1380 inferred garden records stay off the map. A null revision means the sheet revision is unconfirmed.
 
 Withheld traces
 
@@ -71,6 +71,10 @@ Four separate roof corners test local sheet agreement. They cannot establish sur
 ## Cromwell Phase 1 frontages
 
 Source plot labels 150, 140, 139 and 124 identify four garden enclosures and two parking bays each on the Taylor Wimpey Phase 1 sales sheet. The associated map IDs are raster components. The garden edges follow the visible green areas and the bays follow the numbered rectangles. These are indicative traces. Legal boundaries and wall lines remain unverified.
+
+## Cromwell west row
+
+The Phase 1 sheet shows separate pink roofs and green enclosures for 148 and 149. The two bays labelled 149 are traced. Parking for 148 is left unassigned pending a clearer frontage review.
 
 ## Review order
 
@@ -199,6 +203,10 @@ Source plot labels 150, 140, 139 and 124 identify four garden enclosures and two
 
 - V3-ABBEY-105, V3-ABBEY-107, V3-ABBEY-136, V3-ABBEY-141, V3-ABBEY-17, V3-ABBEY-22, V3-ABBEY-27, V3-ABBEY-34, V3-ABBEY-53, V3-ABBEY-58, V3-ABBEY-59, V3-ABBEY-69
 - V3-ABBEY-70, V3-ABBEY-91, V3-ABBEY-94
+
+### v3-taylor-wimpey-ph1 · garden_only
+
+- V3-TW1-P148
 
 ### v3-taylor-wimpey-ph1 · unreviewed
 

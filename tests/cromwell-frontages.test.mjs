@@ -21,3 +21,14 @@ test('Cromwell corner distinguishes the ancillary roof from the house', () => {
   assert.equal(plots.find(p => p.id === 'V3-TW1-BLDG-6').propertyType, 'Garage');
   assert.equal(plots.find(p => p.id === 'V3-TW1-P140').plotNumber, '140');
 });
+
+test('Cromwell west row keeps the unassigned parking at 148 unlinked', () => {
+  const details = read('site-details');
+  for (const n of [148, 149]) {
+    const garden = details.gardens.find(g => g.id === 'GDN-TW1-' + n);
+    assert.equal(garden.reviewStatus, 'indicative');
+    assert.equal(garden.plotId, 'V3-TW1-P' + n);
+  }
+  assert.deepEqual(details.driveways.filter(b => b.plotId === 'V3-TW1-P149').map(b => b.bay).sort(), [1, 2]);
+  assert.equal(details.driveways.filter(b => b.plotId === 'V3-TW1-P148').length, 0);
+});

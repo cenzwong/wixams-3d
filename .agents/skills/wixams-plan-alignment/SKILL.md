@@ -564,3 +564,7 @@ beside 139 is treated as an ancillary building with indicative height.
 Check the purple 140 roof and retain the original source trace in the
 digitised data manifest. Run the full data, test and build checks after
 regeneration. Keep wall lines and legal boundaries unverified.
+
+For the Cromwell west row, trace 148 and 149 as separate roofs and
+enclosures. The two bays labelled 149 are distinct from visitor spaces.
+Leave 148 parking unassigned until its placement is confirmed.
