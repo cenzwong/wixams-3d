@@ -556,3 +556,11 @@ For Abbey Royal Gardens, inspect the source layers visually before
 classifying landmark-plots. These polygons describe whole plots.
 Keep them flat and selectable until roof and lawn outlines can be
 verified separately. Adjacency alone cannot establish ownership.
+
+For Cromwell Phase 1, use the sales sheet to distinguish source labels
+124, 140 and 150 from synthetic raster component IDs. Trace the visible
+green enclosure and each numbered bay separately. The small blue roof
+beside 139 is treated as an ancillary building with indicative height.
+Check the purple 140 roof and retain the original source trace in the
+digitised data manifest. Run the full data, test and build checks after
+regeneration. Keep wall lines and legal boundaries unverified.
