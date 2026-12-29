@@ -546,6 +546,8 @@ def main() -> None:
             b['unitCountBasis'] = 'estimated_from_raster_area'
     from trace_v3 import trace_tilia_hartwoods, trace_cromwell_ph2_roofs, trace_brook_meadows_block
     trace_tilia_hartwoods(new_dev_buildings, all_tfs['tilia_greenway_view'])
+    from trace_v3 import trace_cromwell_phase1_corner
+    trace_cromwell_phase1_corner(new_dev_buildings, all_tfs['taylor_wimpey_ph1'])
     trace_cromwell_ph2_roofs(new_dev_buildings, all_tfs['taylor_wimpey_ph2'])
     from trace_v3 import trace_parcel31_ph2_roofs
     trace_parcel31_ph2_roofs(new_dev_buildings, all_tfs['dwh_barratt_parcel31_ph2'])

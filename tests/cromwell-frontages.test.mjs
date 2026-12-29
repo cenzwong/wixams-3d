@@ -5,7 +5,7 @@ import { readFileSync } from 'node:fs';
 const read = name => JSON.parse(readFileSync(new URL('../public/data/' + name + '.json', import.meta.url)));
 test('Cromwell Phase 1 frontages retain separate source-numbered bays and indicative gardens', () => {
   const details = read('site-details');
-  for (const [number, id] of [[150, 'V3-TW1-BLDG-1'], [124, 'V3-TW1-BLDG-8']]) {
+  for (const [number, id] of [[140, 'V3-TW1-P140'], [150, 'V3-TW1-BLDG-1'], [124, 'V3-TW1-BLDG-8']]) {
     const garden = details.gardens.find(g => g.id === 'GDN-TW1-' + number);
     assert.equal(garden.plotId, id);
     assert.equal(garden.reviewStatus, 'indicative');
@@ -14,4 +14,10 @@ test('Cromwell Phase 1 frontages retain separate source-numbered bays and indica
     assert.deepEqual(details.driveways.filter(b => b.plotId === id && b.planNumber === number)
       .map(b => b.bay).sort(), [1, 2]);
   }
+});
+
+test('Cromwell corner distinguishes the ancillary roof from the house', () => {
+  const plots = read('developer-plans').plots;
+  assert.equal(plots.find(p => p.id === 'V3-TW1-BLDG-6').propertyType, 'Garage');
+  assert.equal(plots.find(p => p.id === 'V3-TW1-P140').plotNumber, '140');
 });

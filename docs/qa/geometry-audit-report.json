@@ -1,8 +1,8 @@
 {
   "summary": {
-    "totalPlots": 1506,
+    "totalPlots": 1507,
     "willowGrovePlots": 341,
-    "developerPlanPlots": 1165,
+    "developerPlanPlots": 1166,
     "totalRoads": 1290,
     "carriagewayHits": 7,
     "carriagewayHitsBySource": {
@@ -12,7 +12,7 @@
     "kerbOnlyHits": 41,
     "genuineBuildingOverlaps": 4,
     "sharedWallContacts": 14,
-    "zeroNudgeChecked": 1159,
+    "zeroNudgeChecked": 1160,
     "zeroNudgeDisplaced": 0,
     "zeroNudgeMaxDeltaM": 0.0,
     "droppedCrossPlanDuplicates": 0,
@@ -617,7 +617,7 @@
     }
   ],
   "zeroNudge": {
-    "checkedCount": 1159,
+    "checkedCount": 1160,
     "missingIds": [
       {
         "id": "V2-DWH-31P1-15",

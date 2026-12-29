@@ -203,3 +203,12 @@ def trace_parcel31_ph2_roofs(buildings, transform):
                  widthM=round(min(w,d),2), depthM=round(max(w,d),2),
                  orientationDeg=round(math.degrees(math.atan2(dx,-dz))%360,1),
                  geometryNote='Indicative roof trace on the joint Parcel 31 Phase 2 sheet. Wall lines and legal boundaries unverified.')
+
+
+def trace_cromwell_phase1_corner(buildings, transform):
+    """The purple 140 roof and the small ancillary blue roof beside 139."""
+    by_id = {b['id']: b for b in buildings}
+    garage = by_id['V3-TW1-BLDG-6']
+    garage.update(propertyType='Garage', houseType='Cromwell Place ancillary building',
+                  storeys=1, heightM=3.1,
+                  geometryNote='Small ancillary roof beside plot 139 on the sales sheet. Use and height are indicative.')

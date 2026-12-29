@@ -44,8 +44,8 @@
     },
     {
       "path": "data-src/digitised/other_developers_digitised.json",
-      "sha256": "15d2f2bcff49fe7b5138c4a35820e796412f29a16a31f9c6ff21659babc27438",
-      "bytes": 628569,
+      "sha256": "1f1ca9fa4dbe7434ad5cb29ed6bb49b29bb4765e0ccbd42b6653fb41fd156059",
+      "bytes": 630165,
       "origin": "S2 (740e7403) / digitise_other_developers.py",
       "description": "Digitised Abbey SVG, Bellway (+ built OSM), Taylor Wimpey Ph 1/2 & Vistry Parcel 3.2 vectors",
       "licence": "Derivative of developer/council site plans; third-party copyright"
