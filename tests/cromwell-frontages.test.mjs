@@ -52,3 +52,12 @@ test('Cromwell east row separates three roofs and their labelled parking', () =>
     assert.deepEqual(details.driveways.filter(b => b.plotId === id).map(b => b.bay).sort(), [1, 2]);
   }
 });
+
+test('Cromwell east terraces retain individual roofs and numbered bays', () => {
+  const details = read('site-details');
+  for (const n of [154, 155, 156, 157, 158, 159, 160, 161, 162]) {
+    const id = 'V3-TW1-P' + n;
+    assert.equal(details.gardens.find(g => g.plotId === id)?.reviewStatus, 'indicative');
+    assert.deepEqual(details.driveways.filter(b => b.plotId === id).map(b => b.bay).sort(), [1, 2]);
+  }
+});

@@ -577,3 +577,11 @@ For Cromwell 151–153, replace the merged raster envelope with the three
 visible yellow roofs. Match the northern labelled parking pairs for
 151 and 153 and the southern pair for 152. Keep tenure and wall lines
 unverified until a plot schedule is available.
+
+For Cromwell 154–159, split the merged source envelopes into the
+individual roofs. Trace the western green areas and preserve the
+transverse parking pairs at 156 and 159. Exclude V-marked spaces.
+
+For Cromwell 160–162, split the source envelope and distinguish the
+162 transverse bays from the 139 bays immediately south of them.
+Visitor spaces east of 162 remain unassigned.

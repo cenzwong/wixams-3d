@@ -13,7 +13,7 @@ Rebuilt by `npm run data`. Linked means one indicative garden and at least one n
 | v2-dwh-willow-grove | 103 | 0 | 0 | 0 | 1 | 102 |
 | v2-dwh-willow-grove-r1a | 169 | 0 | 0 | 0 | 1 | 168 |
 | v3-abbey-royal-gardens-svg | 151 | 0 | 0 | 0 | 15 | 136 |
-| v3-taylor-wimpey-ph1 | 48 | 9 | 6 | 0 | 11 | 22 |
+| v3-taylor-wimpey-ph1 | 54 | 18 | 6 | 0 | 11 | 19 |
 | v3-taylor-wimpey-ph2 | 78 | 0 | 0 | 0 | 5 | 73 |
 | v3-tilia-hopkins-greenway-view-2025 | 153 | 0 | 0 | 0 | 2 | 151 |
 | v3-vistry-parcel32-archives-2025 | 38 | 0 | 0 | 0 | 7 | 31 |
@@ -22,7 +22,7 @@ Rebuilt by `npm run data`. Linked means one indicative garden and at least one n
 
 ## Private boundaries
 
-338 indicative gardens and 1192 unique fence segments pass the display checks. 1380 inferred garden records stay off the map. A null revision means the sheet revision is unconfirmed.
+347 indicative gardens and 1220 unique fence segments pass the display checks. 1380 inferred garden records stay off the map. A null revision means the sheet revision is unconfirmed.
 
 Withheld traces
 
@@ -79,6 +79,10 @@ The Phase 1 sheet shows separate pink roofs and green enclosures for 148 and 149
 ## Cromwell east row
 
 The Phase 1 sheet shows three separate yellow roofs at 151–153. The former raster envelope is replaced by individual indicative roofs. The two bays for 152 are south of the gardens. The labelled pairs for 151 and 153 are north of the roofs.
+
+## Cromwell eastern terraces
+
+Plots 154–162 replace three merged raster envelopes. Gardens follow the green areas to the west. The 156, 159 and 162 pairs are transverse bays south of their roofs. The remaining pairs lie east of the roofs.
 
 ## Review order
 
@@ -214,8 +218,8 @@ The Phase 1 sheet shows three separate yellow roofs at 151–153. The former ras
 
 ### v3-taylor-wimpey-ph1 · unreviewed
 
-- V3-TW1-BLDG-14, V3-TW1-BLDG-16, V3-TW1-BLDG-17, V3-TW1-BLDG-18, V3-TW1-BLDG-19, V3-TW1-BLDG-20, V3-TW1-BLDG-23, V3-TW1-BLDG-24, V3-TW1-BLDG-26, V3-TW1-BLDG-27, V3-TW1-BLDG-3, V3-TW1-BLDG-30
-- V3-TW1-BLDG-31, V3-TW1-BLDG-32, V3-TW1-BLDG-33, V3-TW1-BLDG-34, V3-TW1-BLDG-35, V3-TW1-BLDG-36, V3-TW1-BLDG-37, V3-TW1-BLDG-4, V3-TW1-BLDG-5, V3-TW1-BLDG-6
+- V3-TW1-BLDG-14, V3-TW1-BLDG-16, V3-TW1-BLDG-17, V3-TW1-BLDG-18, V3-TW1-BLDG-19, V3-TW1-BLDG-20, V3-TW1-BLDG-23, V3-TW1-BLDG-24, V3-TW1-BLDG-26, V3-TW1-BLDG-27, V3-TW1-BLDG-30, V3-TW1-BLDG-31
+- V3-TW1-BLDG-32, V3-TW1-BLDG-33, V3-TW1-BLDG-34, V3-TW1-BLDG-35, V3-TW1-BLDG-36, V3-TW1-BLDG-37, V3-TW1-BLDG-6
 
 ### v3-taylor-wimpey-ph1 · shared_review
 
