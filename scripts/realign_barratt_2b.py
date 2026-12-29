@@ -955,6 +955,55 @@ def main() -> None:
             depthM=round(math.hypot(dx,dz),2),orientationDeg=round(math.degrees(math.atan2(dx,-dz))%360,1),
             lat=round(ORIGIN_LAT-z/M_PER_LAT,6),lon=round(ORIGIN_LON+x/M_PER_LON,6),
             geometryNote="Indicative roof traced from Barratt 1B near Rowan and Hazel Roads.")
+    # Follow the numbered gardens around the R8 bend. The orange roof is
+    # shared by 313/314. The two purple roofs are 311 and 312.
+    for number, corners in {
+        311: [(1392,423),(1425,441),(1413,463),(1380,449)],
+        312: [(1362,465),(1390,489),(1373,512),(1346,481)],
+        313: [(1320,498),(1334,494),(1348,532),(1334,536)],
+        314: [(1303,505),(1320,498),(1334,536),(1316,542)],
+        315: [(1262,504),(1289,505),(1287,543),(1260,542)],
+        316: [(1211,501),(1238,502),(1236,540),(1211,540)],
+        317: [(1161,500),(1198,501),(1196,538),(1161,537)],
+        318: [(1121,498),(1148,498),(1146,538),(1121,536)],
+    }.items():
+        p = r8[f"V2-BARRATT-{number}"]
+        pts = [[round(v,2) for v in gu.apply_tf(tf_r8,*q)] for q in corners]
+        x,z = [round(sum(axis)/4,2) for axis in zip(*pts)]
+        dx,dz = [v-u for u,v in zip(pts[0],pts[3])]
+        p.update(x=x,z=z,footprint=pts,widthM=round(math.dist(*pts[:2]),2),
+            depthM=round(math.hypot(dx,dz),2),orientationDeg=round(math.degrees(math.atan2(dx,-dz))%360,1),
+            lat=round(ORIGIN_LAT-z/M_PER_LAT,6),lon=round(ORIGIN_LON+x/M_PER_LON,6),
+            geometryNote="Indicative roof traced from numbered R8/R9 garden and roof edges.")
+    for number, corners in {
+        304: [(1530,217),(1555,191),(1581,217),(1553,239)],
+        306: [(1482,261),(1499,239),(1517,251),(1500,273)],
+        307: [(1465,279),(1486,298),(1464,328),(1440,300)],
+        308: [(1421,328),(1455,336),(1447,372),(1414,362)],
+    }.items():
+        p = r8[f"V2-BARRATT-R8-{number}"]
+        pts = [[round(v,2) for v in gu.apply_tf(tf_r8,*q)] for q in corners]
+        x,z = [round(sum(axis)/4,2) for axis in zip(*pts)]
+        dx,dz = [v-u for u,v in zip(pts[0],pts[3])]
+        p.update(x=x,z=z,footprint=pts,widthM=round(math.dist(*pts[:2]),2),
+            depthM=round(math.hypot(dx,dz),2),orientationDeg=round(math.degrees(math.atan2(dx,-dz))%360,1),
+            lat=round(ORIGIN_LAT-z/M_PER_LAT,6),lon=round(ORIGIN_LON+x/M_PER_LON,6),
+            geometryNote="Indicative roof traced from the R8/R9 sales sheet.")
+    for key, corners in {
+        "V2-BARRATT-R8-309": [(1408,379),(1445,392),(1437,408),(1399,395)],
+        "V2-BARRATT-310": [(1399,395),(1437,408),(1430,420),(1392,410)],
+        "V2-BARRATT-327": [(1143,260),(1184,254),(1184,278),(1143,277)],
+        "V2-BARRATT-328": [(1226,226),(1246,223),(1260,265),(1240,270)],
+        "V2-BARRATT-329": [(1255,217),(1274,213),(1286,255),(1267,258)],
+    }.items():
+        p = r8[key]
+        pts = [[round(v,2) for v in gu.apply_tf(tf_r8,*q)] for q in corners]
+        x,z = [round(sum(axis)/4,2) for axis in zip(*pts)]
+        dx,dz = [v-u for u,v in zip(pts[0],pts[3])]
+        p.update(x=x,z=z,footprint=pts,widthM=round(math.dist(*pts[:2]),2),
+            depthM=round(math.hypot(dx,dz),2),orientationDeg=round(math.degrees(math.atan2(dx,-dz))%360,1),
+            lat=round(ORIGIN_LAT-z/M_PER_LAT,6),lon=round(ORIGIN_LON+x/M_PER_LON,6),
+            geometryNote="Indicative roof traced from the R8/R9 sales sheet.")
     wg_path.write_text(json.dumps(wg, separators=(",", ":")), encoding="utf-8")
 
 

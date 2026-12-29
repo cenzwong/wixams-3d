@@ -146,6 +146,28 @@ has four labels in two rows. Preserve the shared row edge and inset
 the roof-facing corners to clear the registered buildings. These are
 indicative parking outlines, not surveyed boundaries.
 
-The 313–317 area has further printed parking labels. Its existing
-building footprints do not consistently match the sheet. Resolve
-roof-to-plot identity and alignment before publishing additional bays.
+## R8 bend 311–317 follow-up
+
+Reconciled the numbered gardens and roof edges against the R8/R9 sheet.
+The 313/314 orange roof is split at the shared wall. The two purple
+roofs at 311 and 312 and the separate roofs at 315–317 are traced
+individually. Trace each printed parking pair, keeping 311/312 rows
+separate. Inset the narrow strips where raster rounding would cross
+a roof or neighbouring bay. The remaining unverified garden outlines
+are not surveyed boundaries.
+
+## Northern bend and Rosemary Lane follow-up
+
+Rechecked the R8/R9 sheet against the numbered gardens and roof outlines.
+Updated the roofs and numbered bays at 304, 306–318 and the 327–329
+court. The 334 space is a single marked bay. The 327 lower space is
+withheld because it intersects OSM building 1502853474. The 319
+court also intersects OSM building 1502853458, so it remains
+unassigned. Check these detached garage identities against a surveyed
+layout before changing the OSM geometry.
+
+The 315–317 rear lawns follow their registered roof edges. The 317
+outline remains withheld because it intersects OSM building
+1502853439. The 315 outline is inset to avoid the adjacent 332 garden.
+123 has no clear numbered parking in the inspected crop, 146 has
+visitor spaces, and the small 197 marking remains ambiguous.

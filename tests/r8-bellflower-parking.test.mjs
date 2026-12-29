@@ -123,3 +123,41 @@ test('R8 311 and 312 retain their separately numbered pairs', () => {
   assert.deepEqual(pairs[0][0].pts[3], pairs[1][0].pts[0]);
   assert.deepEqual(pairs[0][1].pts[2], pairs[1][1].pts[1]);
 });
+
+test('R8 bend 311–317 roofs and parking follow the registered source sheet', () => {
+  const plots = JSON.parse(readFileSync('public/data/willow-grove-plots.json', 'utf8')).plots;
+  const details = JSON.parse(readFileSync('public/data/site-details.json', 'utf8'));
+  const {a,b,tx,ty} = JSON.parse(readFileSync('scripts/developer_plans_locked.json', 'utf8'))
+    .transforms.barratt_r8_r9;
+  const source = ([x,z]) => [(a*(x-tx)+b*(z-ty))/(a*a+b*b),
+    (-b*(x-tx)+a*(z-ty))/(a*a+b*b)];
+  const centres = [[1403,443],[1368,484],[1334,515],[1318,521],
+    [1275,523],[1225,520],[1179,519]];
+  for (let n=311;n<=317;n++) {
+    const id = 'V2-BARRATT-' + n;
+    const plot = plots.find(p => p.id === id);
+    const [u,v] = source([plot.x,plot.z]);
+    assert.ok(Math.hypot(u-centres[n-311][0],v-centres[n-311][1]) < 4, String(n));
+    assert.deepEqual(details.driveways.filter(d => d.plotId === id && d.bay)
+      .map(d => d.bay).sort(), [1,2], String(n));
+  }
+});
+
+test('R8 northern bend keeps marked bays and the detached-garage conflict', () => {
+  const details = JSON.parse(readFileSync('public/data/site-details.json', 'utf8'));
+  const pairs = ['R8-304','R8-306','R8-307','R8-308','R8-309','310',
+    '313','314','315','316','317','318','328'];
+  for (const suffix of pairs) {
+    const bays = details.driveways.filter(b => b.plotId === 'V2-BARRATT-' + suffix && b.bay);
+    assert.deepEqual(bays.map(b => b.bay).sort(), [1,2], suffix);
+  }
+  for (const suffix of ['327','334']) {
+    assert.equal(details.driveways.filter(b => b.plotId === 'V2-BARRATT-' + suffix && b.bay).length, 1);
+  }
+  const garden = details.gardens.find(g => g.id === 'GDN-R8-317');
+  assert.equal(garden.reviewStatus, 'withheld');
+  assert.equal(garden.conflict, 'building');
+  for (const n of [315,316]) {
+    assert.equal(details.gardens.find(g => g.id === 'GDN-R8-' + n).reviewStatus, 'indicative');
+  }
+});

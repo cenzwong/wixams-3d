@@ -4,12 +4,12 @@
     "willowGrovePlots": 341,
     "developerPlanPlots": 1165,
     "totalRoads": 1290,
-    "carriagewayHits": 14,
+    "carriagewayHits": 13,
     "carriagewayHitsBySource": {
-      "osm": 11,
+      "osm": 10,
       "developer_site_plan": 3
     },
-    "kerbOnlyHits": 46,
+    "kerbOnlyHits": 47,
     "genuineBuildingOverlaps": 4,
     "sharedWallContacts": 24,
     "zeroNudgeChecked": 1159,
@@ -27,7 +27,7 @@
     "dwh-31-ph2": 1,
     "greenway-view": 1,
     "parcel-32": 2,
-    "r8-r9": 4,
+    "r8-r9": 3,
     "royal-gardens": 6
   },
   "carriagewayHits": [
@@ -121,19 +121,6 @@
       "cls": "tertiary",
       "widthM": 6.8,
       "depthM": 2.322
-    },
-    {
-      "id": "V2-BARRATT-318",
-      "parcel": "r8-r9",
-      "sitePlanId": "v2-barratt-r8r9-2025-sales",
-      "roadIndex": 288,
-      "segmentIndex": 0,
-      "roadId": null,
-      "roadName": "Rosemary Lane",
-      "source": "osm",
-      "cls": "residential",
-      "widthM": 5.5,
-      "depthM": 1.491
     },
     {
       "id": "V2-BARRATT-31P2-4",
@@ -622,6 +609,18 @@
       "source": "developer_site_plan",
       "cls": "residential",
       "depthM": 0.34
+    },
+    {
+      "id": "V2-BARRATT-318",
+      "parcel": "r8-r9",
+      "sitePlanId": "v2-barratt-r8r9-2025-sales",
+      "roadIndex": 197,
+      "segmentIndex": 0,
+      "roadId": null,
+      "roadName": "Primrose Drive",
+      "source": "osm",
+      "cls": "residential",
+      "depthM": 0.32
     },
     {
       "id": "V3-GW-TILIA-125",

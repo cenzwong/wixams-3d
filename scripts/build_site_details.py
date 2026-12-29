@@ -412,6 +412,7 @@ def trace_r8_numbered_bays(data):
         top=((a[0]+b[0])/2,(a[1]+b[1])/2)
         bottom=((d[0]+c[0])/2,(d[1]+c[1])/2)
         bays[n]=[[a,top,bottom,d],[top,b,c,bottom]]
+    bays[334]=[[(1325,323),(1344,323),(1344,334),(1325,334)]]
     # R8 courts at the bend, each with two printed spaces.
     for n,a,b,c,d in [
         (150,(1554,659),(1572,645),(1588,660),(1569,675)),
@@ -571,12 +572,45 @@ def trace_r8_numbered_bays(data):
                [(601,474),(611,474),(610,494),(600,494)]]
     # The paired 311/312 court has two rows with a shared divider.
     for n,a,b,c,d in [
-        (311,(1379,450),(1407,477),(1400,484),(1372,457)),
-        (312,(1372,457),(1400,484),(1393,491),(1364,464)),
+        (311,(1377,450),(1405,474),(1398,481),(1370,457)),
+        (312,(1370,457),(1398,481),(1391,488),(1363,464)),
     ]:
         top=((a[0]+b[0])/2,(a[1]+b[1])/2)
         bottom=((d[0]+c[0])/2,(d[1]+c[1])/2)
         bays[n]=[[a,top,bottom,d],[top,b,c,bottom]]
+    bays[313]=[[(1338,489),(1345,482),(1358,497),(1351,504)],
+               [(1351,504),(1358,497),(1372,513),(1365,520)]]
+    for n,left,right,top,bottom in [
+        (314,1290,1300,507,549),
+        (315,1250,1259,503,544),
+        (316,1239,1248,502,543),
+        (317,1199,1210,499,541),
+        (318,1149,1159,498,538),
+    ]:
+        mid=(top+bottom)/2
+        bays[n]=[[(left,top),(right,top),(right,mid),(left,mid)],
+                 [(left,mid),(right,mid),(right,bottom),(left,bottom)]]
+    for n,a,b,c,d in [
+        (304,(1527,220),(1555,241),(1550,247),(1522,226)),
+        (306,(1477,263),(1508,283),(1502,290),(1471,270)),
+        (307,(1470,272),(1501,292),(1495,297),(1464,277)),
+        (308,(1426,317),(1460,330),(1454,335),(1421,326)),
+        (309,(1410,370),(1449,384),(1446,390),(1407,376)),
+        (310,(1397,413),(1432,423),(1428,433),(1392,421)),
+    ]:
+        top=((a[0]+b[0])/2,(a[1]+b[1])/2)
+        bottom=((d[0]+c[0])/2,(d[1]+c[1])/2)
+        bays[n]=[[a,top,bottom,d],[top,b,c,bottom]]
+    # The grey court has two columns, each with two separately numbered bays.
+    for n,a,b,c,d in [
+        (327,(1201,226),(1213,224),(1222,266),(1210,269)),
+        (328,(1214,224),(1224,222),(1234,262),(1223,265)),
+    ]:
+        m=((a[0]+d[0])/2,(a[1]+d[1])/2)
+        k=((b[0]+c[0])/2,(b[1]+c[1])/2)
+        # 327's lower bay overlaps OSM building 1502853474. Keep it
+        # withheld until the detached garage position is reconciled.
+        bays[n]=[[a,b,k,m]] if n == 327 else [[a,b,k,m],[m,k,c,d]]
     # Western end of the R8 frontage.
     bays[210]=[[(121,540),(133,543),(128,559),(116,556)],
                [(133,543),(145,546),(140,562),(128,559)]]
@@ -655,6 +689,37 @@ def trace_r8_numbered_bays(data):
             pts=[[round(v,2) for v in apply_tf(tf,*q)] for q in ring]
             data["driveways"].append(dict(kind="block_paving",plotId=p["id"],bay=i+1,
                 sitePlanId=p["sitePlanId"],pts=pts))
+
+
+def trace_r8_bend_gardens(data):
+    """Rear lawns on the straight part of the R8 bend."""
+    from georef_utils import apply_tf
+    from digitise_site_details import compass_dir
+    tf=json.loads((REPO / "scripts/developer_plans_locked.json").read_text())["transforms"]["barratt_r8_r9"]
+    plots=json.loads((DST.parent / "willow-grove-plots.json").read_text())["plots"]
+    def pt(q):
+        return [round(v,2) for v in apply_tf(tf,*q)]
+    for n,wall,tail in [
+        (315,[(1262,504),(1289,505)],[(1288,462),(1262,462)]),
+        (316,[(1211,501),(1238,502)],[(1238,458),(1211,458)]),
+        (317,[(1161,500),(1198,501)],[(1198,460),(1161,460)]),
+    ]:
+        p=next(p for p in plots if p["id"]=="V2-BARRATT-"+str(n))
+        old=[g for g in data["gardens"] if g.get("plotId")==p["id"]]
+        vertices={tuple(q) for g in old for q in g["pts"]}
+        data["gardens"]=[g for g in data["gardens"] if g not in old]
+        data["fences"]=[f for f in data["fences"] if not
+                        (tuple(f["p0"]) in vertices and tuple(f["p1"]) in vertices)]
+        pts=[pt(q) for q in wall+tail]
+        area=abs(sum(x*v-u*z for (x,z),(u,v) in zip(pts,pts[1:]+pts[:1])))/2
+        bearing=(p["orientationDeg"]+180)%360
+        _,direction=compass_dir(math.sin(math.radians(bearing)),-math.cos(math.radians(bearing)))
+        data["gardens"].append(dict(id=f"GDN-R8-{n}",plotId=p["id"],pts=pts,
+            areaM2=round(area,1),sitePlanId=p["sitePlanId"],tone=n%3,
+            aspectDeg=bearing,aspectDir=direction,
+            geometryNote="Indicative rear lawn from the R8/R9 sheet. Boundaries unverified."))
+        for a,b in zip(pts[1:],pts[2:]+pts[:1]):
+            data["fences"].append(dict(kind="timber_fence",p0=a,p1=b))
 
 
 def trace_r8_134(data):
@@ -2068,6 +2133,7 @@ def main() -> None:
     trace_r8_134(data)
     trace_r8_south_frontage(data)
     trace_r8_numbered_bays(data)
+    trace_r8_bend_gardens(data)
     trace_hazel_shared(data)
     trace_hazel_south(data)
     trace_larch_377(data)

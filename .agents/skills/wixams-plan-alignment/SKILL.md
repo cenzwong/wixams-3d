@@ -539,3 +539,15 @@ labels separately from 204. Check every ring against the roof edges.
 For R8 243, trace both eastern tandem spaces. For 311/312, preserve
 the four labels and shared row boundary. Around 313–317, reconcile
 roof identities against the sheet before adding further parking.
+
+For the R8 311–317 bend, compare numbered gardens, shared roof edges
+and parking labels together. Split the orange 313/314 roof and keep
+311/312 parking rows separate. Check narrow strips for raster rounding
+collisions and retain uncertainty about legal boundaries.
+
+For the northern R8 bend, register roof and parking edges together.
+Trace 304 and 306–318 from the sheet, and distinguish the two columns
+at 327/328. Withhold the 327 lower bay and 317 garden where the
+registered OSM garage conflicts. Inspect the 319 garage conflict
+before assigning its spaces. Keep single marked spaces such as 334
+separate from paired spaces.
