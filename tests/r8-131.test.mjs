@@ -153,13 +153,13 @@ test('R8 193 is traced without inventing a home for the 194 label',()=>{
   assert.ok(!plots.some(p=>p.sitePlanId==='v2-barratt-r8r9-2025-sales' && String(p.plotNumber)==='194'));
 });
 
-test('R8 204 follows the corner roof and hides the unverified garden',()=>{
+test('R8 204 retains its indicative corner garden after road alignment',()=>{
   const plots=read('public/data/willow-grove-plots.json').plots;
   const gardens=read('public/data/site-details.json').gardens;
   assert.equal(plots.find(p=>p.id==='V2-BARRATT-204').geometryAccuracy,'site_plan_gcp_aligned');
   const garden=gardens.find(g=>g.id==='GDN-R8-204');
-  assert.equal(garden.reviewStatus,'withheld');
-  assert.equal(garden.conflict,'road');
+  assert.equal(garden.reviewStatus,'indicative');
+  assert.ok(!garden.conflict);
 });
 test('R8 208–210 retain source roofs while road-conflicting lawns stay hidden',()=>{
   const plots=read('public/data/willow-grove-plots.json').plots;

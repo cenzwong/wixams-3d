@@ -1113,6 +1113,21 @@ def main() -> None:
         if changed:
             road["alignmentSource"] = "Barratt R8/R9 May 2025 sales sheet, indicative centreline"
 
+    # The 204 garden turns around the Magnolia carriageway. Follow the
+    # asphalt centre on the sales sheet, including the shared corner.
+    for road in all_merged_roads:
+        pts = road.get("pts") or []
+        changed = False
+        for i, point in enumerate(pts):
+            u,v = gu.inv_tf(r8_tf,*point)
+            for ou,ov,nu,nv in [(506,654,526,654),(507,674,525,674),(505,693,518,692)]:
+                if math.hypot(u-ou,v-ov)<1.5:
+                    pts[i] = [round(w,2) for w in gu.apply_tf(r8_tf,nu,nv)]
+                    changed = True
+                    break
+        if changed:
+            road["alignmentSource"] = "Barratt R8/R9 May 2025 sales sheet, indicative corner centreline"
+
     # The short east-west Orchid court runs below 190–193. Its
     # carriageway is the brown strip between roofs and the south bays.
     for road in all_merged_roads:

@@ -10,7 +10,7 @@ test('Magnolia Way follows the reviewed source centreline and retains junctions'
   const roads=read('public/data/town-context.json').roads;
   const mag=roads.filter(r=>r.name==='Magnolia Way');
   const points=mag.flatMap(r=>r.pts).map(inv);
-  for(const [x,y] of [[434,316],[449,400],[479,515],[506,654],[507,674],[505,693],[590,740],[671,760]])
+  for(const [x,y] of [[434,316],[449,400],[479,515],[526,654],[525,674],[518,692],[590,740],[671,760]])
     assert.ok(points.some(([u,v])=>Math.hypot(u-x,v-y)<2),x+','+y);
   const junction=mag.flatMap(r=>r.pts).find(p=>Math.hypot(inv(p)[0]-479,inv(p)[1]-515)<2);
   assert.ok(roads.some(r=>r.name==='Primrose Drive' && r.pts.some(p=>Math.hypot(p[0]-junction[0],p[1]-junction[1])<0.03)));

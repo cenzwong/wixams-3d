@@ -511,3 +511,5 @@ junction and recheck the 243 lawn against the adjusted carriageway.
 For Brook Meadows Meadow Road, trace the approved asphalt centre against the source sheet. Move shared nodes together and retain the local road name as indicative. Recheck plots 4, 7 and 12 and graph connectivity.
 
 For the Orchid east-west court below 190–193, trace the brown strip on the sales sheet. Check the local centreline and retain shallow residual clearance warnings until a surveyed kerb is available.
+
+For Magnolia Way beside 204, check the asphalt centre around the corner against the sales sheet. Move the shared corner nodes together and regenerate the indicative lawn. Retain the audit of residual road width conflicts.
