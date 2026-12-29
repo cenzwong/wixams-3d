@@ -507,3 +507,5 @@ Check the approach and the shared turning nodes against the sales sheet.
 
 Align Primrose Drive below the 243 frontage. Preserve the Daffodil
 junction and recheck the 243 lawn against the adjusted carriageway.
+
+For Brook Meadows Meadow Road, trace the approved asphalt centre against the source sheet. Move shared nodes together and retain the local road name as indicative. Recheck plots 4, 7 and 12 and graph connectivity.

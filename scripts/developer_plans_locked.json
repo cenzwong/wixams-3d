@@ -10732,9 +10732,9 @@
       "name": "Priory Road",
       "cls": "residential",
       "svc": null,
-      "originalLengthM": 103.6,
+      "originalLengthM": 98.9,
       "keptLengthM": 60.2,
-      "removedLengthM": 43.4,
+      "removedLengthM": 38.7,
       "keptParts": 1,
       "fullyRemoved": false,
       "reasons": [

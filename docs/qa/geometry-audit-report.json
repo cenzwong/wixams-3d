@@ -4,12 +4,12 @@
     "willowGrovePlots": 341,
     "developerPlanPlots": 1165,
     "totalRoads": 1290,
-    "carriagewayHits": 24,
+    "carriagewayHits": 21,
     "carriagewayHitsBySource": {
-      "osm": 19,
+      "osm": 16,
       "developer_site_plan": 5
     },
-    "kerbOnlyHits": 42,
+    "kerbOnlyHits": 44,
     "genuineBuildingOverlaps": 4,
     "sharedWallContacts": 24,
     "zeroNudgeChecked": 1159,
@@ -24,7 +24,7 @@
     "overlappingDevGreens": 0
   },
   "carriagewayHitsByParcel": {
-    "brook-meadows": 5,
+    "brook-meadows": 2,
     "dwh-31-ph2": 1,
     "greenway-view": 1,
     "parcel-32": 2,
@@ -59,32 +59,6 @@
       "depthM": 3.4
     },
     {
-      "id": "V4-BM-BLDG-4",
-      "parcel": "brook-meadows",
-      "sitePlanId": "v4-bellway-brook-meadows-2026",
-      "roadIndex": 110,
-      "segmentIndex": 9,
-      "roadId": null,
-      "roadName": "Meadow Road",
-      "source": "osm",
-      "cls": "tertiary",
-      "widthM": 6.8,
-      "depthM": 3.4
-    },
-    {
-      "id": "V4-BM-BLDG-7",
-      "parcel": "brook-meadows",
-      "sitePlanId": "v4-bellway-brook-meadows-2026",
-      "roadIndex": 110,
-      "segmentIndex": 9,
-      "roadId": null,
-      "roadName": "Meadow Road",
-      "source": "osm",
-      "cls": "tertiary",
-      "widthM": 6.8,
-      "depthM": 3.4
-    },
-    {
       "id": "V3-ABBEY-8",
       "parcel": "royal-gardens",
       "sitePlanId": "v3-abbey-royal-gardens-svg",
@@ -96,19 +70,6 @@
       "cls": "tertiary",
       "widthM": 6.8,
       "depthM": 3.265
-    },
-    {
-      "id": "V4-BM-BLDG-12",
-      "parcel": "brook-meadows",
-      "sitePlanId": "v4-bellway-brook-meadows-2026",
-      "roadIndex": 110,
-      "segmentIndex": 11,
-      "roadId": null,
-      "roadName": "Meadow Road",
-      "source": "osm",
-      "cls": "tertiary",
-      "widthM": 6.8,
-      "depthM": 3.06
     },
     {
       "id": "V2-BARRATT-190",
@@ -527,6 +488,18 @@
       "depthM": 0.795
     },
     {
+      "id": "V4-BM-BLDG-4",
+      "parcel": "brook-meadows",
+      "sitePlanId": "v4-bellway-brook-meadows-2026",
+      "roadIndex": 110,
+      "segmentIndex": 9,
+      "roadId": null,
+      "roadName": "Meadow Road",
+      "source": "osm",
+      "cls": "tertiary",
+      "depthM": 0.769
+    },
+    {
       "id": "V4-BM-BUILT-1504574679",
       "parcel": "brook-meadows",
       "sitePlanId": "v4-bellway-brook-meadows-2026",
@@ -729,6 +702,18 @@
       "source": "developer_site_plan",
       "cls": "residential",
       "depthM": 0.303
+    },
+    {
+      "id": "V4-BM-BLDG-12",
+      "parcel": "brook-meadows",
+      "sitePlanId": "v4-bellway-brook-meadows-2026",
+      "roadIndex": 110,
+      "segmentIndex": 12,
+      "roadId": null,
+      "roadName": "Meadow Road",
+      "source": "osm",
+      "cls": "tertiary",
+      "depthM": 0.295
     },
     {
       "id": "V3-TW2-BLDG-25",
