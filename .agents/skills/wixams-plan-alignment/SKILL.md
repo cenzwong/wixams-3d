@@ -491,3 +491,7 @@ and lawn conflicts after regeneration. Keep unresolved outlines withheld.
 For the Orchid Way court, compare the local asphalt centre against the
 185–193 roofs. Preserve the road transition beyond the source extent
 as approximate. Regenerate the bay conflicts and retain unresolved cases.
+
+For Daffodil Drive, trace the bend at 245–247 and move the shared junctions.
+After all numbered bay road conflicts are resolved, use a small fixture to
+test conflict formatting and keep live checks for the published bays.

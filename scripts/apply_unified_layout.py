@@ -1134,6 +1134,24 @@ def main() -> None:
         if changed:
             road["alignmentSource"] = "Barratt R8/R9 May 2025 sales sheet, local indicative centreline; southern transition approximate"
 
+    # Daffodil Drive bends around the 245–247 court.
+    daffodil_adjustments = [
+        ((779,386),(786,400)), ((772,494),(801,490)),
+        ((779,536),(800,540)),
+    ]
+    for road in all_merged_roads:
+        pts = road.get("pts") or []
+        changed = False
+        for i, point in enumerate(pts):
+            u,v = gu.inv_tf(r8_tf,*point)
+            for (ou,ov),(nu,nv) in daffodil_adjustments:
+                if math.hypot(u-ou,v-ov)<1.5:
+                    pts[i] = [round(w,2) for w in gu.apply_tf(r8_tf,nu,nv)]
+                    changed = True
+                    break
+        if changed:
+            road["alignmentSource"] = "Barratt R8/R9 May 2025 sales sheet, local indicative centreline"
+
     plan_roads = [
         r for r in all_merged_roads
         if r.get("source") in ("developer_site_plan", "masterplan_2025")
