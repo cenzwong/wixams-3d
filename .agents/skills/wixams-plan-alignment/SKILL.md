@@ -495,3 +495,6 @@ as approximate. Regenerate the bay conflicts and retain unresolved cases.
 For Daffodil Drive, trace the bend at 245–247 and move the shared junctions.
 After all numbered bay road conflicts are resolved, use a small fixture to
 test conflict formatting and keep live checks for the published bays.
+
+Trace the access lane behind 164–167 along the source carriageway.
+Keep the shared east junction connected and audit the roof clearance.

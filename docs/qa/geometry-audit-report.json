@@ -4,12 +4,12 @@
     "willowGrovePlots": 341,
     "developerPlanPlots": 1165,
     "totalRoads": 1290,
-    "carriagewayHits": 34,
+    "carriagewayHits": 30,
     "carriagewayHitsBySource": {
-      "osm": 29,
+      "osm": 25,
       "developer_site_plan": 5
     },
-    "kerbOnlyHits": 41,
+    "kerbOnlyHits": 43,
     "genuineBuildingOverlaps": 4,
     "sharedWallContacts": 24,
     "zeroNudgeChecked": 1159,
@@ -28,7 +28,7 @@
     "dwh-31-ph2": 1,
     "greenway-view": 1,
     "parcel-32": 2,
-    "r8-r9": 19,
+    "r8-r9": 15,
     "royal-gardens": 6
   },
   "carriagewayHits": [
@@ -215,19 +215,6 @@
       "depthM": 2.322
     },
     {
-      "id": "V2-BARRATT-164",
-      "parcel": "r8-r9",
-      "sitePlanId": "v2-barratt-r8r9-2025-sales",
-      "roadIndex": 350,
-      "segmentIndex": 0,
-      "roadId": null,
-      "roadName": null,
-      "source": "osm",
-      "cls": "residential",
-      "widthM": 5.5,
-      "depthM": 2.244
-    },
-    {
       "id": "V2-BARRATT-135",
       "parcel": "r8-r9",
       "sitePlanId": "v2-barratt-r8r9-2025-sales",
@@ -304,19 +291,6 @@
       "cls": "residential",
       "widthM": 5.5,
       "depthM": 1.377
-    },
-    {
-      "id": "V2-BARRATT-165",
-      "parcel": "r8-r9",
-      "sitePlanId": "v2-barratt-r8r9-2025-sales",
-      "roadIndex": 350,
-      "segmentIndex": 0,
-      "roadId": null,
-      "roadName": null,
-      "source": "osm",
-      "cls": "residential",
-      "widthM": 5.5,
-      "depthM": 1.376
     },
     {
       "id": "V2-BARRATT-31P2-4",
@@ -434,32 +408,6 @@
       "cls": "residential",
       "widthM": 5.5,
       "depthM": 0.62
-    },
-    {
-      "id": "V2-BARRATT-166",
-      "parcel": "r8-r9",
-      "sitePlanId": "v2-barratt-r8r9-2025-sales",
-      "roadIndex": 350,
-      "segmentIndex": 0,
-      "roadId": null,
-      "roadName": null,
-      "source": "osm",
-      "cls": "residential",
-      "widthM": 5.5,
-      "depthM": 0.536
-    },
-    {
-      "id": "V2-BARRATT-167",
-      "parcel": "r8-r9",
-      "sitePlanId": "v2-barratt-r8r9-2025-sales",
-      "roadIndex": 350,
-      "segmentIndex": 0,
-      "roadId": null,
-      "roadName": null,
-      "source": "osm",
-      "cls": "residential",
-      "widthM": 5.5,
-      "depthM": 0.447
     },
     {
       "id": "V2-BARRATT-133",
@@ -693,6 +641,18 @@
       "depthM": 0.752
     },
     {
+      "id": "V2-BARRATT-164",
+      "parcel": "r8-r9",
+      "sitePlanId": "v2-barratt-r8r9-2025-sales",
+      "roadIndex": 350,
+      "segmentIndex": 2,
+      "roadId": null,
+      "roadName": null,
+      "source": "osm",
+      "cls": "residential",
+      "depthM": 0.73
+    },
+    {
       "id": "V3-GW-HOPKINS-13",
       "parcel": "greenway-view",
       "sitePlanId": "v3-tilia-hopkins-greenway-view-2025",
@@ -799,6 +759,18 @@
       "source": "developer_site_plan",
       "cls": "residential",
       "depthM": 0.534
+    },
+    {
+      "id": "V2-BARRATT-165",
+      "parcel": "r8-r9",
+      "sitePlanId": "v2-barratt-r8r9-2025-sales",
+      "roadIndex": 350,
+      "segmentIndex": 1,
+      "roadId": null,
+      "roadName": null,
+      "source": "osm",
+      "cls": "residential",
+      "depthM": 0.503
     },
     {
       "id": "V3-GW-HOPKINS-47",
