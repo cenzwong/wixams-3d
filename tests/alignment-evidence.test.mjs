@@ -44,3 +44,15 @@ test('Cromwell 133 replacement remains a roof-only candidate', () => {
   assert.ok(plots.some(p => p.id === 'V3-TW1-P133'));
   assert.ok(!plots.some(p => p.id === 'V3-TW1-BLDG-24'));
 });
+
+test('unpublished garden references cannot be displayed as indicative', () => {
+  const details = JSON.parse(readFileSync('public/data/site-details.json'));
+  const plots = ['willow-grove-plots','developer-plans'].flatMap(
+    name => JSON.parse(readFileSync('public/data/' + name + '.json')).plots
+  );
+  const ids = new Set(plots.map(p => p.id));
+  const dangling = details.gardens.filter(
+    g => g.reviewStatus === 'indicative' && (!g.plotId || !ids.has(g.plotId))
+  );
+  assert.deepEqual(dangling.map(g => g.id), []);
+});
