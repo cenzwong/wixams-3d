@@ -509,3 +509,5 @@ Align Primrose Drive below the 243 frontage. Preserve the Daffodil
 junction and recheck the 243 lawn against the adjusted carriageway.
 
 For Brook Meadows Meadow Road, trace the approved asphalt centre against the source sheet. Move shared nodes together and retain the local road name as indicative. Recheck plots 4, 7 and 12 and graph connectivity.
+
+For the Orchid east-west court below 190–193, trace the brown strip on the sales sheet. Check the local centreline and retain shallow residual clearance warnings until a surveyed kerb is available.

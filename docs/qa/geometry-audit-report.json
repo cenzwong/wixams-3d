@@ -4,12 +4,12 @@
     "willowGrovePlots": 341,
     "developerPlanPlots": 1165,
     "totalRoads": 1290,
-    "carriagewayHits": 21,
+    "carriagewayHits": 19,
     "carriagewayHitsBySource": {
-      "osm": 16,
+      "osm": 14,
       "developer_site_plan": 5
     },
-    "kerbOnlyHits": 44,
+    "kerbOnlyHits": 46,
     "genuineBuildingOverlaps": 4,
     "sharedWallContacts": 24,
     "zeroNudgeChecked": 1159,
@@ -28,7 +28,7 @@
     "dwh-31-ph2": 1,
     "greenway-view": 1,
     "parcel-32": 2,
-    "r8-r9": 9,
+    "r8-r9": 7,
     "royal-gardens": 6
   },
   "carriagewayHits": [
@@ -72,32 +72,6 @@
       "depthM": 3.265
     },
     {
-      "id": "V2-BARRATT-190",
-      "parcel": "r8-r9",
-      "sitePlanId": "v2-barratt-r8r9-2025-sales",
-      "roadIndex": 459,
-      "segmentIndex": 1,
-      "roadId": null,
-      "roadName": "Orchid Way",
-      "source": "osm",
-      "cls": "residential",
-      "widthM": 5.5,
-      "depthM": 2.75
-    },
-    {
-      "id": "V2-BARRATT-191",
-      "parcel": "r8-r9",
-      "sitePlanId": "v2-barratt-r8r9-2025-sales",
-      "roadIndex": 459,
-      "segmentIndex": 0,
-      "roadId": null,
-      "roadName": "Orchid Way",
-      "source": "osm",
-      "cls": "residential",
-      "widthM": 5.5,
-      "depthM": 2.75
-    },
-    {
       "id": "V3-GW-HOPKINS-28",
       "parcel": "greenway-view",
       "sitePlanId": "v3-tilia-hopkins-greenway-view-2025",
@@ -137,19 +111,6 @@
       "depthM": 2.673
     },
     {
-      "id": "V2-BARRATT-189",
-      "parcel": "r8-r9",
-      "sitePlanId": "v2-barratt-r8r9-2025-sales",
-      "roadIndex": 459,
-      "segmentIndex": 1,
-      "roadId": null,
-      "roadName": "Orchid Way",
-      "source": "osm",
-      "cls": "residential",
-      "widthM": 5.5,
-      "depthM": 2.58
-    },
-    {
       "id": "V3-ABBEY-7",
       "parcel": "royal-gardens",
       "sitePlanId": "v3-abbey-royal-gardens-svg",
@@ -161,19 +122,6 @@
       "cls": "tertiary",
       "widthM": 6.8,
       "depthM": 2.322
-    },
-    {
-      "id": "V2-BARRATT-192",
-      "parcel": "r8-r9",
-      "sitePlanId": "v2-barratt-r8r9-2025-sales",
-      "roadIndex": 459,
-      "segmentIndex": 0,
-      "roadId": null,
-      "roadName": "Orchid Way",
-      "source": "osm",
-      "cls": "residential",
-      "widthM": 5.5,
-      "depthM": 1.732
     },
     {
       "id": "V2-BARRATT-204",
@@ -213,6 +161,19 @@
       "cls": "residential",
       "widthM": 5.5,
       "depthM": 1.367
+    },
+    {
+      "id": "V2-BARRATT-189",
+      "parcel": "r8-r9",
+      "sitePlanId": "v2-barratt-r8r9-2025-sales",
+      "roadIndex": 459,
+      "segmentIndex": 1,
+      "roadId": null,
+      "roadName": "Orchid Way",
+      "source": "osm",
+      "cls": "residential",
+      "widthM": 5.5,
+      "depthM": 1.329
     },
     {
       "id": "V2-BARRATT-152",
@@ -280,19 +241,6 @@
       "depthM": 0.702
     },
     {
-      "id": "V2-BARRATT-193",
-      "parcel": "r8-r9",
-      "sitePlanId": "v2-barratt-r8r9-2025-sales",
-      "roadIndex": 459,
-      "segmentIndex": 0,
-      "roadId": null,
-      "roadName": "Orchid Way",
-      "source": "osm",
-      "cls": "residential",
-      "widthM": 5.5,
-      "depthM": 0.664
-    },
-    {
       "id": "V4-BM-BLDG-19",
       "parcel": "brook-meadows",
       "sitePlanId": "v4-bellway-brook-meadows-2026",
@@ -304,6 +252,32 @@
       "cls": "residential",
       "widthM": 5.5,
       "depthM": 0.62
+    },
+    {
+      "id": "V2-BARRATT-190",
+      "parcel": "r8-r9",
+      "sitePlanId": "v2-barratt-r8r9-2025-sales",
+      "roadIndex": 459,
+      "segmentIndex": 1,
+      "roadId": null,
+      "roadName": "Orchid Way",
+      "source": "osm",
+      "cls": "residential",
+      "widthM": 5.5,
+      "depthM": 0.53
+    },
+    {
+      "id": "V2-BARRATT-193",
+      "parcel": "r8-r9",
+      "sitePlanId": "v2-barratt-r8r9-2025-sales",
+      "roadIndex": 456,
+      "segmentIndex": 0,
+      "roadId": null,
+      "roadName": "Magnolia Way",
+      "source": "osm",
+      "cls": "residential",
+      "widthM": 5.5,
+      "depthM": 0.523
     }
   ],
   "kerbOnlyHits": [
@@ -318,6 +292,18 @@
       "source": "developer_site_plan",
       "cls": "residential",
       "depthM": 1.249
+    },
+    {
+      "id": "V2-BARRATT-191",
+      "parcel": "r8-r9",
+      "sitePlanId": "v2-barratt-r8r9-2025-sales",
+      "roadIndex": 459,
+      "segmentIndex": 0,
+      "roadId": null,
+      "roadName": "Orchid Way",
+      "source": "osm",
+      "cls": "residential",
+      "depthM": 1.242
     },
     {
       "id": "V3-V32-BLDG-5",
@@ -654,6 +640,18 @@
       "source": "osm",
       "cls": "residential",
       "depthM": 0.503
+    },
+    {
+      "id": "V2-BARRATT-192",
+      "parcel": "r8-r9",
+      "sitePlanId": "v2-barratt-r8r9-2025-sales",
+      "roadIndex": 459,
+      "segmentIndex": 0,
+      "roadId": null,
+      "roadName": "Orchid Way",
+      "source": "osm",
+      "cls": "residential",
+      "depthM": 0.496
     },
     {
       "id": "V3-GW-HOPKINS-47",
