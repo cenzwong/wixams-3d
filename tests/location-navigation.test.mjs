@@ -53,3 +53,13 @@ test('SVG Plot 476 shortcut resolves to the same plot location as a direct selec
   assert.match(svg,/if \(id === '476'\) id = 'plot:V2-BARRATT-476'/);
   assert.match(svg,/selection = place === '476' \? 'plot:V2-BARRATT-476' : place/);
 });
+
+test('a shared plan cannot place a plot in two separate developer parcels',()=>{
+  const groups=locationGroups(villages,[
+    {id:'east',name:'East',developer:'Builder',village:'v3',sitePlanId:'shared',pts:[[0,0],[10,0],[10,10],[0,10]]},
+    {id:'west',name:'West',developer:'Builder',village:'v3',sitePlanId:'shared',pts:[[20,0],[30,0],[30,10],[20,10]]}
+  ]);
+  const plots=[{id:'p',village:'v3',developer:'Builder',sitePlanId:'shared',x:25,z:5}];
+  assert.deepEqual(plotsAtLocation(groups,'east',plots),[]);
+  assert.deepEqual(plotsAtLocation(groups,'west',plots).map(p=>p.id),['p']);
+});
