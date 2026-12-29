@@ -24,3 +24,10 @@ test('site plan combines with village, developer and inclusive rate limits', () 
   assert.equal(result.rows.length,0);
   assert.equal(result.unknown,1);
 });
+
+test('numeric and string bedroom filters return the same results', () => {
+  const homes = [{...plots[0], bedrooms:3}, {...plots[1], bedrooms:2}];
+  const ids = bedrooms => budgetResults(homes,{bedrooms}).rows.map(row=>row.plot.id);
+  assert.deepEqual(ids(3), ['a']);
+  assert.deepEqual(ids('3'), ids(3));
+});
