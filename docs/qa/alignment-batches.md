@@ -13,7 +13,7 @@ Rebuilt by `npm run data`. Linked means one indicative garden and at least one n
 | v2-dwh-willow-grove | 103 | 0 | 0 | 0 | 1 | 102 |
 | v2-dwh-willow-grove-r1a | 169 | 0 | 0 | 0 | 1 | 168 |
 | v3-abbey-royal-gardens-svg | 151 | 0 | 0 | 0 | 15 | 136 |
-| v3-taylor-wimpey-ph1 | 58 | 24 | 6 | 0 | 9 | 19 |
+| v3-taylor-wimpey-ph1 | 60 | 25 | 9 | 0 | 9 | 17 |
 | v3-taylor-wimpey-ph2 | 78 | 0 | 0 | 0 | 5 | 73 |
 | v3-tilia-hopkins-greenway-view-2025 | 153 | 0 | 0 | 0 | 2 | 151 |
 | v3-vistry-parcel32-archives-2025 | 38 | 0 | 0 | 0 | 7 | 31 |
@@ -22,7 +22,7 @@ Rebuilt by `npm run data`. Linked means one indicative garden and at least one n
 
 ## Private boundaries
 
-353 indicative gardens and 1243 unique fence segments pass the display checks. 1380 inferred garden records stay off the map. A null revision means the sheet revision is unconfirmed.
+357 indicative gardens and 1258 unique fence segments pass the display checks. 1380 inferred garden records stay off the map. A null revision means the sheet revision is unconfirmed.
 
 Withheld traces
 
@@ -87,6 +87,10 @@ Plots 154–162 replace three merged raster envelopes. Gardens follow the green 
 ## Cromwell southern court
 
 The three roofs at 125–127 are traced separately. Six numbered bays sit across the path from the gardens. Visitor spaces on the road remain unassigned. The adjacent 128–130 roofs and six labelled bays are also traced.
+
+## Cromwell central terraces
+
+The 131–132 and 134–135 roofs replace two merged raster envelopes. The two 131 bays are west of the roof. Parking for 132, 134 and 135 remains unassigned.
 
 ## Review order
 
@@ -218,12 +222,12 @@ The three roofs at 125–127 are traced separately. Six numbered bays sit across
 
 ### v3-taylor-wimpey-ph1 · garden_only
 
-- V3-TW1-P142, V3-TW1-P143, V3-TW1-P144, V3-TW1-P146, V3-TW1-P147, V3-TW1-P148
+- V3-TW1-P132, V3-TW1-P134, V3-TW1-P135, V3-TW1-P142, V3-TW1-P143, V3-TW1-P144, V3-TW1-P146, V3-TW1-P147, V3-TW1-P148
 
 ### v3-taylor-wimpey-ph1 · unreviewed
 
-- V3-TW1-BLDG-14, V3-TW1-BLDG-16, V3-TW1-BLDG-17, V3-TW1-BLDG-18, V3-TW1-BLDG-19, V3-TW1-BLDG-20, V3-TW1-BLDG-23, V3-TW1-BLDG-24, V3-TW1-BLDG-26, V3-TW1-BLDG-27, V3-TW1-BLDG-30, V3-TW1-BLDG-31
-- V3-TW1-BLDG-32, V3-TW1-BLDG-33, V3-TW1-BLDG-34, V3-TW1-BLDG-35, V3-TW1-BLDG-36, V3-TW1-BLDG-37, V3-TW1-BLDG-6
+- V3-TW1-BLDG-14, V3-TW1-BLDG-16, V3-TW1-BLDG-18, V3-TW1-BLDG-19, V3-TW1-BLDG-20, V3-TW1-BLDG-23, V3-TW1-BLDG-24, V3-TW1-BLDG-27, V3-TW1-BLDG-30, V3-TW1-BLDG-31, V3-TW1-BLDG-32, V3-TW1-BLDG-33
+- V3-TW1-BLDG-34, V3-TW1-BLDG-35, V3-TW1-BLDG-36, V3-TW1-BLDG-37, V3-TW1-BLDG-6
 
 ### v3-taylor-wimpey-ph1 · shared_review
 

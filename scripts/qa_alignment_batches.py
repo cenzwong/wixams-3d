@@ -107,6 +107,9 @@ def main():
     lines.extend(['', '## Cromwell southern court', '',
         'The three roofs at 125–127 are traced separately. Six numbered bays sit across the path from the gardens. '
         'Visitor spaces on the road remain unassigned. The adjacent 128–130 roofs and six labelled bays are also traced.'])
+    lines.extend(['', '## Cromwell central terraces', '',
+        'The 131–132 and 134–135 roofs replace two merged raster envelopes. '
+        'The two 131 bays are west of the roof. Parking for 132, 134 and 135 remains unassigned.'])
     lines.extend(['', '## Review order', '',
         '- Check southern court kerbs at council records 79, 88 and 90 against both frontage rows. Keep DWH 162 visible.',
         '- Resolve Barratt 2B east and west streets, then the remaining 1B and R8/R9 records. Check adjacent council blocks before publishing each row.',

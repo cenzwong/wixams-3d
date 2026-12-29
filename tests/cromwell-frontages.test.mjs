@@ -79,3 +79,13 @@ test('Cromwell 128–130 retain the separate court and east parking pairs', () =
     assert.deepEqual(details.driveways.filter(b => b.plotId === id).map(b => b.bay).sort(), [1, 2]);
   }
 });
+
+test('Cromwell central terraces keep individual garden links', () => {
+  const details = read('site-details');
+  for (const n of [131, 132, 134, 135]) {
+    const id = 'V3-TW1-P' + n;
+    assert.equal(details.gardens.find(g => g.plotId === id)?.reviewStatus, 'indicative');
+  }
+  assert.deepEqual(details.driveways.filter(b => b.plotId === 'V3-TW1-P131').map(b => b.bay).sort(), [1, 2]);
+  assert.equal(details.driveways.filter(b => b.plotId === 'V3-TW1-P132').length, 0);
+});

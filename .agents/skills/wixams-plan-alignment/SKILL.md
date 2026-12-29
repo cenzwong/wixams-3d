@@ -593,3 +593,7 @@ printed pairs and leave roadside visitor spaces unassigned.
 For Cromwell 128–130, trace the separate yellow roofs and the two bays
 per label. The 128 and 129 bays are across the path. Follow the step
 in the 130 garden around the 129 parking court.
+
+For Cromwell 131–132 and 134–135, split the beige roofs and follow
+the green boundaries around the neighbouring court. Link the two
+printed 131 bays. Leave ambiguous arrow-marked parking unassigned.
