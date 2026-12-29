@@ -136,5 +136,16 @@ shared by the two indicative bays.
 
 The eastern strip beside the peach 204 roof has two 204 labels.
 Trace the tandem divider separately. The neighbouring court shows
-four apparent 205 labels in a low-resolution crop. Keep those spaces
-unassigned pending a clearer drawing or plot schedule.
+four 205 labels in two columns. Trace the four individual spaces
+separately from the eastern 204 strip. The labels are illustrative.
+
+## R8 243 and 311–312
+
+Trace the two 243 tandem spaces east of the lawn. The 311/312 court
+has four labels in two rows. Preserve the shared row edge and inset
+the roof-facing corners to clear the registered buildings. These are
+indicative parking outlines, not surveyed boundaries.
+
+The 313–317 area has further printed parking labels. Its existing
+building footprints do not consistently match the sheet. Resolve
+roof-to-plot identity and alignment before publishing additional bays.

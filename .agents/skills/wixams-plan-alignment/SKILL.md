@@ -533,5 +533,9 @@ purple roofs. Preserve the shared divider and inset edges to clear
 both roofs. At 146, distinguish V-marked visitor spaces from plot labels.
 
 For R8 204, trace the eastern tandem strip beside the peach roof.
-Keep the adjacent 205 court unassigned until its four apparent labels
-can be reconciled with a plot schedule.
+For the adjacent 205 court, preserve the two columns and four printed
+labels separately from 204. Check every ring against the roof edges.
+
+For R8 243, trace both eastern tandem spaces. For 311/312, preserve
+the four labels and shared row boundary. Around 313–317, reconcile
+roof identities against the sheet before adding further parking.

@@ -93,3 +93,33 @@ test('R8 204 retains the eastern tandem strip', () => {
   assert.deepEqual(bays[0].pts[2], bays[1].pts[1]);
   assert.deepEqual(bays[0].pts[3], bays[1].pts[0]);
 });
+
+test('R8 205 retains the four marked spaces west of 204', () => {
+  const details = JSON.parse(readFileSync('public/data/site-details.json', 'utf8'));
+  const bays = details.driveways.filter(b => b.plotId === 'V2-BARRATT-205' && b.bay)
+    .sort((a,b) => a.bay-b.bay);
+  assert.deepEqual(bays.map(b => b.bay), [1,2,3,4]);
+  assert.deepEqual(bays[0].pts[1], bays[2].pts[0]);
+  assert.deepEqual(bays[1].pts[1], bays[3].pts[0]);
+});
+
+test('R8 243 retains the two eastern tandem spaces', () => {
+  const details = JSON.parse(readFileSync('public/data/site-details.json', 'utf8'));
+  const bays = details.driveways.filter(b => b.plotId === 'V2-BARRATT-R8-243' && b.bay)
+    .sort((a,b) => a.bay-b.bay);
+  assert.deepEqual(bays.map(b => b.bay), [1,2]);
+  assert.deepEqual(bays[0].pts[2], bays[1].pts[1]);
+  assert.deepEqual(bays[0].pts[3], bays[1].pts[0]);
+});
+
+test('R8 311 and 312 retain their separately numbered pairs', () => {
+  const details = JSON.parse(readFileSync('public/data/site-details.json', 'utf8'));
+  const pairs = [311,312].map(n => details.driveways
+    .filter(b => b.plotId === 'V2-BARRATT-' + n && b.bay).sort((a,b) => a.bay-b.bay));
+  for (const bays of pairs) {
+    assert.deepEqual(bays.map(b => b.bay), [1,2]);
+    assert.deepEqual(bays[0].pts[1], bays[1].pts[0]);
+  }
+  assert.deepEqual(pairs[0][0].pts[3], pairs[1][0].pts[0]);
+  assert.deepEqual(pairs[0][1].pts[2], pairs[1][1].pts[1]);
+});
