@@ -84,3 +84,12 @@ test('R8 207 retains the two angled spaces between the roofs', () => {
   assert.deepEqual(bays[0].pts[2], bays[1].pts[1]);
   assert.deepEqual(bays[0].pts[3], bays[1].pts[0]);
 });
+
+test('R8 204 retains the eastern tandem strip', () => {
+  const details = JSON.parse(readFileSync('public/data/site-details.json', 'utf8'));
+  const bays = details.driveways.filter(b => b.plotId === 'V2-BARRATT-204' && b.bay)
+    .sort((a,b) => a.bay-b.bay);
+  assert.deepEqual(bays.map(b => b.bay), [1,2]);
+  assert.deepEqual(bays[0].pts[2], bays[1].pts[1]);
+  assert.deepEqual(bays[0].pts[3], bays[1].pts[0]);
+});

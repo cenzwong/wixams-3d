@@ -531,3 +531,7 @@ the shared divider. At 146, keep the V-marked spaces unassigned.
 For R8 207, inspect the angled parking strip between the orange and
 purple roofs. Preserve the shared divider and inset edges to clear
 both roofs. At 146, distinguish V-marked visitor spaces from plot labels.
+
+For R8 204, trace the eastern tandem strip beside the peach roof.
+Keep the adjacent 205 court unassigned until its four apparent labels
+can be reconciled with a plot schedule.

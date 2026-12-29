@@ -131,3 +131,10 @@ identity check.
 The two 207 labels sit between the orange and purple roofs. Trace the
 angled strip separately from both roof edges. The source divider is
 shared by the two indicative bays.
+
+## R8 204–205
+
+The eastern strip beside the peach 204 roof has two 204 labels.
+Trace the tandem divider separately. The neighbouring court shows
+four apparent 205 labels in a low-resolution crop. Keep those spaces
+unassigned pending a clearer drawing or plot schedule.

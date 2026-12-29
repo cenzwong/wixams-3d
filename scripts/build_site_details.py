@@ -556,6 +556,10 @@ def trace_r8_numbered_bays(data):
     # Follow the angled strip and leave the roof outlines clear.
     bays[207]=[[(285,594),(298,598),(293,615),(281,611)],
                [(281,611),(293,615),(289,636),(278,632)]]
+    # Plot 204 is the eastern tandem strip beside the peach roof.
+    # The four 205 labels in the adjoining court need a separate review.
+    bays[204]=[[(445,637),(457,640),(453,659),(441,656)],
+               [(441,656),(453,659),(449,678),(437,675)]]
     # Western end of the R8 frontage.
     bays[210]=[[(121,540),(133,543),(128,559),(116,556)],
                [(133,543),(145,546),(140,562),(128,559)]]
