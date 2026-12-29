@@ -36,3 +36,11 @@ test('unpublished garden references remain visible for reconciliation', () => {
     assert.ok(report.includes(`- ${g.id} → ${g.plotId} (${g.reviewStatus ?? 'unknown'})`));
   }
 });
+
+test('Cromwell 133 replacement remains a roof-only candidate', () => {
+  const report = readFileSync('docs/qa/alignment-batches.md', 'utf8');
+  assert.ok(report.includes('Candidate V3-TW1-BLDG-24 → V3-TW1-P133 · roof replacement only; garden boundary unverified.'));
+  const plots = JSON.parse(readFileSync('public/data/developer-plans.json')).plots;
+  assert.ok(plots.some(p => p.id === 'V3-TW1-P133'));
+  assert.ok(!plots.some(p => p.id === 'V3-TW1-BLDG-24'));
+});
