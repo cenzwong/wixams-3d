@@ -56,6 +56,19 @@ Columns overlap. A numbered bay indicates at least one linked bay. Shared and an
 | v4-bellway-brook-meadows-2026 | 90 | 0 | 2 | 0 | 0 | 0 |
 | v4-bellway-parcel4-2024-planning | 11 | 0 | 2 | 0 | 0 | 0 |
 
+## Garden references awaiting reconciliation
+
+These records reference IDs absent from the published plot list. Check source revisions and replacement IDs before relinking or removing them.
+
+- GDN-69 → V2-DWH-31P1-15 (unverified)
+- GDN-833 → V3-TW1-BLDG-4 (unverified)
+- GDN-842 → V3-TW1-BLDG-5 (unverified)
+- GDN-85 → V2-BARRATT-31P2-2 (unverified)
+- GDN-860 → V3-TW1-BLDG-11 (unverified)
+- GDN-862 → V3-TW1-BLDG-10 (unverified)
+- GDN-881 → V3-TW1-BLDG-26 (unverified)
+- GDN-885 → V3-TW1-BLDG-24 (unverified)
+
 ## Private boundaries
 
 369 indicative gardens and 1303 unique fence segments pass the display checks. 1381 inferred garden records stay off the map. A null revision means the sheet revision is unconfirmed.
