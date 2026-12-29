@@ -1195,6 +1195,24 @@ def main() -> None:
         if changed:
             road.setdefault("alignmentSource", "Barratt R8/R9 May 2025 sales sheet, local indicative centreline")
 
+    # Bellflower Road's turning court is east of the 131/135 roofs.
+    bellflower_adjustments = [
+        ((1751,389),(1746,420)), ((1688,453),(1703,455)),
+        ((1649,501),(1676,501)),
+    ]
+    for road in all_merged_roads:
+        pts = road.get("pts") or []
+        changed = False
+        for i, point in enumerate(pts):
+            u,v = gu.inv_tf(r8_tf,*point)
+            for (ou,ov),(nu,nv) in bellflower_adjustments:
+                if math.hypot(u-ou,v-ov)<1.5:
+                    pts[i] = [round(w,2) for w in gu.apply_tf(r8_tf,nu,nv)]
+                    changed = True
+                    break
+        if changed:
+            road.setdefault("alignmentSource", "Barratt R8/R9 May 2025 sales sheet, local indicative turning court")
+
     plan_roads = [
         r for r in all_merged_roads
         if r.get("source") in ("developer_site_plan", "masterplan_2025")
