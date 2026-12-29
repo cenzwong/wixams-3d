@@ -63,3 +63,11 @@ test('a shared plan cannot place a plot in two separate developer parcels',()=>{
   assert.deepEqual(plotsAtLocation(groups,'east',plots),[]);
   assert.deepEqual(plotsAtLocation(groups,'west',plots).map(p=>p.id),['p']);
 });
+
+test('ambiguous plan without spatial evidence falls back to village',()=>{
+  const groups=locationGroups(villages,[
+    {id:'east',name:'East',developer:'Builder',village:'v3',sitePlanId:'shared'},
+    {id:'west',name:'West',developer:'Builder',village:'v3',sitePlanId:'shared'}
+  ]);
+  assert.equal(locationForPlot(groups,{village:'v3',developer:'Builder',sitePlanId:'shared'}),'v3');
+});
