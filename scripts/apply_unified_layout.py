@@ -1128,6 +1128,25 @@ def main() -> None:
         if changed:
             road["alignmentSource"] = "Barratt R8/R9 May 2025 sales sheet, indicative corner centreline"
 
+    # The Magnolia corner turns around the 204 lawn. A single chord
+    # cuts across the corner, so retain the intermediate asphalt bends.
+    for road in all_merged_roads:
+        if road.get("name") != "Magnolia Way":
+            continue
+        pts = road.get("pts") or []
+        for i in range(len(pts)-1):
+            u,v = gu.inv_tf(r8_tf,*pts[i])
+            x,y = gu.inv_tf(r8_tf,*pts[i+1])
+            bends = [(500,706),(470,700),(420,688),(350,672)]
+            if math.hypot(u-518,v-692)<2 and math.hypot(x-290,y-660)<2:
+                pts[i+1:i+1] = [[round(w,2) for w in gu.apply_tf(r8_tf,a,b)] for a,b in bends]
+                road["alignmentSource"] = "Barratt R8/R9 May 2025 sales sheet, indicative corner bend"
+                break
+            if math.hypot(x-518,y-692)<2 and math.hypot(u-290,v-660)<2:
+                pts[i+1:i+1] = [[round(w,2) for w in gu.apply_tf(r8_tf,a,b)] for a,b in reversed(bends)]
+                road["alignmentSource"] = "Barratt R8/R9 May 2025 sales sheet, indicative corner bend"
+                break
+
     # The short east-west Orchid court runs below 190–193. Its
     # carriageway is the brown strip between roofs and the south bays.
     for road in all_merged_roads:
