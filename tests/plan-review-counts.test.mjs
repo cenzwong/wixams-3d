@@ -14,7 +14,8 @@ test('review flags count each affected plan once per roof pair',()=>{
 });
 test('published audit exposes outstanding plan review flags',()=>{
   const audit=JSON.parse(readFileSync('docs/qa/geometry-audit-report.json','utf8'));
-  const plots=JSON.parse(readFileSync('public/data/willow-grove-plots.json','utf8')).plots;
+  const plots=['willow-grove-plots','developer-plans'].flatMap(name=>
+    JSON.parse(readFileSync('public/data/'+name+'.json','utf8')).plots);
   const counts=planReviewCounts(audit,plots);
   assert.ok(counts.get('v3-abbey-royal-gardens-svg')?.roads>0);
   assert.ok([...counts.values()].some(c=>c.roofs>0));
