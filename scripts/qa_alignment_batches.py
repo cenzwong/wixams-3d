@@ -119,6 +119,12 @@ def main():
                   'Check source revisions and replacement IDs before relinking or removing them.', ''])
     lines.extend(f"- {g['id']} → {g['plotId']} ({g.get('reviewStatus', 'unknown')})"
                  for g in orphan_gardens)
+    # The source roof replacement is a candidate for review only. Old garden
+    # polygons are withheld until their boundaries have been traced again.
+    candidates = {'V3-TW1-BLDG-24': 'V3-TW1-P133'}
+    lines.extend(f"- Candidate {old} → {new} · roof replacement only; garden boundary unverified."
+                 for old, new in candidates.items() if old not in known_ids and new in known_ids)
+
     statuses = Counter(g['reviewStatus'] for g in details['gardens'])
     fences = sum(f.get('reviewStatus')=='indicative' for f in details['fences'])
     lines.extend(['', '## Private boundaries', '',
