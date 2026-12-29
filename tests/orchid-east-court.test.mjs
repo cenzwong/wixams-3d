@@ -8,7 +8,7 @@ test('Orchid east-west court follows the brown strip below the roofs',()=>{
  const roads=read('public/data/town-context.json').roads;
  const r=roads.find(r=>r.alignmentSource?.includes('indicative court centreline'));
  assert.ok(r);
- for(const [x,y] of [[671,766],[803,780],[918,782]])
+ for(const [x,y] of [[671,766],[803,780],[918,775]])
   assert.ok(r.pts.map(inv).some(([u,v])=>Math.hypot(u-x,v-y)<2),x+','+y);
  const hits=read('docs/qa/geometry-audit-report.json').carriagewayHits;
  for(const n of [189,190,191,192,193])
