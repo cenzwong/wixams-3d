@@ -1943,6 +1943,57 @@ def trace_bend(data):
         pts=[pt(923,826),pt(936,830),pt(944,807),pt(931,803)]))
 
 
+def link_abbey_vector_gardens(data):
+    """Link vector lawns only where one house shares a substantial wall."""
+    plots = [p for p in json.loads((DST.parent / "developer-plans.json").read_text())["plots"]
+             if p.get("sitePlanId") == "v3-abbey-royal-gardens-svg"]
+
+    def contact(a,b,c,d):
+        dx,dy=b[0]-a[0],b[1]-a[1]
+        length=math.hypot(dx,dy)
+        if length < 0.1:
+            return 0
+        ux,uy=dx/length,dy/length
+        def off(p):
+            return abs((p[0]-a[0])*uy-(p[1]-a[1])*ux)
+        if max(off(c),off(d)) > 0.7:
+            return 0
+        def project(p):
+            return (p[0]-a[0])*ux+(p[1]-a[1])*uy
+        lo,hi=sorted((project(c),project(d)))
+        return max(0,min(length,hi)-max(0,lo))
+
+    matches=[]
+    for garden in data["gardens"]:
+        if garden.get("sitePlanId") != "v3-abbey-royal-gardens-svg":
+            continue
+        pts=garden["pts"]
+        box=rc.bbox_pts(pts,1)
+        candidates=[]
+        for p in plots:
+            roof=p["footprint"]
+            if not rc.bboxes_overlap(box,rc.bbox_pts(roof)):
+                continue
+            scores=[max(contact(a,b,c,d) for c,d in zip(roof,roof[1:]+roof[:1]))
+                    for a,b in zip(pts,pts[1:]+pts[:1])]
+            if max(scores,default=0) >= 2:
+                candidates.append((p,scores))
+        if len(candidates)==1 and candidates[0][0].get("propertyType") == "House":
+            matches.append((garden,*candidates[0]))
+    counts=defaultdict(int)
+    for _,p,_ in matches:
+        counts[p["id"]]+=1
+    for garden,p,scores in matches:
+        if counts[p["id"]] != 1:
+            continue
+        # Put the wall-facing edge first, as required by the display checks.
+        index=max(range(len(scores)),key=scores.__getitem__)
+        pts=garden["pts"]
+        garden.update(id="GDN-ABBEY-"+p["id"],plotId=p["id"],
+                      pts=pts[index:]+pts[:index],
+                      geometryNote="Indicative vector lawn adjacent to one modelled house. Boundaries unverified.")
+
+
 def review_gardens(data, plots, buildings, segments, cells):
     """Only publish private outlines tied to a trace and a current home."""
     homes = {p['id'] for p in plots}
@@ -1968,10 +2019,12 @@ def review_gardens(data, plots, buildings, segments, cells):
         return tuple(sorted((tuple(a), tuple(b))))
 
     for g in data['gardens']:
-        traced = g['id'].startswith(('GDN-1B-', 'GDN-2B-', 'GDN-R8-'))
-        sheet = ('barratt_r8_r9.jpg' if g['id'].startswith('GDN-R8-') else
+        traced = g['id'].startswith(('GDN-1B-', 'GDN-2B-', 'GDN-R8-', 'GDN-ABBEY-'))
+        sheet = ('abbey_royal_gardens_ph1_2.svg' if g['id'].startswith('GDN-ABBEY-') else
+                 'barratt_r8_r9.jpg' if g['id'].startswith('GDN-R8-') else
                  'barratt_31_' + g['id'].split('-')[1].lower() + '.jpg' if traced else None)
-        g.update(sourceSheet=sheet, revision=None, reviewStatus='unverified')
+        g.update(sourceSheet=sheet, revision='06253-03' if g['id'].startswith('GDN-ABBEY-') else None,
+                 reviewStatus='unverified')
         if not traced:
             continue
         pts = g['pts']
@@ -2134,6 +2187,7 @@ def main() -> None:
     trace_r8_south_frontage(data)
     trace_r8_numbered_bays(data)
     trace_r8_bend_gardens(data)
+    link_abbey_vector_gardens(data)
     trace_hazel_shared(data)
     trace_hazel_south(data)
     trace_larch_377(data)

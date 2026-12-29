@@ -551,3 +551,8 @@ at 327/328. Withhold the 327 lower bay and 317 garden where the
 registered OSM garage conflicts. Inspect the 319 garage conflict
 before assigning its spaces. Keep single marked spaces such as 334
 separate from paired spaces.
+
+For Abbey Royal Gardens, match SVG lawn polygons to a unique house
+by a substantial shared edge. Check for competing buildings and
+multiple lawns per house. Retain the source revision and withhold
+any polygon failing the display checks. Do not infer fences.

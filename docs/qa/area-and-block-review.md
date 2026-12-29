@@ -77,3 +77,12 @@ construction and plot identity unverified. Six marked bays for 320–322 pass
 clearance. The two 319 marks overlap nearby OSM way 1502853458 in the current
 registration and remain unassigned. Visitor spaces marked V are excluded.
 Private gardens in this row still need review.
+
+## Royal Gardens vector lawn review
+
+The Abbey 06253-03 SVG contains lawn polygons and building outlines.
+The publisher links a lawn only when one house shares at least 2 m
+of a near-collinear edge and the house has only one candidate lawn.
+The display checks still withhold polygons intersecting buildings,
+roads or another garden. The linked shape is indicative and does
+not establish ownership. No fences are inferred from the colour fill.
