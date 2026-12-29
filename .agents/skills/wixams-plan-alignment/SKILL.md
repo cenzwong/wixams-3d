@@ -487,3 +487,7 @@ numbered bays and update conflict tests only after regeneration.
 For Magnolia Way, review the curved road and its Jasmine Lane approach
 against the source sheet. Adjust shared nodes together and recheck bay
 and lawn conflicts after regeneration. Keep unresolved outlines withheld.
+
+For the Orchid Way court, compare the local asphalt centre against the
+185–193 roofs. Preserve the road transition beyond the source extent
+as approximate. Regenerate the bay conflicts and retain unresolved cases.

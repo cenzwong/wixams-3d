@@ -128,12 +128,12 @@ test('R8 185, 186 and 188 preserve separate source roofs and lawns',()=>{
   }
 });
 
-test('R8 189–192 keeps the road-conflicting lawn withheld',()=>{
+test('R8 189–192 retain reviewed lawns after Orchid Way alignment',()=>{
   const plots=read('public/data/willow-grove-plots.json').plots;
   const gardens=read('public/data/site-details.json').gardens;
   for(let n=189;n<=192;n++){
     assert.equal(plots.find(p=>p.id==='V2-BARRATT-'+n).geometryAccuracy,'site_plan_gcp_aligned');
-    assert.equal(gardens.find(g=>g.id==='GDN-R8-'+n).reviewStatus,n===189?'withheld':'indicative');
+    assert.equal(gardens.find(g=>g.id==='GDN-R8-'+n).reviewStatus,'indicative');
   }
 });
 
