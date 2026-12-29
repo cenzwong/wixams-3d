@@ -97,7 +97,7 @@ def main():
         'These are indicative traces. Legal boundaries and wall lines remain unverified.'])
     lines.extend(['', '## Cromwell west row', '',
         'The Phase 1 sheet shows separate pink roofs and green enclosures for 148 and 149. '
-        'The two bays labelled 149 are traced. Parking for 148 is left unassigned pending a clearer frontage review.'])
+        'The two bays labelled 149 are traced. Parking for 148 is left unassigned pending a clearer frontage review. The 142–147 row follows the visible green enclosures, including the stepped edge at 145. Its two remote bays are linked by their printed labels.'])
     lines.extend(['', '## Review order', '',
         '- Check southern court kerbs at council records 79, 88 and 90 against both frontage rows. Keep DWH 162 visible.',
         '- Resolve Barratt 2B east and west streets, then the remaining 1B and R8/R9 records. Check adjacent council blocks before publishing each row.',

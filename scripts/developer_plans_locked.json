@@ -10578,8 +10578,8 @@
       "units": 98
     },
     "v3-taylor-wimpey-ph1": {
-      "buildings": 40,
-      "units": 77
+      "buildings": 46,
+      "units": 83
     },
     "tc-urban-civic-26-00991-rem": {
       "buildings": 6,
@@ -10590,7 +10590,7 @@
       "units": 12
     }
   },
-  "droppedOsmBuildings": 345,
+  "droppedOsmBuildings": 351,
   "removedOsmRoads": 85,
   "clippedOsmRoads": 48,
   "droppedCrossPlanDuplicates": [],

@@ -568,3 +568,7 @@ regeneration. Keep wall lines and legal boundaries unverified.
 For the Cromwell west row, trace 148 and 149 as separate roofs and
 enclosures. The two bays labelled 149 are distinct from visitor spaces.
 Leave 148 parking unassigned until its placement is confirmed.
+
+For Cromwell 142–147, trace the slanted pink roofs and green enclosures
+on the Phase 1 sheet. Follow the step around the two 145 bays rather
+than extending a straight garden edge through the parking court.
