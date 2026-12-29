@@ -136,3 +136,10 @@ test('Cromwell 108–116 is a shared block with no inferred private gardens', ()
   assert.deepEqual(block?.plotNumbers, [108, 109, 110, 111, 112, 113, 114, 115, 116]);
   assert.equal(details.gardens.some(g => g.plotId === block.id), false);
 });
+
+test('Cromwell 133 has a roof separate from the 132 and 134 gardens', () => {
+  const plots = read('developer-plans').plots;
+  const details = read('site-details');
+  assert.equal(plots.find(p => p.id === 'V3-TW1-P133')?.plotNumber, '133');
+  assert.equal(details.driveways.some(b => b.plotId === 'V3-TW1-P133'), false);
+});

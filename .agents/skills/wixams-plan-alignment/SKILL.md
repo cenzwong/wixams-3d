@@ -613,3 +613,8 @@ the numbered bays can be matched without overlapping mapped buildings.
 For Cromwell 108–116, the sheet labels a shared L-shaped roof.
 Trace the outside as a single block. Keep unit divisions and parking
 ownership unassigned until the schedule can be verified.
+
+For Cromwell 133, trace the yellow roof separately from gardens 132 and
+134. The nearby arrow labels do not establish exact bay ownership.
+Replace the old BLDG-24 raster envelope when adding plot 133. Keeping
+both creates a duplicate roof and fails overlap review.

@@ -108,6 +108,10 @@ Seven individual roofs and indicative garden outlines replace three raster envel
 
 The labelled L-shaped roof is represented as one shared block. Individual unit boundaries and the surrounding numbered bays remain unassigned.
 
+## Cromwell 133
+
+The labelled roof is traced between gardens 132 and 134. Nearby arrow-marked parking remains unassigned.
+
 ## Review order
 
 - Check southern court kerbs at council records 79, 88 and 90 against both frontage rows. Keep DWH 162 visible.
@@ -243,8 +247,8 @@ The labelled L-shaped roof is represented as one shared block. Individual unit b
 
 ### v3-taylor-wimpey-ph1 · unreviewed
 
-- V3-TW1-BLDG-14, V3-TW1-BLDG-16, V3-TW1-BLDG-19, V3-TW1-BLDG-20, V3-TW1-BLDG-23, V3-TW1-BLDG-24, V3-TW1-BLDG-27, V3-TW1-BLDG-30, V3-TW1-BLDG-31, V3-TW1-BLDG-32, V3-TW1-BLDG-34, V3-TW1-BLDG-36
-- V3-TW1-BLDG-6, V3-TW1-P101, V3-TW1-P102
+- V3-TW1-BLDG-14, V3-TW1-BLDG-16, V3-TW1-BLDG-19, V3-TW1-BLDG-20, V3-TW1-BLDG-23, V3-TW1-BLDG-27, V3-TW1-BLDG-30, V3-TW1-BLDG-31, V3-TW1-BLDG-32, V3-TW1-BLDG-34, V3-TW1-BLDG-36, V3-TW1-BLDG-6
+- V3-TW1-P101, V3-TW1-P102, V3-TW1-P133
 
 ### v3-taylor-wimpey-ph1 · shared_review
 

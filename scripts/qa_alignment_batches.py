@@ -124,6 +124,9 @@ def main():
     lines.extend(['', '## Cromwell 108–116', '',
         'The labelled L-shaped roof is represented as one shared block. '
         'Individual unit boundaries and the surrounding numbered bays remain unassigned.'])
+    lines.extend(['', '## Cromwell 133', '',
+        'The labelled roof is traced between gardens 132 and 134. '
+        'Nearby arrow-marked parking remains unassigned.'])
     lines.extend(['', '## Review order', '',
         '- Check southern court kerbs at council records 79, 88 and 90 against both frontage rows. Keep DWH 162 visible.',
         '- Resolve Barratt 2B east and west streets, then the remaining 1B and R8/R9 records. Check adjacent council blocks before publishing each row.',
