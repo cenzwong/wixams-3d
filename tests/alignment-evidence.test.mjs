@@ -24,3 +24,15 @@ test('plan evidence coverage accounts for every published record', () => {
   assert.equal(rows.length, new Set(plots.map(p => p.sitePlanId || p.parcel || 'Unassigned')).size);
   assert.equal(rows.reduce((sum, line) => sum + Number(line.split('|')[2].trim()), 0), plots.length);
 });
+
+test('unpublished garden references remain visible for reconciliation', () => {
+  const report = readFileSync('docs/qa/alignment-batches.md', 'utf8');
+  const details = JSON.parse(readFileSync('public/data/site-details.json'));
+  const plots = ['willow-grove-plots','developer-plans'].flatMap(
+    name => JSON.parse(readFileSync('public/data/' + name + '.json')).plots
+  );
+  const ids = new Set(plots.map(p => p.id));
+  for (const g of details.gardens.filter(g => g.plotId && !ids.has(g.plotId))) {
+    assert.ok(report.includes(`- ${g.id} → ${g.plotId} (${g.reviewStatus ?? 'unknown'})`));
+  }
+});
