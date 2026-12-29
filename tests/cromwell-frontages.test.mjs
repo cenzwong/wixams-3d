@@ -40,3 +40,15 @@ test('Cromwell west row follows the stepped 145 garden around its remote bays', 
   }
   assert.deepEqual(details.driveways.filter(b => b.plotId === 'V3-TW1-P145').map(b => b.bay).sort(), [1, 2]);
 });
+
+test('Cromwell east row separates three roofs and their labelled parking', () => {
+  const details = read('site-details');
+  const plots = read('developer-plans').plots;
+  assert.equal(plots.some(p => p.id === 'V3-TW1-BLDG-2'), false);
+  for (const n of [151, 152, 153]) {
+    const id = 'V3-TW1-P' + n;
+    assert.equal(plots.find(p => p.id === id)?.plotNumber, String(n));
+    assert.equal(details.gardens.find(g => g.plotId === id)?.reviewStatus, 'indicative');
+    assert.deepEqual(details.driveways.filter(b => b.plotId === id).map(b => b.bay).sort(), [1, 2]);
+  }
+});

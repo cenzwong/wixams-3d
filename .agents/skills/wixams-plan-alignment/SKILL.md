@@ -572,3 +572,8 @@ Leave 148 parking unassigned until its placement is confirmed.
 For Cromwell 142–147, trace the slanted pink roofs and green enclosures
 on the Phase 1 sheet. Follow the step around the two 145 bays rather
 than extending a straight garden edge through the parking court.
+
+For Cromwell 151–153, replace the merged raster envelope with the three
+visible yellow roofs. Match the northern labelled parking pairs for
+151 and 153 and the southern pair for 152. Keep tenure and wall lines
+unverified until a plot schedule is available.
