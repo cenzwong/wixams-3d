@@ -20,6 +20,20 @@ Rebuilt by `npm run data`. Linked means one indicative garden and at least one n
 | v4-bellway-brook-meadows-2026 | 90 | 0 | 0 | 0 | 2 | 88 |
 | v4-bellway-parcel4-2024-planning | 11 | 0 | 0 | 0 | 2 | 9 |
 
+## Cromwell Phase 1 evidence review
+
+Use these independent evidence fields when selecting work. Garage records require no private garden. A reviewed roof does not establish a garden boundary or parking allocation.
+
+| Record | Use | Roof | Garden | Parking |
+|---|---|---|---|---|
+| V3-TW1-BLDG-27 | Ancillary | Roof reviewed | Not applicable | Not applicable |
+| V3-TW1-BLDG-30 | Ancillary | Roof reviewed | Not applicable | Not applicable |
+| V3-TW1-BLDG-6 | Ancillary | Roof reviewed | Not applicable | Not applicable |
+| V3-TW1-BLOCK-108-116 | Shared block · 9 units | Indicative roof | Shared review | Unassigned |
+| V3-TW1-P101 | Residential | Indicative roof | Boundary unverified | Unassigned |
+| V3-TW1-P102 | Residential | Indicative roof | Boundary unverified | Unassigned |
+| V3-TW1-P133 | Residential | Indicative roof | Boundary unverified | Unassigned |
+
 ## Private boundaries
 
 369 indicative gardens and 1303 unique fence segments pass the display checks. 1381 inferred garden records stay off the map. A null revision means the sheet revision is unconfirmed.
