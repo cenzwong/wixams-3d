@@ -110,6 +110,15 @@ def main():
     for key, total, counts in evidence_summary:
         lines.append(f"| {key} | {total} | {counts['ancillary']} | {counts['shared']} | "
                      f"{counts['garden']} | {counts['bay']} | {counts['multiple_gardens']} |")
+    known_ids = {p['id'] for p in plots}
+    orphan_gardens = sorted((g for g in details['gardens']
+                            if g.get('plotId') and g['plotId'] not in known_ids),
+                           key=lambda g: g['id'])
+    lines.extend(['', '## Garden references awaiting reconciliation', '',
+                  'These records reference IDs absent from the published plot list. '
+                  'Check source revisions and replacement IDs before relinking or removing them.', ''])
+    lines.extend(f"- {g['id']} → {g['plotId']} ({g.get('reviewStatus', 'unknown')})"
+                 for g in orphan_gardens)
     statuses = Counter(g['reviewStatus'] for g in details['gardens'])
     fences = sum(f.get('reviewStatus')=='indicative' for f in details['fences'])
     lines.extend(['', '## Private boundaries', '',
