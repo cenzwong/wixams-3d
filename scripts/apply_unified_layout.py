@@ -1324,6 +1324,27 @@ def main() -> None:
         if changed:
             road.setdefault("alignmentSource", "Brook Meadows approved Parcel 4, local indicative carriageway centre")
 
+    # Kendal Drive follows Access Street 3 on the approved sheet.
+    # Trace the local centre above the 18–19 frontage and keep the join.
+    for road in all_merged_roads:
+        pts = road.get("pts") or []
+        changed = False
+        for i, point in enumerate(pts):
+            u,v = gu.inv_tf(brook_tf,*point)
+            if math.hypot(u-648,v-1105)<1.5:
+                pts[i] = [round(w,2) for w in gu.apply_tf(brook_tf,648,1090)]
+                changed = True
+        if road.get("id") == "bm-kendal-drive":
+            for i in range(len(pts)-1):
+                u,v = gu.inv_tf(brook_tf,*pts[i])
+                x,y = gu.inv_tf(brook_tf,*pts[i+1])
+                if math.hypot(u-648,v-1090)<2 and math.hypot(x-954,y-1041)<2:
+                    pts.insert(i+1, [round(w,2) for w in gu.apply_tf(brook_tf,820,1058)])
+                    changed = True
+                    break
+        if changed:
+            road["alignmentSource"] = "Brook Meadows approved Parcel 4, Access Street 3 indicative centre"
+
     plan_roads = [
         r for r in all_merged_roads
         if r.get("source") in ("developer_site_plan", "masterplan_2025")

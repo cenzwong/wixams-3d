@@ -4,12 +4,12 @@
     "willowGrovePlots": 341,
     "developerPlanPlots": 1165,
     "totalRoads": 1290,
-    "carriagewayHits": 16,
+    "carriagewayHits": 14,
     "carriagewayHitsBySource": {
       "osm": 11,
-      "developer_site_plan": 5
+      "developer_site_plan": 3
     },
-    "kerbOnlyHits": 45,
+    "kerbOnlyHits": 46,
     "genuineBuildingOverlaps": 4,
     "sharedWallContacts": 24,
     "zeroNudgeChecked": 1159,
@@ -24,7 +24,6 @@
     "overlappingDevGreens": 0
   },
   "carriagewayHitsByParcel": {
-    "brook-meadows": 2,
     "dwh-31-ph2": 1,
     "greenway-view": 1,
     "parcel-32": 2,
@@ -163,19 +162,6 @@
       "depthM": 1.329
     },
     {
-      "id": "V4-BM-BLDG-18",
-      "parcel": "brook-meadows",
-      "sitePlanId": "v4-bellway-brook-meadows-2026",
-      "roadIndex": 1264,
-      "segmentIndex": 10,
-      "roadId": "bm-kendal-drive",
-      "roadName": "Kendal Drive",
-      "source": "developer_site_plan",
-      "cls": "residential",
-      "widthM": 5.5,
-      "depthM": 1.001
-    },
-    {
       "id": "V3-V32-BLDG-36",
       "parcel": "parcel-32",
       "sitePlanId": "v3-vistry-parcel32-archives-2025",
@@ -200,19 +186,6 @@
       "cls": "tertiary",
       "widthM": 6.8,
       "depthM": 0.702
-    },
-    {
-      "id": "V4-BM-BLDG-19",
-      "parcel": "brook-meadows",
-      "sitePlanId": "v4-bellway-brook-meadows-2026",
-      "roadIndex": 1264,
-      "segmentIndex": 10,
-      "roadId": "bm-kendal-drive",
-      "roadName": "Kendal Drive",
-      "source": "developer_site_plan",
-      "cls": "residential",
-      "widthM": 5.5,
-      "depthM": 0.62
     },
     {
       "id": "V2-BARRATT-190",
@@ -613,6 +586,18 @@
       "source": "developer_site_plan",
       "cls": "residential",
       "depthM": 0.493
+    },
+    {
+      "id": "V4-BM-BLDG-18",
+      "parcel": "brook-meadows",
+      "sitePlanId": "v4-bellway-brook-meadows-2026",
+      "roadIndex": 1264,
+      "segmentIndex": 11,
+      "roadId": "bm-kendal-drive",
+      "roadName": "Kendal Drive",
+      "source": "developer_site_plan",
+      "cls": "residential",
+      "depthM": 0.417
     },
     {
       "id": "V2-BARRATT-170",

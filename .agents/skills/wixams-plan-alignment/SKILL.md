@@ -519,3 +519,5 @@ For the Magnolia 204 corner, add source-backed bends along the asphalt instead o
 For R8 152–153, trace the brown access strip outside the grey parking bays. Recheck driveway overlays after the road correction and keep the marked bays distinct.
 
 Show per-plan road and roof review flags in the source inspector using the generated audit. Link the conflict register and explain the limits of model checks.
+
+For Brook Meadows Access Street 3, compare the approved road centre with the 18–19 frontage. Retain the shared connection and use the local source name as indicative.
