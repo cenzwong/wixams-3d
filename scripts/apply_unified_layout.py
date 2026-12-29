@@ -1234,6 +1234,26 @@ def main() -> None:
         if changed:
             road.setdefault("alignmentSource", "Barratt R8/R9 May 2025 sales sheet, local indicative centreline")
 
+    # Meadow Road crosses the Brook Meadows sales roofs in the old
+    # centreline. Use the approved Parcel 4 sheet for this local section.
+    brook_tf = json.loads((REPO / "scripts/developer_plans_locked.json").read_text())["transforms"]["bellway_parcel4_23_01008"]
+    meadow_adjustments = [
+        ((916,619),(940,619)), ((914,725),(942,725)),
+        ((922,810),(945,810)), ((932,900),(949,900)),
+    ]
+    for road in all_merged_roads:
+        pts = road.get("pts") or []
+        changed = False
+        for i, point in enumerate(pts):
+            u,v = gu.inv_tf(brook_tf,*point)
+            for (ou,ov),(nu,nv) in meadow_adjustments:
+                if math.hypot(u-ou,v-ov)<1.5:
+                    pts[i] = [round(w,2) for w in gu.apply_tf(brook_tf,nu,nv)]
+                    changed = True
+                    break
+        if changed:
+            road.setdefault("alignmentSource", "Brook Meadows approved Parcel 4, local indicative carriageway centre")
+
     plan_roads = [
         r for r in all_merged_roads
         if r.get("source") in ("developer_site_plan", "masterplan_2025")
