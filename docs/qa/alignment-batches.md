@@ -68,6 +68,7 @@ These records reference IDs absent from the published plot list. Check source re
 - GDN-862 → V3-TW1-BLDG-10 (unverified)
 - GDN-881 → V3-TW1-BLDG-26 (unverified)
 - GDN-885 → V3-TW1-BLDG-24 (unverified)
+- Candidate V3-TW1-BLDG-24 → V3-TW1-P133 · roof replacement only; garden boundary unverified.
 
 ## Private boundaries
 
