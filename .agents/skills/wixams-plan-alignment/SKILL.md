@@ -585,3 +585,7 @@ transverse parking pairs at 156 and 159. Exclude V-marked spaces.
 For Cromwell 160–162, split the source envelope and distinguish the
 162 transverse bays from the 139 bays immediately south of them.
 Visitor spaces east of 162 remain unassigned.
+
+For Cromwell 125–127, keep the three yellow roofs separate. The six
+numbered bays lie across the path from the gardens. Preserve the
+printed pairs and leave roadside visitor spaces unassigned.

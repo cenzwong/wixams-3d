@@ -13,7 +13,7 @@ Rebuilt by `npm run data`. Linked means one indicative garden and at least one n
 | v2-dwh-willow-grove | 103 | 0 | 0 | 0 | 1 | 102 |
 | v2-dwh-willow-grove-r1a | 169 | 0 | 0 | 0 | 1 | 168 |
 | v3-abbey-royal-gardens-svg | 151 | 0 | 0 | 0 | 15 | 136 |
-| v3-taylor-wimpey-ph1 | 54 | 18 | 6 | 0 | 11 | 19 |
+| v3-taylor-wimpey-ph1 | 56 | 21 | 6 | 0 | 10 | 19 |
 | v3-taylor-wimpey-ph2 | 78 | 0 | 0 | 0 | 5 | 73 |
 | v3-tilia-hopkins-greenway-view-2025 | 153 | 0 | 0 | 0 | 2 | 151 |
 | v3-vistry-parcel32-archives-2025 | 38 | 0 | 0 | 0 | 7 | 31 |
@@ -22,7 +22,7 @@ Rebuilt by `npm run data`. Linked means one indicative garden and at least one n
 
 ## Private boundaries
 
-347 indicative gardens and 1220 unique fence segments pass the display checks. 1380 inferred garden records stay off the map. A null revision means the sheet revision is unconfirmed.
+350 indicative gardens and 1231 unique fence segments pass the display checks. 1380 inferred garden records stay off the map. A null revision means the sheet revision is unconfirmed.
 
 Withheld traces
 
@@ -83,6 +83,10 @@ The Phase 1 sheet shows three separate yellow roofs at 151–153. The former ras
 ## Cromwell eastern terraces
 
 Plots 154–162 replace three merged raster envelopes. Gardens follow the green areas to the west. The 156, 159 and 162 pairs are transverse bays south of their roofs. The remaining pairs lie east of the roofs.
+
+## Cromwell southern court
+
+The three roofs at 125–127 are traced separately. Six numbered bays sit across the path from the gardens. Visitor spaces on the road remain unassigned.
 
 ## Review order
 
@@ -223,7 +227,7 @@ Plots 154–162 replace three merged raster envelopes. Gardens follow the green 
 
 ### v3-taylor-wimpey-ph1 · shared_review
 
-- V3-TW1-BLDG-10, V3-TW1-BLDG-11, V3-TW1-BLDG-12, V3-TW1-BLDG-13, V3-TW1-BLDG-15, V3-TW1-BLDG-21, V3-TW1-BLDG-22, V3-TW1-BLDG-25, V3-TW1-BLDG-28, V3-TW1-BLDG-29, V3-TW1-BLDG-9
+- V3-TW1-BLDG-11, V3-TW1-BLDG-12, V3-TW1-BLDG-13, V3-TW1-BLDG-15, V3-TW1-BLDG-21, V3-TW1-BLDG-22, V3-TW1-BLDG-25, V3-TW1-BLDG-28, V3-TW1-BLDG-29, V3-TW1-BLDG-9
 
 ### v3-taylor-wimpey-ph2 · unreviewed
 

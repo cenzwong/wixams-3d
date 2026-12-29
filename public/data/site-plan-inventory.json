@@ -8479,8 +8479,8 @@
       "modelCoverage": "partial_footprints",
       "unitCounts": {
         "plannedUnits": 77,
-        "digitisedUnits": 88,
-        "digitisedBuildings": 54,
+        "digitisedUnits": 86,
+        "digitisedBuildings": 56,
         "supersededOsmBuildings": 0
       }
     },

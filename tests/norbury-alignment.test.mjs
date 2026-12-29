@@ -276,7 +276,7 @@ test('park frontage links only to 2B and clears the garden review', () => {
   const {gardens,driveways} = read('public/data/site-details.json');
   for (let n=125;n<=131;n++) {
     const id = 'V2-BARRATT-32B-'+n;
-    const linked = gardens.filter(g=>g.planNumber===n);
+    const linked = gardens.filter(g=>g.planNumber===n && g.sitePlanId==='v2-barratt-31-2b-sales');
     assert.equal(linked.length,1);
     assert.equal(linked[0].plotId,id);
     assert.equal(linked[0].reviewStatus,'indicative',id);

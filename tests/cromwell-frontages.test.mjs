@@ -61,3 +61,12 @@ test('Cromwell east terraces retain individual roofs and numbered bays', () => {
     assert.deepEqual(details.driveways.filter(b => b.plotId === id).map(b => b.bay).sort(), [1, 2]);
   }
 });
+
+test('Cromwell 125–127 retain six separately labelled bays across the path', () => {
+  const details = read('site-details');
+  for (const n of [125, 126, 127]) {
+    const id = 'V3-TW1-P' + n;
+    assert.equal(details.gardens.find(g => g.plotId === id)?.reviewStatus, 'indicative');
+    assert.deepEqual(details.driveways.filter(b => b.plotId === id).map(b => b.bay).sort(), [1, 2]);
+  }
+});
