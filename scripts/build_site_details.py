@@ -390,8 +390,13 @@ def trace_r8_numbered_bays(data):
     ]:
         top=((a[0]+b[0])/2,(a[1]+b[1])/2)
         bottom=((d[0]+c[0])/2,(d[1]+c[1])/2)
-        # The eastern 135 bay intersects the corner roof in this registration.
-        bays[n]=[[a,top,bottom,d]] if n == 135 else [[a,top,bottom,d],[top,b,c,bottom]]
+        if n == 135:
+            # The two printed bays end beside the L-shaped roof. Inset the
+            # roof-facing edge by a source pixel to retain the dark outline.
+            bottom=(1633,450.5)
+            bays[n]=[[a,top,bottom,d],[top,b,(1648,434),bottom]]
+        else:
+            bays[n]=[[a,top,bottom,d],[top,b,c,bottom]]
     # The 146 parking marks overlap OSM garage 1502853447. Leave
     # them unassigned until the garage and sales-sheet identities agree.
     # Sunflower Road 147 has a diagonal pair.
@@ -547,6 +552,10 @@ def trace_r8_numbered_bays(data):
     # Parking beside the western access on Magnolia Way.
     bays[206]=[[(354,590),(365,589),(367,607),(355,608)],
                [(365,589),(377,588),(379,606),(367,607)]]
+    # The two 207 labels sit between the orange and purple roofs.
+    # Follow the angled strip and leave the roof outlines clear.
+    bays[207]=[[(285,594),(298,598),(293,615),(281,611)],
+               [(281,611),(293,615),(289,636),(278,632)]]
     # Western end of the R8 frontage.
     bays[210]=[[(121,540),(133,543),(128,559),(116,556)],
                [(133,543),(145,546),(140,562),(128,559)]]

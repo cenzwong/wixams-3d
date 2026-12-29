@@ -523,3 +523,11 @@ Show per-plan road and roof review flags in the source inspector using the gener
 For Brook Meadows Access Street 3, compare the approved road centre with the 18–19 frontage. Retain the shared connection and use the local source name as indicative.
 
 Maintain the residual evidence note alongside the generated conflict register. Record the source revision and missing evidence for each remaining flag. Do not force a geometric adjustment from an unverified road width or ambiguous roof identity.
+
+For Bellflower 135, compare the L-shaped roof corner with the two
+printed bays. Inset the roof-facing edge by a source pixel and retain
+the shared divider. At 146, keep the V-marked spaces unassigned.
+
+For R8 207, inspect the angled parking strip between the orange and
+purple roofs. Preserve the shared divider and inset edges to clear
+both roofs. At 146, distinguish V-marked visitor spaces from plot labels.

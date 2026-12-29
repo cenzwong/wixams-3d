@@ -13,11 +13,11 @@ test('Bellflower Road 139–141 retain their separate numbered parking pairs', (
   }
 });
 
-test('Bellflower Road 135–138 keeps the corner conflict withheld', () => {
+test('Bellflower Road 135–138 retain the marked pairs', () => {
   const details = JSON.parse(readFileSync('public/data/site-details.json', 'utf8'));
   for (const n of [135,136,137,138]) {
     const bays = details.driveways.filter(b => b.plotId === 'V2-BARRATT-' + n && b.bay);
-    assert.deepEqual(bays.map(b => b.bay).sort(), n === 135 ? [1] : [1,2], String(n));
+    assert.deepEqual(bays.map(b => b.bay).sort(), [1,2], String(n));
   }
 });
 
@@ -74,4 +74,13 @@ test('R8 western courts preserve road conflict records', () => {
     assert.deepEqual(details.metadata.numberedBayRoadConflicts.filter(b => b.plotId === id)
       .map(b => b.bay).sort(), withheld ? [2] : [], String(n));
   }
+});
+
+test('R8 207 retains the two angled spaces between the roofs', () => {
+  const details = JSON.parse(readFileSync('public/data/site-details.json', 'utf8'));
+  const bays = details.driveways.filter(b => b.plotId === 'V2-BARRATT-207' && b.bay)
+    .sort((a,b) => a.bay-b.bay);
+  assert.deepEqual(bays.map(b => b.bay), [1,2]);
+  assert.deepEqual(bays[0].pts[2], bays[1].pts[1]);
+  assert.deepEqual(bays[0].pts[3], bays[1].pts[0]);
 });

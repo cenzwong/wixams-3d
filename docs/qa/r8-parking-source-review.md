@@ -31,7 +31,7 @@ at top left. These are inspection windows, not survey boundaries.
   from the large lawn label or assign both lower rows to 140.
 
 The 139–141 rows have passed the generated-data and collision checks.
-The 136–138 pairs and one 135 bay now pass the generated-data checks. The second 135 bay intersects the corner roof in this registration and remains withheld pending a clearer source. No legal boundary is inferred.
+The 136–138 pairs and one 135 bay now pass the generated-data checks. The 135 corner is reviewed in the follow-up below. No legal boundary is inferred.
 
 ## Bellflower Road bend, 142–145
 
@@ -51,8 +51,7 @@ The sales sheet does not establish legal boundaries or construction status.
 
 ## Sunflower Road, 146–147
 
-The (1380,650)–(1410,682) crop shows a stacked pair marked 146.
-The traced pair overlaps OSM garage 1502853447, so it remains unassigned.
+The 146 number labels the lawn. The adjacent spaces carry V markings and remain unassigned to the plot.
 The (1455,720)–(1495,761) crop shows the diagonal 147 pair, which
 passes the collision checks. Verify the garage identity before changing
 the 146 registration.
@@ -115,3 +114,20 @@ The 408–409 lawns follow the registered rear walls and source-sheet
 outer edges. Plot 406 has two separate parking marks beside 402; tracing
 them individually avoids crossing its roof. All four lawns and parking
 pairs pass the display checks.
+
+## Bellflower 135 and Sunflower 146
+
+The 135 roof's north-west corner follows the L-shaped source outline.
+The two printed 135 spaces sit beside that edge. Inset the roof-facing
+parking edge by a source pixel and retain the shared divider.
+
+At 146 the large number labels the lawn. The adjacent road-side spaces
+are marked V on the sales sheet. They cannot be assigned as private
+146 parking from this sheet. OSM garage 1502853447 remains a separate
+identity check.
+
+## R8 207 follow-up
+
+The two 207 labels sit between the orange and purple roofs. Trace the
+angled strip separately from both roof edges. The source divider is
+shared by the two indicative bays.
