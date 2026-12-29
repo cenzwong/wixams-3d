@@ -1,3 +1,5 @@
+import geometryAudit from '../../docs/qa/geometry-audit-report.json';
+import { planReviewCounts } from '../data/planReviewCounts.js';
 import {hasRasterUnitEstimates} from '../data/unitEvidence.js';
 import {locationGroups, locationOptions, trailMarkup, plotsAtLocation, locationForPlot, plotOptions} from '../data/locationNavigation.js';
 import {budgetPanel} from './budget.js';
@@ -57,6 +59,7 @@ export function mountAppUI({
   data,
 }) {
   const plots = data.allPlots || data.plots?.plots || [];
+  const reviewCounts = planReviewCounts(geometryAudit, plots);
   const zones = data.zones;
   const inventory = data.sitePlanInventory || { plans: [], conflicts: [], metadata: { summary: {} } };
   const sourcesIndex = new Map((data.sources?.sources || []).map((s) => [s.id, s]));
@@ -550,6 +553,7 @@ export function mountAppUI({
         const st = states[p.id];
         const hasOverlay = Boolean(st?.hasCorners);
         const ver = getPlanVersionMeta(p);
+        const review = reviewCounts.get(p.id);
         const al = p.alignment || {};
         const rmseBadge = al.rmseM != null
           ? `fit ${al.rmseM} m${al.independentCheckRmseM != null ? ` · check ${al.independentCheckRmseM} m` : ''}`
@@ -593,6 +597,7 @@ export function mountAppUI({
               <span>Plan: <code>${esc(planCovLabel)}</code></span>
               <span>3D: <code>${esc(modelCovLabel)}</code>${unitLabel ? ` · ${esc(unitLabel)}` : ''}</span>
             </div>
+            ${review && (review.roads || review.roofs) ? `<div class="sp-warn">${review.roads} road flags · ${review.roofs} roof overlap flags. Model checks only, not surveyed boundaries. <a href="https://github.com/cenzwong/wixams-3d/blob/main/docs/qa/geometry-conflict-register.md" target="_blank" rel="noopener">Review evidence ↗</a></div>` : ''}
             ${isWarn && al.warning ? `<div class="sp-warn">${esc(al.warning)}</div>` : ''}
             ${p.supersededBy ? `<div class="sp-warn">Superseded by <code>${esc(p.supersededBy)}</code></div>` : ''}
             ${hasOverlay ? `
