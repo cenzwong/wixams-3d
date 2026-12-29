@@ -521,3 +521,5 @@ For R8 152–153, trace the brown access strip outside the grey parking bays. Re
 Show per-plan road and roof review flags in the source inspector using the generated audit. Link the conflict register and explain the limits of model checks.
 
 For Brook Meadows Access Street 3, compare the approved road centre with the 18–19 frontage. Retain the shared connection and use the local source name as indicative.
+
+Maintain the residual evidence note alongside the generated conflict register. Record the source revision and missing evidence for each remaining flag. Do not force a geometric adjustment from an unverified road width or ambiguous roof identity.
