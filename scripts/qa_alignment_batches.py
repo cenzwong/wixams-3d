@@ -113,6 +113,11 @@ def main():
     lines.extend(['', '## Cromwell 105–107', '',
         'Three garden outlines follow the source roofs and the edges of two ancillary buildings. '
         'The 105 bays are east of the house. Parking for 106 and 107 remains unassigned.'])
+    lines.extend(['', '## Cromwell 101–104', '',
+        'The southern pink row has three roofs beside the brown 104 roof. '
+        'The 102 and 103 parking pairs are labelled on the sheet. '
+        'The red sales line does not establish the 101/102 garden boundary, so their gardens remain untraced. '
+        'The 104 garden follows the adjacent mapped roof edge.'])
     lines.extend(['', '## Review order', '',
         '- Check southern court kerbs at council records 79, 88 and 90 against both frontage rows. Keep DWH 162 visible.',
         '- Resolve Barratt 2B east and west streets, then the remaining 1B and R8/R9 records. Check adjacent council blocks before publishing each row.',

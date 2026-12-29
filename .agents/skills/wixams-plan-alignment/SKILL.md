@@ -601,3 +601,7 @@ printed 131 bays. Leave ambiguous arrow-marked parking unassigned.
 For Cromwell 105–107, split the paired pink roofs and trace the brown
 105 roof. Reuse the ancillary roof edges at 106 and 105 when tracing
 the gardens. Keep the 105 bay pair separate from 104.
+
+For Cromwell 101–104, trace the southern roofs and the labelled 102/103
+parking. Keep the red sales boundary separate from garden boundaries.
+Follow the adjacent mapped roof at 104 and leave 101/102 gardens untraced.

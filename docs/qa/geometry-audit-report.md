@@ -4,13 +4,13 @@
 
 | Metric | Value |
 | --- | ---: |
-| Total building/plot records | 1530 (341 Barratt + 1189 dev plans) |
+| Total building/plot records | 1533 (341 Barratt + 1192 dev plans) |
 | Total road polylines | 1290 |
 | Carriageway collisions (>0.10 m, vertices + edges) | 7 (dev/plan: 3, osm: 4) |
 | Kerb-only overlaps (outside asphalt) | 41 |
 | Genuine building-vs-building overlaps | 4 |
 | Shared-wall terrace contacts (<0.5 m² & <5%) | 14 |
-| Zero-nudge max raw→output displacement | 0.0000 m (0/1183 >2 cm) |
+| Zero-nudge max raw→output displacement | 0.0000 m (0/1186 >2 cm) |
 | Cross-plan duplicates dropped (>35% area) | 0 |
 | OSM roads corridor-clipped | 133 |
 | Road graph components / disconnected plan roads | 15 / 0 |

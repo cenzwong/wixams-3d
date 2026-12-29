@@ -101,3 +101,18 @@ test('Cromwell 105–107 gardens follow the ancillary roofs', () => {
   }
   assert.deepEqual(details.driveways.filter(b => b.plotId === 'V3-TW1-P105').map(b => b.bay).sort(), [1, 2]);
 });
+
+test('Cromwell southern roofs retain separate bays and unverified garden divisions', () => {
+  const details = read('site-details');
+  const plots = read('developer-plans').plots;
+  for (const n of [101, 102, 103, 104]) assert.ok(plots.find(p => p.id === 'V3-TW1-P' + n));
+  for (const n of [103, 104]) {
+    assert.equal(details.gardens.find(g => g.plotId === 'V3-TW1-P' + n)?.reviewStatus, 'indicative');
+  }
+  for (const n of [101, 102]) {
+    assert.equal(details.gardens.some(g => g.plotId === 'V3-TW1-P' + n), false);
+  }
+  for (const n of [102, 103]) {
+    assert.deepEqual(details.driveways.filter(b => b.plotId === 'V3-TW1-P' + n).map(b => b.bay).sort(), [1, 2]);
+  }
+});

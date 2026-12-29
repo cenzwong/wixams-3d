@@ -1962,6 +1962,10 @@ def trace_cromwell_phase1_frontages(data):
         144: ("V3-TW1-P144", (2, 1), [(503,758),(500,779)], []),
         143: ("V3-TW1-P143", (2, 1), [(500,782),(497,804)], []),
         142: ("V3-TW1-P142", (2, 1), [(497,806),(494,825)], []),
+        104: ("V3-TW1-P104", (1, 0), [(601,1429),(611,1398),(655,1425),(638,1452)], []),
+        103: ("V3-TW1-P103", (1, 0), [(668,1460),(678,1445),(701,1450)],
+              [[(650,1456),(664,1461),(659,1480),(645,1474)],
+               [(645,1476),(659,1482),(652,1500),(638,1493)]]),
         105: ("V3-TW1-P105", (1, 0), [(529,1369),(558,1382),(555,1416)],
               [[(557,1418),(571,1423),(563,1453),(547,1447)],
                [(546,1450),(562,1456),(553,1478),(536,1472)]]),
@@ -2069,6 +2073,16 @@ def trace_cromwell_phase1_frontages(data):
         for i,ring in enumerate(bays):
             data["driveways"].append(dict(kind="block_paving",plotId=pid,planNumber=number,
                 sitePlanId=p["sitePlanId"],bay=i+1,pts=[pt(*q) for q in ring]))
+
+    # The 102 pair is west of the pink row. No private garden is assigned
+    # across the red sales-phase line without a distinct boundary.
+    p = next(p for p in plots if p["id"] == "V3-TW1-P102")
+    for bay, ring in enumerate([
+        [(638,1452),(649,1456),(644,1474),(633,1470)],
+        [(633,1472),(644,1476),(638,1493),(627,1489)]
+    ], 1):
+        data["driveways"].append(dict(kind="block_paving",plotId=p["id"],planNumber=102,
+            sitePlanId=p["sitePlanId"],bay=bay,pts=[pt(*q) for q in ring]))
 
 
 def review_gardens(data, plots, buildings, segments, cells):
