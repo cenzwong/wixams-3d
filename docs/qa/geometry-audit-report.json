@@ -4,9 +4,9 @@
     "willowGrovePlots": 341,
     "developerPlanPlots": 1165,
     "totalRoads": 1290,
-    "carriagewayHits": 28,
+    "carriagewayHits": 25,
     "carriagewayHitsBySource": {
-      "osm": 23,
+      "osm": 20,
       "developer_site_plan": 5
     },
     "kerbOnlyHits": 44,
@@ -28,7 +28,7 @@
     "dwh-31-ph2": 1,
     "greenway-view": 1,
     "parcel-32": 2,
-    "r8-r9": 13,
+    "r8-r9": 10,
     "royal-gardens": 6
   },
   "carriagewayHits": [
@@ -202,19 +202,6 @@
       "depthM": 2.322
     },
     {
-      "id": "V2-BARRATT-135",
-      "parcel": "r8-r9",
-      "sitePlanId": "v2-barratt-r8r9-2025-sales",
-      "roadIndex": 1141,
-      "segmentIndex": 1,
-      "roadId": null,
-      "roadName": "Bellflower Road",
-      "source": "osm",
-      "cls": "residential",
-      "widthM": 5.5,
-      "depthM": 1.957
-    },
-    {
       "id": "V2-BARRATT-192",
       "parcel": "r8-r9",
       "sitePlanId": "v2-barratt-r8r9-2025-sales",
@@ -306,19 +293,6 @@
       "depthM": 1.3
     },
     {
-      "id": "V2-BARRATT-R8-131",
-      "parcel": "r8-r9",
-      "sitePlanId": "v2-barratt-r8r9-2025-sales",
-      "roadIndex": 1141,
-      "segmentIndex": 0,
-      "roadId": null,
-      "roadName": "Bellflower Road",
-      "source": "osm",
-      "cls": "residential",
-      "widthM": 5.5,
-      "depthM": 1.116
-    },
-    {
       "id": "V4-BM-BLDG-18",
       "parcel": "brook-meadows",
       "sitePlanId": "v4-bellway-brook-meadows-2026",
@@ -382,19 +356,6 @@
       "cls": "residential",
       "widthM": 5.5,
       "depthM": 0.62
-    },
-    {
-      "id": "V2-BARRATT-133",
-      "parcel": "r8-r9",
-      "sitePlanId": "v2-barratt-r8r9-2025-sales",
-      "roadIndex": 1167,
-      "segmentIndex": 0,
-      "roadId": null,
-      "roadName": null,
-      "source": "osm",
-      "cls": "service",
-      "widthM": 2.6,
-      "depthM": 0.113
     }
   ],
   "kerbOnlyHits": [

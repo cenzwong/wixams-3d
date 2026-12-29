@@ -501,3 +501,6 @@ Keep the shared east junction connected and audit the roof clearance.
 
 For the Sunflower Road corner, compare the asphalt around 154 and 170.
 Move the shared corner nodes and recheck lawn visibility after regeneration.
+
+For the Bellflower turning court, review the asphalt around 131 and 135.
+Check the approach and the shared turning nodes against the sales sheet.
