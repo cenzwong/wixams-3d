@@ -127,3 +127,12 @@ test('Cromwell 117–123 retain separate roofs and indicative gardens', () => {
     assert.equal(details.driveways.filter(b => b.plotId === id).length, 0);
   }
 });
+
+test('Cromwell 108–116 is a shared block with no inferred private gardens', () => {
+  const plots = read('developer-plans').plots;
+  const details = read('site-details');
+  const block = plots.find(p => p.id === 'V3-TW1-BLOCK-108-116');
+  assert.equal(block?.propertyType, 'Apartments');
+  assert.deepEqual(block?.plotNumbers, [108, 109, 110, 111, 112, 113, 114, 115, 116]);
+  assert.equal(details.gardens.some(g => g.plotId === block.id), false);
+});

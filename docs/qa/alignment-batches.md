@@ -13,7 +13,7 @@ Rebuilt by `npm run data`. Linked means one indicative garden and at least one n
 | v2-dwh-willow-grove | 103 | 0 | 0 | 0 | 1 | 102 |
 | v2-dwh-willow-grove-r1a | 169 | 0 | 0 | 0 | 1 | 168 |
 | v3-abbey-royal-gardens-svg | 151 | 0 | 0 | 0 | 15 | 136 |
-| v3-taylor-wimpey-ph1 | 68 | 27 | 19 | 0 | 7 | 15 |
+| v3-taylor-wimpey-ph1 | 69 | 27 | 19 | 0 | 8 | 15 |
 | v3-taylor-wimpey-ph2 | 78 | 0 | 0 | 0 | 5 | 73 |
 | v3-tilia-hopkins-greenway-view-2025 | 153 | 0 | 0 | 0 | 2 | 151 |
 | v3-vistry-parcel32-archives-2025 | 38 | 0 | 0 | 0 | 7 | 31 |
@@ -103,6 +103,10 @@ The southern pink row has three roofs beside the brown 104 roof. The 102 and 103
 ## Cromwell 117–123
 
 Seven individual roofs and indicative garden outlines replace three raster envelopes. Parking remains unassigned pending a reliable match to numbered bays and adjacent mapped buildings.
+
+## Cromwell 108–116
+
+The labelled L-shaped roof is represented as one shared block. Individual unit boundaries and the surrounding numbered bays remain unassigned.
 
 ## Review order
 
@@ -244,7 +248,7 @@ Seven individual roofs and indicative garden outlines replace three raster envel
 
 ### v3-taylor-wimpey-ph1 · shared_review
 
-- V3-TW1-BLDG-13, V3-TW1-BLDG-15, V3-TW1-BLDG-21, V3-TW1-BLDG-22, V3-TW1-BLDG-25, V3-TW1-BLDG-28, V3-TW1-BLDG-29
+- V3-TW1-BLDG-13, V3-TW1-BLDG-15, V3-TW1-BLDG-21, V3-TW1-BLDG-22, V3-TW1-BLDG-25, V3-TW1-BLDG-28, V3-TW1-BLDG-29, V3-TW1-BLOCK-108-116
 
 ### v3-taylor-wimpey-ph2 · unreviewed
 

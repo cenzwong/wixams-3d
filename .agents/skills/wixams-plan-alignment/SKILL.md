@@ -609,3 +609,7 @@ Follow the adjacent mapped roof at 104 and leave 101/102 gardens untraced.
 For Cromwell 117–123, split the source roof envelopes into seven plots
 and follow the visible green enclosures. Leave parking unassigned until
 the numbered bays can be matched without overlapping mapped buildings.
+
+For Cromwell 108–116, the sheet labels a shared L-shaped roof.
+Trace the outside as a single block. Keep unit divisions and parking
+ownership unassigned until the schedule can be verified.

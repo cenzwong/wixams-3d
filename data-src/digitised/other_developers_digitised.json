@@ -1,6 +1,78 @@
 {
   "buildings": [
     {
+      "id": "V3-TW1-BLOCK-108-116",
+      "plotNumber": "Plots 108\u2013116",
+      "unitCount": 9,
+      "developer": "Taylor Wimpey",
+      "developmentName": "Cromwell Place (Ph 1)",
+      "village": "v3-cromwell-place",
+      "villageName": "Cromwell Place (Village 3)",
+      "parcel": "cromwell-place-tw",
+      "parcelName": "Cromwell Place \u00b7 Ph 1",
+      "sitePlanId": "v3-taylor-wimpey-ph1",
+      "houseType": "Cromwell Place (Ph 1) Apartments",
+      "propertyType": "Apartments",
+      "bedrooms": null,
+      "storeys": 3,
+      "heightM": 10.2,
+      "widthM": 9.25,
+      "depthM": 10.41,
+      "orientationDeg": 113.6,
+      "x": -358.44,
+      "z": -292.83,
+      "footprint": [
+        [
+          -362.19,
+          -305.1
+        ],
+        [
+          -352.65,
+          -300.94
+        ],
+        [
+          -356.17,
+          -292.39
+        ],
+        [
+          -346.84,
+          -288.24
+        ],
+        [
+          -349.69,
+          -281.68
+        ],
+        [
+          -359.43,
+          -285.65
+        ],
+        [
+          -368.96,
+          -289.81
+        ]
+      ],
+      "planningStatus": "reserved_matters_approved",
+      "planningNote": "Digitised from georeferenced Taylor Wimpey \u2014 Cromwell Place Phase 1 Site Plan. Roof/height schematic pending detailed elevations.",
+      "constructionStatus": "planned",
+      "geometryConfidence": "developer_illustrative",
+      "geometryAccuracy": "site_plan_gcp_aligned",
+      "sourceLabel": "Taylor Wimpey \u2014 Cromwell Place Phase 1 Site Plan",
+      "sourceUrl": "https://www.taylorwimpey.co.uk/new-homes/wixams/cromwell-place-at-wixams",
+      "isProposed": false,
+      "plotNumbers": [
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116
+      ],
+      "geometryNote": "Shared roof outline traced from the 108\u2013116 label on the Phase 1 sheet. Unit divisions, tenure and wall lines unverified."
+    },
+    {
       "id": "V3-TW1-P145",
       "plotNumber": "145",
       "unitCount": 1,
