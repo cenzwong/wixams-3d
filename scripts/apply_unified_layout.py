@@ -1172,7 +1172,7 @@ def main() -> None:
             u,v = gu.inv_tf(r8_tf,*point)
             if math.hypot(u-1110,v-791)<1.5:
                 pts[i] = [round(w,2) for w in gu.apply_tf(r8_tf,1110,797)]
-                road["alignmentSource"] = "Barratt R8/R9 May 2025 sales sheet, indicative access junction"
+                road.setdefault("alignmentSource", "Barratt R8/R9 May 2025 sales sheet, indicative access junction")
 
     plan_roads = [
         r for r in all_merged_roads
