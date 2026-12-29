@@ -116,3 +116,14 @@ test('Cromwell southern roofs retain separate bays and unverified garden divisio
     assert.deepEqual(details.driveways.filter(b => b.plotId === 'V3-TW1-P' + n).map(b => b.bay).sort(), [1, 2]);
   }
 });
+
+test('Cromwell 117–123 retain separate roofs and indicative gardens', () => {
+  const details = read('site-details');
+  const plots = read('developer-plans').plots;
+  for (const n of [117, 118, 119, 120, 121, 122, 123]) {
+    const id = 'V3-TW1-P' + n;
+    assert.equal(plots.find(p => p.id === id)?.plotNumber, String(n));
+    assert.equal(details.gardens.find(g => g.plotId === id)?.reviewStatus, 'indicative');
+    assert.equal(details.driveways.filter(b => b.plotId === id).length, 0);
+  }
+});

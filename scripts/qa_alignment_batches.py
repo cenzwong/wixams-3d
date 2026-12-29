@@ -118,6 +118,9 @@ def main():
         'The 102 and 103 parking pairs are labelled on the sheet. '
         'The red sales line does not establish the 101/102 garden boundary, so their gardens remain untraced. '
         'The 104 garden follows the adjacent mapped roof edge.'])
+    lines.extend(['', '## Cromwell 117–123', '',
+        'Seven individual roofs and indicative garden outlines replace three raster envelopes. '
+        'Parking remains unassigned pending a reliable match to numbered bays and adjacent mapped buildings.'])
     lines.extend(['', '## Review order', '',
         '- Check southern court kerbs at council records 79, 88 and 90 against both frontage rows. Keep DWH 162 visible.',
         '- Resolve Barratt 2B east and west streets, then the remaining 1B and R8/R9 records. Check adjacent council blocks before publishing each row.',

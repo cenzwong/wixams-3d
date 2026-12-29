@@ -605,3 +605,7 @@ the gardens. Keep the 105 bay pair separate from 104.
 For Cromwell 101–104, trace the southern roofs and the labelled 102/103
 parking. Keep the red sales boundary separate from garden boundaries.
 Follow the adjacent mapped roof at 104 and leave 101/102 gardens untraced.
+
+For Cromwell 117–123, split the source roof envelopes into seven plots
+and follow the visible green enclosures. Leave parking unassigned until
+the numbered bays can be matched without overlapping mapped buildings.

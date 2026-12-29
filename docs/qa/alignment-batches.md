@@ -13,7 +13,7 @@ Rebuilt by `npm run data`. Linked means one indicative garden and at least one n
 | v2-dwh-willow-grove | 103 | 0 | 0 | 0 | 1 | 102 |
 | v2-dwh-willow-grove-r1a | 169 | 0 | 0 | 0 | 1 | 168 |
 | v3-abbey-royal-gardens-svg | 151 | 0 | 0 | 0 | 15 | 136 |
-| v3-taylor-wimpey-ph1 | 64 | 27 | 12 | 0 | 9 | 16 |
+| v3-taylor-wimpey-ph1 | 68 | 27 | 19 | 0 | 7 | 15 |
 | v3-taylor-wimpey-ph2 | 78 | 0 | 0 | 0 | 5 | 73 |
 | v3-tilia-hopkins-greenway-view-2025 | 153 | 0 | 0 | 0 | 2 | 151 |
 | v3-vistry-parcel32-archives-2025 | 38 | 0 | 0 | 0 | 7 | 31 |
@@ -22,7 +22,7 @@ Rebuilt by `npm run data`. Linked means one indicative garden and at least one n
 
 ## Private boundaries
 
-362 indicative gardens and 1282 unique fence segments pass the display checks. 1381 inferred garden records stay off the map. A null revision means the sheet revision is unconfirmed.
+369 indicative gardens and 1303 unique fence segments pass the display checks. 1381 inferred garden records stay off the map. A null revision means the sheet revision is unconfirmed.
 
 Withheld traces
 
@@ -99,6 +99,10 @@ Three garden outlines follow the source roofs and the edges of two ancillary bui
 ## Cromwell 101–104
 
 The southern pink row has three roofs beside the brown 104 roof. The 102 and 103 parking pairs are labelled on the sheet. The red sales line does not establish the 101/102 garden boundary, so their gardens remain untraced. The 104 garden follows the adjacent mapped roof edge.
+
+## Cromwell 117–123
+
+Seven individual roofs and indicative garden outlines replace three raster envelopes. Parking remains unassigned pending a reliable match to numbered bays and adjacent mapped buildings.
 
 ## Review order
 
@@ -230,16 +234,17 @@ The southern pink row has three roofs beside the brown 104 roof. The 102 and 103
 
 ### v3-taylor-wimpey-ph1 · garden_only
 
-- V3-TW1-P104, V3-TW1-P106, V3-TW1-P107, V3-TW1-P132, V3-TW1-P134, V3-TW1-P135, V3-TW1-P142, V3-TW1-P143, V3-TW1-P144, V3-TW1-P146, V3-TW1-P147, V3-TW1-P148
+- V3-TW1-P104, V3-TW1-P106, V3-TW1-P107, V3-TW1-P117, V3-TW1-P118, V3-TW1-P119, V3-TW1-P120, V3-TW1-P121, V3-TW1-P122, V3-TW1-P123, V3-TW1-P132, V3-TW1-P134
+- V3-TW1-P135, V3-TW1-P142, V3-TW1-P143, V3-TW1-P144, V3-TW1-P146, V3-TW1-P147, V3-TW1-P148
 
 ### v3-taylor-wimpey-ph1 · unreviewed
 
-- V3-TW1-BLDG-14, V3-TW1-BLDG-16, V3-TW1-BLDG-18, V3-TW1-BLDG-19, V3-TW1-BLDG-20, V3-TW1-BLDG-23, V3-TW1-BLDG-24, V3-TW1-BLDG-27, V3-TW1-BLDG-30, V3-TW1-BLDG-31, V3-TW1-BLDG-32, V3-TW1-BLDG-34
-- V3-TW1-BLDG-36, V3-TW1-BLDG-6, V3-TW1-P101, V3-TW1-P102
+- V3-TW1-BLDG-14, V3-TW1-BLDG-16, V3-TW1-BLDG-19, V3-TW1-BLDG-20, V3-TW1-BLDG-23, V3-TW1-BLDG-24, V3-TW1-BLDG-27, V3-TW1-BLDG-30, V3-TW1-BLDG-31, V3-TW1-BLDG-32, V3-TW1-BLDG-34, V3-TW1-BLDG-36
+- V3-TW1-BLDG-6, V3-TW1-P101, V3-TW1-P102
 
 ### v3-taylor-wimpey-ph1 · shared_review
 
-- V3-TW1-BLDG-12, V3-TW1-BLDG-13, V3-TW1-BLDG-15, V3-TW1-BLDG-21, V3-TW1-BLDG-22, V3-TW1-BLDG-25, V3-TW1-BLDG-28, V3-TW1-BLDG-29, V3-TW1-BLDG-9
+- V3-TW1-BLDG-13, V3-TW1-BLDG-15, V3-TW1-BLDG-21, V3-TW1-BLDG-22, V3-TW1-BLDG-25, V3-TW1-BLDG-28, V3-TW1-BLDG-29
 
 ### v3-taylor-wimpey-ph2 · unreviewed
 
