@@ -21,3 +21,8 @@ test('widen to Wixams only when development has insufficient sales',()=>{
   const r=comparableEstimate(plot,sales.map((s,i)=>({...s,developmentName:i?'B':'A'})),'2026-12-28');
   assert.equal(r.scope,'Wixams'); assert.equal(r.count,5);
 });
+
+test('shared apartment blocks cannot receive a single dwelling estimate', () => {
+  const block = {bedrooms:2,propertyType:'Apartments',village:'v3',unitCount:8};
+  assert.equal(comparableEstimate(block,[], '2026-12-29').status,'insufficient');
+});
