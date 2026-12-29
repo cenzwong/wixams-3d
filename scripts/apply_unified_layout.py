@@ -1213,6 +1213,27 @@ def main() -> None:
         if changed:
             road.setdefault("alignmentSource", "Barratt R8/R9 May 2025 sales sheet, local indicative turning court")
 
+    # Primrose Drive runs below the 243–245 frontage. Keep the
+    # Daffodil junction fixed while aligning the intervening asphalt.
+    primrose_adjustments = [
+        ((547,501),(547,532)), ((594,505),(594,539)),
+        ((677,532),(677,550)), ((726,541),(726,555)),
+        ((763,538),(763,550)), ((809,532),(809,548)),
+        ((859,537),(859,550)), ((885,546),(885,553)),
+    ]
+    for road in all_merged_roads:
+        pts = road.get("pts") or []
+        changed = False
+        for i, point in enumerate(pts):
+            u,v = gu.inv_tf(r8_tf,*point)
+            for (ou,ov),(nu,nv) in primrose_adjustments:
+                if math.hypot(u-ou,v-ov)<1.5:
+                    pts[i] = [round(w,2) for w in gu.apply_tf(r8_tf,nu,nv)]
+                    changed = True
+                    break
+        if changed:
+            road.setdefault("alignmentSource", "Barratt R8/R9 May 2025 sales sheet, local indicative centreline")
+
     plan_roads = [
         r for r in all_merged_roads
         if r.get("source") in ("developer_site_plan", "masterplan_2025")
