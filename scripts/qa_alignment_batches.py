@@ -60,6 +60,21 @@ def main():
         elif pid == 'V3-TW1-BLOCK-108-116':
             evidence.append((pid, 'Shared block · 9 units', 'Indicative roof', 'Shared review', 'Unassigned'))
 
+    # Summarise available evidence for every plan using the published records.
+    # These counts describe evidence presence and do not certify ownership.
+    evidence_summary = []
+    for key, rows in sorted(groups.items()):
+        counts = Counter()
+        for p in rows:
+            pid = p['id']
+            use = p.get('propertyType', 'Unknown')
+            counts['ancillary'] += use in ('Garage', 'GarageBlock')
+            counts['shared'] += use == 'Apartments' or pid in SHARED_BLOCKS
+            counts['garden'] += traces[pid] == 1
+            counts['bay'] += bays[pid] > 0
+            counts['multiple_gardens'] += traces[pid] > 1
+        evidence_summary.append((key, len(rows), counts))
+
     lines = [
         '# Alignment review queue', '',
         'Rebuilt by `npm run data`. Linked means one indicative garden and at least one numbered bay. '
@@ -87,6 +102,14 @@ def main():
                   '| Record | Use | Roof | Garden | Parking |',
                   '|---|---|---|---|---|'])
     lines.extend('| ' + ' | '.join(row) + ' |' for row in evidence)
+    lines.extend(['', '## Evidence coverage by plan', '',
+                  'Columns overlap. A numbered bay indicates at least one linked bay. '
+                  'Shared and ancillary use require separate source review. Multiple gardens require investigation.', '',
+                  '| Plan | Records | Ancillary | Shared | Garden | Numbered bay | Multiple gardens |',
+                  '|---|---:|---:|---:|---:|---:|---:|'])
+    for key, total, counts in evidence_summary:
+        lines.append(f"| {key} | {total} | {counts['ancillary']} | {counts['shared']} | "
+                     f"{counts['garden']} | {counts['bay']} | {counts['multiple_gardens']} |")
     statuses = Counter(g['reviewStatus'] for g in details['gardens'])
     fences = sum(f.get('reviewStatus')=='indicative' for f in details['fences'])
     lines.extend(['', '## Private boundaries', '',
