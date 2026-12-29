@@ -515,3 +515,5 @@ For the Orchid east-west court below 190–193, trace the brown strip on the sal
 For Magnolia Way beside 204, check the asphalt centre around the corner against the sales sheet. Move the shared corner nodes together and regenerate the indicative lawn. Retain the audit of residual road width conflicts.
 
 For the Magnolia 204 corner, add source-backed bends along the asphalt instead of a straight chord across the lawn. Check both shared junctions and the regenerated road clearance.
+
+For R8 152–153, trace the brown access strip outside the grey parking bays. Recheck driveway overlays after the road correction and keep the marked bays distinct.

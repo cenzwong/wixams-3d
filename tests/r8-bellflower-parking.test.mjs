@@ -43,7 +43,7 @@ test('R8 148–153 distinguish driveway access from carriageways', () => {
     assert.deepEqual(details.driveways.filter(b => b.plotId === plotId && b.bay)
       .map(b => b.bay).sort(), [1,2]);
     assert.deepEqual(details.metadata.numberedBayDrivewayOverlays.filter(b => b.plotId === plotId)
-      .map(b => b.bay).sort(), [148,149,152].includes(n) ? [1,2] : []);
+      .map(b => b.bay).sort(), [148,149].includes(n) ? [1,2] : []);
   }
 });
 

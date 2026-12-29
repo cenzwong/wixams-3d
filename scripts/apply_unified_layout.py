@@ -1264,6 +1264,25 @@ def main() -> None:
         if changed:
             road.setdefault("alignmentSource", "Barratt R8/R9 May 2025 sales sheet, local indicative turning court")
 
+    # The unlabelled access beside 152–153 follows the brown strip
+    # outside the parking bays. Retain the north connection.
+    access_nodes = [(1625,549,1652,549),(1622,590,1645,590),
+                    (1613,620,1625,620),(1595,643,1605,643)]
+    for road in all_merged_roads:
+        if road.get("name"):
+            continue
+        pts = road.get("pts") or []
+        changed = False
+        for i, point in enumerate(pts):
+            u,v = gu.inv_tf(r8_tf,*point)
+            for ou,ov,nu,nv in access_nodes:
+                if math.hypot(u-ou,v-ov)<1.5:
+                    pts[i] = [round(w,2) for w in gu.apply_tf(r8_tf,nu,nv)]
+                    changed = True
+                    break
+        if changed:
+            road["alignmentSource"] = "Barratt R8/R9 May 2025 sales sheet, indicative access strip"
+
     # Primrose Drive runs below the 243–245 frontage. Keep the
     # Daffodil junction fixed while aligning the intervening asphalt.
     primrose_adjustments = [
