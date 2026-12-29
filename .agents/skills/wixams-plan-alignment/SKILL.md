@@ -517,3 +517,5 @@ For Magnolia Way beside 204, check the asphalt centre around the corner against 
 For the Magnolia 204 corner, add source-backed bends along the asphalt instead of a straight chord across the lawn. Check both shared junctions and the regenerated road clearance.
 
 For R8 152–153, trace the brown access strip outside the grey parking bays. Recheck driveway overlays after the road correction and keep the marked bays distinct.
+
+Show per-plan road and roof review flags in the source inspector using the generated audit. Link the conflict register and explain the limits of model checks.
