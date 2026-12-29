@@ -1165,6 +1165,15 @@ def main() -> None:
                         for u,v in [(1060,794),(1010,792),(965,790),(934,784)]]
             road["alignmentSource"] = "Barratt R8/R9 May 2025 sales sheet, indicative access lane"
 
+    # Share the adjusted east end of the access lane with its neighbour.
+    for road in all_merged_roads:
+        pts = road.get("pts") or []
+        for i, point in enumerate(pts):
+            u,v = gu.inv_tf(r8_tf,*point)
+            if math.hypot(u-1110,v-791)<1.5:
+                pts[i] = [round(w,2) for w in gu.apply_tf(r8_tf,1110,797)]
+                road["alignmentSource"] = "Barratt R8/R9 May 2025 sales sheet, indicative access junction"
+
     plan_roads = [
         r for r in all_merged_roads
         if r.get("source") in ("developer_site_plan", "masterplan_2025")
