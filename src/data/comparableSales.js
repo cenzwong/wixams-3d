@@ -14,7 +14,7 @@ function quantile(sorted, q) {
 export function comparableEstimate(plot, sales, asOf) {
   const end = dateOnly(asOf);
   const key = `${plot?.bedrooms}:${plot?.propertyType}`;
-  if (!end || !groups.has(key) || !plot?.village || (plot.unitCount > 1 && plot.propertyType !== 'Apartments'))
+  if (!end || !groups.has(key) || !plot?.village || plot.unitCount > 1)
     return {status:'insufficient'};
   const start = new Date(end);
   start.setUTCFullYear(start.getUTCFullYear()-1);
