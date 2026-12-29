@@ -330,7 +330,7 @@ export function budgetResults(plots, criteria = {}) {
   const constrained = [criteria.minPrice,criteria.maxPrice,criteria.minRate,criteria.maxRate].some(hasLimit);
   for (const plot of plots) {
     if (['bedrooms','propertyType','houseType','village','sitePlanId','developer','tenure','salesStatus'].some(k =>
-      criteria[k] && criteria[k] !== 'all' && String(plot[k]) !== criteria[k])) continue;
+      criteria[k] && criteria[k] !== 'all' && String(plot[k]) !== String(criteria[k]))) continue;
     const result = budgetMatch(plot,criteria);
     if (result.status === 'unknown') unknown++;
     if (result.status === 'outside' || (constrained && result.status === 'unknown')) continue;
