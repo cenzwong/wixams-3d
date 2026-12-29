@@ -47,6 +47,19 @@ def main():
             return 'parking_only'
         return 'unreviewed'
 
+    # Independent evidence dimensions preserve the original queue counts.
+    evidence = []
+    for p in sorted(plots, key=lambda p: p['id']):
+        if not p['id'].startswith('V3-TW1-'):
+            continue
+        pid = p['id']
+        if p.get('propertyType') == 'Garage':
+            evidence.append((pid, 'Ancillary', 'Roof reviewed', 'Not applicable', 'Not applicable'))
+        elif pid in {'V3-TW1-P101', 'V3-TW1-P102', 'V3-TW1-P133'}:
+            evidence.append((pid, 'Residential', 'Indicative roof', 'Boundary unverified', 'Unassigned'))
+        elif pid == 'V3-TW1-BLOCK-108-116':
+            evidence.append((pid, 'Shared block · 9 units', 'Indicative roof', 'Shared review', 'Unassigned'))
+
     lines = [
         '# Alignment review queue', '',
         'Rebuilt by `npm run data`. Linked means one indicative garden and at least one numbered bay. '
@@ -68,6 +81,12 @@ def main():
             pending.extend(['', f'### {key} · {status}', ''])
             for i in range(0,len(remaining),12):
                 pending.append('- ' + ', '.join(remaining[i:i+12]))
+    lines.extend(['', '## Cromwell Phase 1 evidence review', '',
+                  'Use these independent evidence fields when selecting work. Garage records require no private garden. '
+                  'A reviewed roof does not establish a garden boundary or parking allocation.', '',
+                  '| Record | Use | Roof | Garden | Parking |',
+                  '|---|---|---|---|---|'])
+    lines.extend('| ' + ' | '.join(row) + ' |' for row in evidence)
     statuses = Counter(g['reviewStatus'] for g in details['gardens'])
     fences = sum(f.get('reviewStatus')=='indicative' for f in details['fences'])
     lines.extend(['', '## Private boundaries', '',
