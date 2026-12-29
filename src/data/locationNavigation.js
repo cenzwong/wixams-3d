@@ -67,7 +67,8 @@ export function plotsAtLocation(groups,id,plots) {
 export function locationForPlot(groups,plot) {
   if(!plot) return '';
   const parcels=groups.flatMap(g=>g.parcels);
-  const exact=parcels.find(p=>p.sitePlanId && p.sitePlanId===plot.sitePlanId);
+  const matches=parcels.filter(p=>p.sitePlanId && p.sitePlanId===plot.sitePlanId);
+  const exact=matches.length===1 ? matches[0] : null;
   const spatial=parcels.find(p=>p.village===plot.village && p.developer===plot.developer &&
     containsPoint(p.pts,plot.x,plot.z));
   return spatial?.id || exact?.id || plot.village || '';
