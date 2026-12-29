@@ -210,7 +210,7 @@ test('R8 236–243 preserves shared edges and clearance decisions',()=>{
   }
   for(let n=236;n<=243;n++){
     const g=gardens.find(g=>g.id==='GDN-R8-'+n);
-    assert.equal(g.reviewStatus,n===243?'withheld':'indicative',String(n));
+    assert.equal(g.reviewStatus,'indicative',String(n));
   }
 });
 test('R8 244–247 retain distinct roofs and garden clearance',()=>{

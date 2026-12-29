@@ -504,3 +504,6 @@ Move the shared corner nodes and recheck lawn visibility after regeneration.
 
 For the Bellflower turning court, review the asphalt around 131 and 135.
 Check the approach and the shared turning nodes against the sales sheet.
+
+Align Primrose Drive below the 243 frontage. Preserve the Daffodil
+junction and recheck the 243 lawn against the adjusted carriageway.
