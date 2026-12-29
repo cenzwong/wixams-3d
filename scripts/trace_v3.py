@@ -212,3 +212,8 @@ def trace_cromwell_phase1_corner(buildings, transform):
     garage.update(propertyType='Garage', houseType='Cromwell Place ancillary building',
                   storeys=1, heightM=3.1,
                   geometryNote='Small ancillary roof beside plot 139 on the sales sheet. Use and height are indicative.')
+
+    for bid in ('V3-TW1-BLDG-27', 'V3-TW1-BLDG-30'):
+        by_id[bid].update(propertyType='Garage', houseType='Cromwell Place ancillary building',
+                          storeys=1, heightM=3.1,
+                          geometryNote='Indicative ancillary roof beside the 106–107 gardens.')

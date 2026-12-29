@@ -84,7 +84,7 @@ Named developer/type/variant groups: 90. Groups with at least one publisher link
 | Hopkins Homes | The Keswick | Unknown | 3/3 | [Hopkins Homes](https://www.hopkinshomes.co.uk/developments/bedfordshire/wixams/hopkins-homes-at-wixams/the-keswick-39/) · Publisher link only |
 | Hopkins Homes | The Lynford | Unknown | 5/5 | [Hopkins Homes](https://www.hopkinshomes.co.uk/developments/bedfordshire/wixams/hopkins-homes-at-wixams/the-lynford-23/) · Publisher link only |
 | Hopkins Homes | The Southorpe | Unknown | 9/9 | [Hopkins Homes](https://www.hopkinshomes.co.uk/developments/bedfordshire/wixams/hopkins-homes-at-wixams/the-southorpe-55/) · Publisher link only |
-| Taylor Wimpey | Cromwell Place ancillary building | Unknown | 0/1 | No catalogue link |
+| Taylor Wimpey | Cromwell Place ancillary building | Unknown | 0/3 | No catalogue link |
 | Tilia Homes | Hollingford House (9 Apartments) | Unknown | 1/1 | [Tilia Homes and Hopkins Homes](https://www.hopkinshomes.co.uk/wp-content/uploads/2025/04/62482_Tilia-and-Hopkins_Greenway-View_Web-Brochure_JP_v3_2.pdf) · Publisher link only |
 | Tilia Homes | The Ashleworth | Unknown | 2/2 | [Tilia Homes](https://www.tiliahomes.co.uk/new-homes/bedfordshire/wixams/wixams/the-ashleworth-home-85/) · Publisher link only |
 | Tilia Homes | The Bideford | Unknown | 14/14 | [Tilia Homes](https://www.tiliahomes.co.uk/new-homes/bedfordshire/wixams/wixams/the-bideford-home-128/) · Publisher link only |

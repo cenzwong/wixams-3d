@@ -89,3 +89,15 @@ test('Cromwell central terraces keep individual garden links', () => {
   assert.deepEqual(details.driveways.filter(b => b.plotId === 'V3-TW1-P131').map(b => b.bay).sort(), [1, 2]);
   assert.equal(details.driveways.filter(b => b.plotId === 'V3-TW1-P132').length, 0);
 });
+
+test('Cromwell 105–107 gardens follow the ancillary roofs', () => {
+  const details = read('site-details');
+  const plots = read('developer-plans').plots;
+  for (const n of [105, 106, 107]) {
+    assert.equal(details.gardens.find(g => g.plotId === 'V3-TW1-P' + n)?.reviewStatus, 'indicative');
+  }
+  for (const n of [27, 30]) {
+    assert.equal(plots.find(p => p.id === 'V3-TW1-BLDG-' + n)?.propertyType, 'Garage');
+  }
+  assert.deepEqual(details.driveways.filter(b => b.plotId === 'V3-TW1-P105').map(b => b.bay).sort(), [1, 2]);
+});

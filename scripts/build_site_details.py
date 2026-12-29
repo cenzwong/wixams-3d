@@ -1962,6 +1962,11 @@ def trace_cromwell_phase1_frontages(data):
         144: ("V3-TW1-P144", (2, 1), [(503,758),(500,779)], []),
         143: ("V3-TW1-P143", (2, 1), [(500,782),(497,804)], []),
         142: ("V3-TW1-P142", (2, 1), [(497,806),(494,825)], []),
+        105: ("V3-TW1-P105", (1, 0), [(529,1369),(558,1382),(555,1416)],
+              [[(557,1418),(571,1423),(563,1453),(547,1447)],
+               [(546,1450),(562,1456),(553,1478),(536,1472)]]),
+        107: ("V3-TW1-P107", (1, 0), [(444,1375),(458,1341),(486,1352)], []),
+        106: ("V3-TW1-P106", (1, 0), [(486,1353),(510,1362),(495,1400)], []),
         134: ("V3-TW1-P134", (2, 1), [(585,1331),(628,1348),(621,1368)], []),
         135: ("V3-TW1-P135", (2, 1), [(628,1371),(619,1391)], []),
         131: ("V3-TW1-P131", (2, 1), [(615,1209),(615,1229),(634,1230),(632,1251)],
@@ -2044,6 +2049,13 @@ def trace_cromwell_phase1_frontages(data):
     for number, (pid, wall, tail, bays) in cases.items():
         p = next(p for p in plots if p["id"] == pid)
         pts = [p["footprint"][i] for i in wall] + [pt(*q) for q in tail]
+        if number == 105:
+            garage = next(q for q in plots if q["id"] == "V3-TW1-BLDG-30")
+            pts = [p["footprint"][i] for i in wall] + [garage["footprint"][3], garage["footprint"][2]] + [pt(*q) for q in tail]
+        if number == 106:
+            garage = next(q for q in plots if q["id"] == "V3-TW1-BLDG-30")
+            pts = [p["footprint"][i] for i in wall] + [pt(486,1353), garage["footprint"][1],
+                                                       garage["footprint"][0], pt(495,1400)]
         if number == 139:
             garage = next(q for q in plots if q["id"] == "V3-TW1-BLDG-6")
             # Follow the ancillary roof edge instead of crossing it.
