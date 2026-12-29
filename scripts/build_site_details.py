@@ -1943,6 +1943,40 @@ def trace_bend(data):
         pts=[pt(923,826),pt(936,830),pt(944,807),pt(931,803)]))
 
 
+
+def trace_cromwell_phase1_frontages(data):
+    """Two identifiable gardens and numbered bays on the TW Phase 1 sheet.
+
+    The published building IDs are raster components, not developer plot IDs.
+    Source plot numbers are retained separately for review.
+    """
+    from georef_utils import apply_tf
+    tf = json.loads((REPO / "scripts/developer_plans_locked.json").read_text())["transforms"]["taylor_wimpey_ph1"]
+    plots = json.loads((DST.parent / "developer-plans.json").read_text())["plots"]
+    def pt(x, y):
+        return [round(v, 2) for v in apply_tf(tf, x, y)]
+    cases = {
+        150: ("V3-TW1-BLDG-1", (1, 0), [(488,522),(499,535),(499,559),(449,559)],
+              [[(501,511),(515.5,508),(515.5,537),(501,538)],
+               [(515.5,508),(530,505),(530,535),(515.5,537)]]),
+        124: ("V3-TW1-BLDG-8", (0, 3), [(410,1031),(403,1061)],
+              [[(415,1028),(435,1035),(430,1052),(410,1045)],
+               [(410,1045),(430,1052),(424,1070),(404,1063)]]),
+    }
+    for number, (pid, wall, tail, bays) in cases.items():
+        p = next(p for p in plots if p["id"] == pid)
+        pts = [p["footprint"][i] for i in wall] + [pt(*q) for q in tail]
+        area = abs(sum(x*v-u*z for (x,z),(u,v) in zip(pts,pts[1:]+pts[:1])))/2
+        data["gardens"].append(dict(id=f"GDN-TW1-{number}",plotId=pid,planNumber=number,
+            pts=pts,areaM2=round(area,1),sitePlanId=p["sitePlanId"],tone=number%3,
+            geometryNote="Indicative enclosure on the Cromwell Place Phase 1 sales sheet."))
+        for a,b in zip(pts[1:],pts[2:]+pts[:1]):
+            data["fences"].append(dict(kind="timber_fence",p0=a,p1=b))
+        for i,ring in enumerate(bays):
+            data["driveways"].append(dict(kind="block_paving",plotId=pid,planNumber=number,
+                sitePlanId=p["sitePlanId"],bay=i+1,pts=[pt(*q) for q in ring]))
+
+
 def review_gardens(data, plots, buildings, segments, cells):
     """Only publish private outlines tied to a trace and a current home."""
     homes = {p['id'] for p in plots}
@@ -1968,8 +2002,9 @@ def review_gardens(data, plots, buildings, segments, cells):
         return tuple(sorted((tuple(a), tuple(b))))
 
     for g in data['gardens']:
-        traced = g['id'].startswith(('GDN-1B-', 'GDN-2B-', 'GDN-R8-'))
-        sheet = ('barratt_r8_r9.jpg' if g['id'].startswith('GDN-R8-') else
+        traced = g['id'].startswith(('GDN-1B-', 'GDN-2B-', 'GDN-R8-', 'GDN-TW1-'))
+        sheet = ('taylor_wimpey_cromwell_ph1.jpg' if g['id'].startswith('GDN-TW1-') else
+                 'barratt_r8_r9.jpg' if g['id'].startswith('GDN-R8-') else
                  'barratt_31_' + g['id'].split('-')[1].lower() + '.jpg' if traced else None)
         g.update(sourceSheet=sheet, revision=None, reviewStatus='unverified')
         if not traced:
@@ -2120,6 +2155,7 @@ def main() -> None:
     if not SRC.exists():
         raise FileNotFoundError(f"Missing canonical site details source: {SRC}")
     data = json.loads(SRC.read_text(encoding="utf-8"))
+    trace_cromwell_phase1_frontages(data)
     trace_hazel_blue(data)
     trace_hazel_1b_end(data)
     trace_hazel_402(data)

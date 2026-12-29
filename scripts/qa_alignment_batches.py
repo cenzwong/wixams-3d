@@ -91,6 +91,10 @@ def main():
         '', '| Council crop | 2B | Separation |', '|---|---|---:|'])
     for u,v,x,y,error in registration_checks():
         lines.append(f'| {u}, {v} | {x}, {y} | {error:.2f} m |')
+    lines.extend(['', '## Cromwell Phase 1 frontages', '',
+        'Source plot labels 150 and 124 identify two garden enclosures and two parking bays each on the Taylor Wimpey Phase 1 sales sheet. '
+        'The associated map IDs are raster components. The garden edges follow the visible green areas and the bays follow the numbered rectangles. '
+        'These are indicative traces. Legal boundaries and wall lines remain unverified.'])
     lines.extend(['', '## Review order', '',
         '- Check southern court kerbs at council records 79, 88 and 90 against both frontage rows. Keep DWH 162 visible.',
         '- Resolve Barratt 2B east and west streets, then the remaining 1B and R8/R9 records. Check adjacent council blocks before publishing each row.',
