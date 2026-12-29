@@ -13,6 +13,14 @@ def read(name):
     return json.loads((ROOT / name).read_text(encoding='utf-8'))
 
 
+def withheld_bay_labels(conflicts, selected):
+    for conflict in conflicts:
+        if selected and conflict.get('plotId') not in selected:
+            continue
+        yield (f"Withheld bay {conflict['plotId']} bay {conflict['bay']} "
+               f"road {conflict['roadId']} (metadata only; outside box filter)")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('sheet', help='Transform key, e.g. barratt_31_2b')
@@ -57,11 +65,8 @@ def main():
     if args.conflicts:
         # Withheld bays have no published polygon. Their metadata cannot be
         # spatially filtered by the box, so identify them explicitly.
-        for conflict in details.get('metadata', {}).get('numberedBayRoadConflicts', []):
-            if selected and conflict.get('plotId') not in selected:
-                continue
-            print(f"Withheld bay {conflict['plotId']} bay {conflict['bay']} "
-                  f"road {conflict['roadId']} (metadata only; outside box filter)")
+        for label in withheld_bay_labels(details.get('metadata', {}).get('numberedBayRoadConflicts', []), selected):
+            print(label)
     for road in read('public/data/town-context.json')['roads']:
         show(f"Road {road.get('id',road.get('name'))}",road['pts'])
 
