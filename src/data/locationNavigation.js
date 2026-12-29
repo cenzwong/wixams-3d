@@ -58,10 +58,10 @@ export function plotsAtLocation(groups,id,plots) {
   const parcels=groups.flatMap(g=>g.parcels).filter(p=>p.id===id ||
     (id==='greenway-view' && isGreenway(p)));
   if(!parcels.length) return [];
-  return plots.filter(p=>parcels.some(q=>
-    (p.sitePlanId && p.sitePlanId===q.sitePlanId) ||
-    (p.village===q.village && p.developer===q.developer && containsPoint(q.pts,p.x,p.z))
-  )).sort((a,b)=>String(a.plotNumber).localeCompare(String(b.plotNumber),undefined,{numeric:true}) || a.id.localeCompare(b.id));
+  return plots.filter(p=>{
+    const location=locationForPlot(groups,p);
+    return parcels.some(q=>q.id===location);
+  }).sort((a,b)=>String(a.plotNumber).localeCompare(String(b.plotNumber),undefined,{numeric:true}) || a.id.localeCompare(b.id));
 }
 
 export function locationForPlot(groups,plot) {
