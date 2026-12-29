@@ -1956,6 +1956,9 @@ def trace_cromwell_phase1_frontages(data):
     def pt(x, y):
         return [round(v, 2) for v in apply_tf(tf, x, y)]
     cases = {
+        139: ("V3-TW1-BLDG-7", (0, 1), [(493,950),(485,980)],
+              [[(540,941),(573,950),(568,967),(535,958)],
+               [(573,950),(606,959),(601,976),(568,967)]]),
         140: ("V3-TW1-P140", (2, 1), [(449,935),(442,961)],
               [[(458,912),(480,920),(475,939),(452,931)],
                [(452,931),(475,939),(469,958),(446,950)]]),
@@ -1969,6 +1972,10 @@ def trace_cromwell_phase1_frontages(data):
     for number, (pid, wall, tail, bays) in cases.items():
         p = next(p for p in plots if p["id"] == pid)
         pts = [p["footprint"][i] for i in wall] + [pt(*q) for q in tail]
+        if number == 139:
+            garage = next(q for q in plots if q["id"] == "V3-TW1-BLDG-6")
+            # Follow the ancillary roof edge instead of crossing it.
+            pts = [p["footprint"][i] for i in wall] + garage["footprint"][:2] + [pt(485,980)]
         area = abs(sum(x*v-u*z for (x,z),(u,v) in zip(pts,pts[1:]+pts[:1])))/2
         data["gardens"].append(dict(id=f"GDN-TW1-{number}",plotId=pid,planNumber=number,
             pts=pts,areaM2=round(area,1),sitePlanId=p["sitePlanId"],tone=number%3,

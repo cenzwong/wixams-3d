@@ -5,7 +5,7 @@ import { readFileSync } from 'node:fs';
 const read = name => JSON.parse(readFileSync(new URL('../public/data/' + name + '.json', import.meta.url)));
 test('Cromwell Phase 1 frontages retain separate source-numbered bays and indicative gardens', () => {
   const details = read('site-details');
-  for (const [number, id] of [[140, 'V3-TW1-P140'], [150, 'V3-TW1-BLDG-1'], [124, 'V3-TW1-BLDG-8']]) {
+  for (const [number, id] of [[139, 'V3-TW1-BLDG-7'], [140, 'V3-TW1-P140'], [150, 'V3-TW1-BLDG-1'], [124, 'V3-TW1-BLDG-8']]) {
     const garden = details.gardens.find(g => g.id === 'GDN-TW1-' + number);
     assert.equal(garden.plotId, id);
     assert.equal(garden.reviewStatus, 'indicative');
