@@ -141,9 +141,9 @@ The [area review](qa/area-and-block-review.md) identifies 1,106–1,117 ft² as 
 | S1 | In progress | Verified full-market comparable transactions |
 | B1 | In progress | Plot-specific internal areas; map pin/count agreement, empty result and keyboard review |
 
-The full local suite passes all 258 tests; targeted G3, A1 and A2 regressions
-also pass. GitHub Pages run #327 for `663b317` succeeded. Source and device
-evidence remain outstanding.
+The full local suite passes all 259 tests; targeted G3, A1, A2, N1/N2 and M1
+regressions also pass. GitHub Pages run #330 and navigation browser run #18
+for `6793538` succeeded. Source and device evidence remain outstanding.
 
 ### Batch · G1 verification · 30 December 2026
 
@@ -315,7 +315,8 @@ wide. A Plot 605 smoke check confirmed a zero-media Oxford card still exposes
 “Show matching plots” and updates the filter URL. No page errors. Evidence is
 in [desktop](qa/m1-media-resource-desktop.png) and
 [mobile](qa/m1-media-resource-mobile.png) captures. The two targeted media
-tests pass, and `npm run build` succeeds.
+tests pass, `npm run build` succeeds, and the full suite passes 259 tests.
+Pages run #330 and navigation browser run #18 both pass for this commit.
 
 ### N1/N2 verified subchecks · 30 December 2026
 
