@@ -24,3 +24,7 @@ If SwiftShader mounts WebGL and completes a walk, record it as a software
 renderer check. It can validate navigation and control flow, but not device
 frame rate. Keep the moving-camera route past 475 and live fence-toggle
 collision checks open until they are exercised in a WebGL-enabled browser.
+For home resources, show publisher credit, source page and reuse-rights status
+with the link in both renderers. Keep image content on the publisher page
+unless reuse permission and the matching local elevation are confirmed. Keep
+the matching-plots action available even when a named type has no media link.

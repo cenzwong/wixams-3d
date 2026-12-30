@@ -1909,6 +1909,9 @@ body.is-clean-view .detail-panel {
 .svg-card-sub { color: #566560; font-size: 11px; }
 .svg-card-meta { font-weight: 700; color: #1d6f56; margin: 5px 0; }
 .svg-fallback-card p { margin: 4px 0 0; font-size: 11px; color: #3a4a45; line-height: 1.4; }
+.home-media-resource { margin: 8px 0; padding: 9px 10px; border: 1px solid #d4e1db; border-radius: 8px; background: #f5faf7; }
+.home-media-resource__note { margin: 5px 0 0; }
+.home-media-resource__source { margin: 5px 0 0; color: #596b63; font-size: 11px; }
 .svg-card-close {
   position: absolute; top: 8px; right: 10px; border: 0; background: transparent;
   font-size: 16px; cursor: pointer; color: #566560;

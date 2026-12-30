@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { homeMediaForPlot } from '../src/data/homeMedia.js';
+import { homeMediaMarkup } from '../src/ui/homeMediaMarkup.js';
 
 const { plots } = JSON.parse(readFileSync(new URL('../public/data/developer-plans.json', import.meta.url)));
 test('verified Greenway types link to publisher in the correct phase', () => {
@@ -18,6 +19,18 @@ test('same number or name elsewhere cannot inherit media', () => {
     assert.equal(homeMediaForPlot({ ...plot, ...change }), null);
   }
   assert.equal(homeMediaForPlot(null), null);
+});
+
+test('publisher resource cards expose credit, access status and source page safely', () => {
+  const media = homeMediaForPlot({
+    developer: 'Barratt Homes', houseType: 'Norbury', sitePlanId: 'v2-barratt-31-1b-sales'
+  });
+  const html = homeMediaMarkup(media);
+  assert.match(html, /Credit: Barratt Homes · Publisher link only/);
+  assert.match(html, /Standard floor plans and illustrative images/);
+  assert.match(html, /rel="noopener noreferrer"/);
+  assert.equal(homeMediaMarkup({ url: 'https://example.test', label: '<script>', credit: 'A&B' }).includes('<script>'), false);
+  assert.equal(homeMediaMarkup(null), '');
 });
 
 test('Norbury links are restricted to the Barratt sales sheets',()=>{

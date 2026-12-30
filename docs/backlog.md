@@ -102,7 +102,9 @@ Use the existing walk controls and tests/walk*.test.mjs. The local SwiftShader c
 
 - [ ] Track exterior and floor plan independently by developer, type, elevation and handedness. Check Hollingford House 130–138, Wickmere 129 and Hartwood 80–84 against the matching revision.
 - [ ] For 475/476 compare footprint scale, entrance side, roof and windows with the relevant Norbury drawing. Record wall thickness assumptions and uncertainty. Keep speculative solar details opt-in.
-- [ ] Require source page, rights, credit, alt text and representative/plot-specific label. Verify missing and mirrored variants, lazy loading and matching plots. Report links, usable assets and unresolved variants separately.
+- [x] Show existing publisher credit, source-page description and “Publisher link only” rights status beside links in both renderers. Keep publisher content on its source page unless reuse permission and the correct variant are verified.
+- [x] Keep “Show matching plots” available in the SVG fallback for named house types without a verified media link.
+- [ ] Verify use rights, alt text, missing and mirrored variants, and lazy loading before adding embedded images. Report links, usable assets and unresolved variants separately.
 
 ## [Issue #7](https://github.com/cenzwong/wixams-3d/issues/7) · Sales evidence
 
@@ -296,6 +298,24 @@ rows share one coordinate and remain one possible future junction. No road
 was snapped or clipped: the seven contacts still need approved kerb evidence
 or a per-record source-backed disposition, and endpoints remain candidates
 until phased layouts establish whether each is a legitimate end or a gap.
+
+### M1 media attribution and matching · 30 December 2026
+
+Publisher link records already carried `credit`, `rights` and `sourcePage`,
+but neither renderer showed those fields. Added a shared resource card that
+renders the link, representative-home caveat, credit, source reference and
+“Publisher link only” status. In SVG, “Show matching plots” remains available
+for a named type even when media is absent. Oxford and Wixams Falkirk still
+have no matched publisher resource; no image is embedded because reuse rights
+and exact local variants are unverified.
+
+Checked the SVG fallback in headless Chromium at 1440 × 900 and 390 × 844.
+Both screenshots show the attribution card; the 390 px document stays 390 px
+wide. A Plot 605 smoke check confirmed a zero-media Oxford card still exposes
+“Show matching plots” and updates the filter URL. No page errors. Evidence is
+in [desktop](qa/m1-media-resource-desktop.png) and
+[mobile](qa/m1-media-resource-mobile.png) captures. The two targeted media
+tests pass, and `npm run build` succeeds.
 
 ### N1/N2 verified subchecks · 30 December 2026
 

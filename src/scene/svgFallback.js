@@ -1,6 +1,7 @@
 import { comparableEstimate } from '../data/comparableSales.js';
 import comparableSales from '../data/comparable-sales.json' with { type: 'json' };
 import { homeMediaForPlot } from '../data/homeMedia.js';
+import { homeMediaMarkup } from '../ui/homeMediaMarkup.js';
 import {locationGroups, locationOptions, trailMarkup, plotsAtLocation, locationForPlot, plotOptions} from '../data/locationNavigation.js';
 import {budgetPanel} from '../ui/budget.js';
 import {latLonToScene} from '../data/projection.js';
@@ -251,8 +252,8 @@ export function mountSvgFallback(stage, uiRoot, data, { reason = 'WebGL unavaila
       <div class="svg-card-meta">${escHtml(meta)}</div>
       ${note ? `<p>${escHtml(note)}</p>` : ''}
       ${estimate.status === 'estimate' ? `<p>Comparable sales estimate · ${money(estimate.median)} median · ${money(estimate.lower)}–${money(estimate.upper)} middle 50% · ${estimate.count} sales · ${escHtml(estimate.scope)} · ${estimate.from} to ${estimate.to} · ${escHtml(estimate.sources.join(' / '))}</p>` : ''}
-      ${media ? `<p><a href="${escHtml(media.url)}" target="_blank" rel="noopener noreferrer">${escHtml(media.label)}</a></p><p>${escHtml(media.note)}</p>
-        <button type="button" class="svg-matching-types">Show matching plots</button>` : ''}
+      ${media ? homeMediaMarkup(media) : ''}
+      ${plot?.houseType ? `<button type="button" class="svg-matching-types">Show matching plots</button>` : ''}
     `;
     const matching = card.querySelector('.svg-matching-types');
     if (matching && plot) matching.onclick = () => {

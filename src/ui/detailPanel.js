@@ -11,6 +11,7 @@ import {
   formatPlotPrice,
 } from '../data/filters.js';
 import { homeMediaForPlot } from '../data/homeMedia.js';
+import { homeMediaMarkup } from './homeMediaMarkup.js';
 import { formatCoords } from '../data/projection.js';
 import { isSalesPlan, hasSalesEquivalent } from '../data/sitePlanPreference.js';
 
@@ -299,9 +300,7 @@ export function createDetailPanel(container, {
         <p class="detail-context">Rear turf and outdoor tap included. Tap position unknown. Garden boundaries are indicative.</p>
         <label><input type="checkbox" id="solar-preview"> Preview two rear solar panels</label>
         <p class="detail-context">Illustration only. Panel count and roof position unverified.</p>` : ''}
-      ${media ? `<div class="section-heading">Home type resources</div>
-        <p><a href="${esc(media.url)}" target="_blank" rel="noopener noreferrer">${esc(media.label)}</a></p>
-        <p class="detail-context">${esc(media.note)}</p>` : ''}
+      ${media ? `<div class="section-heading">Home type resources</div>${homeMediaMarkup(media)}` : ''}
       ${plot.houseType ? '<button type="button" class="btn-secondary" id="btn-matching-types">Show matching plots</button>' : ''}
       ${dimensions}
       ${heroBlock}
