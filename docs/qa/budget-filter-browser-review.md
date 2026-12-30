@@ -21,10 +21,15 @@ Filters. No browser page errors occurred.
 - Keyboard opened the Budget & results disclosure, set a £1 maximum price,
   and advanced focus with Tab. The result state read “No matches” with zero
   result buttons and no page errors.
+- Combined village, developer, site-plan and £500,000 maximum-price filters
+  produced 47 Willow Grove / Barratt Parcel 3.1 Phase 1 records. The lowest
+  price sorted first (Plot 292, £269,637). The first page showed 30 rows plus
+  Show more; selecting Plot 292 opened its details and set
+  `plot=V2-BARRATT-31B-292` in the URL.
 
 The numbers above are browser-observed result counts, not independently
-reconciled counts against map pins. That reconciliation remains open, along
-with sorted-row/pin consistency.
+reconciled counts against map pins. Map-pin/count reconciliation remains
+open.
 
 ## Area evidence
 

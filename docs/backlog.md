@@ -171,9 +171,11 @@ previous max-price-only state on Back after a max-rate change. Existing rate
 logic leaves area-unknown properties in the insufficient-evidence count and
 only uses the 1,106–1,117 ft² Norbury reference when explicitly selected; it
 does not promote the reference to verified plot area. The full local suite
-passed 257 tests and the production build succeeded. A subsequent keyboard
-check produced an empty result and advanced focus with Tab without errors.
-Sorting/pin/count agreement and unit-level internal-area evidence remain open.
+passed 257 tests and the production build succeeded. Keyboard empty-result
+flow passed; a combined village/developer/site-plan/price query returned 47
+records, sorted Plot 292 lowest, and list selection opened the same plot and
+updated the URL. Map-pin/count reconciliation and unit-level internal-area
+evidence remain open.
 
 The full suite passed 255 tests. `npm run build`, `npm run data`, `npm run data:check` and `git diff --check` passed for the G1 verification commit. No unsupported property evidence or new geometry was introduced in these review batches.
 
