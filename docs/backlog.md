@@ -90,7 +90,8 @@ The [Greenway comparison](qa/greenway-registration.md) improved sheet agreement 
 [Browser review](qa/navigation-browser-review.md) covered both renderers before the last framing change. Repeat Whole town → Cromwell Place → Greenway View → Tilia → Back → reset at 390 × 844 and 1440 × 844.
 
 - [x] At 390 × 844 and 1440 × 844, local SVG and SwiftShader WebGL pass Whole town → Cromwell Place → Greenway View → Tilia → Plot 52 → Back → Reset. The shared URL, breadcrumb, selection/history and mobile detail/reset interaction are covered in [the browser review](qa/navigation-browser-review.md).
-- [ ] Review desktop detail visibility, target-scale label legibility and keyboard focus; then exercise physical touch and a screen reader. Record device, browser and input method. Keep emulation labelled separately.
+- [x] On the deployed SVG route in Cloud Chrome at 1180 × 740, keyboard-opened Plot 476 details and checked card visibility, source caveats, parcel-label readability and focus outlines through the location, plot and fence controls. See the [desktop review](qa/navigation-browser-review.md).
+- [ ] Exercise physical touch and a screen reader on a device. Record device, browser and input method. Keep emulation labelled separately.
 
 ### N2 · P1 · Street walk and exterior review
 

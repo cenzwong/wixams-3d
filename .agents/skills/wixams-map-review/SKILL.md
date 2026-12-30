@@ -9,6 +9,12 @@ Use src/data/loader.js as the shared publication boundary. Preserve raw candidat
 
 Run the development or built site, including a URL ending in #fallback=svg. At 390 and 1440 px test Whole town → Cromwell Place → Greenway View → Tilia, Back and reset. Verify keyboard and touch, label legibility, selection padding, plot cards and zoom. Compare overhead and street views. Report separately what was verified with browser rendering and what was simulated by Node tests.
 
+For desktop keyboard review, start from a clean map and Tab to the plot
+shortcut, press Enter, then follow focus through location, plot and layer
+controls while inspecting the open detail card. Record the actual browser
+window size, renderer, visible source caveats and whether focus is visibly
+outlined. Keep this separate from screen-reader and physical-touch checks.
+
 ## Protect evidence quality
 
 - Keep development ranges on parcel cards. Retain dated asking prices, guides and verified achieved sales as separate categories. Sold status alone does not establish a sale amount.

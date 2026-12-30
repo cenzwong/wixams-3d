@@ -34,6 +34,19 @@ cover WebGL, 390 × 844 or 1440 × 844 live rendering, physical touch,
 screen-reader use or GPU-specific output; existing automated checks still
 cover both target viewport widths.
 
+## Deployed SVG desktop details and keyboard review · 30 December 2026
+
+At the visible Cloud Chrome window size of 1180 × 740, opened the deployed
+source-plans route and selected Plot 476 with Tab then Enter. The plot card
+remained visible at the lower right with the plot name, asking-price date,
+source-revision caveat, publisher link, representative-image note and
+“Publisher link only” status. The parcel label and card text were readable at
+this size. Tab moved through the development selector, Whole Town and
+breadcrumb controls, plot selector and Indicative fences checkbox. The active
+control displayed a visible focus outline. This is a keyboard and desktop
+layout check in Chrome's SVG fallback; it does not establish screen-reader
+semantics, physical-touch usability, other viewport sizes or WebGL rendering.
+
 ## Live 3D route check · 30 December 2026
 
 Opened the deployed source-plans route with `dim=3d` in the cloud browser.
