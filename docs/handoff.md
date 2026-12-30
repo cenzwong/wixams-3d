@@ -407,3 +407,15 @@ type matches to plots 61–62, for 28 direct matches and 24 known bedrooms; the
 `npm run data:check`, build, and the focused Abbey/navigation tests pass
 locally. Full GitHub Actions validation and deployed browser review remain
 pending.
+
+
+### Budget coverage clarification · 30 December 2026
+
+The budget panel's village filter omitted Lakeview because no Village 1
+developer plot records exist. Added a concise coverage note: the source
+inventory has 1,407 OSM building features there, but no plot labels, named
+home types or plot prices. OSM features are not counted as priceable homes.
+The focused budget tests, build and reproducible-data check pass. Browser
+review was on the deployed SVG fallback (zero canvas/WebGL context); the note
+documents a source gap and does not resolve Lakeview coverage. Historical
+developer plans are still required.
