@@ -709,5 +709,6 @@ three-bedroom-plus-study description. Marketing pages do not establish plot
 tenure, internal unit area, completed sale prices, or legal garden limits.
 
 `tests/abbey-vector-gardens.test.mjs`, home media and location tests pass;
-`npm run data`, `npm run data:check`, and `npm run build` pass locally. See
-`docs/qa/abbey-plot-type-linkage.md` for source pages, identity rules and gaps.
+`npm run data`, `npm run data:check`, and `npm run build` pass locally. The full
+local suite has 58/61 passing; three Python-spawning files fail with sandbox
+`spawnSync python3 EPERM`. GitHub Actions run [411](https://github.com/cenzwong/wixams-3d/actions/runs/52833077581) passed reproducible data, build and all tests and deployed Pages. Navigation browser run [21](https://github.com/cenzwong/wixams-3d/actions/runs/52833077602) passed. Live Cloud Chrome SVG review at the requested source-plans route showed Royal Gardens, source plot IDs, and a 2-bedroom filter with 7 results and 142 records separately reported without bedroom data. Indicative plot edges are off by default. See `docs/qa/abbey-plot-type-linkage.md` for source pages, identity rules and gaps.
