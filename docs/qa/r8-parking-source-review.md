@@ -262,3 +262,8 @@ Reviewed the [source crop](r8-265-271-source.jpg) and [registered overlay](r8-26
 ## R8 plots 310–314 green-cell boundary review
 
 Reviewed the [source crop](r8-310-314-source.jpg) and [registered overlay](r8-310-314-overlay.jpg). The sales plan labels the green areas 310–314 and marks two bays for each plot. The crop does not draw a continuous private divider around the lawn cells at their shared edges or where they meet the parking court and road. Kept the two numbered bays linked for each plot, left garden candidates unverified/hidden, and preserved the nearby indicative 315 lawn as a separate positive case. No lawn polygon was inferred from label placement alone. The sales sheet revision remains unknown. `tests/r8-north-court.test.mjs` checks the five hidden garden cases, ten labelled bays, and indicative 315 neighbor.
+
+
+## R8 plots 315–318 lawn and bay review
+
+Reviewed the [source crop](r8-315-318-source.jpg) and [registered overlay](r8-315-318-overlay.jpg). The plan labels rear lawn cells 315, 316 and 317; their existing candidate traces stay aligned to the printed roof edges. Plot 317 remains withheld because its candidate intersects OSM building 1502853439. The crop shows plot 318's roof and two numbered bays but no separately labelled lawn polygon, so no garden was added for 318. Preserved the two individually numbered bays at each of plots 315–318. The source is the Barratt sales sheet with no revision identifier; lawn edges remain indicative and do not establish legal boundaries. `tests/r8-north-court.test.mjs` covers the four bay pairs and visible/withheld/absent garden states.

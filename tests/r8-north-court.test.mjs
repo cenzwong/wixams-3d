@@ -33,3 +33,17 @@ test('R8 310–314 keep labelled parking while ambiguous green cells stay hidden
   }
   assert.equal(d.gardens.some(g => g.plotId === 'V2-BARRATT-315' && g.reviewStatus === 'indicative'), true, 'neighboring reviewed lawn remains visible');
 });
+
+
+test('R8 315–318 retain labelled bays and only evidenced rear lawns', () => {
+  const d = JSON.parse(readFileSync('public/data/site-details.json', 'utf8'));
+  for (const n of [315, 316, 317, 318]) {
+    const id = `V2-BARRATT-${n}`;
+    assert.deepEqual(d.driveways.filter(x => x.plotId === id && x.bay).map(x => x.bay).sort(), [1, 2], `${n} bays`);
+  }
+  for (const n of [315, 316]) {
+    assert.ok(d.gardens.some(g => g.plotId === `V2-BARRATT-${n}` && g.reviewStatus === 'indicative'), `${n} labelled lawn remains visible`);
+  }
+  assert.ok(d.gardens.some(g => g.plotId === 'V2-BARRATT-317' && g.reviewStatus === 'withheld'), '317 building conflict stays withheld');
+  assert.equal(d.gardens.some(g => g.plotId === 'V2-BARRATT-318'), false, '318 has no evidenced garden polygon');
+});

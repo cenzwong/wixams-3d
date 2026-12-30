@@ -528,3 +528,14 @@ plot-level affordable classification changed. The next source request is the
 decision notice and approved layout from both planning registers; keep
 Harrowden geometry unmapped until those sheets and their extent are verified.
 See the [source review](qa/harrowden-source-review.md).
+
+
+### Batch · G3 R8 plots 315–318 evidence review · 30 December 2026
+
+Reviewed the registered source crop and overlay. Preserved the two labelled
+bays at each plot. The 315 and 316 lawn candidates remain indicative; 317
+remains withheld on its building conflict; 318 has no source-supported garden
+polygon and stays untraced. Added a focused regression and review record. No
+production geometry changed. Sales-sheet revision is unknown; garden edges
+remain indicative only. `npm run data:check`, `npm run build`, and all 270
+tests pass.
