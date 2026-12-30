@@ -32,3 +32,18 @@ test('walking limits distant details and restores the complete map on exit',()=>
   assert.equal(g.index,null);
   assert.equal(g.drawRange.count,Infinity);
 });
+
+import { moveWalker } from '../src/scene/walk.js';
+
+test('long frames cannot cross a thin fence',()=>{
+  const blocked=(x,z)=>Math.abs(x)<0.3;
+  const next=moveWalker(-2,0,4,0,blocked);
+  assert.ok(next.x<0);
+  assert.equal(next.z,0);
+});
+
+test('walking slides along a wall',()=>{
+  const next=moveWalker(-1,0,2,2,x=>x>=0);
+  assert.ok(next.x<0);
+  assert.ok(Math.abs(next.z-2)<1e-8);
+});
