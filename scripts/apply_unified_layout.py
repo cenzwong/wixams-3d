@@ -341,6 +341,9 @@ TILIA_LISTED_PLOTS = {
 }
 
 
+TILIA_LISTINGS_OBSERVED_AT = "2026-12-30"
+
+
 def apply_tilia_live_plot_listing(plot: dict) -> None:
     listing = TILIA_LISTED_PLOTS.get(plot.get("id"))
     if not listing:
@@ -358,8 +361,8 @@ def apply_tilia_live_plot_listing(plot: dict) -> None:
         "priceSourceUrl": url,
         "salesStatus": "available",
         "salesStatusRaw": "For sale",
-        "salesObservedAt": OBSERVED_DATE,
-        "lastVerified": OBSERVED_DATE,
+        "salesObservedAt": TILIA_LISTINGS_OBSERVED_AT,
+        "lastVerified": TILIA_LISTINGS_OBSERVED_AT,
         "areaReference": {
             "min": area,
             "max": area,
