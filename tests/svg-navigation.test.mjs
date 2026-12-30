@@ -47,3 +47,33 @@ for (const width of [390,1440]) test('SVG parcel fit and history at '+width+'px'
   assert.equal(picker.value,'tilia');
   assert.equal(nodes.get('#svg-fences').display,'none');
 });
+
+test('SVG plot detail card shows a source-backed bedroom count', () => {
+  const nodes = new Map(), events = {};
+  const node = () => ({
+    style:{}, children:[], clientWidth:1200, clientHeight:800,
+    setAttribute(k,v){ this[k]=v; if(k==='id')nodes.set('#'+v,this); },
+    append(...items){this.children.push(...items);},
+    appendChild(item){this.append(item);},
+    querySelector(k){if(!nodes.has(k)) nodes.set(k,node()); return nodes.get(k);},
+    replaceChildren(){this.children=[];}, addEventListener(){}, getBoundingClientRect(){return {bottom:110};}
+  });
+  globalThis.document = {createElementNS:node,createElement:node};
+  globalThis.window = {addEventListener(k,f){events[k]=f;}};
+  globalThis.location = {hash:'#fallback=svg&place=plot%3AV3-ABBEY-122'};
+  globalThis.history = {pushState(a,b,url){location.hash=url;}};
+  const uiRoot=node();
+  mountSvgFallback(node(),uiRoot,{
+    allPlots:[{
+      id:'V3-ABBEY-122', plotNumber:'29', plotIdentityStatus:'source_svg_plot_id',
+      developer:'Abbey New Homes', houseType:'The Usher A', bedrooms:2,
+      houseTypeIdentityStatus:'developer_page_plot_match',
+      houseTypeSourceUrl:'https://www.abbeynewhomes.co.uk/developments/royal-gardens/housetypes/rg-the-usher-a/',
+      x:10,z:20,widthM:6,depthM:10,unitCount:1,propertyType:'House',
+    }],
+    developerParcels:[], zones:{features:[]}, siteDetails:{}, context:{}
+  });
+  const card=uiRoot.children.find(child=>child.className==='svg-fallback-card');
+  assert.match(card.innerHTML,/2 bedrooms/);
+  assert.match(card.innerHTML,/The Usher A/);
+});

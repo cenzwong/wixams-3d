@@ -250,6 +250,7 @@ export function mountSvgFallback(stage, uiRoot, data, { reason = 'WebGL unavaila
       <button type="button" class="svg-card-close" aria-label="Close">×</button>
       <strong>${escHtml(title)}</strong>
       <div class="svg-card-sub">${escHtml(sub)}</div>
+      ${Number.isFinite(plot?.bedrooms) ? `<div class="svg-card-specs">${plot.bedrooms} ${plot.bedrooms === 1 ? 'bedroom' : 'bedrooms'}</div>` : ''}
       <div class="svg-card-meta">${escHtml(meta)}</div>
       ${note ? `<p>${escHtml(note)}</p>` : ''}
       ${estimate.status === 'estimate' ? `<p>Comparable sales estimate · ${money(estimate.median)} median · ${money(estimate.lower)}–${money(estimate.upper)} middle 50% · ${estimate.count} sales · ${escHtml(estimate.scope)} · ${estimate.from} to ${estimate.to} · ${escHtml(estimate.sources.join(' / '))}</p>` : ''}

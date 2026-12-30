@@ -57,8 +57,10 @@ Prices and availability are dynamic and not imported as property facts.
 
 `tests/abbey-vector-gardens.test.mjs` verifies source plot number 29 maps to
 The Usher A, vector order remains distinct (outline index 122), shared outlines
-stay grouped, and type pages are returned as publisher links. `npm run data:check`
-checks that generated data remains reproducible.
+stay grouped, and type pages are returned as publisher links. The SVG plot card
+shows the sourced bedroom count for Plot 29; `tests/svg-navigation.test.mjs`
+checks the card content. `npm run data:check` checks that generated data remains
+reproducible.
 
 Next evidence needed: a dated plot schedule for unmatched types, conveyance or
 approved landscape plans for private boundaries, plot-matched unit areas for
