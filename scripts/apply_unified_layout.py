@@ -330,6 +330,46 @@ def apply_dev_guide_price(p: dict) -> None:
         })
 
 
+TILIA_LISTED_PLOTS = {
+    # Current publisher pages show a plot-specific asking price and advertised
+    # floor area. The area measurement basis and garage inclusion are unstated.
+    "V3-GW-TILIA-68": (425000, 1278, "The Glemford", "https://www.tiliahomes.co.uk/new-homes/bedfordshire/wixams/wixams/the-glemford-home-68/"),
+    "V3-GW-TILIA-77": (435000, 1278, "The Glemford", "https://www.tiliahomes.co.uk/new-homes/bedfordshire/wixams/wixams/the-glemford-home-77/"),
+    "V3-GW-TILIA-73": (465000, 1278, "The Moulton", "https://www.tiliahomes.co.uk/new-homes/bedfordshire/wixams/wixams/the-moulton-home-73/"),
+    "V3-GW-TILIA-125": (475000, 1244, "The Ashleworth", "https://www.tiliahomes.co.uk/new-homes/bedfordshire/wixams/wixams/the-ashleworth-home-125/"),
+    "V3-GW-TILIA-99": (550000, 1404, "The Sandford", "https://www.tiliahomes.co.uk/new-homes/bedfordshire/wixams/wixams/sandford-home-99/"),
+}
+
+
+def apply_tilia_live_plot_listing(plot: dict) -> None:
+    listing = TILIA_LISTED_PLOTS.get(plot.get("id"))
+    if not listing:
+        return
+    price, area, house_type, url = listing
+    if plot.get("developer") != "Tilia Homes" or plot.get("houseType") != house_type or plot.get("unitCount", 1) != 1:
+        raise ValueError(f"Tilia plot listing identity mismatch for {plot.get('id')}")
+    plot.update({
+        "price": price,
+        "priceGuideMin": None,
+        "priceGuideMax": None,
+        "priceFormatted": f"£{price:,} asking",
+        "priceBasis": "listed_plot_price",
+        "priceSource": "Tilia Homes plot listing, observed 2026-12-30",
+        "priceSourceUrl": url,
+        "salesStatus": "available",
+        "salesStatusRaw": "For sale",
+        "salesObservedAt": OBSERVED_DATE,
+        "lastVerified": OBSERVED_DATE,
+        "areaReference": {
+            "min": area,
+            "max": area,
+            "unit": "ft²",
+            "basis": "Publisher-advertised floor area; measurement method and garage inclusion are not stated. Estimate only.",
+            "sources": [url],
+        },
+    })
+
+
 def _convex_hull_padded(pts: list[tuple[float, float]], pad: float = 12.0) -> list[list[float]]:
     uniq = sorted(set((round(x, 2), round(z, 2)) for x, z in pts))
     if len(uniq) < 3:
@@ -700,6 +740,7 @@ def main() -> None:
             continue
         seen_ids.add(p["id"])
         apply_dev_guide_price(p)
+        apply_tilia_live_plot_listing(p)
         dev_plots.append(p)
 
     # Deduplicate cross-plan seam duplicates ONLY when intersection area > 35% of smaller footprint
