@@ -45,6 +45,13 @@ export function budgetPanel(plots, refresh, select, compact=false) {
     const values = [...new Set(plots.map(p=>p[key]).filter(Boolean).map(String))].sort();
     if(values.length) field(key,title,['all',...values]);
   }
+  field('affordableClassification','Affordable classification',
+    ['all','marked_affordable','not_flagged'],
+    new Map([['all','All'],['marked_affordable','Marked affordable'],['not_flagged','Not flagged affordable']]));
+  const affordableNote = document.createElement('small');
+  affordableNote.className = 'span-2';
+  affordableNote.textContent = 'Not flagged includes homes without an explicit marker; it does not confirm tenure.';
+  grid.append(affordableNote);
   const plans = sitePlanOptions(plots);
   if (plans.length) field('sitePlanId','Site plan / parcel', ['all',...plans.map(p=>p.value)],
     new Map(plans.map(p=>[p.value,p.label])));

@@ -124,6 +124,7 @@ The [area review](qa/area-and-block-review.md) identifies 1,106–1,117 ft² as 
 
 - [ ] Capture internal area, basis and source per unit. Exclude garage, garden and whole-block area. Convert m² using 10.7639. Leave zero or absent area unknown.
 - [x] Test £360,000 ÷ 900 ft² at an inclusive £400 cap, partial shares, unknowns and estimates crossing the cap. Separate possible matches from exact results.
+- [x] Add an affordable classification filter sourced only from the explicit `isAffordable` marker. Label unmarked records separately and do not present that state as tenure.
 - [ ] Add bedrooms/tenure to the combined local query and reconcile map pins with result counts. Existing checks cover village, developer, site plan and budget in both renderers, sorting, clear, Back, selection and keyboard empty state.
 
 ## Progress · 30 December 2026
@@ -141,7 +142,7 @@ The [area review](qa/area-and-block-review.md) identifies 1,106–1,117 ft² as 
 | S1 | In progress | Verified full-market comparable transactions |
 | B1 | In progress | Plot-specific internal areas; map pin/count agreement, empty result and keyboard review |
 
-The full local suite passes all 260 tests; `npm run build` and
+The full local suite passes all 261 tests; `npm run build` and
 `npm run data:check` pass. GitHub Pages run #331 passed for the previous
 commit. Source and device evidence remain outstanding.
 
@@ -163,7 +164,7 @@ The checked local SVG preview at 1200 × 800 rendered Whole town and Tilia Green
 | N2 | Automated collision tests pass. Local SwiftShader walk entered on Alder Street at both viewports and exited without page errors; deployed `ab24b8e` mobile smoke confirms the default Alder Street start and clean exit. The shared cloud browser still reports WebGL disabled and falls back to SVG. | No moving-camera route past 475 or physical-device timing review yet. SwiftShader produced only 2–3 animation frames in 1.8 s, so its software-renderer timing is not a hardware performance result. |
 | M1 | Media coverage and matching tests pass. | Publisher link is not image reuse permission. Exact plot-specific elevations, rights and the two named unresolved type groups need publisher evidence. |
 | S1 | Comparable-sales tests pass, including insufficient samples, duplicates and partial-share exclusions. | Production comparable-sale input remains empty. Keep estimates in insufficient-data state. |
-| B1 | Budget controls work in local WebGL at desktop and mobile sizes; keyboard empty-result flow also passes. Detailed browser evidence is in [budget-filter-browser-review](qa/budget-filter-browser-review.md). | Generated plots have no sourced unit-level internal areas. Keep exact £/ft² unknown unless a user opts into the explicitly labelled reference range. Pin/count agreement and source-backed unit areas remain open. |
+| B1 | Budget controls work in local WebGL at desktop and mobile sizes; an affordable classification filter now uses only the explicit marker and explains unmarked records. | Generated plots have no sourced unit-level internal areas. Keep exact £/ft² unknown unless a user opts into the explicitly labelled reference range. Pin/count agreement and source-backed unit areas remain open. |
 
 ### Batch · B1 explorer and filter review · 30 December 2026
 
@@ -334,6 +335,17 @@ street-level sold-price average combines property types and is not a bedroom
 group sample. Neither value was added to S1 or B1. Exact plot rates remain
 unknown without unit-linked internal-area evidence. `npm test` passed 260
 tests; `npm run data:check` and `npm run build` pass.
+
+Added a shared budget filter for explicit affordable classification. The
+“Marked affordable” option includes only `isAffordable: true`; “Not flagged
+affordable” includes false or missing flags and carries a note that this does
+not establish tenure. A fixture covers all three data states. Browser review
+at 1440 × 900 and 390 × 844 confirms the control and helper copy render in SVG;
+choosing “Marked affordable” returns 73 explicit matches without page errors.
+Screenshots are in [desktop](qa/affordable-classification-1440.png) and
+[mobile](qa/affordable-classification-390.png). The full suite passes 261 tests,
+and build/data checks pass. Pin/count agreement, combined bedrooms/tenure
+query, plot-specific internal areas and device review remain open.
 
 ### N1/N2 verified subchecks · 30 December 2026
 

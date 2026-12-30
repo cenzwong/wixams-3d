@@ -31,3 +31,14 @@ test('numeric and string bedroom filters return the same results', () => {
   assert.deepEqual(ids(3), ['a']);
   assert.deepEqual(ids('3'), ids(3));
 });
+
+test('affordable classification filters only the explicit mapped flag', () => {
+  const homes = [
+    {...plots[0], id:'marked', bedrooms:3, isAffordable:true},
+    {...plots[1], id:'not-marked', bedrooms:2, isAffordable:false},
+    {...plots[2], id:'unknown-flag', bedrooms:2},
+  ];
+  assert.deepEqual(budgetResults(homes,{affordableClassification:'marked_affordable'}).rows.map(r=>r.plot.id),['marked']);
+  assert.deepEqual(budgetResults(homes,{affordableClassification:'not_flagged'}).rows.map(r=>r.plot.id),['not-marked','unknown-flag']);
+  assert.deepEqual(budgetResults(homes,{affordableClassification:'not_flagged',bedrooms:2,sitePlanId:'p1'}).rows.map(r=>r.plot.id),['unknown-flag']);
+});
