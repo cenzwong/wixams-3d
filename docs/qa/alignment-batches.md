@@ -124,7 +124,7 @@ Source plot labels 150, 140, 139 and 124 identify four garden enclosures and two
 
 ## Cromwell west row
 
-The Phase 1 sheet shows separate pink roofs and green enclosures for 148 and 149. The two bays labelled 149 are traced. Parking for 148 is left unassigned pending a clearer frontage review. The 142–147 row follows the visible green enclosures, including the stepped edge at 145. Its two remote bays are linked by their printed labels.
+The Phase 1 sheet shows separate pink roofs and green enclosures for 148 and 149. The two bays labelled 149 are traced. Parking for 148 is unassigned; the source crop has no plot-labelled pair. The 142–147 row follows the visible green enclosures, including the stepped edge at 145. Its two labelled 145 bays are linked. The crop shows no plot-labelled bay rectangles for 142–144 or 146–147. See docs/qa/cromwell-142-149-parking-review.md.
 
 ## Cromwell east row
 

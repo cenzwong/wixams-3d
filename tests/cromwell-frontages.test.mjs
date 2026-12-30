@@ -31,6 +31,11 @@ test('Cromwell west row keeps the unassigned parking at 148 unlinked', () => {
   }
   assert.deepEqual(details.driveways.filter(b => b.plotId === 'V3-TW1-P149').map(b => b.bay).sort(), [1, 2]);
   assert.equal(details.driveways.filter(b => b.plotId === 'V3-TW1-P148').length, 0);
+  for (const n of [142, 143, 144, 146, 147]) {
+    assert.equal(details.driveways.filter(b => b.plotId === `V3-TW1-P${n}`).length, 0);
+  }
+  assert.match(readFileSync('docs/qa/cromwell-142-149-parking-review.md', 'utf8'),
+    /no plot-labelled bay rectangles for 142–144, 146–148/);
 });
 
 test('Cromwell west row follows the stepped 145 garden around its remote bays', () => {

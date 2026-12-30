@@ -47,13 +47,14 @@ The [alignment queue](qa/alignment-batches.md) separates six Cromwell Phase 1 re
 
 Depends on G1. Inspect BLDG-19 and 34 first, then 14/16/20/23 and 31/32/36 against the [original sheet](../public/site-plans/taylor_wimpey_cromwell_ph1.jpg). Check for ancillary roofs, shared buildings and neighbouring phase duplicates before assigning a number.
 
-- [ ] Review the 19 garden-only records separately. Start with 117–123. Check the 117 obstruction against OSM and match the remote printed 120–122 bays. Keep visitor spaces and ambiguous arrows unassigned.
+- [x] Review the 13 Cromwell Phase 1 garden-only records separately. Plots 118–123 have twelve source-numbered bays; 117, 104, 106–107, 132–135 and 142–148 remain unassigned where no safe plot-specific pair is supported. Keep visitor spaces and ambiguous arrows unassigned. Source reviews: [104](qa/cromwell-104-parking-review.md), [106–107](qa/cromwell-106-107-parking-review.md), [117–123](qa/alignment-batches.md#cromwell-117123), [132–135](qa/cromwell-132-135-parking-review.md), and [142–149](qa/cromwell-142-149-parking-review.md).
 - [ ] Replace superseded envelopes in the same change. Preserve a mapping from old IDs to the source labels. Show every unresolved record with a reason and the next drawing required.
 - [ ] Compare corner, terrace and shared block at context and detail zooms using [overlays](qa/garden-overlays/README.md). Confirm matching SVG and WebGL outlines, no hidden collision walls and no new intersections.
 - [x] Reviewed legacy roofs BLDG-14/16/20/23/31/32/36 against the original Phase 1 sheet. Their footprints overlay roof areas near printed plot labels, but no schedule maps legacy `TW1-*` IDs to those labels. Kept the IDs and geometry unchanged; see the [source crop review](qa/cromwell-identity-review.md). A matching approved plot schedule is still required before relabelling.
 - [x] Reviewed the two spaces labelled 104 beside the brown roof. Candidate traces overlap the registered P104 roof, so parking remains unassigned; added a conflict crop and regression. Obtain a matching approved layout or corrected roof trace before assigning the spaces; see the [detail review](qa/cromwell-104-parking-review.md).
 - [x] Reviewed the 106–107 parking row. Trial extents cross the source tree symbol or approach neighboring roof edges, so P106/P107 remain unassigned; added a rejected source crop and regression. See the [detail review](qa/cromwell-106-107-parking-review.md).
 - [x] Reviewed the central 132–135 parking cues. The arrowheads around P133 do not establish plot-specific bay pairs; kept parking unassigned and added a source crop/regression. See the [detail review](qa/cromwell-132-135-parking-review.md).
+- [x] Reviewed the 142–149 frontage. The 145/149 labelled pairs remain distinct; visitor marks and plots 142–144/146–148 stay unassigned. Added a source crop and regression. See the [detail review](qa/cromwell-142-149-parking-review.md).
 - [x] Cromwell 154–159 source recheck: six indicative garden traces and six numbered bay pairs follow their labels; the nearby V-marked spaces are excluded. Added a source-pixel regression and review overlay. Legal title, wall construction and survey accuracy remain unverified. See the [detail review](qa/cromwell-154-159-review.md).
 - [x] Cromwell 160–162 source recheck: three indicative garden traces and three numbered bay pairs follow their labels. The V-marked space below 161 remains excluded; the `ah/so` annotation is not treated as plot-level tenure evidence. See the [detail review](qa/cromwell-160-162-review.md).
 
@@ -497,3 +498,12 @@ do not define plot-specific bay pairs for 132–135. Kept all four parking links
 unassigned and added a source crop plus regression. See [the review](qa/cromwell-132-135-parking-review.md).
 No geometry changed. `npm run data:check`, all 264 tests, and `npm run build`
 pass.
+
+### Batch · G2 Cromwell plots 142–149 parking review · 30 December 2026
+
+Reviewed the west frontage crop. The 149 and 145 pairs are individually
+labelled and remain separate. Visitor marks north of 149 are excluded. Plots
+142–144 and 146–148 have no plot-labelled bay rectangles in the crop, so their
+parking remains unassigned. Updated the generated report and added a source
+crop/regression. See [the review](qa/cromwell-142-149-parking-review.md).
+No geometry changed. Data check, all 264 tests and build pass.

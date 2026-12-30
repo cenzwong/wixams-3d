@@ -172,7 +172,9 @@ def main():
         'These are indicative traces. Legal boundaries and wall lines remain unverified.'])
     lines.extend(['', '## Cromwell west row', '',
         'The Phase 1 sheet shows separate pink roofs and green enclosures for 148 and 149. '
-        'The two bays labelled 149 are traced. Parking for 148 is left unassigned pending a clearer frontage review. The 142–147 row follows the visible green enclosures, including the stepped edge at 145. Its two remote bays are linked by their printed labels.'])
+        'The two bays labelled 149 are traced. Parking for 148 is unassigned; the source crop has no plot-labelled pair. '
+        'The 142–147 row follows the visible green enclosures, including the stepped edge at 145. Its two labelled 145 bays are linked. '
+        'The crop shows no plot-labelled bay rectangles for 142–144 or 146–147. See docs/qa/cromwell-142-149-parking-review.md.'])
     lines.extend(['', '## Cromwell east row', '',
         'The Phase 1 sheet shows three separate yellow roofs at 151–153. The former raster envelope is replaced by individual indicative roofs. '
         'The two bays for 152 are south of the gardens. The labelled pairs for 151 and 153 are north of the roofs.'])
