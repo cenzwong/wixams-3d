@@ -141,3 +141,21 @@ checked for the latest commit. Source and device evidence remain outstanding.
 ### Batch · G1 verification · 30 December 2026
 
 Rebuilt generated data and alignment queue from canonical inputs, then reran `npm run data:check` to confirm the second regeneration is deterministic. The Cromwell Phase 1 report still distinguishes the three garages, unresolved private boundaries at 101/102/133, and the 108–116 shared block. All 1,538 historical baseline IDs remain accounted for by the existing coverage test; current generated plot count differs because records are split into dwelling identities. `npm test` passed 255 tests. No geometry was changed in this verification batch. G1 remains open for source classification outside the existing exceptions.
+
+## Evidence review · 30 December 2026
+
+The checked local SVG preview at 1200 × 800 rendered Whole town and Tilia Greenway View. The village selector, zoomed map, hierarchy breadcrumb and plot selector were visible. This is a browser visual check of the SVG renderer. It does not count as mobile, physical touch, screen-reader or WebGL verification.
+
+| Batch | Verified | Evidence gap and next source needed |
+|---|---|---|
+| G2 | Reviewed source crops for BLDG-19 and BLDG-34 using the Phase 1 sheet and registered transform. Targeted Cromwell frontage and alignment tests pass. | BLDG-19 overlaps the affordable/shared-ownership block region near 117–123; BLDG-34 lies by the 114 parking label and an ancillary-looking roof. No plot schedule links these old IDs to numbered units. No roof, garden or bay relabelled. Obtain the approved schedule or source-level identity evidence. |
+| G3 | R8 319–322 regression passes. Existing tests preserve six reviewed bays for 320–322 and keep 319 unresolved. | OSM way 1502853458 and the plan do not by themselves establish which numbered bays belong to 319. Keep the bay allocation withheld pending first-party plot schedule. |
+| A1 | Registration regression passes and current report retains the rejected fit outside production. | Independent ground controls across both seams and roof-pair identity schedule are absent. Do not alter transforms. |
+| A2 | Road conflict and topology regressions pass. Current rebuild reports 7 carriageway hits, 41 kerb-only contacts, zero disconnected plan roads and Plot 476 connectivity. | Roadway clearances and old Lakeview / Harrowden drawing revisions need approved source sheets. Preserve the report flags. |
+| N1 | Browser SVG preview verified Whole town → Tilia with breadcrumb at 1200 × 800; navigation tests pass. | Repeat the specified sequence at 390 × 844, 1440 × 844, WebGL, keyboard/touch and screen reader. Current browser preview fell back to SVG. |
+| N2 | Automated walk and fence-collision tests pass. | No WebGL moving-camera recording or physical-device frame timing was available in this environment. |
+| M1 | Media coverage and matching tests pass. | Publisher link is not image reuse permission. Exact plot-specific elevations, rights and the two named unresolved type groups need publisher evidence. |
+| S1 | Comparable-sales tests pass, including insufficient samples, duplicates and partial-share exclusions. | Production comparable-sale input remains empty. Keep estimates in insufficient-data state. |
+| B1 | Price evidence and inclusive £/ft² regression tests pass. | Plot-specific internal areas are absent. Keep £/ft² unknown until a sourced unit-level floor area is available. |
+
+The full suite passed 255 tests. `npm run build`, `npm run data`, `npm run data:check` and `git diff --check` passed for the G1 verification commit. No unsupported property evidence or new geometry was introduced in these review batches.

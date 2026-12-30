@@ -618,3 +618,7 @@ For Cromwell 133, trace the yellow roof separately from gardens 132 and
 134. The nearby arrow labels do not establish exact bay ownership.
 Replace the old BLDG-24 raster envelope when adding plot 133. Keeping
 both creates a duplicate roof and fails overlap review.
+
+## Cromwell Phase 1 unmatched raster roofs
+
+Before relabelling historical `V3-TW1-BLDG-*` records, inverse-project the exact footprint through `taylor_wimpey_ph1` and inspect the same crop on `public/site-plans/taylor_wimpey_cromwell_ph1.jpg`. The 19 crop falls in the affordable/shared-ownership block region near printed 117–123; the 34 crop falls beside the printed 114 bay and an orange ancillary-looking roof. Neither pixel proximity nor a roof shape identifies a numbered dwelling or confirms ownership. Keep both source mappings unresolved until a plot schedule or approved plan establishes the identity. Record the source crop and transform used in the QA report.
