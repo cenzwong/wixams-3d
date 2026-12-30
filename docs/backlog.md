@@ -159,3 +159,23 @@ The checked local SVG preview at 1200 × 800 rendered Whole town and Tilia Green
 | B1 | Price evidence and inclusive £/ft² regression tests pass. | Plot-specific internal areas are absent. Keep £/ft² unknown until a sourced unit-level floor area is available. |
 
 The full suite passed 255 tests. `npm run build`, `npm run data`, `npm run data:check` and `git diff --check` passed for the G1 verification commit. No unsupported property evidence or new geometry was introduced in these review batches.
+
+### Batch · Cromwell 120–121 marked parking · 30 December 2026
+
+Reviewed the Taylor Wimpey Phase 1 source crop at original pixels
+(320, 1190)–(370, 1260). It has four separately divided spaces, two marked
+120 and two marked 121. Traced those four bays in source coordinates and
+linked each pair to its matching plot. The registered overlay aligns to the
+printed court; the generated collision review found no bay intersection.
+The Cromwell Phase 1 queue moved P120 and P121 from garden-only to linked
+(27 to 29 linked records; 19 to 17 garden-only). No other geometry changed.
+Parking for 117–119 and 122–123 remains unassigned because this crop does
+not show a comparably clear match for them. The traces are indicative and
+do not establish legal or exclusive allocation.
+
+Validation: `npm run data`, `npm run data:check`, `npm run build`, and
+`npm test` passed (255 tests). The first sandboxed full-suite attempt was
+blocked because Node could not spawn Python (`EPERM`); the same suite passed
+when rerun with child-process execution enabled. Source crop and registered
+overlay were reviewed visually. G2 remains open for its other records and
+the approved plot schedule needed to resolve synthetic roofs.

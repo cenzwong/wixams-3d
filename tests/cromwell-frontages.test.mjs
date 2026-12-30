@@ -124,7 +124,8 @@ test('Cromwell 117–123 retain separate roofs and indicative gardens', () => {
     const id = 'V3-TW1-P' + n;
     assert.equal(plots.find(p => p.id === id)?.plotNumber, String(n));
     assert.equal(details.gardens.find(g => g.plotId === id)?.reviewStatus, 'indicative');
-    assert.equal(details.driveways.filter(b => b.plotId === id).length, 0);
+    assert.deepEqual(details.driveways.filter(b => b.plotId === id).map(b => b.bay).sort(),
+      [120, 121].includes(n) ? [1, 2] : []);
   }
 });
 

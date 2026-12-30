@@ -13,7 +13,7 @@ Rebuilt by `npm run data`. Linked means one indicative garden and at least one n
 | v2-dwh-willow-grove | 103 | 0 | 0 | 0 | 1 | 102 |
 | v2-dwh-willow-grove-r1a | 169 | 0 | 0 | 0 | 1 | 168 |
 | v3-abbey-royal-gardens-svg | 151 | 0 | 0 | 0 | 15 | 136 |
-| v3-taylor-wimpey-ph1 | 69 | 27 | 19 | 0 | 8 | 15 |
+| v3-taylor-wimpey-ph1 | 69 | 29 | 17 | 0 | 8 | 15 |
 | v3-taylor-wimpey-ph2 | 78 | 0 | 0 | 0 | 5 | 73 |
 | v3-tilia-hopkins-greenway-view-2025 | 153 | 0 | 0 | 0 | 2 | 151 |
 | v3-vistry-parcel32-archives-2025 | 38 | 0 | 0 | 0 | 7 | 31 |
@@ -49,7 +49,7 @@ Columns overlap. A numbered bay indicates at least one linked bay. Shared and an
 | v2-dwh-willow-grove | 103 | 0 | 1 | 0 | 0 | 0 |
 | v2-dwh-willow-grove-r1a | 169 | 0 | 1 | 0 | 0 | 0 |
 | v3-abbey-royal-gardens-svg | 151 | 0 | 15 | 0 | 0 | 0 |
-| v3-taylor-wimpey-ph1 | 69 | 3 | 8 | 46 | 28 | 0 |
+| v3-taylor-wimpey-ph1 | 69 | 3 | 8 | 46 | 30 | 0 |
 | v3-taylor-wimpey-ph2 | 78 | 0 | 5 | 0 | 0 | 0 |
 | v3-tilia-hopkins-greenway-view-2025 | 153 | 0 | 2 | 0 | 0 | 0 |
 | v3-vistry-parcel32-archives-2025 | 38 | 0 | 7 | 0 | 0 | 0 |
@@ -152,7 +152,7 @@ The southern pink row has three roofs beside the brown 104 roof. The 102 and 103
 
 ## Cromwell 117–123
 
-Seven individual roofs and indicative garden outlines replace three raster envelopes. Parking remains unassigned pending a reliable match to numbered bays and adjacent mapped buildings.
+Seven individual roofs and indicative garden outlines replace three raster envelopes. The source crop around pixels (320, 1190)–(370, 1260) shows a four-space court with two spaces labelled 120 and two labelled 121. Those four marked spaces are now traced independently and linked to their matching plot labels. Parking for 117–119 and 122–123 remains unassigned; the inspected crop does not establish a similarly clear match for those plots. The bay outlines are indicative source-sheet traces, not title or allocated parking boundaries.
 
 ## Cromwell 108–116
 
@@ -292,8 +292,8 @@ The labelled roof is traced between gardens 132 and 134. Nearby arrow-marked par
 
 ### v3-taylor-wimpey-ph1 · garden_only
 
-- V3-TW1-P104, V3-TW1-P106, V3-TW1-P107, V3-TW1-P117, V3-TW1-P118, V3-TW1-P119, V3-TW1-P120, V3-TW1-P121, V3-TW1-P122, V3-TW1-P123, V3-TW1-P132, V3-TW1-P134
-- V3-TW1-P135, V3-TW1-P142, V3-TW1-P143, V3-TW1-P144, V3-TW1-P146, V3-TW1-P147, V3-TW1-P148
+- V3-TW1-P104, V3-TW1-P106, V3-TW1-P107, V3-TW1-P117, V3-TW1-P118, V3-TW1-P119, V3-TW1-P122, V3-TW1-P123, V3-TW1-P132, V3-TW1-P134, V3-TW1-P135, V3-TW1-P142
+- V3-TW1-P143, V3-TW1-P144, V3-TW1-P146, V3-TW1-P147, V3-TW1-P148
 
 ### v3-taylor-wimpey-ph1 · unreviewed
 
