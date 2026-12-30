@@ -129,6 +129,12 @@ test('Cromwell 117–123 retain separate roofs and indicative gardens', () => {
   }
 });
 
+test('Cromwell BLDG-19 and BLDG-34 stay unresolved without a plot schedule', () => {
+  const report = readFileSync('docs/qa/alignment-batches.md', 'utf8');
+  assert.match(report, /The remaining roof-identity checks are V3-TW1-BLDG-19 and V3-TW1-BLDG-34/);
+  assert.match(report, /Keep their identities and private boundaries unresolved until an approved plot schedule/);
+});
+
 test('Cromwell 108–116 is a shared block with no inferred private gardens', () => {
   const plots = read('developer-plans').plots;
   const details = read('site-details');

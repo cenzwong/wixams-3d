@@ -275,3 +275,15 @@ remain withheld. `npm run build`, `npm run data:check`, and the full suite
 passed (257 tests). The report update changes no geometry, so the source plan
 and generated evidence table were checked; rendered geometry remains the
 same as the prior review.
+
+### Batch · G2 Cromwell remaining evidence review · 30 December 2026
+
+Rechecked the open Cromwell 117–123 records against the prior source crops.
+The twelve spaces for 118–123 remain clearly numbered and linked. The crop
+does not support assigning 117's parking. BLDG-19 overlaps the shared-block
+region and BLDG-34 sits by the 114 parking label, but neither model ID can be
+matched to a dwelling by the available sheet. Kept all three unresolved and
+made no geometry changes. Added a regression that keeps the source and
+schedule dependency visible. Obtain the approved unit schedule and clearer
+plot-specific parking evidence before changing these records.
+`npm run build` and `npm test` passed (258 tests).
