@@ -47,6 +47,13 @@ control displayed a visible focus outline. This is a keyboard and desktop
 layout check in Chrome's SVG fallback; it does not establish screen-reader
 semantics, physical-touch usability, other viewport sizes or WebGL rendering.
 
+With Plot 476 still selected, toggled Indicative fences on and off using the
+focused checkbox's Space key. The displayed garden-edge lines appeared with
+the option on and disappeared when it was cleared; the plot selection, card
+and camera extent stayed in place. This verifies SVG visibility and state
+restoration only. It does not test whether visible fences obstruct a WebGL
+walk or whether open paths and crossings remain traversable.
+
 ## Live 3D route check · 30 December 2026
 
 Opened the deployed source-plans route with `dim=3d` in the cloud browser.

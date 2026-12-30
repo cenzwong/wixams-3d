@@ -99,6 +99,7 @@ Use the existing walk controls and tests/walk*.test.mjs. The local SwiftShader c
 
 - [x] Verify that SVG offers usable map navigation when WebGL is unavailable. The live fallback route completed plot selection, Back and reset at 1200 × 800; automated SVG navigation and walk/collision checks pass.
 - [x] Confirm that WebGL mounts without page errors at 390 × 844 and 1440 × 844, starts walking on Alder Street from the Plot 476 default and exits cleanly. SwiftShader is software rendering, so this does not validate device performance.
+- [x] On the deployed SVG fallback, toggle indicative fences with the keyboard while Plot 476 is selected. The garden-edge lines appeared and disappeared while the plot card and camera extent remained. This verifies SVG visibility/state only; it does not establish WebGL fence collisions or path traversal.
 - [ ] In a WebGL-enabled browser, check walls, visible fences, open paths and crossings with fences on and off. Restore camera, zoom and selection on exit.
 - [ ] Record a repeatable moving-camera clip and frame times before and after any fix on the same device. Check for flickering roads, floating fences and disappearing roofs. Document any remaining hardware-specific failures.
 

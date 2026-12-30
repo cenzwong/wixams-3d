@@ -14,6 +14,10 @@ shortcut, press Enter, then follow focus through location, plot and layer
 controls while inspecting the open detail card. Record the actual browser
 window size, renderer, visible source caveats and whether focus is visibly
 outlined. Keep this separate from screen-reader and physical-touch checks.
+In the SVG fallback, toggling fences verifies drawing visibility and state
+restoration only. It cannot establish WebGL walk collisions or whether paths
+remain traversable; exercise those in a WebGL-enabled browser and keep the
+renderer explicit in the review note.
 
 ## Protect evidence quality
 
