@@ -29,6 +29,27 @@ The 06253-03 landmark-plots layer contains whole plot boundaries. These are excl
 - V3-GW-HOPKINS-10 / V3-GW-HOPKINS-12 and V3-GW-HOPKINS-10 / V3-GW-HOPKINS-9 require the original roof polygons and plot schedule to resolve the ambiguous unit identities.
 - V3-GW-AFF-88 / V3-GW-AFF-91 and V3-GW-AFF-93 / V3-GW-AFF-94 require the original shared block polygons and registration check. Small polygon intersections can reflect raster tracing or shared walls.
 
+### Hopkins plots 9, 10 and 12 secondary-sheet check
+
+Compared the joint Tilia/Hopkins sheet crop with the separate Hopkins Greenway
+View brochure. The individual brochure prints plots 9, 10 and 12 and its type
+key associates them with The Lynford, The Brundon and The Southorpe. Its
+source-to-world transform uses 39 fit controls (0.93 m fit RMSE, 2.98 m maximum
+fit residual) and 20 independent checks (0.97 m RMSE, 2.90 m maximum). The
+held-out plot-10 check is 2.90 m. Compare the [joint-sheet crop](hopkins-9-10-12-joint-source.jpg),
+[joint-sheet overlay](hopkins-9-10-12-joint-overlay.jpg), [individual-plan crop](hopkins-9-10-12-individual-source.jpg)
+and [registered footprint overlay](hopkins-9-10-12-individual-overlay.jpg).
+
+This separate brochure supports the printed plot/type labels and helps place
+the three illustrative footprints. It does not supply surveyed roof polygons,
+and the brochure states that its layout is not to scale. The joint-sheet
+registration still places overlapping outlines across different roof forms;
+the secondary view also leaves narrow roof-edge differences within its
+registration residuals. Keep both 10/9 and 10/12 flags open and do not move or
+split the footprints until a matching approved roof drawing or survey control
+resolves the shared edges. The separate brochure has no revision identifier
+visible in the image.
+
 ## Recheck
 
 Run `npm run data`, `npm test`, `npm run build` and `npm run data:check`. Inspect the matching source in the plan inspector at local zoom. Preserve shared junctions and verify Plot 476 remains connected. Record the source revision, control points, held-out errors and any changed flags. Revisit this note when new evidence arrives.

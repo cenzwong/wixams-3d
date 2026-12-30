@@ -697,3 +697,11 @@ times out, record the timeout and leave the source marked missing; do not
 describe the drawing as unavailable or infer geometry from the minutes.
 
 For Cromwell Phase 1 plots 154–162, use the printed plot labels as independent checks on the green garden cells and numbered bay rectangles. Plots 156, 159 and 162 have transverse pairs south of the roofs; 154, 155, 157, 158, 160 and 161 have east-side pairs. Keep adjacent V-marked spaces out of plot allocations. Do not infer tenure from the `ah/so` annotation by itself. The sheet is an illustrative sales plan with 2.26 m fit RMSE and no independent checkpoints, so preserve indicative garden status and do not describe its lines as surveyed or legal boundaries.
+
+When a separate first-party brochure and a joint-plan sheet disagree, inspect
+both sheets at the same plot labels. Use a second sheet's plot/type key to
+cross-check identity, but do not treat a marketing layout marked not to scale
+as a roof survey. Record fit controls, independent checks and the worst
+residual separately, and save the original crop beside the transformed model
+overlay. Keep geometry unchanged while the residual is comparable to the
+shared-wall or roof-edge discrepancy.

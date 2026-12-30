@@ -82,6 +82,7 @@ The [Greenway comparison](qa/greenway-registration.md) improved sheet agreement 
 - [ ] Obtain independent landmarks on both sides of the Tilia/Hopkins seam. Separate fit and holdout points before fitting. Publish source revisions, residuals and worst error in metres. Repeat at Barratt/DWH Parcel 3.1, including council records 79/88/90 and DWH 162.
 - [ ] Reject changes that degrade independent checks or create unexplained neighbouring shifts. Preserve alternative revisions in Compare. Verify one active representation per dwelling, stable links and separate block/unit counts.
 - [ ] Resolve the four [roof pairs](qa/remaining-alignment-evidence.md) against plot schedules. Check Hopkins 10 against 9 and 12 before moving any roof. Check affordable 88/91 and 93/94 separately.
+- [x] Cross-check Hopkins 9/10/12 against the separate first-party Greenway View brochure. Its plot/type key supports those labels, and its transform has 39 fit controls (0.93 m RMSE) plus 20 independent checks (0.97 m RMSE; 2.90 m maximum, plot 10). Added source and registered-overlay crops. The brochure states that the plan is not to scale and has no visible revision; roof identity and both overlap flags remain unresolved. See [the evidence review](qa/remaining-alignment-evidence.md#hopkins-plots-9-10-and-12-secondary-sheet-check).
 
 ### A2 · P0 · Triage roads and missing sheets
 
@@ -545,6 +546,18 @@ suite, data check and build, then deployed Pages. The three unrelated tests
 that spawn Python cannot run from this cloud shell (`spawnSync python3 EPERM`);
 the remote CI runner permits those child processes. G3 still needs the
 remaining R8 rows and local controls for garden registration.
+
+### Batch · A1 Hopkins plots 9, 10 and 12 secondary-sheet check · 30 December 2026
+
+Compared the joint Greenway sheet with the separate Hopkins brochure. The
+second source prints plots 9, 10 and 12 and links them to the Lynford, Brundon
+and Southorpe type names. Its source transform uses 39 fit points (0.93 m
+RMSE, 2.98 m worst fit residual) and 20 independent checks (0.97 m RMSE,
+2.90 m worst check at plot 10). Saved a crop and registered footprint overlay.
+The brochure says the layout is not to scale and exposes no revision label;
+the overlaps remain unconfirmed, so no footprint moved. The affordable pairs
+88/91 and 93/94 still need original shared-block polygons and matching
+registration. Focused alignment evidence test and `npm run data:check` pass.
 
 ### Batch · G3 R8 plots 315–318 evidence review · 30 December 2026
 

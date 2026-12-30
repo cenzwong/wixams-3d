@@ -18,6 +18,16 @@ Reviewed R8 source rows 205–210, 265–271, 304–309, 310–314, 315–318, 3
 
 The generated data check and production build pass. All changed R8 tests pass. GitHub Actions run 364 passed the full CI suite and deployed Pages. Cloud Chrome loaded the source-plans route using the SVG fallback because WebGL is unavailable in that browser; the saved source overlays are the visual evidence for this geometry batch, and no walking claims were added.
 
+### Current A1 batch · Hopkins plots 9, 10 and 12
+
+The separate Hopkins brochure confirms the printed plot/type key for 9, 10
+and 12. Its 39 fit controls produce 0.93 m RMSE and 2.98 m maximum residual;
+20 independent checks produce 0.97 m RMSE and 2.90 m maximum at plot 10.
+The original crop and a registered footprint overlay are in `docs/qa/`.
+Because the brochure states the layout is not to scale and exposes no revision,
+the two Hopkins overlap flags remain open. The 88/91 and 93/94 affordable
+shared-block pairs still require source polygons. No geometry changed.
+
 ### First change · G1 in [#3](https://github.com/cenzwong/wixams-3d/issues/3)
 
 The [alignment report](qa/alignment-batches.md) covers 1,538 records across 15 groups, including garages. It separates linked, garden-only, parking-only, shared-review, review-blocked and unreviewed records. These are evidence-linkage states; they do not certify geometry or measure completed homes.
