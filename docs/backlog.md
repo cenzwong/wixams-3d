@@ -137,3 +137,7 @@ The [area review](qa/area-and-block-review.md) identifies 1,106–1,117 ft² as 
 
 The last full local suite passed 254 tests. Deployment status should be
 checked for the latest commit. Source and device evidence remain outstanding.
+
+### Batch · G1 verification · 30 December 2026
+
+Rebuilt generated data and alignment queue from canonical inputs, then reran `npm run data:check` to confirm the second regeneration is deterministic. The Cromwell Phase 1 report still distinguishes the three garages, unresolved private boundaries at 101/102/133, and the 108–116 shared block. All 1,538 historical baseline IDs remain accounted for by the existing coverage test; current generated plot count differs because records are split into dwelling identities. `npm test` passed 255 tests. No geometry was changed in this verification batch. G1 remains open for source classification outside the existing exceptions.
