@@ -391,3 +391,6 @@ unknown-bedroom plots are three Oxford and one Pembroke. Data reproducibility
 and build pass locally. Full local tests are sandbox-limited: 58 pass and three
 Python-spawning files fail with `spawnSync python3 EPERM`; this batch still
 needs a full CI run and browser verification after publication.
+
+
+Verification update for the Abbey evidence expansion: Pages run [415](https://github.com/cenzwong/wixams-3d/actions/runs/52837396872) passed the full test suite, reproducible data check, build and deployment. The added `budgetResults` regression confirms 11 Abbey plots with two bedrooms and 129 with unknown bedroom data; run [416](https://github.com/cenzwong/wixams-3d/actions/runs/52837887661) passed the same checks and deployment. Browser review of the deployed SVG fallback confirmed the new picker labels and Plot 29 bedroom detail/link.

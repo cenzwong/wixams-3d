@@ -748,4 +748,10 @@ evidence-blocked. See [the plot/type linkage review](qa/abbey-plot-type-linkage.
 
 `npm run data:check` and `npm run build` pass locally. The 58 runnable tests
 pass; three test files cannot spawn Python in this sandbox (`spawnSync python3
-EPERM`). Full CI verification for this batch is pending.
+EPERM`). Pages run [415](https://github.com/cenzwong/wixams-3d/actions/runs/52837396872)
+passed all GitHub tests, data-check and deployment. The follow-up filter-count
+regression verifies 11 matching two-bedroom plots and 129 bedroom-unknown
+records; run [416](https://github.com/cenzwong/wixams-3d/actions/runs/52837887661)
+passed tests, data-check and deployment. Live SVG browser review after run 415
+confirmed the updated picker and Plot 29 card with sourced bedroom count and
+publisher page link.
