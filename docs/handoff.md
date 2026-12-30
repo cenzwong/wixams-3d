@@ -439,3 +439,13 @@ Falkirk” two-bedroom listings for plots 23–28. Official Plot 32 is identifie
 as an Easthorpe maisonette. Keep the Falkirk media mapping unassigned until a
 matching schedule or brochure is available. See
 [media review](qa/home-media-review-notes.md#m1-follow-up--dwh-apartment-identity-check).
+
+
+### Tilia listing integration · 30 December 2026
+
+The data generator and public plan records now include five current Tilia
+plot-specific asking observations. Advertised areas remain opt-in reference
+estimates because the publisher does not state measurement basis or garage
+inclusion. Result rates show one decimal and filter caps compare the full
+calculated value. Plot 77 is £340.4/ft² and does not pass a £340 cap. The
+recorded data and evidence are in [the area review](qa/area-and-block-review.md#tilia-live-plot-listings--30-december-2026).
