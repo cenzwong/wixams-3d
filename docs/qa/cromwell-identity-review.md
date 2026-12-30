@@ -4,6 +4,8 @@ Reviewed `V3-TW1-BLDG-14`, `-16`, `-20`, `-23`, `-31`, `-32` and `-36` against t
 
 The outlines overlay roof shapes in the source. Nearby printed labels include 78 and 94 around BLDG-14/16, 79 and 93 around BLDG-20, 80–83 around BLDG-23/31, and 90–92 around BLDG-32/36. The source does not give a key connecting the legacy `TW1-*` IDs to those printed plot labels. More than one roof and label are close to some outlines, and the historic component number is not a printed plot number.
 
+I also checked Taylor Wimpey’s current [Cromwell Place Phase 1 & 2 Essential Information (2026)](https://taylorwimpey.co.uk/-/twdxmedia/Files/Business-Units/South-Midlands/Sales/Cromwell-Place/Cromwell-Place-Ph1-and-2---Essential-Information-2026.pdf). It is a two-page service-charge and leasehold information sheet. Its Phase 1 table names sales office/show-home plots 102–104, but it has no site-plan key linking the legacy BLDG IDs to dwelling numbers. It does not resolve this mapping.
+
 No roof, garden or parking record was changed. Keep these seven mappings unresolved until an approved schedule or another source explicitly links the old IDs to the printed plots. The source sheet is illustrative, and the registered transform has no independent ground checkpoints; this review does not establish surveyed roof, title or garden boundaries.
 
 ![Legacy roof footprints over the source plan](cromwell-identity-review.png)
