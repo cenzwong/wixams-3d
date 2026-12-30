@@ -333,7 +333,8 @@ road-loop regression verifies all 20 records and both dispositions. The focused
 road tests, build and reproducible-data check passed locally. The full local
 suite passed 58/61; its three Python-spawning checks are blocked by this
 workspace's `spawnSync python3 EPERM` restriction. No road geometry changed.
-Pages validation for this documentation/test-only commit is pending.
+GitHub Actions run [370](https://github.com/cenzwong/wixams-3d/actions/runs/52816957961)
+passed the full suite, data check and build, then deployed Pages successfully.
 
 ### M1 media attribution and matching · 30 December 2026
 

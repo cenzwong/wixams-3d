@@ -45,9 +45,9 @@ Station Approach's two rows share one coordinate and remain one possible future
 junction location. No geometry changed. Targeted road tests, build and data
 check pass locally. The full local suite passes 58/61; three Python-spawning
 checks hit the cloud workspace's `spawnSync python3 EPERM` restriction. The
-preceding published A2 contact batch passed Pages run
-[369](https://github.com/cenzwong/wixams-3d/actions/runs/52816043738); this
-register's deployment check is pending.
+published register passed GitHub Actions run
+[370](https://github.com/cenzwong/wixams-3d/actions/runs/52816957961), including
+the CI test suite, data check, build and Pages deployment.
 
 ### First change · G1 in [#3](https://github.com/cenzwong/wixams-3d/issues/3)
 
