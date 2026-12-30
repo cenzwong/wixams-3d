@@ -17,7 +17,10 @@ export function comparableEstimate(plot, sales, asOf) {
   if (!end || !groups.has(key) || !plot?.village || plot.unitCount > 1)
     return {status:'insufficient'};
   const start = new Date(end);
+  const month = start.getUTCMonth();
   start.setUTCFullYear(start.getUTCFullYear()-1);
+  // February 29 rolls into March in a non-leap year.
+  if (start.getUTCMonth() !== month) start.setUTCDate(0);
   const distinct = new Map();
   for (const s of sales || []) {
     const d = dateOnly(s.date);
