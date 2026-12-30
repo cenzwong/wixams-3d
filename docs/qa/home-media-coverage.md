@@ -108,3 +108,13 @@ Named developer/type/variant groups: 102. Groups with at least one publisher lin
 | Tilia Homes | The Rensford | Unknown | 6/6 | [Tilia Homes](https://www.tiliahomes.co.uk/new-homes/bedfordshire/wixams/wixams/the-rensford-home-126/) · Publisher link only |
 | Tilia Homes | The Sandford | Unknown | 4/4 | [Tilia Homes](https://www.tiliahomes.co.uk/new-homes/bedfordshire/wixams/wixams/sandford-home-99/) · Publisher link only |
 | Tilia Homes | The Wickmere | Unknown | 1/1 | [Tilia Homes and Hopkins Homes](https://www.hopkinshomes.co.uk/wp-content/uploads/2025/04/62482_Tilia-and-Hopkins_Greenway-View_Web-Brochure_JP_v3_2.pdf) · Publisher link only |
+
+## Reviewed unlinked groups
+
+These gaps have been checked against the current publisher pages. Keep them unlinked until an exact, suitable resource is available.
+
+| Developer | Type | Plots | Review |
+| --- | --- | ---: | --- |
+| Barratt Homes | Oxford | 2 | Two Willow Grove plot records are named Oxford, but the current search did not surface an accessible first-party type page for this exact home. Keep the existing plot links as evidence; do not substitute another Barratt home. [Publisher page](https://www.barratthomes.co.uk/new-homes/dev001355-willow-grove/) |
+| David Wilson Homes | Wixams Falkirk | 1 | This mapped record is a two-bedroom apartment group. Its old plot page resolves to the current Willow Grove overview, which lists three-, four- and five-bedroom homes; no matching apartment resource was found. [Publisher page](https://www.dwh.co.uk/new-homes/dev001897-willow-grove/) |
+| Taylor Wimpey | Cromwell Place ancillary building | 3 | These three records are garages, not residential home types. They need no house-image resource. [Publisher page](https://www.taylorwimpey.co.uk/new-homes/wixams/cromwell-place-at-wixams) |
