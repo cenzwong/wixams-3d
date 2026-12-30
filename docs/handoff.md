@@ -2,6 +2,10 @@
 
 ## Engineering handoff · 30 December 2026
 
+### Latest checkpoint · 30 December 2026, 23:50 UTC
+
+The backlog checkpoint at [commit e04de26](https://github.com/cenzwong/wixams-3d/commit/e04de267fd0f938b1044b2a5350ca387255b9a47) passed Pages run [462](https://github.com/cenzwong/wixams-3d/actions/runs/52865361287): reproducible data check, full test suite, static build and Pages deployment. A live desktop SVG review passed the budget panel keyboard and empty-result flow, including a visible focus outline. No geometry or production property evidence changed in that review. The backlog is the current ticket-status source; six issues remain open. R8 CB/26/02261/DOC is only a third-party-index retrieval lead until its council decision and approved drawings are retrieved.
+
 Resume from a clean checkout of [main](https://github.com/cenzwong/wixams-3d/tree/main). Record the SHA and check the [backlog](backlog.md) and six open issues before editing. The original brief below records design intent. Use the current QA reports for implementation status.
 
 The aim is to let a buyer inspect a home, its garden and parking in plan view, then walk the same street in 3D. Start with one frontage at a time. Keep measured dimensions, scaled estimates and illustrative exterior details visibly distinct. Use dimensioned plans to check scale against several known spans. Internal room widths alone cannot establish an external footprint or legal boundary.
