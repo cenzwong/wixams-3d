@@ -9,13 +9,13 @@ test('walking starts at the selected plot or defaults to Plot 476',()=>{
   assert.equal(resolveWalkTarget([{id:'other'}],null),null);
 });
 
-test('walking respects walls, fences, lakes and open roads across grid boundaries',()=>{
+test('walking respects buildings and lakes but ignores indicative garden edges',()=>{
   const house = [[-21,-1],[-18,-1],[-18,2],[-21,2]];
   const blocked = obstacles([{footprint:house}],{
     buildings:[],waterPolys:[{pts:[[30,10],[40,10],[40,20],[30,20]]}]
   },{ponds:[], fences:[{p0:[0,-25],p1:[0,25]}]});
   for(const x of [-21,-20,-19,-17.8]) assert.ok(blocked(x,0));
-  assert.ok(blocked(-0.2,0));
+  assert.ok(!blocked(-0.2,0));
   assert.ok(blocked(32,15));
   assert.ok(!blocked(3,15));
   assert.ok(!blocked(-15,0));
