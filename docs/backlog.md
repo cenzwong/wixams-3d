@@ -130,8 +130,8 @@ The [area review](qa/area-and-block-review.md) identifies 1,106–1,117 ft² as 
 | G3 | In progress | Willow Grove and R8/R9 source review |
 | A1 | In progress | Independent ground controls at conflicting seams |
 | A2 | In progress | Verify road access and missing source sheets; closed loops now flagged |
-| N1 | In progress | Browser and device review after parcel selection correction |
-| N2 | In progress | Device walk and frame-time review after collision subdivision; live browser reports WebGL disabled and falls back to SVG |
+| N1 | In progress | Screen-reader and physical touch review; responsive WebGL was checked in SwiftShader at 390×844 and 1440×844 |
+| N2 | In progress | Live moving-camera/fence review and device timings; default walk now resolves to Plot 476 |
 | M1 | In progress | Oxford and Falkirk variant evidence |
 | S1 | In progress | Verified full-market comparable transactions |
 | B1 | In progress | Plot-specific internal areas and browser checks |
@@ -153,8 +153,8 @@ The checked local SVG preview at 1200 × 800 rendered Whole town and Tilia Green
 | G3 | R8 319–322 regression passes. Existing tests preserve six reviewed bays for 320–322 and keep 319 unresolved. | OSM way 1502853458 and the plan do not by themselves establish which numbered bays belong to 319. Keep the bay allocation withheld pending first-party plot schedule. |
 | A1 | Registration regression passes and current report retains the rejected fit outside production. | Independent ground controls across both seams and roof-pair identity schedule are absent. Do not alter transforms. |
 | A2 | Road conflict and topology regressions pass. Current rebuild reports 7 carriageway hits, 41 kerb-only contacts, zero disconnected plan roads and Plot 476 connectivity. | Roadway clearances and old Lakeview / Harrowden drawing revisions need approved source sheets. Preserve the report flags. |
-| N1 | Browser SVG preview verified Whole town → Tilia with breadcrumb at 1200 × 800; navigation tests pass. | Repeat the specified sequence at 390 × 844, 1440 × 844, WebGL, keyboard/touch and screen reader. Current browser preview fell back to SVG. |
-| N2 | Automated walk and fence-collision tests pass. Deployed `dim=3d` route was opened in the cloud browser; Three.js reported `GL_VENDOR = Disabled`, `GL_RENDERER = Disabled`, `Sandboxed = yes`, and “A WebGL context could not be created”, then mounted the interactive SVG fallback. | No WebGL moving-camera recording or physical-device frame timing was available because this browser disables GPU/WebGL. Recheck in a WebGL-enabled browser and on a physical device; do not treat the fallback as a 3D walk review. |
+| N1 | WebGL mounted with SwiftShader at 390×844 and 1440×844; source-plan controls stayed inside both viewports after the mobile top-bar fix. SVG navigation and history tests pass. | Repeat the full village/development sequence with plot selection and shared URLs in WebGL. Keyboard, screen-reader and physical touch reviews remain outstanding. |
+| N2 | Automated collision tests pass. SwiftShader walk entered on Alder Street at both viewports and exited without page errors. The shared cloud browser still reports WebGL disabled and falls back to SVG. | No moving-camera route past 475 or physical-device timing review yet. SwiftShader produced only 2–3 animation frames in 1.8 s, so its software-renderer timing is not a hardware performance result. |
 | M1 | Media coverage and matching tests pass. | Publisher link is not image reuse permission. Exact plot-specific elevations, rights and the two named unresolved type groups need publisher evidence. |
 | S1 | Comparable-sales tests pass, including insufficient samples, duplicates and partial-share exclusions. | Production comparable-sale input remains empty. Keep estimates in insufficient-data state. |
 | B1 | Price evidence and inclusive £/ft² regression tests pass. | Plot-specific internal areas are absent. Keep £/ft² unknown until a sourced unit-level floor area is available. |

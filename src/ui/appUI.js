@@ -24,6 +24,7 @@ import { latLonToScene, sceneToLatLon, formatCoords } from '../data/projection.j
 import { getPlanVersionMeta } from '../data/sitePlanPreference.js';
 import { createDetailPanel } from './detailPanel.js';
 import { createSourcesModal } from './sourcesModal.js';
+import { resolveWalkTarget } from '../scene/walk.js';
 
 function esc(s) {
   return String(s ?? '')
@@ -1085,7 +1086,7 @@ export function mountAppUI({
 
   header.querySelector('#walk-start').onclick = () => {
     if (state.conceptualView !== 'future') setConceptualView('future');
-    const selected = plots.find(p => p.id === state.selectedPlotId);
+    const selected = resolveWalkTarget(plots, state.selectedPlotId);
     plotLayer.setVisualMode('natural');
     townLayer.setVisualMode('natural');
     walk.enter(selected, () => {

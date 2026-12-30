@@ -45,3 +45,24 @@ not exercise walking, camera motion, collision, or frame timing. This is a
 browser capability limit, not evidence that the production WebGL path fails
 in a GPU-enabled browser. Repeat the N2 walk and timing review in a browser
 with WebGL enabled, then on a physical device.
+
+## SwiftShader responsive and walk check · 30 December 2026
+
+Ran headless Chromium with SwiftShader against the local built application at
+390 × 844 and 1440 × 844. WebGL contexts mounted at both sizes, with no page
+errors. Before the mobile fix, the 390 px top bar had a 366 px panel while its
+controls extended to x=401. The controls now wrap inside the panel; the
+document remains 390 px wide and the Sources & Inventory button ends at x=367.
+Desktop controls remain within the 1416 px panel.
+
+Starting Walk with no selected plot previously spawned at the town camera
+target on Cedarwood Circle, despite showing the Plot 476 shortcut. The walk
+target now defaults to `V2-BARRATT-476`; the browser HUD reported Alder Street
+at both viewport sizes. Exit restored the non-walking UI and the URL without
+page errors. The new resolver regression covers selected-plot priority,
+Plot 476 default, and no-match behavior.
+
+The software renderer produced only two to three animation frames over 1.8 s
+in this environment. Treat that as a SwiftShader limitation and do not infer
+physical-device performance. Walking past 475, live fence-toggle collisions,
+and device frame timing still need a GPU-enabled physical-device review.

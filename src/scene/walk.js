@@ -94,6 +94,11 @@ export function moveWalker(x,z,dx,dz,blocked) {
   return {x,z};
 }
 
+export function resolveWalkTarget(plots, selectedPlotId) {
+  return plots.find(plot => plot.id === selectedPlotId) ||
+    plots.find(plot => plot.id === 'V2-BARRATT-476') || null;
+}
+
 export function createWalk(engine,rig,plots,data,layers) {
   const beacon=engine.scene.getObjectByName("Plot476Beacon");
   const camera=new THREE.PerspectiveCamera(70,1,0.06,5200);

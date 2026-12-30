@@ -442,6 +442,12 @@ reported GPU status, and label the result as an SVG fallback review. Do not
 infer that the production 3D path is broken from a sandbox that reports its
 GPU as disabled.
 
+A Chromium SwiftShader run can verify that the WebGL code path mounts and
+supports a responsive smoke check. Record it as software rendering, and keep
+its frame timings separate from GPU or physical-device performance. For a
+walk smoke check, verify the HUD start location, exit restoration, and browser
+errors at each target viewport.
+
 Regenerate the local comparison with `python3 scripts/build_alignment_overlays.py`.
 Inspect both zoom levels in `docs/qa/alignment-overlays.html` via a local HTTP
 server. Compare the source and overlay at identical crops. Withheld boundaries

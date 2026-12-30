@@ -1,6 +1,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { obstacles } from '../src/scene/walk.js';
+import { obstacles, resolveWalkTarget } from '../src/scene/walk.js';
+
+test('walking starts at the selected plot or defaults to Plot 476',()=>{
+  const plots=[{id:'other'},{id:'V2-BARRATT-476'}];
+  assert.equal(resolveWalkTarget(plots,'other'),plots[0]);
+  assert.equal(resolveWalkTarget(plots,null),plots[1]);
+  assert.equal(resolveWalkTarget([{id:'other'}],null),null);
+});
 
 test('walking respects walls, fences, lakes and open roads across grid boundaries',()=>{
   const house = [[-21,-1],[-18,-1],[-18,2],[-21,2]];
