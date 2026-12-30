@@ -572,6 +572,12 @@ registered OSM garage conflicts. Inspect the 319 garage conflict
 before assigning its spaces. Keep single marked spaces such as 334
 separate from paired spaces.
 
+Keep the R8 156–170 candidate gardens withheld wherever they intersect OSM
+garages 1502853441–1502853446. A sales-plan lawn and an OSM `building=garage`
+tag do not establish that garage’s plot assignment or the private boundary.
+Obtain a plot/garage schedule or surveyed landscape plan before moving these
+edges; do not clear the conflict by shrinking the lawn around the mapped roof.
+
 For Abbey Royal Gardens, inspect the source layers visually before
 classifying landmark-plots. These polygons describe whole plots.
 Keep them flat and selectable until roof and lawn outlines can be

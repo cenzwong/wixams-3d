@@ -134,7 +134,7 @@ The [area review](qa/area-and-block-review.md) identifies 1,106–1,117 ft² as 
 |---|---|---|
 | G1 | In progress | Source classification and eight withheld garden references |
 | G2 | In progress | Remaining Cromwell Phase 1 boundaries |
-| G3 | In progress | R8 plot 319 source identity, remaining rows and street-view comparison |
+| G3 | In progress | R8 plot 319 and 156–170 garage associations, remaining rows and street-view comparison |
 | A1 | In progress | Independent Tilia/Hopkins and Parcel 3.1 ground controls |
 | A2 | In progress | Approved kerb evidence for seven flagged contacts; classify remaining endpoints |
 | N1 | In progress | Screen-reader and physical touch review; full responsive WebGL navigation passes in SwiftShader |
@@ -144,8 +144,8 @@ The [area review](qa/area-and-block-review.md) identifies 1,106–1,117 ft² as 
 | B1 | In progress | Plot-specific internal areas; source-backed bedroom/tenure fields; empty-result keyboard review |
 
 The full local suite passes all 262 tests; `npm run build` and
-`npm run data:check` pass. GitHub Pages run #333 passed for the affordable
-classification change, and the live source-plans route smoke passed. Source
+`npm run data:check` pass. GitHub Pages run #335 passed for the B1 bedroom
+evidence update, and the live mobile source-plans route smoke passed. Source
 and device evidence remain outstanding.
 
 ### Batch · G1 verification · 30 December 2026
@@ -366,6 +366,17 @@ scrolls. SVG checks pass at 1440 × 900 and 390 × 844; WebGL passes at 1440 ×
 900. All 262 tests, `npm run data:check` and `npm run build` pass. Tenure is
 absent from all 1,538 mapped records; no tenure options or bedroom labels have
 been inferred.
+
+### G3 · R8 156–170 garden conflict review · 30 December 2026
+
+Reviewed the R8/R9 source candidates for the southern 156–170 frontage. The
+candidate lawns for 157–159, 161, 163–166 and 168–170 intersect OSM garage
+ways 1502853441–1502853446 and remain withheld. The indicative lawns for 160,
+162 and 167 pass; Plot 156 has no garden trace. The source sheet does not tie
+the detached garages to plot numbers or draw a clear boundary around them, so
+no edges were shortened or relabelled. The [parking review](qa/r8-parking-source-review.md)
+records the affected IDs. Obtain a first-party plot/garage schedule or survey
+before changing these candidate gardens. Bay evidence remains independent.
 
 ### N1/N2 verified subchecks · 30 December 2026
 

@@ -82,6 +82,18 @@ a registered structure and remains withheld. Roof-edge adjustments
 at 165 and 167–170 cleared the collision checks. The generated data,
 build and tests passed in source review.
 
+## R8 candidate lawns, plots 156–170
+
+Reviewed the four-point candidate lawns against `barratt_r8_r9.jpg` and the
+registered OSM buildings. Existing indicative lawns for 160, 162 and 167 pass
+the building collision check. Candidate lawns for 157–159, 161, 163–166 and
+168–170 intersect garage ways 1502853441–1502853446 and remain withheld. Plot
+156 has marked parking but no lawn trace. The sales sheet does not associate
+these detached garages with numbered plots or show a clear boundary around
+them; no lawn edge was moved. Obtain an approved plot/garage schedule or
+surveyed landscape plan before assigning these garages or tracing around
+them. The existing parking marks remain independent of garden status.
+
 ## R8 plots 185–193
 
 Traced the western courts from the printed labels and dividers. The
