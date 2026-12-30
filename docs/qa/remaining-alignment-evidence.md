@@ -50,6 +50,20 @@ split the footprints until a matching approved roof drawing or survey control
 resolves the shared edges. The separate brochure has no revision identifier
 visible in the image.
 
+### Tilia affordable plots 88/91 and 93/94 secondary-sheet check
+
+Compared the [individual Tilia crop](tilia-aff-88-94-individual-source.jpg)
+and [registered footprint overlay](tilia-aff-88-94-individual-overlay.jpg).
+The plot labels 88, 91, 93 and 94 are visible, and the current polygons land
+over the corresponding nearby house/plot cells. The Tilia sheet transform uses
+32 fit controls (0.83 m RMSE; 3.02 m maximum) and 16 independent checks
+(0.80 m RMSE; 2.91 m maximum). None of the four plot labels is among the
+recorded fit or check labels. The small polygon intersections are comparable
+to these registration residuals and may reflect party walls or raster edges.
+Keep both affordable pairs flagged until original roof polygons or
+plot-specific controls establish the shared wall. Do not split or shift the
+block from this sales-plan crop alone.
+
 ## Recheck
 
 Run `npm run data`, `npm test`, `npm run build` and `npm run data:check`. Inspect the matching source in the plan inspector at local zoom. Preserve shared junctions and verify Plot 476 remains connected. Record the source revision, control points, held-out errors and any changed flags. Revisit this note when new evidence arrives.

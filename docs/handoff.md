@@ -26,7 +26,11 @@ and 12. Its 39 fit controls produce 0.93 m RMSE and 2.98 m maximum residual;
 The original crop and a registered footprint overlay are in `docs/qa/`.
 Because the brochure states the layout is not to scale and exposes no revision,
 the two Hopkins overlap flags remain open. The 88/91 and 93/94 affordable
-shared-block pairs still require source polygons. No geometry changed.
+shared-block pairs were also compared with the Tilia sheet. Its 32 fit
+controls (0.83 m RMSE) and 16 checks (0.80 m RMSE, 2.91 m maximum) omit all
+four target plot labels, so the shared-edge flags remain open. No geometry
+changed. GitHub Actions run [366](https://github.com/cenzwong/wixams-3d/actions/runs/52814625648)
+passed the full suite, data check, build and Pages deployment.
 
 ### First change · G1 in [#3](https://github.com/cenzwong/wixams-3d/issues/3)
 

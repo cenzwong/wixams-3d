@@ -83,6 +83,7 @@ The [Greenway comparison](qa/greenway-registration.md) improved sheet agreement 
 - [ ] Reject changes that degrade independent checks or create unexplained neighbouring shifts. Preserve alternative revisions in Compare. Verify one active representation per dwelling, stable links and separate block/unit counts.
 - [ ] Resolve the four [roof pairs](qa/remaining-alignment-evidence.md) against plot schedules. Check Hopkins 10 against 9 and 12 before moving any roof. Check affordable 88/91 and 93/94 separately.
 - [x] Cross-check Hopkins 9/10/12 against the separate first-party Greenway View brochure. Its plot/type key supports those labels, and its transform has 39 fit controls (0.93 m RMSE) plus 20 independent checks (0.97 m RMSE; 2.90 m maximum, plot 10). Added source and registered-overlay crops. The brochure states that the plan is not to scale and has no visible revision; roof identity and both overlap flags remain unresolved. See [the evidence review](qa/remaining-alignment-evidence.md#hopkins-plots-9-10-and-12-secondary-sheet-check).
+- [x] Cross-check affordable 88/91 and 93/94 against the individual Tilia sheet. It shows all four labels, with 32 fit controls (0.83 m RMSE) and 16 checks (0.80 m RMSE, 2.91 m maximum), but none of these plot numbers is a control. Added paired crops. Leave the small shared-edge flags open because registration error is comparable to their overlap; source roof polygons are still missing.
 
 ### A2 · P0 · Triage roads and missing sheets
 
@@ -558,6 +559,13 @@ The brochure says the layout is not to scale and exposes no revision label;
 the overlaps remain unconfirmed, so no footprint moved. The affordable pairs
 88/91 and 93/94 still need original shared-block polygons and matching
 registration. Focused alignment evidence test and `npm run data:check` pass.
+
+The Tilia sheet was also reviewed for 88/91 and 93/94. All four plot labels
+are visible, but none is among that sheet's 32 fit points or 16 independent
+checks. Its 0.80 m check RMSE and 2.91 m maximum remain too coarse to resolve
+the small shared-edge flags. Added a paired source/overlay crop; no boundary
+was shifted. GitHub Actions run 366 passed full tests, data check, build and
+Pages deployment.
 
 ### Batch · G3 R8 plots 315–318 evidence review · 30 December 2026
 

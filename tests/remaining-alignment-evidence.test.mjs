@@ -11,6 +11,10 @@ test('remaining alignment flags have evidence notes',()=>{
   assert.match(note,/39 fit controls/);
   assert.match(note,/20 independent checks/);
   assert.match(note,/Keep both 10\/9 and 10\/12 flags open/);
+  assert.match(note,/Tilia affordable plots 88\/91 and 93\/94 secondary-sheet check/);
+  assert.match(note,/None of the four plot labels is among the/);
   assert.ok(existsSync('docs/qa/hopkins-9-10-12-individual-source.jpg'));
   assert.ok(existsSync('docs/qa/hopkins-9-10-12-individual-overlay.jpg'));
+  assert.ok(existsSync('docs/qa/tilia-aff-88-94-individual-source.jpg'));
+  assert.ok(existsSync('docs/qa/tilia-aff-88-94-individual-overlay.jpg'));
 });
