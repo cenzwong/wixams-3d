@@ -688,4 +688,4 @@ or source identity fails; do not trace new boundaries from those search snippets
 Focused garden, walk, SVG navigation and reviewed-landscape regressions pass.
 `npm run data:check`, `npm run build` and `git diff --check` pass. Full local
 `npm test` reports 52/61 because nine test files cannot launch subprocesses in
-this cloud sandbox; verify the full suite in GitHub Actions before release.
+this cloud sandbox. GitHub Actions run [408](https://github.com/cenzwong/wixams-3d/actions/runs/52828187945) passed the full test suite, data check and build, then deployed Pages. The live R8/R9 SVG fallback was refreshed and the plot-edge toggle showed dashed ground marks; Cloud Chrome still has no WebGL context, so this does not verify the 3D renderer.
