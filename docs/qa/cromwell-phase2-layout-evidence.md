@@ -21,3 +21,12 @@ This is first-party project evidence for the Abbey Phase 2 plot/type/parking sch
 ## Next verifiable action
 
 Register the PDF page to the existing approved Parcel 3.4 layout using independent control points, report fit and held-out errors, then compare plot numbers and type labels to the current Abbey SVG. Keep any unmatched buildings, phase overlaps and shared blocks unresolved. Use the separate boundary drawing before retracing garden extents.
+
+
+## Registration and revision comparison
+
+The downloaded PDF was rendered at 120 dpi and registered by linework correlation to the stored approved Parcel 3.4 raster (1449 × 2048 px). A scale factor of 0.365 and translation of approximately (+157, +136) px gave a close visual overlay. Seven regional windows had local peak shifts of 0–1 px from the shared transform (about 0.29 m per raster pixel in the current raster-to-model fit). These windows are consistency checks against the same raster, not independent surveyed control points, and the fit is not a legal or survey-quality georeference.
+
+The overlay confirms that the PDF depicts the same overall site layout. It does not confirm that plot labels are unchanged between revisions. As a screening example, the PDF’s repeated Plot 29 text positions fall nearer the older model’s Plot 27 footprint than its existing Plot 29 footprint. Because plot labels lie within parcel space rather than at roof centroids, this is a revision-mismatch flag, not proof of renumbering. Do not join the schedules by number until the disputed blocks have a plot-boundary crosswalk. Keep the 2024 type/affordable labels as source evidence only.
+
+The approval raster-to-model fit has its own existing error and cannot make the newer draft drawing authoritative for gardens. The drawing remains draft, and the note still points to a separate boundary-treatment sheet; neither source establishes conveyance boundaries.
