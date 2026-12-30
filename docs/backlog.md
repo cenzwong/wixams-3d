@@ -378,6 +378,14 @@ no edges were shortened or relabelled. The [parking review](qa/r8-parking-source
 records the affected IDs. Obtain a first-party plot/garage schedule or survey
 before changing these candidate gardens. Bay evidence remains independent.
 
+### B1/M1 · Royal Gardens house-type source review · 30 December 2026
+
+Found the Abbey New Homes [Royal Gardens overview](https://abbeynewhomes.co.uk/developments/royal-gardens/overview), which publishes representative 1–5 bedroom house types and advertised starting prices, including The Bower (2 bed, from £315,000), The Usher (3 bed, from £350,000), The Dendy (3 bed, from £400,000), The Pembroke (4 bed, from £430,000), The Ripley (4 bed, from £450,000), and The Stewart (5 bed, from £600,000). The page links publisher house-type pages and an indicative site layout. These are marketing prices, not completed sales or affordable-housing prices.
+
+Also found [S24-105-01E](https://ashvalecivilengineering.co.uk/wp-content/uploads/2025/07/Wixams-Plan.pdf), a one-page layout whose schedule lists 175 homes including 43 affordable dwellings, with bedroom counts by type. The drawing does not identify the mapped RG-* IDs or establish that its schedule matches the currently modelled Royal Gardens Phase 1/2 data. The marketing page lists a different set of types and a different advertised mix. This candidate schedule therefore cannot safely populate plot bedroom, tenure, price, or media fields.
+
+No production changes made. Keep plot-level matching and affordability filters unchanged until an approved plot schedule or a demonstrated drawing-to-model registration links the schedule to individual records. Current official marketing evidence may be used only as clearly labelled development-level context; it is not a completed-sales estimate. `npm run build`, `npm run data:check` and `git diff --check` passed. The full test run reported 57/60 passing; `alignment-overlays`, `conflict-register` and `frontage-inspector` fail with generic runner output and need a separate diagnostic. Their relevant Python commands and report consistency checks pass when run directly. No visual regression was needed because this batch changes documentation only.
+
 ### N1/N2 verified subchecks · 30 December 2026
 
 Split completed emulated browser work from the remaining device review in the
