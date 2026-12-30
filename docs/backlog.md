@@ -87,7 +87,8 @@ The [Greenway comparison](qa/greenway-registration.md) improved sheet agreement 
 
 Use the existing walk controls and tests/walk*.test.mjs. Start at 476, pass 475 and return to the overhead view. Repeat on a Cromwell terrace after G2.
 
-- [ ] Check walls, visible fences, open paths and crossings with fences on and off. Restore camera, zoom and selection on exit. Verify that SVG offers usable map navigation when WebGL is unavailable.
+- [x] Verify that SVG offers usable map navigation when WebGL is unavailable. The live fallback route completed plot selection, Back and reset at 1200 × 800; automated SVG navigation and walk/collision checks pass.
+- [ ] In a WebGL-enabled browser, check walls, visible fences, open paths and crossings with fences on and off. Restore camera, zoom and selection on exit.
 - [ ] Record a repeatable moving-camera clip and frame times before and after any fix on the same device. Check for flickering roads, floating fences and disappearing roofs. Document any remaining hardware-specific failures.
 
 ## [Issue #6](https://github.com/cenzwong/wixams-3d/issues/6) · Home details
