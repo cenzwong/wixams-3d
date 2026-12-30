@@ -171,3 +171,15 @@ outline remains withheld because it intersects OSM building
 1502853439. The 315 outline is inset to avoid the adjacent 332 garden.
 123 has no clear numbered parking in the inspected crop, 146 has
 visitor spaces, and the small 197 marking remains ambiguous.
+
+## R8 plot 319 OSM identity check
+
+The current `town-context.json` snapshot retains way 1502853458 as a
+`garage`. The OSM API record observed for that way carries
+`building=garage` and `capacity=1`; it has no plot number or developer
+schedule reference. Plot 319's separate nearby-footprint note points to
+way 1502853485 and explicitly says its identity needs verification. These
+records establish a garage nearby, not that it belongs to plot 319 or that
+the overlapping 319 markings are its bays. Keep both 319 bays withheld
+until a first-party schedule or surveyed layout connects the structures
+and numbered markings.

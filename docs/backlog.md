@@ -231,3 +231,13 @@ Place → Greenway View → Tilia, opened Plot 52 details, used browser Back,
 and reset to Whole Town. The developer breadcrumb, plot details, unknown
 price state and history reset were visible. N1 remains open for live
 WebGL, target-width visual checks and physical input/accessibility review.
+
+### G3 evidence check · R8 plot 319 · 30 December 2026
+
+Confirmed the nearby OSM way 1502853458 is classified as a one space
+garage. It has no plot label. Plot 319's separate nearby-footprint note
+references way 1502853485 and still requires identity verification. Added
+a regression to preserve this distinction and keep both 319 bay markings
+withheld. This verifies the OSM feature class only; it does not allocate
+the garage or parking to a plot. A first-party schedule or surveyed layout
+is still required.

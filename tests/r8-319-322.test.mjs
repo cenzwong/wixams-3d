@@ -6,6 +6,9 @@ const read = p => JSON.parse(readFileSync(p, 'utf8'));
 test('R8 319–322 roofs retain their source references and numbered bays', () => {
   const plots = read('public/data/willow-grove-plots.json').plots;
   const details = read('public/data/site-details.json');
+  const context = read('public/data/town-context.json');
+  const detachedGarage = context.buildings.find(p => p.id === 1502853458);
+  assert.equal(detachedGarage?.k, 'garage');
   for (const n of [319,320,321,322]) {
     const id = 'V2-BARRATT-' + n, plot = plots.find(p => p.id === id);
     assert.ok(plot, id);
@@ -13,6 +16,7 @@ test('R8 319–322 roofs retain their source references and numbered bays', () =
     assert.ok(plot.osmFootprintReference?.wayId);
     assert.equal(plot.osmBuildingId, null);
     assert.deepEqual(details.driveways.filter(p => p.plotId === id).map(p => p.bay).sort(), n === 319 ? [] : [1,2], id);
+    if (n === 319) assert.notEqual(plot.osmFootprintReference.wayId, detachedGarage.id);
   }
   const a = plots.find(p => p.id === 'V2-BARRATT-321').footprint;
   const b = plots.find(p => p.id === 'V2-BARRATT-322').footprint;
