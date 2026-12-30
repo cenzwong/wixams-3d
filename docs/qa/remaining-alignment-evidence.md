@@ -4,6 +4,13 @@ The generated [geometry audit](geometry-audit-report.md) and [conflict register]
 
 ## Road review
 
+The planned Station Approach start and end are a closed loop and share the
+same scene coordinate, `[-797.3, -294.8]`. The topology report lists each ring
+endpoint separately, both 8.3 m from `osm:tertiary`. Treat these as one
+possible future junction, not two distinct dead ends. Leave the connection
+open for approved kerb and phase evidence; the existing regression checks the
+shared coordinate and `closedLoop` classification.
+
 | Model records | Evidence needed before changing geometry |
 | --- | --- |
 | V3-V32-BLDG-29, V3-V32-BLDG-36 | Compare the Vistry approved layout and Greenway View spine / north-loop drawings at the seam. Separate registrations can disagree. Obtain matching revisions and shared control points before moving either network. |

@@ -287,3 +287,13 @@ made no geometry changes. Added a regression that keeps the source and
 schedule dependency visible. Obtain the approved unit schedule and clearer
 plot-specific parking evidence before changing these records.
 `npm run build` and `npm test` passed (258 tests).
+
+### Batch · A2 Station Approach loop triage · 30 December 2026
+
+The topology report lists Station Approach's ring start and end at the same
+coordinate, each 8.3 m from an OSM tertiary road. Confirmed they are one
+closed-loop junction candidate rather than two separate dead ends. The
+existing regression checks both endpoint records share coordinates and carry
+`closedLoop`. Kept the connection unresolved because the masterplan identifies
+Station Approach as planned for 2030 and no approved kerb/phase drawing
+supports snapping it to the current road. No road geometry changed.
