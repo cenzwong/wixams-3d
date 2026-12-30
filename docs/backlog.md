@@ -119,3 +119,21 @@ The [area review](qa/area-and-block-review.md) identifies 1,106–1,117 ft² as 
 - [ ] Capture internal area, basis and source per unit. Exclude garage, garden and whole-block area. Convert m² using 10.7639. Leave zero or absent area unknown.
 - [ ] Test £360,000 ÷ 900 ft² at an inclusive £400 cap, partial shares, unknowns and estimates crossing the cap. Separate possible matches from exact results.
 - [ ] Combine site plan, developer, bedrooms, tenure and budget in SVG and WebGL. Verify sorted rows, pins, counts, clear filters and Back agree. Exercise an empty result using keyboard navigation.
+
+## Progress · 30 December 2026
+
+| Ticket | State | Remaining acceptance |
+|---|---|---|
+| G1 | In progress | Source classification and eight withheld garden references |
+| G2 | In progress | Remaining Cromwell Phase 1 boundaries |
+| G3 | In progress | Willow Grove and R8/R9 source review |
+| A1 | In progress | Independent ground controls at conflicting seams |
+| A2 | In progress | Verify road access and missing source sheets; closed loops now flagged |
+| N1 | In progress | Browser and device review after parcel selection correction |
+| N2 | In progress | Device walk and frame-time review after collision subdivision |
+| M1 | In progress | Oxford and Falkirk variant evidence |
+| S1 | In progress | Verified full-market comparable transactions |
+| B1 | In progress | Plot-specific internal areas and browser checks |
+
+The last full local suite passed 254 tests. Deployment status should be
+checked for the latest commit. Source and device evidence remain outstanding.
