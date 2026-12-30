@@ -5,6 +5,10 @@ export function changedBudgetValues(values, defaults) {
   return Object.fromEntries(Object.entries(values).filter(([key,value])=>value !== defaults[key]));
 }
 
+export function formatBudgetRate(value) {
+  return Number.isFinite(value) ? value.toFixed(1) : '';
+}
+
 // Only link to web sources. Area references remain explicitly unverified.
 export function areaEvidenceLinks(reference) {
   if (!Array.isArray(reference?.sources)) return [];
@@ -131,7 +135,7 @@ export function budgetPanel(plots, refresh, select, compact=false) {
           ' · '+(row.status==='unknown' ? 'No comparable price' : formatPlotPrice(p))+
           (row.status==='possible' ? ' · possible match' : '')+
           (row.areaEstimated ? ' · reference area estimate' : '')+
-          (row.rate ? ' · £'+Math.round(row.rate)+(row.highRate!==row.rate?'–'+Math.round(row.highRate):'')+'/ft²' : '');
+          (row.rate != null ? ' · £'+formatBudgetRate(row.rate)+(row.highRate!==row.rate?'–'+formatBudgetRate(row.highRate):'')+'/ft²' : '');
         button.onclick = () => select(p);
         list.append(button);
         if (row.areaEstimated && p.areaReference) {
