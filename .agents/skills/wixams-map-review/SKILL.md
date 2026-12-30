@@ -28,3 +28,7 @@ For home resources, show publisher credit, source page and reuse-rights status
 with the link in both renderers. Keep image content on the publisher page
 unless reuse permission and the matching local elevation are confirmed. Keep
 the matching-plots action available even when a named type has no media link.
+For valuations, keep asking and Sold STC listings separate from completed
+transactions. Require a transaction source plus matched dwelling attributes;
+street-level averages cannot stand in for bedroom-group samples. Do not use
+listing area as plot-specific internal area without a mapped unit match.

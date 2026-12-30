@@ -1,5 +1,13 @@
 # Barratt 2B block and Norbury area review
 
+## Recent listing is not unit area evidence
+
+A Southern Cross two-bedroom flat is advertised at approximately 748 ft² and
+£225,000, but its listing is marked Sold STC and does not identify a plot in
+the model. It is neither a completed transaction nor a plot-linked measured
+internal area. Keep both the price and area out of production S1/B1 data.
+[Listing source](https://www.gingercowgroup.co.uk/property/2-bed-apartment-for-sale-in-southern-cross-wixams/743504).
+
 ## Plot 255
 
 The 2B sheet shows two 255 parking labels north of the roof. The

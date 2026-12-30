@@ -11,6 +11,14 @@ test('five distinct verified full-value sales provide a labelled estimate',()=>{
   assert.equal(r.status,'estimate'); assert.equal(r.median,220000);
   assert.equal(r.lower,210000); assert.equal(r.upper,230000); assert.equal(r.scope,'A');
 });
+test('five-sale threshold works for every supported bedroom and property group',()=>{
+  for(const [bedrooms,propertyType] of [[2,'Apartments'],[3,'House'],[5,'House']]) {
+    const target={bedrooms,propertyType,village:'v1',developmentName:'A'};
+    const sample=sales.map((s,i)=>({...s,transactionId:`${bedrooms}-${i}`,dwellingId:`${bedrooms}-d${i}`,bedrooms,propertyType}));
+    assert.equal(comparableEstimate(target,sample,'2026-12-28').status,'estimate',`${bedrooms} ${propertyType}`);
+    assert.equal(comparableEstimate(target,sample.slice(0,4),'2026-12-28').status,'insufficient',`${bedrooms} ${propertyType} with four sales`);
+  }
+});
 test('duplicates, stale, partial and unverified sales do not meet the threshold',()=>{
   for(const bad of [{dwellingId:'d0'},{transactionId:'t0'},{date:'2024-01-01'},
     {priceBasis:'shared_equity'},{attributeSource:null},{bedrooms:null},{date:'2026-02-31'}]) {

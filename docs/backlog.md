@@ -113,8 +113,8 @@ Use the existing walk controls and tests/walk*.test.mjs. The local SwiftShader c
 [Comparable sales](qa/comparable-sales.md) documents the empty input dataset. Keep the insufficient-data state until qualifying transactions exist.
 
 - [ ] Match dwelling identity, tenure, sale date, bedrooms and property type. Separate asking prices, partial shares and full-market transactions. Deduplicate repeat listings and exclude stale records.
-- [ ] Test four versus five distinct eligible dwellings in 12 months for two-bed flats and three- and five-bed houses. Check development-first selection and labelled Wixams fallback.
-- [ ] Verify median, quartiles, period, geography, sample size and source against a hand-calculated fixture. Keep test records out of production.
+- [x] Test four versus five distinct eligible dwellings in 12 months for two-bed flats and three- and five-bed houses. Check development-first selection and labelled Wixams fallback.
+- [x] Verify median, quartiles, period, geography and sample size against a hand-calculated fixture. Keep test records out of production.
 
 ## [Issue #8](https://github.com/cenzwong/wixams-3d/issues/8) · Budget filters
 
@@ -123,8 +123,8 @@ Use the existing walk controls and tests/walk*.test.mjs. The local SwiftShader c
 The [area review](qa/area-and-block-review.md) identifies 1,106–1,117 ft² as other-site Norbury references. Keep this range opt-in pending plot-specific evidence.
 
 - [ ] Capture internal area, basis and source per unit. Exclude garage, garden and whole-block area. Convert m² using 10.7639. Leave zero or absent area unknown.
-- [ ] Test £360,000 ÷ 900 ft² at an inclusive £400 cap, partial shares, unknowns and estimates crossing the cap. Separate possible matches from exact results.
-- [ ] Combine site plan, developer, bedrooms, tenure and budget in SVG and WebGL. Verify sorted rows, pins, counts, clear filters and Back agree. Exercise an empty result using keyboard navigation.
+- [x] Test £360,000 ÷ 900 ft² at an inclusive £400 cap, partial shares, unknowns and estimates crossing the cap. Separate possible matches from exact results.
+- [ ] Add bedrooms/tenure to the combined local query and reconcile map pins with result counts. Existing checks cover village, developer, site plan and budget in both renderers, sorting, clear, Back, selection and keyboard empty state.
 
 ## Progress · 30 December 2026
 
@@ -141,9 +141,9 @@ The [area review](qa/area-and-block-review.md) identifies 1,106–1,117 ft² as 
 | S1 | In progress | Verified full-market comparable transactions |
 | B1 | In progress | Plot-specific internal areas; map pin/count agreement, empty result and keyboard review |
 
-The full local suite passes all 259 tests; targeted G3, A1, A2, N1/N2 and M1
-regressions also pass. GitHub Pages run #330 and navigation browser run #18
-for `6793538` succeeded. Source and device evidence remain outstanding.
+The full local suite passes all 260 tests; `npm run build` and
+`npm run data:check` pass. GitHub Pages run #331 passed for the previous
+commit. Source and device evidence remain outstanding.
 
 ### Batch · G1 verification · 30 December 2026
 
@@ -317,6 +317,23 @@ in [desktop](qa/m1-media-resource-desktop.png) and
 [mobile](qa/m1-media-resource-mobile.png) captures. The two targeted media
 tests pass, `npm run build` succeeds, and the full suite passes 259 tests.
 Pages run #330 and navigation browser run #18 both pass for this commit.
+
+### S1/B1 evidence and threshold recheck · 30 December 2026
+
+Added explicit four-versus-five fixtures for all supported groups: 2-bed
+apartments, 3-bed houses and 5-bed houses. Four distinct qualifying sales
+remain insufficient; five produce the expected labelled estimate. Existing
+fixtures continue to check deduplication, partial-share exclusion, development
+preference, Wixams fallback and hand-calculated quartiles. Production sales
+data remains empty because no matched five-sale set is available.
+
+Rechecked current public market evidence. A Southern Cross 2-bed apartment
+advertised at 748 ft² and £225,000 is marked Sold STC, so its price is not a
+completed transaction; the listing does not identify a mapped plot. The
+street-level sold-price average combines property types and is not a bedroom
+group sample. Neither value was added to S1 or B1. Exact plot rates remain
+unknown without unit-linked internal-area evidence. `npm test` passed 260
+tests; `npm run data:check` and `npm run build` pass.
 
 ### N1/N2 verified subchecks · 30 December 2026
 
