@@ -24,6 +24,7 @@ renderer explicit in the review note.
 - Keep development ranges on parcel cards. Retain dated asking prices, guides and verified achieved sales as separate categories. Sold status alone does not establish a sale amount.
 - Treat `isAffordable: true` as an explicit affordable classification. A false or missing flag means “not flagged”, not confirmed market tenure. Keep the filter label and note clear about this distinction.
 - When bedroom filtering excludes records with no bedroom count, report those records as unclassified so an empty result does not imply that the bedroom group has no homes. Do not infer bedroom counts from a roof or an unlabelled house type.
+- When a village has no plot records, explain the gap in the budget panel. Do not convert OSM building features into priceable dwellings or counts of homes without plot-level evidence.
 - In src/data/filters.js and src/ui/budget.js compare one full dwelling at a time. Exclude partial shares and block prices. Require a sourced unit-level internal area and measurement basis. Convert m² to ft² with 10.7639. Missing or zero area remains unknown. Reference designs from other applications may only be used with explicit opt-in, an estimated range and source links. They never establish a verified plot area.
 - Check that £360,000 / 900 ft² passes an inclusive £400 cap. Count unknowns separately, mark a range crossing a limit as possible, and verify that the list and map select the same IDs. Test clear filters and no results.
 
