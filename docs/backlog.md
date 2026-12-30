@@ -791,3 +791,10 @@ Reviewed Abbey New Homes’ S24-105-01E draft site layout for Land at Cromwell P
 ### G2 follow-up · Phase 2 registration and revision risk · 30 December 2026
 
 The 2024 PDF was rendered and linework-correlated to the stored approved Parcel 3.4 raster. Seven regional windows stayed within 0–1 raster pixels of one shared overlay transform (about 0.29 m per raster pixel); these are internal consistency checks, not independent survey controls. A screening comparison flags a likely plot-number revision: PDF Plot 29 text falls nearer the older model Plot 27 footprint than its old Plot 29 footprint. Plot labels are not roof centroids, so this is not a confirmed renumbering. Do not copy 2024 schedule labels onto the production records until a plot-boundary crosswalk is established. See the [updated evidence review](qa/cromwell-phase2-layout-evidence.md).
+
+
+### Batch · M1 publisher media gap review · 30 December 2026
+
+The generated resource catalogue covers 99 of 102 named developer/type groups. It now explains all three unlinked groups: Barratt’s two Willow Grove Oxford records have no accessible exact publisher type page in current Search results; DWH’s “Wixams Falkirk” is a two-bedroom apartment group whose old plot route resolves to the current Willow Grove overview (3–5 bedroom homes), so it has no suitable two-bedroom apartment resource; Taylor Wimpey’s three Cromwell ancillary records are garages and do not need home imagery. No unrelated home image was substituted. See [the updated coverage report](qa/home-media-coverage.md). Keep the first two groups unlinked until an exact first-party resource appears; exclude the garages from residential media acceptance.
+
+Verification: the focused home-media test passes; `npm run data:check` and `npm run build` pass. Local full `npm test` reports 58 passing and 3 child-process failures because the sandbox blocks Node’s `execFileSync`/`spawnSync` calls to Python in `alignment-overlays.test.mjs`, `conflict-register.test.mjs` and `frontage-inspector.test.mjs`. CI should provide the full-suite verification after publication.
