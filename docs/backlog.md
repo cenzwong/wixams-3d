@@ -650,3 +650,18 @@ all seven carriageway contacts and all 20 endpoint candidates unchanged and
 unclassified. Added the distinction to the endpoint register, handoff and
 alignment skill, with a regression test. Approved kerb geometry and independent
 controls remain required. No production geometry changed.
+
+### Batch · G3 R8 plots 160, 162 and 167 approved-layout check · 30 December 2026
+
+Compared the visible sales-sheet garden candidates with the archived approved
+R8/R9 layout P4 (2021). The approved sheet's transform has 0.27 m fit RMSE and
+0.50 m independent-check RMSE; the separate sales sheet used for these lawns
+has 5.92 m fit RMSE and 5.14 m independent-check RMSE. The three existing
+polygons land across separate approved lot cells and building/garage footprints.
+Withheld 160, 162 and 167 as `registration`; retained source traces for review
+and changed no boundary coordinates. Added a before/after source overlay,
+regression and source review. `npm run data`, targeted garden tests, build and
+`npm run data:check` pass. The full local `npm test` run is 57/61; the other
+four suites fail when Node attempts to spawn Python (`spawnSync python3 EPERM`)
+in this workspace. The approved layout does not provide landscape detail for
+replacement fence traces. Numbered parking is unchanged.
