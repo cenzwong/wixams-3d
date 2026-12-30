@@ -20,3 +20,13 @@ test('2B queue distinguishes parking-only and shared blocks', () => {
   assert.match(queue, /· parking_only\n\n- V2-BARRATT-255/);
   assert.match(queue, /· shared_review\n\n- V2-BARRATT-31P2-10/);
 });
+test('Norbury footprint comparison preserves other-site references as unassigned', () => {
+  const review = readFileSync('docs/qa/area-and-block-review.md','utf8');
+  const model = readFileSync('src/scene/plotLayer.js','utf8');
+  assert.match(model,/const W = 4\.06;/);
+  assert.match(model,/const D = 9\.00;/);
+  assert.match(review,/Norbury End TF \(BNORLITGE\).*4\.107 × 8\.666 m/s);
+  assert.match(review,/Norbury Mid TF \(BNORLT-I\).*4\.158 × 8\.675 m/s);
+  assert.match(review,/neither variant can yet be assigned to Plot 476/);
+  assert.match(review,/do not alter its dimensions from\s+these references alone/);
+});

@@ -32,6 +32,26 @@ before treating a rate as exact.
 - [End TF planning drawing](https://planning.redcar-cleveland.gov.uk/Document/Download?fileName=10.pdf&imageId=55129&isPlan=True&module=PLA&planId=45129&recordNumber=86155)
 - [Mid TF planning drawing](https://planning.redcar-cleveland.gov.uk/Document/Download?fileName=09.pdf&imageId=55130&isPlan=True&module=PLA&planId=45130&recordNumber=86155)
 
+### Plot 476 envelope cross-check
+
+The model currently builds the Norbury body at 4.06 × 9.00 m. The Barratt
+first-party Willow Grove listing identifies Plot 476 as a three-storey,
+three-bedroom Norbury, but gives no End/Mid suffix or plot-specific dimension
+schedule. The two dimensioned Barratt planning references above are dated June
+2023 and marked Rev A, March 2024:
+
+| Reference drawing | Overall ground-floor dimensions | Model difference |
+| --- | --- | --- |
+| Norbury End TF (BNORLITGE) | 4.107 × 8.666 m | model 47 mm narrower and 334 mm deeper |
+| Norbury Mid TF (BNORLT-I) | 4.158 × 8.675 m | model 98 mm narrower and 325 mm deeper |
+
+These are other-site reference drawings. The listing confirms only the base
+Norbury type, so neither variant can yet be assigned to Plot 476. Keep the
+4.06 × 9.00 m model labelled illustrative and do not alter its dimensions from
+these references alone. A Willow Grove dimensioned drawing or plot schedule
+that identifies the variant is required before adopting a footprint. The
+reference plans are indicative and carry a purchaser warning.
+
 ## Budget filter
 
 The shared budget panel filters both renderers by stable site-plan ID.

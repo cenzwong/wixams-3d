@@ -62,6 +62,14 @@ blocks Python subprocesses in three unrelated tests. Run
 [374](https://github.com/cenzwong/wixams-3d/actions/runs/52819315068) also
 passed CI and Pages after adding direct press/release regression coverage.
 
+### M1 Plot 476 envelope comparison
+
+Compared the model's 4.06 × 9.00 m Norbury body with Barratt's dimensioned
+End TF and Mid TF references. The model differs by 47/98 mm in width and
+334/325 mm in depth. The Willow Grove listing gives the base Norbury type but
+not the variant, and the reference drawings are from another site. No model
+dimensions changed. See `docs/qa/area-and-block-review.md`.
+
 ### First change · G1 in [#3](https://github.com/cenzwong/wixams-3d/issues/3)
 
 The [alignment report](qa/alignment-batches.md) covers 1,538 records across 15 groups, including garages. It separates linked, garden-only, parking-only, shared-review, review-blocked and unreviewed records. These are evidence-linkage states; they do not certify geometry or measure completed homes.
