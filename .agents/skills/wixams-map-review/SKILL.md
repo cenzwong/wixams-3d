@@ -40,6 +40,11 @@ For home resources, show publisher credit, source page and reuse-rights status
 with the link in both renderers. Keep image content on the publisher page
 unless reuse permission and the matching local elevation are confirmed. Keep
 the matching-plots action available even when a named type has no media link.
+For SVG plan records, distinguish source-encoded plot labels from vector-order
+indices. Never expose an ordinal as a developer plot number. Keep multi-plot
+polygons grouped until a first-party source resolves the separate outlines.
+Populate bedrooms only when a publisher or approved schedule directly links
+the plot label to that type; leave conflicting type-page bedroom counts unknown.
 For valuations, keep asking and Sold STC listings separate from completed
 transactions. Require a transaction source plus matched dwelling attributes;
 street-level averages cannot stand in for bedroom-group samples. Do not use

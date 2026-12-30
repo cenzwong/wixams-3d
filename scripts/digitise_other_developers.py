@@ -274,6 +274,21 @@ def extract_raster_buildings(
 # ---------------------------------------------------------------------------
 # 1) ABBEY ROYAL GARDENS — Exact Vector SVG Footprint Extraction!
 # ---------------------------------------------------------------------------
+ABBEY_HOUSE_TYPE_EVIDENCE = {
+    21: ("The Wilton A", 2, "https://www.abbeynewhomes.co.uk/developments/royal-gardens/housetypes/rg-the-wiltona/"),
+    29: ("The Usher A", 2, "https://www.abbeynewhomes.co.uk/developments/royal-gardens/housetypes/rg-the-usher-a/"),
+    60: ("The Myrtle", 2, "https://www.abbeynewhomes.co.uk/developments/royal-gardens/housetypes/rg-the-myrtle/"),
+    76: ("The Wilton A", 2, "https://www.abbeynewhomes.co.uk/developments/royal-gardens/housetypes/rg-the-wiltona/"),
+    108: ("The Oxford", None, "https://www.abbeynewhomes.co.uk/developments/royal-gardens/housetypes/rg-the-oxford/"),
+    119: ("The Wilton A", 2, "https://www.abbeynewhomes.co.uk/developments/royal-gardens/housetypes/rg-the-wiltona/"),
+    129: ("The Bower A", 2, "https://www.abbeynewhomes.co.uk/developments/royal-gardens/housetypes/rg-the-bowera/"),
+    134: ("The Myrtle", 2, "https://www.abbeynewhomes.co.uk/developments/royal-gardens/housetypes/rg-the-myrtle/"),
+    138: ("The Oxford", None, "https://www.abbeynewhomes.co.uk/developments/royal-gardens/housetypes/rg-the-oxford/"),
+    165: ("The Stewart A", 5, "https://www.abbeynewhomes.co.uk/developments/royal-gardens/housetypes/rg-the-stewart-a/"),
+    209: ("The Dendy", 3, "https://www.abbeynewhomes.co.uk/developments/royal-gardens/housetypes/rg-the-dendy/"),
+}
+
+
 def parse_abbey_svg_buildings(svg_path: Path, tf_jpg: dict, jpg_w: int = 1243, jpg_h: int = 2048) -> tuple[list[dict], list[dict]]:
     tree = ET.parse(svg_path)
     root = tree.getroot()
@@ -305,6 +320,9 @@ def parse_abbey_svg_buildings(svg_path: Path, tf_jpg: dict, jpg_w: int = 1243, j
                 area_m2 = gu.polygon_area(fp_xz)
                 if area_m2 < 18.0 or area_m2 > 950.0:
                     continue
+                source_plot_numbers = [int(n) for n in re.findall(r"\d+", el.attrib.get("id", ""))]
+                single_plot_number = source_plot_numbers[0] if len(source_plot_numbers) == 1 else None
+                mapped_type = ABBEY_HOUSE_TYPE_EVIDENCE.get(single_plot_number)
                 cx_m, cz_m = gu.polygon_centroid(fp_xz)
                 rect, wm, dm, _ = gu.min_area_rect([tuple(p) for p in fp_xz])
                 smin, smax = min(wm, dm), max(wm, dm)
@@ -314,7 +332,12 @@ def parse_abbey_svg_buildings(svg_path: Path, tf_jpg: dict, jpg_w: int = 1243, j
                 seen += 1
                 buildings.append({
                     "id": f"V3-ABBEY-{seen}",
-                    "plotNumber": f"RG-{seen}",
+                    # Preserve the source's encoded plot label. Vector order is
+                    # only an internal outline key and must never be shown as a plot number.
+                    "plotNumber": str(single_plot_number) if single_plot_number is not None else None,
+                    "plotOutlineIndex": seen,
+                    "sourcePlotNumbers": source_plot_numbers,
+                    "plotIdentityStatus": "source_svg_plot_id" if single_plot_number is not None else "shared_outline_multiple_plot_ids",
                     "unitCount": max(4, int(round(area_m2 / 58))) if is_apt else 1,
                     "developer": "Abbey New Homes",
                     "developmentName": "Royal Gardens",
@@ -323,9 +346,12 @@ def parse_abbey_svg_buildings(svg_path: Path, tf_jpg: dict, jpg_w: int = 1243, j
                     "parcel": "royal-gardens",
                     "parcelName": "Royal Gardens · Abbey",
                     "sitePlanId": "v3-abbey-royal-gardens-svg",
-                    "houseType": "Royal Gardens Apartment Block" if is_apt else "Royal Gardens House",
+                    "houseType": mapped_type[0] if mapped_type else ("Royal Gardens Apartment Block" if is_apt else "Royal Gardens House"),
+                    "houseTypeIdentityStatus": "developer_page_plot_match" if mapped_type else "not_mapped",
                     "propertyType": ptype,
-                    "bedrooms": None,
+                    "bedrooms": mapped_type[1] if mapped_type else None,
+                    "houseTypeSourceUrl": mapped_type[2] if mapped_type else None,
+                    "houseTypeSourceObservedAt": "2026-12-30" if mapped_type else None,
                     "storeys": 3 if is_apt else 2,
                     "heightM": 10.2 if is_apt else 7.8,
                     "widthM": round(smin, 2),

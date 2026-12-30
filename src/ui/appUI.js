@@ -25,6 +25,7 @@ import { getPlanVersionMeta } from '../data/sitePlanPreference.js';
 import { createDetailPanel } from './detailPanel.js';
 import { createSourcesModal } from './sourcesModal.js';
 import { resolveWalkTarget } from '../scene/walk.js';
+import {houseTypeDisplayLabel,plotDisplayLabel} from '../data/plotLabels.js';
 
 function esc(s) {
   return String(s ?? '')
@@ -844,7 +845,7 @@ export function mountAppUI({
       if (targetId && sitePlanLayer.entries.has(targetId)) sitePlanLayer.setPlanVisible(targetId, true);
     }
     const matched = filterPlots([plot], state.filters);
-    if (getActiveFilters().length && !matched.length) renderFilterConflictBanner(`Plot ${plot.plotNumber}`);
+    if (getActiveFilters().length && !matched.length) renderFilterConflictBanner(plotDisplayLabel(plot));
     if (fly) cameraRig.focusPlot(plot, { close });
     if (window.innerWidth <= 820) sidebar.classList.remove('is-open');
     syncHash();
@@ -1359,7 +1360,7 @@ export function mountAppUI({
       const priceText = formatPlotPrice(plot);
       const specBits = [plot.developer, plot.bedrooms ? `${plot.bedrooms} bed` : null, plot.plotConfiguration || null].filter(Boolean).join(' · ');
       tooltip.hidden = false;
-      tooltip.innerHTML = `<strong>Plot ${esc(plot.plotNumber)} · ${esc(plot.houseType)}</strong><span>${esc(specBits)}</span><em class="tt-price">${esc(priceText)}</em>`;
+      tooltip.innerHTML = `<strong>${esc(plotDisplayLabel(plot))} · ${esc(houseTypeDisplayLabel(plot))}</strong><span>${esc(specBits)}</span><em class="tt-price">${esc(priceText)}</em>`;
       tooltip.style.transform = `translate3d(${ev.clientX + 14}px, ${ev.clientY + 14}px, 0)`;
       return;
     }

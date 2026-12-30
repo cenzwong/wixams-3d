@@ -149,6 +149,17 @@ export function homeMediaForPlot(plot) {
       note: 'Representative publisher images or plans. The linked plot may have a different elevation or specification.',
     };
   }
+  if (plot?.developer === 'Abbey New Homes' && plot.houseTypeIdentityStatus === 'developer_page_plot_match' && plot.houseTypeSourceUrl) {
+    return {
+      url: plot.houseTypeSourceUrl,
+      credit: 'Abbey New Homes',
+      rights: 'Publisher link only',
+      sourcePage: 'Royal Gardens house-type page',
+      alt: `Abbey New Homes ${plot.houseType} representative home and floor plans`,
+      label: `${plot.houseType} · Developer floor plans and images`,
+      note: 'This Royal Gardens plot is named on the publisher page. Images are illustrative; confirm the plot elevation and specification with Abbey.',
+    };
+  }
   if (!plot || plot.sitePlanId !== 'v3-tilia-hopkins-greenway-view-2025' ||
       plot.developer !== 'Tilia Homes' ||
       !types.get(plot.houseType)?.has(String(plot.plotNumber))) return null;

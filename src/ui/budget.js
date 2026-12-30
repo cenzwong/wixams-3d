@@ -1,4 +1,5 @@
 import {budgetResults,formatPlotPrice,sitePlanOptions} from '../data/filters.js';
+import {houseTypeDisplayLabel,plotDisplayLabel} from '../data/plotLabels.js';
 
 export function changedBudgetValues(values, defaults) {
   return Object.fromEntries(Object.entries(values).filter(([key,value])=>value !== defaults[key]));
@@ -114,7 +115,7 @@ export function budgetPanel(plots, refresh, select, compact=false) {
         const p = row.plot;
         const button = document.createElement('button');
         button.type = 'button';
-        button.textContent = (p.plotNumber || p.id)+' · '+p.houseType+' · '+(p.salesStatus || 'status unknown')+
+        button.textContent = plotDisplayLabel(p)+' · '+houseTypeDisplayLabel(p)+' · '+(p.salesStatus || 'status unknown')+
           ' · '+(row.status==='unknown' ? 'No comparable price' : formatPlotPrice(p))+
           (row.status==='possible' ? ' · possible match' : '')+
           (row.areaEstimated ? ' · reference area estimate' : '')+

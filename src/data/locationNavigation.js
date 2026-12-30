@@ -1,3 +1,5 @@
+import {houseTypeDisplayLabel,plotDisplayLabel} from './plotLabels.js';
+
 // Shared location hierarchy for the WebGL and SVG maps.
 const escape = value => String(value ?? '').replaceAll('&','&amp;').replaceAll('<','&lt;')
   .replaceAll('>','&gt;').replaceAll('"','&quot;');
@@ -61,7 +63,8 @@ export function plotsAtLocation(groups,id,plots) {
   return plots.filter(p=>{
     const location=locationForPlot(groups,p);
     return parcels.some(q=>q.id===location);
-  }).sort((a,b)=>String(a.plotNumber).localeCompare(String(b.plotNumber),undefined,{numeric:true}) || a.id.localeCompare(b.id));
+  }).sort((a,b)=>String(a.plotIdentityStatus ? a.plotOutlineIndex : a.plotNumber)
+    .localeCompare(String(b.plotIdentityStatus ? b.plotOutlineIndex : b.plotNumber),undefined,{numeric:true}) || a.id.localeCompare(b.id));
 }
 
 export function locationForPlot(groups,plot) {
@@ -76,13 +79,13 @@ export function locationForPlot(groups,plot) {
 
 export function plotOptions(plots,selected='') {
   const counts=new Map(), seen=new Map();
-  const key=p=>String(p.plotNumber);
+  const key=p=>p.plotIdentityStatus ? `outline:${p.id}` : String(p.plotNumber);
   for(const p of plots) counts.set(key(p),(counts.get(key(p)) || 0)+1);
   return '<option value="">Choose a plot</option>'+plots.map(p=>{
     const number=key(p), index=(seen.get(number) || 0)+1;
     seen.set(number,index);
     const suffix=counts.get(number)>1 ? ' · Record '+index+' of '+counts.get(number) : '';
     return '<option value="'+escape(p.id)+'"'+(p.id===selected?' selected':'')+'>'+
-      escape('Plot '+number+' · '+(p.houseType || p.developer || 'Home')+suffix)+'</option>';
+      escape(plotDisplayLabel(p)+' · '+houseTypeDisplayLabel(p)+suffix)+'</option>';
   }).join('');
 }

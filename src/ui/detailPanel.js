@@ -14,6 +14,7 @@ import { homeMediaForPlot } from '../data/homeMedia.js';
 import { homeMediaMarkup } from './homeMediaMarkup.js';
 import { formatCoords } from '../data/projection.js';
 import { isSalesPlan, hasSalesEquivalent } from '../data/sitePlanPreference.js';
+import {houseTypeDisplayLabel,plotDisplayLabel} from '../data/plotLabels.js';
 
 const PRICE_BASIS_LABELS = {
   listed_plot_price: 'Asking price',
@@ -202,7 +203,7 @@ export function createDetailPanel(container, {
           .map(
             (n) => `
             <button type="button" class="surrounding-row" data-neighbour-id="${esc(n.plot.id)}">
-              <span><strong>Plot ${esc(n.plot.plotNumber)}</strong> · ${esc(n.plot.houseType)}<br><small>${n.plot.storeys ? `${n.plot.storeys}st` : ''}${n.plot.heightM ? ` · ~${n.plot.heightM} m` : ''}</small></span>
+              <span><strong>${esc(plotDisplayLabel(n.plot))}</strong> · ${esc(houseTypeDisplayLabel(n.plot))}<br><small>${n.plot.storeys ? `${n.plot.storeys}st` : ''}${n.plot.heightM ? ` · ~${n.plot.heightM} m` : ''}</small></span>
               <span class="surrounding-dist">${n.dist.toFixed(0)} m ${esc(n.dir)}</span>
             </button>`
           )
@@ -247,12 +248,10 @@ export function createDetailPanel(container, {
       `
       : '';
 
-    const plotLabel = String(plot.plotNumber || '').startsWith('Plot')
-      ? esc(plot.plotNumber)
-      : `Plot ${esc(plot.plotNumber)}`;
+    const plotLabel = esc(plotDisplayLabel(plot));
     const titleLine = plot.isProposed
-      ? esc(plot.houseType)
-      : `${plotLabel} · ${esc(plot.houseType)}`;
+      ? esc(houseTypeDisplayLabel(plot))
+      : `${plotLabel} · ${esc(houseTypeDisplayLabel(plot))}`;
     const eyebrowLine = plot.developmentName
       ? `${esc(plot.developmentName)} · ${esc(plot.developer)}`
       : `${esc(plot.parcelName)} · ${esc(plot.developer)}`;

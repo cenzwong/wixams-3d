@@ -24,7 +24,9 @@ from __future__ import annotations
 import json
 import math
 import os
+import re
 import sys
+import xml.etree.ElementTree as ET
 from collections import Counter
 from pathlib import Path
 
@@ -36,6 +38,58 @@ REPO = Path(__file__).resolve().parent.parent
 DATA = REPO / "public" / "data"
 SCRATCH = Path(os.environ.get("WIXAMS_DIGITISED_DIR") or (REPO / "data-src" / "digitised"))
 OBSERVED_DATE = "2026-12-22"
+
+ABBEY_HOUSE_TYPE_EVIDENCE = {
+    21: ("The Wilton A", 2, "https://www.abbeynewhomes.co.uk/developments/royal-gardens/housetypes/rg-the-wiltona/"),
+    29: ("The Usher A", 2, "https://www.abbeynewhomes.co.uk/developments/royal-gardens/housetypes/rg-the-usher-a/"),
+    60: ("The Myrtle", 2, "https://www.abbeynewhomes.co.uk/developments/royal-gardens/housetypes/rg-the-myrtle/"),
+    76: ("The Wilton A", 2, "https://www.abbeynewhomes.co.uk/developments/royal-gardens/housetypes/rg-the-wiltona/"),
+    108: ("The Oxford", None, "https://www.abbeynewhomes.co.uk/developments/royal-gardens/housetypes/rg-the-oxford/"),
+    119: ("The Wilton A", 2, "https://www.abbeynewhomes.co.uk/developments/royal-gardens/housetypes/rg-the-wiltona/"),
+    129: ("The Bower A", 2, "https://www.abbeynewhomes.co.uk/developments/royal-gardens/housetypes/rg-the-bowera/"),
+    134: ("The Myrtle", 2, "https://www.abbeynewhomes.co.uk/developments/royal-gardens/housetypes/rg-the-myrtle/"),
+    138: ("The Oxford", None, "https://www.abbeynewhomes.co.uk/developments/royal-gardens/housetypes/rg-the-oxford/"),
+    165: ("The Stewart A", 5, "https://www.abbeynewhomes.co.uk/developments/royal-gardens/housetypes/rg-the-stewart-a/"),
+    209: ("The Dendy", 3, "https://www.abbeynewhomes.co.uk/developments/royal-gardens/housetypes/rg-the-dendy/"),
+}
+
+
+def enrich_abbey_source_identity(buildings: list[dict]) -> None:
+    """Use encoded SVG plot labels, never vector order, as plot identity."""
+    svg_path = REPO / "public" / "site-plans" / "abbey_royal_gardens_ph1_2.svg"
+    root = ET.parse(svg_path).getroot()
+    polygon_ids = []
+    for group in root.iter():
+        if group.tag.split("}")[-1] == "g" and group.attrib.get("id") == "landmark-plots":
+            polygon_ids = [el.attrib.get("id", "") for el in group
+                           if el.tag.split("}")[-1] == "polygon"]
+            break
+    abbey = [b for b in buildings if b.get("sitePlanId") == "v3-abbey-royal-gardens-svg"]
+    if len(abbey) != len(polygon_ids):
+        raise ValueError(f"Abbey SVG outline count changed: {len(polygon_ids)} labels for {len(abbey)} model outlines")
+    for building in abbey:
+        ordinal = int(building["id"].rsplit("-", 1)[1])
+        encoded_id = polygon_ids[ordinal - 1]
+        plot_numbers = [int(n) for n in re.findall(r"\d+", encoded_id)]
+        if not plot_numbers:
+            raise ValueError(f"Abbey SVG outline {ordinal} has no encoded plot ID: {encoded_id}")
+        building["plotOutlineIndex"] = ordinal
+        building["sourcePlotNumbers"] = plot_numbers
+        if len(plot_numbers) == 1:
+            plot_number = plot_numbers[0]
+            building["plotNumber"] = str(plot_number)
+            building["plotIdentityStatus"] = "source_svg_plot_id"
+            type_evidence = ABBEY_HOUSE_TYPE_EVIDENCE.get(plot_number)
+        else:
+            building["plotNumber"] = None
+            building["plotIdentityStatus"] = "shared_outline_multiple_plot_ids"
+            type_evidence = None
+        building["houseTypeIdentityStatus"] = "developer_page_plot_match" if type_evidence else "not_mapped"
+        building["houseTypeSourceUrl"] = type_evidence[2] if type_evidence else None
+        building["houseTypeSourceObservedAt"] = "2026-12-30" if type_evidence else None
+        if type_evidence:
+            building["houseType"] = type_evidence[0]
+            building["bedrooms"] = type_evidence[1]
 
 ORIGIN_LAT = 52.08530
 ORIGIN_LON = -0.47180
@@ -538,6 +592,7 @@ def main() -> None:
         + [ensure_fields(dict(b)) for b in dwh.get("buildings", [])]
         + [ensure_fields(dict(b)) for b in edrms_dig.get("buildings", [])]
     )
+    enrich_abbey_source_identity(new_dev_buildings)
     # Raster extraction estimates apartment counts from roof area. These
     # components are not a verified schedule of individual dwellings.
     raster_prefixes = ('V4-BM-BLDG-', 'V3-TW1-BLDG-', 'V3-TW2-BLDG-', 'V3-V32-BLDG-')

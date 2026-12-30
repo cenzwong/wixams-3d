@@ -689,3 +689,25 @@ Focused garden, walk, SVG navigation and reviewed-landscape regressions pass.
 `npm run data:check`, `npm run build` and `git diff --check` pass. Full local
 `npm test` reports 52/61 because nine test files cannot launch subprocesses in
 this cloud sandbox. GitHub Actions run [408](https://github.com/cenzwong/wixams-3d/actions/runs/52828187945) passed the full test suite, data check and build, then deployed Pages. The live R8/R9 SVG fallback was refreshed and the plot-edge toggle showed dashed ground marks; Cloud Chrome still has no WebGL context, so this does not verify the 3D renderer.
+
+
+### B1/M1 · Abbey plot identity and type linkage · 30 December 2026
+
+The Abbey Royal Gardens SVG uses source IDs such as `plot29`; `V3-ABBEY-122`
+is only the stable model outline key. The generated user-facing plot number now
+comes from the encoded source polygon ID. Of 151 outlines, 141 encode one plot
+and 10 encode a shared outline for three plot labels. Shared outlines remain
+unresolved as individual homes; they are not duplicated into invented geometry.
+
+Matched 11 exact plot labels to Abbey house-type pages: 21, 29, 60, 76, 108,
+119, 129, 134, 138, 165 and 209. Eleven type-page links are available in plot
+details. Bedrooms are populated for the seven unambiguous groups: 2 bedrooms
+for Wilton A (21, 76, 119), Usher A (29), Myrtle (60, 134), Bower A (129); 5
+for Stewart A (165); 3 for Dendy (209). Oxford (108, 138) stays unclassified
+because its page presentation conflicts between a four-bedroom heading and a
+three-bedroom-plus-study description. Marketing pages do not establish plot
+tenure, internal unit area, completed sale prices, or legal garden limits.
+
+`tests/abbey-vector-gardens.test.mjs`, home media and location tests pass;
+`npm run data`, `npm run data:check`, and `npm run build` pass locally. See
+`docs/qa/abbey-plot-type-linkage.md` for source pages, identity rules and gaps.

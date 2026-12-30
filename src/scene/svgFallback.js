@@ -6,6 +6,7 @@ import {locationGroups, locationOptions, trailMarkup, plotsAtLocation, locationF
 import {budgetPanel} from '../ui/budget.js';
 import {latLonToScene} from '../data/projection.js';
 import { DEVELOPER_STYLES, formatPlotPrice } from '../data/filters.js';
+import {houseTypeDisplayLabel,plotDisplayLabel} from '../data/plotLabels.js';
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
 
@@ -297,7 +298,7 @@ export function mountSvgFallback(stage, uiRoot, data, { reason = 'WebGL unavaila
     const p=plots.find(x=>x.id===id);
     if (!p) return;
     focusBox(p.x,p.z,180);
-    showCard('Plot '+p.plotNumber+' · '+p.houseType,p.developer,formatPlotPrice(p),p.roadConflict || p.planningNote || p.constructionNote || '',p);
+    showCard(plotDisplayLabel(p)+' · '+houseTypeDisplayLabel(p),p.developer,formatPlotPrice(p),p.roadConflict || p.planningNote || p.constructionNote || '',p);
   }
   const picker = bar.querySelector('#svg-place');
   const fenceToggle = bar.querySelector('#svg-fence-toggle');

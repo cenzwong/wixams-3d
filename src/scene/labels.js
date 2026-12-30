@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import {houseTypeDisplayLabel,plotDisplayLabel} from '../data/plotLabels.js';
 
 function parcelCentroid(pts) {
   if (!pts || !pts.length) return [0, 0];
@@ -223,7 +224,7 @@ export function createLabelsOverlay(container, { onSelect } = {}) {
     if (!plot || plot.id === 'V2-BARRATT-476') return;
     selectedItem = addLabel({
       id: `selected-${plot.id}`,
-      text: `Plot ${plot.plotNumber} · ${plot.houseType || ''}`.trim(),
+      text: `${plotDisplayLabel(plot)} · ${houseTypeDisplayLabel(plot)}`.trim(),
       sub: `${plot.developer || ''}`,
       x: plot.x,
       y: 16,

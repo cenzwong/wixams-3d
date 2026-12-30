@@ -1,3 +1,5 @@
+import {houseTypeDisplayLabel,plotDisplayLabel} from './plotLabels.js';
+
 /**
  * Status metadata, Developer & Price color dictionaries, independent filtering,
  * and unified search for Wixams 3D Future Build-out Explorer.
@@ -221,18 +223,18 @@ export function searchAll(query, plots, zones, streets = [], parcels = []) {
 
   // 1. Exact or prefix plot number matches first
   for (const p of plots) {
-    const pn = String(p.plotNumber).toLowerCase();
-    const ht = String(p.houseType || '').toLowerCase();
-    const id = String(p.id || '').toLowerCase();
+    const pn = String(p.plotNumber ?? '').toLowerCase();
+    const ht = houseTypeDisplayLabel(p).toLowerCase();
+    const id = p.plotIdentityStatus ? '' : String(p.id || '').toLowerCase();
     const dev = String(p.developer || '').toLowerCase();
     const devName = String(p.developmentName || '').toLowerCase();
     const priceStr = formatPlotPrice(p);
-    if (pn === qClean) {
-      otherHits.push({ type: 'plot', score: 100, item: p, label: `Plot ${p.plotNumber} · ${p.houseType}`, sub: `${p.developer} · ${priceStr}` });
-    } else if (pn.startsWith(qClean) && /^\d+$/.test(qClean)) {
-      otherHits.push({ type: 'plot', score: 75, item: p, label: `Plot ${p.plotNumber} · ${p.houseType}`, sub: `${p.developer} · ${priceStr}` });
+    if (pn && pn === qClean) {
+      otherHits.push({ type: 'plot', score: 100, item: p, label: `${plotDisplayLabel(p)} · ${ht}`, sub: `${p.developer} · ${priceStr}` });
+    } else if (pn && pn.startsWith(qClean) && /^\d+$/.test(qClean)) {
+      otherHits.push({ type: 'plot', score: 75, item: p, label: `${plotDisplayLabel(p)} · ${ht}`, sub: `${p.developer} · ${priceStr}` });
     } else if (ht.includes(q) || id.includes(q) || dev.includes(q) || devName.includes(q) || (q === 'dwh' && dev.includes('david wilson'))) {
-      otherHits.push({ type: 'plot', score: p.isHero ? 90 : 55, item: p, label: `Plot ${p.plotNumber} · ${p.houseType}`, sub: `${p.developer} · ${priceStr}` });
+      otherHits.push({ type: 'plot', score: p.isHero ? 90 : 55, item: p, label: `${plotDisplayLabel(p)} · ${ht}`, sub: `${p.developer} · ${priceStr}` });
     }
   }
 
