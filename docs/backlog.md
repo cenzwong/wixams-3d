@@ -798,3 +798,10 @@ The 2024 PDF was rendered and linework-correlated to the stored approved Parcel 
 The generated resource catalogue covers 99 of 102 named developer/type groups. It now explains all three unlinked groups: Barratt’s two Willow Grove Oxford records have no accessible exact publisher type page in current Search results; DWH’s “Wixams Falkirk” is a two-bedroom apartment group whose old plot route resolves to the current Willow Grove overview (3–5 bedroom homes), so it has no suitable two-bedroom apartment resource; Taylor Wimpey’s three Cromwell ancillary records are garages and do not need home imagery. No unrelated home image was substituted. See [the updated coverage report](qa/home-media-coverage.md). Keep the first two groups unlinked until an exact first-party resource appears; exclude the garages from residential media acceptance.
 
 Verification: the focused home-media test passes; `npm run data:check` and `npm run build` pass. Local full `npm test` reports 58 passing and 3 child-process failures because the sandbox blocks Node’s `execFileSync`/`spawnSync` calls to Python in `alignment-overlays.test.mjs`, `conflict-register.test.mjs` and `frontage-inspector.test.mjs`. CI should provide the full-suite verification after publication.
+
+
+### Budget coverage clarification · 30 December 2026
+
+- [x] Make the missing Village 1 / Lakeview budget coverage visible. The budget panel now explains that 1,407 OSM building features have no historical developer plot labels, home types or plot prices. It does not treat the OSM features as dwellings or insert estimates. `tests/budget-evidence.test.mjs` verifies the note and its disappearance when Lakeview plot records become available.
+- [ ] Obtain georeferenced historical Lakeview developer plans before enabling home-type or price filters there. Keep £/ft² blocked where plot-specific unit areas are absent.
+- [x] Focused budget and price-evidence tests, `npm run build`, `npm run data:check`, and `git diff --check` pass. The live browser session showed the SVG fallback with no WebGL context; the visible location navigation and budget panel were reviewed, but this is not WebGL validation.
