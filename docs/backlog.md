@@ -143,8 +143,9 @@ The [area review](qa/area-and-block-review.md) identifies 1,106–1,117 ft² as 
 | B1 | In progress | Plot-specific internal areas; map pin/count agreement, empty result and keyboard review |
 
 The full local suite passes all 261 tests; `npm run build` and
-`npm run data:check` pass. GitHub Pages run #331 passed for the previous
-commit. Source and device evidence remain outstanding.
+`npm run data:check` pass. GitHub Pages run #333 passed for the affordable
+classification change, and the live source-plans route smoke passed. Source
+and device evidence remain outstanding.
 
 ### Batch · G1 verification · 30 December 2026
 
@@ -345,7 +346,9 @@ choosing “Marked affordable” returns 73 explicit matches without page errors
 Screenshots are in [desktop](qa/affordable-classification-1440.png) and
 [mobile](qa/affordable-classification-390.png). The full suite passes 261 tests,
 and build/data checks pass. Pin/count agreement, combined bedrooms/tenure
-query, plot-specific internal areas and device review remain open.
+query, plot-specific internal areas and device review remain open. Pages run
+#333 passed for `0debe7e`; the deployed 390 × 844 source-plans route shows the
+control and note, returns 73 marked records and has no browser errors.
 
 ### N1/N2 verified subchecks · 30 December 2026
 
