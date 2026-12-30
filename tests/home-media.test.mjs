@@ -3,8 +3,10 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { homeMediaForPlot } from '../src/data/homeMedia.js';
 import { homeMediaMarkup } from '../src/ui/homeMediaMarkup.js';
+import { homeMediaCoverage, coverageMarkdown } from '../scripts/build_home_media_coverage.mjs';
 
 const { plots } = JSON.parse(readFileSync(new URL('../public/data/developer-plans.json', import.meta.url)));
+const willowPlots = JSON.parse(readFileSync(new URL('../public/data/willow-grove-plots.json', import.meta.url))).plots;
 test('verified Greenway types link to publisher in the correct phase', () => {
   const matches = plots.filter(p=>p.sitePlanId==='v3-tilia-hopkins-greenway-view-2025' && ['Hollingford House (9 Apartments)','The Wickmere','The Hartwood'].includes(p.houseType) && homeMediaForPlot(p));
   assert.equal(matches.length, 10);
@@ -94,4 +96,15 @@ test('additional Greenway resources match both developer and type',()=>{
     assert.ok(homeMediaForPlot(p)?.url);
     assert.equal(homeMediaForPlot({...p,sitePlanId:'other'}),null);
   }
+});
+
+test('home media report explains reviewed publisher gaps without substituting unrelated images',()=>{
+  const report = coverageMarkdown(homeMediaCoverage([...plots, ...willowPlots]));
+  assert.match(report, /## Reviewed unlinked groups/);
+  assert.match(report, /Barratt Homes \| Oxford \| 2 \|/);
+  assert.match(report, /David Wilson Homes \| Wixams Falkirk \| 1 \|/);
+  assert.match(report, /Taylor Wimpey \| Cromwell Place ancillary building \| 3 \|/);
+  assert.match(report, /do not substitute another Barratt home/);
+  assert.match(report, /no matching apartment resource was found/);
+  assert.match(report, /garages, not residential home types/);
 });
