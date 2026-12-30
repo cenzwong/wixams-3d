@@ -130,7 +130,7 @@ The [area review](qa/area-and-block-review.md) identifies 1,106–1,117 ft² as 
 | A1 | In progress | Independent ground controls at conflicting seams |
 | A2 | In progress | Verify road access and missing source sheets; closed loops now flagged |
 | N1 | In progress | Browser and device review after parcel selection correction |
-| N2 | In progress | Device walk and frame-time review after collision subdivision |
+| N2 | In progress | Device walk and frame-time review after collision subdivision; live browser reports WebGL disabled and falls back to SVG |
 | M1 | In progress | Oxford and Falkirk variant evidence |
 | S1 | In progress | Verified full-market comparable transactions |
 | B1 | In progress | Plot-specific internal areas and browser checks |
@@ -153,7 +153,7 @@ The checked local SVG preview at 1200 × 800 rendered Whole town and Tilia Green
 | A1 | Registration regression passes and current report retains the rejected fit outside production. | Independent ground controls across both seams and roof-pair identity schedule are absent. Do not alter transforms. |
 | A2 | Road conflict and topology regressions pass. Current rebuild reports 7 carriageway hits, 41 kerb-only contacts, zero disconnected plan roads and Plot 476 connectivity. | Roadway clearances and old Lakeview / Harrowden drawing revisions need approved source sheets. Preserve the report flags. |
 | N1 | Browser SVG preview verified Whole town → Tilia with breadcrumb at 1200 × 800; navigation tests pass. | Repeat the specified sequence at 390 × 844, 1440 × 844, WebGL, keyboard/touch and screen reader. Current browser preview fell back to SVG. |
-| N2 | Automated walk and fence-collision tests pass. | No WebGL moving-camera recording or physical-device frame timing was available in this environment. |
+| N2 | Automated walk and fence-collision tests pass. Deployed `dim=3d` route was opened in the cloud browser; Three.js reported `GL_VENDOR = Disabled`, `GL_RENDERER = Disabled`, `Sandboxed = yes`, and “A WebGL context could not be created”, then mounted the interactive SVG fallback. | No WebGL moving-camera recording or physical-device frame timing was available because this browser disables GPU/WebGL. Recheck in a WebGL-enabled browser and on a physical device; do not treat the fallback as a 3D walk review. |
 | M1 | Media coverage and matching tests pass. | Publisher link is not image reuse permission. Exact plot-specific elevations, rights and the two named unresolved type groups need publisher evidence. |
 | S1 | Comparable-sales tests pass, including insufficient samples, duplicates and partial-share exclusions. | Production comparable-sale input remains empty. Keep estimates in insufficient-data state. |
 | B1 | Price evidence and inclusive £/ft² regression tests pass. | Plot-specific internal areas are absent. Keep £/ft² unknown until a sourced unit-level floor area is available. |

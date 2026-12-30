@@ -33,3 +33,15 @@ the live selection and history flow at this desktop size. It does not
 cover WebGL, 390 × 844 or 1440 × 844 live rendering, physical touch,
 screen-reader use or GPU-specific output; existing automated checks still
 cover both target viewport widths.
+
+## Live 3D route check · 30 December 2026
+
+Opened the deployed source-plans route with `dim=3d` in the cloud browser.
+The app logged that Three.js could not create a WebGL context: the browser
+reported `GL_VENDOR = Disabled`, `GL_RENDERER = Disabled`, and `Sandboxed =
+yes`, followed by the app's “WebGL unavailable, mounting interactive 2D SVG
+map fallback” warning. The route therefore displayed the 2D fallback and did
+not exercise walking, camera motion, collision, or frame timing. This is a
+browser capability limit, not evidence that the production WebGL path fails
+in a GPU-enabled browser. Repeat the N2 walk and timing review in a browser
+with WebGL enabled, then on a physical device.

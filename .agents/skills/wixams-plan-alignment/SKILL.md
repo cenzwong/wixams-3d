@@ -434,6 +434,14 @@ display names and inclusive £/ft² limits.
 
 ### Visual review
 
+For live navigation and walk reviews, record the exact route, viewport,
+renderer, browser and device. Confirm the renderer actually mounted before
+treating a screen recording as WebGL evidence. If the page falls back, inspect
+browser console warnings for a WebGL context creation error, capture the
+reported GPU status, and label the result as an SVG fallback review. Do not
+infer that the production 3D path is broken from a sandbox that reports its
+GPU as disabled.
+
 Regenerate the local comparison with `python3 scripts/build_alignment_overlays.py`.
 Inspect both zoom levels in `docs/qa/alignment-overlays.html` via a local HTTP
 server. Compare the source and overlay at identical crops. Withheld boundaries
