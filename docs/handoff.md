@@ -380,3 +380,6 @@ Make incremental commits and use a feature branch / pull request for review.
 Do not fabricate data or expand into unrelated functionality merely to make the application look more complete.
 
 **The deliverable is an independent, reliable Wixams 3D planning explorer with a foundation for future development, not a duplicated Norbury website.**
+
+
+The SVG plot detail card now shows a bedroom count when the selected Abbey type has a direct publisher match. The regression and build passed locally; Pages run [413](https://github.com/cenzwong/wixams-3d/actions/runs/52834298474) passed the full test suite, reproducible data check, build and deployment. Navigation browser run [22](https://github.com/cenzwong/wixams-3d/actions/runs/52834298384) passed.

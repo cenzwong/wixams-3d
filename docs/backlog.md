@@ -723,5 +723,4 @@ omitted. Added a regression for Plot 29 / The Usher A. The 2D route remains
 source-plans and the edge overlay stays off by default.
 
 `tests/svg-navigation.test.mjs` and `tests/abbey-vector-gardens.test.mjs` pass;
-`npm run build` and `git diff --check` pass. Full CI and deployment for this
-small follow-up are pending.
+`npm run build` and `git diff --check` pass. GitHub Actions run [413](https://github.com/cenzwong/wixams-3d/actions/runs/52834298474) passed data-check, build, all tests and Pages deployment; navigation browser run [22](https://github.com/cenzwong/wixams-3d/actions/runs/52834298384) passed.
