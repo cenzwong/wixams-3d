@@ -419,3 +419,13 @@ The focused budget tests, build and reproducible-data check pass. Browser
 review was on the deployed SVG fallback (zero canvas/WebGL context); the note
 documents a source gap and does not resolve Lakeview coverage. Historical
 developer plans are still required.
+
+
+### Plot 476 Norbury source recheck · 30 December 2026
+
+ChatGPT Search found Barratt's current standard Norbury description and plan.
+It confirms the general three-storey, three-bedroom type and room arrangement,
+but Barratt labels its images illustrative and says final elevations may
+differ. No external dimensions or Plot 476 variant link was found on the
+development page. Keep the existing 4.06 × 9.00 m footprint illustrative and
+unchanged pending a plot-linked drawing or schedule. See the [area review](qa/area-and-block-review.md#plot-476--current-first-party-norbury-reference).
