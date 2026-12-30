@@ -610,13 +610,14 @@ For Cromwell 117–123, split the source roof envelopes into seven plots
 and follow the visible green enclosures. Leave parking unassigned until
 the numbered bays can be matched without overlapping mapped buildings.
 
-The Phase 1 source crop at (320, 1190)–(370, 1260) shows two marked
-spaces labelled 120 and two labelled 121 in the shared court. Keep the
-four bay quadrilaterals separate in original source pixels and link each
-pair to its printed plot number. Do not extrapolate that match to 117–119
-or 122–123; inspect their own numbered markings and nearby roofs first.
-These sales-sheet traces remain indicative and do not establish title or
-exclusive allocation.
+The Phase 1 source crops at (215, 1170)–(300, 1250) and
+(320, 1190)–(370, 1260) show two marked spaces each for 118, 119, 120 and
+121. Keep all eight bay quadrilaterals separate in original source pixels
+and link each pair to its printed plot number. Do not extrapolate that
+match to 117 or 122–123; inspect their own numbered markings and nearby
+roofs first. These sales-sheet traces remain indicative and do not
+establish title or exclusive allocation. Inset the roof-facing edge if
+registered footprints create a collision, and rerun the collision check.
 
 For Cromwell 108–116, the sheet labels a shared L-shaped roof.
 Trace the outside as a single block. Keep unit divisions and parking

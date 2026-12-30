@@ -177,9 +177,10 @@ def main():
         'The 104 garden follows the adjacent mapped roof edge.'])
     lines.extend(['', '## Cromwell 117–123', '',
         'Seven individual roofs and indicative garden outlines replace three raster envelopes. '
-        'The source crop around pixels (320, 1190)–(370, 1260) shows a four-space court with two spaces labelled 120 and two labelled 121. '
-        'Those four marked spaces are now traced independently and linked to their matching plot labels. '
-        'Parking for 117–119 and 122–123 remains unassigned; the inspected crop does not establish a similarly clear match for those plots. '
+        'The crop at original pixels (215, 1170)–(300, 1250) shows two spaces labelled 118 and two labelled 119 beside the block; '
+        'the nearby crop at (320, 1190)–(370, 1260) shows two spaces labelled 120 and two labelled 121. '
+        'These eight marked spaces are traced independently and linked to their matching plot labels. '
+        'Parking for 117 and 122–123 remains unassigned; the inspected crops do not establish a similarly clear match for those plots. '
         'The bay outlines are indicative source-sheet traces, not title or allocated parking boundaries.'])
     lines.extend(['', '## Cromwell 108–116', '',
         'The labelled L-shaped roof is represented as one shared block. '

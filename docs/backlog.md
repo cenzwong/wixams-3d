@@ -179,3 +179,18 @@ blocked because Node could not spawn Python (`EPERM`); the same suite passed
 when rerun with child-process execution enabled. Source crop and registered
 overlay were reviewed visually. G2 remains open for its other records and
 the approved plot schedule needed to resolve synthetic roofs.
+
+### Follow-up batch · Cromwell 118–119 marked parking · 30 December 2026
+
+The adjacent source crop at original pixels (215, 1170)–(300, 1250) shows
+two spaces labelled 118 and two labelled 119. Added four separate bay
+traces; inset the roof-facing edges to clear the registered pink roofs.
+The full generated collision check passes. The Phase 1 queue now reports
+31 linked and 15 garden-only records. Parking at 117 and 122–123 remains
+unassigned. The source labels support plot association, while the
+indicative traces do not establish exclusive allocation.
+
+Validation: `npm run data`, `npm run data:check`, `npm run build`, and the
+full suite passed (255 tests). The registered source overlay was reviewed
+at detail zoom. G2 remains open for the unreviewed Phase 1 records and
+source-level identity evidence.
