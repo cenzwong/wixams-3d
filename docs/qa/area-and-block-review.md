@@ -149,3 +149,29 @@ until a plot-linked dimensioned drawing or schedule identifies the variant.
 - [Barratt standard Norbury description and plan](https://www.barratthomes.co.uk/range/the-norbury/)
 - [Barratt Willow Grove development](https://www.barratthomes.co.uk/new-homes/dev001355-willow-grove/)
 - [Barratt Plot 476](https://www.barratthomes.co.uk/new-homes/dev001355-willow-grove/plot-476-h8834476/)
+
+
+## Tilia live plot listings · 30 December 2026
+
+Five current Tilia Homes pages name a Wixams plot, type, bedroom count,
+asking price and advertised size. Their IDs, types and bedroom counts match
+V3-GW-TILIA records. The generator stores the asking prices as
+`listed_plot_price` with observation dates and publisher URLs. Advertised
+square feet are exposed only as opt-in reference areas. Tilia does not state
+the measurement method or whether garage area is included. These values do
+not count as verified internal area or completed sales.
+
+| Plot | Type | Price | Advertised ft² | Rate |
+|---|---|---:|---:|---:|
+| 68 | Glemford, 3 bed | £425,000 | 1,278 | £332.6/ft² |
+| 77 | Glemford, 3 bed | £435,000 | 1,278 | £340.4/ft² |
+| 73 | Moulton, 4 bed | £465,000 | 1,278 | £363.9/ft² |
+| 125 | Ashleworth, 4 bed | £475,000 | 1,244 | £381.8/ft² |
+| 99 | Sandford, 4 bed | £550,000 | 1,404 | £391.7/ft² |
+
+Each entry links to its [Tilia plot page](https://www.tiliahomes.co.uk/new-homes/bedfordshire/wixams/wixams/the-glemford-home-68/),
+with plot-specific links also retained in the generated records. The £340
+filter compares unrounded rates. Plot 77 is outside that cap at £340.4/ft².
+Only two current three-bedroom house observations are available. No current
+two-bedroom flat or five-bedroom house observation was found in this Wixams
+listing set. Continue seeking matching listings from other builders.
