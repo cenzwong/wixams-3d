@@ -41,6 +41,9 @@ For home resources, show publisher credit, source page and reuse-rights status
 with the link in both renderers. Keep image content on the publisher page
 unless reuse permission and the matching local elevation are confirmed. Keep
 the matching-plots action available even when a named type has no media link.
+Use a general marketing floor plan for room arrangement only. Keep an
+illustrative footprint unchanged until a plot-linked dimensioned drawing or
+schedule identifies its variant and external dimensions.
 For SVG plan records, distinguish source-encoded plot labels from vector-order
 indices. Never expose an ordinal as a developer plot number. Keep multi-plot
 polygons grouped until a first-party source resolves the separate outlines.
