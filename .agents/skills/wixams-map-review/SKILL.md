@@ -44,3 +44,10 @@ For valuations, keep asking and Sold STC listings separate from completed
 transactions. Require a transaction source plus matched dwelling attributes;
 street-level averages cannot stand in for bedroom-group samples. Do not use
 listing area as plot-specific internal area without a mapped unit match.
+
+For R8/R9 row reviews, inspect the original sales-sheet labels and dividers
+independently for each plot before assigning bays. Keep lawn labels, roof
+edges and parking marks as separate evidence. Save a registered source overlay
+and add a positive plot fixture plus a withheld neighboring case. If the sheet
+has no revision identifier, record it as unknown; a sales sheet does not
+establish legal garden boundaries or exclusive parking.

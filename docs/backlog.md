@@ -64,6 +64,7 @@ Work through the plan table below one contiguous row at a time after the relevan
 
 - [x] Preserve the two marked spaces at 475 and make the 475/476 shared garden edge continuous at the registered wall endpoint. `tests/hazel-south.test.mjs` checks the curve, both bays and shared edge.
 - [x] Preserve six source-numbered bays across 320–322. Keep 319's two marks withheld; the nearby OSM garage classification does not identify those marks as its parking.
+- [x] Review R8 330–332 as one row. The sales sheet shows two bays each for 330/331 and a tandem pair for 332; the indicative lawn edges meet the registered rear roof edges. Added a source crop, registered overlay and regression that preserves 319's withheld pair. Revision is unknown and the sales sheet is not an approved boundary schedule; see [source review](qa/r8-parking-source-review.md#r8-plots-330332-lawns-and-parking).
 - [ ] Capture source page, revision or explicit unknown, wall endpoints, garden edges and numbered bays independently. Reuse shared vertices. Keep inferred boundaries hidden.
 - [ ] Add a positive fixture and a withheld case per row. Attach before/after crops and publish the change in linked, garden-only and unresolved counts. A bay link alone cannot certify a complete parking allocation.
 

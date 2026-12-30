@@ -195,3 +195,28 @@ records establish a garage nearby, not that it belongs to plot 319 or that
 the overlapping 319 markings are its bays. Keep both 319 bays withheld
 until a first-party schedule or surveyed layout connects the structures
 and numbered markings.
+
+## R8 plots 330–332 lawns and parking
+
+Reviewed the row in the original 2048 × 1433 R8/R9 sales sheet using the
+[source crop](r8-330-332-source.jpg) and [registered overlay](r8-330-332-overlay.jpg).
+The drawing labels the three lawns 330,
+331 and 332 and shows distinct roof outlines. The registered illustrative
+roofs align with those outlines and share the party edge between 330 and 331.
+Each indicative lawn polygon follows its printed lawn cell and meets its
+registered rear roof edge. The edges remain estimates from the sales sheet;
+the drawing does not establish title boundaries or wall construction.
+
+The parking court above the row has two divided spaces labelled 330 and two
+labelled 331. A separate tandem pair east of 332 carries the 332 label. The
+existing traces therefore remain two bays per plot; no additional space was
+assigned. The six traces align to the printed dividers in the registered
+overlay. `tests/r8-330-332.test.mjs` checks those plot associations and keeps
+the unclear 319 spaces absent while the garage identity conflict remains
+unresolved.
+
+The source is a sales sheet with no revision identifier exposed in the image;
+revision remains unknown. It is not an approved boundary or parking schedule.
+No generated geometry changed in this review. Obtain the approved landscape
+and parking plan before describing the lawn or bay outlines as legal or
+exclusive.
