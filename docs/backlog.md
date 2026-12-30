@@ -805,3 +805,9 @@ Verification: the focused home-media test passes; `npm run data:check` and `npm 
 - [x] Make the missing Village 1 / Lakeview budget coverage visible. The budget panel now explains that 1,407 OSM building features have no historical developer plot labels, home types or plot prices. It does not treat the OSM features as dwellings or insert estimates. `tests/budget-evidence.test.mjs` verifies the note and its disappearance when Lakeview plot records become available.
 - [ ] Obtain georeferenced historical Lakeview developer plans before enabling home-type or price filters there. Keep £/ft² blocked where plot-specific unit areas are absent.
 - [x] Focused budget and price-evidence tests, `npm run build`, `npm run data:check`, and `git diff --check` pass. The live browser session showed the SVG fallback with no WebGL context; the visible location navigation and budget panel were reviewed, but this is not WebGL validation.
+
+
+### Plot 476 Norbury source recheck · 30 December 2026
+
+- [x] Rechecked Barratt's current first-party Norbury type page and Willow Grove development page with ChatGPT Search. The general page provides an illustrative standard room plan but no external dimensions or assignment of that variant to Plot 476. Keep the 4.06 × 9.00 m model unchanged and labelled illustrative; see [area review](qa/area-and-block-review.md#plot-476--current-first-party-norbury-reference).
+- [ ] Obtain a plot-linked dimensioned Norbury drawing or schedule before changing the footprint or modelling wall thickness. Plot 476's direct listing and the generic marketing plan do not resolve that evidence gap.
