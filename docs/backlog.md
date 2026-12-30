@@ -50,6 +50,7 @@ Depends on G1. Inspect BLDG-19 and 34 first, then 14/16/20/23 and 31/32/36 again
 - [ ] Review the 19 garden-only records separately. Start with 117–123. Check the 117 obstruction against OSM and match the remote printed 120–122 bays. Keep visitor spaces and ambiguous arrows unassigned.
 - [ ] Replace superseded envelopes in the same change. Preserve a mapping from old IDs to the source labels. Show every unresolved record with a reason and the next drawing required.
 - [ ] Compare corner, terrace and shared block at context and detail zooms using [overlays](qa/garden-overlays/README.md). Confirm matching SVG and WebGL outlines, no hidden collision walls and no new intersections.
+- [x] Cromwell 154–159 source recheck: six indicative garden traces and six numbered bay pairs follow their labels; the nearby V-marked spaces are excluded. Added a source-pixel regression and review overlay. Legal title, wall construction and survey accuracy remain unverified. See the [detail review](qa/cromwell-154-159-review.md).
 
 ### G3 · P0 · Willow Grove and remaining rows
 
@@ -427,6 +428,18 @@ The first two CI data-check runs exposed that the new G2 note had been placed
 in the generated report rather than its generator. Moved it to
 `scripts/qa_alignment_batches.py`; `npm run data:check` now passes with the
 note reproduced deterministically.
+
+### G2 · Cromwell 154–159 trace recheck · 30 December 2026
+
+Reprojected the current roofs, garden outlines and bay polygons onto the
+archived Taylor Wimpey Phase 1 sheet at original pixel scale. Six gardens
+follow the visible green cells; all six numbered parking pairs map to their
+printed plot IDs. Plots 156 and 159 have transverse pairs south of the roofs;
+154, 155, 157 and 158 have east-side pairs. The nearby V-marked spaces remain
+excluded. The source overlay and source-pixel regression are in
+[the review](qa/cromwell-154-159-review.md). No production geometry changed.
+The drawing remains illustrative, with 2.26 m fit RMSE and no independent
+checkpoints. `npm run data:check`, `npm run build`, and all 263 tests pass.
 
 ### Batch · A2 Station Approach loop triage · 30 December 2026
 

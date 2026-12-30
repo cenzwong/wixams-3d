@@ -62,6 +62,52 @@ test('Cromwell east terraces retain individual roofs and numbered bays', () => {
   }
 });
 
+test('Cromwell 154–159 garden traces and numbered bay pairs follow the source sheet', () => {
+  const details = read('site-details');
+  const tf = JSON.parse(readFileSync('scripts/developer_plans_locked.json', 'utf8'))
+    .transforms.taylor_wimpey_ph1;
+  const expectedBays = {
+    154: [[618, 644, 643, 656], [618, 657, 643, 669]],
+    155: [[617, 670, 643, 683], [617, 684, 643, 696]],
+    156: [[579, 722, 612, 739], [613, 724, 643, 741]],
+    157: [[610, 750, 635, 764], [609, 763, 634, 775]],
+    158: [[607, 777, 633, 790], [606, 790, 632, 804]],
+    159: [[550, 821, 588, 839], [589, 825, 630, 843]],
+  };
+  const toPixel = ([x, z]) => {
+    const a = tf.a, b = tf.b, dx = x - tf.tx, dz = z - tf.ty, det = a * a + b * b;
+    return [(a * dx + b * dz) / det, (-b * dx + a * dz) / det];
+  };
+  for (const [number, sourceRects] of Object.entries(expectedBays)) {
+    const n = Number(number), id = `V3-TW1-P${n}`;
+    const garden = details.gardens.find(g => g.plotId === id);
+    assert.equal(garden?.reviewStatus, 'indicative');
+    assert.equal(garden?.sourceSheet, 'taylor_wimpey_cromwell_ph1.jpg');
+    assert.equal(garden?.planNumber, n);
+    assert.ok(garden.areaM2 >= 40 && garden.areaM2 <= 61, `plot ${n} garden area ${garden.areaM2}`);
+    const bays = details.driveways.filter(d => d.plotId === id && d.planNumber === n).sort((a, b) => a.bay - b.bay);
+    assert.deepEqual(bays.map(d => d.bay), [1, 2]);
+    for (let i = 0; i < bays.length; i++) {
+      const pixels = bays[i].pts.map(toPixel);
+      const [x0, y0, x1, y1] = sourceRects[i];
+      const bounds = [
+        Math.min(...pixels.map(p => p[0])), Math.min(...pixels.map(p => p[1])),
+        Math.max(...pixels.map(p => p[0])), Math.max(...pixels.map(p => p[1])),
+      ];
+      for (let j = 0; j < 4; j++) assert.ok(Math.abs(bounds[j] - [x0, y0, x1, y1][j]) < 1.6,
+        `plot ${n} bay ${i + 1} source bounds ${bounds.join(',')}`);
+    }
+  }
+  const vMarkedSpace = { x0: 610, y0: 699, x1: 643, y1: 718 };
+  for (const d of details.driveways.filter(d => /^V3-TW1-P15[4-9]$/.test(d.plotId))) {
+    const pixels = d.pts.map(toPixel);
+    const x0 = Math.min(...pixels.map(p => p[0])), x1 = Math.max(...pixels.map(p => p[0]));
+    const y0 = Math.min(...pixels.map(p => p[1])), y1 = Math.max(...pixels.map(p => p[1]));
+    assert.ok(x1 <= vMarkedSpace.x0 || x0 >= vMarkedSpace.x1 || y1 <= vMarkedSpace.y0 || y0 >= vMarkedSpace.y1,
+      `plot ${d.planNumber} bay ${d.bay} overlaps the V-marked space`);
+  }
+});
+
 test('Cromwell 125–127 retain six separately labelled bays across the path', () => {
   const details = read('site-details');
   for (const n of [125, 126, 127]) {

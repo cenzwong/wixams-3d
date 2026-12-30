@@ -132,7 +132,7 @@ The Phase 1 sheet shows three separate yellow roofs at 151–153. The former ras
 
 ## Cromwell eastern terraces
 
-Plots 154–162 replace three merged raster envelopes. Gardens follow the green areas to the west. The 156, 159 and 162 pairs are transverse bays south of their roofs. The remaining pairs lie east of the roofs.
+Plots 154–162 replace three merged raster envelopes. Gardens follow the green areas to the west. The 156, 159 and 162 pairs are transverse bays south of their roofs. The remaining pairs lie east of the roofs. The 154–159 detail review confirms the six plot links and leaves nearby V-marked spaces unassigned; see [the source overlay and checks](cromwell-154-159-review.md).
 
 ## Cromwell southern court
 
