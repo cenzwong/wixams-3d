@@ -2,7 +2,7 @@
 
 ## Project status and next work · 30 December 2026, 23:50 UTC
 
-[Commit 1c5b92b](https://github.com/cenzwong/wixams-3d/commit/1c5b92b969cb2e8f6df1c230e12fa8fc17b2ca4e) passed Pages run [460](https://github.com/cenzwong/wixams-3d/actions/runs/52864906719): reproducible data check, full test suite, static build and deployment succeeded. The live desktop SVG budget panel passed the keyboard/empty-state review: £100/ft² showed “No matches. Try wider limits.” and kept 50 insufficient-evidence records separate; £340/ft² restored Plot 68 as a possible match. Focus was visibly outlined. Six issues remain open. The dated workload table below is historical.
+[Commit d72cb7e](https://github.com/cenzwong/wixams-3d/commit/d72cb7e88358ac821921cfd08aa9a3ba18116b72) passed Pages run [461](https://github.com/cenzwong/wixams-3d/actions/runs/52865149753): reproducible data check, full test suite, static build and deployment succeeded. The live desktop SVG budget panel passed the keyboard/empty-state review: £100/ft² showed “No matches. Try wider limits.” and kept 50 insufficient-evidence records separate; £340/ft² restored Plot 68 as a possible match. Focus was visibly outlined. Six issues remain open. The dated workload table below is historical.
 
 Keep the original delivery order. Continue independent UI/data work while leaving evidence-dependent geometry and estimates unresolved. Record physical touch, screen-reader, GPU WebGL and walking checks separately from SVG and software-renderer results.
 
