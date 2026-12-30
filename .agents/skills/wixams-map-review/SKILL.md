@@ -64,3 +64,5 @@ When cross-checking a sales sheet against an approved layout, distinguish accura
 For R8/R9 garden and parking overlap checks, verify every numbered bay association independently from the lawn trace. If a candidate garden intersects a labelled bay, withhold it unless the source shows a distinct boundary separating the two; do not clip the garden to the bay outline as a geometric workaround. Include a nearby positive garden case in the same regression.
 
 For garden traces near a parking court, inspect intersections with all nearby numbered bays, not only the bays assigned to the same plot. Keep a trace withheld if it crosses a neighboring plot's marked spaces until a source boundary proves the allocation. Preserve separately supported bay links and include positive adjacent lawns in the same fixture.
+
+When a sales sheet prints lawn numbers inside continuous green areas but does not draw the shared or road-side dividers, keep those private garden candidates hidden. A lawn label and a mapped roof do not establish the extent of each plot. Preserve independently labelled parking and retain a nearby supported garden as a positive fixture.

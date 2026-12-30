@@ -22,3 +22,14 @@ test('R8 334 and 337 gardens stay hidden without a reliable plan-to-plot boundar
     assert.ok(candidates.every(g => g.reviewStatus !== 'indicative'), `no public garden for ${n}`);
   }
 });
+
+
+test('R8 310–314 keep labelled parking while ambiguous green cells stay hidden', () => {
+  const d = JSON.parse(readFileSync('public/data/site-details.json', 'utf8'));
+  for (const n of [310, 311, 312, 313, 314]) {
+    const id = `V2-BARRATT-${n}`;
+    assert.deepEqual(d.driveways.filter(x => x.plotId === id && x.bay).map(x => x.bay).sort(), [1, 2], `${n} bays`);
+    assert.equal(d.gardens.some(g => g.plotId === id && g.reviewStatus === 'indicative'), false, `${n} garden remains hidden`);
+  }
+  assert.equal(d.gardens.some(g => g.plotId === 'V2-BARRATT-315' && g.reviewStatus === 'indicative'), true, 'neighboring reviewed lawn remains visible');
+});

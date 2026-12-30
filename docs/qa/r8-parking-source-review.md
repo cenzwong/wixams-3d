@@ -257,3 +257,8 @@ Reviewed the [source crop](r8-205-210-source.jpg) and [registered overlay](r8-20
 ## R8 plots 265–271 lawn clearance
 
 Reviewed the [source crop](r8-265-271-source.jpg) and [registered overlay](r8-265-271-overlay.jpg). The six lawn candidates at 265–270 remain indicative. Plot 271 has two clearly numbered spaces, which remain assigned to 271; its garden candidate intersects the neighboring 272 parking outlines in the current registration and remains withheld as a numbered-bay conflict. The sales sheet does not show a clear private boundary around that parking court. Kept the traced outline unchanged pending a plot-level boundary schedule. Revision remains unknown. `tests/r8-131.test.mjs` checks the 265–270 positive cases, the 271 withheld reason, and its two bays.
+
+
+## R8 plots 310–314 green-cell boundary review
+
+Reviewed the [source crop](r8-310-314-source.jpg) and [registered overlay](r8-310-314-overlay.jpg). The sales plan labels the green areas 310–314 and marks two bays for each plot. The crop does not draw a continuous private divider around the lawn cells at their shared edges or where they meet the parking court and road. Kept the two numbered bays linked for each plot, left garden candidates unverified/hidden, and preserved the nearby indicative 315 lawn as a separate positive case. No lawn polygon was inferred from label placement alone. The sales sheet revision remains unknown. `tests/r8-north-court.test.mjs` checks the five hidden garden cases, ten labelled bays, and indicative 315 neighbor.
