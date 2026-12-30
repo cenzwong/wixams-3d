@@ -24,4 +24,8 @@ test('endpoint review register accounts for every gap without claiming a missing
   assert.match(register,/Unclassified; approved phase and kerb\/layout evidence needed/);
   assert.match(register,/One shared closed-loop point; possible future junction/);
   assert.match(register,/Do not snap or extend geometry/);
+  assert.match(register,/BorBPC65\/4\/20/);
+  assert.match(register,/4\.17 m RMSE/);
+  assert.match(register,/too coarse to resolve kerb clearances/);
+  assert.match(register,/Keep related endpoints unclassified/);
 });
