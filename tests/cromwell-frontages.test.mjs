@@ -183,10 +183,11 @@ test('Cromwell 117–123 retain separate roofs and indicative gardens', () => {
   }
 });
 
-test('Cromwell BLDG-19 and BLDG-34 stay unresolved without a plot schedule', () => {
+test('Cromwell legacy roof identities stay evidence blocked without a plot schedule', () => {
   const report = readFileSync('docs/qa/alignment-batches.md', 'utf8');
-  assert.match(report, /The remaining unreviewed roof-identity checks are V3-TW1-BLDG-19 and V3-TW1-BLDG-34/);
+  assert.match(report, /The remaining review-blocked roof identities include V3-TW1-BLDG-19 and V3-TW1-BLDG-34/);
   assert.match(report, /BLDG-14, 16, 20, 23, 31, 32 and 36 overlay source roofs near printed labels, but the sheet has no key linking their historic TW1 component IDs to those plot labels/);
+  assert.match(report, /### v3-taylor-wimpey-ph1 · review_blocked[\s\S]*V3-TW1-BLDG-14, V3-TW1-BLDG-16, V3-TW1-BLDG-19, V3-TW1-BLDG-20, V3-TW1-BLDG-23, V3-TW1-BLDG-31, V3-TW1-BLDG-32, V3-TW1-BLDG-34, V3-TW1-BLDG-36/);
   assert.match(readFileSync('docs/qa/cromwell-identity-review.md', 'utf8'), /Keep these seven mappings unresolved until an approved schedule/);
   assert.match(report, /Keep their identities and private boundaries unresolved until an approved plot schedule/);
 });

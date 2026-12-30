@@ -37,7 +37,7 @@ The current process can pass every test while leaving large gaps. Separate featu
 
 ### G1 · P0 · Correct the review queue before tracing more gardens
 
-The [alignment queue](qa/alignment-batches.md) reports 15 unreviewed Cromwell Phase 1 records. Three are already marked Garage (BLDG-6, 27, 30). P101, P102 and P133 have reviewed roofs but no established private lawn. A single status loses this distinction.
+The [alignment queue](qa/alignment-batches.md) separates six Cromwell Phase 1 records still awaiting source classification from nine legacy roofs whose identities were reviewed but remain evidence blocked. Three other records are already marked Garage (BLDG-6, 27, 30). P101, P102 and P133 have reviewed roofs but no established private lawn. A single status loses this distinction.
 
 - [x] In scripts/qa_alignment_batches.py separate building use, roof review, garden evidence and bay evidence. Keep a reason and source for each withheld edge. The evidence table now separates ancillary use, shared blocks, garden traces and bays, while per-plan totals retain all 1,538 records.
 - [x] Test that garages receive no residential garden tasks, that 101/102 stay unresolved without a boundary drawing, and that 133 appears once without BLDG-24. Check that 108–116 remains one block with nine units.
@@ -457,3 +457,12 @@ existing regression checks both endpoint records share coordinates and carry
 `closedLoop`. Kept the connection unresolved because the masterplan identifies
 Station Approach as planned for 2030 and no approved kerb/phase drawing
 supports snapping it to the current road. No road geometry changed.
+
+### Batch · G2 Cromwell identity queue correction · 30 December 2026
+
+Classified BLDG-14/16/19/20/23/31/32/34/36 as `review_blocked`: their source
+review is recorded, but a matching plot schedule is still required to map the
+legacy IDs. They no longer appear as unreviewed. The generator keeps their
+roof, garden and parking evidence separate, and the regression checks the full
+blocked ID set plus the source-review reason. No geometry changed. `npm run
+data:check`, all 263 tests, and `npm run build` pass.

@@ -14,7 +14,7 @@ For the documentation-only source review, `npm run build`, `npm run data:check` 
 
 ### First change · G1 in [#3](https://github.com/cenzwong/wixams-3d/issues/3)
 
-The [alignment report](qa/alignment-batches.md) counts 1,538 records across 15 groups, including garages. It lists 347 linked to a garden and at least one bay, 22 garden only, one parking only, 65 for shared review and 1,103 unreviewed. These are linkage counts. They do not certify the geometry or measure completed homes.
+The [alignment report](qa/alignment-batches.md) covers 1,538 records across 15 groups, including garages. It separates linked, garden-only, parking-only, shared-review, review-blocked and unreviewed records. These are evidence-linkage states; they do not certify geometry or measure completed homes.
 
 1. **Done:** Cromwell Plot 102's two numbered driveways are now reported from generated detail records, with the Taylor Wimpey Phase 1 source linked. The regression lives in `tests/alignment-evidence.test.mjs`.
 2. **Done:** the evidence report separates building use, roof, garden and parking. Garages 6, 27 and 30 remain ancillary; 108–116 remains one shared block serving nine units. Reasons and source links remain visible for withheld cases.

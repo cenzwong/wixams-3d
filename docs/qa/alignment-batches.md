@@ -1,24 +1,24 @@
 # Alignment review queue
 
-Rebuilt by `npm run data`. Linked means one indicative garden and at least one numbered bay. Garden only means the lawn passed display checks and parking still needs review. Parking only means marked spaces are reviewed and no private lawn is identifiable. Shared review covers apartments, source-identified blocks and non-residential buildings. Unreviewed records need source classification. Counts do not certify legal boundaries.
+Rebuilt by `npm run data`. Linked means one indicative garden and at least one numbered bay. Garden only means the lawn passed display checks and parking still needs review. Parking only means marked spaces are reviewed and no private lawn is identifiable. Shared review covers apartments, source-identified blocks and non-residential buildings. Review blocked means the source was inspected and a specific source gap remains. Other unreviewed records need source classification. Counts do not certify legal boundaries.
 
-| Plan or parcel | Records | Linked | Garden only | Parking only | Shared review | Unreviewed |
-|---|---:|---:|---:|---:|---:|---:|
-| tc-urban-civic-26-00991-rem | 6 | 0 | 0 | 0 | 6 | 0 |
-| v2-barratt-31-1b-sales | 61 | 61 | 0 | 0 | 0 | 0 |
-| v2-barratt-31-2b-sales | 149 | 147 | 0 | 1 | 1 | 0 |
-| v2-barratt-r8r9-2025-sales | 142 | 102 | 3 | 0 | 0 | 37 |
-| v2-dwh-barratt-parcel31-ph1 | 114 | 0 | 0 | 0 | 11 | 103 |
-| v2-dwh-barratt-parcel31-ph2 | 204 | 10 | 0 | 0 | 4 | 190 |
-| v2-dwh-willow-grove | 103 | 0 | 0 | 0 | 1 | 102 |
-| v2-dwh-willow-grove-r1a | 169 | 0 | 0 | 0 | 1 | 168 |
-| v3-abbey-royal-gardens-svg | 151 | 0 | 0 | 0 | 15 | 136 |
-| v3-taylor-wimpey-ph1 | 69 | 33 | 13 | 0 | 8 | 15 |
-| v3-taylor-wimpey-ph2 | 78 | 0 | 0 | 0 | 5 | 73 |
-| v3-tilia-hopkins-greenway-view-2025 | 153 | 0 | 0 | 0 | 2 | 151 |
-| v3-vistry-parcel32-archives-2025 | 38 | 0 | 0 | 0 | 7 | 31 |
-| v4-bellway-brook-meadows-2026 | 90 | 0 | 0 | 0 | 2 | 88 |
-| v4-bellway-parcel4-2024-planning | 11 | 0 | 0 | 0 | 2 | 9 |
+| Plan or parcel | Records | Linked | Garden only | Parking only | Shared review | Review blocked | Unreviewed |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| tc-urban-civic-26-00991-rem | 6 | 0 | 0 | 0 | 6 | 0 | 0 |
+| v2-barratt-31-1b-sales | 61 | 61 | 0 | 0 | 0 | 0 | 0 |
+| v2-barratt-31-2b-sales | 149 | 147 | 0 | 1 | 1 | 0 | 0 |
+| v2-barratt-r8r9-2025-sales | 142 | 102 | 3 | 0 | 0 | 0 | 37 |
+| v2-dwh-barratt-parcel31-ph1 | 114 | 0 | 0 | 0 | 11 | 0 | 103 |
+| v2-dwh-barratt-parcel31-ph2 | 204 | 10 | 0 | 0 | 4 | 0 | 190 |
+| v2-dwh-willow-grove | 103 | 0 | 0 | 0 | 1 | 0 | 102 |
+| v2-dwh-willow-grove-r1a | 169 | 0 | 0 | 0 | 1 | 0 | 168 |
+| v3-abbey-royal-gardens-svg | 151 | 0 | 0 | 0 | 15 | 0 | 136 |
+| v3-taylor-wimpey-ph1 | 69 | 33 | 13 | 0 | 8 | 9 | 6 |
+| v3-taylor-wimpey-ph2 | 78 | 0 | 0 | 0 | 5 | 0 | 73 |
+| v3-tilia-hopkins-greenway-view-2025 | 153 | 0 | 0 | 0 | 2 | 0 | 151 |
+| v3-vistry-parcel32-archives-2025 | 38 | 0 | 0 | 0 | 7 | 0 | 31 |
+| v4-bellway-brook-meadows-2026 | 90 | 0 | 0 | 0 | 2 | 0 | 88 |
+| v4-bellway-parcel4-2024-planning | 11 | 0 | 0 | 0 | 2 | 0 | 9 |
 
 ## Cromwell Phase 1 evidence review
 
@@ -154,7 +154,7 @@ The southern pink row has three roofs beside the brown 104 roof. The 102 and 103
 
 Seven individual roofs and indicative garden outlines replace three raster envelopes. The crop at original pixels (215, 1170)–(300, 1250) shows two spaces labelled 118 and two labelled 119 beside the block; the nearby crop at (320, 1190)–(370, 1260) shows two spaces labelled 120 and two labelled 121. The remote court at (350, 1080)–(520, 1220) also shows two spaces labelled 123 and two labelled 122. These twelve marked spaces are traced independently and linked to their matching plot labels. Plot 117 parking remains unassigned; the inspected crops do not establish a similarly clear match for it. The bay outlines are indicative source-sheet traces, not title or allocated parking boundaries.
 
-Legacy roof identity review: BLDG-14, 16, 20, 23, 31, 32 and 36 overlay source roofs near printed labels, but the sheet has no key linking their historic TW1 component IDs to those plot labels. Keep those seven mappings unchanged pending an approved schedule; see docs/qa/cromwell-identity-review.md. The remaining unreviewed roof-identity checks are V3-TW1-BLDG-19 and V3-TW1-BLDG-34. BLDG-19 overlaps the region around the shared 117–123 block, and BLDG-34 is near the 114 parking label and an ancillary-looking roof. The current sheet does not provide a reliable unit schedule for either model ID. Keep their identities and private boundaries unresolved until an approved plot schedule and matching revision are available.
+Legacy roof identity review: BLDG-14, 16, 20, 23, 31, 32 and 36 overlay source roofs near printed labels, but the sheet has no key linking their historic TW1 component IDs to those plot labels. Keep those seven mappings unchanged pending an approved schedule; see docs/qa/cromwell-identity-review.md. The remaining review-blocked roof identities include V3-TW1-BLDG-19 and V3-TW1-BLDG-34. BLDG-19 overlaps the region around the shared 117–123 block, and BLDG-34 is near the 114 parking label and an ancillary-looking roof. The current sheet does not provide a reliable unit schedule for either model ID. Keep their identities and private boundaries unresolved until an approved plot schedule and matching revision are available.
 
 ## Cromwell 108–116
 
@@ -299,12 +299,15 @@ The labelled roof is traced between gardens 132 and 134. Nearby arrow-marked par
 
 ### v3-taylor-wimpey-ph1 · unreviewed
 
-- V3-TW1-BLDG-14, V3-TW1-BLDG-16, V3-TW1-BLDG-19, V3-TW1-BLDG-20, V3-TW1-BLDG-23, V3-TW1-BLDG-27, V3-TW1-BLDG-30, V3-TW1-BLDG-31, V3-TW1-BLDG-32, V3-TW1-BLDG-34, V3-TW1-BLDG-36, V3-TW1-BLDG-6
-- V3-TW1-P101, V3-TW1-P102, V3-TW1-P133
+- V3-TW1-BLDG-27, V3-TW1-BLDG-30, V3-TW1-BLDG-6, V3-TW1-P101, V3-TW1-P102, V3-TW1-P133
 
 ### v3-taylor-wimpey-ph1 · shared_review
 
 - V3-TW1-BLDG-13, V3-TW1-BLDG-15, V3-TW1-BLDG-21, V3-TW1-BLDG-22, V3-TW1-BLDG-25, V3-TW1-BLDG-28, V3-TW1-BLDG-29, V3-TW1-BLOCK-108-116
+
+### v3-taylor-wimpey-ph1 · review_blocked
+
+- V3-TW1-BLDG-14, V3-TW1-BLDG-16, V3-TW1-BLDG-19, V3-TW1-BLDG-20, V3-TW1-BLDG-23, V3-TW1-BLDG-31, V3-TW1-BLDG-32, V3-TW1-BLDG-34, V3-TW1-BLDG-36
 
 ### v3-taylor-wimpey-ph2 · unreviewed
 

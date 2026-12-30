@@ -11,6 +11,11 @@ ROOT = Path(__file__).resolve().parents[1]
 # Source-reviewed exceptions. A block is not an individual home.
 SHARED_BLOCKS = {'V2-BARRATT-31P2-10'}
 NO_PRIVATE_LAWN = {'V2-BARRATT-255'}
+REVIEW_BLOCKED = {
+    'V3-TW1-BLDG-14', 'V3-TW1-BLDG-16', 'V3-TW1-BLDG-19',
+    'V3-TW1-BLDG-20', 'V3-TW1-BLDG-23', 'V3-TW1-BLDG-31',
+    'V3-TW1-BLDG-32', 'V3-TW1-BLDG-34', 'V3-TW1-BLDG-36',
+}
 
 
 def read(name):
@@ -45,6 +50,8 @@ def main():
             return 'shared_review'
         if p['id'] in NO_PRIVATE_LAWN and bays[p['id']]:
             return 'parking_only'
+        if p['id'] in REVIEW_BLOCKED:
+            return 'review_blocked'
         return 'unreviewed'
 
     # Independent evidence dimensions preserve the original queue counts.
@@ -92,15 +99,15 @@ def main():
         'Garden only means the lawn passed display checks and parking still needs review. '
         'Parking only means marked spaces are reviewed and no private lawn is identifiable. '
         'Shared review covers apartments, source-identified blocks and non-residential buildings. '
-        'Unreviewed records need source classification. Counts do not certify legal boundaries.',
-        '', '| Plan or parcel | Records | Linked | Garden only | Parking only | Shared review | Unreviewed |',
-        '|---|---:|---:|---:|---:|---:|---:|']
+        'Review blocked means the source was inspected and a specific source gap remains. Other unreviewed records need source classification. Counts do not certify legal boundaries.',
+        '', '| Plan or parcel | Records | Linked | Garden only | Parking only | Shared review | Review blocked | Unreviewed |',
+        '|---|---:|---:|---:|---:|---:|---:|---:|']
     pending = []
     for key,rows in sorted(groups.items()):
         counts = Counter(classify(p) for p in rows)
         lines.append(f"| {key} | {len(rows)} | {counts['linked']} | {counts['garden_only']} | "
-                     f"{counts['parking_only']} | {counts['shared_review']} | {counts['unreviewed']} |")
-        for status in ('garden_only', 'parking_only', 'unreviewed', 'shared_review'):
+                     f"{counts['parking_only']} | {counts['shared_review']} | {counts['review_blocked']} | {counts['unreviewed']} |")
+        for status in ('garden_only', 'parking_only', 'unreviewed', 'shared_review', 'review_blocked'):
             remaining = sorted(p['id'] for p in rows if classify(p) == status)
             if not remaining:
                 continue
@@ -198,7 +205,7 @@ def main():
         'The bay outlines are indicative source-sheet traces, not title or allocated parking boundaries.',
         '', 'Legacy roof identity review: BLDG-14, 16, 20, 23, 31, 32 and 36 overlay source roofs near printed labels, but the sheet has no key linking their historic TW1 component IDs to those plot labels. '
         'Keep those seven mappings unchanged pending an approved schedule; see docs/qa/cromwell-identity-review.md. '
-        'The remaining unreviewed roof-identity checks are V3-TW1-BLDG-19 and V3-TW1-BLDG-34. '
+        'The remaining review-blocked roof identities include V3-TW1-BLDG-19 and V3-TW1-BLDG-34. '
         'BLDG-19 overlaps the region around the shared 117–123 block, and BLDG-34 is near the 114 parking label and an ancillary-looking roof. '
         'The current sheet does not provide a reliable unit schedule for either model ID. '
         'Keep their identities and private boundaries unresolved until an approved plot schedule and matching revision are available.'])
