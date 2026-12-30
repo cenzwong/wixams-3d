@@ -107,6 +107,7 @@ def main() -> None:
                 "sitePlanId": r.get("sitePlanId") or r.get("source"),
                 "cls": r.get("cls"),
                 "endpoint": end_name,
+                "closedLoop": len(pts) > 2 and pts[0] == pts[-1],
                 "xz": [round(ep[0], 1), round(ep[1], 1)],
                 "gapM": round(best_d, 1),
                 "nearestRoad": road_label(best_r),
@@ -233,7 +234,7 @@ def main() -> None:
     ]
     for it in gaps_gt_10:
         lines.append(
-            f"| `{it['id']}` | {it['name'] or '—'} | `{it['sitePlanId']}` | {it['endpoint']} | {it['gapM']} | {it['nearestRoad']} | `{it['xz']}` |"
+            f"| `{it['id']}` | {it['name'] or '—'} | `{it['sitePlanId']}` | {it['endpoint'] + (' · closed loop' if it['closedLoop'] else '')} | {it['gapM']} | {it['nearestRoad']} | `{it['xz']}` |"
         )
     lines.extend([
         "",
@@ -244,7 +245,7 @@ def main() -> None:
     ])
     for it in gaps_2_5_to_10:
         lines.append(
-            f"| `{it['id']}` | {it['name'] or '—'} | `{it['sitePlanId']}` | {it['endpoint']} | {it['gapM']} | {it['nearestRoad']} | `{it['xz']}` |"
+            f"| `{it['id']}` | {it['name'] or '—'} | `{it['sitePlanId']}` | {it['endpoint'] + (' · closed loop' if it['closedLoop'] else '')} | {it['gapM']} | {it['nearestRoad']} | `{it['xz']}` |"
         )
     lines.extend([
         "",
