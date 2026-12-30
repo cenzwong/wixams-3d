@@ -1,5 +1,60 @@
 # Wixams 3D backlog · 29 December 2026
 
+## Project status and next work · 30 December 2026, 22:00 UTC
+
+[Run 443](https://github.com/cenzwong/wixams-3d/actions/runs/52846512885) passed tests, build, data regeneration and Pages deployment at 1f439ca. Six issues remain open. The Lakeview coverage explanation is live in SVG. The dated workload table below is historical.
+
+Keep the following order for source reviews. While waiting for drawings, proceed with the automated walk and the five matched Tilia records. Each batch needs focused tests, full CI, a deployed check and evidence on the linked ticket.
+
+### [#3](https://github.com/cenzwong/wixams-3d/issues/3) G1–G3 · Garden and parking evidence
+
+G1 queue checks pass. Keep the eight unresolved garden references in review. For G2, match the approved Cromwell schedule to BLDG-19/34 and obtain the private divider at 101/102. The Phase 2 draft cannot resolve Phase 1 identities. For G3, obtain the garage schedule for R8 319 and the boundary sheet for 156–170. Preserve six labelled bays at 320–322.
+
+- [ ] Attach the drawing number, revision, plot crosswalk and two zoom levels for each affected row. Check intersections and compare SVG and WebGL edges before release.
+
+### [#4](https://github.com/cenzwong/wixams-3d/issues/4) A1–A2 · Registration and roads
+
+The Greenway trial worsened independent error from 2.16 to 4.25 m. Keep the existing fit. Seven carriageway flags, 41 kerb contacts and four roof pairs remain open.
+
+- [ ] Compare independent ground controls across Greenway and Parcel 3.1. Publish worst error and holdout RMSE before accepting a fit.
+- [ ] Check approved kerbs at Vistry and Rowan Road first. Classify the 20 endpoint records against phase drawings. Preserve zero disconnected plan roads and access to 476.
+
+### [#5](https://github.com/cenzwong/wixams-3d/issues/5) N1–N2 · Navigation and street walk
+
+Shared Chromium fell back to SVG. Earlier SwiftShader checks covered walk entry and exit. Moving views still need review.
+
+- [ ] Run an automated WebGL route from 476 past 475 and back overhead, then repeat at Cromwell 118–123. Capture frames with plot edges on and off and verify camera and selection restoration. Record renderer and frame times.
+- [ ] Repeat town → Cromwell → Greenway → Tilia → Back → reset at 390 and 1440 px. Record physical touch and screen reader checks separately.
+
+### [#6](https://github.com/cenzwong/wixams-3d/issues/6) M1 · Publisher resources
+
+99 of 102 developer/type groups have links. One gap covers garages. The residential gaps are Oxford 605–606 and Falkirk 23–28.
+
+- [ ] Match each to a local builder schedule with storeys and handedness. Track exterior and floor plan separately. Confirm rights before hosting images.
+- [ ] For 475–476 check entrance side, wall spans and roof against a local dimensioned drawing. Keep the Norbury model illustrative pending that match.
+
+### [#7](https://github.com/cenzwong/wixams-3d/issues/7) S1 · Comparable sales
+
+The five Tilia observations below are asking prices. They add zero eligible transactions.
+
+- [ ] Match Land Registry transfers to dwelling attributes and tenure. Deduplicate by dwelling and exclude partial shares. Require five eligible dwellings per category in 12 months for two-bedroom flats and three- and five-bedroom houses.
+- [ ] Check development first and label any Wixams fallback. Show median, quartiles, dates and sample count only when the threshold passes.
+
+### [#8](https://github.com/cenzwong/wixams-3d/issues/8) B1 · Greenway View asking prices and advertised areas
+
+[Developer price list](https://www.tiliahomes.co.uk/new-homes/bedfordshire/wixams/wixams) checked 30 December 2026. Each linked home page confirms the advertised size. Each matches one mapped V3-GW-TILIA record by plot, type and bedrooms. The measurement basis and garage exclusions remain unconfirmed.
+
+| Plot | Type | Beds | Asking | Advertised ft² | Approx. asking £/ft² |
+|---|---|---:|---:|---:|---:|
+| [68](https://www.tiliahomes.co.uk/new-homes/bedfordshire/wixams/wixams/the-glemford-home-68/) | Glemford | 3 | £425,000 | 1278 | £333 |
+| [77](https://www.tiliahomes.co.uk/new-homes/bedfordshire/wixams/wixams/the-glemford-home-77/) | Glemford | 3 | £435,000 | 1278 | £340 |
+| [73](https://www.tiliahomes.co.uk/new-homes/bedfordshire/wixams/wixams/the-moulton-home-73/) | Moulton | 4 | £465,000 | 1278 | £364 |
+| [125](https://www.tiliahomes.co.uk/new-homes/bedfordshire/wixams/wixams/the-ashleworth-home-125/) | Ashleworth | 4 | £475,000 | 1244 | £382 |
+| [99](https://www.tiliahomes.co.uk/new-homes/bedfordshire/wixams/wixams/sandford-home-99/) | Sandford | 4 | £550,000 | 1404 | £392 |
+
+- [ ] Add dated plot observations through the data generator. Offer advertised areas under opt-in estimates. Keep verified internal area empty until the measurement basis is documented. Recheck 78 and 126 separately as they dropped out of the refreshed list.
+- [ ] At a £340 cap, 68 passes and 77 exceeds the limit despite rounding to £340. Compare unrounded rates. Verify list, pins, counts, Back and clear in both views.
+
 Baseline [56f6e30](https://github.com/cenzwong/wixams-3d/commit/56f6e308928f969774ee18b3d159a1f911830b7e) · [Pages run 266](https://github.com/cenzwong/wixams-3d/actions/runs/52547313339) succeeded · 242 local tests passed. This is a dated review. Regenerate the [record queue](qa/alignment-batches.md) before selecting the next row.
 
 ## Process review and order
