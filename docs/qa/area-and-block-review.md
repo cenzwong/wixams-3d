@@ -175,3 +175,11 @@ filter compares unrounded rates. Plot 77 is outside that cap at £340.4/ft².
 Only two current three-bedroom house observations are available. No current
 two-bedroom flat or five-bedroom house observation was found in this Wixams
 listing set. Continue seeking matching listings from other builders.
+
+
+
+## Tilia listings · asking price and advertised floor area
+
+Five current first-party Tilia pages identify the exact mapped plot, type, bedroom count and asking price. The publisher also exposes a floor-area figure on each page. The pages do not state the measurement method or whether garage area is included. These values therefore remain areaReference entries that users can opt into, not internalAreaM2/verified unit areas. Dividing the ask by the advertised figure is only an indicative arithmetic rate.
+
+See the [plot-by-plot review](tilia-listing-price-review.md) for all five source URLs, dates and calculations. The budget panel's default remains verified area only. Reference mode labels the result as an estimate and keeps unknown-area records separate.

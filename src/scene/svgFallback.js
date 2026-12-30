@@ -3,7 +3,7 @@ import comparableSales from '../data/comparable-sales.json' with { type: 'json' 
 import { homeMediaForPlot } from '../data/homeMedia.js';
 import { homeMediaMarkup } from '../ui/homeMediaMarkup.js';
 import {locationGroups, locationOptions, trailMarkup, plotsAtLocation, locationForPlot, plotOptions} from '../data/locationNavigation.js';
-import {budgetPanel} from '../ui/budget.js';
+import {areaEvidenceLinks, budgetPanel} from '../ui/budget.js';
 import {latLonToScene} from '../data/projection.js';
 import { DEVELOPER_STYLES, formatPlotPrice } from '../data/filters.js';
 import {houseTypeDisplayLabel,plotDisplayLabel} from '../data/plotLabels.js';
@@ -245,6 +245,12 @@ export function mountSvgFallback(stage, uiRoot, data, { reason = 'WebGL unavaila
     const media = homeMediaForPlot(plot);
     const estimate = comparableEstimate(plot, comparableSales, new Date().toISOString().slice(0,10));
     const money = n => '£'+Math.round(n).toLocaleString('en-GB');
+    const areaReference = plot?.areaReference;
+    const priceSourceUrl = areaEvidenceLinks({sources:[plot?.priceSourceUrl]})[0];
+    const areaSourceLinks = areaEvidenceLinks(areaReference).map((url, index) => `<a href="${escHtml(url)}" target="_blank" rel="noopener noreferrer">Area source ${index + 1}</a>`).join(' · ');
+    const areaRange = areaReference && Number.isFinite(Number(areaReference.min)) && Number.isFinite(Number(areaReference.max))
+      ? `${Number(areaReference.min).toLocaleString('en-GB')}${Number(areaReference.min) === Number(areaReference.max) ? '' : `–${Number(areaReference.max).toLocaleString('en-GB')}`} ${escHtml(areaReference.unit || 'ft²')}`
+      : '';
     card.hidden = false;
     card.innerHTML = `
       <button type="button" class="svg-card-close" aria-label="Close">×</button>
@@ -252,6 +258,8 @@ export function mountSvgFallback(stage, uiRoot, data, { reason = 'WebGL unavaila
       <div class="svg-card-sub">${escHtml(sub)}</div>
       ${Number.isFinite(plot?.bedrooms) ? `<div class="svg-card-specs">${plot.bedrooms} ${plot.bedrooms === 1 ? 'bedroom' : 'bedrooms'}</div>` : ''}
       <div class="svg-card-meta">${escHtml(meta)}</div>
+      ${priceSourceUrl ? `<p class="svg-card-source">Price source · <a href="${escHtml(priceSourceUrl)}" target="_blank" rel="noopener noreferrer">Publisher listing</a></p>` : ''}
+      ${areaRange ? `<p class="svg-card-source">Reference area estimate · ${areaRange}${areaReference.basis ? ` · ${escHtml(areaReference.basis)}` : ''}${areaSourceLinks ? ` · ${areaSourceLinks}` : ''}</p>` : ''}
       ${note ? `<p>${escHtml(note)}</p>` : ''}
       ${estimate.status === 'estimate' ? `<p>Comparable sales estimate · ${money(estimate.median)} median · ${money(estimate.lower)}–${money(estimate.upper)} middle 50% · ${estimate.count} sales · ${escHtml(estimate.scope)} · ${estimate.from} to ${estimate.to} · ${escHtml(estimate.sources.join(' / '))}</p>` : ''}
       ${media ? homeMediaMarkup(media) : ''}

@@ -833,3 +833,20 @@ Verification: the focused home-media test passes; `npm run data:check` and `npm 
 
 - [x] Rechecked current first-party DWH Willow Grove results against the third-party “Wixams Falkirk” apartment pages. The public evidence conflicts, and the official Plot 32 two-bedroom listing is Easthorpe, not Falkirk. Kept the Falkirk image/type mapping withheld; see [media review](qa/home-media-review-notes.md#m1-follow-up--dwh-apartment-identity-check).
 - [ ] Obtain the Willow Grove plot schedule or matched first-party brochure for plots 23–28 before assigning a Falkirk image or floor plan.
+
+
+
+## Status update · 30 December 2026 · listing and UI verification
+
+This update supersedes the older S1/B1 progress rows below.
+
+| Ticket | Verified in this batch | Still open |
+|---|---|---|
+| #3 G1–G3 | Existing safeguards continue to hide unverified garden edges and keep roof, garden and numbered parking evidence separate. This batch changed no geometry. | Source-backed private boundaries, remaining labelled bay associations, and street-level fence/wall review still need the corresponding approved schedules or device evidence. |
+| #4 A1–A2 | Existing residual reports and road/topology regressions remain the production baseline; no weak registration or speculative road change was adopted. | Independent seam controls, approved kerb clearances, and approved missing plan revisions remain unavailable. |
+| #5 N1–N2 | Live SVG at 1180 × 740 retains the village/developer hierarchy and the budget panel; keyboard budget filters navigate to a matching plot and update the URL. | This browser has no WebGL context. Physical touch, screen-reader use, and hardware walk timing remain separate checks. |
+| #6 M1 | Abbey's exact source plot/type matches and Tilia publisher resources remain linked from plot details. Publisher assets are not copied into the site without verified reuse rights and exact elevation matching. | Rights, exact elevation/handedness coverage, Oxford/Pembroke bedroom conflicts, and Wixams Falkirk identity need publisher evidence. |
+| #7 S1 | Dated Tilia plot-specific asking prices and selected Abbey asking/status observations are now distinct from guides and completed sales. Five Tilia listings give two 3-bedroom asking examples and three 4-bedroom examples. | The production comparable-sales table still has no qualifying full-market transactions matched to plot identity, bedroom group and tenure. Asking and Sold STC pages do not satisfy the five-sale threshold. |
+| #8 B1 | Five Tilia advertised floor areas are stored as opt-in reference estimates. Their arithmetic rates range from £332.6 to £391.7 per ft². Live SVG filter: 55 Tilia records, five priced, 50 without price/area evidence; the reference-area £340 cap returns Plot 68 as a possible match and keeps unknown-area records separate. | The publisher does not state area methodology or garage inclusion. No record is promoted to verified internal area; exact £/ft² and source-backed tenure remain blocked. |
+
+The full listing table and source links are in [the Tilia review](qa/tilia-listing-price-review.md). The SVG card exposes the plot-specific asking source and the reference-area basis/link; the WebGL detail panel uses the same reference-area-estimate wording.

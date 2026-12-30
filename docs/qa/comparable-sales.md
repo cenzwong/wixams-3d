@@ -42,3 +42,11 @@ bedroom counts. Sources checked:
 
 - [Southern Cross two-bedroom apartment listing](https://www.gingercowgroup.co.uk/property/2-bed-apartment-for-sale-in-southern-cross-wixams/743504)
 - [Zoopla Southern Cross sold-price summary](https://www.zoopla.co.uk/house-prices/wixams/southern-cross/)
+
+
+
+## Current listing search does not create completed sales
+
+The 30 December 2026 search added dated first-party asking observations for five Tilia plots and selected Abbey plots. They remain listed_plot_price records, not transactions. Search results for local two-bedroom flats included asking or Sold STC pages; those pages are not Land Registry completion records. The one surfaced two-bedroom flat transaction was dated June 2025, outside the 12-month comparison window at this review date. None is added to the comparable-sales input.
+
+Use [HM Land Registry Price Paid Data](https://www.gov.uk/government/statistical-data-sets/price-paid-data-single-file) for transaction price/date/transfer evidence, then match each transaction to a specific dwelling and bedroom/tenure evidence before admission. Do not infer bedroom group from an address, listing price, generic floor plan or street average. Production remains in the insufficient-data state until five distinct eligible sales per requested group are independently matched.

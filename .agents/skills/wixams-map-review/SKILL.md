@@ -127,3 +127,10 @@ home or a houses-only sales page for an apartment group. When an old plot URL
 redirects to a current development overview, verify the overview's bedroom
 range and keep unmatched variants unlinked. Mark garages and ancillary records
 as outside residential image coverage.
+
+
+For SVG detail cards, show a direct plot-specific price-source link when the
+record has one. Show advertised floor areas as “Reference area estimate” with the
+publisher basis and a safe HTTPS source link. Never imply that a listing
+area is verified internal area; preserve the areaReference versus
+internalAreaM2 distinction across both renderers.

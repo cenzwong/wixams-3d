@@ -449,3 +449,15 @@ estimates because the publisher does not state measurement basis or garage
 inclusion. Result rates show one decimal and filter caps compare the full
 calculated value. Plot 77 is £340.4/ft² and does not pass a £340 cap. The
 recorded data and evidence are in [the area review](qa/area-and-block-review.md#tilia-live-plot-listings--30-december-2026).
+
+
+
+### Current checkpoint · 30 December 2026
+
+The latest main commit before this batch, 892b1ace, passed Pages run [456](https://github.com/cenzwong/wixams-3d/actions/runs/52855287142): build, all GitHub tests, reproducible data check, and deploy. Local npm test produced 59/62; the three failures are the cloud sandbox's Python-spawn EPERM cases, not assertion failures. The new SVG source/area-card regression and Tilia listing tests pass locally, and the production build and diff check pass.
+
+Live-browser review at 1180 × 740 used the deployed SVG fallback. Tilia Homes returned 55 records, five dated asking prices and 50 records without price evidence. With reference-area mode enabled, the visible asking rates were £332.6, £340.4, £363.8, £381.8 and £391.7 per ft². A £340 cap retained Plot 68 as a possible match, with 50 area-unknown records reported separately. Plot 68's card displayed its type, bedroom count and asking price. A follow-up change makes both renderers expose a safe direct price-source link and a clearly labelled reference-area source/basis.
+
+No qualifying completed transaction sample was found in the repository or the focused search. HM Land Registry's official Price Paid Data remains the correct transaction source, but each row still needs a reliable dwelling/bedroom/tenure match. Current listings and Sold STC advertisements remain separate. See [the Tilia listing and price review](qa/tilia-listing-price-review.md) and [the comparable-sales note](qa/comparable-sales.md).
+
+The hard blockers remain: plot-linked garden/parking schedules and seam controls, approved road kerbs and missing plan revisions, physical/screen-reader and GPU WebGL checks, publisher reuse rights/variant identity, completed-sale matches, and unit-level internal areas/tenure. Continue independent UI and data-quality work while keeping those records explicitly unknown.
