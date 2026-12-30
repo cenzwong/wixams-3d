@@ -132,3 +132,20 @@ data check pass. Live browser review was on the 3D route in the shared browser,
 which rendered the SVG 2D fallback with zero canvas/WebGL context. This
 confirmed the missing selector option and the new note's evidence rationale;
 it did not verify the WebGL renderer or device behavior.
+
+
+## Plot 476 · current first-party Norbury reference
+
+Barratt's current general Norbury page describes a three-storey, three-bedroom
+home and links a standard floor plan. The same page says that the images are
+illustrative and final elevations may differ. The current Willow Grove
+development page does not identify which Norbury footprint/elevation variant
+was assigned to Plot 476. The direct Plot 476 page confirms the home type but
+does not supply an external dimension schedule. The standard plan is useful
+for room arrangement only; it cannot resolve the model's 4.06 × 9.00 m body
+or establish wall thickness. Keep those dimensions labelled illustrative
+until a plot-linked dimensioned drawing or schedule identifies the variant.
+
+- [Barratt standard Norbury description and plan](https://www.barratthomes.co.uk/range/the-norbury/)
+- [Barratt Willow Grove development](https://www.barratthomes.co.uk/new-homes/dev001355-willow-grove/)
+- [Barratt Plot 476](https://www.barratthomes.co.uk/new-homes/dev001355-willow-grove/plot-476-h8834476/)
