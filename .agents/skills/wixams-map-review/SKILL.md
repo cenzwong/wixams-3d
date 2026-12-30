@@ -93,7 +93,7 @@ broad fit shifts narrow lawns across roofs, mark those candidates withheld
 with a registration reason and keep their source coordinates for later review.
 
 For dynamic publisher listings, record a price or availability only when the
-page directly names the source plot. Store the observation date, source URL,
+page directly names the source plot. If current first-party listings conflict with third-party plot/type labels, keep the media and type mapping unresolved until a matching builder schedule or brochure is found. Store the observation date, source URL,
 raw availability label, and exact asking price with `listed_plot_price` basis.
 Keep asking prices separate from completed sales and development-wide guide
 prices; never propagate one plot's price to every home of the same type.
