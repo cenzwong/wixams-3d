@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import {plotOptions} from '../src/data/locationNavigation.js';
-import {searchAll} from '../src/data/filters.js';
+import {budgetResults,searchAll} from '../src/data/filters.js';
 import {houseTypeDisplayLabel,plotDisplayLabel} from '../src/data/plotLabels.js';
 import {homeMediaForPlot} from '../src/data/homeMedia.js';
 const read = p => JSON.parse(readFileSync(p, 'utf8'));
@@ -45,6 +45,11 @@ test('Abbey SVG plot IDs and publisher plot-type matches are shown without ordin
   const mapped = plots.filter(p => p.houseTypeIdentityStatus === 'developer_page_plot_match');
   assert.equal(mapped.length, 26);
   assert.equal(mapped.filter(p => Number.isInteger(p.bedrooms)).length, 22);
+  const bedroomResults = budgetResults(plots, {developer:'Abbey New Homes', bedrooms:'2'});
+  assert.equal(bedroomResults.rows.length, 11);
+  assert.equal(bedroomResults.unclassifiedBedrooms, 129);
+  assert.deepEqual(bedroomResults.rows.map(r => Number(r.plot.plotNumber)).sort((a,b) => a-b),
+    [19,21,28,29,60,76,116,119,121,129,134]);
   const plot206 = mapped.find(p => p.plotNumber === '206');
   assert.equal(plot206.houseType, 'The Stewart');
   assert.equal(plot206.bedrooms, 5);
