@@ -108,7 +108,7 @@ function hashIdx(i) {
 
 /**
  * Renders true site-plan-derived gardens, public open spaces, attenuation ponds,
- * park footpaths, block-paved driveways, rear patios, 3D timber fences, 1.8 m brick
+ * park footpaths, block-paved driveways, rear patios, indicative plot edges, 1.8 m brick
  * screen walls with coping, low play-area rails, hedges, timber footbridges,
  * play equipment, garden-square plazas, and 3-archetype instanced site-plan trees.
  *
@@ -244,7 +244,7 @@ export function buildGardenLayer(siteDetails = null) {
   // ---------------------------------------------------------------------------
   // 2) 3D Garden Boundaries, Walls, Hedges, Footbridges & Play Furniture
   // ---------------------------------------------------------------------------
-  const timberFenceGeos = [];
+  const indicativeEdgeGeos = [];
   const timberPostGeos = [];
   const brickWallGeos = [];
   const brickCapGeos = [];
@@ -274,15 +274,20 @@ export function buildGardenLayer(siteDetails = null) {
         timberPostGeos.push(makeOrientedBox(p0[0] + dx * t, 0.52, p0[1] + dz * t, 0.12, 1.04, 0.12, 0));
       }
     } else {
-      const fg = makeWallSegment(p0, p1, 1.72, 0.12, 0.0);
-      if (fg) timberFenceGeos.push(fg);
-      // Fence posts at endpoints + ~4.0 m bays (hidden beyond 550 m LOD)
-      if (len >= 2.4) {
-        const steps = Math.max(1, Math.floor(len / 4.0));
-        for (let k = 0; k <= steps; k++) {
-          const t = k / steps;
-          timberPostGeos.push(makeOrientedBox(p0[0] + dx * t, 0.91, p0[1] + dz * t, 0.16, 1.82, 0.16, 0));
-        }
+      // Garden edges come from indicative plan traces. Show a ground-level,
+      // broken line instead of inventing a fence material, height or posts.
+      const dash = 0.8;
+      const gap = 0.65;
+      const count = Math.max(1, Math.floor(len / (dash + gap)));
+      for (let k = 0; k < count; k++) {
+        const start = Math.min(1, k * (dash + gap) / len);
+        const end = Math.min(1, (k * (dash + gap) + dash) / len);
+        if (end <= start) continue;
+        const mid = (start + end) * 0.5;
+        indicativeEdgeGeos.push(makeOrientedBox(
+          p0[0] + dx * mid, 0.035, p0[1] + dz * mid,
+          len * (end - start), 0.035, 0.08, -Math.atan2(dz, dx)
+        ));
       }
     }
   }
@@ -302,7 +307,7 @@ export function buildGardenLayer(siteDetails = null) {
     return mesh;
   }
 
-  addSolidMesh(timberFenceGeos, 0x8e7255, fences, { roughness: 0.90 });
+  addSolidMesh(indicativeEdgeGeos, 0x647a5b, fences, { roughness: 0.90, castShadow: false });
   addSolidMesh(brickWallGeos, 0xbd9475, fences, { roughness: 0.86 });
   addSolidMesh(brickCapGeos, 0xded6c8, fences, { roughness: 0.82 });
   addSolidMesh(lowRailGeos, 0x9b7c5a, fences, { roughness: 0.90 });
