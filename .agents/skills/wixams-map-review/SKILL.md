@@ -96,3 +96,12 @@ prices; never propagate one plot's price to every home of the same type.
 Treat sold status as a dated observation. Leave a bedroom/property category
 without a current plot-matched listing unknown, especially when using nearby
 one-bedroom or house listings as possible substitutes for a two-bedroom flat.
+
+
+When a first-party draft site layout names the same parcel and phase as an
+existing approved plan, treat it as a candidate plot/type schedule, not an
+automatic identity map. Check drawing date, revision, status, source ancestry,
+scale, and declared dimensions. Co-register it against an approved reference
+using independent controls and report held-out error before linking its plot
+numbers to model IDs. Keep inherited boundary-treatment linework separate
+from conveyance evidence; it cannot establish private garden ownership.
