@@ -638,3 +638,15 @@ and kept the detached-garage court at 319 unassigned. Added a source crop,
 overlay and regression. A local roof-controlled fit is required before garden
 edges can be restored. `npm run data:check`, `npm run build`, and all 272
 tests pass.
+
+### Batch · A2 Parcel 3.2 archived road layout check · 30 December 2026
+
+Reviewed archived attachment B from Bedford Archives record
+`BorBPC65/4/20 (a–d)`. The sheet labels the Vistry internal roads and carries
+an approval history, but the current source-to-world fit has 4.17 m RMSE and
+two held-out checks have 5.76 m RMSE. It confirms named layout context only;
+that error is too large for kerb clearance or short-gap classification. Kept
+all seven carriageway contacts and all 20 endpoint candidates unchanged and
+unclassified. Added the distinction to the endpoint register, handoff and
+alignment skill, with a regression test. Approved kerb geometry and independent
+controls remain required. No production geometry changed.
