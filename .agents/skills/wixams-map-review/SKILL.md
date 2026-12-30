@@ -105,3 +105,12 @@ scale, and declared dimensions. Co-register it against an approved reference
 using independent controls and report held-out error before linking its plot
 numbers to model IDs. Keep inherited boundary-treatment linework separate
 from conveyance evidence; it cannot establish private garden ownership.
+
+
+When a registered later plan places a repeated printed plot number closest to a
+neighboring older-model footprint, record a revision-mismatch candidate rather
+than overwriting the model label. Plot-number text may sit inside a garden or
+parking area, so a nearest roof centroid is only a screening signal. Require
+parcel-edge correspondence or an approved crosswalk for every transferred
+identity, and report regional raster-match drift separately from independent
+survey control error.
