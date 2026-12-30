@@ -196,7 +196,10 @@ technology, announces the current street politely, and gives each directional
 button a descriptive name. Enter and Space hold/release the same movement
 state as pointer input; keyboard focus is visible. Regression coverage is in
 `tests/walk.test.mjs`. Physical touch and screen-reader verification still
-require a device.
+require a device. GitHub Actions run [372](https://github.com/cenzwong/wixams-3d/actions/runs/52818085985)
+passed the full suite, data check, build and Pages deployment. Locally, 58/61
+tests passed; the other three invoke Python subprocesses blocked by this
+workspace's sandbox.
 
 ### Batch · B1 explorer and filter review · 30 December 2026
 

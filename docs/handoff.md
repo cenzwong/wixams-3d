@@ -55,7 +55,10 @@ The Walk HUD has a labelled region and movement group, polite live street
 status, descriptive direction-button names, Enter/Space press-and-release
 support, and visible keyboard focus. Regression coverage is in
 `tests/walk.test.mjs`. Physical touch and screen-reader checks remain open;
-do not treat emulation as device evidence.
+do not treat emulation as device evidence. GitHub Actions run
+[372](https://github.com/cenzwong/wixams-3d/actions/runs/52818085985) passed
+the full suite, data check, build and Pages deployment. The local sandbox
+blocks Python subprocesses in three unrelated tests.
 
 ### First change · G1 in [#3](https://github.com/cenzwong/wixams-3d/issues/3)
 
