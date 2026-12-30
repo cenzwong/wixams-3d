@@ -25,7 +25,7 @@ test('five Tilia plot listings retain first-party asking and advertised-area evi
     assert.equal(p.areaReference.min,area);
     assert.equal(p.areaReference.max,area);
     assert.match(p.areaReference.basis,/measurement method and garage inclusion are not stated/);
-    assert.match(p.priceSourceUrl,/tiliahomes\\.co\\.uk/);
+    assert.match(p.priceSourceUrl,/tiliahomes\.co\.uk/);
   }
 });
 
