@@ -35,7 +35,8 @@ before treating a rate as exact.
 ### Plot 476 envelope cross-check
 
 The model currently builds the Norbury body at 4.06 × 9.00 m. The Barratt
-first-party Willow Grove listing identifies Plot 476 as a three-storey,
+[first-party Willow Grove listing for Plot 476](https://www.barratthomes.co.uk/new-homes/dev001355-willow-grove/plot-476-h8834476/)
+identifies it as a three-storey,
 three-bedroom Norbury, but gives no End/Mid suffix or plot-specific dimension
 schedule. The two dimensioned Barratt planning references above are dated June
 2023 and marked Rev A, March 2024:

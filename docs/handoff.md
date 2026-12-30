@@ -69,6 +69,9 @@ End TF and Mid TF references. The model differs by 47/98 mm in width and
 334/325 mm in depth. The Willow Grove listing gives the base Norbury type but
 not the variant, and the reference drawings are from another site. No model
 dimensions changed. See `docs/qa/area-and-block-review.md`.
+The focused Norbury reference test passed locally. GitHub Actions run
+[376](https://github.com/cenzwong/wixams-3d/actions/runs/52820695885) passed
+the full suite, data check, build and deployment.
 
 ### First change · G1 in [#3](https://github.com/cenzwong/wixams-3d/issues/3)
 
