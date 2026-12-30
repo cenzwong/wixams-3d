@@ -16,7 +16,7 @@ export function areaEvidenceLinks(reference) {
 export function budgetPanel(plots, refresh, select, compact=false) {
   const panel = document.createElement('details');
   panel.className = 'budget-panel';
-  panel.innerHTML = '<summary>Budget &amp; results</summary><div class="filter-grid"></div><button type="button" class="link-btn">Clear budget filters</button><p role="status"></p><div class="budget-list"></div>';
+  panel.innerHTML = '<summary>Budget &amp; results</summary><p class="budget-status" role="status"></p><div class="filter-grid"></div><button type="button" class="link-btn">Clear budget filters</button><div class="budget-list"></div>';
   const grid = panel.querySelector('.filter-grid');
   const controls = {};
   function field(key,title,options,labels = new Map()) {
@@ -101,9 +101,12 @@ export function budgetPanel(plots, refresh, select, compact=false) {
   panel.querySelector('button').onclick = () => { reset(); refresh(); };
   function update(candidates) {
     const criteria = values();
-    const {rows,unknown} = budgetResults(candidates,criteria);
-    panel.querySelector('p').textContent = (rows.length ? rows.length+' records' : 'No matches. Try wider limits.') +
-      ' · '+unknown+' with insufficient evidence before budget limits.';
+    const {rows,unknown,unclassifiedBedrooms} = budgetResults(candidates,criteria);
+    const status = [rows.length ? rows.length+' records' :
+      unclassifiedBedrooms ? 'No matches with recorded bedroom counts.' : 'No matches. Try wider limits.'];
+    if (unclassifiedBedrooms) status.push(unclassifiedBedrooms+' without a recorded bedroom count');
+    status.push(unknown+' with insufficient evidence before budget limits');
+    panel.querySelector('.budget-status').textContent = status.join(' · ')+'.';
     let shown = 0;
     list.replaceChildren();
     function more() {

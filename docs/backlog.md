@@ -125,7 +125,8 @@ The [area review](qa/area-and-block-review.md) identifies 1,106–1,117 ft² as 
 - [ ] Capture internal area, basis and source per unit. Exclude garage, garden and whole-block area. Convert m² using 10.7639. Leave zero or absent area unknown.
 - [x] Test £360,000 ÷ 900 ft² at an inclusive £400 cap, partial shares, unknowns and estimates crossing the cap. Separate possible matches from exact results.
 - [x] Add an affordable classification filter sourced only from the explicit `isAffordable` marker. Label unmarked records separately and do not present that state as tenure.
-- [ ] Add bedrooms/tenure to the combined local query and reconcile map pins with result counts. Existing checks cover village, developer, site plan and budget in both renderers, sorting, clear, Back, selection and keyboard empty state.
+- [x] Combine recorded bedrooms with affordable classification and reconcile map counts. Both renderers return 73 for marked affordable with bedrooms set to All; selecting two bedrooms returns zero classified matches and identifies all 73 as missing a bedroom count.
+- [ ] Add tenure filtering after source-backed tenure data is available. None of the current 1,538 plot records has a tenure value.
 
 ## Progress · 30 December 2026
 
@@ -140,9 +141,9 @@ The [area review](qa/area-and-block-review.md) identifies 1,106–1,117 ft² as 
 | N2 | In progress | Live moving-camera/fence review and device timings; default walk now resolves to Plot 476 |
 | M1 | In progress | Oxford and Falkirk variant evidence |
 | S1 | In progress | Verified full-market comparable transactions |
-| B1 | In progress | Plot-specific internal areas; map pin/count agreement, empty result and keyboard review |
+| B1 | In progress | Plot-specific internal areas; source-backed bedroom/tenure fields; empty-result keyboard review |
 
-The full local suite passes all 261 tests; `npm run build` and
+The full local suite passes all 262 tests; `npm run build` and
 `npm run data:check` pass. GitHub Pages run #333 passed for the affordable
 classification change, and the live source-plans route smoke passed. Source
 and device evidence remain outstanding.
@@ -165,7 +166,7 @@ The checked local SVG preview at 1200 × 800 rendered Whole town and Tilia Green
 | N2 | Automated collision tests pass. Local SwiftShader walk entered on Alder Street at both viewports and exited without page errors; deployed `ab24b8e` mobile smoke confirms the default Alder Street start and clean exit. The shared cloud browser still reports WebGL disabled and falls back to SVG. | No moving-camera route past 475 or physical-device timing review yet. SwiftShader produced only 2–3 animation frames in 1.8 s, so its software-renderer timing is not a hardware performance result. |
 | M1 | Media coverage and matching tests pass. | Publisher link is not image reuse permission. Exact plot-specific elevations, rights and the two named unresolved type groups need publisher evidence. |
 | S1 | Comparable-sales tests pass, including insufficient samples, duplicates and partial-share exclusions. | Production comparable-sale input remains empty. Keep estimates in insufficient-data state. |
-| B1 | Budget controls work in local WebGL at desktop and mobile sizes; an affordable classification filter now uses only the explicit marker and explains unmarked records. | Generated plots have no sourced unit-level internal areas. Keep exact £/ft² unknown unless a user opts into the explicitly labelled reference range. Pin/count agreement and source-backed unit areas remain open. |
+| B1 | Affordable classification combines with bedrooms; SVG and desktop WebGL counts match, and missing bedroom counts are called out. | No mapped plot has a tenure value, and all 73 affordable-marked records lack bedroom counts. Generated plots also lack sourced unit-level internal areas. Keep tenure, bedroom-group conclusions and exact £/ft² unresolved until evidence is added. |
 
 ### Batch · B1 explorer and filter review · 30 December 2026
 
@@ -349,6 +350,22 @@ and build/data checks pass. Pin/count agreement, combined bedrooms/tenure
 query, plot-specific internal areas and device review remain open. Pages run
 #333 passed for `0debe7e`; the deployed 390 × 844 source-plans route shows the
 control and note, returns 73 marked records and has no browser errors.
+
+### B1 · Bedroom evidence and map-count parity · 30 December 2026
+
+The bedroom selector combined with affordable classification returned zero
+records without explaining why: all 73 explicitly affordable-marked records
+have no bedroom count. Updated the result status to report missing bedroom
+counts separately. A fixture checks both a partial match plus an unclassified
+record and a query with only unclassified records. Desktop SVG and SwiftShader
+WebGL checks produce the same combined-query result, and SVG mobile shows the
+same status. Screenshots are in [SVG](qa/affordable-bedroom-map-svg-1440.png)
+and [WebGL](qa/affordable-bedroom-map-webgl-1440.png). The status is now
+immediately below the filter summary and remains visible while the panel
+scrolls. SVG checks pass at 1440 × 900 and 390 × 844; WebGL passes at 1440 ×
+900. All 262 tests, `npm run data:check` and `npm run build` pass. Tenure is
+absent from all 1,538 mapped records; no tenure options or bedroom labels have
+been inferred.
 
 ### N1/N2 verified subchecks · 30 December 2026
 

@@ -327,12 +327,20 @@ export function sitePlanOptions(plots) {
 export function budgetResults(plots, criteria = {}) {
   const rows = [];
   let unknown = 0;
+  let unclassifiedBedrooms = 0;
   const constrained = [criteria.minPrice,criteria.maxPrice,criteria.minRate,criteria.maxRate].some(hasLimit);
   for (const plot of plots) {
-    if (['bedrooms','propertyType','houseType','village','sitePlanId','developer','tenure','salesStatus'].some(k =>
+    if (['propertyType','houseType','village','sitePlanId','developer','tenure','salesStatus'].some(k =>
       criteria[k] && criteria[k] !== 'all' && String(plot[k]) !== String(criteria[k]))) continue;
     if (criteria.affordableClassification === 'marked_affordable' && plot.isAffordable !== true) continue;
     if (criteria.affordableClassification === 'not_flagged' && plot.isAffordable === true) continue;
+    if (criteria.bedrooms && criteria.bedrooms !== 'all') {
+      if (plot.bedrooms == null || plot.bedrooms === '') {
+        unclassifiedBedrooms++;
+        continue;
+      }
+      if (String(plot.bedrooms) !== String(criteria.bedrooms)) continue;
+    }
     const result = budgetMatch(plot,criteria);
     if (result.status === 'unknown') unknown++;
     if (result.status === 'outside' || (constrained && result.status === 'unknown')) continue;
@@ -347,5 +355,5 @@ export function budgetResults(plots, criteria = {}) {
     if (y == null && x != null) return -1;
     return (x != null && y != null ? direction * (x-y) : 0) || a.plot.id.localeCompare(b.plot.id);
   });
-  return {rows,unknown};
+  return {rows,unknown,unclassifiedBedrooms};
 }

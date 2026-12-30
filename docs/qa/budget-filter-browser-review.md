@@ -27,9 +27,22 @@ Filters. No browser page errors occurred.
   Show more; selecting Plot 292 opened its details and set
   `plot=V2-BARRATT-31B-292` in the URL.
 
-The numbers above are browser-observed result counts, not independently
-reconciled counts against map pins. Map-pin/count reconciliation remains
-open.
+## Bedroom and affordable classification · 30 December 2026
+
+The mapped dataset contains 73 records explicitly marked affordable. None of
+those 73 has a recorded bedroom count, and none of the 1,538 plotted records
+has a tenure value. These missing fields are not filled from roof appearance
+or generic house labels.
+
+Combined “Marked affordable” and “2 bedrooms” filtering reports zero matched
+homes and separately says that 73 records lack a recorded bedroom count. This
+prevents the empty result from implying that no two-bedroom affordable homes
+exist. SVG checks at 1440 × 900 and 390 × 844 and desktop SwiftShader WebGL at
+1440 × 900 report the same result. SVG displays zero matching plot polygons;
+WebGL’s shared filter count also reports zero. The missing-data status remains
+visible beneath the budget summary while scrolling. No page errors occurred.
+See the [SVG](affordable-bedroom-map-svg-1440.png) and
+[WebGL](affordable-bedroom-map-webgl-1440.png) screenshots.
 
 ## Area evidence
 
@@ -40,5 +53,6 @@ other-site context; it remains visibly labelled as an unverified reference
 when used. Obtain per-unit floor area and its basis/source before reporting an
 exact plot-specific £/ft² value.
 
-This review used the local build before deployment. It does not verify
-physical-device behavior or screen-reader support.
+This review used a local build. It does not verify physical-device behavior
+or screen-reader support. WebGL’s combined bedroom query was checked at the
+desktop viewport; the mobile combined-query check used the SVG fallback.

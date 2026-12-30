@@ -42,3 +42,17 @@ test('affordable classification filters only the explicit mapped flag', () => {
   assert.deepEqual(budgetResults(homes,{affordableClassification:'not_flagged'}).rows.map(r=>r.plot.id),['not-marked','unknown-flag']);
   assert.deepEqual(budgetResults(homes,{affordableClassification:'not_flagged',bedrooms:2,sitePlanId:'p1'}).rows.map(r=>r.plot.id),['unknown-flag']);
 });
+
+test('combined bedroom filters report affordable plots with no recorded bedroom count', () => {
+  const homes = [
+    {...plots[0], id:'affordable-two', bedrooms:2, isAffordable:true},
+    {...plots[1], id:'affordable-unclassified', isAffordable:true},
+    {...plots[2], id:'market-two', bedrooms:2},
+  ];
+  const result = budgetResults(homes,{bedrooms:2,affordableClassification:'marked_affordable'});
+  assert.deepEqual(result.rows.map(r=>r.plot.id),['affordable-two']);
+  assert.equal(result.unclassifiedBedrooms,1);
+  const noRecordedMatches = budgetResults(homes.slice(1,2),{bedrooms:2,affordableClassification:'marked_affordable'});
+  assert.equal(noRecordedMatches.rows.length,0);
+  assert.equal(noRecordedMatches.unclassifiedBedrooms,1);
+});

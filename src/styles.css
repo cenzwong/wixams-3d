@@ -1974,6 +1974,8 @@ body.is-clean-view .detail-panel {
 
 .budget-panel { margin: 8px 0; color: #23483e; font-size: 13px; }
 .budget-panel summary { cursor: pointer; font-weight: 650; padding: 9px 0; }
+.budget-panel[open] summary { position: sticky; top: 0; z-index: 2; background: #fff; }
+.budget-panel .budget-status { position: sticky; top: 34px; z-index: 2; margin: 0 0 8px; padding: 4px 6px; border-radius: 4px; background: #fff; }
 .budget-panel .filter-grid { margin-bottom: 8px; }
 .budget-panel .filter-grid label { min-width: 0; text-transform: capitalize; }
 .budget-panel input, .budget-panel select { width: 100%; min-width: 0; border: 1px solid #bfd1c8; border-radius: 6px; padding: 7px; }
