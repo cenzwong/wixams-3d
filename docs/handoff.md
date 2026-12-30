@@ -72,6 +72,8 @@ dimensions changed. See `docs/qa/area-and-block-review.md`.
 The focused Norbury reference test passed locally. GitHub Actions run
 [376](https://github.com/cenzwong/wixams-3d/actions/runs/52820695885) passed
 the full suite, data check, build and deployment.
+The direct listing citation then passed in Pages run
+[377](https://github.com/cenzwong/wixams-3d/actions/runs/52821067944).
 
 ### First change · G1 in [#3](https://github.com/cenzwong/wixams-3d/issues/3)
 
