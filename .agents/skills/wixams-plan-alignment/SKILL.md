@@ -688,4 +688,12 @@ Use a distinct `review_blocked` queue status when a source review is complete bu
 
 When an official schedule and the model share a developer or neighbourhood name, do not assume they describe the same revision or map schedule rows to generated plot IDs by number order. Verify the drawing number, phase, revision, plot-number key and a reproducible spatial registration first. Keep marketing “from” prices separate from completed-sales estimates and tenure evidence. Development-level marketing data must not be assigned to individual plots without a schedule-to-model match.
 
+When committee minutes name approved drawing numbers, record the exact title,
+revision, application reference and decision date. Minutes establish the
+approval context, not the drawing geometry or extent. Retrieve the approved
+layout itself and verify its sheet coverage and registration controls before
+tracing roofs, roads, gardens or plot-level tenure. If a targeted source search
+times out, record the timeout and leave the source marked missing; do not
+describe the drawing as unavailable or infer geometry from the minutes.
+
 For Cromwell Phase 1 plots 154–162, use the printed plot labels as independent checks on the green garden cells and numbered bay rectangles. Plots 156, 159 and 162 have transverse pairs south of the roofs; 154, 155, 157, 158, 160 and 161 have east-side pairs. Keep adjacent V-marked spaces out of plot allocations. Do not infer tenure from the `ah/so` annotation by itself. The sheet is an illustrative sales plan with 2.26 m fit RMSE and no independent checkpoints, so preserve indicative garden status and do not describe its lines as surveyed or legal boundaries.

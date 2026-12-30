@@ -13,10 +13,25 @@ Obtain the decision notice and latest approved layout before tracing roofs.
 The location map and committee narrative provide context. A georeferenced
 parcel layout has not yet been verified.
 
+### Drawing-reference lookup · 30 December 2026
+
+The official [6 November 2017 committee minutes](https://centralbeds.moderngov.co.uk/documents/s78424/Minutes-%206%20November%202017.pdf)
+confirm the revised 187-home Parcel 4.2 proposal and identify the approved
+plans as `B026/P/PL01 Rev U` (planning layout) and `B026/P/AH01 Rev D`
+(affordable housing layout). The minutes also report 47 affordable homes,
+including one additional affordable-rent unit. This establishes drawing
+references and scheme context only: it does not provide either drawing image,
+its extent, registration controls, or a plot-to-model mapping. A targeted
+follow-up search for `B026/P/PL01 Rev U` timed out before locating the drawing.
+No geometry, affordable flags, or plot records were changed.
+
 ## Next steps
 
-- Search both planning registers using the exact references.
-- Download the approved site layout, landscape and highway drawings.
+- Retrieve the decision notice and `B026/P/PL01 Rev U` from the Bedford and
+  Central Bedfordshire planning records for `16/02595/MAR` and
+  `CB/16/04143/RM`.
+- Retrieve the approved landscape and highway drawings and affordable
+  layout `B026/P/AH01 Rev D` separately; do not substitute committee minutes.
 - Record drawing numbers, revisions, decision date and extent.
 - Register against independent control points and report held-out error.
 - Reconcile against Bellway Parcel 4 and 4.5 boundaries before adding plots.

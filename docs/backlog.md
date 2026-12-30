@@ -507,3 +507,16 @@ labelled and remain separate. Visitor marks north of 149 are excluded. Plots
 parking remains unassigned. Updated the generated report and added a source
 crop/regression. See [the review](qa/cromwell-142-149-parking-review.md).
 No geometry changed. Data check, all 264 tests and build pass.
+
+### Batch · A2 Harrowden Parcel 4.2 drawing-reference lookup · 30 December 2026
+
+The official 6 November 2017 committee minutes for `CB/16/04143/RM` and
+`16/02595/MAR` confirm the 187-home Parcel 4.2 proposal and name approved
+plan `B026/P/PL01 Rev U` and affordable layout `B026/P/AH01 Rev D`; they also
+record 47 affordable homes. These minutes supply plan references and scheme
+context only. A follow-up public search for the layout drawing timed out, and
+no drawing image or registration controls were obtained. No site geometry or
+plot-level affordable classification changed. The next source request is the
+decision notice and approved layout from both planning registers; keep
+Harrowden geometry unmapped until those sheets and their extent are verified.
+See the [source review](qa/harrowden-source-review.md).
