@@ -194,3 +194,17 @@ Validation: `npm run data`, `npm run data:check`, `npm run build`, and the
 full suite passed (255 tests). The registered source overlay was reviewed
 at detail zoom. G2 remains open for the unreviewed Phase 1 records and
 source-level identity evidence.
+
+### Follow-up batch · Cromwell 122–123 marked parking · 30 December 2026
+
+Inspected the remote court at original pixels (350, 1080)–(520, 1220).
+It shows separate pairs labelled 123 and 122 across the shared block.
+Added four individual indicative bays and confirmed their registered
+outlines against the printed dividers. Generated collision and overlap
+checks pass. Cromwell Phase 1 now has 33 linked and 13 garden-only records;
+plot 117 remains garden-only with parking withheld.
+
+Validation: `npm run data`, `npm run data:check`, `npm run build`, and
+`npm test` passed (255 tests). The source crop and registered overlay were
+reviewed at detail zoom. G2 remains open for other Phase 1 records and the
+approved schedule needed to reconcile synthetic roof IDs.
