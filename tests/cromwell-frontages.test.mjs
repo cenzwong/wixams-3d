@@ -154,6 +154,11 @@ test('Cromwell 105–107 gardens follow the ancillary roofs', () => {
     assert.equal(plots.find(p => p.id === 'V3-TW1-BLDG-' + n)?.propertyType, 'Garage');
   }
   assert.deepEqual(details.driveways.filter(b => b.plotId === 'V3-TW1-P105').map(b => b.bay).sort(), [1, 2]);
+  for (const n of [106, 107]) {
+    assert.equal(details.driveways.filter(b => b.plotId === `V3-TW1-P${n}`).length, 0);
+  }
+  assert.match(readFileSync('docs/qa/cromwell-106-107-parking-review.md', 'utf8'),
+    /No parking is assigned to P106 or P107/);
 });
 
 test('Cromwell southern roofs retain separate bays and unverified garden divisions', () => {

@@ -52,6 +52,7 @@ Depends on G1. Inspect BLDG-19 and 34 first, then 14/16/20/23 and 31/32/36 again
 - [ ] Compare corner, terrace and shared block at context and detail zooms using [overlays](qa/garden-overlays/README.md). Confirm matching SVG and WebGL outlines, no hidden collision walls and no new intersections.
 - [x] Reviewed legacy roofs BLDG-14/16/20/23/31/32/36 against the original Phase 1 sheet. Their footprints overlay roof areas near printed plot labels, but no schedule maps legacy `TW1-*` IDs to those labels. Kept the IDs and geometry unchanged; see the [source crop review](qa/cromwell-identity-review.md). A matching approved plot schedule is still required before relabelling.
 - [x] Reviewed the two spaces labelled 104 beside the brown roof. Candidate traces overlap the registered P104 roof, so parking remains unassigned; added a conflict crop and regression. Obtain a matching approved layout or corrected roof trace before assigning the spaces; see the [detail review](qa/cromwell-104-parking-review.md).
+- [x] Reviewed the 106–107 parking row. Trial extents cross the source tree symbol or approach neighboring roof edges, so P106/P107 remain unassigned; added a rejected source crop and regression. See the [detail review](qa/cromwell-106-107-parking-review.md).
 - [x] Cromwell 154–159 source recheck: six indicative garden traces and six numbered bay pairs follow their labels; the nearby V-marked spaces are excluded. Added a source-pixel regression and review overlay. Legal title, wall construction and survey accuracy remain unverified. See the [detail review](qa/cromwell-154-159-review.md).
 - [x] Cromwell 160–162 source recheck: three indicative garden traces and three numbered bay pairs follow their labels. The V-marked space below 161 remains excluded; the `ah/so` annotation is not treated as plot-level tenure evidence. See the [detail review](qa/cromwell-160-162-review.md).
 
@@ -477,3 +478,13 @@ candidate geometry and kept P104 parking unassigned. Added a rejected source
 overlay and a regression that prevents publication while the conflict remains.
 See [the review](qa/cromwell-104-parking-review.md). No production geometry
 changed. `npm run data:check`, all 264 tests, and `npm run build` pass.
+
+### Batch · G2 Cromwell plots 106–107 parking triage · 30 December 2026
+
+Reviewed the source labels and parking row for 106–107 against the registered
+Phase 1 sheet. Trial bay extents cross the tree symbol or approach neighboring
+roof outlines; the raster does not support a reliable plot-specific trace.
+Kept P106/P107 parking unassigned and left P105's pair unchanged. Added a
+rejected overlay and regression. See [the review](qa/cromwell-106-107-parking-review.md).
+No geometry changed. `npm run data:check`, all 264 tests, and `npm run build`
+pass.
