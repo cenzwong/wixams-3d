@@ -274,7 +274,7 @@ export function mountAppUI({
         <summary class="panel-label">Layers &amp; Sunlight</summary>
         <div class="toggle-list">
           <label><input type="checkbox" id="lyr-gardens" checked /> Gardens &amp; landscaping</label>
-          <label><input type="checkbox" id="lyr-fences" /> Indicative fences</label>
+          <label><input type="checkbox" id="lyr-fences" /> Indicative plot edges</label>
           <small>Indicative sales-plan edges only. Legal boundaries may differ.</small>
           <label><input type="checkbox" id="lyr-arch-details" checked /> Architectural facade details</label>
           <label><input type="checkbox" id="lyr-planned" checked /> Proposed / conceptual massing</label>
