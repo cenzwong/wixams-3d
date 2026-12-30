@@ -705,3 +705,9 @@ as a roof survey. Record fit controls, independent checks and the worst
 residual separately, and save the original crop beside the transformed model
 overlay. Keep geometry unchanged while the residual is comparable to the
 shared-wall or roof-edge discrepancy.
+
+For carriageway QA, label `depthM` as penetration inside the assumed
+centreline half-width buffer. It is not building-to-kerb clearance. Pair it
+with the road-linework source, nominal width and plot ID, and require approved
+kerb or survey evidence before moving a footprint. Keep carriageway hits
+separate from kerb-only contacts.

@@ -88,6 +88,7 @@ The [Greenway comparison](qa/greenway-registration.md) improved sheet agreement 
 ### A2 · P0 · Triage roads and missing sheets
 
 - [ ] Review the seven [carriageway flags](qa/geometry-audit-report.md) before the 41 kerb-only contacts. Compare the Vistry seam and Rowan Road spur with approved kerbs. Record measured clearance, source or unresolved reason per ID.
+- [x] Published each of the seven current top-hit buffer depths, nominal road width and linework source in the [road review](qa/remaining-alignment-evidence.md). The values are centreline-buffer penetrations, not surveyed kerb clearance. Keep all seven unresolved pending approved kerb/source revisions; keep the 41 kerb-only contacts separate.
 - [ ] Classify the [12 distant and eight near endpoints](road-topology-report.md) as legitimate ends, access, future connections or confirmed gaps. Preserve cul-de-sacs. Require zero disconnected plan roads and continued Plot 476 connectivity.
 - [ ] Track historical Lakeview and remaining Harrowden Green in the [inventory](site-plan-inventory.md). Record retrieval attempts, drawing number, revision and extent. Keep unavailable areas explicitly unmapped. Verify supersession before enabling any replacement.
 

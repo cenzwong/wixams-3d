@@ -20,6 +20,24 @@ shared coordinate and `closedLoop` classification.
 | V2-BARRATT-189, V2-BARRATT-190 | The east-west Orchid court follows the brown strip on the sales sheet. Obtain kerb edges to resolve the shallow residual against the nominal road width. |
 | V2-BARRATT-193 | The Magnolia approach has been traced locally. Check the shared corner kerb and the matched roof before adjusting the remaining shallow contact. |
 
+The audit's `depthM` is the amount a footprint boundary falls inside the
+assumed road-centreline half-width buffer. It is a modelled contact, not a
+surveyed building-to-kerb clearance. The current top hit per plot is:
+
+| Plot | Road source | Nominal width | Buffer overlap depth | Decision |
+| --- | --- | ---: | ---: | --- |
+| V3-V32-BLDG-29 | Vistry developer plan | 6.8 m | 3.400 m | Hold for matching Vistry and joint-plan revisions at the seam. |
+| V3-GW-HOPKINS-28 | Greenway developer plan | 5.5 m | 2.750 m | Hold for plot identity and west-link kerb evidence. |
+| V2-BARRATT-31P2-4 | OSM | 5.5 m | 1.367 m | Hold until Rowan Road edge is confirmed as carriageway, access or paving. |
+| V2-BARRATT-189 | OSM | 5.5 m | 1.329 m | Hold for Orchid court kerb edge. |
+| V3-V32-BLDG-36 | Vistry developer plan | 5.5 m | 0.944 m | Hold for the north-loop seam and matching source revisions. |
+| V2-BARRATT-190 | OSM | 5.5 m | 0.530 m | Hold for Orchid court kerb edge. |
+| V2-BARRATT-193 | OSM | 5.5 m | 0.523 m | Hold for Magnolia corner kerb and roof check. |
+
+These values rank which cases need review first; none substitutes for an
+approved kerb or survey. There are also 41 kerb-only model contacts, which
+remain separate from this seven-row list.
+
 ## Royal Gardens
 
 The 06253-03 landmark-plots layer contains whole plot boundaries. These are excluded from roof and carriageway checks until separate roof outlines are verified. The former Abbey roof/road flags cannot establish building conflicts.

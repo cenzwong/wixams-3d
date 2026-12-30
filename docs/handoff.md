@@ -32,6 +32,16 @@ four target plot labels, so the shared-edge flags remain open. No geometry
 changed. GitHub Actions run [366](https://github.com/cenzwong/wixams-3d/actions/runs/52814625648)
 passed the full suite, data check, build and Pages deployment.
 
+### A2 road contact queue
+
+The seven current carriageway flags now include the assumed road width,
+modelled centreline-buffer overlap depth and linework source in
+`docs/qa/remaining-alignment-evidence.md`. Those depths do not represent
+surveyed building-to-kerb clearances. Keep all seven flags open until approved
+kerb evidence arrives; keep the 41 kerb-only contacts separate. The external
+search attempt for planning sheets was not run because the connected search
+service has no credits; continue with independent local QA batches.
+
 ### First change · G1 in [#3](https://github.com/cenzwong/wixams-3d/issues/3)
 
 The [alignment report](qa/alignment-batches.md) covers 1,538 records across 15 groups, including garages. It separates linked, garden-only, parking-only, shared-review, review-blocked and unreviewed records. These are evidence-linkage states; they do not certify geometry or measure completed homes.
