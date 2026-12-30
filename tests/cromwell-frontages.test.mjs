@@ -171,6 +171,15 @@ test('Cromwell southern roofs retain separate bays and unverified garden divisio
   }
 });
 
+test('Cromwell plot 104 parking stays unassigned when candidate bays overlap its roof', () => {
+  const details = read('site-details');
+  assert.equal(details.driveways.filter(d => d.plotId === 'V3-TW1-P104' && d.planNumber === 104).length, 0);
+  assert.match(readFileSync('docs/qa/cromwell-104-parking-review.md', 'utf8'),
+    /lower outline overlaps the published P104 roof footprint/);
+  assert.equal(details.driveways.filter(d => d.plotId === 'V3-TW1-P105').length, 2);
+  assert.equal(details.driveways.filter(d => d.plotId === 'V3-TW1-P106').length, 0);
+});
+
 test('Cromwell 117–123 retain separate roofs and indicative gardens', () => {
   const details = read('site-details');
   const plots = read('developer-plans').plots;

@@ -193,6 +193,7 @@ def main():
     lines.extend(['', '## Cromwell 101–104', '',
         'The southern pink row has three roofs beside the brown 104 roof. '
         'The 102 and 103 parking pairs are labelled on the sheet. '
+        'The crop shows two 104 labels beside the brown roof, but the candidate bay polygons overlap the registered P104 roof, so parking remains unassigned; see docs/qa/cromwell-104-parking-review.md. '
         'The red sales line does not establish the 101/102 garden boundary, so their gardens remain untraced. '
         'The 104 garden follows the adjacent mapped roof edge.'])
     lines.extend(['', '## Cromwell 117–123', '',
