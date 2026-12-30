@@ -72,3 +72,10 @@ When a numbered R8/R9 plot has roof and parking labels but no separately
 labelled lawn cell, do not infer a private garden from nearby green pixels.
 Keep labelled bays independent from garden evidence, and test visible,
 withheld and absent garden states explicitly in the reviewed row.
+
+
+Before publishing garden edges from a site-plan transform, compare the local
+fit and independent-check residuals with the width of the garden cells. A
+coarse area-level fit must not be used to place private dividers. Save a
+registered overlay, keep misaligned candidates hidden, and retain separately
+supported plot-labelled bays.

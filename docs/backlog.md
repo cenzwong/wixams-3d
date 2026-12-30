@@ -544,3 +544,15 @@ tests pass.
 ### N2 live Pages browser availability check · 30 December 2026
 
 Revisited the deployed site in the Cloud Chrome browser at the existing source-plans route. The page mounted the SVG fallback; the browser reported no WebGL context and the page contained no canvas. Walking controls therefore were not available in this browser, so the walk, live fence toggle, and collisions remain unverified here. This is a browser capability limit, not evidence that the deployed WebGL build fails. Local SwiftShader interaction checks remain software-renderer evidence only.
+
+
+### Batch · G3 R8 plots 304 and 306–309 registration evidence · 30 December 2026
+
+The source sheet labels lawn cells at 304 and 306–309 and two parking bays at
+each. The existing 304/306/307/308 garden candidates cross neighboring labels
+or the road edge in the registered overlay. The area transform has 5.92 m fit
+RMSE and 5.14 m independent-check RMSE, too coarse for these narrow private
+cells. Kept all four candidates unverified/hidden and 309 untraced; preserved
+the ten labelled bays. Added crop, overlay and regression. No production
+geometry changed. `npm run data:check`, `npm run build`, and all 271 tests
+pass. Obtain local roof controls before tracing these boundaries.

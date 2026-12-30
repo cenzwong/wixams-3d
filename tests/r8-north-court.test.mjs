@@ -47,3 +47,18 @@ test('R8 315–318 retain labelled bays and only evidenced rear lawns', () => {
   assert.ok(d.gardens.some(g => g.plotId === 'V2-BARRATT-317' && g.reviewStatus === 'withheld'), '317 building conflict stays withheld');
   assert.equal(d.gardens.some(g => g.plotId === 'V2-BARRATT-318'), false, '318 has no evidenced garden polygon');
 });
+
+
+test('R8 304 and 306–309 keep labelled parking while coarse garden candidates stay hidden', () => {
+  const d = JSON.parse(readFileSync('public/data/site-details.json', 'utf8'));
+  for (const n of [304, 306, 307, 308, 309]) {
+    const id = `V2-BARRATT-R8-${n}`;
+    assert.deepEqual(d.driveways.filter(x => x.plotId === id && x.bay).map(x => x.bay).sort(), [1, 2], `${n} bays`);
+  }
+  for (const n of [304, 306, 307, 308]) {
+    const candidates = d.gardens.filter(g => g.plotId === `V2-BARRATT-R8-${n}`);
+    assert.ok(candidates.length > 0, `${n} candidate retained for review`);
+    assert.ok(candidates.every(g => g.reviewStatus !== 'indicative'), `${n} garden stays hidden`);
+  }
+  assert.equal(d.gardens.some(g => g.plotId === 'V2-BARRATT-R8-309'), false, '309 has no mapped garden candidate');
+});
