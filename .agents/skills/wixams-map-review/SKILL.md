@@ -79,3 +79,9 @@ fit and independent-check residuals with the width of the garden cells. A
 coarse area-level fit must not be used to place private dividers. Save a
 registered overlay, keep misaligned candidates hidden, and retain separately
 supported plot-labelled bays.
+
+
+For plots aligned from the same plan as a garden trace, compare the traced
+lawn against the registered roof and parking marks in source pixels. If a
+broad fit shifts narrow lawns across roofs, mark those candidates withheld
+with a registration reason and keep their source coordinates for later review.

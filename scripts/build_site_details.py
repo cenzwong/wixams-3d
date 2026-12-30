@@ -2167,6 +2167,11 @@ def review_gardens(data, plots, buildings, segments, cells):
                  any(rc.min_dist_seg_to_seg(a,b,c,d)<half for c,d in edges))
                  for cell in cells(box) for a,b,half,bb,_ in segments.get(cell, ())):
             reason = 'road'
+        if reason is None and g.get('id') in {'GDN-R8-319', 'GDN-R8-320', 'GDN-R8-321', 'GDN-R8-322'}:
+            # The broad R8/R9 sales-sheet registration drifts by several metres
+            # here, placing these narrow candidate lawns over the source roofs.
+            # Keep the digitised references for review until local controls exist.
+            reason = 'registration'
         if reason:
             g.update(reviewStatus='withheld', conflict=reason)
             continue

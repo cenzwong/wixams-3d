@@ -556,3 +556,15 @@ cells. Kept all four candidates unverified/hidden and 309 untraced; preserved
 the ten labelled bays. Added crop, overlay and regression. No production
 geometry changed. `npm run data:check`, `npm run build`, and all 271 tests
 pass. Obtain local roof controls before tracing these boundaries.
+
+
+### Batch · G3 R8 plots 319–322 garden registration correction · 30 December 2026
+
+The sales-plan overlay placed all four public garden candidates across their
+printed roof areas under the current 5.92 m / 5.14 m area registration. Changed
+the pipeline to withhold 319–322 with reason `registration`; the digitised
+candidates remain for review. Preserved the six source-numbered bays on 320–322
+and kept the detached-garage court at 319 unassigned. Added a source crop,
+overlay and regression. A local roof-controlled fit is required before garden
+edges can be restored. `npm run data:check`, `npm run build`, and all 272
+tests pass.
