@@ -27,4 +27,8 @@ This register names every developer/masterplan road endpoint in the topology rep
 
 **Coverage:** 20 endpoint rows across the >10 m and 2.5–10 m review bands. Station Approach contributes two report rows at the same XZ coordinate and is one candidate location, not two separate dead ends. The full coordinates and site-plan IDs remain in [`road-topology-report.md`](../road-topology-report.md) and its JSON source.
 
+### Parcel 3.2 archived layout check
+
+Reviewed the archived [Parcel 3.2 North layout, attachment b](https://bedsarchivescat.bedford.gov.uk/Details/archive/110813735), drawing reference `BorBPC65/4/20 (a–d)`. Sheet B labels Sorrel Lane, Oregano Way, Lovage Drive, Parsley Lane, Thyme Walk, Elderflower Walk and Brookside Road and shows the internal street layout. Its source-to-world fit is 4.17 m RMSE; two held-out checks have 5.76 m RMSE (5.89 m and 5.62 m). The visible approval history does not improve that positional accuracy. This supports that the named layout is present, but is too coarse to resolve kerb clearances, the Greenway seam or sub-metre endpoint gaps. Keep related endpoints unclassified until matching, independently controlled road-edge evidence is available. The archive's plot schedule does not supply surveyed kerb coordinates.
+
 **Next evidence:** approved phase/layout sheets with road edge or kerb geometry for each unresolved endpoint, plus independent alignment controls. Until then, retain all current road geometry.
