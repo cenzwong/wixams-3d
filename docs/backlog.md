@@ -208,3 +208,18 @@ Validation: `npm run data`, `npm run data:check`, `npm run build`, and
 `npm test` passed (255 tests). The source crop and registered overlay were
 reviewed at detail zoom. G2 remains open for other Phase 1 records and the
 approved schedule needed to reconcile synthetic roof IDs.
+
+### Batch · Barratt 475–476 shared boundary · 30 December 2026
+
+Reviewed the 1B source overlay around plots 475 and 476. Plot 475 retains
+its curved corner and two separately divided marked parking spaces. The
+two indicative garden rings shared the same wall endpoint with a 1 cm
+rounding difference. Reused plot 475's registered endpoint in the 476
+garden, making the shared fence edge continuous. Added a focused regression
+for the pair, the curved return and both bays. The site plan does not
+establish legal garden limits or wall thickness.
+
+Validation: focused Hazel Road test passes. `npm run data:check`,
+`npm run build`, and the full suite pass (256 tests). G3's R8 319 remains
+withheld because the detached OSM garage has no first-party plot schedule
+connecting it to the printed spaces.

@@ -1369,6 +1369,10 @@ def trace_hazel_corner(data):
     for number, tail in outlines.items():
         p = homes[number]
         pts = p["footprint"][:2] + tail
+        if number == "476":
+            # The 475/476 source wall is shared. Reuse 475's registered
+            # endpoint to remove the 1 cm independent-rounding mismatch.
+            pts[0] = homes["475"]["footprint"][1]
         area = abs(sum(x*v-u*z for (x,z),(u,v) in zip(pts, pts[1:]+pts[:1])))/2
         data["gardens"].append(dict(id="GDN-1B-"+number, plotId=p["id"], pts=pts,
             areaM2=round(area, 1), sitePlanId=p["sitePlanId"], tone=int(number)%3,

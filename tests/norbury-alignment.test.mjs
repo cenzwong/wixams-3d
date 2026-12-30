@@ -11,7 +11,10 @@ test('1B paired gardens touch rear walls and share a boundary', () => {
     const p = plots.find(p => p.id === id);
     const gs = gardens.filter(g => g.plotId === id);
     assert.equal(gs.length, 1);
-    assert.deepEqual(gs[0].pts.slice(0,2), p.footprint.slice(0,2));
+    const expectedAnchor = n === '476'
+      ? [plots.find(q => q.id === 'V2-BARRATT-475').footprint[1], p.footprint[1]]
+      : p.footprint.slice(0,2);
+    assert.deepEqual(gs[0].pts.slice(0,2), expectedAnchor);
     assert.equal(driveways.filter(d => d.plotId === id && d.bay).length, 2);
     assert.ok(Math.abs(gs[0].areaM2 - ({474:106,475:48,476:78})[n]) < 1);
     const pts = gs[0].pts;
