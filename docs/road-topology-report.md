@@ -38,8 +38,8 @@
 | `rg-north-loop` | Royal Gardens North Loop | `v3-abbey-royal-gardens-svg` | end | 10.0 | Fisherswood Road | `[-341.8, -430.7]` |
 | `v32-lovage-drive` | Lovage Drive | `v3-vistry-parcel32-archives-2025` | end | 9.9 | gv-north-loop | `[-661.5, 31.3]` |
 | `tc-boulevard` | Town Centre Boulevard (Proposed) | `developer_site_plan` | start | 8.9 | osm:tertiary | `[-456.8, -114.1]` |
-| `mp25-station-approach` | Station Approach (Planned 2030) | `masterplan_2025` | end | 8.3 | osm:tertiary | `[-797.3, -294.8]` |
-| `mp25-station-approach` | Station Approach (Planned 2030) | `masterplan_2025` | start | 8.3 | osm:tertiary | `[-797.3, -294.8]` |
+| `mp25-station-approach` | Station Approach (Planned 2030) | `masterplan_2025` | end · closed loop | 8.3 | osm:tertiary | `[-797.3, -294.8]` |
+| `mp25-station-approach` | Station Approach (Planned 2030) | `masterplan_2025` | start · closed loop | 8.3 | osm:tertiary | `[-797.3, -294.8]` |
 | `gv-east-spine` | Greenway View Spine Road | `v3-tilia-hopkins-greenway-view-2025` | start | 7.4 | v32-brookside-road | `[-537.8, -12.3]` |
 | `wg31b-parking-460-464` | — | `developer_site_plan` | end | 3.7 | Rowan Road | `[-273.0, 294.9]` |
 | `wg31b-court-404-409` | — | `developer_site_plan` | start | 3.3 | Rowan Road | `[-238.2, 256.2]` |
