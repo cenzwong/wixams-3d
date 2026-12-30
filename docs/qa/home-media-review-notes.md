@@ -40,3 +40,22 @@ The Oxford and Wixams Falkirk groups remain excluded from media coverage until
 their local variants are supported by first-party evidence. Existing publisher
 links do not establish reuse permission. Screenshots: [desktop](m1-media-resource-desktop.png),
 [mobile](m1-media-resource-mobile.png).
+
+
+## M1 follow-up · DWH apartment identity check · 30 December 2026
+
+ChatGPT Search found third-party pages labelling Willow Grove plots 24, 26,
+28 and 27 as two-bedroom flats under “Wixams Falkirk”. One archived record
+uses Stirling in its description. Current first-party DWH search results
+instead surface three-bedroom and larger houses in the active sales feed; an
+official Plot 32 page identifies a two-bedroom Easthorpe maisonette, not a
+Falkirk apartment. No first-party plot schedule or matching Falkirk plan was
+found for plots 23–28. Keep the existing Falkirk media association unresolved;
+third-party labels and images are not sufficient to assign a type or reuse
+publisher media.
+
+Sources:
+- [Current DWH Willow Grove listings](https://www.dwh.co.uk/new-homes/dev001897-willow-grove/)
+- [DWH Plot 32, Easthorpe maisonette](https://www.dwh.co.uk/new-homes/dev001897-willow-grove/plot-32-h751832/)
+- [Third-party Plot 27 Falkirk listing](https://new-builds.co.uk/properties/plot-27-davidwilson-dev001897-willow-grove-261995)
+- [Third-party Plot 26 flat listing](https://newhomesearch.co.uk/property/bedford/2-bedroom-flat-willow-grove-blo3pjv3yyz)
