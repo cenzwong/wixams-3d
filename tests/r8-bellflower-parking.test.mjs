@@ -151,9 +151,11 @@ test('R8 northern bend keeps marked bays and the detached-garage conflict', () =
     const bays = details.driveways.filter(b => b.plotId === 'V2-BARRATT-' + suffix && b.bay);
     assert.deepEqual(bays.map(b => b.bay).sort(), [1,2], suffix);
   }
-  for (const suffix of ['327','334']) {
+  for (const suffix of ['327']) {
     assert.equal(details.driveways.filter(b => b.plotId === 'V2-BARRATT-' + suffix && b.bay).length, 1);
   }
+  assert.equal(details.driveways.filter(b => b.plotId === 'V2-BARRATT-334' && b.bay).length, 0);
+  assert.equal(details.driveways.filter(b => b.plotId === 'V2-BARRATT-336' && b.bay).length, 3);
   const garden = details.gardens.find(g => g.id === 'GDN-R8-317');
   assert.equal(garden.reviewStatus, 'withheld');
   assert.equal(garden.conflict, 'building');

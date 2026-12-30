@@ -220,3 +220,20 @@ revision remains unknown. It is not an approved boundary or parking schedule.
 No generated geometry changed in this review. Obtain the approved landscape
 and parking plan before describing the lawn or bay outlines as legal or
 exclusive.
+
+## R8 plots 334–337 bay label correction
+
+The [source crop](r8-334-337-source.jpg) and [registered overlay](r8-334-337-overlay.jpg)
+show a source-label mismatch in the old 334 association. The single lower
+space beside plot 334 is printed 336. Reassigned that existing source-pixel
+quadrilateral to 336 without moving its outline. Plot 336 now retains its two
+northern marked spaces plus this lower marked space; plot 334 has no numbered
+bay from this crop. The separate single 335 space and paired 337 spaces stay
+linked to their printed labels.
+
+Plots 335 and 336 retain their indicative lawn traces where the printed lawn
+cells are clear. The 334 and 337 garden edges remain unresolved because this
+sales-sheet crop does not give a clean private boundary around those lawns.
+The sheet has no visible revision identifier, and none of these lines
+establish legal or exclusive allocations. Regression checks preserve the
+reassignment and keep 334's bay count at zero.

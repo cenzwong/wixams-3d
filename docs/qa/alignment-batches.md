@@ -43,7 +43,7 @@ Columns overlap. A numbered bay indicates at least one linked bay. Shared and an
 | tc-urban-civic-26-00991-rem | 6 | 0 | 0 | 0 | 0 | 0 |
 | v2-barratt-31-1b-sales | 61 | 0 | 0 | 61 | 61 | 0 |
 | v2-barratt-31-2b-sales | 149 | 0 | 1 | 147 | 148 | 0 |
-| v2-barratt-r8r9-2025-sales | 142 | 0 | 0 | 105 | 137 | 0 |
+| v2-barratt-r8r9-2025-sales | 142 | 0 | 0 | 105 | 136 | 0 |
 | v2-dwh-barratt-parcel31-ph1 | 114 | 0 | 11 | 0 | 0 | 0 |
 | v2-dwh-barratt-parcel31-ph2 | 204 | 0 | 4 | 10 | 10 | 0 |
 | v2-dwh-willow-grove | 103 | 0 | 1 | 0 | 0 | 0 |

@@ -412,7 +412,6 @@ def trace_r8_numbered_bays(data):
         top=((a[0]+b[0])/2,(a[1]+b[1])/2)
         bottom=((d[0]+c[0])/2,(d[1]+c[1])/2)
         bays[n]=[[a,top,bottom,d],[top,b,c,bottom]]
-    bays[334]=[[(1325,323),(1344,323),(1344,334),(1325,334)]]
     # R8 courts at the bend, each with two printed spaces.
     for n,a,b,c,d in [
         (150,(1554,659),(1572,645),(1588,660),(1569,675)),
@@ -668,6 +667,9 @@ def trace_r8_numbered_bays(data):
     # The neighbouring eastern column belongs to 337.
     bays[336]=[[(1376,201),(1387,201),(1388,225),(1377,225)],
                [(1377,225),(1388,225),(1389,249),(1378,249)]]
+    # The lower space beside the 334 roof is printed 336 on the sheet.
+    # Keep it with 336's two northern spaces; the 334 lawn has no marked bay here.
+    bays[336].append([(1325,323),(1344,323),(1344,334),(1325,334)])
     # One 335 label on the court west of the yellow roof.
     bays[335]=[[(1324,294),(1345,294),(1345,307),(1324,307)]]
     # The eastern column is labelled 337 beside the angled roof.

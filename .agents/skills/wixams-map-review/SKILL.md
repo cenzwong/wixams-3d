@@ -51,3 +51,8 @@ edges and parking marks as separate evidence. Save a registered source overlay
 and add a positive plot fixture plus a withheld neighboring case. If the sheet
 has no revision identifier, record it as unknown; a sales sheet does not
 establish legal garden boundaries or exclusive parking.
+Read each parking number separately from the nearest roof or lawn number. If
+the drawn bay location and printed number suggest different plot associations,
+keep the source-pixel polygon fixed and verify the ID link against the label;
+test both the reassigned plot's count and the neighboring plot's withheld or
+zero-bay state.
