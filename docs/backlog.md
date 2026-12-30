@@ -781,3 +781,8 @@ classification evidence-blocked.
 pass locally. The source links, bedroom counts, asking/status values, and
 category limits are in [Abbey plot/type linkage](qa/abbey-plot-type-linkage.md).
 Full GitHub Actions validation and deployed browser review are pending.
+
+
+### Batch · G2 Phase 2 drawing evidence · 30 December 2026
+
+Reviewed Abbey New Homes’ S24-105-01E draft site layout for Land at Cromwell Place, Wixams 3.4, Phase 2. The 1:500 @ A1 drawing is dated April 2024, Revision E, and includes a 175-home schedule with private and affordable apartments/houses, numbered plots, type labels, garages and parking. It is a strong candidate source for the existing Royal Gardens / Parcel 3.4 records. The boundary layer is inherited from an earlier planning drawing; plot lines do not establish private garden ownership. No model geometry or legacy IDs were changed because the PDF has not yet been registered and independently checked against the existing plan. See [the evidence review](qa/cromwell-phase2-layout-evidence.md). Next: co-register to the approved Parcel 3.4 layout using independent controls, report held-out error, then compare labels and plot identities. Keep BLDG-19/34 and garden boundaries unresolved until that match is demonstrated.
