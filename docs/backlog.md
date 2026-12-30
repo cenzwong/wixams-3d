@@ -39,9 +39,9 @@ The current process can pass every test while leaving large gaps. Separate featu
 
 The [alignment queue](qa/alignment-batches.md) reports 15 unreviewed Cromwell Phase 1 records. Three are already marked Garage (BLDG-6, 27, 30). P101, P102 and P133 have reviewed roofs but no established private lawn. A single status loses this distinction.
 
-- [ ] In scripts/qa_alignment_batches.py separate building use, roof review, garden evidence and bay evidence. Keep a reason and source for each withheld edge. Preserve the current per-plan totals during migration.
-- [ ] Test that garages receive no residential garden tasks, that 101/102 stay unresolved without a boundary drawing, and that 133 appears once without BLDG-24. Check that 108–116 remains one block with nine units.
-- [ ] Regenerate twice. Require identical counts, all 1,538 baseline IDs accounted for and no geometry changes from classification alone. Report future ID splits separately.
+- [x] In scripts/qa_alignment_batches.py separate building use, roof review, garden evidence and bay evidence. Keep a reason and source for each withheld edge. The evidence table now separates ancillary use, shared blocks, garden traces and bays, while per-plan totals retain all 1,538 records.
+- [x] Test that garages receive no residential garden tasks, that 101/102 stay unresolved without a boundary drawing, and that 133 appears once without BLDG-24. Check that 108–116 remains one block with nine units.
+- [x] Regenerate twice. Both `npm run data:check` runs pass with identical generated counts. The coverage test accounts for all 1,538 source IDs; classification did not change geometry. Report future ID splits separately.
 
 ### G2 · P0 · Finish the Cromwell Phase 1 source review
 
@@ -50,6 +50,7 @@ Depends on G1. Inspect BLDG-19 and 34 first, then 14/16/20/23 and 31/32/36 again
 - [ ] Review the 19 garden-only records separately. Start with 117–123. Check the 117 obstruction against OSM and match the remote printed 120–122 bays. Keep visitor spaces and ambiguous arrows unassigned.
 - [ ] Replace superseded envelopes in the same change. Preserve a mapping from old IDs to the source labels. Show every unresolved record with a reason and the next drawing required.
 - [ ] Compare corner, terrace and shared block at context and detail zooms using [overlays](qa/garden-overlays/README.md). Confirm matching SVG and WebGL outlines, no hidden collision walls and no new intersections.
+- [x] Reviewed legacy roofs BLDG-14/16/20/23/31/32/36 against the original Phase 1 sheet. Their footprints overlay roof areas near printed plot labels, but no schedule maps legacy `TW1-*` IDs to those labels. Kept the IDs and geometry unchanged; see the [source crop review](qa/cromwell-identity-review.md). A matching approved plot schedule is still required before relabelling.
 - [x] Cromwell 154–159 source recheck: six indicative garden traces and six numbered bay pairs follow their labels; the nearby V-marked spaces are excluded. Added a source-pixel regression and review overlay. Legal title, wall construction and survey accuracy remain unverified. See the [detail review](qa/cromwell-154-159-review.md).
 - [x] Cromwell 160–162 source recheck: three indicative garden traces and three numbered bay pairs follow their labels. The V-marked space below 161 remains excluded; the `ah/so` annotation is not treated as plot-level tenure evidence. See the [detail review](qa/cromwell-160-162-review.md).
 

@@ -196,7 +196,9 @@ def main():
         'These twelve marked spaces are traced independently and linked to their matching plot labels. '
         'Plot 117 parking remains unassigned; the inspected crops do not establish a similarly clear match for it. '
         'The bay outlines are indicative source-sheet traces, not title or allocated parking boundaries.',
-        '', 'The remaining roof-identity checks are V3-TW1-BLDG-19 and V3-TW1-BLDG-34. '
+        '', 'Legacy roof identity review: BLDG-14, 16, 20, 23, 31, 32 and 36 overlay source roofs near printed labels, but the sheet has no key linking their historic TW1 component IDs to those plot labels. '
+        'Keep those seven mappings unchanged pending an approved schedule; see docs/qa/cromwell-identity-review.md. '
+        'The remaining unreviewed roof-identity checks are V3-TW1-BLDG-19 and V3-TW1-BLDG-34. '
         'BLDG-19 overlaps the region around the shared 117–123 block, and BLDG-34 is near the 114 parking label and an ancillary-looking roof. '
         'The current sheet does not provide a reliable unit schedule for either model ID. '
         'Keep their identities and private boundaries unresolved until an approved plot schedule and matching revision are available.'])
