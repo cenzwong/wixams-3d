@@ -17,6 +17,12 @@ Read docs/qa/alignment-batches.md and the current geometry and road topology rep
 5. For council blocks update the canonical digitised input and corresponding bytes and SHA-256 in data-src/MANIFEST.json. Record source and reasoning. Suppress a duplicate in scripts/apply_unified_layout.py only after matching the source roof and confirming its replacements exist. Keep named neighbouring homes visible.
 6. Record new roads in the canonical input. Share exact junction vertices, distinguish parking aisles and through roads, and confirm any dead end on the sheet. For a closed ring, compare its start/end coordinates before counting endpoint flags; identical endpoints are one junction candidate, not two dead ends.
 
+For road topology review, keep every generated endpoint candidate in a separate
+register with its gap, nearest road and evidence needed. Leave a candidate
+unclassified when approved phase or kerb/layout evidence is absent. Do not
+interpret distance alone as a missing connection or snap road geometry to
+remove a warning. Regression-check the register against the generated report.
+
 Run the release checks. Inspect the actual gardens and numbered bays remaining after reconciliation. A dropped record can make collision totals look better. Check for crossings, positive-area overlap, wall attachment and duplicated fences. Review carriageway and kerb counts separately. Add regression tests for the street, including incorrectly matched neighbours.
 
 In generated evidence tables, report roof, garden and parking independently.

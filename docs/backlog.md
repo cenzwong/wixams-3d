@@ -90,7 +90,8 @@ The [Greenway comparison](qa/greenway-registration.md) improved sheet agreement 
 - [ ] Review the seven [carriageway flags](qa/geometry-audit-report.md) before the 41 kerb-only contacts. Compare the Vistry seam and Rowan Road spur with approved kerbs. Record measured clearance, source or unresolved reason per ID.
 - [x] Published each of the seven current top-hit buffer depths, nominal road width and linework source in the [road review](qa/remaining-alignment-evidence.md). The values are centreline-buffer penetrations, not surveyed kerb clearance. Keep all seven unresolved pending approved kerb/source revisions; keep the 41 kerb-only contacts separate.
 - [x] The A2 road evidence note and strengthened clearance regression pass; GitHub Actions run 368 passed the full suite, reproducible-data check, build and Pages deployment. Approved kerb lines are still needed before changing any flagged geometry.
-- [ ] Classify the [12 distant and eight near endpoints](road-topology-report.md) as legitimate ends, access, future connections or confirmed gaps. Preserve cul-de-sacs. Require zero disconnected plan roads and continued Plot 476 connectivity.
+- [x] Added the [road endpoint review register](qa/road-endpoint-review.md) for all 20 reported endpoint rows. It keeps every endpoint unclassified pending approved phase/layout evidence and identifies Station Approach's two same-coordinate rows as one possible future junction. Regression checks the register/report coverage. No road was changed.
+- [ ] Classify the [12 distant and eight near endpoints](road-topology-report.md) as legitimate ends, access, future connections or confirmed gaps after approved phase/layout evidence is available. Preserve cul-de-sacs. Require zero disconnected plan roads and continued Plot 476 connectivity.
 - [ ] Track historical Lakeview and remaining Harrowden Green in the [inventory](site-plan-inventory.md). Record retrieval attempts, drawing number, revision and extent. Keep unavailable areas explicitly unmapped. Verify supersession before enabling any replacement.
 
 ## [Issue #5](https://github.com/cenzwong/wixams-3d/issues/5) · Navigation and walking
@@ -320,6 +321,19 @@ rows share one coordinate and remain one possible future junction. No road
 was snapped or clipped: the seven contacts still need approved kerb evidence
 or a per-record source-backed disposition, and endpoints remain candidates
 until phased layouts establish whether each is a legitimate end or a gap.
+
+### A2 endpoint review register · 30 December 2026
+
+Added `docs/qa/road-endpoint-review.md` to account for all 12 >10 m and eight
+2.5–10 m endpoint rows. It records nearest-road and gap values from the
+generated topology report, marks them unclassified until approved phase and
+kerb/layout evidence is available, and treats the identical Station Approach
+start/end coordinates as one possible future junction location. The focused
+road-loop regression verifies all 20 records and both dispositions. The focused
+road tests, build and reproducible-data check passed locally. The full local
+suite passed 58/61; its three Python-spawning checks are blocked by this
+workspace's `spawnSync python3 EPERM` restriction. No road geometry changed.
+Pages validation for this documentation/test-only commit is pending.
 
 ### M1 media attribution and matching · 30 December 2026
 

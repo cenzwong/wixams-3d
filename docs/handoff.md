@@ -38,11 +38,16 @@ The seven current carriageway flags now include the assumed road width,
 modelled centreline-buffer overlap depth and linework source in
 `docs/qa/remaining-alignment-evidence.md`. Those depths do not represent
 surveyed building-to-kerb clearances. Keep all seven flags open until approved
-kerb evidence arrives; keep the 41 kerb-only contacts separate. The external
-search attempt for planning sheets was not run because the connected search
-service has no credits; continue with independent local QA batches.
-GitHub Actions run [368](https://github.com/cenzwong/wixams-3d/actions/runs/52815691446)
-passed the full suite, data check, build and Pages deployment.
+kerb evidence arrives; keep the 41 kerb-only contacts separate. The new
+[endpoint register](qa/road-endpoint-review.md) lists all 20 topology candidates
+and leaves them unclassified until approved phase/layout evidence is available.
+Station Approach's two rows share one coordinate and remain one possible future
+junction location. No geometry changed. Targeted road tests, build and data
+check pass locally. The full local suite passes 58/61; three Python-spawning
+checks hit the cloud workspace's `spawnSync python3 EPERM` restriction. The
+preceding published A2 contact batch passed Pages run
+[369](https://github.com/cenzwong/wixams-3d/actions/runs/52816043738); this
+register's deployment check is pending.
 
 ### First change · G1 in [#3](https://github.com/cenzwong/wixams-3d/issues/3)
 
