@@ -1,14 +1,14 @@
 # Wixams 3D backlog · 29 December 2026
 
-## Project status and next work · 30 December 2026, 23:38 UTC
+## Project status and next work · 30 December 2026, 23:50 UTC
 
-[Commit 72770c6](https://github.com/cenzwong/wixams-3d/commit/72770c6701d34405f145bd1acd0d84e10ca51044) passed Pages run [459](https://github.com/cenzwong/wixams-3d/actions/runs/52863654737): the reproducible data check, full test suite, static build and Pages deployment all succeeded. The deployed SVG budget panel was keyboard-reviewed: a £100/ft² cap showed “No matches. Try wider limits.” while retaining 50 records with insufficient evidence before the budget limits; restoring £340/ft² returned Plot 68 as a possible match. Focus was visibly outlined. Six issues remain open. The dated workload table below is historical.
+[Commit 1c5b92b](https://github.com/cenzwong/wixams-3d/commit/1c5b92b969cb2e8f6df1c230e12fa8fc17b2ca4e) passed Pages run [460](https://github.com/cenzwong/wixams-3d/actions/runs/52864906719): reproducible data check, full test suite, static build and deployment succeeded. The live desktop SVG budget panel passed the keyboard/empty-state review: £100/ft² showed “No matches. Try wider limits.” and kept 50 insufficient-evidence records separate; £340/ft² restored Plot 68 as a possible match. Focus was visibly outlined. Six issues remain open. The dated workload table below is historical.
 
 Keep the original delivery order. Continue independent UI/data work while leaving evidence-dependent geometry and estimates unresolved. Record physical touch, screen-reader, GPU WebGL and walking checks separately from SVG and software-renderer results.
 
 ### [#3](https://github.com/cenzwong/wixams-3d/issues/3) G1–G3 · Garden and parking evidence
 
-G1 queue checks pass. Keep the eight unresolved garden references in review. For G2, match the approved Cromwell schedule to BLDG-19/34 and obtain the private divider at 101/102. The Phase 2 draft cannot resolve Phase 1 identities. For G3, obtain the garage schedule for R8 319 and the boundary sheet for 156–170. Preserve six labelled bays at 320–322.
+G1 queue checks pass. Keep the eight unresolved garden references in review. For G2, match the approved Cromwell schedule to BLDG-19/34 and obtain the private divider at 101/102. The Phase 2 draft cannot resolve Phase 1 identities. For G3, obtain the garage schedule for R8 319 and the boundary sheet for 156–170. Preserve six labelled bays at 320–322. A third-party planning index now surfaces R8 application CB/26/02261/DOC (condition 2 under CB/22/02553/RM) as granted, but the council decision and drawing attachments were not retrieved; treat it as a source-retrieval lead, not geometry evidence.
 
 - [ ] Attach the drawing number, revision, plot crosswalk and two zoom levels for each affected row. Check intersections and compare SVG and WebGL edges before release.
 
