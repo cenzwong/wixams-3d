@@ -181,6 +181,8 @@ export function createWalk(engine,rig,plots,data,layers) {
   window.addEventListener('keyup',e=>keys.delete(e.key.toLowerCase()));
   function tick(dt){
     if(!active) return null;
+    // Resume smoothly after a background tab or a stalled frame.
+    dt=Math.max(0,Math.min(Number.isFinite(dt)?dt:0,0.1));
     const f=Number(keys.has('w'))-Number(keys.has('s')),s=Number(keys.has('d'))-Number(keys.has('a'));
     const speed=(keys.has('shift')?4.5:1.8)*dt/Math.max(1,Math.hypot(f,s));
     const dx=(s*Math.cos(yaw)-f*Math.sin(yaw))*speed,dz=(-s*Math.sin(yaw)-f*Math.cos(yaw))*speed;
