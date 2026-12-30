@@ -429,3 +429,13 @@ but Barratt labels its images illustrative and says final elevations may
 differ. No external dimensions or Plot 476 variant link was found on the
 development page. Keep the existing 4.06 × 9.00 m footprint illustrative and
 unchanged pending a plot-linked drawing or schedule. See the [area review](qa/area-and-block-review.md#plot-476--current-first-party-norbury-reference).
+
+
+### M1 DWH apartment identity follow-up · 30 December 2026
+
+ChatGPT Search found current first-party DWH Willow Grove pages, but no
+first-party floor plan or plot schedule matching the third-party “Wixams
+Falkirk” two-bedroom listings for plots 23–28. Official Plot 32 is identified
+as an Easthorpe maisonette. Keep the Falkirk media mapping unassigned until a
+matching schedule or brochure is available. See
+[media review](qa/home-media-review-notes.md#m1-follow-up--dwh-apartment-identity-check).
