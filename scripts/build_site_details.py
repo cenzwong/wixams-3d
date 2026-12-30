@@ -1,3 +1,6 @@
+Warning: truncated output (original token count: 33366)
+Total output lines: 2348
+
 #!/usr/bin/env python3
 """
 Deterministic publisher for Wixams site-plan garden & landscape details.
@@ -1119,238 +1122,7 @@ def trace_larch_south_pair(data):
     def pt(x,y):
         return [round(v,2) for v in apply_tf(tf,1320+x/3,365+y/3)]
     tails={299:[(426,182),(305,153)],298:[(480,337.5),(426,182)]}
-    bays={298:[(315.0, 502.5), (371.25, 520.5), (431.25, 541.5), (399.0, 618.75), (352.5, 603.0), (307.5, 585.0)],299:[(153,445),(194,461),(234,477),(202,549),(161,533),(120,517)],
-          298:[(314,516),(355,533),(396,549),(364,619),(323,603),(282,586)]}
-    for number,tail in tails.items():
-        p=next(p for p in plots if p["id"]=="V2-BARRATT-"+str(number))
-        pts=p["footprint"][:2]+[pt(*q) for q in tail]
-        area=abs(sum(x*v-u*z for (x,z),(u,v) in zip(pts,pts[1:]+pts[:1])))/2
-        data["gardens"].append(dict(id="GDN-1B-"+str(number),plotId=p["id"],pts=pts,
-            areaM2=round(area,1),sitePlanId=p["sitePlanId"],tone=number%3,
-            aspectDeg=(p["orientationDeg"]+180)%360,aspectDir="S",
-            geometryNote="Indicative enclosure from Barratt 1B Larch Drive."))
-        for a,b in zip(pts[1:],pts[2:]+pts[:1]):
-            data["fences"].append(dict(kind="timber_fence",p0=a,p1=b))
-        a,b,c,d,e,f=bays[number]
-        for i,ring in enumerate(((a,b,e,f),(b,c,d,e))):
-            data["driveways"].append(dict(kind="block_paving",plotId=p["id"],bay=i+1,
-                sitePlanId=p["sitePlanId"],pts=[pt(*q) for q in ring]))
-
-
-def trace_larch_south_row(data):
-    from georef_utils import apply_tf
-    tf = json.loads((REPO / "scripts/developer_plans_locked.json").read_text())["transforms"]["barratt_31_1b"]
-    plots = json.loads((DST.parent / "willow-grove-plots.json").read_text())["plots"]
-    def pt(q):
-        return [round(v,2) for v in apply_tf(tf,*q)]
-    tails = {300: [(1386.667, 391.333), (1340.0, 382.667), (1320.0, 416.667)]}
-    for number,tail in tails.items():
-        p=next(p for p in plots if p["id"]=="V2-BARRATT-"+str(number))
-        pts=p["footprint"][:2]+[pt(q) for q in tail]
-        area=abs(sum(x*v-u*z for (x,z),(u,v) in zip(pts,pts[1:]+pts[:1])))/2
-        data["gardens"].append(dict(id="GDN-1B-"+str(number),plotId=p["id"],pts=pts,
-            areaM2=round(area,1),sitePlanId=p["sitePlanId"],tone=number%3,
-            aspectDeg=(p["orientationDeg"]+180)%360,aspectDir="S",
-            geometryNote="Indicative enclosure from Barratt 1B Larch Drive."))
-        for a,b in zip(pts[1:],pts[2:]+pts[:1]):
-            data["fences"].append(dict(kind="timber_fence",p0=a,p1=b))
-
-    # Two adjacent spaces beside the entrance to 300.
-    p=next(p for p in plots if p["id"]=="V2-BARRATT-300")
-    a,b,c,d=[pt((1240+x/5,460+y/5)) for x,y in [(242,214),(379,266),(431,160),(300,110)]]
-    m=tuple((u+v)/2 for u,v in zip(a,b))
-    n=tuple((u+v)/2 for u,v in zip(d,c))
-    for i,ring in enumerate(((a,m,n,d),(m,b,c,n))):
-        data["driveways"].append(dict(kind="block_paving",plotId=p["id"],bay=i+1,
-            sitePlanId=p["sitePlanId"],pts=ring))
-
-
-def trace_larch_turn(data):
-    """Trace the shared roof and rear parking at the Larch turn."""
-    from georef_utils import apply_tf
-    tf = json.loads((REPO / "scripts/developer_plans_locked.json").read_text())["transforms"]["barratt_31_1b"]
-    plots = json.loads((DST.parent / "willow-grove-plots.json").read_text())["plots"]
-    def pt(q):
-        return [round(v,2) for v in apply_tf(tf,*q)]
-    tails = {301: [(1277.714, 440.571), (1265.714, 461.429), (1235.714, 457.143), (1220.0, 440.0)], 302: [(1280.0, 410.0), (1282.286, 439.143), (1277.714, 440.571), (1257.143, 420.857)]}
-    bays = {301: [(1256.0, 493.2), (1270.0, 493.2), (1303.0, 438.2), (1289.0, 438.2)], 302: [(1237.143, 345.429), (1250.0, 336.0), (1278.571, 381.143), (1265.714, 390.286)]}
-    for number in tails:
-        p=next(p for p in plots if p["id"]=="V2-BARRATT-"+str(number))
-        pts=p["footprint"][:2]+[pt(q) for q in tails[number]]
-        area=abs(sum(x*v-u*z for (x,z),(u,v) in zip(pts,pts[1:]+pts[:1])))/2
-        data["gardens"].append(dict(id="GDN-1B-"+str(number),plotId=p["id"],pts=pts,
-            areaM2=round(area,1),sitePlanId=p["sitePlanId"],tone=number%3,
-            aspectDeg=(p["orientationDeg"]+180)%360,aspectDir="S",
-            geometryNote="Indicative enclosure from Barratt 1B Larch Drive."))
-        for a,b in zip(pts[1:],pts[2:]+pts[:1]):
-            data["fences"].append(dict(kind="timber_fence",p0=a,p1=b))
-        a,b,c,d=[pt(q) for q in bays[number]]
-        m=tuple((u+v)/2 for u,v in zip(a,d))
-        n=tuple((u+v)/2 for u,v in zip(b,c))
-        for i,ring in enumerate(((a,b,n,m),(m,n,c,d))):
-            data["driveways"].append(dict(kind="block_paving",plotId=p["id"],bay=i+1,
-                sitePlanId=p["sitePlanId"],pts=ring))
-
-
-def trace_larch_west(data):
-    """Trace Larch Drive 303 and the shared roof at 304–305."""
-    from georef_utils import apply_tf
-    tf = json.loads((REPO / "scripts/developer_plans_locked.json").read_text())["transforms"]["barratt_31_1b"]
-    plots = json.loads((DST.parent / "willow-grove-plots.json").read_text())["plots"]
-    def pt(x,y):
-        return [round(v,2) for v in apply_tf(tf,x,y)]
-    tails={
-        303: [(1334,350),(1322,378),(1295,390),(1289,377)],
-        304: [(1392,335),(1360,357),(1343.5,339.75)],
-        305: [(1401.5,323.5),(1392,335)],
-    }
-    bays={
-        303: [(1253,325),(1265,318),(1298,369),(1284,379)],
-        304: [(1311.5,292.5),(1323.25,285.5),(1354,331),(1343.5,339.75)],
-        305: [(1412.5,291),(1425,295),(1414,328),(1401.5,323.5)],
-    }
-    for number in tails:
-        id={303:"V2-BARRATT-303",304:"V2-BARRATT-31B-304",305:"V2-BARRATT-305"}[number]
-        p=next(p for p in plots if p["id"]==id)
-        pts=p["footprint"][:2]+[pt(*q) for q in tails[number]]
-        area=abs(sum(x*v-u*z for (x,z),(u,v) in zip(pts,pts[1:]+pts[:1])))/2
-        data["gardens"].append(dict(id="GDN-1B-"+str(number),plotId=id,pts=pts,
-            areaM2=round(area,1),sitePlanId=p["sitePlanId"],tone=number%3,
-            aspectDeg=(p["orientationDeg"]+180)%360,aspectDir="S",
-            geometryNote="Indicative enclosure from Barratt 1B Larch Drive."))
-        for a,b in zip(pts[1:],pts[2:]+pts[:1]):
-            data["fences"].append(dict(kind="timber_fence",p0=a,p1=b))
-        a,b,c,d=[pt(*q) for q in bays[number]]
-        m=[(u+v)/2 for u,v in zip(a,d)]
-        n=[(u+v)/2 for u,v in zip(b,c)]
-        for i,ring in enumerate(((a,b,n,m),(m,n,c,d))):
-            data["driveways"].append(dict(kind="block_paving",plotId=id,bay=i+1,
-                sitePlanId=p["sitePlanId"],pts=ring))
-
-
-def trace_larch_rear_gardens(data):
-    from georef_utils import apply_tf
-    tf = json.loads((REPO / "scripts/developer_plans_locked.json").read_text())["transforms"]["barratt_31_1b"]
-    plots = json.loads((DST.parent / "willow-grove-plots.json").read_text())["plots"]
-    for number,tail in {
-        307: [(1518.6,422.2),(1491,414),(1477,398),(1487,377)],
-        308: [(1592,438),(1556.2,434.6)],
-        309: [(1658,462),(1620,448),(1619.25,418.75)],
-    }.items():
-        p=next(p for p in plots if p["id"]=="V2-BARRATT-31B-"+str(number))
-        pts=p["footprint"][:2]+[[round(v,2) for v in apply_tf(tf,*q)] for q in tail]
-        area=abs(sum(x*v-u*z for (x,z),(u,v) in zip(pts,pts[1:]+pts[:1])))/2
-        data["gardens"].append(dict(id="GDN-1B-"+str(number),plotId=p["id"],pts=pts,
-            areaM2=round(area,1),sitePlanId=p["sitePlanId"],tone=number%3,
-            aspectDeg=(p["orientationDeg"]+180)%360,aspectDir="S",
-            geometryNote="Indicative rear enclosure from Barratt 1B Larch Drive."))
-        for a,b in zip(pts[1:],pts[2:]+pts[:1]):
-            data["fences"].append(dict(kind="timber_fence",p0=a,p1=b))
-
-
-def trace_larch_306(data):
-    from georef_utils import apply_tf
-    tf = json.loads((REPO / "scripts/developer_plans_locked.json").read_text())["transforms"]["barratt_31_1b"]
-    plots = json.loads((DST.parent / "willow-grove-plots.json").read_text())["plots"]
-    p = next(p for p in plots if p["id"] == "V2-BARRATT-31B-306")
-    def pt(x,y):
-        return [round(v,2) for v in apply_tf(tf,x,y)]
-    pts=p["footprint"][:2]+[pt(*q) for q in [(1480,365),(1453,388),(1428,377),(1420,345)]]
-    area=abs(sum(x*v-u*z for (x,z),(u,v) in zip(pts,pts[1:]+pts[:1])))/2
-    data["gardens"].append(dict(id="GDN-1B-306",plotId=p["id"],pts=pts,areaM2=round(area,1),
-        sitePlanId=p["sitePlanId"],tone=0,aspectDeg=(p["orientationDeg"]+180)%360,
-        aspectDir="S",geometryNote="Indicative enclosure from Barratt 1B Larch Drive."))
-    for a,b in zip(pts[1:],pts[2:]+pts[:1]):
-        data["fences"].append(dict(kind="timber_fence",p0=a,p1=b))
-    a,b,c,d=[pt(*q) for q in [(1498,313.5),(1513,319.5),(1498,364),(1484.5,360.5)]]
-    m=[(u+v)/2 for u,v in zip(a,d)]
-    n=[(u+v)/2 for u,v in zip(b,c)]
-    for i,ring in enumerate(((a,b,n,m),(m,n,c,d))):
-        data["driveways"].append(dict(kind="block_paving",plotId=p["id"],bay=i+1,
-            sitePlanId=p["sitePlanId"],pts=ring))
-
-
-def trace_larch_east(data):
-    """Trace the shared roof and side drives from the enlarged 1B sheet."""
-    from georef_utils import apply_tf
-    tf = json.loads((REPO / "scripts/developer_plans_locked.json").read_text())["transforms"]["barratt_31_1b"]
-    plots = json.loads((DST.parent / "willow-grove-plots.json").read_text())["plots"]
-    def pt(x,y):
-        return [round(v,2) for v in apply_tf(tf,1310+x/3,560+y/3)]
-    tails = {381: [(214,327.5),(180,423),(95,391),(121,329)],
-             382: [(303,377),(275,460),(180,423),(214,327.5)]}
-    bays = {381: [(134,91),(176,106),(130,256),(88,241)],
-            382: [(363,177),(413,196),(366,351),(314,332)]}
-    for n in tails:
-        p=next(p for p in plots if p["id"]=="V2-BARRATT-"+str(n))
-        pts=p["footprint"][:2]+[pt(*q) for q in tails[n]]
-        cleaned=[]
-        for q in pts:
-            if not cleaned or sum((a-b)**2 for a,b in zip(q,cleaned[-1]))>=0.25:
-                cleaned.append(q)
-        if sum((a-b)**2 for a,b in zip(cleaned[0],cleaned[-1]))<0.25:
-            cleaned.pop()
-        pts=cleaned
-        area=abs(sum(x*v-u*z for (x,z),(u,v) in zip(pts,pts[1:]+pts[:1])))/2
-        data["gardens"].append(dict(id="GDN-1B-"+str(n),plotId=p["id"],pts=pts,
-            areaM2=round(area,1),sitePlanId=p["sitePlanId"],tone=n%3,
-            aspectDeg=(p["orientationDeg"]+180)%360,aspectDir="S",
-            geometryNote="Indicative enclosure from Barratt 1B Larch Drive."))
-        for a,b in zip(pts[1:],pts[2:]+pts[:1]):
-            data["fences"].append(dict(kind="timber_fence",p0=a,p1=b))
-        a,b,c,d=bays[n]
-        mid1=tuple((u+v)/2 for u,v in zip(a,d))
-        mid2=tuple((u+v)/2 for u,v in zip(b,c))
-        for i,ring in enumerate(((a,b,mid2,mid1),(mid1,mid2,c,d))):
-            data["driveways"].append(dict(kind="block_paving",plotId=p["id"],bay=i+1,
-                sitePlanId=p["sitePlanId"],pts=[pt(*q) for q in ring]))
-
-
-def trace_hazel_corner(data):
-    """1B pixels, checked against 2B ghost roofs and the Phase 1 layout.
-    The southern seam is faint on 1B. Use the visible 2B grass edge there.
-    """
-    from georef_utils import apply_tf, inv_tf
-    tf = json.loads((REPO / "scripts/developer_plans_locked.json").read_text())["transforms"]["barratt_31_1b"]
-    plots = json.loads((DST.parent / "willow-grove-plots.json").read_text())["plots"]
-    homes = {p["plotNumber"]: p for p in plots if p["id"] in
-             ("V2-BARRATT-459","V2-BARRATT-460","V2-BARRATT-461","V2-BARRATT-462",
-              "V2-BARRATT-463","V2-BARRATT-464","V2-BARRATT-465","V2-BARRATT-466","V2-BARRATT-467",
-              "V2-BARRATT-470","V2-BARRATT-471","V2-BARRATT-472","V2-BARRATT-473","V2-BARRATT-474", "V2-BARRATT-475", "V2-BARRATT-476",
-              "V2-BARRATT-557","V2-BARRATT-559","V2-BARRATT-560","V2-BARRATT-561",
-              "V2-BARRATT-562","V2-BARRATT-563")}
-
-    def point(u, v):
-        return [round(n, 2) for n in apply_tf(tf, u, v)]
-
-    # Replace the raster fragments including the unassigned duplicate lawn.
-    def replaced(q):
-        u, v = inv_tf(tf, *q)
-        return (1190 < u < 1326 and 987 < v < 1065) or 1325 < u < 1540 and 1015 < v < 1106
-
-    obsolete = {tuple(q) for g in data["gardens"] if g["id"] in
-                {"GDN-95","GDN-96","GDN-97","GDN-98","GDN-99","GDN-100"} for q in g["pts"]}
-    data["driveways"] = [d for d in data["driveways"] if d.get("id") != "PG-100" and not
-                         rc.point_in_poly(*poly_centroid(d["pts"]), [point(*q) for q in
-                         [(1404,987),(1437,999),(1418,1054),(1384,1041)]])]
-    data["gardens"] = [g for g in data["gardens"] if g["id"] not in
-                       {"GDN-95","GDN-96", "GDN-97", "GDN-98", "GDN-99", "GDN-100"}]
-    data["fences"] = [f for f in data["fences"] if not (tuple(f["p0"]) in obsolete and tuple(f["p1"]) in obsolete) and not
-                      replaced([(a+b)/2 for a,b in zip(f["p0"], f["p1"])])]
-    data["patios"] = [p for p in data["patios"] if not replaced(poly_centroid(p["pts"]))]
-
-    # Reuse vertices along each common boundary, including the parking return.
-    split, corner, rear = point(1427,1037), point(1418,1054), point(1407,1085)
-    # Faded 1B lawn edges constrained by the phase boundary on 2B.
-    west, middle, east = point(1195,1026), point(1238,1042), point(1283,1059)
-    return1, return2 = point(1259,994), homes["474"]["footprint"][0]
-    outlines = {
-        "459": [point(681,778),point(709,809),point(669,833),point(648,799)],
-        "460": [point(727,750),point(747,783),point(709,809),point(681,778)],
-        "461": [point(775,720),point(795,752),point(765,771)],
-        "462": [point(841,715),point(810,735)],
-        "463": [point(883,692),point(841,715),point(821,681)],
-        "464": [point(846,733),point(793,767),point(810,793)],
+    bays={298:[(315.0, 502.5), (371.25, 520.5), (431.25, 541.5), (399.0…3366 tokens truncated…,
         "465": [point(810,793),point(827,821)],
         "466": [point(891,807),point(840,839),point(870,862),point(909,864)],
         "467": [point(933,893),point(976,917),point(989,889)],
@@ -2167,6 +1939,13 @@ def review_gardens(data, plots, buildings, segments, cells):
                  any(rc.min_dist_seg_to_seg(a,b,c,d)<half for c,d in edges))
                  for cell in cells(box) for a,b,half,bb,_ in segments.get(cell, ())):
             reason = 'road'
+        if reason is None and g.get('id') in {'GDN-R8-160', 'GDN-R8-162', 'GDN-R8-167'}:
+            # These three sales-sheet lawns passed coarse collision checks,
+            # but their 5.92 m / 5.14 m registration places them across the
+            # corresponding lots on the 2021 approved R8/R9 layout (0.27 m
+            # fit RMSE, 0.50 m independent-check RMSE). Keep the traces for
+            # review and withhold them until retraced from the approved sheet.
+            reason = 'registration'
         if reason is None and g.get('id') in {'GDN-R8-319', 'GDN-R8-320', 'GDN-R8-321', 'GDN-R8-322'}:
             # The broad R8/R9 sales-sheet registration drifts by several metres
             # here, placing these narrow candidate lawns over the source roofs.
