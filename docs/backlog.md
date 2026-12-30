@@ -51,6 +51,7 @@ Depends on G1. Inspect BLDG-19 and 34 first, then 14/16/20/23 and 31/32/36 again
 - [ ] Replace superseded envelopes in the same change. Preserve a mapping from old IDs to the source labels. Show every unresolved record with a reason and the next drawing required.
 - [ ] Compare corner, terrace and shared block at context and detail zooms using [overlays](qa/garden-overlays/README.md). Confirm matching SVG and WebGL outlines, no hidden collision walls and no new intersections.
 - [x] Cromwell 154–159 source recheck: six indicative garden traces and six numbered bay pairs follow their labels; the nearby V-marked spaces are excluded. Added a source-pixel regression and review overlay. Legal title, wall construction and survey accuracy remain unverified. See the [detail review](qa/cromwell-154-159-review.md).
+- [x] Cromwell 160–162 source recheck: three indicative garden traces and three numbered bay pairs follow their labels. The V-marked space below 161 remains excluded; the `ah/so` annotation is not treated as plot-level tenure evidence. See the [detail review](qa/cromwell-160-162-review.md).
 
 ### G3 · P0 · Willow Grove and remaining rows
 
@@ -440,6 +441,11 @@ excluded. The source overlay and source-pixel regression are in
 [the review](qa/cromwell-154-159-review.md). No production geometry changed.
 The drawing remains illustrative, with 2.26 m fit RMSE and no independent
 checkpoints. `npm run data:check`, `npm run build`, and all 263 tests pass.
+
+Extended the same source-pixel fixture to plots 160–162. The east-side pairs
+for 160 and 161 and the transverse pair for 162 align to the printed labels;
+the V-marked space below 161 remains outside all traced bays. Added a separate
+detail crop and review note. No production geometry changed.
 
 ### Batch · A2 Station Approach loop triage · 30 December 2026
 

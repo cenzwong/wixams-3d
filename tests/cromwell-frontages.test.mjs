@@ -62,7 +62,7 @@ test('Cromwell east terraces retain individual roofs and numbered bays', () => {
   }
 });
 
-test('Cromwell 154–159 garden traces and numbered bay pairs follow the source sheet', () => {
+test('Cromwell 154–162 garden traces and numbered bay pairs follow the source sheet', () => {
   const details = read('site-details');
   const tf = JSON.parse(readFileSync('scripts/developer_plans_locked.json', 'utf8'))
     .transforms.taylor_wimpey_ph1;
@@ -73,6 +73,9 @@ test('Cromwell 154–159 garden traces and numbered bay pairs follow the source 
     157: [[610, 750, 635, 764], [609, 763, 634, 775]],
     158: [[607, 777, 633, 790], [606, 790, 632, 804]],
     159: [[550, 821, 588, 839], [589, 825, 630, 843]],
+    160: [[596, 848, 622, 864], [594, 861, 620, 877]],
+    161: [[591, 878, 618, 894], [589, 891, 616, 907]],
+    162: [[538, 922, 575, 938], [574, 929, 610, 948]],
   };
   const toPixel = ([x, z]) => {
     const a = tf.a, b = tf.b, dx = x - tf.tx, dz = z - tf.ty, det = a * a + b * b;
@@ -98,13 +101,18 @@ test('Cromwell 154–159 garden traces and numbered bay pairs follow the source 
         `plot ${n} bay ${i + 1} source bounds ${bounds.join(',')}`);
     }
   }
-  const vMarkedSpace = { x0: 610, y0: 699, x1: 643, y1: 718 };
-  for (const d of details.driveways.filter(d => /^V3-TW1-P15[4-9]$/.test(d.plotId))) {
+  const vMarkedSpaces = [
+    { x0: 610, y0: 699, x1: 643, y1: 718 },
+    { x0: 602, y0: 909, x1: 632, y1: 927 },
+  ];
+  for (const d of details.driveways.filter(d => /^V3-TW1-P(?:15[4-9]|16[0-2])$/.test(d.plotId))) {
     const pixels = d.pts.map(toPixel);
     const x0 = Math.min(...pixels.map(p => p[0])), x1 = Math.max(...pixels.map(p => p[0]));
     const y0 = Math.min(...pixels.map(p => p[1])), y1 = Math.max(...pixels.map(p => p[1]));
-    assert.ok(x1 <= vMarkedSpace.x0 || x0 >= vMarkedSpace.x1 || y1 <= vMarkedSpace.y0 || y0 >= vMarkedSpace.y1,
-      `plot ${d.planNumber} bay ${d.bay} overlaps the V-marked space`);
+    for (const v of vMarkedSpaces) {
+      assert.ok(x1 <= v.x0 || x0 >= v.x1 || y1 <= v.y0 || y0 >= v.y1,
+        `plot ${d.planNumber} bay ${d.bay} overlaps a V-marked space`);
+    }
   }
 });
 

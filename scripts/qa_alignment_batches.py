@@ -172,8 +172,8 @@ def main():
     lines.extend(['', '## Cromwell eastern terraces', '',
         'Plots 154–162 replace three merged raster envelopes. Gardens follow the green areas to the west. '
         'The 156, 159 and 162 pairs are transverse bays south of their roofs. The remaining pairs lie east of the roofs. '
-        'The 154–159 detail review confirms the six plot links and leaves nearby V-marked spaces unassigned; '
-        'see [the source overlay and checks](cromwell-154-159-review.md).'])
+        'The 154–159 and 160–162 detail reviews confirm the nine plot links and leave nearby V-marked spaces unassigned; '
+        'see [154–159](cromwell-154-159-review.md) and [160–162](cromwell-160-162-review.md).'])
     lines.extend(['', '## Cromwell southern court', '',
         'The three roofs at 125–127 are traced separately. Six numbered bays sit across the path from the gardens. '
         'Visitor spaces on the road remain unassigned. The adjacent 128–130 roofs and six labelled bays are also traced.'])
