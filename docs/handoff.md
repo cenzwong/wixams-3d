@@ -10,7 +10,7 @@ Latest source validation passes `npm run build`, `npm run data:check`, and all 2
 
 The latest B1/M1 source search found Abbey Royal Gardens' public house-type page and a separate 2024 Abbey layout schedule. The page has named type bedrooms and advertised starting prices; the candidate schedule includes affordable bedroom mix. Neither source is currently tied to the model's `RG-*` records, and the schedules do not match cleanly. Keep both as development-level evidence only until a revision and plot mapping are proven; see the [backlog review](backlog.md).
 
-For the documentation-only source review, `npm run build` and `npm run data:check` passed. The current full suite reports 57/60: `alignment-overlays`, `conflict-register` and `frontage-inspector` fail with generic output. Their direct Python commands and conflict-register coverage checks pass; investigate the Node test wrappers separately. No visual regression was applicable to this documentation-only change.
+For the documentation-only source review, `npm run build`, `npm run data:check` and all 262 tests passed. The first sandboxed test run could not spawn Python (`EPERM`); rerunning with child-process execution enabled passed. No visual regression was applicable to this documentation-only change.
 
 ### First change · G1 in [#3](https://github.com/cenzwong/wixams-3d/issues/3)
 
