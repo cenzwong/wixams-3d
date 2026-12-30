@@ -529,6 +529,22 @@ decision notice and approved layout from both planning registers; keep
 Harrowden geometry unmapped until those sheets and their extent are verified.
 See the [source review](qa/harrowden-source-review.md).
 
+### Batch · G3 R8 source-row review · 30 December 2026
+
+Reviewed source and registered overlays for 205–210, 265–271, 304–309,
+310–314, 315–318, 319–322, 327–329 and 330–337. Kept individually numbered
+bays where the sales-sheet labels support them. Withheld lawn candidates that
+cross labelled parking, lack clear private dividers, or rely on a registration
+too coarse for the narrow garden cells. Corrected the lower bay beside 334 to
+plot 336; 319's detached-garage identity remains unresolved. See the row-level
+records in [R8 parking and garden source review](qa/r8-parking-source-review.md).
+
+`npm run data`, `npm run data:check`, `npm run build`, and `git diff --check`
+pass. The suite reports 58 passing and three failures because Node cannot spawn
+Python under this cloud sandbox (`spawnSync python3 EPERM`); all changed R8
+tests pass. Do not treat the three sandbox-blocked subprocess tests as a
+product regression or claim a fully green suite. G3 still needs the remaining
+R8 rows and local controls for garden registration.
 
 ### Batch · G3 R8 plots 315–318 evidence review · 30 December 2026
 
@@ -545,7 +561,6 @@ tests pass.
 
 Revisited the deployed site in the Cloud Chrome browser at the existing source-plans route. The page mounted the SVG fallback; the browser reported no WebGL context and the page contained no canvas. Walking controls therefore were not available in this browser, so the walk, live fence toggle, and collisions remain unverified here. This is a browser capability limit, not evidence that the deployed WebGL build fails. Local SwiftShader interaction checks remain software-renderer evidence only.
 
-
 ### Batch · G3 R8 plots 304 and 306–309 registration evidence · 30 December 2026
 
 The source sheet labels lawn cells at 304 and 306–309 and two parking bays at
@@ -556,7 +571,6 @@ cells. Kept all four candidates unverified/hidden and 309 untraced; preserved
 the ten labelled bays. Added crop, overlay and regression. No production
 geometry changed. `npm run data:check`, `npm run build`, and all 271 tests
 pass. Obtain local roof controls before tracing these boundaries.
-
 
 ### Batch · G3 R8 plots 319–322 garden registration correction · 30 December 2026
 

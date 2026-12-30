@@ -23,7 +23,6 @@ test('R8 319–322 roofs retain their source references and numbered bays', () =
   assert.equal(a.filter(p => b.some(q => q[0] === p[0] && q[1] === p[1])).length, 2);
 });
 
-
 test('R8 319–322 candidate gardens stay hidden until local sales-plan registration is checked', () => {
   const details = read('public/data/site-details.json');
   for (const n of [319, 320, 321, 322]) {

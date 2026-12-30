@@ -67,19 +67,16 @@ For garden traces near a parking court, inspect intersections with all nearby nu
 
 When a sales sheet prints lawn numbers inside continuous green areas but does not draw the shared or road-side dividers, keep those private garden candidates hidden. A lawn label and a mapped roof do not establish the extent of each plot. Preserve independently labelled parking and retain a nearby supported garden as a positive fixture.
 
-
 When a numbered R8/R9 plot has roof and parking labels but no separately
 labelled lawn cell, do not infer a private garden from nearby green pixels.
 Keep labelled bays independent from garden evidence, and test visible,
 withheld and absent garden states explicitly in the reviewed row.
-
 
 Before publishing garden edges from a site-plan transform, compare the local
 fit and independent-check residuals with the width of the garden cells. A
 coarse area-level fit must not be used to place private dividers. Save a
 registered overlay, keep misaligned candidates hidden, and retain separately
 supported plot-labelled bays.
-
 
 For plots aligned from the same plan as a garden trace, compare the traced
 lawn against the registered roof and parking marks in source pixels. If a

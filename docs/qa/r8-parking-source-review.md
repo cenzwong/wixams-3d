@@ -263,16 +263,13 @@ Reviewed the [source crop](r8-265-271-source.jpg) and [registered overlay](r8-26
 
 Reviewed the [source crop](r8-310-314-source.jpg) and [registered overlay](r8-310-314-overlay.jpg). The sales plan labels the green areas 310–314 and marks two bays for each plot. The crop does not draw a continuous private divider around the lawn cells at their shared edges or where they meet the parking court and road. Kept the two numbered bays linked for each plot, left garden candidates unverified/hidden, and preserved the nearby indicative 315 lawn as a separate positive case. No lawn polygon was inferred from label placement alone. The sales sheet revision remains unknown. `tests/r8-north-court.test.mjs` checks the five hidden garden cases, ten labelled bays, and indicative 315 neighbor.
 
-
 ## R8 plots 315–318 lawn and bay review
 
 Reviewed the [source crop](r8-315-318-source.jpg) and [registered overlay](r8-315-318-overlay.jpg). The plan labels rear lawn cells 315, 316 and 317; their existing candidate traces stay aligned to the printed roof edges. Plot 317 remains withheld because its candidate intersects OSM building 1502853439. The crop shows plot 318's roof and two numbered bays but no separately labelled lawn polygon, so no garden was added for 318. Preserved the two individually numbered bays at each of plots 315–318. The source is the Barratt sales sheet with no revision identifier; lawn edges remain indicative and do not establish legal boundaries. `tests/r8-north-court.test.mjs` covers the four bay pairs and visible/withheld/absent garden states.
 
-
 ## R8 plots 304 and 306–309 garden registration check
 
 Reviewed the [source crop](r8-304-309-source.jpg) and [registered overlay](r8-304-309-overlay.jpg). The sheet labels lawn cells 304 and 306–309 and gives two parking labels for each of these five plots. Those bay links remain intact. The existing garden candidates GDN-1099 (304), GDN-1117 (306), GDN-1100 (307), and GDN-1101 (308) do not follow their labelled lawn cells in the current registered overlay; they cross neighboring labels and the street edge. The available R8/R9 planning transform has 5.92 m fit RMSE from six GCPs, 10.44 m maximum fit residual, and 5.14 m independent-check RMSE. That registration is too coarse to transfer these private garden edges safely. Keep the candidates unverified/hidden and 309 untraced until a local roof-controlled registration is established. The source layout is revision D5-P4 dated 2021-08-09. `tests/r8-north-court.test.mjs` preserves the labelled bays and prevents the misregistered candidates from becoming public gardens.
-
 
 ## R8 plots 319–322 garden registration review
 
