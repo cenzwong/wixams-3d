@@ -663,5 +663,7 @@ and changed no boundary coordinates. Added a before/after source overlay,
 regression and source review. `npm run data`, targeted garden tests, build and
 `npm run data:check` pass. The full local `npm test` run is 57/61; the other
 four suites fail when Node attempts to spawn Python (`spawnSync python3 EPERM`)
-in this workspace. The approved layout does not provide landscape detail for
-replacement fence traces. Numbered parking is unchanged.
+in this workspace. GitHub Actions run [396](https://github.com/cenzwong/wixams-3d/actions/runs/52826404962)
+passed the full suite, build, reproducible-data check and Pages deployment.
+The approved layout does not provide landscape detail for replacement fence
+traces. Numbered parking is unchanged.
