@@ -811,3 +811,9 @@ Verification: the focused home-media test passes; `npm run data:check` and `npm 
 
 - [x] Rechecked Barratt's current first-party Norbury type page and Willow Grove development page with ChatGPT Search. The general page provides an illustrative standard room plan but no external dimensions or assignment of that variant to Plot 476. Keep the 4.06 × 9.00 m model unchanged and labelled illustrative; see [area review](qa/area-and-block-review.md#plot-476--current-first-party-norbury-reference).
 - [ ] Obtain a plot-linked dimensioned Norbury drawing or schedule before changing the footprint or modelling wall thickness. Plot 476's direct listing and the generic marketing plan do not resolve that evidence gap.
+
+
+### M1 DWH apartment identity follow-up · 30 December 2026
+
+- [x] Rechecked current first-party DWH Willow Grove results against the third-party “Wixams Falkirk” apartment pages. The public evidence conflicts, and the official Plot 32 two-bedroom listing is Easthorpe, not Falkirk. Kept the Falkirk image/type mapping withheld; see [media review](qa/home-media-review-notes.md#m1-follow-up--dwh-apartment-identity-check).
+- [ ] Obtain the Willow Grove plot schedule or matched first-party brochure for plots 23–28 before assigning a Falkirk image or floor plan.
