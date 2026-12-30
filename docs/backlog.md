@@ -1,10 +1,10 @@
 # Wixams 3D backlog · 29 December 2026
 
-## Project status and next work · 30 December 2026, 22:00 UTC
+## Project status and next work · 30 December 2026, 23:38 UTC
 
-[Run 443](https://github.com/cenzwong/wixams-3d/actions/runs/52846512885) passed tests, build, data regeneration and Pages deployment at 1f439ca. Six issues remain open. The Lakeview coverage explanation is live in SVG. The dated workload table below is historical.
+[Commit b1e02fa](https://github.com/cenzwong/wixams-3d/commit/b1e02fad63b06816d6ff9dffce7530e4146e9c0f) passed Pages run [457](https://github.com/cenzwong/wixams-3d/actions/runs/52858369675); navigation browser run [23](https://github.com/cenzwong/wixams-3d/actions/runs/52858369712) passed. Six issues remain open. Live SVG verified the village/developer breadcrumbs, Plot 68 asking-source link, and opt-in reference-area estimate. The dated workload table below is historical.
 
-Keep the following order for source reviews. While waiting for drawings, proceed with the automated walk and the five matched Tilia records. Each batch needs focused tests, full CI, a deployed check and evidence on the linked ticket.
+Keep the original delivery order. Continue independent UI/data work while leaving evidence-dependent geometry and estimates unresolved. Record physical touch, screen-reader, GPU WebGL and walking checks separately from SVG and software-renderer results.
 
 ### [#3](https://github.com/cenzwong/wixams-3d/issues/3) G1–G3 · Garden and parking evidence
 
@@ -35,7 +35,7 @@ Shared Chromium fell back to SVG. Earlier SwiftShader checks covered walk entry 
 
 ### [#7](https://github.com/cenzwong/wixams-3d/issues/7) S1 · Comparable sales
 
-The five Tilia observations below are asking prices. They add zero eligible transactions.
+The Tilia observations below are asking prices and add zero eligible transactions. One current HMLR transfer candidate at 13 Thorne Close (29 July 2026, £287,500) is recorded as flat/maisonette, while its official EPC calls it a detached house and gives no bedroom count. Exclude it until dwelling type, bedroom group and plot identity are resolved; the eligible sample remains zero. See [comparable-sales evidence](qa/comparable-sales.md).
 
 - [ ] Match Land Registry transfers to dwelling attributes and tenure. Deduplicate by dwelling and exclude partial shares. Require five eligible dwellings per category in 12 months for two-bedroom flats and three- and five-bedroom houses.
 - [ ] Check development first and label any Wixams fallback. Show median, quartiles, dates and sample count only when the threshold passes.
