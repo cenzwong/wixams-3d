@@ -49,6 +49,12 @@ published register passed GitHub Actions run
 [370](https://github.com/cenzwong/wixams-3d/actions/runs/52816957961), including
 the CI test suite, data check, build and Pages deployment.
 
+The archived Parcel 3.2 Sheet B was also checked. It labels the internal road
+network and carries an approval history, but the local fit is 4.17 m RMSE and
+the two held-out checks are 5.76 m RMSE. Record it as layout context only; do
+not use it to alter the seven carriageway flags or classify short endpoint
+gaps. The endpoint regression now preserves that evidence distinction.
+
 ### N1 walk-control accessibility
 
 The Walk HUD has a labelled region and movement group, polite live street
