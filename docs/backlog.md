@@ -2,7 +2,7 @@
 
 ## Project status and next work · 30 December 2026, 23:38 UTC
 
-[Commit b1e02fa](https://github.com/cenzwong/wixams-3d/commit/b1e02fad63b06816d6ff9dffce7530e4146e9c0f) passed Pages run [457](https://github.com/cenzwong/wixams-3d/actions/runs/52858369675); navigation browser run [23](https://github.com/cenzwong/wixams-3d/actions/runs/52858369712) passed. Six issues remain open. Live SVG verified the village/developer breadcrumbs, Plot 68 asking-source link, and opt-in reference-area estimate. The dated workload table below is historical.
+[Commit 72770c6](https://github.com/cenzwong/wixams-3d/commit/72770c6701d34405f145bd1acd0d84e10ca51044) passed Pages run [459](https://github.com/cenzwong/wixams-3d/actions/runs/52863654737): the reproducible data check, full test suite, static build and Pages deployment all succeeded. The deployed SVG budget panel was keyboard-reviewed: a £100/ft² cap showed “No matches. Try wider limits.” while retaining 50 records with insufficient evidence before the budget limits; restoring £340/ft² returned Plot 68 as a possible match. Focus was visibly outlined. Six issues remain open. The dated workload table below is historical.
 
 Keep the original delivery order. Continue independent UI/data work while leaving evidence-dependent geometry and estimates unresolved. Record physical touch, screen-reader, GPU WebGL and walking checks separately from SVG and software-renderer results.
 
@@ -49,7 +49,7 @@ The Tilia observations below are asking prices and add zero eligible transaction
 - [ ] Obtain the publisher's area measurement basis and garage treatment before promoting these values to verified internal area.
 - [ ] Find current two-bedroom flat and five-bedroom house listings plus more three-bedroom listings. The current Wixams set contains only two three-bedroom homes.
 - [x] Test Plot 77 at a £340 cap. It is outside at £340.4/ft², even though whole-pound display would round to £340.
-- [ ] Complete keyboard and empty-result review of the budget panel.
+- [x] Complete keyboard and empty-result review of the budget panel.
 
 ### G1 · P0 · Correct the review queue before tracing more gardens
 
@@ -168,6 +168,10 @@ The [area review](qa/area-and-block-review.md) identifies 1,106–1,117 ft² as 
 - [x] Combine recorded bedrooms with affordable classification and reconcile map counts. Both renderers return 73 for marked affordable with bedrooms set to All; selecting two bedrooms returns zero classified matches and identifies all 73 as missing a bedroom count.
 - [ ] Add tenure filtering after source-backed tenure data is available. None of the current 1,538 plot records has a tenure value.
 
+### B1 · Live desktop keyboard and empty-state check · 30 December 2026
+
+On the deployed SVG route, Tab reached the Max £/ft² control, the £100 cap produced the accessible “No matches. Try wider limits.” state, and the panel retained its separate 50-record insufficient-evidence count. Keyboard focus was visibly outlined. Returning the cap to £340 restored Plot 68 as a possible match at £332.6/ft². This closes the desktop keyboard and empty-state review; it does not supply verified unit areas, bedrooms or tenure.
+
 ## Progress · 30 December 2026
 
 | Ticket | State | Remaining acceptance |
@@ -181,7 +185,7 @@ The [area review](qa/area-and-block-review.md) identifies 1,106–1,117 ft² as 
 | N2 | In progress | Live moving-camera/fence review and device timings; default walk now resolves to Plot 476 |
 | M1 | In progress | Oxford and Falkirk variant evidence |
 | S1 | In progress | Verified full-market comparable transactions |
-| B1 | In progress | Plot-specific internal areas; source-backed bedroom/tenure fields; empty-result keyboard review |
+| B1 | In progress | Plot-specific internal areas; source-backed bedroom and tenure fields |
 
 The full local suite passes all 262 tests; `npm run build` and
 `npm run data:check` pass. GitHub Pages run #335 passed for the B1 bedroom
