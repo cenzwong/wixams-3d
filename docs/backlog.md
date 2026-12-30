@@ -42,53 +42,14 @@ The five Tilia observations below are asking prices. They add zero eligible tran
 
 ### [#8](https://github.com/cenzwong/wixams-3d/issues/8) B1 · Greenway View asking prices and advertised areas
 
-[Developer price list](https://www.tiliahomes.co.uk/new-homes/bedfordshire/wixams/wixams) checked 30 December 2026. Each linked home page confirms the advertised size. Each matches one mapped V3-GW-TILIA record by plot, type and bedrooms. The measurement basis and garage exclusions remain unconfirmed.
+[Five Tilia plot pages](qa/area-and-block-review.md#tilia-live-plot-listings--30-december-2026) now supply current plot-specific asking prices and advertised sizes for plots 68, 77, 73, 125 and 99. Their listing pages match mapped plot IDs, types and bedrooms. The measurement method and garage inclusion are unstated, so sizes remain opt-in reference estimates.
 
-| Plot | Type | Beds | Asking | Advertised ft² | Approx. asking £/ft² |
-|---|---|---:|---:|---:|---:|
-| [68](https://www.tiliahomes.co.uk/new-homes/bedfordshire/wixams/wixams/the-glemford-home-68/) | Glemford | 3 | £425,000 | 1278 | £333 |
-| [77](https://www.tiliahomes.co.uk/new-homes/bedfordshire/wixams/wixams/the-glemford-home-77/) | Glemford | 3 | £435,000 | 1278 | £340 |
-| [73](https://www.tiliahomes.co.uk/new-homes/bedfordshire/wixams/wixams/the-moulton-home-73/) | Moulton | 4 | £465,000 | 1278 | £364 |
-| [125](https://www.tiliahomes.co.uk/new-homes/bedfordshire/wixams/wixams/the-ashleworth-home-125/) | Ashleworth | 4 | £475,000 | 1244 | £382 |
-| [99](https://www.tiliahomes.co.uk/new-homes/bedfordshire/wixams/wixams/sandford-home-99/) | Sandford | 4 | £550,000 | 1404 | £392 |
-
-- [ ] Add dated plot observations through the data generator. Offer advertised areas under opt-in estimates. Keep verified internal area empty until the measurement basis is documented. Recheck 78 and 126 separately as they dropped out of the refreshed list.
-- [ ] At a £340 cap, 68 passes and 77 exceeds the limit despite rounding to £340. Compare unrounded rates. Verify list, pins, counts, Back and clear in both views.
-
-Baseline [56f6e30](https://github.com/cenzwong/wixams-3d/commit/56f6e308928f969774ee18b3d159a1f911830b7e) · [Pages run 266](https://github.com/cenzwong/wixams-3d/actions/runs/52547313339) succeeded · 242 local tests passed. This is a dated review. Regenerate the [record queue](qa/alignment-batches.md) before selecting the next row.
-
-## Process review and order
-
-Start with G1. Run A1 and A2 independently while collecting evidence. Follow with G2 and G3 where registration is reliable. N1 and B1 can run now. N2 needs a stable walking route. M1 needs matched variants and S1 needs verified sales for live estimates.
-
-The last batches split merged Cromwell roofs, added seven gardens at 117–123, mapped the 108–116 block and replaced the duplicate 133 envelope. An overlap test caught the duplicate. A disconnected workspace delayed publication. Record the parent commit, changed IDs and test output before upload, then verify the remote commit and deployment before advancing.
-
-The current process can pass every test while leaving large gaps. Separate feature acceptance from the number of records reviewed. A source label, a surveyed wall and an inferred garden carry different levels of confidence. Keep unresolved cases visible in QA even when hidden from the public map.
-
-## Plan workload
-
-1,538 records across 15 groups. 347 have indicative gardens with at least one linked bay, 22 have gardens only, one has parking only, 65 are in shared review and 1,103 await classification. These counts include blocks and ancillary structures. They do not measure individual homes or remaining tickets.
-
-| Plan | Awaiting classification | First action |
-|---|---:|---|
-| Barratt 1B / 2B | 0 / 0 | Regression check 475–476, shared 481/482 and parking-only 255 |
-| Barratt R8/R9 | 37 | G3 and three garden-only cases |
-| Parcel 3.1 Ph1 / Ph2 | 103 / 190 | A1 then review adjacent rows |
-| DWH Willow Grove / R1a | 102 / 168 | Establish preferred revision and reconcile duplicate IDs |
-| Cromwell Ph1 / Ph2 | 15 / 73 | G1 and G2, then check Phase 2 duplex splits |
-| Greenway / Vistry | 151 / 31 | A1 and A2 before changing the seam |
-| Royal Gardens | 141 | Obtain separate roofs and lawns before extruding plot polygons |
-| Brook Meadows / Parcel 4 | 88 / 9 | Compare sales and planning revisions by parcel |
-| Town Centre | 0 | Preserve six shared records and proposed status |
-
-## Delivery contract
-
-1. Pick one row or reproducible interaction. Record source revision, original IDs and baseline screenshot. For unavailable evidence log the missing drawing and move to the next independent task.
-2. Change source data or generation logic. Update manifest hashes where applicable. Never fix only a generated report. For geometry run `npm run data`, then `npm test`, `npm run build` and `npm run data:check`. Compare geometry and road reports before and after.
-3. Attach evidence to the parent issue. Include changed IDs, before/after counts, device or renderer, test results and unresolved items. Update the relevant repository instructions for repeatable discoveries.
-4. Push to main without force, verify the Pages run and smoke-test the changed area. Close only when the original criteria and applicable checks below are demonstrated. Track evidence gaps separately from completed fixes.
-
-## [Issue #3](https://github.com/cenzwong/wixams-3d/issues/3) · Gardens
+- [x] Add dated asking observations through the canonical data generator with publisher links. Keep prices separate from achieved sales.
+- [x] Expose the advertised area as an opt-in estimate. Keep verified internal area empty. Compare rate caps using full precision and show one decimal in the result list.
+- [ ] Obtain the publisher's area measurement basis and garage treatment before promoting these values to verified internal area.
+- [ ] Find current two-bedroom flat and five-bedroom house listings plus more three-bedroom listings. The current Wixams set contains only two three-bedroom homes.
+- [x] Test Plot 77 at a £340 cap. It is outside at £340.4/ft², even though whole-pound display would round to £340.
+- [ ] Complete keyboard and empty-result review of the budget panel.
 
 ### G1 · P0 · Correct the review queue before tracing more gardens
 
