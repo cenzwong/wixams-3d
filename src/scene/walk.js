@@ -8,8 +8,7 @@ function closest(x,z,[a,b],[c,d]) {
 }
 
 // Small spatial buckets keep point and edge checks local at walking speed.
-export function obstacles(plots,context,details,showFences=()=>true) {
-  const fences=new Set();
+export function obstacles(plots,context,details) {
   const grid=new Map();
   const key=(i,j)=>i*10000+j;
   function add(poly) {
@@ -24,15 +23,9 @@ export function obstacles(plots,context,details,showFences=()=>true) {
   }
   for(const p of plots) if(!p.roadConflict && p.geometryAccuracy !== 'site_plan_plot_boundary') add(p.footprint);
   for(const b of [...context.buildings,...context.waterPolys,...details.ponds]) add(b.pts);
-  for(const f of details.fences) {
-    const line=[f.p0,f.p1];
-    fences.add(line);
-    add(line);
-  }
   return (x,z)=>{
     if(Math.abs(x)>1550||Math.abs(z)>1550) return true;
     for(const p of grid.get(key(Math.floor(x/20),Math.floor(z/20)))||[]){
-      if(fences.has(p) && !showFences()) continue;
       let inside=false;
       for(let i=0,j=p.length-1;i<p.length;j=i++){
         const [a,b]=p[i],[c,d]=p[j];
