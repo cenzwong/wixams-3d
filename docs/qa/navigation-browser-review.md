@@ -102,3 +102,8 @@ the Reset button was the topmost hit target with the sheet open. Reset returned
 to Whole town. Walk then opened with Alder Street in the HUD and exited without
 page errors. This verifies the deployed mobile layout and start/exit path, not
 physical-device performance.
+
+
+## Live Pages browser availability check · 30 December 2026
+
+Revisited the deployed Wixams map in Cloud Chrome at the source-plans route. The visible page mounted the 2D SVG fallback; a read-only capability probe reported no WebGL context and zero canvases. The live walking HUD and renderer-level fence toggle were unavailable in this browser. Do not count this as a passed live-walk check or a deployed WebGL failure. The existing SwiftShader start/exit and collision tests remain useful software-renderer evidence, while a GPU-enabled browser/device is still needed for moving-camera and live fence-collision review.

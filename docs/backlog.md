@@ -539,3 +539,8 @@ polygon and stays untraced. Added a focused regression and review record. No
 production geometry changed. Sales-sheet revision is unknown; garden edges
 remain indicative only. `npm run data:check`, `npm run build`, and all 270
 tests pass.
+
+
+### N2 live Pages browser availability check · 30 December 2026
+
+Revisited the deployed site in the Cloud Chrome browser at the existing source-plans route. The page mounted the SVG fallback; the browser reported no WebGL context and the page contained no canvas. Walking controls therefore were not available in this browser, so the walk, live fence toggle, and collisions remain unverified here. This is a browser capability limit, not evidence that the deployed WebGL build fails. Local SwiftShader interaction checks remain software-renderer evidence only.
