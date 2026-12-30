@@ -5,7 +5,7 @@ description: Use when changing or testing Wixams 3D, SVG fallback, walking, plot
 
 # Review the buyer experience
 
-Use src/data/loader.js as the shared publication boundary. Preserve raw candidates for QA while passing only indicative gardens and fence segments to renderers. In src/scene/gardenLayer.js keep public landscaping independent of fence visibility. Exercise src/scene/walk.js with fences shown, hidden and restored. Fences start hidden in both renderers; only an explicit opt-in shows them. A hidden fence must not obstruct movement. Check the same coordinates in src/scene/svgFallback.js. Include Plot 476, a terrace, a corner and a shared block.
+Use src/data/loader.js as the shared publication boundary. Preserve raw candidates for QA while passing only indicative gardens and exposed edge traces to renderers. In src/scene/gardenLayer.js keep public landscaping independent of edge visibility. Plot edges start hidden in both renderers; only an explicit opt-in shows them. Do not infer fence height, material, posts, or walking collision from an indicative sales-plan edge. Render these as ground-level dashed marks and let walkers cross them. Keep separately evidenced walls and water as collision geometry. Check the same coordinates in src/scene/svgFallback.js. Include Plot 476, a terrace, a corner and a shared block.
 
 Run the development or built site, including a URL ending in #fallback=svg. At 390 and 1440 px test Whole town → Cromwell Place → Greenway View → Tilia, Back and reset. Verify keyboard and touch, label legibility, selection padding, plot cards and zoom. Compare overhead and street views. Report separately what was verified with browser rendering and what was simulated by Node tests.
 
@@ -14,7 +14,7 @@ shortcut, press Enter, then follow focus through location, plot and layer
 controls while inspecting the open detail card. Record the actual browser
 window size, renderer, visible source caveats and whether focus is visibly
 outlined. Keep this separate from screen-reader and physical-touch checks.
-In the SVG fallback, toggling fences verifies drawing visibility and state
+In the SVG fallback, toggling indicative plot edges verifies drawing visibility and state
 restoration only. It cannot establish WebGL walk collisions or whether paths
 remain traversable; exercise those in a WebGL-enabled browser and keep the
 renderer explicit in the review note.
