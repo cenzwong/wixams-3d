@@ -7,7 +7,7 @@ Rebuilt by `npm run data`. Linked means one indicative garden and at least one n
 | tc-urban-civic-26-00991-rem | 6 | 0 | 0 | 0 | 6 | 0 | 0 |
 | v2-barratt-31-1b-sales | 61 | 61 | 0 | 0 | 0 | 0 | 0 |
 | v2-barratt-31-2b-sales | 149 | 147 | 0 | 1 | 1 | 0 | 0 |
-| v2-barratt-r8r9-2025-sales | 142 | 100 | 2 | 0 | 0 | 0 | 40 |
+| v2-barratt-r8r9-2025-sales | 142 | 97 | 2 | 0 | 0 | 0 | 43 |
 | v2-dwh-barratt-parcel31-ph1 | 114 | 0 | 0 | 0 | 11 | 0 | 103 |
 | v2-dwh-barratt-parcel31-ph2 | 204 | 10 | 0 | 0 | 4 | 0 | 190 |
 | v2-dwh-willow-grove | 103 | 0 | 0 | 0 | 1 | 0 | 102 |
@@ -43,7 +43,7 @@ Columns overlap. A numbered bay indicates at least one linked bay. Shared and an
 | tc-urban-civic-26-00991-rem | 6 | 0 | 0 | 0 | 0 | 0 |
 | v2-barratt-31-1b-sales | 61 | 0 | 0 | 61 | 61 | 0 |
 | v2-barratt-31-2b-sales | 149 | 0 | 1 | 147 | 148 | 0 |
-| v2-barratt-r8r9-2025-sales | 142 | 0 | 0 | 102 | 136 | 0 |
+| v2-barratt-r8r9-2025-sales | 142 | 0 | 0 | 99 | 136 | 0 |
 | v2-dwh-barratt-parcel31-ph1 | 114 | 0 | 11 | 0 | 0 | 0 |
 | v2-dwh-barratt-parcel31-ph2 | 204 | 0 | 4 | 10 | 10 | 0 |
 | v2-dwh-willow-grove | 103 | 0 | 1 | 0 | 0 | 0 |
@@ -72,7 +72,7 @@ These records reference IDs absent from the published plot list. Check source re
 
 ## Private boundaries
 
-366 indicative gardens and 1297 unique fence segments pass the display checks. 1381 inferred garden records stay off the map. A null revision means the sheet revision is unconfirmed.
+363 indicative gardens and 1287 unique fence segments pass the display checks. 1381 inferred garden records stay off the map. A null revision means the sheet revision is unconfirmed.
 
 Withheld traces
 
@@ -81,11 +81,14 @@ Withheld traces
 - GDN-R8-157 (building)
 - GDN-R8-158 (building)
 - GDN-R8-159 (building)
+- GDN-R8-160 (registration)
 - GDN-R8-161 (building)
+- GDN-R8-162 (registration)
 - GDN-R8-163 (building)
 - GDN-R8-164 (building)
 - GDN-R8-165 (building)
 - GDN-R8-166 (building)
+- GDN-R8-167 (registration)
 - GDN-R8-168 (building)
 - GDN-R8-169 (building)
 - GDN-R8-170 (building)
@@ -194,10 +197,10 @@ The labelled roof is traced between gardens 132 and 134. The nearby 132, 134 and
 
 ### v2-barratt-r8r9-2025-sales · unreviewed
 
-- V2-BARRATT-123, V2-BARRATT-138, V2-BARRATT-156, V2-BARRATT-157, V2-BARRATT-158, V2-BARRATT-159, V2-BARRATT-161, V2-BARRATT-163, V2-BARRATT-164, V2-BARRATT-165, V2-BARRATT-166, V2-BARRATT-168
-- V2-BARRATT-169, V2-BARRATT-170, V2-BARRATT-205, V2-BARRATT-206, V2-BARRATT-207, V2-BARRATT-208, V2-BARRATT-210, V2-BARRATT-271, V2-BARRATT-310, V2-BARRATT-311, V2-BARRATT-312, V2-BARRATT-313
-- V2-BARRATT-314, V2-BARRATT-317, V2-BARRATT-318, V2-BARRATT-319, V2-BARRATT-320, V2-BARRATT-321, V2-BARRATT-322, V2-BARRATT-327, V2-BARRATT-329, V2-BARRATT-334, V2-BARRATT-337, V2-BARRATT-R8-304
-- V2-BARRATT-R8-306, V2-BARRATT-R8-307, V2-BARRATT-R8-308, V2-BARRATT-R8-309
+- V2-BARRATT-123, V2-BARRATT-138, V2-BARRATT-156, V2-BARRATT-157, V2-BARRATT-158, V2-BARRATT-159, V2-BARRATT-160, V2-BARRATT-161, V2-BARRATT-162, V2-BARRATT-163, V2-BARRATT-164, V2-BARRATT-165
+- V2-BARRATT-166, V2-BARRATT-167, V2-BARRATT-168, V2-BARRATT-169, V2-BARRATT-170, V2-BARRATT-205, V2-BARRATT-206, V2-BARRATT-207, V2-BARRATT-208, V2-BARRATT-210, V2-BARRATT-271, V2-BARRATT-310
+- V2-BARRATT-311, V2-BARRATT-312, V2-BARRATT-313, V2-BARRATT-314, V2-BARRATT-317, V2-BARRATT-318, V2-BARRATT-319, V2-BARRATT-320, V2-BARRATT-321, V2-BARRATT-322, V2-BARRATT-327, V2-BARRATT-329
+- V2-BARRATT-334, V2-BARRATT-337, V2-BARRATT-R8-304, V2-BARRATT-R8-306, V2-BARRATT-R8-307, V2-BARRATT-R8-308, V2-BARRATT-R8-309
 
 ### v2-dwh-barratt-parcel31-ph1 · unreviewed
 
