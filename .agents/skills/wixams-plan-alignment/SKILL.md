@@ -23,6 +23,10 @@ register with its gap, nearest road and evidence needed. Leave a candidate
 unclassified when approved phase or kerb/layout evidence is absent. Do not
 interpret distance alone as a missing connection or snap road geometry to
 remove a warning. Regression-check the register against the generated report.
+An archived or approved layout may establish that a named road is planned, but
+do not use it to change kerbs or classify short gaps when source-to-world fit
+and held-out controls are several metres off. Record that plan as layout context
+and request matching, independently checked road-edge evidence.
 
 Run the release checks. Inspect the actual gardens and numbered bays remaining after reconciliation. A dropped record can make collision totals look better. Check for crossings, positive-area overlap, wall attachment and duplicated fences. Review carriageway and kerb counts separately. Add regression tests for the street, including incorrectly matched neighbours.
 
