@@ -41,6 +41,7 @@ test('walking limits distant details and restores the complete map on exit',()=>
 });
 
 import { moveWalker } from '../src/scene/walk.js';
+import { readFileSync } from 'node:fs';
 
 test('long frames cannot cross a thin fence',()=>{
   const blocked=(x,z)=>Math.abs(x)<0.3;
@@ -53,4 +54,16 @@ test('walking slides along a wall',()=>{
   const next=moveWalker(-1,0,2,2,x=>x>=0);
   assert.ok(next.x<0);
   assert.ok(Math.abs(next.z-2)<1e-8);
+});
+
+test('walk pad exposes labelled movement controls to keyboard and assistive technology',()=>{
+  const walk=readFileSync('src/scene/walk.js','utf8');
+  const css=readFileSync('src/styles.css','utf8');
+  assert.match(walk,/role','region'/);
+  assert.match(walk,/aria-live="polite"/);
+  assert.match(walk,/role="group" aria-label="Movement controls"/);
+  assert.match(walk,/Move forward','Move left','Move backward','Move right/);
+  assert.match(walk,/b\.onkeydown=e=>/);
+  assert.match(walk,/b\.onkeyup=e=>/);
+  assert.match(css,/#walk-hud button:focus-visible/);
 });

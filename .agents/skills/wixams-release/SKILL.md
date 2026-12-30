@@ -29,6 +29,15 @@ Check the SVG fallback at 390px and desktop. Run
 `tests/location-navigation.test.mjs` with the full test suite. Developer
 names distinguish adjacent parcels with the same development name.
 
+## Street walk controls
+
+Keep the walk HUD's directional controls usable from both pointer and keyboard.
+Give the HUD and movement group accessible names, make current street feedback
+a polite status announcement, and retain visible keyboard focus. Verify Enter
+and Space press/release behavior and Escape exit in `tests/walk.test.mjs`.
+Mark physical touch and screen-reader checks as outstanding until observed on
+a device.
+
 ## Home-type resources
 
 Use `homeMediaForPlot` for both inspector and SVG cards. Match the plan,

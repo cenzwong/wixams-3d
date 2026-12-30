@@ -1948,6 +1948,7 @@ body.is-clean-view .detail-panel {
 #walk-hud button { border:none; border-radius:18px; background:#ffffff24; color:white;
   font:inherit; padding:10px 13px; cursor:pointer; touch-action:none }
 #walk-hud button:active {background:#518169}
+#walk-hud button:focus-visible { outline:3px solid #fff; outline-offset:3px }
 #walk-hud small { margin-top:8px; padding:7px 15px; text-align:center }
 .walk-pad { display:grid; grid-template-columns:repeat(3,50px); gap:4px;
   position:absolute; left:20px; bottom:max(22px,env(safe-area-inset-bottom)) }

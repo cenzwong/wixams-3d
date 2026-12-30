@@ -107,9 +107,11 @@ export function createWalk(engine,rig,plots,data,layers) {
   const roads=data.context.roads.filter(r=>['residential','service','tertiary','living_street','planned_residential'].includes(r.cls));
   const hud=document.createElement('div');
   hud.id='walk-hud';
-  hud.innerHTML=`<div class="walk-head"><span></span><button>Plot 476</button><button>Exit ×</button></div>
-    <small>Drag to look · WASD to move · Shift to run · Esc to exit</small>
-    <div class="walk-pad">${['w','a','s','d'].map((k,i)=>'<button data-move="'+k+'" aria-label="'+['Forward','Left','Back','Right'][i]+'">'+['↑','←','↓','→'][i]+'</button>').join('')}</div>`;
+  hud.setAttribute('role','region');
+  hud.setAttribute('aria-label','Street walk controls');
+  hud.innerHTML=`<div class="walk-head"><span role="status" aria-live="polite" aria-atomic="true"></span><button type="button" aria-label="Return to Plot 476">Plot 476</button><button type="button" aria-label="Exit street walk">Exit ×</button></div>
+    <small id="walk-help">Drag to look · WASD or direction buttons to move · Shift to run · Esc to exit</small>
+    <div class="walk-pad" role="group" aria-label="Movement controls" aria-describedby="walk-help">${['w','a','s','d'].map((k,i)=>'<button type="button" data-move="'+k+'" aria-label="'+['Move forward','Move left','Move backward','Move right'][i]+'">'+['↑','←','↓','→'][i]+'</button>').join('')}</div>`;
   document.body.append(hud);
   const keys=new Set(),pos=camera.position;
   let active=false,yaw=0,pitch=0,drag=null,restoreCamera,restoreView,elapsed=0;
@@ -174,7 +176,17 @@ export function createWalk(engine,rig,plots,data,layers) {
   hud.onlostpointercapture=e=>{if(drag?.pointerId===e.pointerId)drag=null;};
   for(const b of hud.querySelectorAll('[data-move]')){
     b.onpointerdown=e=>{b.setPointerCapture(e.pointerId);keys.add(b.dataset.move);};
+    b.onpointerup=()=>keys.delete(b.dataset.move);
+    b.onpointercancel=()=>keys.delete(b.dataset.move);
     b.onlostpointercapture=()=>keys.delete(b.dataset.move);
+    b.onkeydown=e=>{
+      if(e.key!=='Enter'&&e.key!==' ') return;
+      e.preventDefault();keys.add(b.dataset.move);
+    };
+    b.onkeyup=e=>{
+      if(e.key!=='Enter'&&e.key!==' ') return;
+      e.preventDefault();keys.delete(b.dataset.move);
+    };
   }
   window.addEventListener('blur',()=>{keys.clear();drag=null;});
   window.addEventListener('keydown',e=>{

@@ -102,6 +102,7 @@ The [Greenway comparison](qa/greenway-registration.md) improved sheet agreement 
 
 - [x] At 390 × 844 and 1440 × 844, local SVG and SwiftShader WebGL pass Whole town → Cromwell Place → Greenway View → Tilia → Plot 52 → Back → Reset. The shared URL, breadcrumb, selection/history and mobile detail/reset interaction are covered in [the browser review](qa/navigation-browser-review.md).
 - [x] On the deployed SVG route in Cloud Chrome at 1180 × 740, keyboard-opened Plot 476 details and checked card visibility, source caveats, parcel-label readability and focus outlines through the location, plot and fence controls. See the [desktop review](qa/navigation-browser-review.md).
+- [x] Walk HUD exposes a labelled region and movement group, polite street-status announcement, descriptive direction names, Enter/Space press/release support and visible keyboard focus. Regression is in `tests/walk.test.mjs`.
 - [ ] Exercise physical touch and a screen reader on a device. Record device, browser and input method. Keep emulation labelled separately.
 
 ### N2 · P1 · Street walk and exterior review
@@ -187,6 +188,15 @@ The checked local SVG preview at 1200 × 800 rendered Whole town and Tilia Green
 | M1 | Media coverage and matching tests pass. | Publisher link is not image reuse permission. Exact plot-specific elevations, rights and the two named unresolved type groups need publisher evidence. |
 | S1 | Comparable-sales tests pass, including insufficient samples, duplicates and partial-share exclusions. | Production comparable-sale input remains empty. Keep estimates in insufficient-data state. |
 | B1 | Affordable classification combines with bedrooms; SVG and desktop WebGL counts match, and missing bedroom counts are called out. | No mapped plot has a tenure value, and all 73 affordable-marked records lack bedroom counts. Generated plots also lack sourced unit-level internal areas. Keep tenure, bedroom-group conclusions and exact £/ft² unresolved until evidence is added. |
+
+### N1 walk-control accessibility · 30 December 2026
+
+The Walk HUD now labels its region and movement group for assistive
+technology, announces the current street politely, and gives each directional
+button a descriptive name. Enter and Space hold/release the same movement
+state as pointer input; keyboard focus is visible. Regression coverage is in
+`tests/walk.test.mjs`. Physical touch and screen-reader verification still
+require a device.
 
 ### Batch · B1 explorer and filter review · 30 December 2026
 

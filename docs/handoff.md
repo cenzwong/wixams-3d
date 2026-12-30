@@ -49,6 +49,14 @@ published register passed GitHub Actions run
 [370](https://github.com/cenzwong/wixams-3d/actions/runs/52816957961), including
 the CI test suite, data check, build and Pages deployment.
 
+### N1 walk-control accessibility
+
+The Walk HUD has a labelled region and movement group, polite live street
+status, descriptive direction-button names, Enter/Space press-and-release
+support, and visible keyboard focus. Regression coverage is in
+`tests/walk.test.mjs`. Physical touch and screen-reader checks remain open;
+do not treat emulation as device evidence.
+
 ### First change · G1 in [#3](https://github.com/cenzwong/wixams-3d/issues/3)
 
 The [alignment report](qa/alignment-batches.md) covers 1,538 records across 15 groups, including garages. It separates linked, garden-only, parking-only, shared-review, review-blocked and unreviewed records. These are evidence-linkage states; they do not certify geometry or measure completed homes.
