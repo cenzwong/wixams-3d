@@ -17,6 +17,7 @@
       "sitePlanId": "v3-abbey-royal-gardens-svg",
       "cls": "residential",
       "endpoint": "start",
+      "closedLoop": false,
       "xz": [
         -512.0,
         -330.6
@@ -30,6 +31,7 @@
       "sitePlanId": "developer_site_plan",
       "cls": "residential",
       "endpoint": "start",
+      "closedLoop": false,
       "xz": [
         -41.4,
         240.5
@@ -43,6 +45,7 @@
       "sitePlanId": "v3-taylor-wimpey-ph2",
       "cls": "residential",
       "endpoint": "start",
+      "closedLoop": false,
       "xz": [
         -216.7,
         -479.4
@@ -56,6 +59,7 @@
       "sitePlanId": "developer_site_plan",
       "cls": "service",
       "endpoint": "end",
+      "closedLoop": false,
       "xz": [
         -18.1,
         413.6
@@ -69,6 +73,7 @@
       "sitePlanId": "v3-vistry-parcel32-archives-2025",
       "cls": "residential",
       "endpoint": "start",
+      "closedLoop": false,
       "xz": [
         -674.4,
         -152.8
@@ -82,6 +87,7 @@
       "sitePlanId": "developer_site_plan",
       "cls": "service",
       "endpoint": "end",
+      "closedLoop": false,
       "xz": [
         -221.0,
         478.7
@@ -95,6 +101,7 @@
       "sitePlanId": "developer_site_plan",
       "cls": "service",
       "endpoint": "end",
+      "closedLoop": false,
       "xz": [
         -98.3,
         246.5
@@ -108,6 +115,7 @@
       "sitePlanId": "v2-dwh-barratt-parcel31-ph2",
       "cls": "service",
       "endpoint": "end",
+      "closedLoop": false,
       "xz": [
         -298.9,
         487.5
@@ -121,6 +129,7 @@
       "sitePlanId": "developer_site_plan",
       "cls": "service",
       "endpoint": "end",
+      "closedLoop": false,
       "xz": [
         -247.1,
         495.9
@@ -134,6 +143,7 @@
       "sitePlanId": "v3-vistry-parcel32-archives-2025",
       "cls": "tertiary",
       "endpoint": "start",
+      "closedLoop": false,
       "xz": [
         -507.9,
         -107.0
@@ -147,6 +157,7 @@
       "sitePlanId": "v3-vistry-parcel32-archives-2025",
       "cls": "residential",
       "endpoint": "end",
+      "closedLoop": false,
       "xz": [
         -706.7,
         60.0
@@ -160,6 +171,7 @@
       "sitePlanId": "v2-dwh-barratt-parcel31-ph2",
       "cls": "residential",
       "endpoint": "end",
+      "closedLoop": false,
       "xz": [
         -361.0,
         401.1
@@ -175,6 +187,7 @@
       "sitePlanId": "v3-abbey-royal-gardens-svg",
       "cls": "residential",
       "endpoint": "end",
+      "closedLoop": false,
       "xz": [
         -341.8,
         -430.7
@@ -188,6 +201,7 @@
       "sitePlanId": "v3-vistry-parcel32-archives-2025",
       "cls": "residential",
       "endpoint": "end",
+      "closedLoop": false,
       "xz": [
         -661.5,
         31.3
@@ -201,6 +215,7 @@
       "sitePlanId": "developer_site_plan",
       "cls": "planned_primary",
       "endpoint": "start",
+      "closedLoop": false,
       "xz": [
         -456.8,
         -114.1
@@ -214,6 +229,7 @@
       "sitePlanId": "masterplan_2025",
       "cls": "planned_primary",
       "endpoint": "end",
+      "closedLoop": true,
       "xz": [
         -797.3,
         -294.8
@@ -227,6 +243,7 @@
       "sitePlanId": "masterplan_2025",
       "cls": "planned_primary",
       "endpoint": "start",
+      "closedLoop": true,
       "xz": [
         -797.3,
         -294.8
@@ -240,6 +257,7 @@
       "sitePlanId": "v3-tilia-hopkins-greenway-view-2025",
       "cls": "tertiary",
       "endpoint": "start",
+      "closedLoop": false,
       "xz": [
         -537.8,
         -12.3
@@ -253,6 +271,7 @@
       "sitePlanId": "developer_site_plan",
       "cls": "service",
       "endpoint": "end",
+      "closedLoop": false,
       "xz": [
         -273.0,
         294.9
@@ -266,6 +285,7 @@
       "sitePlanId": "developer_site_plan",
       "cls": "service",
       "endpoint": "start",
+      "closedLoop": false,
       "xz": [
         -238.2,
         256.2
