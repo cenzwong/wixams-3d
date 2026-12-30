@@ -8407,7 +8407,7 @@
       "modelCoverage": "parcel_outline_only",
       "unitCounts": {
         "plannedUnits": 203,
-        "digitisedUnits": 196,
+        "digitisedUnits": 172,
         "digitisedBuildings": 151,
         "supersededOsmBuildings": 0
       }

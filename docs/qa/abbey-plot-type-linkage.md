@@ -25,18 +25,29 @@ property status.
 
 | Plot label(s) | House type | Bedrooms used | Evidence |
 | --- | --- | ---: | --- |
+| 15 | The Pembroke | Unknown | [Abbey type page](https://www.abbeynewhomes.co.uk/developments/royal-gardens/housetypes/rg-the-pembroke/) |
+| 18, 33, 66, 122, 170, 206 | The Stewart | 5 | [Abbey type page](https://www.abbeynewhomes.co.uk/developments/royal-gardens/housetypes/rg-the-stewart/) |
+| 19 | The Bower | 2 | [Abbey type page](https://www.abbeynewhomes.co.uk/developments/royal-gardens/housetypes/rg-the-bower/) |
 | 21, 76, 119 | The Wilton A | 2 | [Abbey type page](https://www.abbeynewhomes.co.uk/developments/royal-gardens/housetypes/rg-the-wiltona/) |
-| 29 | The Usher A | 2 | [Abbey type page](https://www.abbeynewhomes.co.uk/developments/royal-gardens/housetypes/rg-the-usher-a/) |
+| 28, 29, 116, 121 | The Usher A | 2 | [Abbey type page](https://www.abbeynewhomes.co.uk/developments/royal-gardens/housetypes/rg-the-usher-a/) |
+| 30, 108, 138 | The Oxford | Unknown | [Abbey type page](https://www.abbeynewhomes.co.uk/developments/royal-gardens/housetypes/rg-the-oxford/) |
 | 60, 134 | The Myrtle | 2 | [Abbey type page](https://www.abbeynewhomes.co.uk/developments/royal-gardens/housetypes/rg-the-myrtle/) |
-| 108, 138 | The Oxford | Unknown | [Abbey type page](https://www.abbeynewhomes.co.uk/developments/royal-gardens/housetypes/rg-the-oxford/) |
+| 110, 160 | The Bromstone | 4 | [Abbey type page](https://www.abbeynewhomes.co.uk/developments/royal-gardens/housetypes/rg-the-bromstone/) |
 | 129 | The Bower A | 2 | [Abbey type page](https://www.abbeynewhomes.co.uk/developments/royal-gardens/housetypes/rg-the-bowera/) |
+| 136 | The Maple | 1 | [Abbey type page](https://www.abbeynewhomes.co.uk/developments/royal-gardens/housetypes/rg-the-maple/) |
 | 165 | The Stewart A | 5 | [Abbey type page](https://www.abbeynewhomes.co.uk/developments/royal-gardens/housetypes/rg-the-stewart-a/) |
 | 209 | The Dendy | 3 | [Abbey type page](https://www.abbeynewhomes.co.uk/developments/royal-gardens/housetypes/rg-the-dendy/) |
 
 Every mapping is keyed by a plot label explicitly present on its publisher
-page. The Oxford page gives conflicting bedroom presentation, so bedroom
-filtering leaves it unclassified. Other Royal Gardens types remain unmapped
-until a direct plot-to-type source is found.
+page. There are 26 direct plot matches; 22 have an unambiguous bedroom count.
+The Oxford page gives conflicting bedroom presentation (four-bedroom heading,
+three bedrooms plus study), and The Pembroke page similarly gives a four-bed
+heading but three bedrooms plus study, so these four plots remain unclassified
+for bedroom filtering. Other Royal Gardens outlines remain unmapped until a
+direct plot-to-type source is found. Directly matched plot records use one unit
+each; this replaces prior roof-area guesses, not an official site-wide unit
+schedule. The generated inventory's digitised unit estimate consequently
+decreases from 196 to 172 and must not be read as a verified development total.
 
 ## Images, dimensions and boundaries
 
@@ -56,11 +67,10 @@ Prices and availability are dynamic and not imported as property facts.
 ## Regressions and remaining work
 
 `tests/abbey-vector-gardens.test.mjs` verifies source plot number 29 maps to
-The Usher A, vector order remains distinct (outline index 122), shared outlines
-stay grouped, and type pages are returned as publisher links. The SVG plot card
-shows the sourced bedroom count for Plot 29; `tests/svg-navigation.test.mjs`
-checks the card content. `npm run data:check` checks that generated data remains
-reproducible.
+The Usher A, vector order remains distinct, shared outlines stay grouped, and
+type pages are returned as publisher links. The SVG plot card shows the sourced
+bedroom count for Plot 29; `tests/svg-navigation.test.mjs` checks the card
+content. `npm run data:check` checks that generated data remains reproducible.
 
 Next evidence needed: a dated plot schedule for unmatched types, conveyance or
 approved landscape plans for private boundaries, plot-matched unit areas for

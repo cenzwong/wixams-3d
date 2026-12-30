@@ -39,18 +39,43 @@ DATA = REPO / "public" / "data"
 SCRATCH = Path(os.environ.get("WIXAMS_DIGITISED_DIR") or (REPO / "data-src" / "digitised"))
 OBSERVED_DATE = "2026-12-22"
 
+def _abbey_type(name: str, bedrooms: int | None, slug: str, property_type: str = "House") -> dict:
+    return {
+        "name": name,
+        "bedrooms": bedrooms,
+        "url": f"https://www.abbeynewhomes.co.uk/developments/royal-gardens/housetypes/{slug}/",
+        "propertyType": property_type,
+        "unitCount": 1,
+    }
+
+
 ABBEY_HOUSE_TYPE_EVIDENCE = {
-    21: ("The Wilton A", 2, "https://www.abbeynewhomes.co.uk/developments/royal-gardens/housetypes/rg-the-wiltona/"),
-    29: ("The Usher A", 2, "https://www.abbeynewhomes.co.uk/developments/royal-gardens/housetypes/rg-the-usher-a/"),
-    60: ("The Myrtle", 2, "https://www.abbeynewhomes.co.uk/developments/royal-gardens/housetypes/rg-the-myrtle/"),
-    76: ("The Wilton A", 2, "https://www.abbeynewhomes.co.uk/developments/royal-gardens/housetypes/rg-the-wiltona/"),
-    108: ("The Oxford", None, "https://www.abbeynewhomes.co.uk/developments/royal-gardens/housetypes/rg-the-oxford/"),
-    119: ("The Wilton A", 2, "https://www.abbeynewhomes.co.uk/developments/royal-gardens/housetypes/rg-the-wiltona/"),
-    129: ("The Bower A", 2, "https://www.abbeynewhomes.co.uk/developments/royal-gardens/housetypes/rg-the-bowera/"),
-    134: ("The Myrtle", 2, "https://www.abbeynewhomes.co.uk/developments/royal-gardens/housetypes/rg-the-myrtle/"),
-    138: ("The Oxford", None, "https://www.abbeynewhomes.co.uk/developments/royal-gardens/housetypes/rg-the-oxford/"),
-    165: ("The Stewart A", 5, "https://www.abbeynewhomes.co.uk/developments/royal-gardens/housetypes/rg-the-stewart-a/"),
-    209: ("The Dendy", 3, "https://www.abbeynewhomes.co.uk/developments/royal-gardens/housetypes/rg-the-dendy/"),
+    15: _abbey_type("The Pembroke", None, "rg-the-pembroke"),
+    18: _abbey_type("The Stewart", 5, "rg-the-stewart"),
+    19: _abbey_type("The Bower", 2, "rg-the-bower", "Coach House"),
+    21: _abbey_type("The Wilton A", 2, "rg-the-wiltona"),
+    28: _abbey_type("The Usher A", 2, "rg-the-usher-a"),
+    29: _abbey_type("The Usher A", 2, "rg-the-usher-a"),
+    30: _abbey_type("The Oxford", None, "rg-the-oxford"),
+    33: _abbey_type("The Stewart", 5, "rg-the-stewart"),
+    60: _abbey_type("The Myrtle", 2, "rg-the-myrtle", "Apartments"),
+    66: _abbey_type("The Stewart", 5, "rg-the-stewart"),
+    76: _abbey_type("The Wilton A", 2, "rg-the-wiltona"),
+    108: _abbey_type("The Oxford", None, "rg-the-oxford"),
+    110: _abbey_type("The Bromstone", 4, "rg-the-bromstone"),
+    116: _abbey_type("The Usher A", 2, "rg-the-usher-a"),
+    119: _abbey_type("The Wilton A", 2, "rg-the-wiltona"),
+    121: _abbey_type("The Usher A", 2, "rg-the-usher-a"),
+    122: _abbey_type("The Stewart", 5, "rg-the-stewart"),
+    129: _abbey_type("The Bower A", 2, "rg-the-bowera", "Coach House"),
+    134: _abbey_type("The Myrtle", 2, "rg-the-myrtle", "Apartments"),
+    136: _abbey_type("The Maple", 1, "rg-the-maple", "Apartments"),
+    138: _abbey_type("The Oxford", None, "rg-the-oxford"),
+    160: _abbey_type("The Bromstone", 4, "rg-the-bromstone"),
+    165: _abbey_type("The Stewart A", 5, "rg-the-stewart-a"),
+    170: _abbey_type("The Stewart", 5, "rg-the-stewart"),
+    206: _abbey_type("The Stewart", 5, "rg-the-stewart"),
+    209: _abbey_type("The Dendy", 3, "rg-the-dendy"),
 }
 
 
@@ -85,11 +110,13 @@ def enrich_abbey_source_identity(buildings: list[dict]) -> None:
             building["plotIdentityStatus"] = "shared_outline_multiple_plot_ids"
             type_evidence = None
         building["houseTypeIdentityStatus"] = "developer_page_plot_match" if type_evidence else "not_mapped"
-        building["houseTypeSourceUrl"] = type_evidence[2] if type_evidence else None
+        building["houseTypeSourceUrl"] = type_evidence["url"] if type_evidence else None
         building["houseTypeSourceObservedAt"] = "2026-12-30" if type_evidence else None
         if type_evidence:
-            building["houseType"] = type_evidence[0]
-            building["bedrooms"] = type_evidence[1]
+            building["houseType"] = type_evidence["name"]
+            building["bedrooms"] = type_evidence["bedrooms"]
+            building["propertyType"] = type_evidence["propertyType"]
+            building["unitCount"] = type_evidence["unitCount"]
 
 ORIGIN_LAT = 52.08530
 ORIGIN_LON = -0.47180

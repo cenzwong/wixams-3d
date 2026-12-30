@@ -274,18 +274,43 @@ def extract_raster_buildings(
 # ---------------------------------------------------------------------------
 # 1) ABBEY ROYAL GARDENS — Exact Vector SVG Footprint Extraction!
 # ---------------------------------------------------------------------------
+def _abbey_type(name: str, bedrooms: int | None, slug: str, property_type: str = "House") -> dict:
+    return {
+        "name": name,
+        "bedrooms": bedrooms,
+        "url": f"https://www.abbeynewhomes.co.uk/developments/royal-gardens/housetypes/{slug}/",
+        "propertyType": property_type,
+        "unitCount": 1,
+    }
+
+
 ABBEY_HOUSE_TYPE_EVIDENCE = {
-    21: ("The Wilton A", 2, "https://www.abbeynewhomes.co.uk/developments/royal-gardens/housetypes/rg-the-wiltona/"),
-    29: ("The Usher A", 2, "https://www.abbeynewhomes.co.uk/developments/royal-gardens/housetypes/rg-the-usher-a/"),
-    60: ("The Myrtle", 2, "https://www.abbeynewhomes.co.uk/developments/royal-gardens/housetypes/rg-the-myrtle/"),
-    76: ("The Wilton A", 2, "https://www.abbeynewhomes.co.uk/developments/royal-gardens/housetypes/rg-the-wiltona/"),
-    108: ("The Oxford", None, "https://www.abbeynewhomes.co.uk/developments/royal-gardens/housetypes/rg-the-oxford/"),
-    119: ("The Wilton A", 2, "https://www.abbeynewhomes.co.uk/developments/royal-gardens/housetypes/rg-the-wiltona/"),
-    129: ("The Bower A", 2, "https://www.abbeynewhomes.co.uk/developments/royal-gardens/housetypes/rg-the-bowera/"),
-    134: ("The Myrtle", 2, "https://www.abbeynewhomes.co.uk/developments/royal-gardens/housetypes/rg-the-myrtle/"),
-    138: ("The Oxford", None, "https://www.abbeynewhomes.co.uk/developments/royal-gardens/housetypes/rg-the-oxford/"),
-    165: ("The Stewart A", 5, "https://www.abbeynewhomes.co.uk/developments/royal-gardens/housetypes/rg-the-stewart-a/"),
-    209: ("The Dendy", 3, "https://www.abbeynewhomes.co.uk/developments/royal-gardens/housetypes/rg-the-dendy/"),
+    15: _abbey_type("The Pembroke", None, "rg-the-pembroke"),
+    18: _abbey_type("The Stewart", 5, "rg-the-stewart"),
+    19: _abbey_type("The Bower", 2, "rg-the-bower", "Coach House"),
+    21: _abbey_type("The Wilton A", 2, "rg-the-wiltona"),
+    28: _abbey_type("The Usher A", 2, "rg-the-usher-a"),
+    29: _abbey_type("The Usher A", 2, "rg-the-usher-a"),
+    30: _abbey_type("The Oxford", None, "rg-the-oxford"),
+    33: _abbey_type("The Stewart", 5, "rg-the-stewart"),
+    60: _abbey_type("The Myrtle", 2, "rg-the-myrtle", "Apartments"),
+    66: _abbey_type("The Stewart", 5, "rg-the-stewart"),
+    76: _abbey_type("The Wilton A", 2, "rg-the-wiltona"),
+    108: _abbey_type("The Oxford", None, "rg-the-oxford"),
+    110: _abbey_type("The Bromstone", 4, "rg-the-bromstone"),
+    116: _abbey_type("The Usher A", 2, "rg-the-usher-a"),
+    119: _abbey_type("The Wilton A", 2, "rg-the-wiltona"),
+    121: _abbey_type("The Usher A", 2, "rg-the-usher-a"),
+    122: _abbey_type("The Stewart", 5, "rg-the-stewart"),
+    129: _abbey_type("The Bower A", 2, "rg-the-bowera", "Coach House"),
+    134: _abbey_type("The Myrtle", 2, "rg-the-myrtle", "Apartments"),
+    136: _abbey_type("The Maple", 1, "rg-the-maple", "Apartments"),
+    138: _abbey_type("The Oxford", None, "rg-the-oxford"),
+    160: _abbey_type("The Bromstone", 4, "rg-the-bromstone"),
+    165: _abbey_type("The Stewart A", 5, "rg-the-stewart-a"),
+    170: _abbey_type("The Stewart", 5, "rg-the-stewart"),
+    206: _abbey_type("The Stewart", 5, "rg-the-stewart"),
+    209: _abbey_type("The Dendy", 3, "rg-the-dendy"),
 }
 
 
@@ -346,11 +371,11 @@ def parse_abbey_svg_buildings(svg_path: Path, tf_jpg: dict, jpg_w: int = 1243, j
                     "parcel": "royal-gardens",
                     "parcelName": "Royal Gardens · Abbey",
                     "sitePlanId": "v3-abbey-royal-gardens-svg",
-                    "houseType": mapped_type[0] if mapped_type else ("Royal Gardens Apartment Block" if is_apt else "Royal Gardens House"),
+                    "houseType": mapped_type["name"] if mapped_type else ("Royal Gardens Apartment Block" if is_apt else "Royal Gardens House"),
                     "houseTypeIdentityStatus": "developer_page_plot_match" if mapped_type else "not_mapped",
                     "propertyType": ptype,
-                    "bedrooms": mapped_type[1] if mapped_type else None,
-                    "houseTypeSourceUrl": mapped_type[2] if mapped_type else None,
+                    "bedrooms": mapped_type["bedrooms"] if mapped_type else None,
+                    "houseTypeSourceUrl": mapped_type["url"] if mapped_type else None,
                     "houseTypeSourceObservedAt": "2026-12-30" if mapped_type else None,
                     "storeys": 3 if is_apt else 2,
                     "heightM": 10.2 if is_apt else 7.8,
@@ -369,6 +394,9 @@ def parse_abbey_svg_buildings(svg_path: Path, tf_jpg: dict, jpg_w: int = 1243, j
                     "sourceUrl": "https://www.abbeynewhomes.co.uk/wp-content/uploads/2021/12/06253-03-Abbey-Homes-Royal-Gardens-Ph1_2-SVG-1.svg",
                     "isProposed": False,
                 })
+                if mapped_type:
+                    buildings[-1]["propertyType"] = mapped_type["propertyType"]
+                    buildings[-1]["unitCount"] = mapped_type["unitCount"]
 
     # Northern Garden Square + Abbey Phase 2 upper road loop
     def ab_rd(rid, px_pts, cls="residential", name=None):

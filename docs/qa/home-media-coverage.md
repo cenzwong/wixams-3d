@@ -2,16 +2,21 @@
 
 Generated from mapped, non-proposed plots and the publisher-link catalogue. Links are representative resources. Exact plot elevations and image reuse rights remain unverified. A missing variant means the dataset does not identify it.
 
-Named developer/type/variant groups: 97. Groups with at least one publisher link: 94.
+Named developer/type/variant groups: 102. Groups with at least one publisher link: 99.
 
 | Developer | Type | Variant | Linked plots | Publisher resources |
 | --- | --- | --- | ---: | --- |
+| Abbey New Homes | The Bower | Unknown | 1/1 | [Abbey New Homes](https://www.abbeynewhomes.co.uk/developments/royal-gardens/housetypes/rg-the-bower/) · Publisher link only |
 | Abbey New Homes | The Bower A | Unknown | 1/1 | [Abbey New Homes](https://www.abbeynewhomes.co.uk/developments/royal-gardens/housetypes/rg-the-bowera/) · Publisher link only |
+| Abbey New Homes | The Bromstone | Unknown | 2/2 | [Abbey New Homes](https://www.abbeynewhomes.co.uk/developments/royal-gardens/housetypes/rg-the-bromstone/) · Publisher link only |
 | Abbey New Homes | The Dendy | Unknown | 1/1 | [Abbey New Homes](https://www.abbeynewhomes.co.uk/developments/royal-gardens/housetypes/rg-the-dendy/) · Publisher link only |
+| Abbey New Homes | The Maple | Unknown | 1/1 | [Abbey New Homes](https://www.abbeynewhomes.co.uk/developments/royal-gardens/housetypes/rg-the-maple/) · Publisher link only |
 | Abbey New Homes | The Myrtle | Unknown | 2/2 | [Abbey New Homes](https://www.abbeynewhomes.co.uk/developments/royal-gardens/housetypes/rg-the-myrtle/) · Publisher link only |
-| Abbey New Homes | The Oxford | Unknown | 2/2 | [Abbey New Homes](https://www.abbeynewhomes.co.uk/developments/royal-gardens/housetypes/rg-the-oxford/) · Publisher link only |
+| Abbey New Homes | The Oxford | Unknown | 3/3 | [Abbey New Homes](https://www.abbeynewhomes.co.uk/developments/royal-gardens/housetypes/rg-the-oxford/) · Publisher link only |
+| Abbey New Homes | The Pembroke | Unknown | 1/1 | [Abbey New Homes](https://www.abbeynewhomes.co.uk/developments/royal-gardens/housetypes/rg-the-pembroke/) · Publisher link only |
+| Abbey New Homes | The Stewart | Unknown | 6/6 | [Abbey New Homes](https://www.abbeynewhomes.co.uk/developments/royal-gardens/housetypes/rg-the-stewart/) · Publisher link only |
 | Abbey New Homes | The Stewart A | Unknown | 1/1 | [Abbey New Homes](https://www.abbeynewhomes.co.uk/developments/royal-gardens/housetypes/rg-the-stewart-a/) · Publisher link only |
-| Abbey New Homes | The Usher A | Unknown | 1/1 | [Abbey New Homes](https://www.abbeynewhomes.co.uk/developments/royal-gardens/housetypes/rg-the-usher-a/) · Publisher link only |
+| Abbey New Homes | The Usher A | Unknown | 4/4 | [Abbey New Homes](https://www.abbeynewhomes.co.uk/developments/royal-gardens/housetypes/rg-the-usher-a/) · Publisher link only |
 | Abbey New Homes | The Wilton A | Unknown | 3/3 | [Abbey New Homes](https://www.abbeynewhomes.co.uk/developments/royal-gardens/housetypes/rg-the-wiltona/) · Publisher link only |
 | Barratt Homes | Alderney | Unknown | 6/6 | [Barratt Homes](https://www.barratthomes.co.uk/range/the-alderney/) · Publisher link only |
 | Barratt Homes | Alnmouth | Unknown | 6/6 | [Barratt Homes](https://www.barratthomes.co.uk/new-homes/dev-001093-king%27s-meadow/plot-1-h76831/) · Publisher link only |

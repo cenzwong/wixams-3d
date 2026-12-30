@@ -22,7 +22,7 @@ The current process can pass every test while leaving large gaps. Separate featu
 | DWH Willow Grove / R1a | 102 / 168 | Establish preferred revision and reconcile duplicate IDs |
 | Cromwell Ph1 / Ph2 | 15 / 73 | G1 and G2, then check Phase 2 duplex splits |
 | Greenway / Vistry | 151 / 31 | A1 and A2 before changing the seam |
-| Royal Gardens | 136 | Obtain separate roofs and lawns before extruding plot polygons |
+| Royal Gardens | 141 | Obtain separate roofs and lawns before extruding plot polygons |
 | Brook Meadows / Parcel 4 | 88 / 9 | Compare sales and planning revisions by parcel |
 | Town Centre | 0 | Preserve six shared records and proposed status |
 
@@ -724,3 +724,28 @@ source-plans and the edge overlay stays off by default.
 
 `tests/svg-navigation.test.mjs` and `tests/abbey-vector-gardens.test.mjs` pass;
 `npm run build` and `git diff --check` pass. GitHub Actions run [413](https://github.com/cenzwong/wixams-3d/actions/runs/52834298474) passed data-check, build, all tests and Pages deployment; navigation browser run [22](https://github.com/cenzwong/wixams-3d/actions/runs/52834298384) passed.
+
+
+### B1/M1 · Abbey direct type-page expansion · 30 December 2026
+
+Expanded first-party Abbey New Homes plot-to-type matches from 11 to 26. The
+source-linked plot labels now cover The Pembroke (15), Stewart (18, 33, 66,
+122, 170, 206), Bower (19), Wilton A (21, 76, 119), Usher A (28, 29, 116,
+121), Oxford (30, 108, 138), Myrtle (60, 134), Bromstone (110, 160), Bower A
+(129), Maple (136), Stewart A (165), and Dendy (209). Twenty-two matches have
+clear bedroom counts. Oxford and Pembroke remain unknown because the publisher
+pages conflict between heading and bedrooms-plus-study descriptions. The
+2-bedroom filter now has 11 Abbey matches.
+
+Matched plot units replace prior roof-area-based apartment guesses, reducing
+the digitised-unit estimate from 196 to 172. This is a more conservative model
+count, not a verified Royal Gardens schedule; shared outlines remain grouped,
+and seven unmatched apartment blocks retain uncertain unit counts. Publisher
+type pages provide image links, not permission to copy images, and do not
+establish roof/garden geometry, external areas, tenure, completed prices or
+current sales status. Thus exact £/ft² and affordable classifications remain
+evidence-blocked. See [the plot/type linkage review](qa/abbey-plot-type-linkage.md).
+
+`npm run data:check` and `npm run build` pass locally. The 58 runnable tests
+pass; three test files cannot spawn Python in this sandbox (`spawnSync python3
+EPERM`). Full CI verification for this batch is pending.
