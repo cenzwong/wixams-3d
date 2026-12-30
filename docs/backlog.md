@@ -82,14 +82,15 @@ The [Greenway comparison](qa/greenway-registration.md) improved sheet agreement 
 
 [Browser review](qa/navigation-browser-review.md) covered both renderers before the last framing change. Repeat Whole town → Cromwell Place → Greenway View → Tilia → Back → reset at 390 × 844 and 1440 × 844.
 
-- [ ] Capture each renderer with the details panel open. Keep the selection visible, labels legible and keyboard focus predictable. Reload the shared URL and verify filters, selected plot and breadcrumb.
-- [ ] Exercise touch, keyboard and screen reader. Record device, browser and input method. Mark emulation separately. Attach failures and retest the same route.
+- [x] At 390 × 844 and 1440 × 844, local SVG and SwiftShader WebGL pass Whole town → Cromwell Place → Greenway View → Tilia → Plot 52 → Back → Reset. The shared URL, breadcrumb, selection/history and mobile detail/reset interaction are covered in [the browser review](qa/navigation-browser-review.md).
+- [ ] Review desktop detail visibility, target-scale label legibility and keyboard focus; then exercise physical touch and a screen reader. Record device, browser and input method. Keep emulation labelled separately.
 
 ### N2 · P1 · Street walk and exterior review
 
-Use the existing walk controls and tests/walk*.test.mjs. Start at 476, pass 475 and return to the overhead view. Repeat on a Cromwell terrace after G2.
+Use the existing walk controls and tests/walk*.test.mjs. The local SwiftShader check confirms the unselected start resolves to Plot 476 and exits to the overhead UI at both target sizes. Still walk past 475, review fences/collisions and return to the overhead view. Repeat on a Cromwell terrace after G2.
 
 - [x] Verify that SVG offers usable map navigation when WebGL is unavailable. The live fallback route completed plot selection, Back and reset at 1200 × 800; automated SVG navigation and walk/collision checks pass.
+- [x] Confirm that WebGL mounts without page errors at 390 × 844 and 1440 × 844, starts walking on Alder Street from the Plot 476 default and exits cleanly. SwiftShader is software rendering, so this does not validate device performance.
 - [ ] In a WebGL-enabled browser, check walls, visible fences, open paths and crossings with fences on and off. Restore camera, zoom and selection on exit.
 - [ ] Record a repeatable moving-camera clip and frame times before and after any fix on the same device. Check for flickering roads, floating fences and disappearing roofs. Document any remaining hardware-specific failures.
 
@@ -295,6 +296,17 @@ rows share one coordinate and remain one possible future junction. No road
 was snapped or clipped: the seven contacts still need approved kerb evidence
 or a per-record source-backed disposition, and endpoints remain candidates
 until phased layouts establish whether each is a legitimate end or a gap.
+
+### N1/N2 verified subchecks · 30 December 2026
+
+Split completed emulated browser work from the remaining device review in the
+checklist and handoff. The recorded local SwiftShader route covers SVG and
+WebGL at 390 × 844 and 1440 × 844, selection/history, reset, the mobile detail
+sheet, and a default Plot 476 walk start/exit on Alder Street. Re-ran
+`tests/svg-navigation.test.mjs`, `tests/walk-view.test.mjs` and
+`tests/walk.test.mjs`: all pass. SwiftShader is not hardware timing evidence.
+Walking past 475, live fence toggles/collisions, screen reader, physical touch
+and device frame timings remain open. No geometry changed.
 
 ### Batch · G1 Cromwell evidence classification · 30 December 2026
 

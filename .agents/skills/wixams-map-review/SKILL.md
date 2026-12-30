@@ -20,3 +20,7 @@ Run node --test tests/garden-review.test.mjs tests/svg-navigation.test.mjs tests
 Record browser checks in `docs/qa/navigation-browser-review.md` with viewport,
 renderer, navigation steps and remaining device checks. Browser automation
 selection does not establish physical touch or screen-reader behaviour.
+If SwiftShader mounts WebGL and completes a walk, record it as a software
+renderer check. It can validate navigation and control flow, but not device
+frame rate. Keep the moving-camera route past 475 and live fence-toggle
+collision checks open until they are exercised in a WebGL-enabled browser.
