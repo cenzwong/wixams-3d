@@ -215,7 +215,8 @@ def main():
         'Individual unit boundaries and the surrounding numbered bays remain unassigned.'])
     lines.extend(['', '## Cromwell 133', '',
         'The labelled roof is traced between gardens 132 and 134. '
-        'Nearby arrow-marked parking remains unassigned.'])
+        'The nearby 132, 134 and 133 arrowheads do not form plot-specific bay pairs; parking for 132–135 remains unassigned. '
+        'See docs/qa/cromwell-132-135-parking-review.md.'])
     lines.extend(['', '## Review order', '',
         '- Check southern court kerbs at council records 79, 88 and 90 against both frontage rows. Keep DWH 162 visible.',
         '- Resolve Barratt 2B east and west streets, then the remaining 1B and R8/R9 records. Check adjacent council blocks before publishing each row.',

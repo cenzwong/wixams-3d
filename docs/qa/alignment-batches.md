@@ -162,7 +162,7 @@ The labelled L-shaped roof is represented as one shared block. Individual unit b
 
 ## Cromwell 133
 
-The labelled roof is traced between gardens 132 and 134. Nearby arrow-marked parking remains unassigned.
+The labelled roof is traced between gardens 132 and 134. The nearby 132, 134 and 133 arrowheads do not form plot-specific bay pairs; parking for 132–135 remains unassigned. See docs/qa/cromwell-132-135-parking-review.md.
 
 ## Review order
 

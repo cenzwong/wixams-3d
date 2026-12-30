@@ -220,4 +220,9 @@ test('Cromwell 133 has a roof separate from the 132 and 134 gardens', () => {
   const details = read('site-details');
   assert.equal(plots.find(p => p.id === 'V3-TW1-P133')?.plotNumber, '133');
   assert.equal(details.driveways.some(b => b.plotId === 'V3-TW1-P133'), false);
+  for (const n of [132, 134, 135]) {
+    assert.equal(details.driveways.some(b => b.plotId === `V3-TW1-P${n}`), false);
+  }
+  assert.match(readFileSync('docs/qa/cromwell-132-135-parking-review.md', 'utf8'),
+    /The arrows are not enough to assign parking ownership/);
 });
