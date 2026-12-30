@@ -14,6 +14,11 @@ export function areaEvidenceLinks(reference) {
   });
 }
 
+export function missingVillageCoverageNote(plots) {
+  if ((plots || []).some(plot => plot.village === 'v1-lakeview')) return '';
+  return 'Village 1 · Lakeview is not included in these filters: 1,407 OSM building features are mapped, but no developer plot labels, home types or plot prices are available.';
+}
+
 export function budgetPanel(plots, refresh, select, compact=false) {
   const panel = document.createElement('details');
   panel.className = 'budget-panel';
@@ -45,6 +50,13 @@ export function budgetPanel(plots, refresh, select, compact=false) {
   for(const [key,title] of Object.entries(fields)) {
     const values = [...new Set(plots.map(p=>p[key]).filter(Boolean).map(String))].sort();
     if(values.length) field(key,title,['all',...values]);
+  }
+  const villageCoverage = missingVillageCoverageNote(plots);
+  if (villageCoverage) {
+    const note = document.createElement('small');
+    note.className = 'span-2';
+    note.textContent = villageCoverage;
+    grid.append(note);
   }
   field('affordableClassification','Affordable classification',
     ['all','marked_affordable','not_flagged'],
