@@ -540,11 +540,11 @@ plot 336; 319's detached-garage identity remains unresolved. See the row-level
 records in [R8 parking and garden source review](qa/r8-parking-source-review.md).
 
 `npm run data`, `npm run data:check`, `npm run build`, and `git diff --check`
-pass. The suite reports 58 passing and three failures because Node cannot spawn
-Python under this cloud sandbox (`spawnSync python3 EPERM`); all changed R8
-tests pass. Do not treat the three sandbox-blocked subprocess tests as a
-product regression or claim a fully green suite. G3 still needs the remaining
-R8 rows and local controls for garden registration.
+pass. All changed R8 tests pass. GitHub Actions run 364 passed the complete
+suite, data check and build, then deployed Pages. The three unrelated tests
+that spawn Python cannot run from this cloud shell (`spawnSync python3 EPERM`);
+the remote CI runner permits those child processes. G3 still needs the
+remaining R8 rows and local controls for garden registration.
 
 ### Batch · G3 R8 plots 315–318 evidence review · 30 December 2026
 
