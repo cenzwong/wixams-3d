@@ -84,6 +84,16 @@ export function streetDetailIndex(groups) {
   };
 }
 
+// Subdivide long frames so the camera cannot jump across thin fences.
+export function moveWalker(x,z,dx,dz,blocked) {
+  const steps=Math.max(1,Math.ceil(Math.hypot(dx,dz)/0.15));
+  for(let i=0;i<steps;i++){
+    if(dx && !blocked(x+dx/steps,z)) x+=dx/steps;
+    if(dz && !blocked(x,z+dz/steps)) z+=dz/steps;
+  }
+  return {x,z};
+}
+
 export function createWalk(engine,rig,plots,data,layers) {
   const beacon=engine.scene.getObjectByName("Plot476Beacon");
   const camera=new THREE.PerspectiveCamera(70,1,0.06,5200);
@@ -174,8 +184,8 @@ export function createWalk(engine,rig,plots,data,layers) {
     const f=Number(keys.has('w'))-Number(keys.has('s')),s=Number(keys.has('d'))-Number(keys.has('a'));
     const speed=(keys.has('shift')?4.5:1.8)*dt/Math.max(1,Math.hypot(f,s));
     const dx=(s*Math.cos(yaw)-f*Math.sin(yaw))*speed,dz=(-s*Math.sin(yaw)-f*Math.cos(yaw))*speed;
-    if(dx&&!blocked(pos.x+dx,pos.z))pos.x+=dx;
-    if(dz&&!blocked(pos.x,pos.z+dz))pos.z+=dz;
+    const next=moveWalker(pos.x,pos.z,dx,dz,blocked);
+    pos.x=next.x;pos.z=next.z;
     detail.update(pos.x,pos.z);
     camera.rotation.set(pitch,yaw,0,'YXZ');
     const canvas=engine.renderer.domElement,aspect=canvas.clientWidth/Math.max(canvas.clientHeight,1);
