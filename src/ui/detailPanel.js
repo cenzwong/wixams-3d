@@ -279,8 +279,9 @@ export function createDetailPanel(container, {
         ${estimate.status === 'estimate' ? `<div class="price-callout__src">Comparable sales estimate · ${money(estimate.median)} median · ${money(estimate.lower)}–${money(estimate.upper)} middle 50% · ${estimate.count} sales · ${esc(estimate.scope)} · ${estimate.from} to ${estimate.to} · ${esc(estimate.sources.join(' / '))}</div>` :
           plot.propertyType === 'Apartments' || plot.propertyType === 'House' ? '<div class="price-callout__src">Insufficient verified comparable sales for an estimate.</div>' : ''}
         ${plot.incentiveBanner ? `<div class="price-callout__incentive">${esc(plot.incentiveBanner)}</div>` : ''}
-        ${plot.areaReference ? `<div class="price-callout__src">Reference area · ${esc(plot.areaReference.min)}–${esc(plot.areaReference.max)} ft² · ${esc(plot.areaReference.basis)} · ${plot.areaReference.sources.map((url,i)=>`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">Drawing ${i+1}</a>`).join(' / ')}</div>` : ''}
+        ${plot.areaReference ? `<div class="price-callout__src">Reference area · ${esc(plot.areaReference.min)}–${esc(plot.areaReference.max)} ft² · ${esc(plot.areaReference.basis)} · ${plot.areaReference.sources.map((url,i)=>`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">Source ${i+1}</a>`).join(' / ')}</div>` : ''}
         ${plot.priceSource ? `<div class="price-callout__src">${esc(plot.priceSource)}</div>` : ''}
+        ${plot.priceSourceUrl ? `<div class="price-callout__src"><a href="${esc(plot.priceSourceUrl)}" target="_blank" rel="noopener noreferrer">Publisher listing</a></div>` : ''}
       </div>
 
       <div class="confidence-strip">
