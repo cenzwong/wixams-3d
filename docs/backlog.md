@@ -134,7 +134,7 @@ The [area review](qa/area-and-block-review.md) identifies 1,106–1,117 ft² as 
 | N2 | In progress | Live moving-camera/fence review and device timings; default walk now resolves to Plot 476 |
 | M1 | In progress | Oxford and Falkirk variant evidence |
 | S1 | In progress | Verified full-market comparable transactions |
-| B1 | In progress | Plot-specific internal areas and browser checks |
+| B1 | In progress | Plot-specific internal areas; map pin/count agreement, empty result and keyboard review |
 
 The last full local suite passed 254 tests. Deployment status should be
 checked for the latest commit. Source and device evidence remain outstanding.
@@ -157,7 +157,23 @@ The checked local SVG preview at 1200 × 800 rendered Whole town and Tilia Green
 | N2 | Automated collision tests pass. Local SwiftShader walk entered on Alder Street at both viewports and exited without page errors; deployed `ab24b8e` mobile smoke confirms the default Alder Street start and clean exit. The shared cloud browser still reports WebGL disabled and falls back to SVG. | No moving-camera route past 475 or physical-device timing review yet. SwiftShader produced only 2–3 animation frames in 1.8 s, so its software-renderer timing is not a hardware performance result. |
 | M1 | Media coverage and matching tests pass. | Publisher link is not image reuse permission. Exact plot-specific elevations, rights and the two named unresolved type groups need publisher evidence. |
 | S1 | Comparable-sales tests pass, including insufficient samples, duplicates and partial-share exclusions. | Production comparable-sale input remains empty. Keep estimates in insufficient-data state. |
-| B1 | Price evidence and inclusive £/ft² regression tests pass. | Plot-specific internal areas are absent. Keep £/ft² unknown until a sourced unit-level floor area is available. |
+| B1 | Budget controls work in local WebGL at desktop and mobile sizes; detailed browser evidence is in [budget-filter-browser-review](qa/budget-filter-browser-review.md). | Generated plots have no sourced unit-level internal areas. Keep exact £/ft² unknown unless a user opts into the explicitly labelled reference range. Pin/count agreement, keyboard empty-result flow, and source-backed unit areas remain open. |
+
+### Batch · B1 explorer and filter review · 30 December 2026
+
+Moved Budget & results to the top of the explorer sections. It was previously
+inserted before the filter count inside the collapsed Plot Filters disclosure,
+so the budget control was inaccessible until that unrelated section was opened.
+Local WebGL browser checks at 390 × 844 and 1440 × 844 confirmed independent
+visibility, £500,000 maximum-price filtering, £400/ft² maximum-rate filtering,
+clear-filter behavior, and no page errors. Desktop URL history restored the
+previous max-price-only state on Back after a max-rate change. Existing rate
+logic leaves area-unknown properties in the insufficient-evidence count and
+only uses the 1,106–1,117 ft² Norbury reference when explicitly selected; it
+does not promote the reference to verified plot area. The full local suite
+passed 257 tests and the production build succeeded. Sorting/pin/count
+agreement, empty-result keyboard flow, and unit-level internal-area evidence
+remain open.
 
 The full suite passed 255 tests. `npm run build`, `npm run data`, `npm run data:check` and `git diff --check` passed for the G1 verification commit. No unsupported property evidence or new geometry was introduced in these review batches.
 

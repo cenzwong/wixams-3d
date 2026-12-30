@@ -368,7 +368,7 @@ export function mountAppUI({
     applyFilters();
     syncHash();
   }, plot => selectPlot(plot));
-  sidebar.querySelector('#filter-count').before(budget.panel);
+  sidebar.querySelector('#explore-sections').prepend(budget.panel);
 
   // Hidden file input for dropping/loading local official site-plan images
   const filePicker = document.createElement('input');
