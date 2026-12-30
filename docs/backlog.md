@@ -200,7 +200,8 @@ screen-reader verification still require a device. GitHub Actions run
 [372](https://github.com/cenzwong/wixams-3d/actions/runs/52818085985)
 passed the full suite, data check, build and Pages deployment. Locally, 58/61
 tests passed; the other three invoke Python subprocesses blocked by this
-workspace's sandbox.
+workspace's sandbox. The direct key-handler regression also passed full CI
+and Pages deployment in run [374](https://github.com/cenzwong/wixams-3d/actions/runs/52819315068).
 
 ### Batch · B1 explorer and filter review · 30 December 2026
 

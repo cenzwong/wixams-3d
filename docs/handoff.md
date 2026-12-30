@@ -58,7 +58,9 @@ press, release and ignored keys. Physical touch and screen-reader checks remain 
 do not treat emulation as device evidence. GitHub Actions run
 [372](https://github.com/cenzwong/wixams-3d/actions/runs/52818085985) passed
 the full suite, data check, build and Pages deployment. The local sandbox
-blocks Python subprocesses in three unrelated tests.
+blocks Python subprocesses in three unrelated tests. Run
+[374](https://github.com/cenzwong/wixams-3d/actions/runs/52819315068) also
+passed CI and Pages after adding direct press/release regression coverage.
 
 ### First change · G1 in [#3](https://github.com/cenzwong/wixams-3d/issues/3)
 
