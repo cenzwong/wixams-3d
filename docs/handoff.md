@@ -1,5 +1,57 @@
 # Wixams 3D Digital Twin — Implementation Handoff
 
+## Engineering handoff · 30 December 2026
+
+Resume from a clean checkout of [main](https://github.com/cenzwong/wixams-3d/tree/main). Record the SHA and check the [backlog](backlog.md) and six open issues before editing. The original brief below records design intent. Use the current QA reports for implementation status.
+
+The aim is to let a buyer inspect a home, its garden and parking in plan view, then walk the same street in 3D. Start with one frontage at a time. Keep measured dimensions, scaled estimates and illustrative exterior details visibly distinct. Use dimensioned plans to check scale against several known spans. Internal room widths alone cannot establish an external footprint or legal boundary.
+
+Last recorded local result was 255 passing tests at `53699d5`. [Pages run 301](https://github.com/cenzwong/wixams-3d/actions/runs/52722178367) passed at `ded7648`. Recheck these on the revision you ship.
+
+### First change · G1 in [#3](https://github.com/cenzwong/wixams-3d/issues/3)
+
+The [alignment report](qa/alignment-batches.md) counts 1,538 records across 15 groups, including garages. It lists 347 linked to a garden and at least one bay, 22 garden only, one parking only, 65 for shared review and 1,103 unreviewed. These are linkage counts. They do not certify the geometry or measure completed homes.
+
+1. Reproduce Cromwell Plot 102 showing “Unassigned” despite two marked driveways. Compare `tests/cromwell-frontages.test.mjs` with `scripts/qa_alignment_batches.py`.
+2. Add a failing regression in `tests/alignment-evidence.test.mjs`. Derive roof, garden and parking status separately per record. Retain the reason and source for each withheld link. Keep garages 6, 27 and 30 in the inventory and exclude them from the residential queue. Count 108–116 as one shared block serving nine units.
+3. Regenerate twice and compare all IDs, classifications and totals. Explain each changed classification. Pass when 102 reports both driveways, the second run is identical and no geometry changes.
+4. Leave GDN-69, 85, 833, 842, 860, 862, 881 and 885 withheld pending source matches. The BLDG-24 to P133 match covers the roof only.
+
+### Remaining batches in recommended order
+
+| Work | Next action | Acceptance evidence |
+| --- | --- | --- |
+| G2 · [#3](https://github.com/cenzwong/wixams-3d/issues/3) | Recount Cromwell TW1 after G1. The baseline has 15 unreviewed including garages and 19 garden-only records. Inspect BLDG-19 and 34 first, then parking for 117–123. | Attach sheet crops with plot numbers and bay markings. Resolve the 117 OSM conflict separately. The red line alone cannot allocate gardens to 101/102. |
+| G3 · [#3](https://github.com/cenzwong/wixams-3d/issues/3) | Review R8/R9 319–322. Hold 319 against OSM 1502853458 and preserve six bays for 320–322. Revisit Willow Grove 475/476 separately. | Overlay the shared fence, curved wall, rear corners, road and both 475 spaces on the source. Resolve conflicting wall descriptions from the drawing. Compare overhead and street views. Keep PV illustrative unless confirmed per plot. |
+| A1 · [#4](https://github.com/cenzwong/wixams-3d/issues/4) | Obtain independent ground controls for Tilia, Hopkins and DWH 3.1. The rejected [Greenway fit](qa/greenway-registration.md) improved sheet agreement from 2.04 to 0.79 m while ground error rose from 2.16 to 4.25 m. | Report both errors and held-out controls before adopting a transform. Preserve the current placement until independently supported. |
+| A2 · [#4](https://github.com/cenzwong/wixams-3d/issues/4) | Inspect seven carriageway flags, 41 kerb contacts and four overlaps individually. Check the 12 and eight endpoint flags for duplicate ends of the Station Approach loop. | Preserve zero disconnected plan roads and access to 476. Document real gaps and intentional contacts before snapping anything. |
+| N1/N2 · [#5](https://github.com/cenzwong/wixams-3d/issues/5) | Retest parcel fallback, walk substeps and the 100 ms cap. In SVG and WebGL at 390×844 and 1440×844, navigate Whole town → Cromwell → Greenway → Tilia. Try Back, reset and shared URLs. | Confirm selection and framing survive navigation. Walk from 476 past 475, test fence collisions and visibility toggles, then restore the camera. Capture frame times and device details. Physical-device performance remains unverified. |
+| M1 · [#6](https://github.com/cenzwong/wixams-3d/issues/6) | Review [media evidence](qa/home-media-review-notes.md). 87 of 90 groups have publisher links. Oxford and Falkirk are ambiguous and the third exception is ancillary. | Verify both exterior and floor plan against developer and variant. Label gaps explicitly and exclude ancillary buildings from home coverage. |
+| S1 · [#7](https://github.com/cenzwong/wixams-3d/issues/7) | Keep `src/data/comparable-sales.json` empty until verified full-market records are available. Add a shared-block fixture with five otherwise qualifying sales. | Require five distinct eligible dwellings within 12 months. Prove duplicate sales and shared blocks cannot manufacture a valuation. Test the positive case too. |
+| B1 · [#8](https://github.com/cenzwong/wixams-3d/issues/8) | Exercise budget and £/ft² filters in the UI, including missing areas, sorting and exact thresholds. | £360,000 for 900 ft² must show £400/ft² and pass the inclusive limit. Keep the 1,106–1,117 ft² Norbury range from another site opt-in. |
+
+### Missing plans
+
+For [Harrowden](qa/harrowden-source-review.md), look for the decision and approved layout for Morris Homes Parcel 4.2, 187 dwellings, CB/16/04143/RM and 16/02595/MAR. The September deferral involved an incorrect red line. The November 2017 conditional resolution alone cannot establish the layout. Lakeview still needs a historical plan. Continue independent batches while these sources are outstanding.
+
+### Verification and release
+
+Run from the repository root after installing the project prerequisites.
+
+```sh
+npm ci
+npm run data
+npm test
+npm run build
+npm run data:check
+git diff --stat
+git status --short
+```
+
+Review the detailed diff, including generated files and the source manifest. For geometry edits, save before and after views at identical camera settings with source revision, scale, plot IDs and unresolved discrepancies. Record reusable procedures in `.agents/skills/wixams-plan-alignment` where relevant. Update the backlog and linked issue with results and remaining exceptions. Push reviewed changes to origin main, verify Pages for that SHA and smoke-test the [live town](https://cenzwong.github.io/wixams-3d/). Close each issue only when all its batches meet acceptance criteria.
+
+---
+
 ## Repository and Deployment
 
 **Primary repository:** https://github.com/cenzwong/wixams-3d
