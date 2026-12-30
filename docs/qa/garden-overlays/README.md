@@ -17,7 +17,9 @@ garden. The two zoom levels use the same source transform. Boundaries are
 illustrative and do not establish legal title or surveyed dimensions.
 
 Both renderers receive the same filtered data through `reviewedSiteDetails`
-in `src/data/loader.js`. Walking collisions use that same set of fences.
+in `src/data/loader.js`. The shared outlines are shown as ground-level dashed
+plot-edge marks. They do not claim a fence type or height and do not block the
+walking camera. Verified buildings and water remain collision obstacles.
 
 Regenerate after `npm run data` with `python3 scripts/qa_garden_overlays.py`.
 The optional overlay generator requires Pillow.
