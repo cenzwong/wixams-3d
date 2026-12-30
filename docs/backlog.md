@@ -755,3 +755,29 @@ records; run [416](https://github.com/cenzwong/wixams-3d/actions/runs/5283788766
 passed tests, data-check and deployment. Live SVG browser review after run 415
 confirmed the updated picker and Plot 29 card with sourced bedroom count and
 publisher page link.
+
+
+### S1/B1 · Abbey plot-specific asking price observations · 30 December 2026
+
+The current Abbey New Homes type pages list exact plot prices and availability
+for selected mapped plots. Added dated publisher observations: Plot 29 (The
+Usher A, 2 bedrooms plus study) £365,000 asking; Plots 18 and 33 (The Stewart,
+5 bedrooms) £605,000 and £600,000 asking; Plot 209 (The Dendy, 3 bedrooms)
+£400,000 asking; and Plots 61–62 (The Maple, 1 bedroom) £240,000 each. The
+publisher pages label plots 28, 66, 116, 122, 136, 170 and 206 sold. Asking
+prices are stored as `listed_plot_price` with source URL and observation date,
+separate from completed sales. These values do not establish affordability.
+
+The direct match count is now 28, with 24 unambiguous bedroom values. The
+two-bedroom filter remains 11 results and records 127 plots with no bedroom
+count. The two-bedroom apartment type The Myrtle has no current plot-specific
+price on its publisher page, so the two-bedroom-flat range requested by the
+user remains unknown. Plot 29 is a two-bedroom-plus-study house and the Maple
+plots are one-bedroom homes; neither is used as a substitute. Plot-matched
+internal areas and tenure are still missing, leaving £/ft² and affordable
+classification evidence-blocked.
+
+`npm run data:check`, `npm run build`, and four focused Abbey/navigation tests
+pass locally. The source links, bedroom counts, asking/status values, and
+category limits are in [Abbey plot/type linkage](qa/abbey-plot-type-linkage.md).
+Full GitHub Actions validation and deployed browser review are pending.

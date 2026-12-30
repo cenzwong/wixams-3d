@@ -39,43 +39,55 @@ DATA = REPO / "public" / "data"
 SCRATCH = Path(os.environ.get("WIXAMS_DIGITISED_DIR") or (REPO / "data-src" / "digitised"))
 OBSERVED_DATE = "2026-12-22"
 
-def _abbey_type(name: str, bedrooms: int | None, slug: str, property_type: str = "House") -> dict:
-    return {
+def _abbey_type(name: str, bedrooms: int | None, slug: str, property_type: str = "House",
+                sales_status: str | None = None, asking_price: int | None = None) -> dict:
+    url = f"https://www.abbeynewhomes.co.uk/developments/royal-gardens/housetypes/{slug}/"
+    record = {
         "name": name,
         "bedrooms": bedrooms,
-        "url": f"https://www.abbeynewhomes.co.uk/developments/royal-gardens/housetypes/{slug}/",
+        "url": url,
         "propertyType": property_type,
         "unitCount": 1,
     }
+    if sales_status:
+        record.update(salesStatus=sales_status, salesStatusRaw="Available" if sales_status == "available" else "Sold",
+                      salesObservedAt="2026-12-30")
+    if asking_price:
+        record.update(price=asking_price, priceFormatted=f"£{asking_price:,} asking",
+                      priceBasis="listed_plot_price", priceSource="Abbey New Homes plot listing",
+                      priceSourceUrl=url)
+    return record
 
 
 ABBEY_HOUSE_TYPE_EVIDENCE = {
     15: _abbey_type("The Pembroke", None, "rg-the-pembroke"),
-    18: _abbey_type("The Stewart", 5, "rg-the-stewart"),
+    18: _abbey_type("The Stewart", 5, "rg-the-stewart", sales_status="available", asking_price=605000),
     19: _abbey_type("The Bower", 2, "rg-the-bower", "Coach House"),
     21: _abbey_type("The Wilton A", 2, "rg-the-wiltona"),
-    28: _abbey_type("The Usher A", 2, "rg-the-usher-a"),
-    29: _abbey_type("The Usher A", 2, "rg-the-usher-a"),
+    28: _abbey_type("The Usher A", 2, "rg-the-usher-a", sales_status="sold"),
+    29: _abbey_type("The Usher A", 2, "rg-the-usher-a", sales_status="available", asking_price=365000),
     30: _abbey_type("The Oxford", None, "rg-the-oxford"),
-    33: _abbey_type("The Stewart", 5, "rg-the-stewart"),
+    33: _abbey_type("The Stewart", 5, "rg-the-stewart", sales_status="available", asking_price=600000),
     60: _abbey_type("The Myrtle", 2, "rg-the-myrtle", "Apartments"),
-    66: _abbey_type("The Stewart", 5, "rg-the-stewart"),
+    66: _abbey_type("The Stewart", 5, "rg-the-stewart", sales_status="sold"),
     76: _abbey_type("The Wilton A", 2, "rg-the-wiltona"),
     108: _abbey_type("The Oxford", None, "rg-the-oxford"),
     110: _abbey_type("The Bromstone", 4, "rg-the-bromstone"),
-    116: _abbey_type("The Usher A", 2, "rg-the-usher-a"),
+    116: _abbey_type("The Usher A", 2, "rg-the-usher-a", sales_status="sold"),
     119: _abbey_type("The Wilton A", 2, "rg-the-wiltona"),
     121: _abbey_type("The Usher A", 2, "rg-the-usher-a"),
-    122: _abbey_type("The Stewart", 5, "rg-the-stewart"),
+    122: _abbey_type("The Stewart", 5, "rg-the-stewart", sales_status="sold"),
     129: _abbey_type("The Bower A", 2, "rg-the-bowera", "Coach House"),
     134: _abbey_type("The Myrtle", 2, "rg-the-myrtle", "Apartments"),
-    136: _abbey_type("The Maple", 1, "rg-the-maple", "Apartments"),
+    61: _abbey_type("The Maple", 1, "rg-the-maple", "Apartments", "available", 240000),
+    62: _abbey_type("The Maple", 1, "rg-the-maple", "Apartments", "available", 240000),
+    136: _abbey_type("The Maple", 1, "rg-the-maple", "Apartments", "sold"),
     138: _abbey_type("The Oxford", None, "rg-the-oxford"),
     160: _abbey_type("The Bromstone", 4, "rg-the-bromstone"),
     165: _abbey_type("The Stewart A", 5, "rg-the-stewart-a"),
-    170: _abbey_type("The Stewart", 5, "rg-the-stewart"),
-    206: _abbey_type("The Stewart", 5, "rg-the-stewart"),
-    209: _abbey_type("The Dendy", 3, "rg-the-dendy"),
+    170: _abbey_type("The Stewart", 5, "rg-the-stewart", sales_status="sold"),
+    206: _abbey_type("The Stewart", 5, "rg-the-stewart", sales_status="sold"),
+    209: _abbey_type("The Dendy", 3, "rg-the-dendy", sales_status="available", asking_price=400000),
 }
 
 
@@ -117,6 +129,10 @@ def enrich_abbey_source_identity(buildings: list[dict]) -> None:
             building["bedrooms"] = type_evidence["bedrooms"]
             building["propertyType"] = type_evidence["propertyType"]
             building["unitCount"] = type_evidence["unitCount"]
+            for key in ("salesStatus", "salesStatusRaw", "salesObservedAt", "price", "priceFormatted",
+                        "priceBasis", "priceSource", "priceSourceUrl"):
+                if key in type_evidence:
+                    building[key] = type_evidence[key]
 
 ORIGIN_LAT = 52.08530
 ORIGIN_LON = -0.47180

@@ -10,7 +10,7 @@ Named developer/type/variant groups: 102. Groups with at least one publisher lin
 | Abbey New Homes | The Bower A | Unknown | 1/1 | [Abbey New Homes](https://www.abbeynewhomes.co.uk/developments/royal-gardens/housetypes/rg-the-bowera/) · Publisher link only |
 | Abbey New Homes | The Bromstone | Unknown | 2/2 | [Abbey New Homes](https://www.abbeynewhomes.co.uk/developments/royal-gardens/housetypes/rg-the-bromstone/) · Publisher link only |
 | Abbey New Homes | The Dendy | Unknown | 1/1 | [Abbey New Homes](https://www.abbeynewhomes.co.uk/developments/royal-gardens/housetypes/rg-the-dendy/) · Publisher link only |
-| Abbey New Homes | The Maple | Unknown | 1/1 | [Abbey New Homes](https://www.abbeynewhomes.co.uk/developments/royal-gardens/housetypes/rg-the-maple/) · Publisher link only |
+| Abbey New Homes | The Maple | Unknown | 3/3 | [Abbey New Homes](https://www.abbeynewhomes.co.uk/developments/royal-gardens/housetypes/rg-the-maple/) · Publisher link only |
 | Abbey New Homes | The Myrtle | Unknown | 2/2 | [Abbey New Homes](https://www.abbeynewhomes.co.uk/developments/royal-gardens/housetypes/rg-the-myrtle/) · Publisher link only |
 | Abbey New Homes | The Oxford | Unknown | 3/3 | [Abbey New Homes](https://www.abbeynewhomes.co.uk/developments/royal-gardens/housetypes/rg-the-oxford/) · Publisher link only |
 | Abbey New Homes | The Pembroke | Unknown | 1/1 | [Abbey New Homes](https://www.abbeynewhomes.co.uk/developments/royal-gardens/housetypes/rg-the-pembroke/) · Publisher link only |

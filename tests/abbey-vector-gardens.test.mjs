@@ -43,13 +43,22 @@ test('Abbey SVG plot IDs and publisher plot-type matches are shown without ordin
   assert.match(picker, />Plot 29 · The Usher A/);
   assert.match(picker, /Shared site-plan outline/);
   const mapped = plots.filter(p => p.houseTypeIdentityStatus === 'developer_page_plot_match');
-  assert.equal(mapped.length, 26);
-  assert.equal(mapped.filter(p => Number.isInteger(p.bedrooms)).length, 22);
+  assert.equal(mapped.length, 28);
+  assert.equal(mapped.filter(p => Number.isInteger(p.bedrooms)).length, 24);
   const bedroomResults = budgetResults(plots, {developer:'Abbey New Homes', bedrooms:'2'});
   assert.equal(bedroomResults.rows.length, 11);
-  assert.equal(bedroomResults.unclassifiedBedrooms, 129);
+  assert.equal(bedroomResults.unclassifiedBedrooms, 127);
   assert.deepEqual(bedroomResults.rows.map(r => Number(r.plot.plotNumber)).sort((a,b) => a-b),
     [19,21,28,29,60,76,116,119,121,129,134]);
+  const plot29Ask = bedroomResults.rows.find(r => r.plot.plotNumber === '29');
+  assert.equal(plot29Ask.plot.price, 365000);
+  assert.equal(plot29Ask.plot.priceBasis, 'listed_plot_price');
+  const fiveBedroomAsks = budgetResults(plots, {developer:'Abbey New Homes', bedrooms:'5'}).rows
+    .map(r => r.plot.price).filter(Number.isInteger).sort((a,b) => a-b);
+  assert.deepEqual(fiveBedroomAsks, [600000,605000]);
+  const threeBedroomAsks = budgetResults(plots, {developer:'Abbey New Homes', bedrooms:'3'}).rows
+    .map(r => r.plot.price).filter(Number.isInteger);
+  assert.deepEqual(threeBedroomAsks, [400000]);
   const plot206 = mapped.find(p => p.plotNumber === '206');
   assert.equal(plot206.houseType, 'The Stewart');
   assert.equal(plot206.bedrooms, 5);
@@ -64,4 +73,15 @@ test('Abbey SVG plot IDs and publisher plot-type matches are shown without ordin
   const plot15 = mapped.find(p => p.plotNumber === '15');
   assert.equal(plot15.houseType, 'The Pembroke');
   assert.equal(plot15.bedrooms, null);
+  const plot18 = mapped.find(p => p.plotNumber === '18');
+  assert.equal(plot18.salesStatus, 'available');
+  assert.equal(plot18.price, 605000);
+  assert.equal(plot18.priceBasis, 'listed_plot_price');
+  assert.equal(plot18.salesObservedAt, '2026-12-30');
+  assert.equal(plot18.priceSourceUrl, plot18.houseTypeSourceUrl);
+  assert.equal(mapped.find(p => p.plotNumber === '33').price, 600000);
+  assert.equal(mapped.find(p => p.plotNumber === '209').price, 400000);
+  assert.equal(mapped.find(p => p.plotNumber === '61').price, 240000);
+  assert.equal(mapped.find(p => p.plotNumber === '62').price, 240000);
+  assert.equal(mapped.find(p => p.plotNumber === '136').salesStatus, 'sold');
 });

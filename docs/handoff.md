@@ -394,3 +394,16 @@ needs a full CI run and browser verification after publication.
 
 
 Verification update for the Abbey evidence expansion: Pages run [415](https://github.com/cenzwong/wixams-3d/actions/runs/52837396872) passed the full test suite, reproducible data check, build and deployment. The added `budgetResults` regression confirms 11 Abbey plots with two bedrooms and 129 with unknown bedroom data; run [416](https://github.com/cenzwong/wixams-3d/actions/runs/52837887661) passed the same checks and deployment. Browser review of the deployed SVG fallback confirmed the new picker labels and Plot 29 bedroom detail/link.
+
+
+Latest local batch adds live first-party asking/status observations to Abbey
+plot records. The price range for mapped five-bedroom Stewart homes is
+£600,000–£605,000 asking; mapped three-bedroom Plot 209 is £400,000 asking.
+Plot 29 is a two-bedroom-plus-study house at £365,000 asking. Current Maple
+Plots 61–62 are one-bedroom homes at £240,000 each. There is still no current
+plot-matched price for the two-bedroom apartment type. This batch also extends
+type matches to plots 61–62, for 28 direct matches and 24 known bedrooms; the
+2-bedroom filter remains 11, with 127 bedroom-unknown outlines.
+`npm run data:check`, build, and the focused Abbey/navigation tests pass
+locally. Full GitHub Actions validation and deployed browser review remain
+pending.

@@ -87,3 +87,12 @@ For plots aligned from the same plan as a garden trace, compare the traced
 lawn against the registered roof and parking marks in source pixels. If a
 broad fit shifts narrow lawns across roofs, mark those candidates withheld
 with a registration reason and keep their source coordinates for later review.
+
+For dynamic publisher listings, record a price or availability only when the
+page directly names the source plot. Store the observation date, source URL,
+raw availability label, and exact asking price with `listed_plot_price` basis.
+Keep asking prices separate from completed sales and development-wide guide
+prices; never propagate one plot's price to every home of the same type.
+Treat sold status as a dated observation. Leave a bedroom/property category
+without a current plot-matched listing unknown, especially when using nearby
+one-bedroom or house listings as possible substitutes for a two-bedroom flat.

@@ -274,43 +274,55 @@ def extract_raster_buildings(
 # ---------------------------------------------------------------------------
 # 1) ABBEY ROYAL GARDENS — Exact Vector SVG Footprint Extraction!
 # ---------------------------------------------------------------------------
-def _abbey_type(name: str, bedrooms: int | None, slug: str, property_type: str = "House") -> dict:
-    return {
+def _abbey_type(name: str, bedrooms: int | None, slug: str, property_type: str = "House",
+                sales_status: str | None = None, asking_price: int | None = None) -> dict:
+    url = f"https://www.abbeynewhomes.co.uk/developments/royal-gardens/housetypes/{slug}/"
+    record = {
         "name": name,
         "bedrooms": bedrooms,
-        "url": f"https://www.abbeynewhomes.co.uk/developments/royal-gardens/housetypes/{slug}/",
+        "url": url,
         "propertyType": property_type,
         "unitCount": 1,
     }
+    if sales_status:
+        record.update(salesStatus=sales_status, salesStatusRaw="Available" if sales_status == "available" else "Sold",
+                      salesObservedAt="2026-12-30")
+    if asking_price:
+        record.update(price=asking_price, priceFormatted=f"£{asking_price:,} asking",
+                      priceBasis="listed_plot_price", priceSource="Abbey New Homes plot listing",
+                      priceSourceUrl=url)
+    return record
 
 
 ABBEY_HOUSE_TYPE_EVIDENCE = {
     15: _abbey_type("The Pembroke", None, "rg-the-pembroke"),
-    18: _abbey_type("The Stewart", 5, "rg-the-stewart"),
+    18: _abbey_type("The Stewart", 5, "rg-the-stewart", sales_status="available", asking_price=605000),
     19: _abbey_type("The Bower", 2, "rg-the-bower", "Coach House"),
     21: _abbey_type("The Wilton A", 2, "rg-the-wiltona"),
-    28: _abbey_type("The Usher A", 2, "rg-the-usher-a"),
-    29: _abbey_type("The Usher A", 2, "rg-the-usher-a"),
+    28: _abbey_type("The Usher A", 2, "rg-the-usher-a", sales_status="sold"),
+    29: _abbey_type("The Usher A", 2, "rg-the-usher-a", sales_status="available", asking_price=365000),
     30: _abbey_type("The Oxford", None, "rg-the-oxford"),
-    33: _abbey_type("The Stewart", 5, "rg-the-stewart"),
+    33: _abbey_type("The Stewart", 5, "rg-the-stewart", sales_status="available", asking_price=600000),
     60: _abbey_type("The Myrtle", 2, "rg-the-myrtle", "Apartments"),
-    66: _abbey_type("The Stewart", 5, "rg-the-stewart"),
+    66: _abbey_type("The Stewart", 5, "rg-the-stewart", sales_status="sold"),
     76: _abbey_type("The Wilton A", 2, "rg-the-wiltona"),
     108: _abbey_type("The Oxford", None, "rg-the-oxford"),
     110: _abbey_type("The Bromstone", 4, "rg-the-bromstone"),
-    116: _abbey_type("The Usher A", 2, "rg-the-usher-a"),
+    116: _abbey_type("The Usher A", 2, "rg-the-usher-a", sales_status="sold"),
     119: _abbey_type("The Wilton A", 2, "rg-the-wiltona"),
     121: _abbey_type("The Usher A", 2, "rg-the-usher-a"),
-    122: _abbey_type("The Stewart", 5, "rg-the-stewart"),
+    122: _abbey_type("The Stewart", 5, "rg-the-stewart", sales_status="sold"),
     129: _abbey_type("The Bower A", 2, "rg-the-bowera", "Coach House"),
     134: _abbey_type("The Myrtle", 2, "rg-the-myrtle", "Apartments"),
-    136: _abbey_type("The Maple", 1, "rg-the-maple", "Apartments"),
+    61: _abbey_type("The Maple", 1, "rg-the-maple", "Apartments", "available", 240000),
+    62: _abbey_type("The Maple", 1, "rg-the-maple", "Apartments", "available", 240000),
+    136: _abbey_type("The Maple", 1, "rg-the-maple", "Apartments", "sold"),
     138: _abbey_type("The Oxford", None, "rg-the-oxford"),
     160: _abbey_type("The Bromstone", 4, "rg-the-bromstone"),
     165: _abbey_type("The Stewart A", 5, "rg-the-stewart-a"),
-    170: _abbey_type("The Stewart", 5, "rg-the-stewart"),
-    206: _abbey_type("The Stewart", 5, "rg-the-stewart"),
-    209: _abbey_type("The Dendy", 3, "rg-the-dendy"),
+    170: _abbey_type("The Stewart", 5, "rg-the-stewart", sales_status="sold"),
+    206: _abbey_type("The Stewart", 5, "rg-the-stewart", sales_status="sold"),
+    209: _abbey_type("The Dendy", 3, "rg-the-dendy", sales_status="available", asking_price=400000),
 }
 
 
@@ -397,6 +409,10 @@ def parse_abbey_svg_buildings(svg_path: Path, tf_jpg: dict, jpg_w: int = 1243, j
                 if mapped_type:
                     buildings[-1]["propertyType"] = mapped_type["propertyType"]
                     buildings[-1]["unitCount"] = mapped_type["unitCount"]
+                    for key in ("salesStatus", "salesStatusRaw", "salesObservedAt", "price", "priceFormatted",
+                                "priceBasis", "priceSource", "priceSourceUrl"):
+                        if key in mapped_type:
+                            buildings[-1][key] = mapped_type[key]
 
     # Northern Garden Square + Abbey Phase 2 upper road loop
     def ab_rd(rid, px_pts, cls="residential", name=None):

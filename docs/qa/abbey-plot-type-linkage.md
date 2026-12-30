@@ -34,12 +34,12 @@ property status.
 | 60, 134 | The Myrtle | 2 | [Abbey type page](https://www.abbeynewhomes.co.uk/developments/royal-gardens/housetypes/rg-the-myrtle/) |
 | 110, 160 | The Bromstone | 4 | [Abbey type page](https://www.abbeynewhomes.co.uk/developments/royal-gardens/housetypes/rg-the-bromstone/) |
 | 129 | The Bower A | 2 | [Abbey type page](https://www.abbeynewhomes.co.uk/developments/royal-gardens/housetypes/rg-the-bowera/) |
-| 136 | The Maple | 1 | [Abbey type page](https://www.abbeynewhomes.co.uk/developments/royal-gardens/housetypes/rg-the-maple/) |
+| 61, 62, 136 | The Maple | 1 | [Abbey type page](https://www.abbeynewhomes.co.uk/developments/royal-gardens/housetypes/rg-the-maple/) |
 | 165 | The Stewart A | 5 | [Abbey type page](https://www.abbeynewhomes.co.uk/developments/royal-gardens/housetypes/rg-the-stewart-a/) |
 | 209 | The Dendy | 3 | [Abbey type page](https://www.abbeynewhomes.co.uk/developments/royal-gardens/housetypes/rg-the-dendy/) |
 
 Every mapping is keyed by a plot label explicitly present on its publisher
-page. There are 26 direct plot matches; 22 have an unambiguous bedroom count.
+page. There are 28 direct plot matches; 24 have an unambiguous bedroom count.
 The Oxford page gives conflicting bedroom presentation (four-bedroom heading,
 three bedrooms plus study), and The Pembroke page similarly gives a four-bed
 heading but three bedrooms plus study, so these four plots remain unclassified
@@ -48,6 +48,25 @@ direct plot-to-type source is found. Directly matched plot records use one unit
 each; this replaces prior roof-area guesses, not an official site-wide unit
 schedule. The generated inventory's digitised unit estimate consequently
 decreases from 196 to 172 and must not be read as a verified development total.
+
+## Current publisher listings observed 30 December 2026
+
+| Plot | Publisher status | Asking price | Home type |
+| ---: | --- | ---: | --- |
+| 18 | Available | £605,000 | The Stewart, 5 bedrooms |
+| 33 | Available | £600,000 | The Stewart, 5 bedrooms |
+| 29 | Available | £365,000 | The Usher A, 2 bedrooms plus study |
+| 61, 62 | Available | £240,000 each | The Maple, 1 bedroom |
+| 209 | Available | £400,000 | The Dendy, 3 bedrooms |
+
+The same pages label plots 28, 66, 116, 122, 136, 170 and 206 sold. Plot-level
+asking prices and statuses are dated publisher observations, not completed-sale
+evidence. The two-bedroom apartment/maisonette type The Myrtle has no current
+plot-specific price on its publisher page, so the requested two-bedroom-flat
+price range remains unknown. Plot 29's two-bedroom-plus-study house and the
+Maple one-bedroom homes are different categories and do not fill that gap.
+Publisher pages can change; the application links back to each source and shows
+the observation date.
 
 ## Images, dimensions and boundaries
 
@@ -61,16 +80,17 @@ or legal parcel extent.
 
 Room dimensions shown on a floor plan are internal room dimensions. They are
 not used as external house dimensions or plot areas. The evidence found here
-does not include matched unit-level internal area for the 11 mapped plots.
-Prices and availability are dynamic and not imported as property facts.
+does not include matched unit-level internal area for the mapped plots.
 
 ## Regressions and remaining work
 
 `tests/abbey-vector-gardens.test.mjs` verifies source plot number 29 maps to
 The Usher A, vector order remains distinct, shared outlines stay grouped, and
-type pages are returned as publisher links. The SVG plot card shows the sourced
-bedroom count for Plot 29; `tests/svg-navigation.test.mjs` checks the card
-content. `npm run data:check` checks that generated data remains reproducible.
+type pages are returned as publisher links. It also checks the 11 two-bedroom
+filter results and the dated asking/status evidence above. The SVG plot card
+shows the sourced bedroom count for Plot 29; `tests/svg-navigation.test.mjs`
+checks the card content. `npm run data:check` checks generated data remains
+reproducible.
 
 Next evidence needed: a dated plot schedule for unmatched types, conveyance or
 approved landscape plans for private boundaries, plot-matched unit areas for
