@@ -247,3 +247,8 @@ Reviewed the [source crop](r8-327-329-source.jpg) and [registered overlay](r8-32
 ## R8 plots 334 and 337 garden boundary evidence check
 
 Rechecked the [official 2021 approved R8/R9 layout crop](r8-337-approved-plan.jpg) against the May 2025 Barratt sales sheet. The approved layout is registered to the R8/R9 area, but its small raster labels are not legible enough here to establish a direct 337 plot-ID match for the nearby boundary. The sales sheet shows the 337 lawn label in a continuous green area with the neighboring 307 label; it does not provide a clean private divider. Kept the existing 334 and 337 garden candidates unverified and hidden. No boundary was traced from this review. The approved layout uses revision D5-P4, dated 2021-08-09; the Barratt sales-sheet revision remains unknown. `tests/r8-north-court.test.mjs` asserts neither candidate becomes an indicative public garden without a reliable mapping.
+
+
+## R8 plots 205–210 garden and parking check
+
+Reviewed the [source crop](r8-205-210-source.jpg) and [registered overlay](r8-205-210-overlay.jpg) for six adjoining plots. The sales sheet labels four spaces at 205 and two each at 206–210; those outlines remain linked to their printed IDs. The current candidate lawns for 205–208 and 210 intersect their numbered parking geometry, so they remain withheld. Plot 209's candidate clears the marked spaces and remains indicative. No candidate boundary was trimmed to force clearance: the sheet does not show a separate surveyed garden/driveway schedule, and its revision is unknown. The regression checks the bay counts, one indicative lawn, and five withheld neighboring cases.

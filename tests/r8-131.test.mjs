@@ -365,3 +365,17 @@ test('R8 195 and 196 retain separate tandem parking',()=>{
     assert.deepEqual(d.driveways.filter(b=>b.plotId==='V2-BARRATT-'+n&&b.bay).map(b=>b.bay).sort(),[1,2]);
   }
 });
+
+
+test('R8 205–210 keep numbered parking distinct from private garden evidence',()=>{
+  const d=JSON.parse(readFileSync('public/data/site-details.json','utf8'));
+  const expected={205:[1,2,3,4],206:[1,2],207:[1,2],208:[1,2],209:[1,2],210:[1,2]};
+  for(const [n,bays] of Object.entries(expected)){
+    const id=`V2-BARRATT-${n}`;
+    assert.deepEqual(d.driveways.filter(x=>x.plotId===id&&x.bay).map(x=>x.bay).sort(),bays,`${n} labelled bays`);
+    const garden=d.gardens.find(x=>x.plotId===id);
+    assert.ok(garden,`${n} retains garden review candidate`);
+    assert.equal(garden.reviewStatus,n==='209'?'indicative':'withheld',`${n} garden review state`);
+    if(n!=='209') assert.equal(garden.conflict,'numbered bay',`${n} withheld reason`);
+  }
+});
