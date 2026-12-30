@@ -223,3 +223,11 @@ Validation: focused Hazel Road test passes. `npm run data:check`,
 `npm run build`, and the full suite pass (256 tests). G3's R8 319 remains
 withheld because the detached OSM garage has no first-party plot schedule
 connecting it to the printed spaces.
+
+### N1 live navigation check · 30 December 2026
+
+On the deployed SVG renderer at 1200 × 800, followed Whole town → Cromwell
+Place → Greenway View → Tilia, opened Plot 52 details, used browser Back,
+and reset to Whole Town. The developer breadcrumb, plot details, unknown
+price state and history reset were visible. N1 remains open for live
+WebGL, target-width visual checks and physical input/accessibility review.
