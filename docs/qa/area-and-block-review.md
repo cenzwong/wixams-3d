@@ -114,3 +114,21 @@ They cannot establish roof or private lawn geometry. A visual overlay
 confirmed that adjacent green polygons can belong to a different
 numbered plot. Keep these records as flat plot outlines until separate
 roof and garden geometry can be verified.
+
+
+## Budget filter coverage · Village 1
+
+The live SVG fallback's budget panel listed only villages represented in its
+plot records. Lakeview was absent even though the location picker includes
+Village 1. The source inventory reports 1,407 existing Lakeview OSM building
+features, but historical developer plot plans remain missing. Those features
+do not establish plot labels, home types, unit counts or plot prices. The
+budget panel now explains this gap whenever its input has no `v1-lakeview`
+records. It does not create synthetic homes or treat building features as
+priceable dwellings. The note disappears once Village 1 plot records exist.
+
+Focused budget and price-evidence tests, production build and reproducible
+data check pass. Live browser review was on the 3D route in the shared browser,
+which rendered the SVG 2D fallback with zero canvas/WebGL context. This
+confirmed the missing selector option and the new note's evidence rationale;
+it did not verify the WebGL renderer or device behavior.
