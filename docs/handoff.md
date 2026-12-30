@@ -6,7 +6,7 @@ Resume from a clean checkout of [main](https://github.com/cenzwong/wixams-3d/tre
 
 The aim is to let a buyer inspect a home, its garden and parking in plan view, then walk the same street in 3D. Start with one frontage at a time. Keep measured dimensions, scaled estimates and illustrative exterior details visibly distinct. Use dimensioned plans to check scale against several known spans. Internal room widths alone cannot establish an external footprint or legal boundary.
 
-At `450bef3`, `npm run data:check`, `npm run build`, and all 256 tests passed. [Pages run 312](https://github.com/cenzwong/wixams-3d/actions/runs/52758401516) passed. The live 3D route review in the cloud browser fell back to SVG because that browser reports WebGL disabled; see [navigation review](qa/navigation-browser-review.md). Physical-device walk and frame-time evidence remain outstanding.
+At `ab24b8e`, `npm run build` and all 257 tests passed; the generated-data check also passed with no data changes. [Pages run 316](https://github.com/cenzwong/wixams-3d/actions/runs/52762536589) passed. SwiftShader WebGL checks pass at desktop and mobile sizes, and the deployed mobile detail/reset/walk smoke passed. The cloud browser session still has WebGL disabled; see [navigation review](qa/navigation-browser-review.md). Physical-device walk and frame-time evidence remain outstanding.
 
 ### First change · G1 in [#3](https://github.com/cenzwong/wixams-3d/issues/3)
 

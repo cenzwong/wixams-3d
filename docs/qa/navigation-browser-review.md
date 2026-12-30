@@ -73,3 +73,12 @@ The software renderer produced only two to three animation frames over 1.8 s
 in this environment. Treat that as a SwiftShader limitation and do not infer
 physical-device performance. Walking past 475, live fence-toggle collisions,
 and device frame timing still need a GPU-enabled physical-device review.
+
+## Deployed `ab24b8e` mobile smoke · 30 December 2026
+
+After Pages run 316 succeeded, opened the deployed Plot 52 deep link at
+390 × 844 using SwiftShader. WebGL mounted; the detail sheet showed Plot 52;
+the Reset button was the topmost hit target with the sheet open. Reset returned
+to Whole town. Walk then opened with Alder Street in the HUD and exited without
+page errors. This verifies the deployed mobile layout and start/exit path, not
+physical-device performance.
