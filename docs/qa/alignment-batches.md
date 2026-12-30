@@ -24,15 +24,15 @@ Rebuilt by `npm run data`. Linked means one indicative garden and at least one n
 
 Use these independent evidence fields when selecting work. Garage records require no private garden. A reviewed roof does not establish a garden boundary or parking allocation.
 
-| Record | Use | Roof | Garden | Parking |
-|---|---|---|---|---|
+| Record | Use | Roof | Garden | Parking | Source |
+|---|---|---|---|---|---|
 | V3-TW1-BLDG-27 | Ancillary | Roof reviewed | Not applicable | Not applicable |
 | V3-TW1-BLDG-30 | Ancillary | Roof reviewed | Not applicable | Not applicable |
 | V3-TW1-BLDG-6 | Ancillary | Roof reviewed | Not applicable | Not applicable |
 | V3-TW1-BLOCK-108-116 | Shared block · 9 units | Indicative roof | Shared review | Unassigned |
-| V3-TW1-P101 | Residential | Indicative roof | Boundary unverified | Unassigned |
-| V3-TW1-P102 | Residential | Indicative roof | Boundary unverified | Unassigned |
-| V3-TW1-P133 | Residential | Indicative roof | Boundary unverified | Unassigned |
+| V3-TW1-P101 | Residential | Indicative roof | Boundary unverified | Unassigned | [Taylor Wimpey — Cromwell Place Phase 1 Site Plan](https://www.taylorwimpey.co.uk/new-homes/wixams/cromwell-place-at-wixams) |
+| V3-TW1-P102 | Residential | Indicative roof | Boundary unverified | 2 marked spaces | [Taylor Wimpey — Cromwell Place Phase 1 Site Plan](https://www.taylorwimpey.co.uk/new-homes/wixams/cromwell-place-at-wixams) |
+| V3-TW1-P133 | Residential | Indicative roof | Boundary unverified | Unassigned | [Taylor Wimpey — Cromwell Place Phase 1 Site Plan](https://www.taylorwimpey.co.uk/new-homes/wixams/cromwell-place-at-wixams) |
 
 ## Evidence coverage by plan
 

@@ -12,9 +12,9 @@ At `ab24b8e`, `npm run build` and all 257 tests passed; the generated-data check
 
 The [alignment report](qa/alignment-batches.md) counts 1,538 records across 15 groups, including garages. It lists 347 linked to a garden and at least one bay, 22 garden only, one parking only, 65 for shared review and 1,103 unreviewed. These are linkage counts. They do not certify the geometry or measure completed homes.
 
-1. Reproduce Cromwell Plot 102 showing “Unassigned” despite two marked driveways. Compare `tests/cromwell-frontages.test.mjs` with `scripts/qa_alignment_batches.py`.
-2. Add a failing regression in `tests/alignment-evidence.test.mjs`. Derive roof, garden and parking status separately per record. Retain the reason and source for each withheld link. Keep garages 6, 27 and 30 in the inventory and exclude them from the residential queue. Count 108–116 as one shared block serving nine units.
-3. Regenerate twice and compare all IDs, classifications and totals. Explain each changed classification. Pass when 102 reports both driveways, the second run is identical and no geometry changes.
+1. **Done:** Cromwell Plot 102's two numbered driveways are now reported from generated detail records, with the Taylor Wimpey Phase 1 source linked. The regression lives in `tests/alignment-evidence.test.mjs`.
+2. Keep roof, garden and parking status independent. Garages 6, 27 and 30 remain ancillary; 108–116 remains one shared block serving nine units.
+3. **Data check passed:** second regeneration matches. No geometry changed in the Plot 102 reporting correction. Run the build and full suite before shipping this batch.
 4. Leave GDN-69, 85, 833, 842, 860, 862, 881 and 885 withheld pending source matches. The BLDG-24 to P133 match covers the roof only.
 
 ### Remaining batches in recommended order

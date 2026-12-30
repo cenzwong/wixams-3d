@@ -19,6 +19,11 @@ Read docs/qa/alignment-batches.md and the current geometry and road topology rep
 
 Run the release checks. Inspect the actual gardens and numbered bays remaining after reconciliation. A dropped record can make collision totals look better. Check for crossings, positive-area overlap, wall attachment and duplicated fences. Review carriageway and kerb counts separately. Add regression tests for the street, including incorrectly matched neighbours.
 
+In generated evidence tables, report roof, garden and parking independently.
+Derive marked-bay status from numbered driveway records, link the source used
+for each claim, and keep an unverified garden boundary unresolved when only
+parking evidence improves. Add a report regression for any corrected status.
+
 Examples in Git history include b414e3b for a bend, 80d38d9 for repeated numbers, c6d6a7a for the DWH seam and ddf1bff for shared courts.
 
 ## Reproduce the western court inspection

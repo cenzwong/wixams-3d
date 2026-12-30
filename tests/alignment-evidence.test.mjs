@@ -7,9 +7,12 @@ test('Cromwell evidence separates garages, shared blocks and unknown boundaries'
   for (const id of ['V3-TW1-BLDG-6','V3-TW1-BLDG-27','V3-TW1-BLDG-30']) {
     assert.ok(report.includes(`| ${id} | Ancillary | Roof reviewed | Not applicable | Not applicable |`));
   }
-  for (const id of ['V3-TW1-P101','V3-TW1-P102','V3-TW1-P133']) {
+  for (const id of ['V3-TW1-P101','V3-TW1-P133']) {
     assert.ok(report.includes(`| ${id} | Residential | Indicative roof | Boundary unverified | Unassigned |`));
   }
+  assert.match(report, /\| V3-TW1-P102 \| Residential \| Indicative roof \| Boundary unverified \| 2 marked spaces \| \[Taylor Wimpey — Cromwell Place Phase 1 Site Plan\]\(https:\/\/www\.taylorwimpey\.co\.uk\/new-homes\/wixams\/cromwell-place-at-wixams\) \|/);
+  const details = JSON.parse(readFileSync('public/data/site-details.json'));
+  assert.equal(details.driveways.filter(d => d.plotId === 'V3-TW1-P102' && d.bay != null).length, 2);
   assert.ok(report.includes('| V3-TW1-BLOCK-108-116 | Shared block · 9 units |'));
 });
 

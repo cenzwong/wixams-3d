@@ -49,6 +49,10 @@ def main():
 
     # Independent evidence dimensions preserve the original queue counts.
     evidence = []
+    driveway_counts = Counter(
+        d['plotId'] for d in details['driveways']
+        if d.get('plotId') and d.get('bay') is not None
+    )
     for p in sorted(plots, key=lambda p: p['id']):
         if not p['id'].startswith('V3-TW1-'):
             continue
@@ -56,7 +60,14 @@ def main():
         if p.get('propertyType') == 'Garage':
             evidence.append((pid, 'Ancillary', 'Roof reviewed', 'Not applicable', 'Not applicable'))
         elif pid in {'V3-TW1-P101', 'V3-TW1-P102', 'V3-TW1-P133'}:
-            evidence.append((pid, 'Residential', 'Indicative roof', 'Boundary unverified', 'Unassigned'))
+            parking = (f"{driveway_counts[pid]} marked spaces" if driveway_counts[pid]
+                       else 'Unassigned')
+            source = next((s for s in p.get('sources', [])
+                           if s.get('quality') == 'developer_first_party'), None)
+            source_link = (f"[{source.get('label', 'Developer source')}]({source['url']})"
+                           if source and source.get('url') else 'Unavailable')
+            evidence.append((pid, 'Residential', 'Indicative roof', 'Boundary unverified',
+                             parking, source_link))
         elif pid == 'V3-TW1-BLOCK-108-116':
             evidence.append((pid, 'Shared block · 9 units', 'Indicative roof', 'Shared review', 'Unassigned'))
 
@@ -99,8 +110,8 @@ def main():
     lines.extend(['', '## Cromwell Phase 1 evidence review', '',
                   'Use these independent evidence fields when selecting work. Garage records require no private garden. '
                   'A reviewed roof does not establish a garden boundary or parking allocation.', '',
-                  '| Record | Use | Roof | Garden | Parking |',
-                  '|---|---|---|---|---|'])
+                  '| Record | Use | Roof | Garden | Parking | Source |',
+                  '|---|---|---|---|---|---|'])
     lines.extend('| ' + ' | '.join(row) + ' |' for row in evidence)
     lines.extend(['', '## Evidence coverage by plan', '',
                   'Columns overlap. A numbered bay indicates at least one linked bay. '

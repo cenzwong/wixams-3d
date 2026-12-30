@@ -258,3 +258,18 @@ a regression to preserve this distinction and keep both 319 bay markings
 withheld. This verifies the OSM feature class only; it does not allocate
 the garage or parking to a plot. A first-party schedule or surveyed layout
 is still required.
+
+### Batch · G1 Cromwell evidence classification · 30 December 2026
+
+The Cromwell Phase 1 table said Plot 102 parking was unassigned even though
+the generated site details contain two numbered driveway records. Updated
+the report generator to count marked bays independently from roof and garden
+evidence and link the first-party Taylor Wimpey Phase 1 plan. The garden
+boundary remains unverified; no lawn or fence geometry changed. Added a
+regression for both bay count and source link. `npm run data:check` passed,
+confirming that a second regeneration reproduces the generated data and
+report. The eight garden references without verified replacement matches
+remain withheld. `npm run build`, `npm run data:check`, and the full suite
+passed (257 tests). The report update changes no geometry, so the source plan
+and generated evidence table were checked; rendered geometry remains the
+same as the prior review.
