@@ -287,6 +287,10 @@ made no geometry changes. Added a regression that keeps the source and
 schedule dependency visible. Obtain the approved unit schedule and clearer
 plot-specific parking evidence before changing these records.
 `npm run build` and `npm test` passed (258 tests).
+The first two CI data-check runs exposed that the new G2 note had been placed
+in the generated report rather than its generator. Moved it to
+`scripts/qa_alignment_batches.py`; `npm run data:check` now passes with the
+note reproduced deterministically.
 
 ### Batch · A2 Station Approach loop triage · 30 December 2026
 
