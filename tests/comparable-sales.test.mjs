@@ -26,3 +26,10 @@ test('shared apartment blocks cannot receive a single dwelling estimate', () => 
   const block = {bedrooms:2,propertyType:'Apartments',village:'v3',unitCount:8};
   assert.equal(comparableEstimate(block,[], '2026-12-29').status,'insufficient');
 });
+
+test('leap-day comparison uses the previous February month end',()=>{
+  const leapSales=sales.map((s,i)=>({...s,date:i===4?'2023-03-01':'2024-02-01'}));
+  const result=comparableEstimate(plot,leapSales,'2024-02-29');
+  assert.equal(result.status,'estimate');
+  assert.equal(result.from,'2023-02-28');
+});
