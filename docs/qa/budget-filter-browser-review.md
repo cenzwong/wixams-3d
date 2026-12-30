@@ -18,11 +18,13 @@ Filters. No browser page errors occurred.
 - On desktop, changing maximum price and then maximum rate updated the `bf`
   URL state. Browser Back restored the max-price-only state and cleared the
   max-rate control.
+- Keyboard opened the Budget & results disclosure, set a £1 maximum price,
+  and advanced focus with Tab. The result state read “No matches” with zero
+  result buttons and no page errors.
 
 The numbers above are browser-observed result counts, not independently
 reconciled counts against map pins. That reconciliation remains open, along
-with sorted-row/pin consistency and keyboard navigation through an empty
-result.
+with sorted-row/pin consistency.
 
 ## Area evidence
 

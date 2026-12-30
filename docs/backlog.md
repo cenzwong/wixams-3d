@@ -157,7 +157,7 @@ The checked local SVG preview at 1200 × 800 rendered Whole town and Tilia Green
 | N2 | Automated collision tests pass. Local SwiftShader walk entered on Alder Street at both viewports and exited without page errors; deployed `ab24b8e` mobile smoke confirms the default Alder Street start and clean exit. The shared cloud browser still reports WebGL disabled and falls back to SVG. | No moving-camera route past 475 or physical-device timing review yet. SwiftShader produced only 2–3 animation frames in 1.8 s, so its software-renderer timing is not a hardware performance result. |
 | M1 | Media coverage and matching tests pass. | Publisher link is not image reuse permission. Exact plot-specific elevations, rights and the two named unresolved type groups need publisher evidence. |
 | S1 | Comparable-sales tests pass, including insufficient samples, duplicates and partial-share exclusions. | Production comparable-sale input remains empty. Keep estimates in insufficient-data state. |
-| B1 | Budget controls work in local WebGL at desktop and mobile sizes; detailed browser evidence is in [budget-filter-browser-review](qa/budget-filter-browser-review.md). | Generated plots have no sourced unit-level internal areas. Keep exact £/ft² unknown unless a user opts into the explicitly labelled reference range. Pin/count agreement, keyboard empty-result flow, and source-backed unit areas remain open. |
+| B1 | Budget controls work in local WebGL at desktop and mobile sizes; keyboard empty-result flow also passes. Detailed browser evidence is in [budget-filter-browser-review](qa/budget-filter-browser-review.md). | Generated plots have no sourced unit-level internal areas. Keep exact £/ft² unknown unless a user opts into the explicitly labelled reference range. Pin/count agreement and source-backed unit areas remain open. |
 
 ### Batch · B1 explorer and filter review · 30 December 2026
 
@@ -171,9 +171,9 @@ previous max-price-only state on Back after a max-rate change. Existing rate
 logic leaves area-unknown properties in the insufficient-evidence count and
 only uses the 1,106–1,117 ft² Norbury reference when explicitly selected; it
 does not promote the reference to verified plot area. The full local suite
-passed 257 tests and the production build succeeded. Sorting/pin/count
-agreement, empty-result keyboard flow, and unit-level internal-area evidence
-remain open.
+passed 257 tests and the production build succeeded. A subsequent keyboard
+check produced an empty result and advanced focus with Tab without errors.
+Sorting/pin/count agreement and unit-level internal-area evidence remain open.
 
 The full suite passed 255 tests. `npm run build`, `npm run data`, `npm run data:check` and `git diff --check` passed for the G1 verification commit. No unsupported property evidence or new geometry was introduced in these review batches.
 
