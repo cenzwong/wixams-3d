@@ -1,6 +1,3 @@
-Warning: truncated output (original token count: 4919)
-Total output lines: 389
-
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -116,7 +113,158 @@ test('R8 corner 162–163 keeps a common roof edge and separates garden confiden
 
 test('R8 south row 164–170 retains source roofs and withholds misregistered gardens',()=>{
   const plots=read('public/data/willow-grove-plots.json').plots;
-  const gardens=read('public/data…1919 tokens truncated…(295)[1]);
+  const gardens=read('public/data/site-details.json').gardens;
+  for(let n=164;n<=170;n++){
+    assert.equal(plots.find(p=>p.id==='V2-BARRATT-'+n).geometryAccuracy,'site_plan_gcp_aligned');
+    const garden=gardens.find(g=>g.id==='GDN-R8-'+n);
+    assert.equal(garden.reviewStatus,'withheld');
+    if(n===167) assert.equal(garden.conflict,'registration');
+  }
+});
+
+test('R8 185, 186 and 188 preserve separate source roofs and lawns',()=>{
+  const plots=read('public/data/willow-grove-plots.json').plots;
+  const gardens=read('public/data/site-details.json').gardens;
+  const roof=n=>plots.find(p=>p.id==='V2-BARRATT-'+n).footprint;
+  assert.deepEqual(roof(186)[3],roof(188)[0]);
+  assert.deepEqual(roof(186)[2],roof(188)[1]);
+  for(const n of [185,186,188]){
+    assert.equal(gardens.find(g=>g.id==='GDN-R8-'+n).reviewStatus,'indicative');
+  }
+});
+
+test('R8 189–192 retain reviewed lawns after Orchid Way alignment',()=>{
+  const plots=read('public/data/willow-grove-plots.json').plots;
+  const gardens=read('public/data/site-details.json').gardens;
+  for(let n=189;n<=192;n++){
+    assert.equal(plots.find(p=>p.id==='V2-BARRATT-'+n).geometryAccuracy,'site_plan_gcp_aligned');
+    assert.equal(gardens.find(g=>g.id==='GDN-R8-'+n).reviewStatus,'indicative');
+  }
+});
+
+test('R8 195–202 preserves clearance and resolves the 201/202 overlap',()=>{
+  const plots=read('public/data/willow-grove-plots.json').plots;
+  const gardens=read('public/data/site-details.json').gardens;
+  for(let n=195;n<=202;n++){
+    assert.equal(plots.find(p=>p.id==='V2-BARRATT-'+n).geometryAccuracy,'site_plan_gcp_aligned');
+    assert.equal(gardens.find(g=>g.id==='GDN-R8-'+n).reviewStatus,'indicative');
+  }
+});
+test('R8 193 is traced without inventing a home for the 194 label',()=>{
+  const plots=read('public/data/willow-grove-plots.json').plots;
+  const gardens=read('public/data/site-details.json').gardens;
+  assert.equal(plots.find(p=>p.id==='V2-BARRATT-193').geometryAccuracy,'site_plan_gcp_aligned');
+  assert.equal(gardens.find(g=>g.id==='GDN-R8-193').reviewStatus,'indicative');
+  assert.ok(!plots.some(p=>p.sitePlanId==='v2-barratt-r8r9-2025-sales' && String(p.plotNumber)==='194'));
+});
+
+test('R8 204 retains its indicative corner garden after road alignment',()=>{
+  const plots=read('public/data/willow-grove-plots.json').plots;
+  const gardens=read('public/data/site-details.json').gardens;
+  assert.equal(plots.find(p=>p.id==='V2-BARRATT-204').geometryAccuracy,'site_plan_gcp_aligned');
+  const garden=gardens.find(g=>g.id==='GDN-R8-204');
+  assert.equal(garden.reviewStatus,'indicative');
+  assert.ok(!garden.conflict);
+});
+test('R8 208–210 retain source roofs while road-conflicting lawns stay hidden',()=>{
+  const plots=read('public/data/willow-grove-plots.json').plots;
+  const gardens=read('public/data/site-details.json').gardens;
+  for(const n of [208,209,210]){
+    const p=plots.find(p=>p.id==='V2-BARRATT-'+n);
+    assert.equal(p.geometryAccuracy,'site_plan_gcp_aligned');
+    assert.equal(p.constructionStatus,'unknown');
+    const garden=gardens.find(g=>g.id==='GDN-R8-'+n);
+    assert.equal(garden.reviewStatus,n===209?'indicative':'withheld');
+    if(n!==209) assert.equal(garden.conflict,'numbered bay');
+  }
+});
+test('R8 214–216 keep separate lawns and the paired roof edge',()=>{
+  const plots=read('public/data/willow-grove-plots.json').plots;
+  const gardens=read('public/data/site-details.json').gardens;
+  const roof=n=>plots.find(p=>p.id==='V2-BARRATT-'+n).footprint;
+  assert.deepEqual(roof(215)[1],roof(216)[0]);
+  assert.deepEqual(roof(215)[2],roof(216)[3]);
+  for(const n of [214,215,216]){
+    assert.equal(gardens.find(g=>g.id==='GDN-R8-'+n).reviewStatus,'indicative');
+  }
+});
+test('R8 217–219 replace the inferred lawn with separate source gardens',()=>{
+  const gardens=read('public/data/site-details.json').gardens;
+  assert.ok(!gardens.some(g=>g.id==='GDN-1220'));
+  const lawn=n=>gardens.find(g=>g.id==='GDN-R8-'+n);
+  for(const n of [217,218,219]) assert.equal(lawn(n).reviewStatus,'indicative');
+  assert.deepEqual(lawn(217).pts[1],lawn(218).pts[0]);
+  assert.deepEqual(lawn(218).pts[1],lawn(219).pts[0]);
+});
+test('R8 222–225 retain separate roofs and contiguous lawns',()=>{
+  const gardens=read('public/data/site-details.json').gardens;
+  const lawn=n=>gardens.find(g=>g.id==='GDN-R8-'+n);
+  for(const n of [222,223,224,225]) assert.equal(lawn(n).reviewStatus,'indicative');
+  assert.deepEqual(lawn(223).pts[3],lawn(224).pts[1]);
+  assert.deepEqual(lawn(223).pts[4],lawn(224).pts[0]);
+  assert.deepEqual(lawn(224).pts[2],lawn(225).pts[1]);
+  assert.deepEqual(lawn(224).pts[3],lawn(225).pts[0]);
+});
+test('R8 236–243 preserves shared edges and clearance decisions',()=>{
+  const plots=read('public/data/willow-grove-plots.json').plots;
+  const gardens=read('public/data/site-details.json').gardens;
+  const roof=n=>plots.find(p=>p.id===(n>=242?'V2-BARRATT-R8-':'V2-BARRATT-')+n).footprint;
+  for(const [a,b] of [[238,239],[240,241]]){
+    assert.deepEqual(roof(a)[3],roof(b)[0]);
+    assert.deepEqual(roof(a)[2],roof(b)[1]);
+  }
+  for(let n=236;n<=243;n++){
+    const g=gardens.find(g=>g.id==='GDN-R8-'+n);
+    assert.equal(g.reviewStatus,'indicative',String(n));
+  }
+});
+test('R8 244–247 retain distinct roofs and garden clearance',()=>{
+  const plots=read('public/data/willow-grove-plots.json').plots;
+  const gardens=read('public/data/site-details.json').gardens;
+  for(let n=244;n<=247;n++){
+    assert.equal(plots.find(p=>p.id==='V2-BARRATT-R8-'+n).geometryAccuracy,'site_plan_gcp_aligned');
+    assert.equal(gardens.find(g=>g.id==='GDN-R8-'+n).reviewStatus,'indicative');
+  }
+});
+test('R8 265–271 keep terrace roof edges and withheld clearance conflicts',()=>{
+  const plots=read('public/data/willow-grove-plots.json').plots;
+  const gardens=read('public/data/site-details.json').gardens;
+  const roof=n=>plots.find(p=>p.id==='V2-BARRATT-'+n).footprint;
+  for(let n=265;n<=271;n++){
+    const p=plots.find(p=>p.id==='V2-BARRATT-'+n);
+    assert.equal(p.geometryAccuracy,'site_plan_gcp_aligned');
+    assert.equal(p.constructionStatus,'unknown');
+    const garden=gardens.find(g=>g.id==='GDN-R8-'+n);
+    assert.equal(garden.reviewStatus,n===271?'withheld':'indicative');
+    if(n===271) assert.equal(garden.conflict,'numbered bay');
+  }
+  assert.deepEqual(read('public/data/site-details.json').driveways.filter(x=>x.plotId==='V2-BARRATT-271'&&x.bay).map(x=>x.bay).sort(),[1,2]);
+  for(const n of [267,268]){
+    assert.deepEqual(roof(n)[1],roof(n+1)[0]);
+    assert.deepEqual(roof(n)[2],roof(n+1)[3]);
+  }
+});
+test('R8 272–273 retain separate source roofs and lawns',()=>{
+  const plots=read('public/data/willow-grove-plots.json').plots;
+  const gardens=read('public/data/site-details.json').gardens;
+  for(const n of [272,273]){
+    assert.equal(plots.find(p=>p.id==='V2-BARRATT-'+n).geometryAccuracy,'site_plan_gcp_aligned');
+    assert.equal(gardens.find(g=>g.id==='GDN-R8-'+n).reviewStatus,'indicative');
+  }
+});
+test('R8 287–295 retain separate source roofs and contiguous garden edges',()=>{
+  const plots=read('public/data/willow-grove-plots.json').plots;
+  const gardens=read('public/data/site-details.json').gardens;
+  const roof=n=>plots.find(p=>p.id===(n<289?'V2-BARRATT-':'V2-BARRATT-R8-')+n).footprint;
+  for(let n=287;n<=295;n++){
+    const p=plots.find(p=>p.id===(n<289?'V2-BARRATT-':'V2-BARRATT-R8-')+n);
+    assert.equal(p.geometryAccuracy,'site_plan_gcp_aligned');
+    assert.equal(p.constructionStatus,'unknown');
+    assert.equal(gardens.find(g=>g.id==='GDN-R8-'+n).reviewStatus,'indicative');
+  }
+  assert.deepEqual(roof(290)[1],roof(291)[0]);
+  assert.deepEqual(roof(292)[2],roof(293)[1]);
+  assert.deepEqual(roof(294)[2],roof(295)[1]);
 });
 test('R8 234, 235 and 333 use source roof outlines and conservative lawns',()=>{
   const plots=read('public/data/willow-grove-plots.json').plots;
