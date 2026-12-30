@@ -62,6 +62,13 @@ at both viewport sizes. Exit restored the non-walking UI and the URL without
 page errors. The new resolver regression covers selected-plot priority,
 Plot 476 default, and no-match behavior.
 
+The full WebGL navigation flow also passed at both sizes: Whole town →
+Cromwell Place → Greenway View → Tilia → Plot 52 → browser Back → Reset.
+Back returned to Tilia and cleared the plot selection. Reset returned to
+Whole town. The mobile detail sheet initially intercepted the bottom-right
+Reset button; reserving an 88 px lower strip for the HUD made the control
+tappable with the details panel open.
+
 The software renderer produced only two to three animation frames over 1.8 s
 in this environment. Treat that as a SwiftShader limitation and do not infer
 physical-device performance. Walking past 475, live fence-toggle collisions,
