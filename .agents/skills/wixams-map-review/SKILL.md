@@ -114,3 +114,11 @@ parking area, so a nearest roof centroid is only a screening signal. Require
 parcel-edge correspondence or an approved crosswalk for every transferred
 identity, and report regional raster-match drift separately from independent
 survey control error.
+
+
+For home-media coverage, match the publisher resource to the same developer,
+site and named house type. Do not use a nearby development's similarly named
+home or a houses-only sales page for an apartment group. When an old plot URL
+redirects to a current development overview, verify the overview's bedroom
+range and keep unmatched variants unlinked. Mark garages and ancillary records
+as outside residential image coverage.
