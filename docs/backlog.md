@@ -55,6 +55,8 @@ Depends on G1. Inspect BLDG-19 and 34 first, then 14/16/20/23 and 31/32/36 again
 
 Work through the plan table below one contiguous row at a time after the relevant seam check. Start with R8/R9 319–322. Verify OSM way 1502853458 before assigning 319 bays. Keep the six reviewed 320–322 bays. Check 475 has two distinct marked spaces and that the curved corner, shared fence and 476 rear wall agree in plan view.
 
+- [x] Preserve the two marked spaces at 475 and make the 475/476 shared garden edge continuous at the registered wall endpoint. `tests/hazel-south.test.mjs` checks the curve, both bays and shared edge.
+- [x] Preserve six source-numbered bays across 320–322. Keep 319's two marks withheld; the nearby OSM garage classification does not identify those marks as its parking.
 - [ ] Capture source page, revision or explicit unknown, wall endpoints, garden edges and numbered bays independently. Reuse shared vertices. Keep inferred boundaries hidden.
 - [ ] Add a positive fixture and a withheld case per row. Attach before/after crops and publish the change in linked, garden-only and unresolved counts. A bay link alone cannot certify a complete parking allocation.
 
@@ -127,7 +129,7 @@ The [area review](qa/area-and-block-review.md) identifies 1,106–1,117 ft² as 
 |---|---|---|
 | G1 | In progress | Source classification and eight withheld garden references |
 | G2 | In progress | Remaining Cromwell Phase 1 boundaries |
-| G3 | In progress | Willow Grove and R8/R9 source review |
+| G3 | In progress | R8 plot 319 source identity, remaining rows and street-view comparison |
 | A1 | In progress | Independent ground controls at conflicting seams |
 | A2 | In progress | Verify road access and missing source sheets; closed loops now flagged |
 | N1 | In progress | Screen-reader and physical touch review; full responsive WebGL navigation passes in SwiftShader |
@@ -136,8 +138,9 @@ The [area review](qa/area-and-block-review.md) identifies 1,106–1,117 ft² as 
 | S1 | In progress | Verified full-market comparable transactions |
 | B1 | In progress | Plot-specific internal areas; map pin/count agreement, empty result and keyboard review |
 
-The last full local suite passed 254 tests. Deployment status should be
-checked for the latest commit. Source and device evidence remain outstanding.
+The last full local suite passed 258 tests at `f911a68`; targeted G3 tests
+pass after the checklist update. GitHub Pages run #326 for `f911a68` succeeded.
+Source and device evidence remain outstanding.
 
 ### Batch · G1 verification · 30 December 2026
 
@@ -150,7 +153,7 @@ The checked local SVG preview at 1200 × 800 rendered Whole town and Tilia Green
 | Batch | Verified | Evidence gap and next source needed |
 |---|---|---|
 | G2 | Reviewed source crops for BLDG-19 and BLDG-34 using the Phase 1 sheet and registered transform. Targeted Cromwell frontage and alignment tests pass. | BLDG-19 overlaps the affordable/shared-ownership block region near 117–123; BLDG-34 lies by the 114 parking label and an ancillary-looking roof. No plot schedule links these old IDs to numbered units. No roof, garden or bay relabelled. Obtain the approved schedule or source-level identity evidence. |
-| G3 | R8 319–322 regression passes. Existing tests preserve six reviewed bays for 320–322 and keep 319 unresolved. | OSM way 1502853458 and the plan do not by themselves establish which numbered bays belong to 319. Keep the bay allocation withheld pending first-party plot schedule. |
+| G3 | `tests/hazel-south.test.mjs` checks the 475–476 curved corner, paired bays and shared garden edge. `tests/r8-319-322.test.mjs` checks six source-numbered bays across 320–322 and keeps 319 unassigned. | OSM way 1502853458 and the plan do not establish which numbered bays belong to 319. Obtain a first-party plot schedule. Street-view comparison and remaining source-row review are also open. |
 | A1 | Registration regression passes and current report retains the rejected fit outside production. | Independent ground controls across both seams and roof-pair identity schedule are absent. Do not alter transforms. |
 | A2 | Road conflict and topology regressions pass. Current rebuild reports 7 carriageway hits, 41 kerb-only contacts, zero disconnected plan roads and Plot 476 connectivity. | Roadway clearances and old Lakeview / Harrowden drawing revisions need approved source sheets. Preserve the report flags. |
 | N1 | WebGL mounted with SwiftShader at 390×844 and 1440×844. Whole town → Cromwell Place → Greenway View → Tilia → Plot 52 → Back → Reset passed at both sizes with no page errors. The deployed `ab24b8e` mobile check confirms the top bar fits and Reset remains tappable with details open. | Keyboard, screen-reader and physical touch reviews remain outstanding. |
@@ -260,6 +263,16 @@ a regression to preserve this distinction and keep both 319 bay markings
 withheld. This verifies the OSM feature class only; it does not allocate
 the garage or parking to a plot. A first-party schedule or surveyed layout
 is still required.
+
+### G3 regression and handoff · 30 December 2026
+
+Re-ran `tests/hazel-south.test.mjs` and `tests/r8-319-322.test.mjs`: both
+pass. The 475–476 test asserts the curved corner, the two numbered 475 bays,
+and one exact shared garden edge. The R8 test asserts six bays for 320–322
+and none assigned to 319. Updated the handoff and alignment skill with these
+verified subchecks. No geometry changed. Remaining-row review, first-party
+identity evidence for 319, and overhead-to-street visual comparison remain
+open.
 
 ### Batch · G1 Cromwell evidence classification · 30 December 2026
 

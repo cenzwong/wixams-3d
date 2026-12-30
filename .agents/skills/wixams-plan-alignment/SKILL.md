@@ -644,6 +644,14 @@ For Cromwell 108–116, the sheet labels a shared L-shaped roof.
 Trace the outside as a single block. Keep unit divisions and parking
 ownership unassigned until the schedule can be verified.
 
+For Barratt 475–476, test the curved corner and two numbered 475 spaces
+independently from the indicative garden boundary. If the two rings share a
+registered wall endpoint, reuse that exact point and assert one shared edge;
+do not describe this as a verified legal boundary. For R8 319–322, preserve
+the six numbered bays shown for 320–322. A nearby OSM garage tag or footprint
+does not assign the two 319 marks; require a first-party plot schedule and
+keep them unassigned until one is available.
+
 For Cromwell 133, trace the yellow roof separately from gardens 132 and
 134. The nearby arrow labels do not establish exact bay ownership.
 Replace the old BLDG-24 raster envelope when adding plot 133. Keeping
