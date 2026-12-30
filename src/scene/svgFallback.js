@@ -88,7 +88,7 @@ export function mountSvgFallback(stage, uiRoot, data, { reason = 'WebGL unavaila
   const gPlots = el('g', { id: 'svg-plots' });
   const gLabels = el('g', { id: 'svg-labels' });
   const lawns = el('g', {id:'svg-lawns', fill:'#accb88','pointer-events':'none'});
-  const fences = el('g', {id:'svg-fences', stroke:'#795c44','stroke-width':0.14,'pointer-events':'none'});
+  const fences = el('g', {id:'svg-fences', stroke:'#647a5b','stroke-width':0.18,'stroke-dasharray':'1.1 0.8','pointer-events':'none'});
   for (const g of data.siteDetails?.gardens || []) {
     lawns.append(el('polygon', {points:ptsAttr(g.pts), 'data-plot':g.plotId}));
   }
@@ -224,7 +224,7 @@ export function mountSvgFallback(stage, uiRoot, data, { reason = 'WebGL unavaila
     <nav id="svg-location-trail" class="location-trail" aria-label="Location breadcrumb"></nav>
     <select id="svg-plot" aria-label="Go to plot" hidden></select>
     <div class="topbar__meta">
-      <label class="svg-toggle"><input type="checkbox" id="svg-fence-toggle" /> Indicative fences</label>
+      <label class="svg-toggle"><input type="checkbox" id="svg-fence-toggle" /> Indicative plot edges</label>
       <label class="svg-toggle"><input type="checkbox" id="svg-proposed" checked /> Proposed</label>
     </div>
   `;
