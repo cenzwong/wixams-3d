@@ -667,3 +667,25 @@ in this workspace. GitHub Actions run [396](https://github.com/cenzwong/wixams-3
 passed the full suite, build, reproducible-data check and Pages deployment.
 The approved layout does not provide landscape detail for replacement fence
 traces. Numbered parking is unchanged.
+
+
+### G3 · Indicative garden edge rendering · 30 December 2026
+
+The 3D layer was turning every exposed edge of an indicative sales-plan lawn
+into a 1.72 m solid timber fence with posts. The source traces do not establish
+fence material, height, posts or a walk barrier. Replaced the inferred solid
+objects with short dashed ground marks; the SVG fallback uses the same plot-edge
+language. Walkers may cross these indicative lines. Verified building and water
+obstacles remain active. No source coordinates or generated property data changed.
+
+ChatGPT Search found the approved R8/R9 site layout drawing
+WIXRP-MCB-ZB-ZZ-DR-A-0233 P4 (19 July 2021), which is already reviewed above;
+it does not provide a matched final fence/title schedule for the withheld lawns.
+Search results also surfaced later condition-discharge activity, but no approved
+plot-level boundary document. Keep garden geometry withheld where registration
+or source identity fails; do not trace new boundaries from those search snippets.
+
+Focused garden, walk, SVG navigation and reviewed-landscape regressions pass.
+`npm run data:check`, `npm run build` and `git diff --check` pass. Full local
+`npm test` reports 52/61 because nine test files cannot launch subprocesses in
+this cloud sandbox; verify the full suite in GitHub Actions before release.
