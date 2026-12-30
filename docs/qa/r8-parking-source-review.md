@@ -237,3 +237,8 @@ sales-sheet crop does not give a clean private boundary around those lawns.
 The sheet has no visible revision identifier, and none of these lines
 establish legal or exclusive allocations. Regression checks preserve the
 reassignment and keep 334's bay count at zero.
+
+
+## R8 plots 327–329 rear lawns
+
+Reviewed the [source crop](r8-327-329-source.jpg) and [registered overlay](r8-327-329-overlay.jpg) against the numbered lawns and printed roof outlines. Replaced the 328/329 candidate roof-side vertices with the matching roof endpoints and reused the same two registered points along their shared divider. Plot 328 now clears its roof checks and is indicative. Plot 329 remains withheld: its east edge sits inside the registered Rosemary Lane road buffer (the closest measured clearance is about 2.74 m against the 2.75 m half-width), so the source image does not justify overriding the conflict. The sales sheet has no confirmed revision and does not establish legal garden boundaries. `tests/r8-327-329.test.mjs` covers the shared edge, 328 status and 329 withheld state.
