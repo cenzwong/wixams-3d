@@ -12,3 +12,13 @@ test('Northern R8 court links the lower 336 space to 336, not the 334 lawn', () 
   assert.equal(a.pts.filter(p => b.pts.some(q => q[0] === p[0] && q[1] === p[1])).length, 2);
   assert.equal(bays(336)[2].pts.length, 4);
 });
+
+
+test('R8 334 and 337 gardens stay hidden without a reliable plan-to-plot boundary match', () => {
+  const d = JSON.parse(readFileSync('public/data/site-details.json', 'utf8'));
+  for (const n of [334, 337]) {
+    const candidates = d.gardens.filter(g => g.plotId === `V2-BARRATT-${n}`);
+    assert.ok(candidates.length > 0, `retains review candidate for ${n}`);
+    assert.ok(candidates.every(g => g.reviewStatus !== 'indicative'), `no public garden for ${n}`);
+  }
+});

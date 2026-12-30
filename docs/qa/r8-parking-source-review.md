@@ -242,3 +242,8 @@ reassignment and keep 334's bay count at zero.
 ## R8 plots 327–329 rear lawns
 
 Reviewed the [source crop](r8-327-329-source.jpg) and [registered overlay](r8-327-329-overlay.jpg) against the numbered lawns and printed roof outlines. Replaced the 328/329 candidate roof-side vertices with the matching roof endpoints and reused the same two registered points along their shared divider. Plot 328 now clears its roof checks and is indicative. Plot 329 remains withheld: its east edge sits inside the registered Rosemary Lane road buffer (the closest measured clearance is about 2.74 m against the 2.75 m half-width), so the source image does not justify overriding the conflict. The sales sheet has no confirmed revision and does not establish legal garden boundaries. `tests/r8-327-329.test.mjs` covers the shared edge, 328 status and 329 withheld state.
+
+
+## R8 plots 334 and 337 garden boundary evidence check
+
+Rechecked the [official 2021 approved R8/R9 layout crop](r8-337-approved-plan.jpg) against the May 2025 Barratt sales sheet. The approved layout is registered to the R8/R9 area, but its small raster labels are not legible enough here to establish a direct 337 plot-ID match for the nearby boundary. The sales sheet shows the 337 lawn label in a continuous green area with the neighboring 307 label; it does not provide a clean private divider. Kept the existing 334 and 337 garden candidates unverified and hidden. No boundary was traced from this review. The approved layout uses revision D5-P4, dated 2021-08-09; the Barratt sales-sheet revision remains unknown. `tests/r8-north-court.test.mjs` asserts neither candidate becomes an indicative public garden without a reliable mapping.

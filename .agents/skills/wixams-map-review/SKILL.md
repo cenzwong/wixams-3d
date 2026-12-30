@@ -58,3 +58,5 @@ test both the reassigned plot's count and the neighboring plot's withheld or
 zero-bay state.
 
 For adjacent R8/R9 lawns, keep the printed roof edge, numbered lawn edges and road buffer as separate evidence. Reuse identical registered endpoints on shared dividers. If a source edge falls within an OSM road buffer, retain the withheld status until the road width or land edge is independently supported; do not nudge vertices just to pass clearance. Test the positive neighboring garden and the withheld conflict together.
+
+When cross-checking a sales sheet against an approved layout, distinguish accurate area registration from plot-level identity. Do not assign an approved boundary to a sales plot unless its printed labels or an independently verified mapping establish that link. Keep illegible plan labels and unlabelled shared green areas hidden as private garden geometry, and record the plan revisions separately.
