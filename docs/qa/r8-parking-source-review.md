@@ -252,3 +252,8 @@ Rechecked the [official 2021 approved R8/R9 layout crop](r8-337-approved-plan.jp
 ## R8 plots 205–210 garden and parking check
 
 Reviewed the [source crop](r8-205-210-source.jpg) and [registered overlay](r8-205-210-overlay.jpg) for six adjoining plots. The sales sheet labels four spaces at 205 and two each at 206–210; those outlines remain linked to their printed IDs. The current candidate lawns for 205–208 and 210 intersect their numbered parking geometry, so they remain withheld. Plot 209's candidate clears the marked spaces and remains indicative. No candidate boundary was trimmed to force clearance: the sheet does not show a separate surveyed garden/driveway schedule, and its revision is unknown. The regression checks the bay counts, one indicative lawn, and five withheld neighboring cases.
+
+
+## R8 plots 265–271 lawn clearance
+
+Reviewed the [source crop](r8-265-271-source.jpg) and [registered overlay](r8-265-271-overlay.jpg). The six lawn candidates at 265–270 remain indicative. Plot 271 has two clearly numbered spaces, which remain assigned to 271; its garden candidate intersects the neighboring 272 parking outlines in the current registration and remains withheld as a numbered-bay conflict. The sales sheet does not show a clear private boundary around that parking court. Kept the traced outline unchanged pending a plot-level boundary schedule. Revision remains unknown. `tests/r8-131.test.mjs` checks the 265–270 positive cases, the 271 withheld reason, and its two bays.

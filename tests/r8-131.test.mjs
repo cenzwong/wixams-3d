@@ -229,8 +229,11 @@ test('R8 265–271 keep terrace roof edges and withheld clearance conflicts',()=
     const p=plots.find(p=>p.id==='V2-BARRATT-'+n);
     assert.equal(p.geometryAccuracy,'site_plan_gcp_aligned');
     assert.equal(p.constructionStatus,'unknown');
-    assert.equal(gardens.find(g=>g.id==='GDN-R8-'+n).reviewStatus,n===271?'withheld':'indicative');
+    const garden=gardens.find(g=>g.id==='GDN-R8-'+n);
+    assert.equal(garden.reviewStatus,n===271?'withheld':'indicative');
+    if(n===271) assert.equal(garden.conflict,'numbered bay');
   }
+  assert.deepEqual(read('public/data/site-details.json').driveways.filter(x=>x.plotId==='V2-BARRATT-271'&&x.bay).map(x=>x.bay).sort(),[1,2]);
   for(const n of [267,268]){
     assert.deepEqual(roof(n)[1],roof(n+1)[0]);
     assert.deepEqual(roof(n)[2],roof(n+1)[3]);
