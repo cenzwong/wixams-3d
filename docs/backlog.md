@@ -130,17 +130,17 @@ The [area review](qa/area-and-block-review.md) identifies 1,106–1,117 ft² as 
 | G1 | In progress | Source classification and eight withheld garden references |
 | G2 | In progress | Remaining Cromwell Phase 1 boundaries |
 | G3 | In progress | R8 plot 319 source identity, remaining rows and street-view comparison |
-| A1 | In progress | Independent ground controls at conflicting seams |
-| A2 | In progress | Verify road access and missing source sheets; closed loops now flagged |
+| A1 | In progress | Independent Tilia/Hopkins and Parcel 3.1 ground controls |
+| A2 | In progress | Approved kerb evidence for seven flagged contacts; classify remaining endpoints |
 | N1 | In progress | Screen-reader and physical touch review; full responsive WebGL navigation passes in SwiftShader |
 | N2 | In progress | Live moving-camera/fence review and device timings; default walk now resolves to Plot 476 |
 | M1 | In progress | Oxford and Falkirk variant evidence |
 | S1 | In progress | Verified full-market comparable transactions |
 | B1 | In progress | Plot-specific internal areas; map pin/count agreement, empty result and keyboard review |
 
-The last full local suite passed 258 tests at `f911a68`; targeted G3 tests
-pass after the checklist update. GitHub Pages run #326 for `f911a68` succeeded.
-Source and device evidence remain outstanding.
+The full local suite passes all 258 tests; targeted G3, A1 and A2 regressions
+also pass. GitHub Pages run #327 for `663b317` succeeded. Source and device
+evidence remain outstanding.
 
 ### Batch · G1 verification · 30 December 2026
 
@@ -273,6 +273,28 @@ and none assigned to 319. Updated the handoff and alignment skill with these
 verified subchecks. No geometry changed. Remaining-row review, first-party
 identity evidence for 319, and overhead-to-street visual comparison remain
 open.
+
+### A1 registration recheck · 30 December 2026
+
+Re-ran `python scripts/qa_greenway_registration.py` and
+`tests/plan-registration.test.mjs`. The audit is reproducible: 123 matches,
+74 training inliers and 41 spatial holdouts; sheet agreement improves from
+2.04 m to 0.79 m while independent ground-control RMSE worsens from 2.16 m
+to 4.25 m. The original transform remains in production. No new independent
+ground controls or plot schedules were found, so no transform or roof pair
+changed. Obtain dated, independently identifiable landmarks on both sides
+of each seam before fitting; keep the four roof pairs unresolved.
+
+### A2 topology and conflict recheck · 30 December 2026
+
+Re-ran `tests/road-loop-review.test.mjs` and
+`tests/road-conflicts.test.mjs`: both pass. The current audit still reports
+seven carriageway contacts and 41 kerb-only contacts, with zero disconnected
+plan roads and Plot 476 connected. Station Approach's two listed endpoint
+rows share one coordinate and remain one possible future junction. No road
+was snapped or clipped: the seven contacts still need approved kerb evidence
+or a per-record source-backed disposition, and endpoints remain candidates
+until phased layouts establish whether each is a legitimate end or a gap.
 
 ### Batch · G1 Cromwell evidence classification · 30 December 2026
 

@@ -652,6 +652,21 @@ the six numbered bays shown for 320–322. A nearby OSM garage tag or footprint
 does not assign the two 319 marks; require a first-party plot schedule and
 keep them unassigned until one is available.
 
+For conflicting registrations, report the residual from plan-image agreement
+separately from the residual at independent ground controls. Keep the current
+transform when the candidate only improves sheet alignment but worsens ground
+error. Use independently identified landmarks on both sides of a seam, split
+fit and holdout controls before fitting, and report metre-based holdout RMSE
+and worst error. A denser image match set is not a substitute for independent
+ground control.
+
+For road conflicts, distinguish carriageway overlap from kerb-only contact and
+record the measured depth, road/plot IDs and source revision for each flag.
+Do not snap a plan endpoint to the nearest road based on distance alone. Check
+whether ring endpoints are identical before counting dead ends, then use an
+approved kerb or phased layout to classify legitimate access, future links and
+confirmed gaps. Preserve the connectivity regression after any road change.
+
 For Cromwell 133, trace the yellow roof separately from gardens 132 and
 134. The nearby arrow labels do not establish exact bay ownership.
 Replace the old BLDG-24 raster envelope when adding plot 133. Keeping
