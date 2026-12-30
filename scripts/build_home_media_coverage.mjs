@@ -5,6 +5,21 @@ import { homeMediaForPlot } from '../src/data/homeMedia.js';
 const compare = (a,b) => a < b ? -1 : a > b ? 1 : 0;
 const cell = value => String(value ?? '').replaceAll('|','\\|').replaceAll('\n',' ');
 
+const reviewedUnlinked = new Map([
+  ['Barratt Homes|Oxford', {
+    reason: 'Two Willow Grove plot records are named Oxford, but the current search did not surface an accessible first-party type page for this exact home. Keep the existing plot links as evidence; do not substitute another Barratt home.',
+    url: 'https://www.barratthomes.co.uk/new-homes/dev001355-willow-grove/'
+  }],
+  ['David Wilson Homes|Wixams Falkirk', {
+    reason: 'This mapped record is a two-bedroom apartment group. Its old plot page resolves to the current Willow Grove overview, which lists three-, four- and five-bedroom homes; no matching apartment resource was found.',
+    url: 'https://www.dwh.co.uk/new-homes/dev001897-willow-grove/'
+  }],
+  ['Taylor Wimpey|Cromwell Place ancillary building', {
+    reason: 'These three records are garages, not residential home types. They need no house-image resource.',
+    url: 'https://www.taylorwimpey.co.uk/new-homes/wixams/cromwell-place-at-wixams'
+  }],
+]);
+
 export function homeMediaCoverage(plots) {
   const groups = new Map();
   for (const plot of plots) {
@@ -42,6 +57,16 @@ export function coverageMarkdown(groups) {
   for (const g of groups) {
     const links=g.resources.map(r=>`[${cell(r.credit)}](${r.url}) · ${cell(r.rights)}`).join('<br>') || 'No catalogue link';
     lines.push(`| ${cell(g.developer)} | ${cell(g.type)} | ${cell(g.variant || 'Unknown')} | ${g.linked}/${g.plots} | ${links} |`);
+  }
+  const reviewed = groups.filter(g => g.linked === 0 && reviewedUnlinked.has(`${g.developer}|${g.type}`));
+  if (reviewed.length) {
+    lines.push('', '## Reviewed unlinked groups', '',
+      'These gaps have been checked against the current publisher pages. Keep them unlinked until an exact, suitable resource is available.', '',
+      '| Developer | Type | Plots | Review |', '| --- | --- | ---: | --- |');
+    for (const g of reviewed) {
+      const note = reviewedUnlinked.get(`${g.developer}|${g.type}`);
+      lines.push(`| ${cell(g.developer)} | ${cell(g.type)} | ${g.plots} | ${cell(note.reason)} [Publisher page](${note.url}) |`);
+    }
   }
   return lines.join('\n') + '\n';
 }
