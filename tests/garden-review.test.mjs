@@ -21,18 +21,19 @@ test('only unique non-wall edges of indicative gardens reach the scene', () => {
   for(const f of details.fences) assert.ok(edges.delete(key(f.p0,f.p1)));
 });
 
-test('hidden fences do not block walking or hide the landscape', () => {
+test('indicative plot edges are low ground marks and never block walking', () => {
   const details = {fences:[{kind:'timber_fence',p0:[0,0],p1:[3,0]}],ponds:[],gardens:[]};
   const layer = buildGardenLayer(details);
-  const blocked = obstacles([],{buildings:[],waterPolys:[]},details,layer.boundariesVisible);
+  const blocked = obstacles([],{buildings:[],waterPolys:[]},details);
   assert.equal(blocked(1,0),false);
   layer.setBoundaries(true);
-  assert.ok(blocked(1,0));
+  assert.equal(blocked(1,0),false);
+  const mesh = layer.group.getObjectByName('IndicativeBoundaries').children.find(child => child.isMesh);
+  mesh.geometry.computeBoundingBox();
+  assert.ok(mesh.geometry.boundingBox.max.y - mesh.geometry.boundingBox.min.y < 0.06);
   layer.setBoundaries(false);
   assert.ok(layer.group.visible);
   assert.equal(blocked(1,0),false);
-  layer.setBoundaries(true);
-  assert.ok(blocked(1,0));
   layer.setVisible(false);
   assert.equal(blocked(1,0),false);
 });
@@ -49,11 +50,12 @@ test('source overlays cover corner, terrace and shared block at two zooms', () =
 });
 
 
-test('both map interfaces opt in to indicative fences', () => {
+test('both map interfaces opt in to indicative plot edges', () => {
   const ui=readFileSync('src/ui/appUI.js','utf8');
   const svg=readFileSync('src/scene/svgFallback.js','utf8');
   assert.match(ui,/gardens: true, fences: false/);
-  assert.match(ui,/id="lyr-fences" \/>/);
+  assert.match(ui,/id="lyr-fences" \/> Indicative plot edges/);
   assert.match(svg,/id="svg-fence-toggle" \/>/);
+  assert.match(svg,/id="svg-fence-toggle" \/> Indicative plot edges/);
   assert.match(svg,/fenceToggle\.checked = hash\.get\('fences'\) === '1'/);
 });
