@@ -40,7 +40,7 @@ test('walking limits distant details and restores the complete map on exit',()=>
   assert.equal(g.drawRange.count,Infinity);
 });
 
-import { moveWalker } from '../src/scene/walk.js';
+import { applyWalkPadKey, moveWalker } from '../src/scene/walk.js';
 import { readFileSync } from 'node:fs';
 
 test('long frames cannot cross a thin fence',()=>{
@@ -66,4 +66,18 @@ test('walk pad exposes labelled movement controls to keyboard and assistive tech
   assert.match(walk,/b\.onkeydown=e=>/);
   assert.match(walk,/b\.onkeyup=e=>/);
   assert.match(css,/#walk-hud button:focus-visible/);
+});
+
+test('Enter and Space hold and release walk pad movement while unrelated keys are ignored',()=>{
+  const keys=new Set();
+  assert.equal(applyWalkPadKey(keys,'w','Enter',true),true);
+  assert.ok(keys.has('w'));
+  assert.equal(applyWalkPadKey(keys,'w','Enter',false),true);
+  assert.ok(!keys.has('w'));
+  assert.equal(applyWalkPadKey(keys,'a',' ',true),true);
+  assert.ok(keys.has('a'));
+  assert.equal(applyWalkPadKey(keys,'a',' ',false),true);
+  assert.ok(!keys.has('a'));
+  assert.equal(applyWalkPadKey(keys,'s','ArrowDown',true),false);
+  assert.ok(!keys.has('s'));
 });

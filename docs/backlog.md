@@ -194,9 +194,10 @@ The checked local SVG preview at 1200 × 800 rendered Whole town and Tilia Green
 The Walk HUD now labels its region and movement group for assistive
 technology, announces the current street politely, and gives each directional
 button a descriptive name. Enter and Space hold/release the same movement
-state as pointer input; keyboard focus is visible. Regression coverage is in
-`tests/walk.test.mjs`. Physical touch and screen-reader verification still
-require a device. GitHub Actions run [372](https://github.com/cenzwong/wixams-3d/actions/runs/52818085985)
+state as pointer input; keyboard focus is visible. `tests/walk.test.mjs`
+directly checks key press, release and ignored keys. Physical touch and
+screen-reader verification still require a device. GitHub Actions run
+[372](https://github.com/cenzwong/wixams-3d/actions/runs/52818085985)
 passed the full suite, data check, build and Pages deployment. Locally, 58/61
 tests passed; the other three invoke Python subprocesses blocked by this
 workspace's sandbox.

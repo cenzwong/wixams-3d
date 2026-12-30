@@ -53,8 +53,8 @@ the CI test suite, data check, build and Pages deployment.
 
 The Walk HUD has a labelled region and movement group, polite live street
 status, descriptive direction-button names, Enter/Space press-and-release
-support, and visible keyboard focus. Regression coverage is in
-`tests/walk.test.mjs`. Physical touch and screen-reader checks remain open;
+support, and visible keyboard focus. `tests/walk.test.mjs` directly checks key
+press, release and ignored keys. Physical touch and screen-reader checks remain open;
 do not treat emulation as device evidence. GitHub Actions run
 [372](https://github.com/cenzwong/wixams-3d/actions/runs/52818085985) passed
 the full suite, data check, build and Pages deployment. The local sandbox

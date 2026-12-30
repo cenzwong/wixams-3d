@@ -99,6 +99,13 @@ export function resolveWalkTarget(plots, selectedPlotId) {
     plots.find(plot => plot.id === 'V2-BARRATT-476') || null;
 }
 
+export function applyWalkPadKey(keys,direction,key,pressed) {
+  if(key!=='Enter'&&key!==' ') return false;
+  if(pressed) keys.add(direction);
+  else keys.delete(direction);
+  return true;
+}
+
 export function createWalk(engine,rig,plots,data,layers) {
   const beacon=engine.scene.getObjectByName("Plot476Beacon");
   const camera=new THREE.PerspectiveCamera(70,1,0.06,5200);
@@ -180,12 +187,12 @@ export function createWalk(engine,rig,plots,data,layers) {
     b.onpointercancel=()=>keys.delete(b.dataset.move);
     b.onlostpointercapture=()=>keys.delete(b.dataset.move);
     b.onkeydown=e=>{
-      if(e.key!=='Enter'&&e.key!==' ') return;
-      e.preventDefault();keys.add(b.dataset.move);
+      if(!applyWalkPadKey(keys,b.dataset.move,e.key,true)) return;
+      e.preventDefault();
     };
     b.onkeyup=e=>{
-      if(e.key!=='Enter'&&e.key!==' ') return;
-      e.preventDefault();keys.delete(b.dataset.move);
+      if(!applyWalkPadKey(keys,b.dataset.move,e.key,false)) return;
+      e.preventDefault();
     };
   }
   window.addEventListener('blur',()=>{keys.clear();drag=null;});
