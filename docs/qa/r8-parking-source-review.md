@@ -94,6 +94,14 @@ them; no lawn edge was moved. Obtain an approved plot/garage schedule or
 surveyed landscape plan before assigning these garages or tracing around
 them. The existing parking marks remain independent of garden status.
 
+The [approved 2021 R8/R9 layout check](r8-approved-garden-registration.md)
+provides a stronger local registration. It shows that the previously visible
+sales-sheet lawns for 160, 162 and 167 fall across separate lot cells and
+building/garage footprints. Those three traces are now withheld with reason
+`registration`; no replacement garden edges were inferred. The approved layout
+does not include the separate landscape detail needed to trace final fence
+limits.
+
 ## R8 plots 185–193
 
 Traced the western courts from the printed labels and dividers. The
