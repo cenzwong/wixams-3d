@@ -1,3 +1,21 @@
+## G3 R8 parking evidence-count review · 31 December 2026, 19:53 UTC
+
+Reviewed the Bellflower and Sunflower courts for plots 132–147 against the
+Barratt R8/R9 sales sheet, current plot records, indicative gardens and
+numbered bays. The row has 16 model plots and 28 linked numbered bays. Fourteen
+plots have an indicative garden and at least one bay; plot 146 is garden-only,
+and plot 138 has no published indicative garden. Its two numbered bays are
+confirmed in the generated data; the earlier one-bay prose was stale. The
+visitor spaces marked V beside 146 remain unassigned. No geometry changed and
+the sales-sheet revision remains unknown.
+
+Focused local overlay-structure, row-count and Bellflower parking checks passed (3/3 relevant tests). The coordinate-conversion test's Python subprocess is blocked by this sandbox's EPERM restriction; hosted CI will run the complete suite.
+
+The paired source/registered view, count regression and reusable review rule
+are recorded in the [R8 source review](qa/r8-parking-source-review.md#bellflower-and-sunflower-courts-132147),
+[count table](qa/r8-parking-source-review.md#current-evidence-count-snapshot)
+and [G3 plan](backlog.md).
+
 ## G3 R8 parking evidence-count review · 31 December 2026, 19:39 UTC
 
 Reviewed plots 195–202 and 204 against the R8/R9 source sheet and registered
