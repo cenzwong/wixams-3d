@@ -22,6 +22,8 @@ Correction commit [4f803eb](https://github.com/cenzwong/wixams-3d/commit/4f803eb
 
 The official [ExtraCare 2025 Wixams brochure](https://www.extracare.org.uk/app/uploads/2025/03/Better-Lives-Wixams-2025.pdf) says the village has 230 one- and two-bedroom apartments and lists outright ownership, shared ownership and social rent. Its approximately 80/20 split is for all ExtraCare locations, not unit-level tenure. It does not identify the tenure of apartments 141, 214 or 247, so the three HMLR transactions remain candidate leads and the eligible sample stays zero. See [comparable-sales evidence](qa/comparable-sales.md).
 
+Evidence commit [b501e18](https://github.com/cenzwong/wixams-3d/commit/b501e18fed9dbc4d5dc3f09a69b6c53e20a3bdd5) passed Pages run [494](https://github.com/cenzwong/wixams-3d/actions/runs/52994469997), including data check, full tests, build and deployment.
+
 Documentation and reusable-skill update [8a7cce8](https://github.com/cenzwong/wixams-3d/commit/8a7cce811311bbe396265411d776187ece342910) passed Pages run [490](https://github.com/cenzwong/wixams-3d/actions/runs/52977278312): data check, full test suite, build and deployment. No geometry or production property/media data changed.
 
 Price-source label update [a71e717](https://github.com/cenzwong/wixams-3d/commit/a71e71786e5fbaf72129c17995c38626d4385d57) passed Pages run [52961780852](https://github.com/cenzwong/wixams-3d/actions/runs/52961780852) and navigation browser run [52961780830](https://github.com/cenzwong/wixams-3d/actions/runs/52961780830).
