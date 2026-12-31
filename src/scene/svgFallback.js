@@ -281,7 +281,8 @@ export function mountSvgFallback(stage, uiRoot, data, { reason = 'WebGL unavaila
     card.querySelector('.svg-card-close').onclick = () => {
       card.hidden = true;
       cardTemporarilyHiddenForBudget = false;
-      budget.panel.querySelector('.budget-detail-note')?.remove();
+      const detailNote = budget.panel.querySelector('.budget-detail-note');
+      if (typeof detailNote?.remove === 'function') detailNote.remove();
     };
     syncBudgetCardVisibility();
   }
@@ -394,7 +395,7 @@ export function mountSvgFallback(stage, uiRoot, data, { reason = 'WebGL unavaila
     } else {
       if (cardTemporarilyHiddenForBudget) card.hidden = false;
       cardTemporarilyHiddenForBudget = false;
-      detailNote?.remove();
+      if (typeof detailNote?.remove === 'function') detailNote.remove();
     }
   }
   budget.panel.addEventListener('toggle', syncBudgetCardVisibility);
