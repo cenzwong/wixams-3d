@@ -101,6 +101,10 @@ test both the reassigned plot's count and the neighboring plot's withheld or
 zero-bay state. Keep source-marked spaces without a matching model parcel
 separate from assigned bay totals. Record the source label and unassigned
 status; do not create a plot ID or map those bays to a neighboring plot.
+Keep printed marks with ambiguous plot-number associations unassigned. If a
+bay intersects a registered building, withhold it and report source marks
+separately from published bay totals; test neighboring assignments so the
+withheld bay is not absorbed by another plot.
 
 For adjacent R8/R9 lawns, keep the printed roof edge, numbered lawn edges and road buffer as separate evidence. Reuse identical registered endpoints on shared dividers. If a source edge falls within an OSM road buffer, retain the withheld status until the road width or land edge is independently supported; do not nudge vertices just to pass clearance. Test the positive neighboring garden and the withheld conflict together.
 

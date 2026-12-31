@@ -1,3 +1,17 @@
+## G3 R8 parking evidence-count review · 31 December 2026, 19:39 UTC
+
+Reviewed plots 195–202 and 204 against the R8/R9 source sheet and registered
+geometry. Eight plots retain two numbered bays each (16 total). Plot 197
+retains its indicative garden and no bay because the small printed mark is
+ambiguous; plot 203 has no matching parcel and is excluded. Added a paired
+view, row-count fixture and a reusable skill rule to keep ambiguous printed
+parking unassigned. No geometry changed; the source revision remains unknown.
+
+Focused local overlay and row-count checks passed (1/1 each). Hosted data
+check, full suite, build and deployment are pending. See
+[R8 parking review](qa/r8-parking-source-review.md#r8-plots-195202-and-204)
+and [G3 plan](backlog.md).
+
 ## G3 R8 parking evidence-count review · 31 December 2026, 19:38 UTC
 
 Reviewed plots 163–170 against the printed R8/R9 court marks and registered
