@@ -68,6 +68,18 @@ Maple one-bedroom homes are different categories and do not fill that gap.
 Publisher pages can change; the application links back to each source and shows
 the observation date.
 
+## Plot 29 live listing recheck · 31 December 2026
+
+Reopened Abbey's [The Usher A page](https://www.abbeynewhomes.co.uk/developments/royal-gardens/housetypes/rg-the-usher-a/)
+on 31 December. It still labels Plot 29 Available at £365,000 and describes the
+type as a two-bedroom home with a study. Updated only Plot 29's sales observation
+date to 31 December in the generator; no other Abbey plot statuses were refreshed
+by this check. The page's search result snippet showed a conflicting stale
+starting price, so the exact plot row on the opened first-party page is the
+recorded evidence. This remains a two-bedroom house, not a two-bedroom flat, and
+does not close the missing-flat-price task. The listed price is not an achieved
+sale or tenure evidence.
+
 ## Images, dimensions and boundaries
 
 The UI links to first-party type pages, where the publisher's representative

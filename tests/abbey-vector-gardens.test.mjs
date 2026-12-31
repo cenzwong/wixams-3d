@@ -53,6 +53,8 @@ test('Abbey SVG plot IDs and publisher plot-type matches are shown without ordin
   const plot29Ask = bedroomResults.rows.find(r => r.plot.plotNumber === '29');
   assert.equal(plot29Ask.plot.price, 365000);
   assert.equal(plot29Ask.plot.priceBasis, 'listed_plot_price');
+  assert.equal(plot29Ask.plot.salesStatus, 'available');
+  assert.equal(plot29Ask.plot.salesObservedAt, '2026-12-31');
   const fiveBedroomAsks = budgetResults(plots, {developer:'Abbey New Homes', bedrooms:'5'}).rows
     .map(r => r.plot.price).filter(Number.isInteger).sort((a,b) => a-b);
   assert.deepEqual(fiveBedroomAsks, [600000,605000]);

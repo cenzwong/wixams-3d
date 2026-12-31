@@ -1,5 +1,28 @@
 # Wixams 3D Digital Twin — Implementation Handoff
 
+## B1 listing refresh and R8 access recheck · 31 December 2026, 12:18 UTC
+
+Rechecked the first-party Abbey New Homes page for Royal Gardens Plot 29. It
+still shows Available at £365,000 for The Usher A (two bedrooms plus a study).
+Only Plot 29's listing observation date was refreshed. The local built SVG
+card at 1212 × 886 shows the new date, asking price, publisher link and the
+existing roof-geometry caveat. No plan geometry changed. A search-result
+snippet disagreed with the opened page; the page's exact plot row was used.
+
+The Central Bedfordshire My Central location search returned “No address
+found” for the R8 application number and Ampthill Road location. Houghton
+Conquest parish council minutes confirm the underlying CB/22/02553/RM
+reserved-matters application for two dwellings and associated parking and
+landscaping/access/layout details, but do not supply the 2026 condition-2
+decision or an R8 garage/boundary schedule. Keep #3 open and do not change
+garden or parking geometry. The currently available two-bedroom-flat task in
+#8 also remains open; Plot 29 is a house.
+
+`npm test` passed all 289 tests. `npm run data:check`, `npm run build`, and
+`git diff --check` passed for this batch. Source links and remaining evidence
+gaps are in the [backlog](backlog.md) and
+[Abbey plot/type review](qa/abbey-plot-type-linkage.md).
+
 ## Source follow-up · 31 December 2026, 12:10 UTC
 
 Planning-source retrieval note [407f4ce](https://github.com/cenzwong/wixams-3d/commit/407f4ce60b5ee4ddbc91d3b953896c7fbb25470e) passed Pages run [474](https://github.com/cenzwong/wixams-3d/actions/runs/52958638573).

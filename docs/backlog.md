@@ -17,11 +17,35 @@ visual acceptance remains open. The automated navigation run passed at
 390 × 844 and 1440 × 844 in SVG and SwiftShader WebGL. See
 [the Bellway guide review](qa/bellway-guide-price-review.md).
 
+### Source recheck · 31 December 2026, 12:18 UTC
+
+Reopened Abbey's first-party [The Usher A page](https://www.abbeynewhomes.co.uk/developments/royal-gardens/housetypes/rg-the-usher-a/).
+It names Plot 29 as available at £365,000 and describes a two-bedroom house
+with a study. Refreshed only that plot's `salesObservedAt` field to 31 December;
+the price and category are unchanged. A conflicting search snippet was ignored
+in favour of the opened publisher page. The rebuilt SVG card at 1212 × 886
+shows Plot 29, the asking price, date, publisher link and its unverified roof
+note. No layout or geometry changed.
+
+For R8, My Central Bedfordshire's visible location search returned “No address
+found” for both `CB/26/02261/DOC` and `Ampthill Road, Houghton Conquest`. The
+[Houghton Conquest parish council minutes](https://houghtonconquest-pc.gov.uk/wp-content/uploads/simple-file-list/Minutes-Archive/Minutes-2022/HCMinsSept22.pdf#page=3)
+confirm the base permission CB/22/02553/RM concerns two dwellings and associated
+parking, landscaping, access, appearance, layout and scale. This identifies the
+reserved-matters scope but contains no condition-2 discharge decision or R8
+garage/boundary schedule. The third-party [planning index](https://planindex.co.uk/planning-applications/central-bedfordshire/parish/houghton-conquest)
+still provides only a retrieval lead. No geometry changed.
+
+`npm test` passed all 289 tests; `npm run data:check`, `npm run build`, and
+`git diff --check` passed. The R8 drawing, current available two-bedroom flat,
+verified unit areas, completed-sale sample, media rights and device acceptance
+remain open.
+
 Keep the original delivery order. Continue independent UI/data work while leaving evidence-dependent geometry and estimates unresolved. Record physical touch, screen-reader, GPU WebGL and walking checks separately from SVG and software-renderer results.
 
 ### [#3](https://github.com/cenzwong/wixams-3d/issues/3) G1–G3 · Garden and parking evidence
 
-G1 queue checks pass. Keep the eight unresolved garden references in review. For G2, match the approved Cromwell schedule to BLDG-19/34 and obtain the private divider at 101/102. The Phase 2 draft cannot resolve Phase 1 identities. For G3, obtain the garage schedule for R8 319 and the boundary sheet for 156–170. Preserve six labelled bays at 320–322. A [third-party planning index](https://planindex.co.uk/planning-applications/central-bedfordshire/parish/houghton-conquest) surfaces R8 application CB/26/02261/DOC (condition 2 under CB/22/02553/RM) as granted. The [council record](https://plantech.centralbedfordshire.gov.uk/PLANTECH/DCWebPages/acolnetcgi.gov?ACTION=UNWRAP&RIPNAME=Root.PgeResultDetail&TheSystemkey=646423) returned HTTP 503 with an upstream connection timeout on two browser loads; the council application-search page returned HTTP 403 (CloudFront request blocked). Its decision and drawings remain unavailable. The [council guide](https://www.centralbedfordshire.gov.uk/planning-and-building/quick-guide-planning/knowing-about-planning-application-or-decision) identifies My Central Bedfordshire as an alternative search by site address. This route was rechecked: My Maps and the Planning Control layer loaded, but the location search did not resolve “Wixams” or the R8 site label to a parcel record. The direct planning-search page returned HTTP 403. The CBC publicViewer URL referenced in source metadata was inaccessible to ChatGPT Search because its robots.txt blocks access. Treat the indexed application as a retrieval lead, not geometry evidence. Obtain the condition decision and drawing schedule and check whether condition 2 concerns layout before tracing. No geometry changed.
+G1 queue checks pass. Keep the eight unresolved garden references in review. For G2, match the approved Cromwell schedule to BLDG-19/34 and obtain the private divider at 101/102. The Phase 2 draft cannot resolve Phase 1 identities. For G3, obtain the garage schedule for R8 319 and the boundary sheet for 156–170. Preserve six labelled bays at 320–322. A [third-party planning index](https://planindex.co.uk/planning-applications/central-bedfordshire/parish/houghton-conquest) surfaces R8 application CB/26/02261/DOC (condition 2 under CB/22/02553/RM) as granted. The [council record](https://plantech.centralbedfordshire.gov.uk/PLANTECH/DCWebPages/acolnetcgi.gov?ACTION=UNWRAP&RIPNAME=Root.PgeResultDetail&TheSystemkey=646423) returned HTTP 503 with an upstream connection timeout on two browser loads; the council application-search page returned HTTP 403 (CloudFront request blocked). The council map's visible location search also returned “No address found” for the application number and “Ampthill Road, Houghton Conquest.” The [2022 parish council minutes](https://houghtonconquest-pc.gov.uk/wp-content/uploads/simple-file-list/Minutes-Archive/Minutes-2022/HCMinsSept22.pdf#page=3) identify the parent reserved-matters application as two dwellings with parking and landscaping/access/layout details; they do not include the 2026 condition-2 decision or its drawing schedule. The CBC publicViewer URL referenced in source metadata remains inaccessible to ChatGPT Search because its robots.txt blocks access. Keep the index as a retrieval lead, not geometry evidence. Obtain the condition decision and schedule, then verify whether condition 2 affects layout before tracing. No geometry changed.
 
 - [ ] Attach the drawing number, revision, plot crosswalk and two zoom levels for each affected row. Check intersections and compare SVG and WebGL edges before release.
 
@@ -62,6 +86,7 @@ The Tilia and DWH observations below are asking prices and add zero eligible tra
 - [x] Record the DWH floor-area definition from its plot pages: internal face of blockwork, garage excluded, areas below 1.5 m clear headroom excluded, and stair area counted on both floors served. The pages provide no numeric total area.
 - [ ] Obtain plot-specific internal areas and the Tilia advertised-area measurement basis and garage treatment before promoting any reference values to verified internal area.
 - [x] Recheck live plot-matched DWH listings: five-bedroom houses Plot 165 at £835,000 and Plot 60 at £789,995; three-bedroom houses Plot 225 at £446,995, Plot 233 at £436,000, Plot 188 at £457,995 and Plot 231 at £426,000. Direct links and observation date are in the Willow Grove review.
+- [x] Recheck Abbey Plot 29 on 31 December: its first-party page still shows Available at £365,000 for The Usher A, a two-bedroom house with a study. Refresh that plot's observation date; it does not satisfy the available two-bedroom-flat task.
 - [ ] Find a currently available plot-matched two-bedroom flat. DWH plots 23–28 are reserved in the dated snapshot and Abbey's official Myrtle page marks plots 60 and 134 sold. Keep the DWH group range as last-listed evidence only; do not substitute a two-bedroom house or coach house.
 - [x] Test Plot 77 at a £340 cap. It is outside at £340.4/ft², even though whole-pound display would round to £340.
 - [x] Complete keyboard and empty-result review of the budget panel.

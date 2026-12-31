@@ -42,7 +42,8 @@ SCRATCH = Path(os.environ.get("WIXAMS_DIGITISED_DIR") or (REPO / "data-src" / "d
 OBSERVED_DATE = "2026-12-22"
 
 def _abbey_type(name: str, bedrooms: int | None, slug: str, property_type: str = "House",
-                sales_status: str | None = None, asking_price: int | None = None) -> dict:
+                sales_status: str | None = None, asking_price: int | None = None,
+                sales_observed_at: str = "2026-12-30") -> dict:
     url = f"https://www.abbeynewhomes.co.uk/developments/royal-gardens/housetypes/{slug}/"
     record = {
         "name": name,
@@ -53,7 +54,7 @@ def _abbey_type(name: str, bedrooms: int | None, slug: str, property_type: str =
     }
     if sales_status:
         record.update(salesStatus=sales_status, salesStatusRaw="Available" if sales_status == "available" else "Sold",
-                      salesObservedAt="2026-12-30")
+                      salesObservedAt=sales_observed_at)
     if asking_price:
         record.update(price=asking_price, priceFormatted=f"£{asking_price:,} asking",
                       priceBasis="listed_plot_price", priceSource="Abbey New Homes plot listing",
@@ -67,7 +68,8 @@ ABBEY_HOUSE_TYPE_EVIDENCE = {
     19: _abbey_type("The Bower", 2, "rg-the-bower", "Coach House"),
     21: _abbey_type("The Wilton A", 2, "rg-the-wiltona"),
     28: _abbey_type("The Usher A", 2, "rg-the-usher-a", sales_status="sold"),
-    29: _abbey_type("The Usher A", 2, "rg-the-usher-a", sales_status="available", asking_price=365000),
+    29: _abbey_type("The Usher A", 2, "rg-the-usher-a", sales_status="available", asking_price=365000,
+                    sales_observed_at="2026-12-31"),
     30: _abbey_type("The Oxford", None, "rg-the-oxford"),
     33: _abbey_type("The Stewart", 5, "rg-the-stewart", sales_status="available", asking_price=600000),
     60: _abbey_type("The Myrtle", 2, "rg-the-myrtle", "Apartments"),
