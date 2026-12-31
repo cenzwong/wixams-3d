@@ -2,13 +2,13 @@
 
 ## S1 Price Paid recheck · 31 December 2026
 
-The official HM Land Registry Price Paid endpoint returned apartment 141,
-Wixams Retirement Village, as a £370,000 flat/maisonette leasehold sale on
-27 February 2026. The HMLR row does not give bedrooms or a shared-ownership
-indicator. ExtraCare's first-party brochure only says Wixams homes include
-one- and two-bedroom apartments and does not map apartment 141 to a bedroom
-group. Recorded it as an unclassified lead; no comparable record or estimate
-was added. The eligible matched sample remains zero. See the
+The official HM Land Registry Price Paid endpoint returned four 2026
+Wixams Retirement Village flat/maisonette leasehold records: apartments 141,
+214, 234 and 247. Three are Standard Price Paid records, while 234 is
+Additional Price Paid and excluded. The records do not give bedrooms; the
+first-party ExtraCare brochure does not map unit numbers to bedroom groups.
+These are unmatched leads, so no comparable record or estimate was added.
+The eligible matched sample remains zero. See the
 [comparable-sales review](qa/comparable-sales.md). Commit
 [dc5a7d7](https://github.com/cenzwong/wixams-3d/commit/dc5a7d73dec4f44fec038f27c3ca5ad306dda305)
 passed Pages run [484](https://github.com/cenzwong/wixams-3d/actions/runs/52971781789).

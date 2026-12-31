@@ -1,6 +1,6 @@
 # Wixams 3D backlog · 31 December 2026
 
-## Project status and next work · 31 December 2026, 13:07 UTC
+## Project status and next work · 31 December 2026, 13:29 UTC
 
 Application/data commit [70485b7](https://github.com/cenzwong/wixams-3d/commit/70485b76154229f28f45f9dffc1b524354f2085f) passed Pages run [470](https://github.com/cenzwong/wixams-3d/actions/runs/52950695034). Documentation follow-up [2510db2](https://github.com/cenzwong/wixams-3d/commit/2510db2e0c266e3c0eae1d845462024514b0163c) passed Pages run [472](https://github.com/cenzwong/wixams-3d/actions/runs/52958033929), including data check, tests, build and deployment. Planning-source retrieval note [407f4ce](https://github.com/cenzwong/wixams-3d/commit/407f4ce60b5ee4ddbc91d3b953896c7fbb25470e) passed Pages run [474](https://github.com/cenzwong/wixams-3d/actions/runs/52958638573). The live Pages data endpoint and browser card check show the dated DWH asking range for six reserved Wixams Falkirk apartments in SVG at 390 × 844 and WebGL with SwiftShader at 1440 × 844. The range stays out of per-home budget and £/ft² results. A 31 December first-party check confirmed two listed five-bedroom houses and four listed three-bedroom houses; no numeric DWH unit area or available plot-matched two-bedroom flat was found. The council R8 record returned HTTP 503, My Maps did not resolve the parcel, and direct application search returned HTTP 403, so no geometry changed. Completed-sale matches, verified unit areas, rights and device checks remain open. The six GitHub issues remain open.
 
@@ -15,12 +15,11 @@ in [navigation review](qa/navigation-browser-review.md) and
 touch, screen-reader, continuous-motion, fence-collision or GPU timing work.
 Evidence commit [a0da25b](https://github.com/cenzwong/wixams-3d/commit/a0da25b9521e17ce2767cdaf06be01622f282f5d) passed Pages run [482](https://github.com/cenzwong/wixams-3d/actions/runs/52970614207), including build, data check and deployment. Issue [#5](https://github.com/cenzwong/wixams-3d/issues/5#issuecomment-8254942307) now links the run and evidence.
 
-The 31 December S1 recheck added the unclassified apartment 141 transaction
-from official HMLR Price Paid Data; it contributes zero eligible bedroom-group
-matches. Evidence commit [dc5a7d7](https://github.com/cenzwong/wixams-3d/commit/dc5a7d73dec4f44fec038f27c3ca5ad306dda305)
-passed Pages run [484](https://github.com/cenzwong/wixams-3d/actions/runs/52971781789).
-Issue [#7](https://github.com/cenzwong/wixams-3d/issues/7#issuecomment-8255118104)
-records the source and why the sale remains excluded.
+The 31 December HMLR recheck found four Wixams Retirement Village flat sales.
+Three are standard Price Paid records but have no unit bedroom evidence; the
+fourth is an Additional Price Paid record and stays excluded. None changes the
+zero eligible sample. The updated source table is in
+[comparable-sales evidence](qa/comparable-sales.md).
 
 The 31 December Bellway check found The Tailor listed from £365,000 on the
 current Brook Meadows page; an older Tailor product page shows a £375,000
@@ -117,7 +116,7 @@ The Greenway trial worsened independent error from 2.16 to 4.25 m. Keep the exis
 
 ### [#7](https://github.com/cenzwong/wixams-3d/issues/7) S1 · Comparable sales
 
-The Tilia and DWH observations below are asking prices and add zero eligible transactions. The official HMLR recheck adds one recent candidate at apartment 141, Wixams Retirement Village (27 February 2026, £370,000, flat/maisonette, leasehold), but no bedroom count; the official village brochure does not map apartment numbers to bedrooms. It remains unclassified and ineligible. The 13 Thorne Close candidate (29 July 2026, £287,500) still conflicts with its official EPC, which calls it a detached house and gives no bedroom count. Neither enters the sample; see [comparable-sales evidence](qa/comparable-sales.md).
+The Tilia and DWH observations below are asking prices and add zero eligible transactions. The official HMLR recheck found four recent Wixams Retirement Village flat/maisonette records. Three are Standard Price Paid records (apartments 141, 214 and 247); one (apartment 234) is Additional Price Paid and remains excluded. None has a bedroom count, and the official village brochure does not map apartment numbers to bedrooms. The three standard records remain unmatched and ineligible. The 13 Thorne Close candidate (29 July 2026, £287,500) still conflicts with its official EPC, which calls it a detached house and gives no bedroom count. No record enters the sample; see [comparable-sales evidence](qa/comparable-sales.md).
 
 - [ ] Match Land Registry transfers to dwelling attributes and tenure. Deduplicate by dwelling and exclude partial shares. Require five eligible dwellings per category in 12 months for two-bedroom flats and three- and five-bedroom houses.
 - [ ] Check development first and label any Wixams fallback. Show median, quartiles, dates and sample count only when the threshold passes.

@@ -53,9 +53,16 @@ Use [HM Land Registry Price Paid Data](https://www.gov.uk/government/statistical
 
 ## Official Price Paid recheck · 31 December 2026
 
-A query to HM Land Registry's [official Price Paid Data endpoint](https://landregistry.data.gov.uk/landregistry/query) for postcode MK42 6EB and transactions from 31 December 2025 onward returned one record: [141, Wixams Retirement Village, Bedford Road, Bedford, MK42 6EB](https://landregistry.data.gov.uk/data/ppi/transaction/5834E4E8-663D-29C7-E063-4804A8C015BC/current). The current record identifies a £370,000 transaction dated 27 February 2026, flat/maisonette, leasehold, in the standard Price Paid category.
+Queried HM Land Registry's [official Price Paid Data endpoint](https://landregistry.data.gov.uk/landregistry/query) for Wixams postcodes and transactions from 31 December 2025 onward. Four records use the Wixams Retirement Village address:
 
-This is a recent transaction and a confirmed broad flat category, but the HMLR row contains no bedroom count or shared-ownership indicator. ExtraCare's [first-party Wixams brochure](https://www.extracare.org.uk/app/uploads/2025/03/Better-Lives-Wixams-2025.pdf) says the village includes one- and two-bedroom apartments, without tying apartment 141 to either group. Keep this as one unclassified candidate, not an eligible two-bedroom sale. The matched sample remains zero and the estimator remains in its insufficient-data state.
+| Apartment | Transaction date | Price | HMLR category | Record |
+| --- | --- | ---: | --- | --- |
+| 234 · MK42 6ED | 11 November 2026 | £180,970 | Additional Price Paid | [record](https://landregistry.data.gov.uk/data/ppi/transaction/61A330B6-1CEB-AA48-E063-4704A8C08FF8/current) |
+| 247 · MK42 6ED | 29 January 2026 | £460,000 | Standard Price Paid | [record](https://landregistry.data.gov.uk/data/ppi/transaction/61A330B5-0A64-AA48-E063-4704A8C08FF8/current) |
+| 214 · MK42 6ED | 23 January 2026 | £355,000 | Standard Price Paid | [record](https://landregistry.data.gov.uk/data/ppi/transaction/61A330B5-0A78-AA48-E063-4704A8C08FF8/current) |
+| 141 · MK42 6EB | 27 February 2026 | £370,000 | Standard Price Paid | [record](https://landregistry.data.gov.uk/data/ppi/transaction/5834E4E8-663D-29C7-E063-4804A8C015BC/current) |
+
+All four are recorded as flat/maisonette and leasehold. Keep apartment 234 outside the standard comparable pool because it is an Additional Price Paid record. The other three are Standard Price Paid records, but the rows do not give bedroom counts or show a unit-level shared-ownership classification. ExtraCare's [first-party Wixams brochure](https://www.extracare.org.uk/app/uploads/2025/03/Better-Lives-Wixams-2025.pdf) says the village has one- and two-bedroom apartments without mapping these apartment numbers to a bedroom group. Keep the three standard records as unmatched candidates, not eligible group sales. The matched sample remains zero and the estimator stays in its insufficient-data state.
 
 ## DWH Willow Grove asking snapshot · 25 December 2026
 
