@@ -51,6 +51,16 @@ marks plots 60 and 134 sold. No current plot-matched two-bedroom apartment
 asking price is published. Keep B1's flat range unknown; do not infer Myrtle
 availability from the development-wide bedroom claim. See the [Abbey review](qa/abbey-plot-type-linkage.md).
 
+### B1 ExtraCare apartment reference · 31 December 2026, 12:44 UTC
+
+ExtraCare's first-party [Wixams Village two-bedroom apartment page](https://www.extracare.org.uk/properties/2-bed-apt-wixams-bedford/)
+provides a category-level example from £185,000 for a 50% shared-ownership
+share. The publisher says availability may change and monthly charges and
+deferred fees apply. This is not a plot-specific asking price or full-ownership
+value, and the page gives no unit-linked internal area. Added the example and
+source to the existing retirement-village zone card only; it is excluded from
+plot-level price and £/ft² matches. See the [ExtraCare review](qa/extracare-apartment-guide-review.md).
+
 Keep the original delivery order. Continue independent UI/data work while leaving evidence-dependent geometry and estimates unresolved. Record physical touch, screen-reader, GPU WebGL and walking checks separately from SVG and software-renderer results.
 
 ### [#3](https://github.com/cenzwong/wixams-3d/issues/3) G1–G3 · Garden and parking evidence
@@ -98,6 +108,7 @@ The Tilia and DWH observations below are asking prices and add zero eligible tra
 - [x] Recheck live plot-matched DWH listings: five-bedroom houses Plot 165 at £835,000 and Plot 60 at £789,995; three-bedroom houses Plot 225 at £446,995, Plot 233 at £436,000, Plot 188 at £457,995 and Plot 231 at £426,000. Direct links and observation date are in the Willow Grove review.
 - [x] Recheck Abbey Plot 29 on 31 December: its first-party page still shows Available at £365,000 for The Usher A, a two-bedroom house with a study. Refresh that plot's observation date; it does not satisfy the available two-bedroom-flat task.
 - [x] Recheck Abbey's current Royal Gardens overview and The Myrtle page on 31 December. The overview's general two-bedroom availability does not name an apartment plot; Myrtle plots 60 and 134 are sold. Keep the current available two-bedroom-flat price unknown.
+- [x] Add ExtraCare's official two-bedroom apartment example (from £185,000 for a 50% shared-ownership share) to the existing retirement-village zone card with availability and fee caveats. Keep it out of plot-level budget and £/ft² matching; see the [ExtraCare review](qa/extracare-apartment-guide-review.md).
 - [ ] Find a currently available plot-matched two-bedroom flat. DWH plots 23–28 are reserved in the dated snapshot and Abbey's official Myrtle page marks plots 60 and 134 sold. Keep the DWH group range as last-listed evidence only; do not substitute a two-bedroom house or coach house.
 - [x] Test Plot 77 at a £340 cap. It is outside at £340.4/ft², even though whole-pound display would round to £340.
 - [x] Complete keyboard and empty-result review of the budget panel.

@@ -26,6 +26,19 @@ The listed two-bedroom alternatives on the overview are a coach house and The
 Usher A house. Do not use those categories to fill the two-bedroom-flat range.
 Details are in the [Abbey plot/type review](qa/abbey-plot-type-linkage.md).
 
+The 12:44 UTC B1 check also found ExtraCare's official [Wixams Village
+two-bedroom apartment example](https://www.extracare.org.uk/properties/2-bed-apt-wixams-bedford/):
+from £185,000 for a 50% shared-ownership share, with availability subject to
+change and monthly charges/deferred fees. That is a type-level example, not a
+plot asking price or whole-home value. It now appears on the existing
+retirement-village zone card with its source. It is excluded from per-plot
+budget and £/ft² matching. See the [ExtraCare review](qa/extracare-apartment-guide-review.md).
+
+For this addition, `npm run data`, `npm run data:check`, all 289 tests,
+`npm run build`, and `git diff --check` pass. Chromium / SwiftShader verified
+the 1440 × 900 zone card and its caveats; the screenshot is in the ExtraCare
+review. No source-plan, plot, road, garden, or parking geometry changed.
+
 `npm test` passed all 289 tests. `npm run data:check`, `npm run build`, and
 `git diff --check` passed for this batch. Source links and remaining evidence
 gaps are in the [backlog](backlog.md) and

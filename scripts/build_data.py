@@ -314,7 +314,12 @@ ZONE_MAP = {
         "planningStatus": "reserved_matters_approved",
         "constructionSummary": "Completed 2019 (230 apartments, 55+)",
         "developers": ["ExtraCare Charitable Trust"],
-        "sourceIds": ["wix-community-map"],
+        "sourceIds": ["wix-community-map", "extracare-wixams-2bed-example"],
+        "descriptionAppend": (
+            "Housing-provider example checked 2026-12-31: ExtraCare lists a two-bedroom apartment from "
+            "£185,000 for 50% shared ownership. This is an example and availability may change; monthly "
+            "charges and deferred fees apply. It is not a plot-specific asking price or a full-ownership value."
+        ),
         "isProposed": False,
     },
     "Elstow Manor Care Home": {
@@ -405,6 +410,9 @@ def build_zones(kml_path: Path) -> dict:
                     "sourceIds": ["wix-community-map"],
                     "isProposed": is_prop,
                 }
+            zone_desc = desc
+            if meta.get("descriptionAppend"):
+                zone_desc = "\n\n".join(filter(None, [desc, meta["descriptionAppend"]]))
             zid = meta["id"]
             if zid in seen_ids:
                 seen_ids[zid] += 1
@@ -447,7 +455,7 @@ def build_zones(kml_path: Path) -> dict:
                         "category": meta["category"],
                         "planningStatus": meta["planningStatus"],
                         "constructionSummary": meta["constructionSummary"],
-                        "description": desc,
+                        "description": zone_desc,
                         "developers": meta["developers"],
                         "sourceIds": meta["sourceIds"],
                         "isProposed": bool(meta["isProposed"]),

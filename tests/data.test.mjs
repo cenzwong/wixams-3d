@@ -122,6 +122,15 @@ test('town-zones.geojson includes villages and explicitly flags proposed zones',
   assert.equal(byId.get('town-centre').isProposed, true);
   assert.equal(byId.get('station-quarter').isProposed, true);
   assert.equal(byId.get('land-south-of-wixams').isProposed, true);
+  const retirement = byId.get('wixams-retirement-village');
+  assert.ok(retirement.sourceIds.includes('extracare-wixams-2bed-example'));
+  assert.match(retirement.description, /£185,000 for 50% shared ownership/);
+  assert.match(retirement.description, /availability may change/i);
+  const sources = readJson('public/data/sources-summary.json').sources;
+  assert.equal(
+    sources.find((source) => source.id === 'extracare-wixams-2bed-example')?.url,
+    'https://www.extracare.org.uk/properties/2-bed-apt-wixams-bedford/'
+  );
 });
 
 test('independent filtering and search work accurately', () => {

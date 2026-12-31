@@ -1,6 +1,6 @@
 {
   "project": "Wixams Town Development Digital Twin research",
-  "as_of": "2026-12-22",
+  "as_of": "2026-12-31",
   "scope": "Main Wixams villages, town centre, station quarter and wider proposed developments",
   "cautions": [
     "Sales status is separate from physical construction status.",
@@ -10,7 +10,7 @@
     "Original illustrations and PDFs may be copyrighted; check reuse permissions before republishing assets.",
     "Source set is a high-coverage research starting point, not proof that every historic planning amendment has been collected."
   ],
-  "source_count": 71,
+  "source_count": 72,
   "sources": [
     {
       "id": "wix-master-2025",
@@ -76,6 +76,19 @@
       "access": "website",
       "notes": "Village and zone geography, nearby schemes and planning links.",
       "date_context": null
+    },
+    {
+      "id": "extracare-wixams-2bed-example",
+      "title": "Wixams Village two-bedroom apartment example",
+      "url": "https://www.extracare.org.uk/properties/2-bed-apt-wixams-bedford/",
+      "village": "wixams-retirement-village",
+      "source_type": "housing_provider_listing",
+      "publisher": "ExtraCare Charitable Trust",
+      "format": "HTML",
+      "priority": "high",
+      "access": "website",
+      "notes": "Checked 2026-12-31. Type example from £185,000 for a 50% shared-ownership share. The publisher says availability may change and monthly charges and deferred fees apply. No plot identity or full-ownership price is published.",
+      "date_context": "Observed 2026-12-31"
     },
     {
       "id": "wix-community-developments",
