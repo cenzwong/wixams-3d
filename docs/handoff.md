@@ -5,13 +5,31 @@
 The official HM Land Registry Price Paid endpoint returned four 2026
 Wixams Retirement Village flat/maisonette leasehold records: apartments 141,
 214, 234 and 247. Three are Standard Price Paid records, while 234 is
-Additional Price Paid and excluded. The records do not give bedrooms; the
-first-party ExtraCare brochure does not map unit numbers to bedroom groups.
-These are unmatched leads, so no comparable record or estimate was added.
-The eligible matched sample remains zero. See the
-[comparable-sales review](qa/comparable-sales.md). Commit
+Additional Price Paid and excluded. A Search result surfaced an archived
+ExtraCare brochure copy that maps apartments 141 and 214 to two bedrooms and
+247 to two bedrooms (large). The copy is third-party hosted and has no visible
+revision or verified official download link. Tenure by apartment remains
+unknown, so the three Standard records are bedroom-mapped candidates but are
+not eligible full-market comparables. The production matched sample remains
+zero. The typical apartment area in that brochure is not unit-specific and
+does not support £/ft². See the [comparable-sales review](qa/comparable-sales.md).
+Commit
 [4c28795](https://github.com/cenzwong/wixams-3d/commit/4c2879520f79b889cc3dee317b0e03fb6aef5264)
 passed Pages run [486](https://github.com/cenzwong/wixams-3d/actions/runs/52973359107).
+
+## R8 planning-source access · 31 December 2026
+
+ChatGPT Search still finds only a third-party index for the condition-2
+discharge; it now lists CB/26/02261/DOC as Granted. The council record has
+returned HTTP 503, and the official council register page returned a CloudFront
+HTTP 403 in the shared browser. No decision notice or approved drawing list was
+retrieved. Keep R8 boundaries and parking unchanged; see the G1–G3 source note
+in [the backlog](backlog.md).
+
+This documentation-only follow-up passed `npm run data:check`, all 289 tests,
+`npm run build`, and `git diff --check`. No production data or geometry changed;
+visual regression was not applicable. Pages verification is pending for this
+commit.
 
 ## N1/N2 browser regression refresh · 31 December 2026, 13:07 UTC
 

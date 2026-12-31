@@ -55,6 +55,15 @@ transactions. Require a transaction source plus matched dwelling attributes;
 street-level averages cannot stand in for bedroom-group samples. Do not use
 listing area as plot-specific internal area without a mapped unit match.
 
+When matching apartment sales to bedroom groups, join the exact unit number in
+the transaction address to a numbered apartment schedule. Record the schedule's
+publisher, host, date/revision and page. A third-party-hosted or undated brochure
+copy can produce a candidate mapping, but keep it out of the production sample
+until its source/revision is confirmed. Confirm unit-level ownership separately:
+a leasehold transaction does not distinguish outright ownership from shared
+ownership, and a social-rent unit is not a completed sale. Type-level typical
+floor area is not a unit measurement and cannot support a per-unit £/ft² value.
+
 For R8/R9 row reviews, inspect the original sales-sheet labels and dividers
 independently for each plot before assigning bays. Keep lawn labels, roof
 edges and parking marks as separate evidence. Save a registered source overlay

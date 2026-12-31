@@ -62,7 +62,37 @@ Queried HM Land Registry's [official Price Paid Data endpoint](https://landregis
 | 214 · MK42 6ED | 23 January 2026 | £355,000 | Standard Price Paid | [record](https://landregistry.data.gov.uk/data/ppi/transaction/61A330B5-0A78-AA48-E063-4704A8C08FF8/current) |
 | 141 · MK42 6EB | 27 February 2026 | £370,000 | Standard Price Paid | [record](https://landregistry.data.gov.uk/data/ppi/transaction/5834E4E8-663D-29C7-E063-4804A8C015BC/current) |
 
-All four are recorded as flat/maisonette and leasehold. Keep apartment 234 outside the standard comparable pool because it is an Additional Price Paid record. The other three are Standard Price Paid records, but the rows do not give bedroom counts or show a unit-level shared-ownership classification. ExtraCare's [first-party Wixams brochure](https://www.extracare.org.uk/app/uploads/2025/03/Better-Lives-Wixams-2025.pdf) says the village has one- and two-bedroom apartments without mapping these apartment numbers to a bedroom group. Keep the three standard records as unmatched candidates, not eligible group sales. The matched sample remains zero and the estimator stays in its insufficient-data state.
+All four are recorded as flat/maisonette and leasehold. Keep apartment 234 outside the standard comparable pool because it is an Additional Price Paid record. The other three are Standard Price Paid records, but the rows do not give bedroom counts or a unit-level ownership category.
+
+### Archived apartment-number cross-check · 31 December 2026
+
+ChatGPT Search surfaced an archived copy of an ExtraCare Wixams brochure hosted
+on Lottie's media service. Its first-floor schedule (printed pages 16–17) labels
+apartment 141 as two-bedroom. Its second-floor schedule (printed pages 18–19)
+labels apartment 214 as two-bedroom and 247 as two-bedroom (large). Apartment
+234 is also listed as two-bedroom in that schedule, but its HMLR record is
+Additional Price Paid and remains excluded.
+
+The exact unit-number match makes the three Standard Price Paid records
+bedroom-mapped candidate leads. The brochure copy is not hosted on ExtraCare's
+domain and has no visible revision identifier or verified official download
+link. ExtraCare's [current first-party page](https://www.extracare.org.uk/properties/2-bed-apt-wixams-bedford/)
+confirms that two-bedroom apartments exist but does not identify those unit
+numbers. ExtraCare's [opening announcement](https://www.extracare.org.uk/news/doors-open-to-new-homes-at-wixams-retirement-village/)
+documents the village-wide mix of outright sale, shared ownership and rent,
+not tenure by apartment. HMLR's leasehold field does not resolve that unit-level
+ownership category.
+
+The archived copy also contains typical apartment layouts and a type-level
+area, not measured areas for apartments 141, 214 or 247. No unit-level area or
+£/ft² value is inferred from it. Keep the bedroom-mapped sales as candidates,
+not eligible full-market comparables, until the apartment schedule/revision and
+unit-level tenure are confirmed. The eligible sample remains zero and the
+estimator stays in its insufficient-data state; the five-sale threshold is
+also unmet.
+
+Sources: [archived first-floor plan copy, printed pages 16–17](https://api.prd.lottie.org/images/Brochure_Wixams_d548d201ab.pdf#page=9),
+[archived second-floor plan copy, printed pages 18–19](https://api.prd.lottie.org/images/Brochure_Wixams_d548d201ab.pdf#page=10).
 
 ## DWH Willow Grove asking snapshot · 25 December 2026
 
