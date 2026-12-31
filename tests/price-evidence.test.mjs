@@ -103,3 +103,52 @@ test('Norbury planning references remain opt-in and never become verified plot a
   assert.equal(r.highRate,409995/1106);
   assert.equal(budgetMatch(p,{maxRate:'350',areaMode:'reference'}).status,'outside');
 });
+
+
+test('current DWH first-party plot pages refresh only exact parcel and plot matches',()=>{
+  const generated=JSON.parse(readFileSync('public/data/developer-plans.json','utf8')).plots;
+  const current=[
+    {id:"V2-DWH-31P1-49",parcel:"dwh-31-ph1",plotNumber:"233",houseType:"Ingleby",bedrooms:3,price:436000,unitCount:1,url:"https://www.dwh.co.uk/new-homes/dev001897-willow-grove/plot-233-h8774233/"},
+    {id:"V2-DWH-31P1-52-P231",parcel:"dwh-31-ph1",plotNumber:"231",houseType:"Greenwood",bedrooms:3,price:426000,unitCount:1,url:"https://www.dwh.co.uk/new-homes/dev001897-willow-grove/plot-231-h8774231/"},
+    {id:"V2-DWH-31P1-64",parcel:"dwh-31-ph1",plotNumber:"225",houseType:"Ingleby",bedrooms:3,price:446995,unitCount:1,url:"https://www.dwh.co.uk/new-homes/dev001897-willow-grove/plot-225-h8774225/"},
+    {id:"V2-DWH-31P1-53",parcel:"dwh-31-ph1",plotNumber:"188",houseType:"Ingleby",bedrooms:3,price:457995,unitCount:1,url:"https://www.dwh.co.uk/new-homes/dev001897-willow-grove/plot-188-h8774188/"},
+    {id:"V2-DWH-R6R7-25",parcel:"dwh-willow-grove",plotNumber:"60",houseType:"Buckingham",bedrooms:5,price:789995,unitCount:1,url:"https://www.dwh.co.uk/new-homes/dev001897-willow-grove/plot-60-h751860/"},
+    {id:"V2-DWH-31P2-34",parcel:"dwh-31-ph2",plotNumber:"165",houseType:"Moreton",bedrooms:5,price:835000,unitCount:2,url:"https://www.dwh.co.uk/new-homes/dev001897-willow-grove/plot-165-h8833165/"}
+  ];
+  for(const item of current){
+    const p=generated.find(row=>row.id===item.id);
+    assert.ok(p,'missing mapped record '+item.id);
+    assert.equal(p.parcel,item.parcel);
+    assert.equal(p.plotNumber,item.plotNumber);
+    assert.equal(p.houseType,item.houseType);
+    assert.equal(p.bedrooms,item.bedrooms);
+    assert.equal(p.unitCount,item.unitCount);
+    assert.equal(p.salesStatus,'available');
+    assert.equal(p.price,item.price);
+    assert.equal(p.priceBasis,'listed_plot_price');
+    assert.equal(p.salesObservedAt,'2026-12-31');
+    assert.equal(p.lastVerified,'2026-12-31');
+    assert.equal(p.urlToPlotPage,item.url);
+    const sources=p.sources.filter(s=>s.quality==='developer_first_party'&&s.url===item.url);
+    assert.equal(sources.length,1);
+    assert.equal(sources[0].observedAt,'2026-12-31');
+    assert.doesNotMatch(p.planningNote,/unverified|snapshot 2026-12-25/i);
+  }
+  const plot165=generated.find(p=>p.id==='V2-DWH-31P2-34');
+  assert.equal(budgetMatch(plot165,{maxPrice:835000}).status,'unknown');
+});
+
+test('same-number DWH Plot 60 keeps the Parcel 3.1 Phase 2 record separate',()=>{
+  const generated=JSON.parse(readFileSync('public/data/developer-plans.json','utf8')).plots;
+  const r6r7=generated.find(p=>p.id==='V2-DWH-R6R7-25');
+  const phase2=generated.find(p=>p.id==='V2-BARRATT-31P2-114');
+  assert.equal(r6r7.parcel,'dwh-willow-grove');
+  assert.equal(r6r7.urlToPlotPage,'https://www.dwh.co.uk/new-homes/dev001897-willow-grove/plot-60-h751860/');
+  assert.equal(r6r7.price,789995);
+  assert.equal(r6r7.salesObservedAt,'2026-12-31');
+  assert.equal(phase2.parcel,'dwh-31-ph2');
+  assert.equal(phase2.urlToPlotPage,'https://www.dwh.co.uk/new-homes/dev001897-willow-grove/plot-60-h883360/');
+  assert.equal(phase2.salesStatus,'not_applicable');
+  assert.equal(phase2.price,null);
+  assert.equal(phase2.salesObservedAt,'2026-12-25');
+});

@@ -900,7 +900,7 @@
         ]
       ],
       "planningStatus": "reserved_matters_approved",
-      "planningNote": "Digitised from Bedford Borough Council approved planning layout 20/02603/MAR (Willow Grove · DWH R6–R7). Crosswalked to DWH retail Plot 60 (Parcel R7, dev001897 snapshot 2026-12-25).",
+      "planningNote": "Digitised from Bedford Borough Council approved planning layout 20/02603/MAR (Willow Grove · DWH R6–R7). Verified against DWH first-party Plot 60 page on 2026-12-31.",
       "constructionStatus": "planned",
       "geometryConfidence": "verified_approved",
       "geometryAccuracy": "site_plan_gcp_aligned",
@@ -911,11 +911,11 @@
       "plotConfiguration": "Detached",
       "salesStatus": "available",
       "salesStatusRaw": "For Sale",
-      "salesObservedAt": "2026-12-25",
+      "salesObservedAt": "2026-12-31",
       "price": 789995,
       "priceBasis": "listed_plot_price",
       "priceFormatted": "£789,995",
-      "priceSource": "David Wilson Homes Willow Grove live ISP (dev001897)",
+      "priceSource": "David Wilson Homes official plot page (checked 2026-12-31)",
       "incentiveBanner": "£23,700 Towards your move",
       "urlToPlotPage": "https://www.dwh.co.uk/new-homes/dev001897-willow-grove/plot-60-h751860/",
       "sources": [
@@ -926,13 +926,13 @@
           "observedAt": "2026-12-22"
         },
         {
-          "label": "David Wilson Homes — Willow Grove Plot 60 (dev001897 live ISP)",
+          "label": "David Wilson Homes — Willow Grove Plot 60 (official plot page)",
           "url": "https://www.dwh.co.uk/new-homes/dev001897-willow-grove/plot-60-h751860/",
           "quality": "developer_first_party",
-          "observedAt": "2026-12-25"
+          "observedAt": "2026-12-31"
         }
       ],
-      "lastVerified": "2026-12-25"
+      "lastVerified": "2026-12-31"
     },
     {
       "id": "V2-DWH-R6R7-26",
@@ -16366,7 +16366,7 @@
         ]
       ],
       "planningStatus": "reserved_matters_approved",
-      "planningNote": "Digitised from Central Bedfordshire Council approved layout CB/22/00880/RM (V41005-102Q — Parcel 3.1 Phase 1: 91 DWH + 194 Barratt = 285 homes). Live retail sales status unverified (dwh.co.uk gated). Crosswalked to DWH retail Plot 233 (Parcel 3.1 Phase 1, dev001897 snapshot 2026-12-25).",
+      "planningNote": "Digitised from Central Bedfordshire Council approved layout CB/22/00880/RM (V41005-102Q — Parcel 3.1 Phase 1: 91 DWH + 194 Barratt = 285 homes). Verified against DWH first-party Plot 233 page on 2026-12-31.",
       "constructionStatus": "planned",
       "geometryConfidence": "verified_approved",
       "geometryAccuracy": "site_plan_gcp_aligned",
@@ -16377,11 +16377,11 @@
       "plotConfiguration": "Detached",
       "salesStatus": "available",
       "salesStatusRaw": "For Sale",
-      "salesObservedAt": "2026-12-25",
+      "salesObservedAt": "2026-12-31",
       "price": 436000,
       "priceBasis": "listed_plot_price",
       "priceFormatted": "£436,000",
-      "priceSource": "David Wilson Homes Willow Grove live ISP (dev001897)",
+      "priceSource": "David Wilson Homes official plot page (checked 2026-12-31)",
       "incentiveBanner": "YOUR 5% WORTH £21,800",
       "urlToPlotPage": "https://www.dwh.co.uk/new-homes/dev001897-willow-grove/plot-233-h8774233/",
       "sources": [
@@ -16392,13 +16392,13 @@
           "observedAt": "2026-12-22"
         },
         {
-          "label": "David Wilson Homes — Willow Grove Plot 233 (dev001897 live ISP)",
+          "label": "David Wilson Homes — Willow Grove Plot 233 (official plot page)",
           "url": "https://www.dwh.co.uk/new-homes/dev001897-willow-grove/plot-233-h8774233/",
           "quality": "developer_first_party",
-          "observedAt": "2026-12-25"
+          "observedAt": "2026-12-31"
         }
       ],
-      "lastVerified": "2026-12-25"
+      "lastVerified": "2026-12-31"
     },
     {
       "id": "V2-DWH-31P1-50",
@@ -16562,7 +16562,7 @@
         ]
       ],
       "planningStatus": "reserved_matters_approved",
-      "planningNote": "Digitised from Central Bedfordshire Council approved layout CB/22/00880/RM (V41005-102Q — Parcel 3.1 Phase 1: 91 DWH + 194 Barratt = 285 homes). Live retail sales status unverified (dwh.co.uk gated). Crosswalked to DWH retail Plot 188 (Parcel 3.1 Phase 1, dev001897 snapshot 2026-12-25).",
+      "planningNote": "Digitised from Central Bedfordshire Council approved layout CB/22/00880/RM (V41005-102Q — Parcel 3.1 Phase 1: 91 DWH + 194 Barratt = 285 homes). Verified against DWH first-party Plot 188 page on 2026-12-31.",
       "constructionStatus": "planned",
       "geometryConfidence": "verified_approved",
       "geometryAccuracy": "site_plan_gcp_aligned",
@@ -16573,11 +16573,11 @@
       "plotConfiguration": "Detached",
       "salesStatus": "available",
       "salesStatusRaw": "For Sale",
-      "salesObservedAt": "2026-12-25",
+      "salesObservedAt": "2026-12-31",
       "price": 457995,
       "priceBasis": "listed_plot_price",
       "priceFormatted": "£457,995",
-      "priceSource": "David Wilson Homes Willow Grove live ISP (dev001897)",
+      "priceSource": "David Wilson Homes official plot page (checked 2026-12-31)",
       "incentiveBanner": "£22,899 towards your move",
       "urlToPlotPage": "https://www.dwh.co.uk/new-homes/dev001897-willow-grove/plot-188-h8774188/",
       "sources": [
@@ -16588,13 +16588,13 @@
           "observedAt": "2026-12-22"
         },
         {
-          "label": "David Wilson Homes — Willow Grove Plot 188 (dev001897 live ISP)",
+          "label": "David Wilson Homes — Willow Grove Plot 188 (official plot page)",
           "url": "https://www.dwh.co.uk/new-homes/dev001897-willow-grove/plot-188-h8774188/",
           "quality": "developer_first_party",
-          "observedAt": "2026-12-25"
+          "observedAt": "2026-12-31"
         }
       ],
-      "lastVerified": "2026-12-25"
+      "lastVerified": "2026-12-31"
     },
     {
       "id": "V2-DWH-31P1-54",
@@ -17099,7 +17099,7 @@
         ]
       ],
       "planningStatus": "reserved_matters_approved",
-      "planningNote": "Digitised from Central Bedfordshire Council approved layout CB/22/00880/RM (V41005-102Q — Parcel 3.1 Phase 1: 91 DWH + 194 Barratt = 285 homes). Live retail sales status unverified (dwh.co.uk gated). Crosswalked to DWH retail Plot 225 (Parcel 3.1 Phase 1, dev001897 snapshot 2026-12-25).",
+      "planningNote": "Digitised from Central Bedfordshire Council approved layout CB/22/00880/RM (V41005-102Q — Parcel 3.1 Phase 1: 91 DWH + 194 Barratt = 285 homes). Verified against DWH first-party Plot 225 page on 2026-12-31.",
       "constructionStatus": "planned",
       "geometryConfidence": "verified_approved",
       "geometryAccuracy": "site_plan_gcp_aligned",
@@ -17110,11 +17110,11 @@
       "plotConfiguration": "Detached",
       "salesStatus": "available",
       "salesStatusRaw": "For Sale",
-      "salesObservedAt": "2026-12-25",
+      "salesObservedAt": "2026-12-31",
       "price": 446995,
       "priceBasis": "listed_plot_price",
       "priceFormatted": "£446,995",
-      "priceSource": "David Wilson Homes Willow Grove live ISP (dev001897)",
+      "priceSource": "David Wilson Homes official plot page (checked 2026-12-31)",
       "incentiveBanner": "NO STAMP DUTY FEES*",
       "urlToPlotPage": "https://www.dwh.co.uk/new-homes/dev001897-willow-grove/plot-225-h8774225/",
       "sources": [
@@ -17125,13 +17125,13 @@
           "observedAt": "2026-12-22"
         },
         {
-          "label": "David Wilson Homes — Willow Grove Plot 225 (dev001897 live ISP)",
+          "label": "David Wilson Homes — Willow Grove Plot 225 (official plot page)",
           "url": "https://www.dwh.co.uk/new-homes/dev001897-willow-grove/plot-225-h8774225/",
           "quality": "developer_first_party",
-          "observedAt": "2026-12-25"
+          "observedAt": "2026-12-31"
         }
       ],
-      "lastVerified": "2026-12-25"
+      "lastVerified": "2026-12-31"
     },
     {
       "id": "V2-DWH-31P1-65",
@@ -22646,7 +22646,7 @@
         ]
       ],
       "planningStatus": "reserved_matters_approved",
-      "planningNote": "Digitised from Central Bedfordshire Council approved layout CB/26/02062/VOC (V41009-102-O, Oct 2026 — Parcel 3.1 Phase 2: 163 DWH + 200 Barratt = 363 homes). Live retail sales status unverified (dwh.co.uk gated). Crosswalked to DWH retail Plot 165 (Parcel 3.1 Phase 2, dev001897 snapshot 2026-12-25).",
+      "planningNote": "Digitised from Central Bedfordshire Council approved layout CB/26/02062/VOC (V41009-102-O, Oct 2026 — Parcel 3.1 Phase 2: 163 DWH + 200 Barratt = 363 homes). Verified against DWH first-party Plot 165 page on 2026-12-31.",
       "constructionStatus": "planned",
       "geometryConfidence": "verified_approved",
       "geometryAccuracy": "site_plan_gcp_aligned",
@@ -22657,11 +22657,11 @@
       "plotConfiguration": "Detached",
       "salesStatus": "available",
       "salesStatusRaw": "For Sale",
-      "salesObservedAt": "2026-12-25",
+      "salesObservedAt": "2026-12-31",
       "price": 835000,
       "priceBasis": "listed_plot_price",
       "priceFormatted": "£835,000",
-      "priceSource": "David Wilson Homes Willow Grove live ISP (dev001897)",
+      "priceSource": "David Wilson Homes official plot page (checked 2026-12-31)",
       "incentiveBanner": "£20,050 TOWARDS YOUR MOVE",
       "urlToPlotPage": "https://www.dwh.co.uk/new-homes/dev001897-willow-grove/plot-165-h8833165/",
       "sources": [
@@ -22672,13 +22672,13 @@
           "observedAt": "2026-12-22"
         },
         {
-          "label": "David Wilson Homes — Willow Grove Plot 165 (dev001897 live ISP)",
+          "label": "David Wilson Homes — Willow Grove Plot 165 (official plot page)",
           "url": "https://www.dwh.co.uk/new-homes/dev001897-willow-grove/plot-165-h8833165/",
           "quality": "developer_first_party",
-          "observedAt": "2026-12-25"
+          "observedAt": "2026-12-31"
         }
       ],
-      "lastVerified": "2026-12-25"
+      "lastVerified": "2026-12-31"
     },
     {
       "id": "V2-BARRATT-31P2-59",
@@ -29659,7 +29659,7 @@
         ]
       ],
       "planningStatus": "reserved_matters_approved",
-      "planningNote": "Digitised from Central Bedfordshire Council approved layout CB/22/00880/RM (V41005-102Q — Parcel 3.1 Phase 1: 91 DWH + 194 Barratt = 285 homes). Live retail sales status unverified (dwh.co.uk gated). Crosswalked to DWH retail Plot 231 (Parcel 3.1 Phase 1, dev001897 snapshot 2026-12-25).",
+      "planningNote": "Digitised from Central Bedfordshire Council approved layout CB/22/00880/RM (V41005-102Q — Parcel 3.1 Phase 1: 91 DWH + 194 Barratt = 285 homes). Verified against DWH first-party Plot 231 page on 2026-12-31.",
       "constructionStatus": "planned",
       "geometryConfidence": "verified_approved",
       "geometryAccuracy": "site_plan_gcp_aligned",
@@ -29670,11 +29670,11 @@
       "plotConfiguration": "Semi-Detached",
       "salesStatus": "available",
       "salesStatusRaw": "For Sale",
-      "salesObservedAt": "2026-12-25",
+      "salesObservedAt": "2026-12-31",
       "price": 426000,
       "priceBasis": "listed_plot_price",
       "priceFormatted": "£426,000",
-      "priceSource": "David Wilson Homes Willow Grove live ISP (dev001897)",
+      "priceSource": "David Wilson Homes official plot page (checked 2026-12-31)",
       "incentiveBanner": "your 5% worth £21,300",
       "urlToPlotPage": "https://www.dwh.co.uk/new-homes/dev001897-willow-grove/plot-231-h8774231/",
       "sources": [
@@ -29685,13 +29685,13 @@
           "observedAt": "2026-12-22"
         },
         {
-          "label": "David Wilson Homes — Willow Grove Plot 231 (dev001897 live ISP)",
+          "label": "David Wilson Homes — Willow Grove Plot 231 (official plot page)",
           "url": "https://www.dwh.co.uk/new-homes/dev001897-willow-grove/plot-231-h8774231/",
           "quality": "developer_first_party",
-          "observedAt": "2026-12-25"
+          "observedAt": "2026-12-31"
         }
       ],
-      "lastVerified": "2026-12-25"
+      "lastVerified": "2026-12-31"
     },
     {
       "id": "V2-DWH-31P1-52-P232",

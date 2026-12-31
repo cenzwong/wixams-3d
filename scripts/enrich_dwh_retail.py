@@ -56,7 +56,19 @@ ORIGIN_LON = -0.47180
 M_PER_LAT = 111268.0
 M_PER_LON = 111319.5 * math.cos(math.radians(ORIGIN_LAT))
 SALES_OBSERVED_DATE = "2026-12-25"
+PLOT_PAGE_OBSERVED_DATE = "2026-12-31"
 DEV_URL = "https://www.dwh.co.uk/new-homes/dev001897-willow-grove/"
+
+# Dated first-party listing checks. Key by parcel plus printed plot number, then
+# validate the stable model ID and full listing identity before refreshing it.
+CURRENT_PLOT_PAGE_EVIDENCE: dict[tuple[str, str], dict] = {
+    ("dwh-31-ph1", "233"): {"id": "V2-DWH-31P1-49", "houseType": "Ingleby", "bedrooms": 3, "price": 436000, "unitCount": 1, "url": "https://www.dwh.co.uk/new-homes/dev001897-willow-grove/plot-233-h8774233/",},
+    ("dwh-31-ph1", "231"): {"id": "V2-DWH-31P1-52-P231", "houseType": "Greenwood", "bedrooms": 3, "price": 426000, "unitCount": 1, "url": "https://www.dwh.co.uk/new-homes/dev001897-willow-grove/plot-231-h8774231/",},
+    ("dwh-31-ph1", "225"): {"id": "V2-DWH-31P1-64", "houseType": "Ingleby", "bedrooms": 3, "price": 446995, "unitCount": 1, "url": "https://www.dwh.co.uk/new-homes/dev001897-willow-grove/plot-225-h8774225/",},
+    ("dwh-31-ph1", "188"): {"id": "V2-DWH-31P1-53", "houseType": "Ingleby", "bedrooms": 3, "price": 457995, "unitCount": 1, "url": "https://www.dwh.co.uk/new-homes/dev001897-willow-grove/plot-188-h8774188/",},
+    ("dwh-willow-grove", "60"): {"id": "V2-DWH-R6R7-25", "houseType": "Buckingham", "bedrooms": 5, "price": 789995, "unitCount": 1, "url": "https://www.dwh.co.uk/new-homes/dev001897-willow-grove/plot-60-h751860/",},
+    ("dwh-31-ph2", "165"): {"id": "V2-DWH-31P2-34", "houseType": "Moreton", "bedrooms": 5, "price": 835000, "unitCount": 2, "url": "https://www.dwh.co.uk/new-homes/dev001897-willow-grove/plot-165-h8833165/",},
+}
 
 
 def map_sales_status(raw: str | None) -> str:
@@ -349,12 +361,42 @@ def apply_retail_fields(
         rec.pop("priceFormatted", None)
         rec.pop("priceSource", None)
 
+
+    page_evidence = CURRENT_PLOT_PAGE_EVIDENCE.get((str(rec.get("parcel")), pnum))
+    if page_evidence and not apt_range_isp:
+        matches_page_identity = (
+            rec.get("id") == page_evidence["id"]
+            and rec.get("plotNumber") == pnum
+            and rec.get("houseType") == page_evidence["houseType"]
+            and rec.get("bedrooms") == page_evidence["bedrooms"]
+            and rec.get("unitCount") == page_evidence["unitCount"]
+            and rec.get("salesStatus") == "available"
+            and rec.get("price") == page_evidence["price"]
+            and rec.get("urlToPlotPage") == page_evidence["url"]
+        )
+        if not matches_page_identity:
+            raise ValueError(
+                f"Reviewed DWH page no longer matches {rec.get('id')} "
+                f"(parcel={rec.get('parcel')}, plot={pnum}); recheck source evidence."
+            )
+        rec["salesObservedAt"] = PLOT_PAGE_OBSERVED_DATE
+        rec["price"] = page_evidence["price"]
+        rec["priceBasis"] = "listed_plot_price"
+        rec["priceFormatted"] = format_gbp(page_evidence["price"])
+        rec["priceSource"] = f"David Wilson Homes official plot page (checked {PLOT_PAGE_OBSERVED_DATE})"
+        rec["urlToPlotPage"] = page_evidence["url"]
+
     orig_note = rec.get("planningNote") or ""
     if "Internal block ID" in orig_note:
         orig_note = orig_note.split("Internal block ID")[0].strip()
-    rec["planningNote"] = (
-        f"{orig_note} Crosswalked to DWH retail Plot {pnum} ({parcel_label}, dev001897 snapshot {SALES_OBSERVED_DATE})."
-    ).strip()
+    if page_evidence:
+        orig_note = orig_note.replace("Live retail sales status unverified (dwh.co.uk gated).", "").strip()
+        if " Crosswalked to DWH retail Plot " in orig_note:
+            orig_note = orig_note.split(" Crosswalked to DWH retail Plot ")[0].strip()
+        suffix = f"Verified against DWH first-party Plot {pnum} page on {PLOT_PAGE_OBSERVED_DATE}."
+    else:
+        suffix = f"Crosswalked to DWH retail Plot {pnum} ({parcel_label}, dev001897 snapshot {SALES_OBSERVED_DATE})."
+    rec["planningNote"] = f"{orig_note} {suffix}".strip()
 
     existing_sources = list(rec.get("sources") or [])
     if not existing_sources and rec.get("sourceLabel") and rec.get("sourceUrl"):
@@ -365,7 +407,19 @@ def apply_retail_fields(
             "observedAt": "2026-12-22",
         })
     dwh_url = rec.get("urlToPlotPage") or DEV_URL
-    if not any("dwh.co.uk" in (s.get("url") or "") for s in existing_sources):
+    if page_evidence:
+        label = f"David Wilson Homes — Willow Grove Plot {pnum} (official plot page)"
+        dwh_source = next((s for s in existing_sources if s.get("url") == dwh_url), None)
+        if dwh_source is None:
+            dwh_source = {}
+            existing_sources.append(dwh_source)
+        dwh_source.update({
+            "label": label,
+            "url": dwh_url,
+            "quality": "developer_first_party",
+            "observedAt": PLOT_PAGE_OBSERVED_DATE,
+        })
+    elif not any("dwh.co.uk" in (s.get("url") or "") for s in existing_sources):
         existing_sources.append({
             "label": f"David Wilson Homes — Willow Grove Plot {pnum} (dev001897 live ISP)",
             "url": dwh_url,
@@ -373,7 +427,7 @@ def apply_retail_fields(
             "observedAt": SALES_OBSERVED_DATE,
         })
     rec["sources"] = existing_sources
-    rec["lastVerified"] = SALES_OBSERVED_DATE
+    rec["lastVerified"] = PLOT_PAGE_OBSERVED_DATE if page_evidence else SALES_OBSERVED_DATE
 
 
 def main() -> None:

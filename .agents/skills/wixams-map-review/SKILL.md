@@ -278,3 +278,12 @@ the map. Enter from a selected source sheet, hide overlays only for the walk,
 then restore the projection, selection and keyboard focus after revealing
 the UI. Compare each route with plot edges off and on. Report stepped input
 and SwiftShader frame intervals separately from physical device performance.
+
+
+## Current developer listings and plot-level prices
+
+When a current developer page gives asking prices, preserve a dated observation and link each value to the publisher's direct plot URL. Crosswalk by developer, parcel or phase, printed plot number, stable model ID and full URL; repeated printed numbers across phases are separate homes. Before refreshing a row, require the page's house type, bedroom count, status and price to match the mapped record. Keep observed listing prices distinct from achieved sales and do not use them to fill a comparable-sales sample.
+
+Check mapped `unitCount` before using a listed price in per-home budget results. If a listing is attached to a multi-unit record, preserve the published listing evidence but return unknown for per-home matching until the unit crosswalk is resolved. Do not infer a numeric internal area or £/ft² from an asking-price page that gives only room dimensions.
+
+For home media, inspect the publisher's alt text as well as its listing title and bedroom count. A variant conflict (for example, a three-bedroom listing with a hero alt naming a four-bedroom variant) blocks assigning that image to the mapped house type. Keep the price evidence independent from the unresolved media association.

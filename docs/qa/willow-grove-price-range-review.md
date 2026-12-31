@@ -75,3 +75,23 @@ Homes' [official Myrtle page](https://www.abbeynewhomes.co.uk/developments/royal
 lists its two-bedroom maisonette plots 60 and 134 as Sold. Do not treat a
 two-bedroom house or coach house as a flat, and do not replace the dated DWH
 range with a third-party listing that conflicts with the builder's plot page.
+
+
+## Plot-page refresh and safe use · 2026-12-31
+
+A fresh first-party DWH available-homes review confirmed the six exact pages below. The matching records in `data-src/digitised/dwh_digitised.json` and generated `public/data/developer-plans.json` now carry a 31 December observation date and link directly to the plot page.
+
+| Plot | Type | Beds | Published asking price | Source |
+|---:|---|---:|---:|---|
+| 233 | Ingleby | 3 | £436,000 | [DWH Plot 233](https://www.dwh.co.uk/new-homes/dev001897-willow-grove/plot-233-h8774233/) |
+| 231 | Greenwood | 3 | £426,000 | [DWH Plot 231](https://www.dwh.co.uk/new-homes/dev001897-willow-grove/plot-231-h8774231/) |
+| 225 | Ingleby | 3 | £446,995 | [DWH Plot 225](https://www.dwh.co.uk/new-homes/dev001897-willow-grove/plot-225-h8774225/) |
+| 188 | Ingleby | 3 | £457,995 | [DWH Plot 188](https://www.dwh.co.uk/new-homes/dev001897-willow-grove/plot-188-h8774188/) |
+| 60 | Buckingham | 5 | £789,995 | [DWH Plot 60](https://www.dwh.co.uk/new-homes/dev001897-willow-grove/plot-60-h751860/) |
+| 165 | Moreton | 5 | £835,000 | [DWH Plot 165](https://www.dwh.co.uk/new-homes/dev001897-willow-grove/plot-165-h8833165/) |
+
+The four mapped three-bedroom listings span £426,000–£457,995. The two five-bedroom listings span £789,995–£835,000 as published asking examples. These are not achieved-sale comparables. Plot 165's mapped record currently has `unitCount: 2`; its £835,000 listing stays out of per-home budget matching until that unit crosswalk is reconciled. The test checks that it remains unknown to a per-home price filter.
+
+Plot 60's R6–R7 route ends in `h751860` and maps to `V2-DWH-R6R7-25`. The same printed number in Parcel 3.1 Phase 2 ends in `h883360`, maps to a separate record, and remains not for sale with no price. The refresh is guarded by parcel, printed number, stable model ID, unit count, bedrooms, house type, price, status and full URL.
+
+No first-party page supplied a numeric total internal area for these plots. £/ft² remains unknown. The two-bedroom apartment record remains a dated last-listed £242,250–£249,491 range for reserved plots 23–28, observed on 25 December; the new review did not find a current plot-matched two-bedroom flat listing.

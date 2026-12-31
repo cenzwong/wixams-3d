@@ -96,3 +96,8 @@ schedule or matching brochure is found. No media was copied or added.
 ## Barratt Marlowe Plot 205 · first-party media lead · 31 December 2026
 
 The [Barratt plot page](https://www.barratthomes.co.uk/new-homes/dev001355-willow-grove/plot-205-h7519205/) names Plot 205 as the Marlowe, shows an exterior image labelled for Barratt Willow Grove, and offers plans for all three floors. The listing warns that images are illustrative and final elevations may differ. The main map data has no plot 205/Marlowe record, so this resource cannot currently be matched to a mapped home. Keep it as a source link; do not copy the image or infer plot-level elevation/handing or reuse permission from the label.
+
+
+## DWH Ingleby listing media mismatch · 2026-12-31
+
+The current [DWH Plot 233 page](https://www.dwh.co.uk/new-homes/dev001897-willow-grove/plot-233-h8774233/) lists the home as an Ingleby with three bedrooms. Its hero image alt text reads “Ingleby_4bed”. That conflict means the current page does not establish that the hero image is the three-bedroom elevation mapped to Plot 233. Keep it out of the model's reusable home-type image catalogue until DWH supplies an exact variant schedule or an unambiguous plot-specific media asset. The price and bedroom listing evidence is recorded separately in [the price review](willow-grove-price-range-review.md).

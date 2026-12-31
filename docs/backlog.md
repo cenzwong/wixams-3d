@@ -1042,3 +1042,10 @@ This update supersedes the older S1/B1 progress rows below.
 | #8 B1 | Five Tilia advertised floor areas are stored as opt-in reference estimates. Their arithmetic rates range from £332.6 to £391.7 per ft². Live SVG filter: 55 Tilia records, five priced, 50 without price/area evidence; the reference-area £340 cap returns Plot 68 as a possible match and keeps unknown-area records separate. | The publisher does not state area methodology or garage inclusion. No record is promoted to verified internal area; exact £/ft² and source-backed tenure remain blocked. |
 
 The full listing table and source links are in [the Tilia review](qa/tilia-listing-price-review.md). The SVG card exposes the plot-specific asking source and the reference-area basis/link; the WebGL detail panel uses the same reference-area-estimate wording.
+
+
+## 31 December 2026 · DWH listing evidence refresh
+
+The live first-party DWH Willow Grove page now directly verifies four mapped three-bedroom plot listings (£426,000–£457,995) and two mapped five-bedroom listing examples (£789,995–£835,000). Source pages, exact IDs and the date are recorded in [the QA review](qa/willow-grove-price-range-review.md). The mapped Plot 165 row has `unitCount: 2`, so its asking price remains unknown to per-home budget matching pending unit reconciliation. The two-bedroom apartment range remains the dated 25 December last-listed range for six reserved flats. None of these asking prices fills the missing completed-sales sample or numeric internal areas: S1 and B1 remain open, and £/ft² stays unknown.
+
+The Plot 60 refresh is scoped to DWH R6–R7 route `h751860` and model ID `V2-DWH-R6R7-25`. Same-number Phase 2 route `h883360` remains separate and unpriced. A regression test guards the phase/URL crosswalk. For M1, the DWH Plot 233 page's hero alt says `Ingleby_4bed` while its listing text says three bedrooms; no image is assigned from that mismatch. Garden geometry, alignment, road evidence and device acceptance are unchanged by this price/media batch.
