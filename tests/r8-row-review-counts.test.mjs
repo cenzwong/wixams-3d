@@ -37,6 +37,7 @@ function rowCounts(row) {
 test('reviewed R8 rows match their crops, generated data, and documented count table',()=>{
   const overlayReview = readFileSync('docs/qa/alignment-overlays.html', 'utf8');
   const sourceReview = readFileSync('docs/qa/r8-parking-source-review.md', 'utf8');
+  const backlog = readFileSync('docs/backlog.md', 'utf8');
   const tableStart = sourceReview.indexOf('| Reviewed row |', sourceReview.indexOf('## Current evidence-count snapshot'));
   assert.notEqual(tableStart, -1, 'source review count table exists');
   const tableLines = sourceReview.slice(tableStart).split('\n').slice(2);
@@ -58,6 +59,10 @@ test('reviewed R8 rows match their crops, generated data, and documented count t
     }
   }
   assert.equal(documentedRows.length, rows.length, 'one documented snapshot row per reviewed fixture');
+  const backlogStatus = backlog.match(/^\\| G3 \\| In progress \\| (Ten|\\d+) (?:reviewed )?R8 row groups have count regressions;/m);
+  assert.ok(backlogStatus, 'backlog G3 status reports the reviewed row count');
+  const backlogCount = Number(backlogStatus[1]) || ({Ten: 10}[backlogStatus[1]]);
+  assert.equal(backlogCount, rows.length, 'backlog G3 status matches the source-review table');
   const documentedByKey = new Map(documentedRows.map(row => [row.key, row.counts]));
   for (const row of rows) {
     if (row.files) {
