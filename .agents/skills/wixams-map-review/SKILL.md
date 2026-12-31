@@ -101,6 +101,12 @@ prices; never propagate one plot's price to every home of the same type.
 Treat sold status as a dated observation. Leave a bedroom/property category
 without a current plot-matched listing unknown, especially when using nearby
 one-bedroom or house listings as possible substitutes for a two-bedroom flat.
+When a ticket asks whether listings are currently available, reopen the exact
+first-party plot pages and record the observation date; do not describe an old
+feed snapshot as live availability. If the publisher states an area measurement
+method but omits the numeric total, record the method without calculating an
+area from partial room dimensions or an assumed footprint. Keep the unit's
+verified area and £/ft² unknown.
 
 An aggregate asking range over a multi-unit block may be shown as a dated
 last-listed range with its unit count and status. Keep it out of per-dwelling

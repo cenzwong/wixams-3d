@@ -1,5 +1,27 @@
 # Wixams 3D Digital Twin — Implementation Handoff
 
+## Source follow-up · 31 December 2026, 11:35 UTC
+
+Rechecked the official DWH pages for two listed five-bedroom plots and four
+listed three-bedroom plots; current plot prices and links are recorded in
+the [Willow Grove review](qa/willow-grove-price-range-review.md). The pages
+state the internal-area measurement method but do not publish numeric total
+areas, so £/ft² remains unknown. No available plot-matched two-bedroom flat
+was found: the DWH six-plot range is reserved in its dated snapshot, and the
+official Abbey Myrtle page marks both listed two-bedroom maisonettes sold.
+
+For the R8 drawing blocker, My Central Bedfordshire My Maps and its Planning
+Control layer loaded, but the location search did not resolve Wixams or the R8
+site label. The direct council application-search page returned HTTP 403
+(CloudFront). No approved drawing or decision was retrieved, and no geometry
+changed. `npm run data:check`, all 286 tests, and `npm run build` passed for
+this documentation batch. No application code or data changed, so a new visual
+regression capture was not applicable; Pages run 470 remains the deployed UI
+baseline until this documentation commit deploys. Keep issues
+[#3](https://github.com/cenzwong/wixams-3d/issues/3) and
+[#8](https://github.com/cenzwong/wixams-3d/issues/8) open for their outstanding
+evidence.
+
 ## Engineering handoff · 30 December 2026
 
 ### Source-plan walking and mobile navigation · 31 December 2026

@@ -42,3 +42,36 @@ Both cards show the dated range and source without browser exceptions:
 
 These are browser-rendered screenshots. SwiftShader does not establish GPU
 performance or device-level input/accessibility acceptance.
+
+## Current plot listing and area check · 31 December 2026
+
+Reopened the first-party DWH plot pages on 31 December. Each page names the
+plot, house type and bedroom count alongside its published “From” asking price:
+
+| Plot | Type | Beds | Published asking price | First-party plot page |
+|---:|---|---:|---:|---|
+| 165 | Moreton | 5 | £835,000 | [DWH Plot 165](https://www.dwh.co.uk/new-homes/dev001897-willow-grove/plot-165-h8833165/) |
+| 60 | Buckingham | 5 | £789,995 | [DWH Plot 60](https://www.dwh.co.uk/new-homes/dev001897-willow-grove/plot-60-h751860/) |
+| 225 | Ingleby | 3 | £446,995 | [DWH Plot 225](https://www.dwh.co.uk/new-homes/dev001897-willow-grove/plot-225-h8774225/) |
+| 233 | Ingleby | 3 | £436,000 | [DWH Plot 233](https://www.dwh.co.uk/new-homes/dev001897-willow-grove/plot-233-h8774233/) |
+| 188 | Ingleby | 3 | £457,995 | [DWH Plot 188](https://www.dwh.co.uk/new-homes/dev001897-willow-grove/plot-188-h8774188/) |
+| 231 | Greenwood | 3 | £426,000 | [DWH Plot 231](https://www.dwh.co.uk/new-homes/dev001897-willow-grove/plot-231-h8774231/) |
+
+These are listed asking prices, not achieved prices. The exact plot match is
+useful for rough budget examples; it does not establish a completed sale or
+tenure. The live pages also confirm that five-bedroom and three-bedroom
+examples exist, while the dated DWH snapshot remains the only evidence for the
+two-bedroom flat price range.
+
+The DWH disclaimer states that square footage means total internal floor area
+measured from the internal face of blockwork; it excludes garages and areas
+with less than 1.5 m clear headroom, and counts stair area on both floors
+served. The plot pages do not give a numeric total internal area. Keep unit
+area and £/ft² unknown rather than deriving them from partial room dimensions.
+
+No currently available plot-matched two-bedroom flat was found in this check.
+The DWH plots 23–28 remain Reserved in the 25 December snapshot. Abbey New
+Homes' [official Myrtle page](https://www.abbeynewhomes.co.uk/developments/royal-gardens/housetypes/rg-the-myrtle/)
+lists its two-bedroom maisonette plots 60 and 134 as Sold. Do not treat a
+two-bedroom house or coach house as a flat, and do not replace the dated DWH
+range with a third-party listing that conflicts with the builder's plot page.
