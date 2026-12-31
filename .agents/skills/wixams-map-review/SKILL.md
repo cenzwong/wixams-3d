@@ -304,3 +304,8 @@ On a clean route, inspect the focus target after load before testing. Record the
 ## Post-2020 council condition-discharge records
 
 For a site with a permission from 10 January 2020 onward, do not search only the parent application reference. The Council's current quick guide says condition discharges are separate DOC applications; search the site address or its interactive map and review the related DOC records. Cross-check each DOC against its parent permission, decision, approved drawing schedule, revision and parcel scope. The search guidance itself does not identify an approved drawing. If the official page cannot load, record the exact access error and surface, keep geometry unchanged, and resume only when access or supplied source material changes.
+
+
+## Candidate plans and later amendments
+
+A planning status or dwelling-count report can verify permission history without identifying the approved layout. Treat application-labelled drawings as candidates until the decision's approved drawing schedule is read. If a later permission varies an approved-plan condition, retrieve and crosswalk that revision before changing geometry or assigning plot-level variants. Compare each numbered source plot with stable in-app IDs; report missing IDs and count/coverage gaps. Numeric agreement alone is not proof of parcel identity. Keep image reuse permission separate from type identification.
