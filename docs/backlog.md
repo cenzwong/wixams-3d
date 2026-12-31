@@ -1,3 +1,9 @@
+## N1 live keyboard-operated navigation follow-up · 31 December 2026
+
+In the deployed Chrome SVG fallback (visible browser surface approximately 1212 × 886), keyboard-operated the focused location and plot selectors: Whole Town → Village 3 · Cromwell Place → Greenway View → Tilia Homes → Plot 129 · The Wickmere. The plot card showed Tilia Homes, two bedrooms, unknown price and its publisher/illustrative-plan caveat. Browser Back restored Tilia with no plot selected; Forward restored Plot 129 and its card; reloading the shared URL restored the selection and breadcrumb; keyboard reset returned to Whole Town.
+
+This confirms keyboard operation of the focused selectors and route/history state in the SVG fallback. Pointer focus was used to enter the controls; tab-only reachability and focus-outline visibility were not verified in this pass. The URL requested `dim=3d`, but the actual renderer was SVG fallback. Touch, screen-reader, mobile, GPU WebGL and moving-camera checks remain open. See [the browser review](qa/navigation-browser-review.md).
+
 # Wixams 3D backlog · 31 December 2026
 
 ## Barratt Plot 205 evidence update · 2026-12-31 21:10 UTC

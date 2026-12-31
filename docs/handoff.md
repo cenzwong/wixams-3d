@@ -1,3 +1,9 @@
+## N1 keyboard-operated navigation · 31 December 2026
+
+On the live desktop Chrome SVG fallback (visible browser surface approximately 1212 × 886), used the focused location selector to navigate Whole Town → Village 3 · Cromwell Place → Greenway View → Tilia Homes, then selected Plot 129 · The Wickmere with the plot selector. The card showed two bedrooms, unknown price and the publisher/illustrative-plan note. Back returned to Tilia without a plot selection; Forward and reload restored Plot 129 and its card; keyboard reset returned to Whole Town.
+
+This pass keyboard-operated the selectors after pointer focus. It did not verify tab-only reachability or focus outline visibility, and `dim=3d` still mounted SVG fallback. Physical touch, screen readers, mobile rendering, GPU WebGL and a moving-camera walk remain open. No geometry or property data changed. See [navigation browser review](qa/navigation-browser-review.md).
+
 ## Barratt Plot 205 source lead · 31 December 2026, 21:10 UTC
 
 Barratt's current Willow Grove page lists Plot 205 Marlowe at five bedrooms and £684,995. The page has three floor-plan tabs with room dimensions and gives its floor-area measurement rule, but no whole-home area number. The current map data has no plot 205/Marlowe spatial record, so do not add the asking price or media to another home. One asking listing is not a completed-sale comparable. Keep the exterior as a publisher link only because the image is illustrative and reuse rights are not stated. See the [listing review](qa/willow-grove-listing-review.md).

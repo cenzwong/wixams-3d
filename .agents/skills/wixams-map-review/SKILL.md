@@ -296,3 +296,7 @@ When a developer reuses a house-type name across products, keep an exact plot pa
 
 
 For sale-comparison research, keep village-wide example offers separate from unit-level transaction evidence. A page showing shared-ownership and market-rent examples does not establish the tenure, full value or sale status of a numbered apartment. Require an exact unit match and independent transaction/tenure evidence before admitting it to a comparable sample.
+
+## Live keyboard navigation and history check
+
+For a desktop keyboard follow-up, record whether the controls were reached with Tab or focused by pointer before keyboard operation; these are different levels of keyboard acceptance. Use the selectors' supported keyboard behavior to traverse town, village, development and plot, inspect the resulting detail card, then exercise browser Back, Forward, reload of the copied URL and Whole Town reset. Record actual viewport and actual renderer: a `dim=3d` URL can still mount the SVG fallback. Verify focus outline separately, and keep physical touch, screen-reader, mobile and GPU WebGL acceptance separate.

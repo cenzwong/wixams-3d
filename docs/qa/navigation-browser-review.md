@@ -161,3 +161,9 @@ Browser Back returned to the Tilia parcel and cleared the plot selection. The Wh
 ## Requested 3D route renderer check · 2026-12-31 20:56:47 UTC
 
 Opened the deployed `#cv=source-plans&dim=3d` URL in Cloud Chrome at 1180 × 757. The accessibility tree and screenshot showed the “Wixams 2D Vector Map fallback”; the visible page title remained “Wixams 2D”. Console diagnostics reported that Three.js could not create a WebGL context (`GL_VENDOR = Disabled`) and then mounted the interactive SVG fallback. This browser therefore did not run a 3D scene or walking route. It is a Cloud Chrome capability limitation, not evidence of a site-side walk result. Leave WebGL collision, camera motion and hardware performance acceptance open.
+
+## Live desktop keyboard navigation follow-up · 31 December 2026
+
+On the deployed site in Chrome's SVG fallback at an approximately 1212 × 886 visible browser surface, operated the focused location selector with the keyboard through Whole Town → Village 3 · Cromwell Place → Greenway View → Tilia Homes, then selected Plot 129 · The Wickmere. Its detail card showed Tilia Homes, two bedrooms, unknown price, and the publisher brochure / illustrative elevation caveat. Browser Back returned to Tilia with no plot selected; Forward restored Plot 129 and its card; reloading the shared URL restored the plot and breadcrumb; keyboard reset returned to Whole Town.
+
+The selectors were initially focused with the pointer. This check covers keyboard input after focus, plus Back/Forward/reload/reset state; it does not establish a fully keyboard-only Tab path or visible focus indication. Although the URL requested `dim=3d`, the actual renderer was SVG fallback. No physical touch, screen reader, mobile, GPU WebGL or moving-camera acceptance is claimed. No geometry or property data changed.
