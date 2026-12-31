@@ -1038,3 +1038,8 @@ Rechecked six exact DWH Willow Grove plot pages through ChatGPT Search and used 
 ## R8/R9 drawing lead · 31 December 2026
 
 A CBC committee report confirms CB/20/04695/RM as the separate reserved-matters approval for 56 R8/R9 plots, decided 22 April 2021. The committee pack includes candidate drawing WIXRP-MCB-ZB-ZZ-DR-A-0233 P4, dated 19 July 2021, but it carries a sketch/no-consultation disclaimer and is not tied to the approved-plan list in the evidence available. The separate CB/26/02260/DOC condition-discharge case concerns CB/20/04133/RM; do not conflate them. Keep geometry, road, parking and private garden lines unchanged pending the approved drawing schedule and independent alignment. See [retrieval review](qa/r8-r9-source-retrieval-review.md).
+
+
+## Source blocker follow-up · 31 December 2026
+
+The R8/R9 P4 drawing list found in the 2 November 2021 committee report is attached to the separate CB/20/04133/RM report section; it does not identify the approved drawing schedule for the earlier CB/20/04695/RM approval. No exact-case decision notice or approved-plan list was found. Keep R8/R9 geometry unchanged. DWH Plot 233 is explicitly three-bedroom on its plot page, but its hero alt says Ingleby_4bed; DWH's generic Ingleby page describes a four-bedroom design, so no image assignment is justified. DWH Plot 165's exact page states the area measurement basis but no numeric total, and its mapped record has two units. Issues #3, #6 and #8 remain open for these evidence gaps. Details: [R8 review](qa/r8-r9-source-retrieval-review.md), [media review](qa/home-media-review-notes.md), [price review](qa/willow-grove-price-range-review.md).

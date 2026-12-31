@@ -1054,3 +1054,10 @@ The Plot 60 refresh is scoped to DWH R6–R7 route `h751860` and model ID `V2-DW
 ## R8/R9 source retrieval update · 31 December 2026
 
 The council committee pack now confirms that the separate R8/R9 reserved-matters case `CB/20/04695/RM` for 56 plots was approved on 22 April 2021. It also contains drawing WIXRP-MCB-ZB-ZZ-DR-A-0233, revision P4 dated 19 July 2021, but the document calls itself a sketch and states that no planning-authority consultation took place. The candidate cannot yet establish the approved revision. The earlier condition-discharge lead CB/26/02260/DOC is against CB/20/04133/RM and is a different case. See [R8/R9 retrieval review](qa/r8-r9-source-retrieval-review.md). The application history is now verified; approved drawing identity, independent alignment and plot crosswalk remain open. No geometry changed.
+
+
+## Evidence follow-up · 31 December 2026
+
+- **G1–G3, R8/R9:** the 2 November 2021 CBC report's condition 11 P4 site-layout list belongs to the separate CB/20/04133/RM report section. It does not establish the approved drawing schedule for CB/20/04695/RM, which separately approved 56 R8/R9 homes. Exact-case searches found no official decision notice or approved-plan schedule. Keep boundaries, parking, roads and footprints unchanged; see [retrieval review](qa/r8-r9-source-retrieval-review.md).
+- **M1:** DWH Plot 233's exact page confirms three-bedroom Ingleby, while the generic Ingleby page describes a four-bedroom design and the Plot 233 hero alt says Ingleby_4bed. The asset's variant remains unresolved and unassigned; see [media notes](qa/home-media-review-notes.md).
+- **B1:** the exact DWH Plot 165 page defines the area basis but gives no numeric total internal area. Its mapped record has two units. Keep per-home budget and £/ft² unknown; see [price review](qa/willow-grove-price-range-review.md).

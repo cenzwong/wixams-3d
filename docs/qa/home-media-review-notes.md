@@ -101,3 +101,8 @@ The [Barratt plot page](https://www.barratthomes.co.uk/new-homes/dev001355-willo
 ## DWH Ingleby listing media mismatch · 2026-12-31
 
 The current [DWH Plot 233 page](https://www.dwh.co.uk/new-homes/dev001897-willow-grove/plot-233-h8774233/) lists the home as an Ingleby with three bedrooms. Its hero image alt text reads “Ingleby_4bed”. That conflict means the current page does not establish that the hero image is the three-bedroom elevation mapped to Plot 233. Keep it out of the model's reusable home-type image catalogue until DWH supplies an exact variant schedule or an unambiguous plot-specific media asset. The price and bedroom listing evidence is recorded separately in [the price review](willow-grove-price-range-review.md).
+
+
+## Plot 233 same-name type cross-check · 31 December 2026
+
+A current ChatGPT Search opening of the exact [DWH Plot 233 page](https://www.dwh.co.uk/new-homes/dev001897-willow-grove/plot-233-h8774233/) confirms the plot is an Ingleby with three bedrooms (page text at lines 524–534). DWH's generic [The Ingleby range page](https://www.dwh.co.uk/range/the-ingleby/) describes a four-bedroom detached home and publishes floor-plan images. These are different page contexts and do not prove the generic plans or its imagery match Plot 233. The Plot 233 hero alt still identifies Ingleby_4bed, so the plot's hero remains excluded from the reusable image catalogue. Bedroom and asking-price evidence remain independently verified; external source links do not grant image reuse permission.

@@ -290,3 +290,6 @@ For home media, inspect the publisher's alt text as well as its listing title an
 
 
 For drawings found in committee packs, verify the linked application, decision date, exact drawing number, revision and status against the decision notice and approved-plan schedule. A council-hosted PDF can be a sketch, consultation exhibit or later amendment; hosting alone does not establish approval. Keep candidate and approved revisions distinct. Do not trace plot, parking, road or garden geometry from a candidate with an explicit no-consultation or accuracy disclaimer. Store the application history and retrieval route as a lead, then request the approved revision and independent controls.
+
+
+When a developer reuses a house-type name across products, keep an exact plot page separate from a generic range page. A same-name range page can describe a different bedroom or layout variant. Do not resolve plot-specific media from the shared name; require a plot-linked asset or schedule and reconcile its alt text, bedrooms and layout before assignment. Keep external publisher links separate from a reuse licence.

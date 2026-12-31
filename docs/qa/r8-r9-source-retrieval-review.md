@@ -26,3 +26,13 @@ No geometry, parking, road or garden records were changed during this retrieval 
 - [Central Bedfordshire Development Management Committee report, 2 November 2021](https://cms-centralbedfordshire-uk.azeusconvene.com/data/9bfdfb98-2f5d-4a26-b594-e0f1d628e014/parts/6.2%20Officer%20Committee%20Report%20DMC%2002.11.2021.pdf#page=4) — planning history identifies CB/20/04695/RM, the 56-plot R8/R9 scheme and its 22 April 2021 approval; the report also distinguishes the separate 500-home application.
 - [Council-hosted R8/R9 layout candidate, WIXRP-MCB-ZB-ZZ-DR-A-0233](https://cms-centralbedfordshire-uk.azeusconvene.com/data/9bfdfb98-2f5d-4a26-b594-e0f1d628e014/parts/6.5%20WIXRP-MCB-ZZ-ZZ-DR-A-0233-D5-P4-Site%20layout%20Plan-Parcels%20R8-R9%20Revised%20-%2009.08.2021%20PP3%20%20SV.pdf) — drawing title block, revision history and status disclaimer.
 - [Barratt Willow Grove page](https://www.barratthomes.co.uk/new-homes/dev001355-willow-grove/) — current R8/R9 site-plan label and illustrative-layout disclaimer.
+
+
+## Council drawing-list cross-check · 31 December 2026
+
+A targeted ChatGPT Search pass found the 2 November 2021 CBC committee report's condition 11 drawing list. It names site-layout sheets WIXRP-MCB-ZZ-ZZ-DR-A-0230-D5-P4 through -0233-D5-P4. However, that list appears in the report section for the separate 500-home application CB/20/04133/RM. The same report says the 56 R8/R9 homes had already received a separate reserved-matters approval under CB/20/04695/RM. This does not establish that the P4 sheets are the approved-plan schedule for CB/20/04695/RM, so the candidate remains unverified for the R8/R9 geometry.
+
+Targeted searches for the exact CB/20/04695/RM council decision notice or its approved-plan schedule found no such official document. The committee report confirms the application history and decision date only. Do not trace the candidate or adjust garden, parking, road or footprint geometry from this cross-case drawing list.
+
+- [CBC committee report, page 4](https://cms-centralbedfordshire-uk.azeusconvene.com/data/9bfdfb98-2f5d-4a26-b594-e0f1d628e014/parts/6.2%20Officer%20Committee%20Report%20DMC%2002.11.2021.pdf#page=4) — CB/20/04695/RM approval history and separate 500-home case.
+- [CBC committee report, page 22](https://cms-centralbedfordshire-uk.azeusconvene.com/data/9bfdfb98-2f5d-4a26-b594-e0f1d628e014/parts/6.2%20Officer%20Committee%20Report%20DMC%2002.11.2021.pdf#page=22) — condition 11 plan list in the report.

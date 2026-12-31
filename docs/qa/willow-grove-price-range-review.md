@@ -95,3 +95,8 @@ The four mapped three-bedroom listings span £426,000–£457,995. The two five-
 Plot 60's R6–R7 route ends in `h751860` and maps to `V2-DWH-R6R7-25`. The same printed number in Parcel 3.1 Phase 2 ends in `h883360`, maps to a separate record, and remains not for sale with no price. The refresh is guarded by parcel, printed number, stable model ID, unit count, bedrooms, house type, price, status and full URL.
 
 No first-party page supplied a numeric total internal area for these plots. £/ft² remains unknown. The two-bedroom apartment record remains a dated last-listed £242,250–£249,491 range for reserved plots 23–28, observed on 25 December; the new review did not find a current plot-matched two-bedroom flat listing.
+
+
+## Exact Plot 165 floor-area recheck · 31 December 2026
+
+Opened the first-party [DWH Plot 165 page](https://www.dwh.co.uk/new-homes/dev001897-willow-grove/plot-165-h8833165/). It names Plot 165 as a five-bedroom Moreton and gives an asking price from £835,000. The page defines square footage as total internal floor area measured from the internal face of blockwork, excluding garage and low-headroom space and counting stairs on both floors served, but gives no numeric total internal area. The mapped record still has unitCount: 2, so neither a per-home budget match nor a £/ft² value can be derived. No area was inferred from the floor-plan tabs or partial room details.
