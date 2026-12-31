@@ -63,6 +63,13 @@ No geometry changed. Evidence commit
 passed Pages run [496](https://github.com/cenzwong/wixams-3d/actions/runs/52995889059),
 including full tests, reproducible data check, build and deployment.
 
+The same parent permission has a separate indexed [CB/26/00303/NMA record](https://plota.co.uk/application/25xwfjel)
+which says the approved amendment changes garden-plan details for plots 29–32.
+Its exact portal link uses key `644460`, but Search could not retrieve the
+official case. No drawing revision or parcel crosswalk connects those labels
+to the model's R8 plots. Keep this as a retrieval lead and do not move geometry
+from the index description.
+
 R8 record-link correction commit
 [4f803eb](https://github.com/cenzwong/wixams-3d/commit/4f803eb99efea99b9dfbadc8f9c5b4c4cf2d9558)
 passed Pages run [492](https://github.com/cenzwong/wixams-3d/actions/runs/52993575647),
