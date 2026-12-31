@@ -1,0 +1,1826 @@
+{
+  "hits": [
+    {
+      "id": null,
+      "depth": 0.1869,
+      "i": 471,
+      "j": 0,
+      "a": -143.5,
+      "b": -315.2,
+      "u": -1.9000000000000057,
+      "v": -10.100000000000023,
+      "w": 5.5,
+      "source": "osm",
+      "cls": "residential",
+      "name": "Magnolia Way"
+    },
+    {
+      "id": null,
+      "depth": 0.835,
+      "i": 471,
+      "j": 0,
+      "a": -143.5,
+      "b": -315.2,
+      "u": -1.9000000000000057,
+      "v": -10.100000000000023,
+      "w": 5.5,
+      "source": "osm",
+      "cls": "residential",
+      "name": "Magnolia Way"
+    },
+    {
+      "id": null,
+      "depth": 0.1378,
+      "i": 481,
+      "j": 0,
+      "a": -149.7,
+      "b": -363.1,
+      "u": 2.0999999999999943,
+      "v": -59.099999999999966,
+      "w": 5.5,
+      "source": "osm",
+      "cls": "residential",
+      "name": "Magnolia Way"
+    },
+    {
+      "id": null,
+      "depth": 0.2925,
+      "i": 482,
+      "j": 0,
+      "a": -147.6,
+      "b": -422.2,
+      "u": -1.0999999999999943,
+      "v": -47.69999999999999,
+      "w": 2.6,
+      "source": "osm",
+      "cls": "service",
+      "name": null
+    },
+    {
+      "id": null,
+      "depth": 0.686,
+      "i": 482,
+      "j": 0,
+      "a": -147.6,
+      "b": -422.2,
+      "u": -1.0999999999999943,
+      "v": -47.69999999999999,
+      "w": 2.6,
+      "source": "osm",
+      "cls": "service",
+      "name": null
+    },
+    {
+      "id": "gv-cgs-west",
+      "depth": 0.5657,
+      "i": 1314,
+      "j": 6,
+      "a": -538.6,
+      "b": 197.5,
+      "u": 10,
+      "v": 17.599999999999994,
+      "w": 5.5,
+      "source": "developer_site_plan",
+      "cls": "residential",
+      "name": null
+    },
+    {
+      "id": "gv-cgs-west",
+      "depth": 0.5657,
+      "i": 1314,
+      "j": 6,
+      "a": -538.6,
+      "b": 197.5,
+      "u": 10,
+      "v": 17.599999999999994,
+      "w": 5.5,
+      "source": "developer_site_plan",
+      "cls": "residential",
+      "name": null
+    },
+    {
+      "id": "gv-sw-frontage",
+      "depth": 2.0601,
+      "i": 1318,
+      "j": 3,
+      "a": -654.2,
+      "b": 207.5,
+      "u": 25.5,
+      "v": 37.19999999999999,
+      "w": 5.5,
+      "source": "developer_site_plan",
+      "cls": "residential",
+      "name": null
+    },
+    {
+      "id": "gv-sw-frontage",
+      "depth": 1.7432,
+      "i": 1318,
+      "j": 4,
+      "a": -628.7,
+      "b": 244.7,
+      "u": 26.40000000000009,
+      "v": 33.5,
+      "w": 5.5,
+      "source": "developer_site_plan",
+      "cls": "residential",
+      "name": null
+    },
+    {
+      "id": "gv-cross-mid",
+      "depth": 1.7943,
+      "i": 1316,
+      "j": 3,
+      "a": -606.1,
+      "b": 202.4,
+      "u": -23.199999999999932,
+      "v": 9,
+      "w": 5.5,
+      "source": "developer_site_plan",
+      "cls": "residential",
+      "name": null
+    },
+    {
+      "id": "gv-sw-frontage",
+      "depth": 2.2089,
+      "i": 1318,
+      "j": 3,
+      "a": -654.2,
+      "b": 207.5,
+      "u": 25.5,
+      "v": 37.19999999999999,
+      "w": 5.5,
+      "source": "developer_site_plan",
+      "cls": "residential",
+      "name": null
+    },
+    {
+      "id": "gv-sw-frontage",
+      "depth": 1.9327,
+      "i": 1318,
+      "j": 2,
+      "a": -677,
+      "b": 172.1,
+      "u": 22.799999999999955,
+      "v": 35.400000000000006,
+      "w": 5.5,
+      "source": "developer_site_plan",
+      "cls": "residential",
+      "name": null
+    },
+    {
+      "id": "gv-sw-frontage",
+      "depth": 2.6143,
+      "i": 1318,
+      "j": 2,
+      "a": -677,
+      "b": 172.1,
+      "u": 22.799999999999955,
+      "v": 35.400000000000006,
+      "w": 5.5,
+      "source": "developer_site_plan",
+      "cls": "residential",
+      "name": null
+    },
+    {
+      "id": "gv-cross-south",
+      "depth": 2.6885,
+      "i": 1317,
+      "j": 1,
+      "a": -494.8,
+      "b": 251.5,
+      "u": -30.599999999999966,
+      "v": 12.600000000000023,
+      "w": 5.5,
+      "source": "developer_site_plan",
+      "cls": "residential",
+      "name": null
+    },
+    {
+      "id": "gv-sw-frontage",
+      "depth": 1.3989,
+      "i": 1318,
+      "j": 8,
+      "a": -485.4,
+      "b": 328.7,
+      "u": 31.599999999999966,
+      "v": -14.5,
+      "w": 5.5,
+      "source": "developer_site_plan",
+      "cls": "residential",
+      "name": null
+    },
+    {
+      "id": "gv-cross-south",
+      "depth": 1.5381,
+      "i": 1317,
+      "j": 1,
+      "a": -494.8,
+      "b": 251.5,
+      "u": -30.599999999999966,
+      "v": 12.600000000000023,
+      "w": 5.5,
+      "source": "developer_site_plan",
+      "cls": "residential",
+      "name": null
+    },
+    {
+      "id": "gv-cross-south",
+      "depth": 2.7157,
+      "i": 1317,
+      "j": 1,
+      "a": -494.8,
+      "b": 251.5,
+      "u": -30.599999999999966,
+      "v": 12.600000000000023,
+      "w": 5.5,
+      "source": "developer_site_plan",
+      "cls": "residential",
+      "name": null
+    },
+    {
+      "id": "gv-cross-south",
+      "depth": 0.8768,
+      "i": 1317,
+      "j": 0,
+      "a": -461.4,
+      "b": 239.8,
+      "u": -33.400000000000034,
+      "v": 11.699999999999989,
+      "w": 5.5,
+      "source": "developer_site_plan",
+      "cls": "residential",
+      "name": null
+    },
+    {
+      "id": "gv-cross-south",
+      "depth": 0.2731,
+      "i": 1317,
+      "j": 0,
+      "a": -461.4,
+      "b": 239.8,
+      "u": -33.400000000000034,
+      "v": 11.699999999999989,
+      "w": 5.5,
+      "source": "developer_site_plan",
+      "cls": "residential",
+      "name": null
+    },
+    {
+      "id": "gv-cross-south",
+      "depth": 0.5814,
+      "i": 1317,
+      "j": 0,
+      "a": -461.4,
+      "b": 239.8,
+      "u": -33.400000000000034,
+      "v": 11.699999999999989,
+      "w": 5.5,
+      "source": "developer_site_plan",
+      "cls": "residential",
+      "name": null
+    },
+    {
+      "id": "gv-cross-cgs-s",
+      "depth": 0.14,
+      "i": 1315,
+      "j": 2,
+      "a": -589.4,
+      "b": 89.8,
+      "u": -40.80000000000007,
+      "v": 15.299999999999997,
+      "w": 5.5,
+      "source": "developer_site_plan",
+      "cls": "residential",
+      "name": "Greenway View Cross Road"
+    },
+    {
+      "id": "gv-cross-cgs-s",
+      "depth": 0.8235,
+      "i": 1315,
+      "j": 2,
+      "a": -589.4,
+      "b": 89.8,
+      "u": -40.80000000000007,
+      "v": 15.299999999999997,
+      "w": 5.5,
+      "source": "developer_site_plan",
+      "cls": "residential",
+      "name": "Greenway View Cross Road"
+    },
+    {
+      "id": "gv-cross-cgs-s",
+      "depth": 0.5688,
+      "i": 1315,
+      "j": 3,
+      "a": -630.2,
+      "b": 105.1,
+      "u": -40.799999999999955,
+      "v": 20.900000000000006,
+      "w": 5.5,
+      "source": "developer_site_plan",
+      "cls": "residential",
+      "name": "Greenway View Cross Road"
+    },
+    {
+      "id": "gv-cross-cgs-s",
+      "depth": 0.3044,
+      "i": 1315,
+      "j": 3,
+      "a": -630.2,
+      "b": 105.1,
+      "u": -40.799999999999955,
+      "v": 20.900000000000006,
+      "w": 5.5,
+      "source": "developer_site_plan",
+      "cls": "residential",
+      "name": "Greenway View Cross Road"
+    },
+    {
+      "id": "gv-cgs-west",
+      "depth": 1.0123,
+      "i": 1314,
+      "j": 4,
+      "a": -565.9,
+      "b": 145.5,
+      "u": 12.699999999999932,
+      "v": 26.900000000000006,
+      "w": 5.5,
+      "source": "developer_site_plan",
+      "cls": "residential",
+      "name": null
+    },
+    {
+      "id": "gv-cgs-west",
+      "depth": 2.5832,
+      "i": 1314,
+      "j": 2,
+      "a": -587.5,
+      "b": 88.9,
+      "u": 9,
+      "v": 28.69999999999999,
+      "w": 5.5,
+      "source": "developer_site_plan",
+      "cls": "residential",
+      "name": null
+    },
+    {
+      "id": "gv-cgs-west",
+      "depth": 2.6848,
+      "i": 1314,
+      "j": 2,
+      "a": -587.5,
+      "b": 88.9,
+      "u": 9,
+      "v": 28.69999999999999,
+      "w": 5.5,
+      "source": "developer_site_plan",
+      "cls": "residential",
+      "name": null
+    },
+    {
+      "id": "gv-cgs-west",
+      "depth": 2.1279,
+      "i": 1314,
+      "j": 3,
+      "a": -578.5,
+      "b": 117.6,
+      "u": 12.600000000000023,
+      "v": 27.900000000000006,
+      "w": 5.5,
+      "source": "developer_site_plan",
+      "cls": "residential",
+      "name": null
+    },
+    {
+      "id": "gv-cgs-west",
+      "depth": 2.5163,
+      "i": 1314,
+      "j": 3,
+      "a": -578.5,
+      "b": 117.6,
+      "u": 12.600000000000023,
+      "v": 27.900000000000006,
+      "w": 5.5,
+      "source": "developer_site_plan",
+      "cls": "residential",
+      "name": null
+    },
+    {
+      "id": "gv-cgs-west",
+      "depth": 2.5163,
+      "i": 1314,
+      "j": 3,
+      "a": -578.5,
+      "b": 117.6,
+      "u": 12.600000000000023,
+      "v": 27.900000000000006,
+      "w": 5.5,
+      "source": "developer_site_plan",
+      "cls": "residential",
+      "name": null
+    },
+    {
+      "id": "gv-cross-mid",
+      "depth": 2.4863,
+      "i": 1316,
+      "j": 1,
+      "a": -530.1,
+      "b": 175.4,
+      "u": -38,
+      "v": 12.599999999999994,
+      "w": 5.5,
+      "source": "developer_site_plan",
+      "cls": "residential",
+      "name": null
+    },
+    {
+      "id": "gv-cgs-west",
+      "depth": 2.1874,
+      "i": 1314,
+      "j": 5,
+      "a": -553.2,
+      "b": 172.4,
+      "u": 14.600000000000023,
+      "v": 25.099999999999994,
+      "w": 5.5,
+      "source": "developer_site_plan",
+      "cls": "residential",
+      "name": null
+    },
+    {
+      "id": "gv-north-loop",
+      "depth": 0.3303,
+      "i": 1313,
+      "j": 5,
+      "a": -687.1,
+      "b": 67.6,
+      "u": -28,
+      "v": 24.700000000000003,
+      "w": 5.5,
+      "source": "developer_site_plan",
+      "cls": "residential",
+      "name": null
+    },
+    {
+      "id": "gv-cross-mid",
+      "depth": 1.6032,
+      "i": 1316,
+      "j": 2,
+      "a": -568.1,
+      "b": 188,
+      "u": -38,
+      "v": 14.400000000000006,
+      "w": 5.5,
+      "source": "developer_site_plan",
+      "cls": "residential",
+      "name": null
+    },
+    {
+      "id": "gv-cross-mid",
+      "depth": 0.6835,
+      "i": 1316,
+      "j": 2,
+      "a": -568.1,
+      "b": 188,
+      "u": -38,
+      "v": 14.400000000000006,
+      "w": 5.5,
+      "source": "developer_site_plan",
+      "cls": "residential",
+      "name": null
+    },
+    {
+      "id": "tw2-north-ave",
+      "depth": 1.4941,
+      "i": 1321,
+      "j": 2,
+      "a": -261.1,
+      "b": -606.2,
+      "u": 15.500000000000028,
+      "v": 51.5,
+      "w": 5.5,
+      "source": "developer_site_plan",
+      "cls": "residential",
+      "name": null
+    },
+    {
+      "id": "tw2-mahogany-loop",
+      "depth": 2.6847,
+      "i": 1320,
+      "j": 0,
+      "a": -283.2,
+      "b": -561.6,
+      "u": -60.5,
+      "v": 17.200000000000045,
+      "w": 5.5,
+      "source": "developer_site_plan",
+      "cls": "residential",
+      "name": "Mahogany Road (Ph 2)"
+    },
+    {
+      "id": "tw2-mahogany-loop",
+      "depth": 2.5607,
+      "i": 1320,
+      "j": 0,
+      "a": -283.2,
+      "b": -561.6,
+      "u": -60.5,
+      "v": 17.200000000000045,
+      "w": 5.5,
+      "source": "developer_site_plan",
+      "cls": "residential",
+      "name": "Mahogany Road (Ph 2)"
+    },
+    {
+      "id": null,
+      "depth": 3.2877,
+      "i": 103,
+      "j": 14,
+      "a": -338.3,
+      "b": -522.7,
+      "u": -5.5,
+      "v": -21.899999999999977,
+      "w": 6.8,
+      "source": "osm",
+      "cls": "tertiary",
+      "name": "Fisherswood Road"
+    },
+    {
+      "id": "tw2-sage-west",
+      "depth": 0.5137,
+      "i": 1322,
+      "j": 0,
+      "a": -269.1,
+      "b": -467,
+      "u": -60.39999999999998,
+      "v": 2.1999999999999886,
+      "w": 5.5,
+      "source": "developer_site_plan",
+      "cls": "residential",
+      "name": "Sage Road"
+    },
+    {
+      "id": null,
+      "depth": 1.756,
+      "i": 103,
+      "j": 12,
+      "a": -329.4,
+      "b": -465,
+      "u": -5.300000000000011,
+      "v": -43.5,
+      "w": 6.8,
+      "source": "osm",
+      "cls": "tertiary",
+      "name": "Fisherswood Road"
+    },
+    {
+      "id": "tw2-sage-west",
+      "depth": 1.7616,
+      "i": 1322,
+      "j": 1,
+      "a": -329.5,
+      "b": -464.8,
+      "u": -20.100000000000023,
+      "v": 0.6999999999999886,
+      "w": 5.5,
+      "source": "developer_site_plan",
+      "cls": "residential",
+      "name": "Sage Road"
+    },
+    {
+      "id": "tw2-sage-west",
+      "depth": 1.2619,
+      "i": 1322,
+      "j": 0,
+      "a": -269.1,
+      "b": -467,
+      "u": -60.39999999999998,
+      "v": 2.1999999999999886,
+      "w": 5.5,
+      "source": "developer_site_plan",
+      "cls": "residential",
+      "name": "Sage Road"
+    },
+    {
+      "id": "tw2-sage-west",
+      "depth": 2.3228,
+      "i": 1322,
+      "j": 0,
+      "a": -269.1,
+      "b": -467,
+      "u": -60.39999999999998,
+      "v": 2.1999999999999886,
+      "w": 5.5,
+      "source": "developer_site_plan",
+      "cls": "residential",
+      "name": "Sage Road"
+    },
+    {
+      "id": "tw2-north-ave",
+      "depth": 2.3048,
+      "i": 1321,
+      "j": 2,
+      "a": -261.1,
+      "b": -606.2,
+      "u": 15.500000000000028,
+      "v": 51.5,
+      "w": 5.5,
+      "source": "developer_site_plan",
+      "cls": "residential",
+      "name": null
+    },
+    {
+      "id": "bm-kendal-drive",
+      "depth": 2.3954,
+      "i": 1310,
+      "j": 0,
+      "a": -938.1,
+      "b": -92.4,
+      "u": -10.299999999999955,
+      "v": 8.200000000000003,
+      "w": 5.5,
+      "source": "developer_site_plan",
+      "cls": "residential",
+      "name": "Kendal Drive"
+    },
+    {
+      "id": null,
+      "depth": 3.0597,
+      "i": 111,
+      "j": 11,
+      "a": -887.3,
+      "b": -43.6,
+      "u": 1.7999999999999545,
+      "v": 18.6,
+      "w": 6.8,
+      "source": "osm",
+      "cls": "tertiary",
+      "name": "Meadow Road"
+    },
+    {
+      "id": "bm-kendal-drive",
+      "depth": 0.6991,
+      "i": 1310,
+      "j": 8,
+      "a": -931,
+      "b": 8.1,
+      "u": 51.5,
+      "v": -10.7,
+      "w": 5.5,
+      "source": "developer_site_plan",
+      "cls": "residential",
+      "name": "Kendal Drive"
+    },
+    {
+      "id": "bm-kendal-drive",
+      "depth": 2.6297,
+      "i": 1310,
+      "j": 7,
+      "a": -976.6,
+      "b": 17.8,
+      "u": 45.60000000000002,
+      "v": -9.700000000000001,
+      "w": 5.5,
+      "source": "developer_site_plan",
+      "cls": "residential",
+      "name": "Kendal Drive"
+    },
+    {
+      "id": "bm-kendal-drive",
+      "depth": 2.014,
+      "i": 1310,
+      "j": 6,
+      "a": -989,
+      "b": 7.4,
+      "u": 12.399999999999977,
+      "v": 10.4,
+      "w": 5.5,
+      "source": "developer_site_plan",
+      "cls": "residential",
+      "name": "Kendal Drive"
+    },
+    {
+      "id": "bm-kendal-drive",
+      "depth": 2.2581,
+      "i": 1310,
+      "j": 0,
+      "a": -938.1,
+      "b": -92.4,
+      "u": -10.299999999999955,
+      "v": 8.200000000000003,
+      "w": 5.5,
+      "source": "developer_site_plan",
+      "cls": "residential",
+      "name": "Kendal Drive"
+    },
+    {
+      "id": "bm-middleham-road",
+      "depth": 1.3091,
+      "i": 1311,
+      "j": 1,
+      "a": -970.1,
+      "b": 28,
+      "u": 12.100000000000023,
+      "v": 27.1,
+      "w": 5.5,
+      "source": "developer_site_plan",
+      "cls": "residential",
+      "name": "Middleham Road"
+    },
+    {
+      "id": "bm-middleham-road",
+      "depth": 2.7326,
+      "i": 1311,
+      "j": 2,
+      "a": -958,
+      "b": 55.1,
+      "u": 16.100000000000023,
+      "v": 33.199999999999996,
+      "w": 5.5,
+      "source": "developer_site_plan",
+      "cls": "residential",
+      "name": "Middleham Road"
+    },
+    {
+      "id": "bm-middleham-road",
+      "depth": 2.5531,
+      "i": 1311,
+      "j": 2,
+      "a": -958,
+      "b": 55.1,
+      "u": 16.100000000000023,
+      "v": 33.199999999999996,
+      "w": 5.5,
+      "source": "developer_site_plan",
+      "cls": "residential",
+      "name": "Middleham Road"
+    },
+    {
+      "id": "bm-middleham-road",
+      "depth": 2.2376,
+      "i": 1311,
+      "j": 2,
+      "a": -958,
+      "b": 55.1,
+      "u": 16.100000000000023,
+      "v": 33.199999999999996,
+      "w": 5.5,
+      "source": "developer_site_plan",
+      "cls": "residential",
+      "name": "Middleham Road"
+    },
+    {
+      "id": "bm-middleham-road",
+      "depth": 0.8832,
+      "i": 1311,
+      "j": 3,
+      "a": -941.9,
+      "b": 88.3,
+      "u": 12.100000000000023,
+      "v": 21.200000000000003,
+      "w": 5.5,
+      "source": "developer_site_plan",
+      "cls": "residential",
+      "name": "Middleham Road"
+    },
+    {
+      "id": "bm-middleham-road",
+      "depth": 2.0162,
+      "i": 1311,
+      "j": 4,
+      "a": -929.8,
+      "b": 109.5,
+      "u": 36.39999999999998,
+      "v": -13.200000000000003,
+      "w": 5.5,
+      "source": "developer_site_plan",
+      "cls": "residential",
+      "name": "Middleham Road"
+    },
+    {
+      "id": "bm-middleham-road",
+      "depth": 1.3312,
+      "i": 1311,
+      "j": 4,
+      "a": -929.8,
+      "b": 109.5,
+      "u": 36.39999999999998,
+      "v": -13.200000000000003,
+      "w": 5.5,
+      "source": "developer_site_plan",
+      "cls": "residential",
+      "name": "Middleham Road"
+    },
+    {
+      "id": null,
+      "depth": 2.7863,
+      "i": 111,
+      "j": 9,
+      "a": -888.1,
+      "b": -83,
+      "u": -0.6999999999999318,
+      "v": 21.9,
+      "w": 6.8,
+      "source": "osm",
+      "cls": "tertiary",
+      "name": "Meadow Road"
+    },
+    {
+      "id": "bm-kendal-drive",
+      "depth": 0.1894,
+      "i": 1310,
+      "j": 2,
+      "a": -971.9,
+      "b": -83,
+      "u": -12,
+      "v": 10.700000000000003,
+      "w": 5.5,
+      "source": "developer_site_plan",
+      "cls": "residential",
+      "name": "Kendal Drive"
+    },
+    {
+      "id": null,
+      "depth": 3.0923,
+      "i": 111,
+      "j": 10,
+      "a": -888.8,
+      "b": -61.1,
+      "u": 1.5,
+      "v": 17.5,
+      "w": 6.8,
+      "source": "osm",
+      "cls": "tertiary",
+      "name": "Meadow Road"
+    },
+    {
+      "id": null,
+      "depth": 3.0328,
+      "i": 120,
+      "j": 11,
+      "a": -518.3,
+      "b": -176,
+      "u": 17.099999999999966,
+      "v": 8.400000000000006,
+      "w": 6.8,
+      "source": "osm",
+      "cls": "tertiary",
+      "name": "Meadow Road"
+    },
+    {
+      "id": "rg-north-loop",
+      "depth": 2.104,
+      "i": 1323,
+      "j": 3,
+      "a": -466.5,
+      "b": -450.9,
+      "u": 11.100000000000023,
+      "v": -26.600000000000023,
+      "w": 5.5,
+      "source": "developer_site_plan",
+      "cls": "residential",
+      "name": "Royal Gardens North Loop"
+    },
+    {
+      "id": "tw2-sage-west",
+      "depth": 1.711,
+      "i": 1322,
+      "j": 1,
+      "a": -329.5,
+      "b": -464.8,
+      "u": -20.100000000000023,
+      "v": 0.6999999999999886,
+      "w": 5.5,
+      "source": "developer_site_plan",
+      "cls": "residential",
+      "name": "Sage Road"
+    },
+    {
+      "id": "rg-ph2-west",
+      "depth": 1.8188,
+      "i": 1324,
+      "j": 3,
+      "a": -364.6,
+      "b": -437.5,
+      "u": 25.80000000000001,
+      "v": 0.8999999999999773,
+      "w": 5.5,
+      "source": "developer_site_plan",
+      "cls": "residential",
+      "name": null
+    },
+    {
+      "id": "rg-ph2-west",
+      "depth": 0.9776,
+      "i": 1324,
+      "j": 2,
+      "a": -400.6,
+      "b": -440,
+      "u": 36,
+      "v": 2.5,
+      "w": 5.5,
+      "source": "developer_site_plan",
+      "cls": "residential",
+      "name": null
+    },
+    {
+      "id": "rg-ph2-west",
+      "depth": 1.0729,
+      "i": 1324,
+      "j": 2,
+      "a": -400.6,
+      "b": -440,
+      "u": 36,
+      "v": 2.5,
+      "w": 5.5,
+      "source": "developer_site_plan",
+      "cls": "residential",
+      "name": null
+    },
+    {
+      "id": null,
+      "depth": 2.9799,
+      "i": 120,
+      "j": 11,
+      "a": -518.3,
+      "b": -176,
+      "u": 17.099999999999966,
+      "v": 8.400000000000006,
+      "w": 6.8,
+      "source": "osm",
+      "cls": "tertiary",
+      "name": "Meadow Road"
+    },
+    {
+      "id": null,
+      "depth": 1.1205,
+      "i": 120,
+      "j": 8,
+      "a": -583,
+      "b": -200.7,
+      "u": 6.899999999999977,
+      "v": 2.8999999999999773,
+      "w": 6.8,
+      "source": "osm",
+      "cls": "tertiary",
+      "name": "Meadow Road"
+    },
+    {
+      "id": null,
+      "depth": 1.874,
+      "i": 120,
+      "j": 9,
+      "a": -576.1,
+      "b": -197.8,
+      "u": 48.10000000000002,
+      "v": 20.100000000000023,
+      "w": 6.8,
+      "source": "osm",
+      "cls": "tertiary",
+      "name": "Meadow Road"
+    },
+    {
+      "id": null,
+      "depth": 2.7105,
+      "i": 120,
+      "j": 9,
+      "a": -576.1,
+      "b": -197.8,
+      "u": 48.10000000000002,
+      "v": 20.100000000000023,
+      "w": 6.8,
+      "source": "osm",
+      "cls": "tertiary",
+      "name": "Meadow Road"
+    },
+    {
+      "id": null,
+      "depth": 2.7284,
+      "i": 120,
+      "j": 10,
+      "a": -528,
+      "b": -177.7,
+      "u": 9.700000000000045,
+      "v": 1.6999999999999886,
+      "w": 6.8,
+      "source": "osm",
+      "cls": "tertiary",
+      "name": "Meadow Road"
+    },
+    {
+      "id": null,
+      "depth": 3.3961,
+      "i": 105,
+      "j": 0,
+      "a": -487,
+      "b": -155.6,
+      "u": 10.5,
+      "v": -0.8000000000000114,
+      "w": 6.8,
+      "source": "osm",
+      "cls": "tertiary",
+      "name": null
+    },
+    {
+      "id": "rg-north-loop",
+      "depth": 1.3277,
+      "i": 1323,
+      "j": 0,
+      "a": -543.5,
+      "b": -420.5,
+      "u": 12.299999999999955,
+      "v": -6.699999999999989,
+      "w": 5.5,
+      "source": "developer_site_plan",
+      "cls": "residential",
+      "name": "Royal Gardens North Loop"
+    },
+    {
+      "id": "rg-north-loop",
+      "depth": 1.1001,
+      "i": 1323,
+      "j": 1,
+      "a": -531.2,
+      "b": -427.2,
+      "u": 37.80000000000007,
+      "v": -14.5,
+      "w": 5.5,
+      "source": "developer_site_plan",
+      "cls": "residential",
+      "name": "Royal Gardens North Loop"
+    },
+    {
+      "id": null,
+      "depth": 3.0296,
+      "i": 105,
+      "j": 1,
+      "a": -476.5,
+      "b": -156.4,
+      "u": 26.19999999999999,
+      "v": 6.200000000000017,
+      "w": 6.8,
+      "source": "osm",
+      "cls": "tertiary",
+      "name": null
+    },
+    {
+      "id": "rg-north-loop",
+      "depth": 1.3159,
+      "i": 1323,
+      "j": 1,
+      "a": -531.2,
+      "b": -427.2,
+      "u": 37.80000000000007,
+      "v": -14.5,
+      "w": 5.5,
+      "source": "developer_site_plan",
+      "cls": "residential",
+      "name": "Royal Gardens North Loop"
+    },
+    {
+      "id": "rg-north-loop",
+      "depth": 2.5144,
+      "i": 1323,
+      "j": 2,
+      "a": -493.4,
+      "b": -441.7,
+      "u": 26.899999999999977,
+      "v": -9.199999999999989,
+      "w": 5.5,
+      "source": "developer_site_plan",
+      "cls": "residential",
+      "name": "Royal Gardens North Loop"
+    },
+    {
+      "id": "rg-north-loop",
+      "depth": 1.5472,
+      "i": 1323,
+      "j": 2,
+      "a": -493.4,
+      "b": -441.7,
+      "u": 26.899999999999977,
+      "v": -9.199999999999989,
+      "w": 5.5,
+      "source": "developer_site_plan",
+      "cls": "residential",
+      "name": "Royal Gardens North Loop"
+    },
+    {
+      "id": "rg-north-loop",
+      "depth": 2.0123,
+      "i": 1323,
+      "j": 3,
+      "a": -466.5,
+      "b": -450.9,
+      "u": 11.100000000000023,
+      "v": -26.600000000000023,
+      "w": 5.5,
+      "source": "developer_site_plan",
+      "cls": "residential",
+      "name": "Royal Gardens North Loop"
+    },
+    {
+      "id": "v32-oregano-way",
+      "depth": 2.058,
+      "i": 1326,
+      "j": 0,
+      "a": -658.2,
+      "b": -132.1,
+      "u": 32.90000000000009,
+      "v": 3,
+      "w": 5.5,
+      "source": "developer_site_plan",
+      "cls": "residential",
+      "name": "Oregano Way"
+    },
+    {
+      "id": "v32-thyme-walk",
+      "depth": 2.706,
+      "i": 1330,
+      "j": 0,
+      "a": -552.7,
+      "b": -115.4,
+      "u": -7.699999999999932,
+      "v": 26.60000000000001,
+      "w": 5.5,
+      "source": "developer_site_plan",
+      "cls": "residential",
+      "name": "Thyme Walk"
+    },
+    {
+      "id": "v32-chicory-way",
+      "depth": 1.5527,
+      "i": 1329,
+      "j": 0,
+      "a": -636.8,
+      "b": -86.1,
+      "u": 37.09999999999991,
+      "v": 3.799999999999997,
+      "w": 5.5,
+      "source": "developer_site_plan",
+      "cls": "residential",
+      "name": "Chicory Way"
+    },
+    {
+      "id": "v32-brookside-road",
+      "depth": 0.4643,
+      "i": 1333,
+      "j": 3,
+      "a": -537.1,
+      "b": -82.7,
+      "u": -7.699999999999932,
+      "v": 29.400000000000006,
+      "w": 6.8,
+      "source": "developer_site_plan",
+      "cls": "tertiary",
+      "name": "Brookside Road"
+    },
+    {
+      "id": "v32-elderflower-walk",
+      "depth": 1.0501,
+      "i": 1332,
+      "j": 0,
+      "a": -678.1,
+      "b": -59.7,
+      "u": 34.30000000000007,
+      "v": 5.100000000000001,
+      "w": 5.5,
+      "source": "developer_site_plan",
+      "cls": "residential",
+      "name": "Elderflower Walk"
+    },
+    {
+      "id": "v32-thyme-walk",
+      "depth": 2.6853,
+      "i": 1330,
+      "j": 1,
+      "a": -560.4,
+      "b": -88.8,
+      "u": -8.899999999999977,
+      "v": 23.799999999999997,
+      "w": 5.5,
+      "source": "developer_site_plan",
+      "cls": "residential",
+      "name": "Thyme Walk"
+    },
+    {
+      "id": "v32-elderflower-walk",
+      "depth": 0.1043,
+      "i": 1332,
+      "j": 1,
+      "a": -643.8,
+      "b": -54.6,
+      "u": 32.59999999999991,
+      "v": 13.300000000000004,
+      "w": 5.5,
+      "source": "developer_site_plan",
+      "cls": "residential",
+      "name": "Elderflower Walk"
+    },
+    {
+      "id": "v32-lovage-drive",
+      "depth": 1.8812,
+      "i": 1327,
+      "j": 2,
+      "a": -640.6,
+      "b": -71.7,
+      "u": -6.2999999999999545,
+      "v": 29.400000000000006,
+      "w": 5.5,
+      "source": "developer_site_plan",
+      "cls": "residential",
+      "name": "Lovage Drive"
+    },
+    {
+      "id": "v32-sorrel-lane",
+      "depth": 0.5817,
+      "i": 1325,
+      "j": 3,
+      "a": -678.1,
+      "b": -59.7,
+      "u": -5,
+      "v": 32.900000000000006,
+      "w": 5.5,
+      "source": "developer_site_plan",
+      "cls": "residential",
+      "name": "Sorrel Lane"
+    },
+    {
+      "id": "v32-sorrel-lane",
+      "depth": 1.8312,
+      "i": 1325,
+      "j": 3,
+      "a": -678.1,
+      "b": -59.7,
+      "u": -5,
+      "v": 32.900000000000006,
+      "w": 5.5,
+      "source": "developer_site_plan",
+      "cls": "residential",
+      "name": "Sorrel Lane"
+    },
+    {
+      "id": "gv-east-spine",
+      "depth": 2.082,
+      "i": 1312,
+      "j": 0,
+      "a": -536.1,
+      "b": -12.2,
+      "u": 2.300000000000068,
+      "v": 30.5,
+      "w": 6.8,
+      "source": "developer_site_plan",
+      "cls": "tertiary",
+      "name": "Greenway View Spine Road"
+    },
+    {
+      "id": "v32-oregano-way",
+      "depth": 1.0948,
+      "i": 1326,
+      "j": 3,
+      "a": -552.7,
+      "b": -115.4,
+      "u": 23.200000000000045,
+      "v": 6.800000000000011,
+      "w": 5.5,
+      "source": "developer_site_plan",
+      "cls": "residential",
+      "name": "Oregano Way"
+    },
+    {
+      "id": null,
+      "depth": 2.08,
+      "i": 103,
+      "j": 12,
+      "a": -329.4,
+      "b": -465,
+      "u": -5.300000000000011,
+      "v": -43.5,
+      "w": 6.8,
+      "source": "osm",
+      "cls": "tertiary",
+      "name": "Fisherswood Road"
+    },
+    {
+      "id": null,
+      "depth": 1.1735,
+      "i": 371,
+      "j": 1,
+      "a": -308.6,
+      "b": -314.1,
+      "u": 12.100000000000023,
+      "v": -31.5,
+      "w": 5.5,
+      "source": "osm",
+      "cls": "residential",
+      "name": "Copper Close"
+    },
+    {
+      "id": null,
+      "depth": 0.3536,
+      "i": 103,
+      "j": 6,
+      "a": -383.3,
+      "b": -286.8,
+      "u": 29.19999999999999,
+      "v": -63.39999999999998,
+      "w": 6.8,
+      "source": "osm",
+      "cls": "tertiary",
+      "name": "Fisherswood Road"
+    },
+    {
+      "id": null,
+      "depth": 0.8367,
+      "i": 104,
+      "j": 15,
+      "a": -373.2,
+      "b": -283,
+      "u": -10.100000000000023,
+      "v": -3.8000000000000114,
+      "w": 5.5,
+      "source": "osm",
+      "cls": "residential",
+      "name": "Orchid Way"
+    },
+    {
+      "id": null,
+      "depth": 1.2575,
+      "i": 388,
+      "j": 0,
+      "a": -298.1,
+      "b": -263,
+      "u": -22.399999999999977,
+      "v": -9.300000000000011,
+      "w": 2.6,
+      "source": "osm",
+      "cls": "service",
+      "name": null
+    },
+    {
+      "id": null,
+      "depth": 2.1154,
+      "i": 104,
+      "j": 12,
+      "a": -317.5,
+      "b": -257.3,
+      "u": -7.600000000000023,
+      "v": -5.199999999999989,
+      "w": 5.5,
+      "source": "osm",
+      "cls": "residential",
+      "name": "Orchid Way"
+    },
+    {
+      "id": null,
+      "depth": 0.8121,
+      "i": 361,
+      "j": 0,
+      "a": -323.8,
+      "b": -232.6,
+      "u": -50.599999999999966,
+      "v": -20.5,
+      "w": 2.6,
+      "source": "osm",
+      "cls": "service",
+      "name": null
+    },
+    {
+      "id": null,
+      "depth": 1.2683,
+      "i": 104,
+      "j": 10,
+      "a": -287,
+      "b": -244.9,
+      "u": -21.30000000000001,
+      "v": -8.099999999999994,
+      "w": 5.5,
+      "source": "osm",
+      "cls": "residential",
+      "name": "Orchid Way"
+    },
+    {
+      "id": null,
+      "depth": 1.9516,
+      "i": 104,
+      "j": 4,
+      "a": -184.5,
+      "b": -246.7,
+      "u": -23.400000000000006,
+      "v": 7.199999999999989,
+      "w": 5.5,
+      "source": "osm",
+      "cls": "residential",
+      "name": "Orchid Way"
+    },
+    {
+      "id": null,
+      "depth": 0.9389,
+      "i": 104,
+      "j": 10,
+      "a": -287,
+      "b": -244.9,
+      "u": -21.30000000000001,
+      "v": -8.099999999999994,
+      "w": 5.5,
+      "source": "osm",
+      "cls": "residential",
+      "name": "Orchid Way"
+    },
+    {
+      "id": null,
+      "depth": 1.8943,
+      "i": 372,
+      "j": 0,
+      "a": -345.4,
+      "b": -371.9,
+      "u": 42.799999999999955,
+      "v": 14.699999999999989,
+      "w": 5.5,
+      "source": "osm",
+      "cls": "residential",
+      "name": "Violet Road"
+    },
+    {
+      "id": null,
+      "depth": 1.4558,
+      "i": 103,
+      "j": 7,
+      "a": -354.1,
+      "b": -350.2,
+      "u": 8.700000000000045,
+      "v": -21.69999999999999,
+      "w": 6.8,
+      "source": "osm",
+      "cls": "tertiary",
+      "name": "Fisherswood Road"
+    },
+    {
+      "id": null,
+      "depth": 1.1987,
+      "i": 103,
+      "j": 6,
+      "a": -383.3,
+      "b": -286.8,
+      "u": 29.19999999999999,
+      "v": -63.39999999999998,
+      "w": 6.8,
+      "source": "osm",
+      "cls": "tertiary",
+      "name": "Fisherswood Road"
+    },
+    {
+      "id": "tc-service-loop",
+      "depth": 0.109,
+      "i": 1308,
+      "j": 4,
+      "a": -273.7,
+      "b": 31.4,
+      "u": 24.69999999999999,
+      "v": -82.6,
+      "w": 7.4,
+      "source": "developer_site_plan",
+      "cls": "planned_primary",
+      "name": null
+    }
+  ],
+  "shifts": [
+    {
+      "id": "V2-DWH-R6R7-1",
+      "deltaM": 0
+    },
+    {
+      "id": "V2-DWH-R6R7-2",
+      "deltaM": 0
+    },
+    {
+      "id": "V2-DWH-R6R7-3",
+      "deltaM": 0
+    },
+    {
+      "id": "V2-DWH-R6R7-4",
+      "deltaM": 0
+    },
+    {
+      "id": "V2-DWH-R6R7-5",
+      "deltaM": 0
+    },
+    {
+      "id": "V2-DWH-R6R7-6",
+      "deltaM": 0
+    },
+    {
+      "id": "V2-DWH-R6R7-7",
+      "deltaM": 0
+    },
+    {
+      "id": "V2-DWH-R6R7-8",
+      "deltaM": 0
+    },
+    {
+      "id": "V2-DWH-R6R7-9",
+      "deltaM": 0
+    },
+    {
+      "id": "V2-DWH-R6R7-10",
+      "deltaM": 0
+    },
+    {
+      "id": "V2-DWH-R6R7-11",
+      "deltaM": 0
+    },
+    {
+      "id": "V2-DWH-R6R7-12",
+      "deltaM": 0
+    },
+    {
+      "id": "V2-DWH-R6R7-13",
+      "deltaM": 0
+    },
+    {
+      "id": "V2-DWH-R6R7-14",
+      "deltaM": 0
+    },
+    {
+      "id": "V2-DWH-R6R7-15",
+      "deltaM": 0
+    },
+    {
+      "id": "V2-DWH-R6R7-16",
+      "deltaM": 0
+    },
+    {
+      "id": "V2-DWH-R6R7-17",
+      "deltaM": 0
+    },
+    {
+      "id": "V2-DWH-R6R7-18",
+      "deltaM": 0
+    },
+    {
+      "id": "V2-DWH-R6R7-19",
+      "deltaM": 0
+    },
+    {
+      "id": "V2-DWH-R6R7-20",
+      "deltaM": 0
+    },
+    {
+      "id": "V2-DWH-R6R7-21",
+      "deltaM": 0
+    },
+    {
+      "id": "V2-DWH-R6R7-22",
+      "deltaM": 0
+    },
+    {
+      "id": "V2-DWH-R6R7-23",
+      "deltaM": 0
+    },
+    {
+      "id": "V2-DWH-R6R7-24",
+      "deltaM": 0
+    },
+    {
+      "id": "V2-DWH-R6R7-25",
+      "deltaM": 0
+    },
+    {
+      "id": "V2-DWH-R6R7-26",
+      "deltaM": 0
+    },
+    {
+      "id": "V2-DWH-R6R7-27",
+      "deltaM": 0
+    },
+    {
+      "id": "V2-DWH-R6R7-28",
+      "deltaM": 0
+    },
+    {
+      "id": "V2-DWH-R6R7-29",
+      "deltaM": 0
+    },
+    {
+      "id": "V2-DWH-R6R7-30",
+      "deltaM": 0
+    },
+    {
+      "id": "V2-DWH-R6R7-31",
+      "deltaM": 0
+    },
+    {
+      "id": "V2-DWH-R6R7-32",
+      "deltaM": 0
+    },
+    {
+      "id": "V2-DWH-R6R7-33",
+      "deltaM": 0
+    },
+    {
+      "id": "V2-DWH-R6R7-34",
+      "deltaM": 0
+    },
+    {
+      "id": "V2-DWH-R6R7-35",
+      "deltaM": 0
+    },
+    {
+      "id": "V2-DWH-R6R7-36",
+      "deltaM": 0
+    },
+    {
+      "id": "V2-DWH-R6R7-37",
+      "deltaM": 0
+    },
+    {
+      "id": "V2-DWH-R6R7-38",
+      "deltaM": 0
+    },
+    {
+      "id": "V2-DWH-R6R7-39",
+      "deltaM": 0
+    },
+    {
+      "id": "V2-DWH-R6R7-40",
+      "deltaM": 0
+    },
+    {
+      "id": "V2-DWH-R6R7-41",
+      "deltaM": 0
+    },
+    {
+      "id": "V2-DWH-R6R7-42",
+      "deltaM": 0
+    },
+    {
+      "id": "V2-DWH-R6R7-43",
+      "deltaM": 0
+    },
+    {
+      "id": "V2-DWH-R6R7-44",
+      "deltaM": 0
+    },
+    {
+      "id": "V2-DWH-R6R7-45",
+      "deltaM": 0
+    },
+    {
+      "id": "V2-DWH-R6R7-46",
+      "deltaM": 0
+    },
+    {
+      "id": "V2-DWH-R6R7-47",
+      "deltaM": 0
+    },
+    {
+      "id": "V2-DWH-R6R7-48",
+      "deltaM": 0
+    },
+    {
+      "id": "V2-DWH-R6R7-49",
+      "deltaM": 0
+    },
+    {
+      "id": "V2-DWH-R6R7-50",
+      "deltaM": 0
+    },
+    {
+      "id": "V2-DWH-R6R7-51",
+      "deltaM": 0
+    },
+    {
+      "id": "V2-DWH-R6R7-52",
+      "deltaM": 0
+    },
+    {
+      "id": "V2-DWH-R6R7-53",
+      "deltaM": 0
+    },
+    {
+      "id": "V2-DWH-R6R7-54",
+      "deltaM": 0
+    },
+    {
+      "id": "V2-DWH-R6R7-55",
+      "deltaM": 0
+    },
+    {
+      "id": "V2-DWH-R6R7-56",
+      "deltaM": 0
+    },
+    {
+      "id": "V2-DWH-R6R7-57",
+      "deltaM": 0
+    },
+    {
+      "id": "V2-DWH-R6R7-58",
+      "deltaM": 0
+    },
+    {
+      "id": "V2-DWH-R6R7-59",
+      "deltaM": 0
+    },
+    {
+      "id": "V2-DWH-R6R7-60",
+      "deltaM": 0
+    },
+    {
+      "id": "V2-DWH-R6R7-61",
+      "deltaM": 0
+    },
+    {
+      "id": "V2-DWH-R6R7-62",
+      "deltaM": 0
+    },
+    {
+      "id": "V2-DWH-R6R7-63",
+      "deltaM": 0
+    },
+    {
+      "id": "V2-DWH-R6R7-64",
+      "deltaM": 0
+    },
+    {
+      "id": "V2-DWH-R6R7-65",
+      "deltaM": 0
+    },
+    {
+      "id": "V2-DWH-R6R7-66",
+      "deltaM": 0
+    },
+    {
+      "id": "V2-DWH-R1A-1",
+      "deltaM": 0
+    },
+    {
+      "id": "V2-DWH-R1A-2",
+      "deltaM": 0
+    },
+    {
+      "id": "V2-DWH-R1A-3",
+      "deltaM": 0
+    },
+    {
+      "id": "V2-DWH-R1A-4",
+      "deltaM": 0
+    },
+    {
+      "id": "V2-DWH-R1A-5",
+      "deltaM": 0
+    },
+    {
+      "id": "V2-DWH-R1A-6",
+      "deltaM": 0
+    },
+    {
+      "id": "V2-DWH-R1A-7",
+      "deltaM": 0
+    },
+    {
+      "id": "V2-DWH-R1A-8",
+      "deltaM": 0
+    },
+    {
+      "id": "V2-DWH-R1A-9",
+      "deltaM": 0
+    },
+    {
+      "id": "V2-DWH-R1A-10",
+      "deltaM": 0
+    },
+    {
+      "id": "V2-DWH-R1A-11",
+      "deltaM": 0
+    },
+    {
+      "id": "V2-DWH-R1A-12",
+      "deltaM": 0
+    },
+    {
+      "id": "V2-DWH-R1A-13",
+      "deltaM": 0
+    },
+    {
+      "id": "V2-DWH-R1A-14",
+      "deltaM": 0
+    },
+    {
+      "id": "V2-DWH-R1A-15",
+      "deltaM": 0
+    },
+    {
+      "id": "V2-DWH-R1A-16",
+      "deltaM": 0
+    },
+    {
+      "id": "V2-DWH-R1A-17",
+      "deltaM": 0
+    },
+    {
+      "id": "V2-DWH-R1A-18",
+      "deltaM": 0
+    }
+  ]
+}

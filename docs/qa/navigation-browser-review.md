@@ -1,0 +1,151 @@
+# Location navigation browser review
+
+Tested the built static site with headless Chromium at 390 × 844 and
+1440 × 844. WebGL used SwiftShader. Both WebGL and forced SVG were
+exercised at each size.
+
+The location picker selected Cromwell Place, Greenway View and
+Tilia · Greenway View in sequence. The breadcrumb showed the village,
+development and developer. Browser Back returned to Greenway View.
+No page errors were observed. Indicative fences were off on initial load.
+
+The SVG run used touch emulation at 390px. Selection was driven through
+the browser automation API. Physical touch, screen-reader operation and
+GPU-specific rendering remain unverified. Camera padding and label
+legibility still need visual checks at the target device scale.
+
+After the review, extent fitting was adjusted to expand camera distance
+and orthographic height for portrait aspect ratios. The scale calculation
+has a unit test. Physical-device framing remains to be checked.
+
+## Live SVG review · 30 December 2026
+
+On the deployed site at 1200 × 800, followed Whole town → Cromwell Place
+→ Greenway View → Tilia. Selected Plot 52; its details panel opened with
+the developer, illustrative-plan note, unknown price state and publisher
+reference visible. Browser Back returned to the Tilia parcel and cleared
+the plot selection. Whole Town reset returned to the town extent and
+removed the selected plot from the URL. The village and development
+breadcrumbs updated at each step.
+
+This review used the SVG fallback (`fallback=svg`) in Chrome. It confirms
+the live selection and history flow at this desktop size. It does not
+cover WebGL, 390 × 844 or 1440 × 844 live rendering, physical touch,
+screen-reader use or GPU-specific output; existing automated checks still
+cover both target viewport widths.
+
+## Deployed SVG desktop details and keyboard review · 30 December 2026
+
+At the visible Cloud Chrome window size of 1180 × 740, opened the deployed
+source-plans route and selected Plot 476 with Tab then Enter. The plot card
+remained visible at the lower right with the plot name, asking-price date,
+source-revision caveat, publisher link, representative-image note and
+“Publisher link only” status. The parcel label and card text were readable at
+this size. Tab moved through the development selector, Whole Town and
+breadcrumb controls, plot selector and Indicative fences checkbox. The active
+control displayed a visible focus outline. This is a keyboard and desktop
+layout check in Chrome's SVG fallback; it does not establish screen-reader
+semantics, physical-touch usability, other viewport sizes or WebGL rendering.
+
+With Plot 476 still selected, toggled Indicative fences on and off using the
+focused checkbox's Space key. The displayed garden-edge lines appeared with
+the option on and disappeared when it was cleared; the plot selection, card
+and camera extent stayed in place. This verifies SVG visibility and state
+restoration only. It does not test whether visible fences obstruct a WebGL
+walk or whether open paths and crossings remain traversable.
+
+## Live 3D route check · 30 December 2026
+
+Opened the deployed source-plans route with `dim=3d` in the cloud browser.
+The app logged that Three.js could not create a WebGL context: the browser
+reported `GL_VENDOR = Disabled`, `GL_RENDERER = Disabled`, and `Sandboxed =
+yes`, followed by the app's “WebGL unavailable, mounting interactive 2D SVG
+map fallback” warning. The route therefore displayed the 2D fallback and did
+not exercise walking, camera motion, collision, or frame timing. This is a
+browser capability limit, not evidence that the production WebGL path fails
+in a GPU-enabled browser. Repeat the N2 walk and timing review in a browser
+with WebGL enabled, then on a physical device.
+
+## SwiftShader responsive and walk check · 30 December 2026
+
+Ran headless Chromium with SwiftShader against the local built application at
+390 × 844 and 1440 × 844. WebGL contexts mounted at both sizes, with no page
+errors. Before the mobile fix, the 390 px top bar had a 366 px panel while its
+controls extended to x=401. The controls now wrap inside the panel; the
+document remains 390 px wide and the Sources & Inventory button ends at x=367.
+Desktop controls remain within the 1416 px panel.
+
+Starting Walk with no selected plot previously spawned at the town camera
+target on Cedarwood Circle, despite showing the Plot 476 shortcut. The walk
+target now defaults to `V2-BARRATT-476`; the browser HUD reported Alder Street
+at both viewport sizes. Exit restored the non-walking UI and the URL without
+page errors. The new resolver regression covers selected-plot priority,
+Plot 476 default, and no-match behavior.
+
+The full WebGL navigation flow also passed at both sizes: Whole town →
+Cromwell Place → Greenway View → Tilia → Plot 52 → browser Back → Reset.
+Back returned to Tilia and cleared the plot selection. Reset returned to
+Whole town. The mobile detail sheet initially intercepted the bottom-right
+Reset button; reserving an 88 px lower strip for the HUD made the control
+tappable with the details panel open.
+
+The software renderer produced only two to three animation frames over 1.8 s
+in this environment. Treat that as a SwiftShader limitation and do not infer
+physical-device performance. Walking past 475, live fence-toggle collisions,
+and device frame timing still need a GPU-enabled physical-device review.
+
+## Deployed `ab24b8e` mobile smoke · 30 December 2026
+
+After Pages run 316 succeeded, opened the deployed Plot 52 deep link at
+390 × 844 using SwiftShader. WebGL mounted; the detail sheet showed Plot 52;
+the Reset button was the topmost hit target with the sheet open. Reset returned
+to Whole town. Walk then opened with Alder Street in the HUD and exited without
+page errors. This verifies the deployed mobile layout and start/exit path, not
+physical-device performance.
+
+
+## Live Pages browser availability check · 30 December 2026
+
+Revisited the deployed Wixams map in Cloud Chrome at the source-plans route. The visible page mounted the 2D SVG fallback; a read-only capability probe reported no WebGL context and zero canvases. The live walking HUD and renderer-level fence toggle were unavailable in this browser. Do not count this as a passed live-walk check or a deployed WebGL failure. The existing SwiftShader start/exit and collision tests remain useful software-renderer evidence, while a GPU-enabled browser/device is still needed for moving-camera and live fence-collision review.
+
+## Navigation regression refresh · 31 December 2026
+
+Ran `scripts/check-navigation-browser.mjs` against the built app at code
+commit `55dac5e`. Chromium passed SVG fallback and WebGL-with-SwiftShader at
+390 × 844 and 1440 × 844. At both sizes it completed Whole town → Cromwell
+Place → Greenway View → Tilia → Back → Forward → reload → reset → Back.
+The final picker, breadcrumb and URL state agreed; the mobile detail sheet
+stayed below the selected map centre; and there were no page errors.
+
+These are automated browser checks. The 390 px context emulates touch and
+does not establish physical-touch or screen-reader acceptance. SwiftShader is
+a software renderer, not a GPU performance check. Saved captures:
+
+| Renderer | 390 × 844 | 1440 × 844 |
+| --- | --- | --- |
+| SVG | [capture](navigation-swiftshader-2026-12-31/svg-390.png) | [capture](navigation-swiftshader-2026-12-31/svg-1440.png) |
+| WebGL / SwiftShader | [capture](navigation-swiftshader-2026-12-31/webgl-390.png) | [capture](navigation-swiftshader-2026-12-31/webgl-1440.png) |
+
+The separate [walk recheck](source-plan-walk.md)
+covered Plot 476 and a Cromwell terrace with indicative edges toggled before
+entry. Its stepped captures verify restoration and show sampled street views;
+they do not test continuous motion or fence collisions.
+
+
+## Live R8–R9 private garden overlay review · 31 December 2026, 19:06 UTC
+
+On the deployed SVG route at a 1200 × 864 browser window, selected Willow
+Grove → Barratt Homes → Parcels R8–R9 → Plot 148. Before the display fix,
+private garden fills remained visible when the “Indicative plot edges” control
+was off. After the update, `fences=0` hides private garden fills and edge
+marks while public greens and water remain visible. Enabling the control
+shows the indicative garden shapes and edge traces; disabling it hides both
+again without changing the selected plot, detail card or camera extent.
+
+The card showed the plot type, dated asking observation, source note,
+publisher floor-plan link and publisher-only rights caveat. This was a
+desktop 2D SVG fallback check. It verifies the display toggle and navigation,
+not garden boundary accuracy, WebGL, GPU-specific output, physical touch or
+screen-reader behavior. Pages run [524](https://github.com/cenzwong/wixams-3d/actions/runs/53022135448)
+passed the data check, full suite, build and deployment; Navigation browser
+run [28](https://github.com/cenzwong/wixams-3d/actions/runs/53022135407) passed.

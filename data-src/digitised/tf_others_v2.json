@@ -1,0 +1,258 @@
+{
+  "abbey": {
+    "a": 0.2499166,
+    "b": 0.0135306,
+    "tx": -600.582,
+    "ty": -614.173,
+    "scale": 0.250283,
+    "rotationDeg": 3.099,
+    "rmseM": 8.97,
+    "maxFitResidualM": 12.6,
+    "fitResidualsM": [
+      12.6,
+      2.22,
+      10.84,
+      6.41,
+      5.19,
+      11.56
+    ],
+    "gcpCount": 6,
+    "dof": 8,
+    "fitLabels": [
+      "EM_MV",
+      "EM_ML",
+      "EM_FW",
+      "HG_MV",
+      "HG_ML",
+      "GR_FW"
+    ],
+    "checkCount": 3,
+    "independentCheckRmseM": 11.07,
+    "maxCheckResidualM": 14.76,
+    "checkDetails": [
+      {
+        "label": "GR_EM",
+        "errM": 8.28,
+        "pred": [
+          -482.9,
+          -250.6
+        ],
+        "obs": [
+          -483.3,
+          -258.9
+        ]
+      },
+      {
+        "label": "GR_M",
+        "errM": 9.01,
+        "pred": [
+          -504.2,
+          -209.2
+        ],
+        "obs": [
+          -505.1,
+          -200.2
+        ]
+      },
+      {
+        "label": "MV_N",
+        "errM": 14.76,
+        "pred": [
+          -533.3,
+          -412.5
+        ],
+        "obs": [
+          -537.4,
+          -426.7
+        ]
+      }
+    ]
+  },
+  "bellway": {
+    "a": 0.1684359,
+    "b": 0.0037097,
+    "tx": -1031.486,
+    "ty": -191.719,
+    "scale": 0.168477,
+    "rotationDeg": 1.262,
+    "rmseM": 4.59,
+    "maxFitResidualM": 6.75,
+    "fitResidualsM": [
+      2.86,
+      1.51,
+      6.75,
+      6.39,
+      2.92
+    ],
+    "gcpCount": 5,
+    "dof": 6,
+    "fitLabels": [
+      "BW_N",
+      "BW_MID",
+      "BW_LOW",
+      "BW_INN",
+      "BW_SE"
+    ],
+    "checkCount": 3,
+    "independentCheckRmseM": 26.61,
+    "maxCheckResidualM": 31.12,
+    "checkDetails": [
+      {
+        "label": "BW_W",
+        "errM": 31.12,
+        "pred": [
+          -982.5,
+          19.2
+        ],
+        "obs": [
+          -1005.2,
+          40.5
+        ]
+      },
+      {
+        "label": "BW_B1",
+        "errM": 20.73,
+        "pred": [
+          -942.8,
+          -24.6
+        ],
+        "obs": [
+          -947.8,
+          -4.5
+        ]
+      },
+      {
+        "label": "BW_B2",
+        "errM": 26.96,
+        "pred": [
+          -946.8,
+          -97.2
+        ],
+        "obs": [
+          -950.7,
+          -70.5
+        ]
+      }
+    ]
+  },
+  "tw1": {
+    "a": 0.2527729,
+    "b": -0.0075779,
+    "tx": -455.333,
+    "ty": -607.833,
+    "scale": 0.252887,
+    "rotationDeg": -1.717,
+    "rmseM": 19.16,
+    "maxFitResidualM": 29.34,
+    "fitResidualsM": [
+      26.56,
+      29.34,
+      15.61,
+      4.35,
+      2.61
+    ],
+    "gcpCount": 5,
+    "dof": 6,
+    "fitLabels": [
+      "FW_VL",
+      "FW_OR",
+      "OR_SP",
+      "VL_SP",
+      "VL_VA"
+    ],
+    "checkCount": 2,
+    "independentCheckRmseM": 39.09,
+    "maxCheckResidualM": 54.94,
+    "checkDetails": [
+      {
+        "label": "VA_SG",
+        "errM": 54.94,
+        "pred": [
+          -322.9,
+          -476.4
+        ],
+        "obs": [
+          -268.8,
+          -466.7
+        ]
+      },
+      {
+        "label": "COPPER",
+        "errM": 6.11,
+        "pred": [
+          -305.7,
+          -308.7
+        ],
+        "obs": [
+          -308.6,
+          -314.1
+        ]
+      }
+    ]
+  },
+  "tw2": {
+    "a": 0.181946,
+    "b": -0.0035442,
+    "tx": -489.697,
+    "ty": -694.397,
+    "scale": 0.181981,
+    "rotationDeg": -1.116,
+    "rmseM": 19.02,
+    "maxFitResidualM": 22.66,
+    "fitResidualsM": [
+      10.0,
+      20.06,
+      22.66,
+      19.61,
+      20.23
+    ],
+    "gcpCount": 5,
+    "dof": 6,
+    "fitLabels": [
+      "VA_SG",
+      "VA_MH",
+      "MH_N",
+      "MH_W",
+      "SG_W"
+    ],
+    "checkCount": 2,
+    "independentCheckRmseM": 47.19,
+    "maxCheckResidualM": 63.38,
+    "checkDetails": [
+      {
+        "label": "CRIM",
+        "errM": 20.89,
+        "pred": [
+          -266.5,
+          -541.3
+        ],
+        "obs": [
+          -249.1,
+          -552.9
+        ]
+      },
+      {
+        "label": "VL_SP",
+        "errM": 63.38,
+        "pred": [
+          -268.3,
+          -403.8
+        ],
+        "obs": [
+          -250.6,
+          -343.0
+        ]
+      }
+    ]
+  },
+  "barratt_31_2b_2048": {
+    "method": "2D similarity fit to 10 Barratt Parcel 3.1 (2B) plot GCPs anchored to Hazel Rd / Alder St continuity with Parcel 3.1 (1B)",
+    "a": 0.1459779,
+    "b": -0.0274874,
+    "tx": -330.127,
+    "ty": 322.599,
+    "scale": 0.148543,
+    "rotationDeg": -10.66,
+    "rmseM": 4.77
+  }
+}

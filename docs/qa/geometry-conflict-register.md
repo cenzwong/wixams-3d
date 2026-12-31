@@ -1,0 +1,30 @@
+# Geometry conflict register
+
+Generated from the geometry audit. A conflict is a detection, not proof of a construction error.
+Resolve only against a legible, matching revision with identifiable plots and roads.
+Shared-wall contacts classified separately by the audit are excluded.
+
+## Building overlaps
+
+| Records | Area m² | Source plans | Evidence needed |
+| --- | ---: | --- | --- |
+| V3-GW-HOPKINS-10 / V3-GW-HOPKINS-12 | 10.7 | [v3-tilia-hopkins-greenway-view-2025](https://www.hopkinshomes.co.uk/media/kbch2doy/greenway-view-site-map-clean-2.jpg) / [v3-tilia-hopkins-greenway-view-2025](https://www.hopkinshomes.co.uk/media/kbch2doy/greenway-view-site-map-clean-2.jpg) | Blocked on roof identity: confirm the Brundon and Southorpe against a plot-level drawing; nearby parking labels are ambiguous. |
+| V3-GW-HOPKINS-10 / V3-GW-HOPKINS-9 | 8.18 | [v3-tilia-hopkins-greenway-view-2025](https://www.hopkinshomes.co.uk/media/kbch2doy/greenway-view-site-map-clean-2.jpg) / [v3-tilia-hopkins-greenway-view-2025](https://www.hopkinshomes.co.uk/media/kbch2doy/greenway-view-site-map-clean-2.jpg) | Blocked on roof identity: confirm the Brundon and Lynford against a plot-level drawing; nearby parking labels are ambiguous. |
+| V3-GW-AFF-88 / V3-GW-AFF-91 | 0.64 | [v3-tilia-hopkins-greenway-view-2025](https://www.hopkinshomes.co.uk/media/kbch2doy/greenway-view-site-map-clean-2.jpg) / [v3-tilia-hopkins-greenway-view-2025](https://www.hopkinshomes.co.uk/media/kbch2doy/greenway-view-site-map-clean-2.jpg) | Blocked on source registration: the projected edges fall across the pale garden and road corner on the joint sheet. Reconcile the CAD polygon and joint-image registration before moving either unit. |
+| V3-GW-AFF-93 / V3-GW-AFF-94 | 0.63 | [v3-tilia-hopkins-greenway-view-2025](https://www.hopkinshomes.co.uk/media/kbch2doy/greenway-view-site-map-clean-2.jpg) / [v3-tilia-hopkins-greenway-view-2025](https://www.hopkinshomes.co.uk/media/kbch2doy/greenway-view-site-map-clean-2.jpg) | Blocked on source registration: the projected edges cross the garden labels on the joint sheet. Check the original CAD polygons and plot schedule before adjusting the shared block. |
+
+## Carriageway conflicts
+
+| Record | Road | Depth m | Source plan | Evidence needed |
+| --- | --- | ---: | --- | --- |
+| V3-V32-BLDG-29 | gv-east-spine (developer_site_plan) | 3.4 | [v3-vistry-parcel32-archives-2025](https://bedsarchivescat.bedford.gov.uk/Details/archive/110813735) | Blocked on seam registration: the Vistry B terrace is adjacent to the separately registered Greenway spine. Reconcile the two approved layouts at the junction before moving either. |
+| V3-GW-HOPKINS-28 | gv-west-link (developer_site_plan) | 2.75 | [v3-tilia-hopkins-greenway-view-2025](https://www.hopkinshomes.co.uk/media/kbch2doy/greenway-view-site-map-clean-2.jpg) | Blocked on roof identity: the projected diamond straddles the road bend on the joint sheet. Confirm the roof against the original CAD polygon and plot schedule. |
+| V2-BARRATT-31P2-4 | Rowan Road (osm) | 1.367 | [v2-dwh-barratt-parcel31-ph2](https://cbc.aifusion.io/planning/publicViewer.html?caseID=CB/26/02062/VOC) | Check the surveyed road edge against the plan registration; OSM centreline is not a surveyed kerb. |
+| V2-BARRATT-189 | Orchid Way (osm) | 1.329 | [v2-barratt-r8r9-2025-sales](https://www.barratthomes.co.uk/new-homes/dev001355-willow-grove/) | Check the surveyed road edge against the plan registration; OSM centreline is not a surveyed kerb. |
+| V3-V32-BLDG-36 | gv-north-loop (developer_site_plan) | 0.944 | [v3-vistry-parcel32-archives-2025](https://bedsarchivescat.bedford.gov.uk/Details/archive/110813735) | Blocked on seam registration: the Vistry B roof is beside the Greenway north loop. Verify the shared road edge against both revisions. |
+| V2-BARRATT-190 | Orchid Way (osm) | 0.53 | [v2-barratt-r8r9-2025-sales](https://www.barratthomes.co.uk/new-homes/dev001355-willow-grove/) | Check the surveyed road edge against the plan registration; OSM centreline is not a surveyed kerb. |
+| V2-BARRATT-193 | Magnolia Way (osm) | 0.523 | [v2-barratt-r8r9-2025-sales](https://www.barratthomes.co.uk/new-homes/dev001355-willow-grove/) | Check the surveyed road edge against the plan registration; OSM centreline is not a surveyed kerb. |
+
+## Review limits
+
+These entries remain open until their source outlines can be checked. A raster component ID is not necessarily a sales plot number. Where identification or revision is uncertain, obtain the approved plot-level drawing or a survey before changing geometry. Do not move a road merely to clear a collision.

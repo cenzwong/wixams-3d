@@ -1,0 +1,1126 @@
+{
+  "summary": {
+    "totalPlots": 1538,
+    "willowGrovePlots": 341,
+    "developerPlanPlots": 1197,
+    "totalRoads": 1290,
+    "carriagewayHits": 7,
+    "carriagewayHitsBySource": {
+      "developer_site_plan": 3,
+      "osm": 4
+    },
+    "kerbOnlyHits": 41,
+    "genuineBuildingOverlaps": 4,
+    "sharedWallContacts": 14,
+    "zeroNudgeChecked": 1191,
+    "zeroNudgeDisplaced": 0,
+    "zeroNudgeMaxDeltaM": 0.0,
+    "droppedCrossPlanDuplicates": 0,
+    "clippedOsmRoads": 133,
+    "disconnectedPlanRoads": 0,
+    "plot476InMainComponent": true,
+    "devGreensCrossedByRoads": 0,
+    "devGreensContainingBuildings": 0,
+    "overlappingDevGreens": 0
+  },
+  "carriagewayHitsByParcel": {
+    "dwh-31-ph2": 1,
+    "greenway-view": 1,
+    "parcel-32": 2,
+    "r8-r9": 3
+  },
+  "carriagewayHits": [
+    {
+      "id": "V3-V32-BLDG-29",
+      "parcel": "parcel-32",
+      "sitePlanId": "v3-vistry-parcel32-archives-2025",
+      "roadIndex": 1266,
+      "segmentIndex": 0,
+      "roadId": "gv-east-spine",
+      "roadName": "Greenway View Spine Road",
+      "source": "developer_site_plan",
+      "cls": "tertiary",
+      "widthM": 6.8,
+      "depthM": 3.4
+    },
+    {
+      "id": "V3-GW-HOPKINS-28",
+      "parcel": "greenway-view",
+      "sitePlanId": "v3-tilia-hopkins-greenway-view-2025",
+      "roadIndex": 1289,
+      "segmentIndex": 1,
+      "roadId": "gv-west-link",
+      "roadName": null,
+      "source": "developer_site_plan",
+      "cls": "residential",
+      "widthM": 5.5,
+      "depthM": 2.75
+    },
+    {
+      "id": "V2-BARRATT-31P2-4",
+      "parcel": "dwh-31-ph2",
+      "sitePlanId": "v2-dwh-barratt-parcel31-ph2",
+      "roadIndex": 433,
+      "segmentIndex": 3,
+      "roadId": null,
+      "roadName": "Rowan Road",
+      "source": "osm",
+      "cls": "residential",
+      "widthM": 5.5,
+      "depthM": 1.367
+    },
+    {
+      "id": "V2-BARRATT-189",
+      "parcel": "r8-r9",
+      "sitePlanId": "v2-barratt-r8r9-2025-sales",
+      "roadIndex": 459,
+      "segmentIndex": 1,
+      "roadId": null,
+      "roadName": "Orchid Way",
+      "source": "osm",
+      "cls": "residential",
+      "widthM": 5.5,
+      "depthM": 1.329
+    },
+    {
+      "id": "V3-V32-BLDG-36",
+      "parcel": "parcel-32",
+      "sitePlanId": "v3-vistry-parcel32-archives-2025",
+      "roadIndex": 1267,
+      "segmentIndex": 1,
+      "roadId": "gv-north-loop",
+      "roadName": null,
+      "source": "developer_site_plan",
+      "cls": "residential",
+      "widthM": 5.5,
+      "depthM": 0.944
+    },
+    {
+      "id": "V2-BARRATT-190",
+      "parcel": "r8-r9",
+      "sitePlanId": "v2-barratt-r8r9-2025-sales",
+      "roadIndex": 459,
+      "segmentIndex": 1,
+      "roadId": null,
+      "roadName": "Orchid Way",
+      "source": "osm",
+      "cls": "residential",
+      "widthM": 5.5,
+      "depthM": 0.53
+    },
+    {
+      "id": "V2-BARRATT-193",
+      "parcel": "r8-r9",
+      "sitePlanId": "v2-barratt-r8r9-2025-sales",
+      "roadIndex": 456,
+      "segmentIndex": 0,
+      "roadId": null,
+      "roadName": "Magnolia Way",
+      "source": "osm",
+      "cls": "residential",
+      "widthM": 5.5,
+      "depthM": 0.523
+    }
+  ],
+  "kerbOnlyHits": [
+    {
+      "id": "V3-TW2-BLDG-5",
+      "parcel": "cromwell-place-tw",
+      "sitePlanId": "v3-taylor-wimpey-ph2",
+      "roadIndex": 1276,
+      "segmentIndex": 3,
+      "roadId": "tw2-mahogany-loop",
+      "roadName": "Mahogany Road (Ph 2)",
+      "source": "developer_site_plan",
+      "cls": "residential",
+      "depthM": 1.249
+    },
+    {
+      "id": "V2-BARRATT-191",
+      "parcel": "r8-r9",
+      "sitePlanId": "v2-barratt-r8r9-2025-sales",
+      "roadIndex": 459,
+      "segmentIndex": 0,
+      "roadId": null,
+      "roadName": "Orchid Way",
+      "source": "osm",
+      "cls": "residential",
+      "depthM": 1.242
+    },
+    {
+      "id": "V3-V32-BLDG-5",
+      "parcel": "parcel-32",
+      "sitePlanId": "v3-vistry-parcel32-archives-2025",
+      "roadIndex": 1280,
+      "segmentIndex": 0,
+      "roadId": "v32-oregano-way",
+      "roadName": "Oregano Way",
+      "source": "developer_site_plan",
+      "cls": "residential",
+      "depthM": 1.115
+    },
+    {
+      "id": "V2-BARRATT-31P2-79",
+      "parcel": "dwh-31-ph2",
+      "sitePlanId": "v2-dwh-barratt-parcel31-ph2",
+      "roadIndex": 1288,
+      "segmentIndex": 7,
+      "roadId": "wg32b-southern-court",
+      "roadName": null,
+      "source": "developer_site_plan",
+      "cls": "residential",
+      "depthM": 1.08
+    },
+    {
+      "id": "V2-BARRATT-31P2-90",
+      "parcel": "dwh-31-ph2",
+      "sitePlanId": "v2-dwh-barratt-parcel31-ph2",
+      "roadIndex": 1288,
+      "segmentIndex": 7,
+      "roadId": "wg32b-southern-court",
+      "roadName": null,
+      "source": "developer_site_plan",
+      "cls": "residential",
+      "depthM": 1.058
+    },
+    {
+      "id": "V3-TW2-BLDG-17",
+      "parcel": "cromwell-place-tw",
+      "sitePlanId": "v3-taylor-wimpey-ph2",
+      "roadIndex": 1276,
+      "segmentIndex": 4,
+      "roadId": "tw2-mahogany-loop",
+      "roadName": "Mahogany Road (Ph 2)",
+      "source": "developer_site_plan",
+      "cls": "residential",
+      "depthM": 1.026
+    },
+    {
+      "id": "V3-TW2-BLDG-9",
+      "parcel": "cromwell-place-tw",
+      "sitePlanId": "v3-taylor-wimpey-ph2",
+      "roadIndex": 1277,
+      "segmentIndex": 2,
+      "roadId": "tw2-north-ave",
+      "roadName": null,
+      "source": "developer_site_plan",
+      "cls": "residential",
+      "depthM": 1.006
+    },
+    {
+      "id": "V3-TW2-BLDG-19",
+      "parcel": "cromwell-place-tw",
+      "sitePlanId": "v3-taylor-wimpey-ph2",
+      "roadIndex": 1277,
+      "segmentIndex": 2,
+      "roadId": "tw2-north-ave",
+      "roadName": null,
+      "source": "developer_site_plan",
+      "cls": "residential",
+      "depthM": 0.994
+    },
+    {
+      "id": "V4-BM-BUILT-1503298403",
+      "parcel": "brook-meadows",
+      "sitePlanId": "v4-bellway-brook-meadows-2026",
+      "roadIndex": 1263,
+      "segmentIndex": 6,
+      "roadId": "bm-beeston-way",
+      "roadName": "Beeston Way",
+      "source": "developer_site_plan",
+      "cls": "residential",
+      "depthM": 0.974
+    },
+    {
+      "id": "V3-V32-BLDG-35",
+      "parcel": "parcel-32",
+      "sitePlanId": "v3-vistry-parcel32-archives-2025",
+      "roadIndex": 1285,
+      "segmentIndex": 1,
+      "roadId": "v32-basil-way",
+      "roadName": "Basil Way",
+      "source": "developer_site_plan",
+      "cls": "residential",
+      "depthM": 0.966
+    },
+    {
+      "id": "V3-GW-TILIA-128",
+      "parcel": "greenway-view",
+      "sitePlanId": "v3-tilia-hopkins-greenway-view-2025",
+      "roadIndex": 1270,
+      "segmentIndex": 2,
+      "roadId": "gv-cross-mid",
+      "roadName": null,
+      "source": "developer_site_plan",
+      "cls": "residential",
+      "depthM": 0.832
+    },
+    {
+      "id": "V3-V32-BLDG-21",
+      "parcel": "parcel-32",
+      "sitePlanId": "v3-vistry-parcel32-archives-2025",
+      "roadIndex": 1282,
+      "segmentIndex": 0,
+      "roadId": "v32-parsley-lane",
+      "roadName": "Parsley Lane",
+      "source": "developer_site_plan",
+      "cls": "residential",
+      "depthM": 0.828
+    },
+    {
+      "id": "V2-BARRATT-R8-291",
+      "parcel": "r8-r9",
+      "sitePlanId": "v2-barratt-r8r9-2025-sales",
+      "roadIndex": 288,
+      "segmentIndex": 11,
+      "roadId": null,
+      "roadName": "Rosemary Lane",
+      "source": "osm",
+      "cls": "residential",
+      "depthM": 0.802
+    },
+    {
+      "id": "V2-DWH-R1A-7",
+      "parcel": "dwh-r1a",
+      "sitePlanId": "v2-dwh-willow-grove-r1a",
+      "roadIndex": 1034,
+      "segmentIndex": 0,
+      "roadId": null,
+      "roadName": "Southern Cross",
+      "source": "osm",
+      "cls": "residential",
+      "depthM": 0.795
+    },
+    {
+      "id": "V4-BM-BLDG-4",
+      "parcel": "brook-meadows",
+      "sitePlanId": "v4-bellway-brook-meadows-2026",
+      "roadIndex": 110,
+      "segmentIndex": 9,
+      "roadId": null,
+      "roadName": "Meadow Road",
+      "source": "osm",
+      "cls": "tertiary",
+      "depthM": 0.769
+    },
+    {
+      "id": "V4-BM-BUILT-1504574679",
+      "parcel": "brook-meadows",
+      "sitePlanId": "v4-bellway-brook-meadows-2026",
+      "roadIndex": 1263,
+      "segmentIndex": 0,
+      "roadId": "bm-beeston-way",
+      "roadName": "Beeston Way",
+      "source": "developer_site_plan",
+      "cls": "residential",
+      "depthM": 0.759
+    },
+    {
+      "id": "V2-BARRATT-164",
+      "parcel": "r8-r9",
+      "sitePlanId": "v2-barratt-r8r9-2025-sales",
+      "roadIndex": 350,
+      "segmentIndex": 2,
+      "roadId": null,
+      "roadName": null,
+      "source": "osm",
+      "cls": "residential",
+      "depthM": 0.73
+    },
+    {
+      "id": "V3-GW-HOPKINS-13",
+      "parcel": "greenway-view",
+      "sitePlanId": "v3-tilia-hopkins-greenway-view-2025",
+      "roadIndex": 1267,
+      "segmentIndex": 6,
+      "roadId": "gv-north-loop",
+      "roadName": null,
+      "source": "developer_site_plan",
+      "cls": "residential",
+      "depthM": 0.727
+    },
+    {
+      "id": "V3-GW-HOPKINS-46",
+      "parcel": "greenway-view",
+      "sitePlanId": "v3-tilia-hopkins-greenway-view-2025",
+      "roadIndex": 1271,
+      "segmentIndex": 0,
+      "roadId": "gv-cross-south",
+      "roadName": null,
+      "source": "developer_site_plan",
+      "cls": "residential",
+      "depthM": 0.725
+    },
+    {
+      "id": "V2-BARRATT-31P2-88",
+      "parcel": "dwh-31-ph2",
+      "sitePlanId": "v2-dwh-barratt-parcel31-ph2",
+      "roadIndex": 1288,
+      "segmentIndex": 6,
+      "roadId": "wg32b-southern-court",
+      "roadName": null,
+      "source": "developer_site_plan",
+      "cls": "residential",
+      "depthM": 0.705
+    },
+    {
+      "id": "V4-BM-BUILT-1504152554",
+      "parcel": "brook-meadows",
+      "sitePlanId": "v4-bellway-brook-meadows-2026",
+      "roadIndex": 1265,
+      "segmentIndex": 3,
+      "roadId": "bm-middleham-road",
+      "roadName": "Middleham Road",
+      "source": "developer_site_plan",
+      "cls": "residential",
+      "depthM": 0.611
+    },
+    {
+      "id": "V3-TW2-BLDG-75",
+      "parcel": "cromwell-place-tw",
+      "sitePlanId": "v3-taylor-wimpey-ph2",
+      "roadIndex": 369,
+      "segmentIndex": 0,
+      "roadId": null,
+      "roadName": "Violet Road",
+      "source": "osm",
+      "cls": "residential",
+      "depthM": 0.555
+    },
+    {
+      "id": "V3-V32-BLDG-7",
+      "parcel": "parcel-32",
+      "sitePlanId": "v3-vistry-parcel32-archives-2025",
+      "roadIndex": 1287,
+      "segmentIndex": 0,
+      "roadId": "v32-brookside-road",
+      "roadName": "Brookside Road",
+      "source": "developer_site_plan",
+      "cls": "tertiary",
+      "depthM": 0.541
+    },
+    {
+      "id": "V2-BARRATT-195",
+      "parcel": "r8-r9",
+      "sitePlanId": "v2-barratt-r8r9-2025-sales",
+      "roadIndex": 456,
+      "segmentIndex": 2,
+      "roadId": null,
+      "roadName": "Magnolia Way",
+      "source": "osm",
+      "cls": "residential",
+      "depthM": 0.54
+    },
+    {
+      "id": "V2-BARRATT-165",
+      "parcel": "r8-r9",
+      "sitePlanId": "v2-barratt-r8r9-2025-sales",
+      "roadIndex": 350,
+      "segmentIndex": 1,
+      "roadId": null,
+      "roadName": null,
+      "source": "osm",
+      "cls": "residential",
+      "depthM": 0.503
+    },
+    {
+      "id": "V2-BARRATT-192",
+      "parcel": "r8-r9",
+      "sitePlanId": "v2-barratt-r8r9-2025-sales",
+      "roadIndex": 459,
+      "segmentIndex": 0,
+      "roadId": null,
+      "roadName": "Orchid Way",
+      "source": "osm",
+      "cls": "residential",
+      "depthM": 0.496
+    },
+    {
+      "id": "V3-GW-HOPKINS-47",
+      "parcel": "greenway-view",
+      "sitePlanId": "v3-tilia-hopkins-greenway-view-2025",
+      "roadIndex": 1271,
+      "segmentIndex": 1,
+      "roadId": "gv-cross-south",
+      "roadName": null,
+      "source": "developer_site_plan",
+      "cls": "residential",
+      "depthM": 0.493
+    },
+    {
+      "id": "V4-BM-BLDG-18",
+      "parcel": "brook-meadows",
+      "sitePlanId": "v4-bellway-brook-meadows-2026",
+      "roadIndex": 1264,
+      "segmentIndex": 11,
+      "roadId": "bm-kendal-drive",
+      "roadName": "Kendal Drive",
+      "source": "developer_site_plan",
+      "cls": "residential",
+      "depthM": 0.417
+    },
+    {
+      "id": "V2-BARRATT-170",
+      "parcel": "r8-r9",
+      "sitePlanId": "v2-barratt-r8r9-2025-sales",
+      "roadIndex": 378,
+      "segmentIndex": 2,
+      "roadId": null,
+      "roadName": "Sunflower Road",
+      "source": "osm",
+      "cls": "residential",
+      "depthM": 0.342
+    },
+    {
+      "id": "V3-GW-TILIA-85",
+      "parcel": "greenway-view",
+      "sitePlanId": "v3-tilia-hopkins-greenway-view-2025",
+      "roadIndex": 1268,
+      "segmentIndex": 13,
+      "roadId": "gv-cgs-west",
+      "roadName": null,
+      "source": "developer_site_plan",
+      "cls": "residential",
+      "depthM": 0.34
+    },
+    {
+      "id": "V2-BARRATT-318",
+      "parcel": "r8-r9",
+      "sitePlanId": "v2-barratt-r8r9-2025-sales",
+      "roadIndex": 197,
+      "segmentIndex": 0,
+      "roadId": null,
+      "roadName": "Primrose Drive",
+      "source": "osm",
+      "cls": "residential",
+      "depthM": 0.32
+    },
+    {
+      "id": "V3-GW-TILIA-125",
+      "parcel": "greenway-view",
+      "sitePlanId": "v3-tilia-hopkins-greenway-view-2025",
+      "roadIndex": 1270,
+      "segmentIndex": 4,
+      "roadId": "gv-cross-mid",
+      "roadName": null,
+      "source": "developer_site_plan",
+      "cls": "residential",
+      "depthM": 0.303
+    },
+    {
+      "id": "V4-BM-BLDG-12",
+      "parcel": "brook-meadows",
+      "sitePlanId": "v4-bellway-brook-meadows-2026",
+      "roadIndex": 110,
+      "segmentIndex": 12,
+      "roadId": null,
+      "roadName": "Meadow Road",
+      "source": "osm",
+      "cls": "tertiary",
+      "depthM": 0.295
+    },
+    {
+      "id": "V3-TW2-BLDG-25",
+      "parcel": "cromwell-place-tw",
+      "sitePlanId": "v3-taylor-wimpey-ph2",
+      "roadIndex": 1277,
+      "segmentIndex": 5,
+      "roadId": "tw2-north-ave",
+      "roadName": null,
+      "source": "developer_site_plan",
+      "cls": "residential",
+      "depthM": 0.289
+    },
+    {
+      "id": "V2-DWH-R1A-5",
+      "parcel": "dwh-r1a",
+      "sitePlanId": "v2-dwh-willow-grove-r1a",
+      "roadIndex": 1034,
+      "segmentIndex": 2,
+      "roadId": null,
+      "roadName": "Southern Cross",
+      "source": "osm",
+      "cls": "residential",
+      "depthM": 0.249
+    },
+    {
+      "id": "V3-GW-TILIA-73",
+      "parcel": "greenway-view",
+      "sitePlanId": "v3-tilia-hopkins-greenway-view-2025",
+      "roadIndex": 1270,
+      "segmentIndex": 2,
+      "roadId": "gv-cross-mid",
+      "roadName": null,
+      "source": "developer_site_plan",
+      "cls": "residential",
+      "depthM": 0.198
+    },
+    {
+      "id": "V3-GW-TILIA-126",
+      "parcel": "greenway-view",
+      "sitePlanId": "v3-tilia-hopkins-greenway-view-2025",
+      "roadIndex": 1270,
+      "segmentIndex": 3,
+      "roadId": "gv-cross-mid",
+      "roadName": null,
+      "source": "developer_site_plan",
+      "cls": "residential",
+      "depthM": 0.195
+    },
+    {
+      "id": "V3-V32-BLDG-30",
+      "parcel": "parcel-32",
+      "sitePlanId": "v3-vistry-parcel32-archives-2025",
+      "roadIndex": 1286,
+      "segmentIndex": 1,
+      "roadId": "v32-elderflower-walk",
+      "roadName": "Elderflower Walk",
+      "source": "developer_site_plan",
+      "cls": "residential",
+      "depthM": 0.171
+    },
+    {
+      "id": "V2-BARRATT-517",
+      "parcel": "3-1-2b",
+      "sitePlanId": "v2-barratt-31-2b-sales",
+      "roadIndex": 1249,
+      "segmentIndex": 4,
+      "roadId": "wg32b-alder-street",
+      "roadName": "Alder Street",
+      "source": "developer_site_plan",
+      "cls": "residential",
+      "depthM": 0.117
+    },
+    {
+      "id": "V2-BARRATT-404",
+      "parcel": "3-1-1b",
+      "sitePlanId": "v2-barratt-31-1b-sales",
+      "roadIndex": 1245,
+      "segmentIndex": 1,
+      "roadId": "wg31b-larch-drive",
+      "roadName": "Larch Drive",
+      "source": "developer_site_plan",
+      "cls": "residential",
+      "depthM": 0.11
+    },
+    {
+      "id": "V3-TW2-BLDG-46",
+      "parcel": "cromwell-place-tw",
+      "sitePlanId": "v3-taylor-wimpey-ph2",
+      "roadIndex": 1278,
+      "segmentIndex": 1,
+      "roadId": "tw2-sage-west",
+      "roadName": "Sage Road",
+      "source": "developer_site_plan",
+      "cls": "residential",
+      "depthM": 0.101
+    }
+  ],
+  "zeroNudge": {
+    "checkedCount": 1191,
+    "missingIds": [
+      {
+        "id": "V2-DWH-31P1-15",
+        "file": "dwh_digitised.json"
+      },
+      {
+        "id": "V2-BARRATT-31P1-31",
+        "file": "dwh_digitised.json"
+      },
+      {
+        "id": "V2-BARRATT-31P1-38",
+        "file": "dwh_digitised.json"
+      },
+      {
+        "id": "V2-BARRATT-31P1-39",
+        "file": "dwh_digitised.json"
+      },
+      {
+        "id": "V2-BARRATT-31P1-40",
+        "file": "dwh_digitised.json"
+      },
+      {
+        "id": "V2-BARRATT-31P2-2",
+        "file": "dwh_digitised.json"
+      },
+      {
+        "id": "V2-BARRATT-31P2-3",
+        "file": "dwh_digitised.json"
+      },
+      {
+        "id": "V2-BARRATT-31P2-13",
+        "file": "dwh_digitised.json"
+      },
+      {
+        "id": "V2-BARRATT-31P2-15",
+        "file": "dwh_digitised.json"
+      },
+      {
+        "id": "V2-BARRATT-31P2-20",
+        "file": "dwh_digitised.json"
+      },
+      {
+        "id": "V2-BARRATT-31P2-23",
+        "file": "dwh_digitised.json"
+      },
+      {
+        "id": "V2-BARRATT-31P2-27",
+        "file": "dwh_digitised.json"
+      },
+      {
+        "id": "V2-BARRATT-31P2-30",
+        "file": "dwh_digitised.json"
+      },
+      {
+        "id": "V2-BARRATT-31P2-34",
+        "file": "dwh_digitised.json"
+      },
+      {
+        "id": "V2-BARRATT-31P2-35",
+        "file": "dwh_digitised.json"
+      },
+      {
+        "id": "V2-BARRATT-31P2-36",
+        "file": "dwh_digitised.json"
+      },
+      {
+        "id": "V2-BARRATT-31P2-41",
+        "file": "dwh_digitised.json"
+      },
+      {
+        "id": "V2-BARRATT-31P2-43",
+        "file": "dwh_digitised.json"
+      },
+      {
+        "id": "V2-BARRATT-31P2-46",
+        "file": "dwh_digitised.json"
+      },
+      {
+        "id": "V2-BARRATT-31P2-49",
+        "file": "dwh_digitised.json"
+      },
+      {
+        "id": "V2-BARRATT-31P2-50",
+        "file": "dwh_digitised.json"
+      },
+      {
+        "id": "V2-DWH-31P2-17",
+        "file": "dwh_digitised.json"
+      },
+      {
+        "id": "V2-DWH-31P2-18",
+        "file": "dwh_digitised.json"
+      },
+      {
+        "id": "V2-DWH-31P2-19",
+        "file": "dwh_digitised.json"
+      },
+      {
+        "id": "V2-BARRATT-31P2-53",
+        "file": "dwh_digitised.json"
+      },
+      {
+        "id": "V2-DWH-31P2-26",
+        "file": "dwh_digitised.json"
+      },
+      {
+        "id": "V2-BARRATT-31P2-56",
+        "file": "dwh_digitised.json"
+      },
+      {
+        "id": "V2-DWH-31P2-36",
+        "file": "dwh_digitised.json"
+      },
+      {
+        "id": "V2-BARRATT-31P2-61",
+        "file": "dwh_digitised.json"
+      },
+      {
+        "id": "V2-BARRATT-31P2-64",
+        "file": "dwh_digitised.json"
+      },
+      {
+        "id": "V2-BARRATT-31P2-65",
+        "file": "dwh_digitised.json"
+      },
+      {
+        "id": "V2-BARRATT-31P2-70",
+        "file": "dwh_digitised.json"
+      }
+    ],
+    "displacedOver2cm": [],
+    "maxDeltaM": 0.0
+  },
+  "buildingOverlaps": {
+    "genuineOverlaps": 4,
+    "sharedWallContacts": 14,
+    "topGenuine": [
+      {
+        "a": "V3-GW-HOPKINS-10",
+        "b": "V3-GW-HOPKINS-12",
+        "areaM2": 10.7,
+        "minAreaFrac": 0.212,
+        "samePlan": true
+      },
+      {
+        "a": "V3-GW-HOPKINS-10",
+        "b": "V3-GW-HOPKINS-9",
+        "areaM2": 8.18,
+        "minAreaFrac": 0.162,
+        "samePlan": true
+      },
+      {
+        "a": "V3-GW-AFF-88",
+        "b": "V3-GW-AFF-91",
+        "areaM2": 0.64,
+        "minAreaFrac": 0.02,
+        "samePlan": true
+      },
+      {
+        "a": "V3-GW-AFF-93",
+        "b": "V3-GW-AFF-94",
+        "areaM2": 0.63,
+        "minAreaFrac": 0.01,
+        "samePlan": true
+      }
+    ]
+  },
+  "roadGraph": {
+    "vehicularRoads": 949,
+    "componentCount": 15,
+    "mainComponentSize": 922,
+    "plot476Reachability": {
+      "nearestRoad": "wg31b-hazel-road",
+      "inMainComponent": true,
+      "componentSize": 922,
+      "reachesAlderStreet": true,
+      "reachesRowanRoad": true,
+      "reachesWiderArterials": true
+    },
+    "disconnectedPlanRoads": []
+  },
+  "devGreens": {
+    "devGreenCount": 5,
+    "crossedByRoads": [],
+    "containingBuildings": [],
+    "overlappingDevGreens": []
+  },
+  "alignmentGrades": [
+    {
+      "id": "v2-barratt-r8r9-2021-planning",
+      "title": "Willow Grove Parcels R8\u2013R9 Approved Site Layout (Barratt & DWH)",
+      "fitRmseM": 0.27,
+      "checkRmseM": 0.5,
+      "maxCheckM": 0.96,
+      "checkCount": 4,
+      "grade": "detailed_ok"
+    },
+    {
+      "id": "v2-barratt-r8r9-2025-sales",
+      "title": "Barratt Homes R8/R9 Interactive Sales Site Plan",
+      "fitRmseM": 5.92,
+      "checkRmseM": 5.14,
+      "maxCheckM": 6.38,
+      "checkCount": 3,
+      "grade": "approximate"
+    },
+    {
+      "id": "v2-barratt-31-1b-sales",
+      "title": "Barratt Homes Parcel 3.1 (1B) Site Plan",
+      "fitRmseM": 0.67,
+      "checkRmseM": 0.99,
+      "maxCheckM": 1.48,
+      "checkCount": 4,
+      "grade": "detailed_ok"
+    },
+    {
+      "id": "v2-barratt-31-2b-sales",
+      "title": "Barratt Homes Parcel 3.1 (2B) Site Plan",
+      "fitRmseM": 0.35,
+      "checkRmseM": 0.24,
+      "maxCheckM": null,
+      "checkCount": 2,
+      "grade": "approximate_moderate"
+    },
+    {
+      "id": "v2-dwh-barratt-parcel31-ph1",
+      "title": "David Wilson & Barratt Homes \u2014 Parcel 3.1 Phase 1 Approved Site Layout (285 Homes)",
+      "fitRmseM": 0.8,
+      "checkRmseM": 1.01,
+      "maxCheckM": 1.2,
+      "checkCount": 4,
+      "grade": "detailed_ok"
+    },
+    {
+      "id": "v2-dwh-barratt-parcel31-ph2",
+      "title": "David Wilson & Barratt Homes \u2014 Parcel 3.1 Phase 2 Approved Site Layout (363 Homes, Oct 2026)",
+      "fitRmseM": 1.24,
+      "checkRmseM": 2.03,
+      "maxCheckM": 2.55,
+      "checkCount": 4,
+      "grade": "approximate_moderate"
+    },
+    {
+      "id": "v2-dwh-31-1d-sales",
+      "title": "David Wilson Homes \u2014 Interactive Site Plan 3.1 (Parcel 3.1 Phase 1)",
+      "fitRmseM": 0.3,
+      "checkRmseM": 0.28,
+      "maxCheckM": 0.86,
+      "checkCount": 21,
+      "grade": "detailed_ok"
+    },
+    {
+      "id": "v2-barratt-willow-grove-lakeside-sales",
+      "title": "Barratt Homes \u2014 Willow Grove Lakeside & Willowsway Site Plan (Brochure p.20)",
+      "fitRmseM": 0.79,
+      "checkRmseM": 0.83,
+      "maxCheckM": 2.09,
+      "checkCount": 60,
+      "grade": "detailed_ok"
+    },
+    {
+      "id": "v2-barratt-willow-grove-tawny-sales",
+      "title": "Barratt Homes \u2014 Willow Grove Tawny Avenue & Harlequin Crescent Site Plan (Brochure p.21)",
+      "fitRmseM": 0.6,
+      "checkRmseM": 0.61,
+      "maxCheckM": 1.5,
+      "checkCount": 27,
+      "grade": "detailed_ok"
+    },
+    {
+      "id": "v2-dwh-31-1d-brochure-p22",
+      "title": "David Wilson Homes \u2014 Willow Grove Phase 1 Brochure Site Plan (H8774 Rev B, p.22)",
+      "fitRmseM": 0.48,
+      "checkRmseM": 0.46,
+      "maxCheckM": 0.97,
+      "checkCount": 25,
+      "grade": "detailed_ok"
+    },
+    {
+      "id": "v2-dwh-r7-sales",
+      "title": "David Wilson Homes \u2014 Interactive Site Plan R7 (Parcel R7)",
+      "fitRmseM": 1.01,
+      "checkRmseM": 0.87,
+      "maxCheckM": 1.75,
+      "checkCount": 21,
+      "grade": "detailed_ok"
+    },
+    {
+      "id": "v2-dwh-31-2d-sales",
+      "title": "David Wilson Homes \u2014 Interactive Site Plan 3.1 2D (Parcel 3.1 Phase 2)",
+      "fitRmseM": 1.16,
+      "checkRmseM": 1.3,
+      "maxCheckM": 3.35,
+      "checkCount": 67,
+      "grade": "detailed_ok"
+    },
+    {
+      "id": "v2-dwh-willow-grove",
+      "title": "David Wilson Homes \u2014 Willow Grove Parcels R6\u2013R7 Approved Site Layout",
+      "fitRmseM": 0.34,
+      "checkRmseM": 0.66,
+      "maxCheckM": 0.95,
+      "checkCount": 4,
+      "grade": "detailed_ok"
+    },
+    {
+      "id": "v2-dwh-barratt-willow-grove-2024",
+      "title": "David Wilson & Barratt Homes \u2014 Willow Grove 2024 Approved S73 Overall (R1a\u2013R9)",
+      "fitRmseM": 7.5,
+      "checkRmseM": 11.45,
+      "maxCheckM": 11.45,
+      "checkCount": 1,
+      "grade": "approximate"
+    },
+    {
+      "id": "v2-dwh-willow-grove-r1a",
+      "title": "David Wilson Homes \u2014 Willow Grove Parcel R1a Approved Site Layout",
+      "fitRmseM": 0.2,
+      "checkRmseM": 0.29,
+      "maxCheckM": 0.47,
+      "checkCount": 4,
+      "grade": "detailed_ok"
+    },
+    {
+      "id": "v2-barratt-r5r6-2020-planning",
+      "title": "Barratt Homes \u2014 Willow Grove Parcels R5, R6 & Former School Land Approved Layout (268 Homes)",
+      "fitRmseM": 0.46,
+      "checkRmseM": 0.41,
+      "maxCheckM": 1.31,
+      "checkCount": 70,
+      "grade": "detailed_ok"
+    },
+    {
+      "id": "v2-bdw-r2-2018-planning",
+      "title": "BDW Trading \u2014 Willow Grove Parcel R2 Approved Site Layout (239/240 Homes)",
+      "fitRmseM": 0.91,
+      "checkRmseM": 0.74,
+      "maxCheckM": 1.71,
+      "checkCount": 52,
+      "grade": "detailed_ok"
+    },
+    {
+      "id": "v2-bdw-r3r4-2017-planning",
+      "title": "BDW Trading \u2014 Willow Grove Parcels R3 & R4 Approved Site Layout (81 Homes)",
+      "fitRmseM": 0.92,
+      "checkRmseM": 1.19,
+      "maxCheckM": 2.2,
+      "checkCount": 30,
+      "grade": "detailed_ok"
+    },
+    {
+      "id": "v2-bdw-r10-2018-planning",
+      "title": "BDW Trading \u2014 Willow Grove Parcel R10 Approved Site Layout (92 Homes)",
+      "fitRmseM": 0.66,
+      "checkRmseM": 0.72,
+      "maxCheckM": 1.53,
+      "checkCount": 49,
+      "grade": "detailed_ok"
+    },
+    {
+      "id": "v3-tilia-hopkins-greenway-view-2025",
+      "title": "Tilia & Hopkins Homes \u2014 Greenway View (Joint Site Plan, 168 Homes)",
+      "fitRmseM": 2.94,
+      "checkRmseM": 2.16,
+      "maxCheckM": 3.49,
+      "checkCount": 3,
+      "grade": "approximate_moderate"
+    },
+    {
+      "id": "v3-tilia-greenway-view-key",
+      "title": "Tilia Homes \u2014 Greenway View Sales Site Plan",
+      "fitRmseM": 0.83,
+      "checkRmseM": 0.8,
+      "maxCheckM": 2.91,
+      "checkCount": 16,
+      "grade": "detailed_ok"
+    },
+    {
+      "id": "v3-hopkins-greenway-view-key",
+      "title": "Hopkins Homes \u2014 Greenway View Sales Site Plan",
+      "fitRmseM": 0.93,
+      "checkRmseM": 0.97,
+      "maxCheckM": 2.9,
+      "checkCount": 20,
+      "grade": "detailed_ok"
+    },
+    {
+      "id": "v3-abbey-parcel34-2022-planning",
+      "title": "Abbey Developments \u2014 Parcel 3.4 Approved Site Layout (Royal Gardens, 232 Homes)",
+      "fitRmseM": 0.95,
+      "checkRmseM": 0.78,
+      "maxCheckM": 1.63,
+      "checkCount": 45,
+      "grade": "detailed_ok"
+    },
+    {
+      "id": "v3-abbey-royal-gardens-svg",
+      "title": "Abbey Royal Gardens Phase 1 & 2 Vector Site Layout",
+      "fitRmseM": 1.78,
+      "checkRmseM": 2.36,
+      "maxCheckM": 3.28,
+      "checkCount": 3,
+      "grade": "approximate_moderate"
+    },
+    {
+      "id": "v3-taylor-wimpey-ph1",
+      "title": "Taylor Wimpey Cromwell Place Phase 1 Site Plan",
+      "fitRmseM": 2.26,
+      "checkRmseM": null,
+      "maxCheckM": null,
+      "checkCount": 0,
+      "grade": "approximate"
+    },
+    {
+      "id": "v3-taylor-wimpey-ph2",
+      "title": "Taylor Wimpey Cromwell Place Phase 2 Site Plan",
+      "fitRmseM": 2.17,
+      "checkRmseM": null,
+      "maxCheckM": null,
+      "checkCount": 0,
+      "grade": "approximate"
+    },
+    {
+      "id": "v3-taylor-wimpey-parcel35-2022-planning",
+      "title": "Taylor Wimpey \u2014 Parcel 3.5 Approved Site Layout (Cromwell Place, 180 Homes)",
+      "fitRmseM": 0.6,
+      "checkRmseM": 0.76,
+      "maxCheckM": 1.06,
+      "checkCount": 9,
+      "grade": "detailed_ok"
+    },
+    {
+      "id": "v3-vistry-parcel32-archives-2025",
+      "title": "Parcel 3.2 North Official Plot & Postal Schedule (Vistry / Amplius)",
+      "fitRmseM": 4.17,
+      "checkRmseM": 5.76,
+      "maxCheckM": 5.89,
+      "checkCount": 2,
+      "grade": "approximate"
+    },
+    {
+      "id": "v4-bellway-parcel4-2024-planning",
+      "title": "Bellway Homes \u2014 Parcel 4 Approved Site Layout (Brook Meadows, 111 Homes)",
+      "fitRmseM": 0.62,
+      "checkRmseM": 0.39,
+      "maxCheckM": 0.67,
+      "checkCount": 15,
+      "grade": "detailed_ok"
+    },
+    {
+      "id": "v4-bellway-parcel45-2019-planning",
+      "title": "Bellway Homes \u2014 Parcel 4.5 Approved Site Layout (Brook View, 137 Homes)",
+      "fitRmseM": 0.82,
+      "checkRmseM": 0.98,
+      "maxCheckM": 1.98,
+      "checkCount": 28,
+      "grade": "detailed_ok"
+    },
+    {
+      "id": "v4-bellway-brook-meadows-2026",
+      "title": "Bellway Homes Brook Meadows Official Site Plan",
+      "fitRmseM": 0.84,
+      "checkRmseM": 1.17,
+      "maxCheckM": 1.57,
+      "checkCount": 3,
+      "grade": "detailed_ok"
+    },
+    {
+      "id": "tc-urban-civic-26-00991-rem",
+      "title": "Wixams Town Centre Reserved Matters (DAS Parts 1\u20136)",
+      "fitRmseM": 1.25,
+      "checkRmseM": null,
+      "maxCheckM": null,
+      "checkCount": 0,
+      "grade": "approximate"
+    },
+    {
+      "id": "tc-uc-exhibition-v13-2026",
+      "title": "Urban&Civic \u2014 Wixams Town Centre Plan (Exhibition Boards V13, April 2026)",
+      "fitRmseM": 0.64,
+      "checkRmseM": 1.81,
+      "maxCheckM": 2.98,
+      "checkCount": 3,
+      "grade": "detailed_ok"
+    },
+    {
+      "id": "town-uc-exhibition-v13-2026",
+      "title": "Urban&Civic \u2014 Wixams New Settlement Illustrative Masterplan (Exhibition Boards V13, April 2026)",
+      "fitRmseM": 8.45,
+      "checkRmseM": 14.08,
+      "maxCheckM": 19.59,
+      "checkCount": 3,
+      "grade": "approximate"
+    },
+    {
+      "id": "town-wixams-masterplan-2025",
+      "title": "Wixams 2025 Illustrative Masterplan",
+      "fitRmseM": 14.75,
+      "checkRmseM": null,
+      "maxCheckM": null,
+      "checkCount": 0,
+      "grade": "approximate"
+    }
+  ],
+  "droppedCrossPlanDuplicates": []
+}
