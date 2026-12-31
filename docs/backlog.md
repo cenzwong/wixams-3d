@@ -302,25 +302,27 @@ The [area review](qa/area-and-block-review.md) identifies 1,106–1,117 ft² as 
 
 On the deployed SVG route, Tab reached the Max £/ft² control, the £100 cap produced the accessible “No matches. Try wider limits.” state, and the panel retained its separate 50-record insufficient-evidence count. Keyboard focus was visibly outlined. Returning the cap to £340 restored Plot 68 as a possible match at £332.6/ft². This closes the desktop keyboard and empty-state review; it does not supply verified unit areas, bedrooms or tenure.
 
-## Progress · 30 December 2026
+## Progress · 31 December 2026
 
 | Ticket | State | Remaining acceptance |
 |---|---|---|
-| G1 | In progress | Source classification and eight withheld garden references |
-| G2 | In progress | Remaining Cromwell Phase 1 boundaries |
-| G3 | In progress | R8 plot 319 and 156–170 garage associations, remaining rows and street-view comparison |
-| A1 | In progress | Independent Tilia/Hopkins and Parcel 3.1 ground controls |
-| A2 | In progress | Approved kerb evidence for seven flagged contacts; classify remaining endpoints |
-| N1 | In progress | Screen-reader and physical touch review; full responsive WebGL navigation passes in SwiftShader |
-| N2 | In progress | Live moving-camera/fence review and device timings; default walk now resolves to Plot 476 |
-| M1 | In progress | Oxford and Falkirk variant evidence |
-| S1 | In progress | Verified full-market comparable transactions |
-| B1 | In progress | Plot-specific internal areas; source-backed bedroom and tenure fields |
+| G1 | In progress | Eight withheld garden references still need source-level boundary evidence |
+| G2 | In progress | Indicative edges are hidden by default in both renderers; remaining Cromwell Phase 1 identities and private boundaries need approved schedules |
+| G3 | In progress | Nine R8 row groups have count regressions; remaining rows, 319 garage association and 156–170 boundaries need source evidence |
+| A1 | In progress | Independent Tilia/Hopkins and Parcel 3.1 ground controls and roof-pair schedules are missing |
+| A2 | In progress | Harrowden Parcel 4.2 drawing revisions are catalogued, but the actual sheets/extent, approved kerbs and endpoint classifications remain unavailable |
+| N1 | In progress | Automated SVG and SwiftShader routes pass; physical touch and screen-reader review remain |
+| N2 | In progress | Stepped software-renderer routes pass; hardware-GPU fence crossings and timing remain |
+| M1 | In progress | 99/102 groups have publisher links; exact Oxford/Falkirk variants and reuse rights remain unresolved |
+| S1 | In progress | Production comparable-sale sample is still zero; verified full-market transactions are needed |
+| B1 | In progress | Budget/rate logic and empty state are tested; plot-specific internal areas and tenure are still absent |
 
-The full local suite passes all 262 tests; `npm run build` and
-`npm run data:check` pass. GitHub Pages run #335 passed for the B1 bedroom
-evidence update, and the live mobile source-plans route smoke passed. Source
-and device evidence remain outstanding.
+Pages runs [501](https://github.com/cenzwong/wixams-3d/actions/runs/53001763133),
+[502](https://github.com/cenzwong/wixams-3d/actions/runs/53002549637) and
+[503](https://github.com/cenzwong/wixams-3d/actions/runs/53002954492) passed
+data checks, build/test jobs and deployment. The latest local G2 renderer
+regressions passed, and the required inputs for source and device checks remain
+open.
 
 ### Batch · G1 verification · 30 December 2026
 

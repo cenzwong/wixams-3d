@@ -33,6 +33,17 @@ extent remain unavailable. The Bedford Borough register did not expose the
 case documents in the shared browser; it returned a security-service denial.
 No plan or decision notice was recovered. See the [Harrowden review](qa/harrowden-source-review.md).
 
+## G2 default-off boundary display · 31 December 2026
+
+Indicative edges stay hidden by default in the 3D and SVG renderers. They
+remain available through the explicit `fences=1` link option or the layer
+control. The existing garden review and SVG navigation tests passed; this
+display change does not establish legal or accurate garden boundaries. The
+backlog and [issue #3](https://github.com/cenzwong/wixams-3d/issues/3) mark
+only the default-visibility criterion complete. Pages run
+[503](https://github.com/cenzwong/wixams-3d/actions/runs/53002954492) passed
+the build/test, data-check and deploy jobs.
+
 ## S1 Price Paid recheck · 31 December 2026
 
 The official HM Land Registry Price Paid endpoint returned four 2026
