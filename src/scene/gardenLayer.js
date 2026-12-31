@@ -1,6 +1,3 @@
-Warning: truncated output (original token count: 5448)
-Total output lines: 585
-
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { RENDER_ORDER } from './layerStack.js';
@@ -281,7 +278,49 @@ export function buildGardenLayer(siteDetails = null) {
         timberPostGeos.push(makeOrientedBox(p0[0] + dx * t, 0.52, p0[1] + dz * t, 0.12, 1.04, 0.12, 0));
       }
     } else {
-     …448 tokens truncated…of siteDetails.gardens) {
+      // Garden edges come from indicative plan traces. Show a ground-level,
+      // broken line instead of inventing a fence material, height or posts.
+      const dash = 0.8;
+      const gap = 0.65;
+      const count = Math.max(1, Math.floor(len / (dash + gap)));
+      for (let k = 0; k < count; k++) {
+        const start = Math.min(1, k * (dash + gap) / len);
+        const end = Math.min(1, (k * (dash + gap) + dash) / len);
+        if (end <= start) continue;
+        const mid = (start + end) * 0.5;
+        indicativeEdgeGeos.push(makeOrientedBox(
+          p0[0] + dx * mid, 0.035, p0[1] + dz * mid,
+          len * (end - start), 0.035, 0.08, -Math.atan2(dz, dx)
+        ));
+      }
+    }
+  }
+
+  function addSolidMesh(geos, color, targetGroup, { roughness = 0.88, castShadow = true } = {}) {
+    if (!geos.length) return null;
+    const merged = mergeGeometries(geos, false);
+    if (!merged) return null;
+    const mesh = new THREE.Mesh(
+      merged,
+      new THREE.MeshStandardMaterial({ color, roughness })
+    );
+    mesh.castShadow = castShadow;
+    mesh.receiveShadow = true;
+    mesh.renderOrder = RENDER_ORDER.gardenStructures;
+    targetGroup.add(mesh);
+    return mesh;
+  }
+
+  addSolidMesh(indicativeEdgeGeos, 0x647a5b, fences, { roughness: 0.90, castShadow: false });
+  addSolidMesh(brickWallGeos, 0xbd9475, fences, { roughness: 0.86 });
+  addSolidMesh(brickCapGeos, 0xded6c8, fences, { roughness: 0.82 });
+  addSolidMesh(lowRailGeos, 0x9b7c5a, fences, { roughness: 0.90 });
+  addSolidMesh(timberPostGeos, 0x6f573f, posts, { roughness: 0.92, castShadow: false });
+
+  // Illustrative planting inside matched lawn polygons. Keep the planting
+  // away from the boundary and skip narrow or irregular corners.
+  const beds = [], leaves = [], blooms = [];
+  for (const garden of siteDetails.gardens) {
     if (!garden.plotId || garden.plotId === 'V2-BARRATT-476' || garden.areaM2 < 24) continue;
     const pts = garden.pts;
     const inside = (x,z) => {
