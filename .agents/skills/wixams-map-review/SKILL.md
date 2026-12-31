@@ -111,6 +111,13 @@ using independent controls and report held-out error before linking its plot
 numbers to model IDs. Keep inherited boundary-treatment linework separate
 from conveyance evidence; it cannot establish private garden ownership.
 
+Treat third-party planning indexes and search snippets as discovery leads only.
+For geometry, plot identity or approval status, retrieve the council record,
+decision notice and approved drawing list; verify the drawing number, revision
+and parcel before using it. If the council portal cannot be reached, record the
+observed error and leave geometry unchanged. An index summary is not approval
+evidence.
+
 
 When a registered later plan places a repeated printed plot number closest to a
 neighboring older-model footprint, record a revision-mismatch candidate rather
