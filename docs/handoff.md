@@ -1,5 +1,14 @@
 # Wixams 3D Digital Twin — Implementation Handoff
 
+## G2 live publisher-route check · 31 December 2026, 17:34 UTC
+
+ChatGPT Search found Taylor Wimpey's indexed Cromwell Place page with Phase 1
+map and key image labels, but no image URL or identity crosswalk. Opening the
+exact old developer route in the shared browser redirected to the general
+Wixams search page, which displayed no Cromwell Phase 1 map. The legacy roofs
+remain unmapped to the nearby printed plot labels; no roof, garden or parking
+geometry changed. See the [identity review](qa/cromwell-identity-review.md).
+
 ## G1 ancillary queue guard and R8 lookup · 31 December 2026, 17:19 UTC
 
 The G1 alignment report now assigns `Garage` and `GarageBlock` records to an

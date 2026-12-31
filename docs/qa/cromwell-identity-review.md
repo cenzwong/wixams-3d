@@ -9,3 +9,14 @@ I also checked Taylor Wimpey’s current [Cromwell Place Phase 1 & 2 Essential I
 No roof, garden or parking record was changed. Keep these seven mappings unresolved until an approved schedule or another source explicitly links the old IDs to the printed plots. The source sheet is illustrative, and the registered transform has no independent ground checkpoints; this review does not establish surveyed roof, title or garden boundaries.
 
 ![Legacy roof footprints over the source plan](cromwell-identity-review.png)
+
+## Live publisher route recheck · 31 December 2026, 17:34 UTC
+
+ChatGPT Search returned the official Taylor Wimpey Cromwell Place page with
+image labels for a Phase 1 site plan and its key, but the indexed page was
+crawled last month and exposed no image URL or plot crosswalk. Opening the
+exact developer route in the shared browser redirected to the general
+`https://www.taylorwimpey.co.uk/new-homes/wixams` page. That page showed current
+Wixams search results but no Cromwell Phase 1 map. The old page's search snippet
+is not live schedule evidence. No `V3-TW1-BLDG-*` identity was resolved, so the
+seven reviewed roof IDs and all geometry remain unchanged.
