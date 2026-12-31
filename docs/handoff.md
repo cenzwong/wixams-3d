@@ -1,6 +1,6 @@
-## N1 SVG label edge guard · 31 December 2026, 23:08 UTC
+## N1 post-fix responsive review · 31 December 2026
 
-The SVG fallback now suppresses labels whose rendered text bounds cross the viewBox edge plus a 2px gutter. A regression test covers edge and in-bounds labels. Pages run [560](https://github.com/cenzwong/wixams-3d/actions/runs/53053020440) passed data check, tests, build and deployment. Navigation browser run [30](https://github.com/cenzwong/wixams-3d/actions/runs/53053020370) was still installing Chromium, with no post-fix browser result. Review the deployed 390px view before closing N1; physical touch, screen reader and real-device checks remain open.
+Navigation browser run [30](https://github.com/cenzwong/wixams-3d/actions/runs/53053020370) passed the location/history/reload/reset route at 390 × 844 and 1440 × 844 in forced SVG and SwiftShader WebGL. After Pages run [561](https://github.com/cenzwong/wixams-3d/actions/runs/53053369834), a fresh deployed 390px-wide responsive SVG view showed the edge label fully hidden, the full location name in picker/breadcrumb and Plot 129 details fitting. The approximately 1180 × 734 desktop view showed the label and card readable. The automated workflow does not assert label bounds; responsive emulation is not physical-touch acceptance. The live dim=3d Cloud Chrome page mounted SVG. Hardware WebGL/walk, physical touch and screen-reader checks remain open; no geometry changed. See [navigation review](qa/navigation-browser-review.md).
 
 ## N1 mobile viewport review · 31 December 2026, 23:06 UTC
 

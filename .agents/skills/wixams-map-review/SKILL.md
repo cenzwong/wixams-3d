@@ -312,3 +312,8 @@ A planning status or dwelling-count report can verify permission history without
 
 
 For Chrome DevTools device emulation, record the exact viewport and actual renderer. Treat it as responsive-layout evidence only; it does not establish physical touch or real-device behavior. When a selected place label clips at a viewport edge, record that as an N1 failure even if the controls and detail card fit.
+
+
+## SVG label edge-guard verification
+
+After a Pages deploy containing label clipping changes, reload the live page before reviewing it; a tab left open from the older build can still show the defect. At a responsive phone width, verify the selected place label is fully visible or fully suppressed at the SVG viewBox edge. When suppressed, confirm the picker and breadcrumb still expose the full village/development/developer name and that the selected-plot detail card remains readable. Record viewport width and height, renderer, route and whether the evidence came from live browser rendering or automation. A passing navigation workflow is not proof of label bounds unless it asserts rendered boxes or captures a visual check. Device emulation does not establish physical touch or screen-reader behavior; keep those acceptance checks separate.
