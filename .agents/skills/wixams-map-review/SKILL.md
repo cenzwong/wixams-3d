@@ -241,6 +241,8 @@ the underlying plan record; it only means that the current page did not verify
 that plot or type. Do not fill an unresolved type from a third-party search
 snippet or a similar design at another development.
 
+A full third-party listing page may provide a candidate local plot/type cross-check; it is not publisher media coverage or reuse permission. Keep listing status and asking price separate from completed sales. Do not promote its room list or an estimated floor area to verified whole-home internal area without a plot-matched source and stated measurement basis.
+
 
 For SVG detail cards, show a direct plot-specific price-source link when the
 record has one. Show advertised floor areas as “Reference area estimate” with the

@@ -106,7 +106,7 @@ Added `tests/plan-identity.test.mjs` to preserve the six record pairs and
 require more than 500 m separation. Keep stable IDs and plan IDs in joins;
 plot-number-only merges are unsafe. This sample does not establish one active
 representation for every dwelling, resolve the four roof-pair flags, or
-replace independent registration controls. No geometry changed.
+replace independent registration controls. No geometry changed. The regression passed in hosted Pages run [542](https://github.com/cenzwong/wixams-3d/actions/runs/53033794916).
 
 ## Recheck
 

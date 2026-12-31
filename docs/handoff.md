@@ -1,3 +1,9 @@
+## A1 verification and Willow Grove evidence follow-up · 31 December 2026, 20:36 UTC
+
+Pages run [542](https://github.com/cenzwong/wixams-3d/actions/runs/53033794916) passed the repeated plot-number regression. Six sampled cross-plan pairs keep distinct stable IDs and sitePlanIds; no geometry changed. Independent seam controls and the four roof-pair schedules remain unresolved.
+
+ChatGPT Search rechecked Rowan Road drawing reference V41009-102-O but returned no indexed approved kerb drawing. A2 geometry stays unchanged. A separate search pass found an off-market OnTheMarket listing identifying DWH Willow Grove plot 24 as The Stirling and a NewHomeSearch listing identifying Barratt plot 605 as Oxford. These are candidate type leads only. They do not establish media reuse rights, all local variants, a completed transaction or unit-level internal area. See [Willow Grove listing review](qa/willow-grove-listing-review.md). Issues #4, #6, #7 and #8 remain open.
+
 ## A1 repeated plot-number identity check · 31 December 2026, 20:20 UTC
 
 Compared matching plot numbers across the Barratt R8/R9, Barratt Parcel 3.1
