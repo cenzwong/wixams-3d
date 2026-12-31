@@ -1,3 +1,19 @@
+## G2/G3 live garden-overlay verification · 31 December 2026, 19:06 UTC
+
+Updated WebGL and SVG so private garden fills and indicative edge strokes
+share one opt-in; public landscaping stays visible. The deployed SVG check
+at 1200 × 864 selected R8–R9 plot 148, verified fills hidden at `fences=0`,
+visible at `fences=1`, then restored them off without losing the selection
+or detail card. The card retained its source and publisher-rights caveats.
+No plot geometry or property evidence changed.
+
+Pages run [524](https://github.com/cenzwong/wixams-3d/actions/runs/53022135448)
+passed the reproducible data check, full suite, build and deployment.
+Navigation browser run [28](https://github.com/cenzwong/wixams-3d/actions/runs/53022135407)
+passed. Physical touch, screen-reader, WebGL hardware and legal garden
+boundary checks remain open. See the
+[live browser review](qa/navigation-browser-review.md) and [G2 plan](backlog.md).
+
 ## G2 private garden display safeguard · 31 December 2026, 18:56 UTC
 
 A live SVG review of the R8–R9 parcel showed private garden fills still

@@ -130,3 +130,22 @@ The separate [walk recheck](source-plan-walk.md)
 covered Plot 476 and a Cromwell terrace with indicative edges toggled before
 entry. Its stepped captures verify restoration and show sampled street views;
 they do not test continuous motion or fence collisions.
+
+
+## Live R8–R9 private garden overlay review · 31 December 2026, 19:06 UTC
+
+On the deployed SVG route at a 1200 × 864 browser window, selected Willow
+Grove → Barratt Homes → Parcels R8–R9 → Plot 148. Before the display fix,
+private garden fills remained visible when the “Indicative plot edges” control
+was off. After the update, `fences=0` hides private garden fills and edge
+marks while public greens and water remain visible. Enabling the control
+shows the indicative garden shapes and edge traces; disabling it hides both
+again without changing the selected plot, detail card or camera extent.
+
+The card showed the plot type, dated asking observation, source note,
+publisher floor-plan link and publisher-only rights caveat. This was a
+desktop 2D SVG fallback check. It verifies the display toggle and navigation,
+not garden boundary accuracy, WebGL, GPU-specific output, physical touch or
+screen-reader behavior. Pages run [524](https://github.com/cenzwong/wixams-3d/actions/runs/53022135448)
+passed the data check, full suite, build and deployment; Navigation browser
+run [28](https://github.com/cenzwong/wixams-3d/actions/runs/53022135407) passed.
