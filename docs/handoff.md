@@ -26,10 +26,10 @@ HTTP 403 in the shared browser. No decision notice or approved drawing list was
 retrieved. Keep R8 boundaries and parking unchanged; see the G1–G3 source note
 in [the backlog](backlog.md).
 
-This documentation-only follow-up passed `npm run data:check`, all 289 tests,
-`npm run build`, and `git diff --check`. No production data or geometry changed;
-visual regression was not applicable. Pages verification is pending for this
-commit.
+Documentation and evidence follow-up [d9d90f4](https://github.com/cenzwong/wixams-3d/commit/d9d90f4f45b46c75c0857c1cc4c566d25663d350)
+passed Pages run [488](https://github.com/cenzwong/wixams-3d/actions/runs/52975679042):
+data check, all 289 tests, build and deployment. No production data or geometry
+changed; visual regression was not applicable.
 
 ## N1/N2 browser regression refresh · 31 December 2026, 13:07 UTC
 
