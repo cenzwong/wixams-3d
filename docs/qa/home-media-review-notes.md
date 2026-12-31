@@ -92,3 +92,7 @@ page's omission is only a current sales-feed observation: it does not
 invalidate the mapped plot records or establish the Oxford variant. Keep the
 exterior and floor-plan associations unassigned until a local publisher
 schedule or matching brochure is found. No media was copied or added.
+
+## Barratt Marlowe Plot 205 · first-party media lead · 31 December 2026
+
+The [Barratt plot page](https://www.barratthomes.co.uk/new-homes/dev001355-willow-grove/plot-205-h7519205/) names Plot 205 as the Marlowe, shows an exterior image labelled for Barratt Willow Grove, and offers plans for all three floors. The listing warns that images are illustrative and final elevations may differ. The main map data has no plot 205/Marlowe record, so this resource cannot currently be matched to a mapped home. Keep it as a source link; do not copy the image or infer plot-level elevation/handing or reuse permission from the label.

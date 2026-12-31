@@ -1,5 +1,9 @@
 # Wixams 3D backlog · 31 December 2026
 
+## Barratt Plot 205 evidence update · 2026-12-31 21:10 UTC
+
+Barratt's first-party Willow Grove page lists Plot 205 Marlowe, five bedrooms, from £684,995. The current project data snapshot has no plot 205 or Marlowe spatial record. The plot page gives room dimensions across three floors and states the whole-area measurement basis, but no total area; this does not support a £/ft² value. The named exterior is illustrative and no reuse permission is stated. Keep the asking price as one unjoined listing lead, not a sale estimate or map record. Details: [listing review](qa/willow-grove-listing-review.md), [area review](qa/area-and-block-review.md), and [media review](qa/home-media-review-notes.md).
+
 ## R8 official-source retry · 2026-12-31 21:01 UTC
 
 A fresh ChatGPT Search pass for the exact Rowan Road drawing reference and council-domain Wixams records returned no indexed results. Opening the official CB/26/02261/DOC register link for Systemkey 646424 in Cloud Chrome returned “upstream connect error or disconnect/reset before headers” with a connection timeout. This is an access failure, not a decision or attachment review. No approved drawing, plot crosswalk or kerb schedule was recovered; garden, parking and road geometry remain unchanged. See [the council record review](qa/r8-council-record-review.md).

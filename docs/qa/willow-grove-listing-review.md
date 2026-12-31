@@ -26,3 +26,15 @@ The DWH page provides room dimensions but no total internal floor area and measu
 - Obtain the Barratt plot-specific approved schedule and matching Oxford elevation for plots 605–606.
 - Confirm media permission, full-dwelling internal area and measurement basis, and completed-sale/tenure evidence from appropriate sources before entering production records.
 
+
+## Barratt Plot 205 first-party evidence · 31 December 2026 · 21:10 UTC
+
+Barratt's current [Willow Grove available-homes page](https://www.barratthomes.co.uk/new-homes/dev001355-willow-grove/) lists Plot 205 Marlowe as a five-bedroom house from £684,995. Its [plot-specific page](https://www.barratthomes.co.uk/new-homes/dev001355-willow-grove/plot-205-h7519205/) repeats the type and asking price and displays a Marlowe exterior image. Treat this as one publisher asking-price observation, not a completed sale or a bedroom-group estimate. It does not meet S1's five-sale threshold.
+
+The project's current main-branch `public/data/developer-plans.json` snapshot has no plotNumbers entry for 205 and no Marlowe type record. The listing therefore has no verified spatial join to a model home. Do not attach its asking price, type, image or floor plan to a nearby or similarly numbered plot, and do not draw new geometry from the marketing page.
+
+The plot page provides Ground, First and Second floor-plan tabs with room-by-room dimensions. Its publisher measurement note defines square footage as internal-face-of-blockwork area, excluding the garage and areas below 1.5 m clear headroom, with stairs counted on both floors they serve. The page exposes no total internal floor area value. Room dimensions and that methodology are useful evidence, but they do not yield a complete whole-home area from the displayed room rectangles. Keep it out of B1 £/ft² results.
+
+The lead image is labelled by the publisher as a Marlowe Willow Grove image, while the page warns that images are illustrative and final elevations may differ. Link the publisher page only; no image was copied and reuse rights or Plot 205's mapped elevation were not established.
+
+Observed page details and room-dimension values are also recorded in the [area review](area-and-block-review.md#barratt-plot-205--first-party-plan-review--31-december-2026).

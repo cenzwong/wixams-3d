@@ -262,6 +262,12 @@ internalAreaM2 distinction across both renderers.
 
 When an official planning register cannot be read, log the UTC time, exact system key and URL, access surface, and the observed response. Distinguish a connection timeout from an HTTP error or a successfully read decision; neither a third-party index status nor a search result is the council decision or its approved drawing schedule. A failed search establishes only that the selected index returned no result. Keep affected garden, kerb, parking and road geometry unchanged until the approved drawing and plot/revision crosswalk are read. Continue independent work, and do not repeat an identical access attempt unless the endpoint or access conditions change.
 
+## First-party listing without a map join
+
+A publisher plot page can establish its named plot, house type, bedroom count, asking-price observation, plan content and image caveat. It does not establish a spatial join to the map. Check the current canonical data for the exact plot number and house type before updating a mapped record; when absent, keep the listing as an unjoined evidence lead and do not assign coordinates or reuse its price/media on a nearby plot.
+
+A page's room-by-room dimensions and a stated square-footage method do not equal a whole-home internal area. Do not sum room rectangles for £/ft² when the full boundary, circulation and stair treatment are not completely measured. Preserve asking prices separately from completed-sale comparables, and link illustrative images to the publisher unless matching and reuse permission are verified.
+
 ## Source-plan round trip
 
 Serve dist on 127.0.0.1:4173 after building. With Playwright available to Node,

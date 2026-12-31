@@ -1,3 +1,7 @@
+## Barratt Plot 205 source lead · 31 December 2026, 21:10 UTC
+
+Barratt's current Willow Grove page lists Plot 205 Marlowe at five bedrooms and £684,995. The page has three floor-plan tabs with room dimensions and gives its floor-area measurement rule, but no whole-home area number. The current map data has no plot 205/Marlowe spatial record, so do not add the asking price or media to another home. One asking listing is not a completed-sale comparable. Keep the exterior as a publisher link only because the image is illustrative and reuse rights are not stated. See the [listing review](qa/willow-grove-listing-review.md).
+
 ## R8 official record retry · 2026-12-31 21:01 UTC
 
 ChatGPT Search returned no result for the exact V41009 Rowan Road reference or a Central Bedfordshire Wixams search. The official CB/26/02261/DOC URL (Systemkey 646424) timed out in Cloud Chrome before headers. No source drawing or decision attachment was read. Continue to hold the R8/R9 garden and parking questions and Rowan Road alignment; this retry provides no geometry evidence. Details: [council record review](qa/r8-council-record-review.md).
