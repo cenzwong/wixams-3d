@@ -1033,3 +1033,8 @@ M1 publisher links now cover 100 of 103 developer/type groups. Oxford 605–606 
 ## Continuation checkpoint · 2026-12-31
 
 Rechecked six exact DWH Willow Grove plot pages through ChatGPT Search and used the first-party pages as current asking-price evidence. The data source and generated developer-plan output are refreshed for those six exact parcel/plot/ID/URL matches only, with tests guarding stale or cross-phase plot numbers. Issue #7 gains current listing examples but remains open: no qualifying achieved-sales sample, Plot 165 has a two-unit mapped record, and the two-bedroom group remains last listed as reserved. Issue #8 remains open because no numeric internal area was published. Issue #6 gains a specific Plot 233 hero-alt/bedroom conflict; the image stays unassigned. Issue #4 gains an explicit same-number Plot 60 route guard; no seam alignment has been changed. See [price evidence review](qa/willow-grove-price-range-review.md) and [media notes](qa/home-media-review-notes.md).
+
+
+## R8/R9 drawing lead · 31 December 2026
+
+A CBC committee report confirms CB/20/04695/RM as the separate reserved-matters approval for 56 R8/R9 plots, decided 22 April 2021. The committee pack includes candidate drawing WIXRP-MCB-ZB-ZZ-DR-A-0233 P4, dated 19 July 2021, but it carries a sketch/no-consultation disclaimer and is not tied to the approved-plan list in the evidence available. The separate CB/26/02260/DOC condition-discharge case concerns CB/20/04133/RM; do not conflate them. Keep geometry, road, parking and private garden lines unchanged pending the approved drawing schedule and independent alignment. See [retrieval review](qa/r8-r9-source-retrieval-review.md).

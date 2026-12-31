@@ -287,3 +287,6 @@ When a current developer page gives asking prices, preserve a dated observation 
 Check mapped `unitCount` before using a listed price in per-home budget results. If a listing is attached to a multi-unit record, preserve the published listing evidence but return unknown for per-home matching until the unit crosswalk is resolved. Do not infer a numeric internal area or £/ft² from an asking-price page that gives only room dimensions.
 
 For home media, inspect the publisher's alt text as well as its listing title and bedroom count. A variant conflict (for example, a three-bedroom listing with a hero alt naming a four-bedroom variant) blocks assigning that image to the mapped house type. Keep the price evidence independent from the unresolved media association.
+
+
+For drawings found in committee packs, verify the linked application, decision date, exact drawing number, revision and status against the decision notice and approved-plan schedule. A council-hosted PDF can be a sketch, consultation exhibit or later amendment; hosting alone does not establish approval. Keep candidate and approved revisions distinct. Do not trace plot, parking, road or garden geometry from a candidate with an explicit no-consultation or accuracy disclaimer. Store the application history and retrieval route as a lead, then request the approved revision and independent controls.
