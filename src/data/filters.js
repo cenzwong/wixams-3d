@@ -280,7 +280,7 @@ const upperLimit = v => hasLimit(v) ? Number(v) : Infinity;
 export function budgetMatch(p, limits = {}) {
   if (!p) return {status:'unknown'};
   const exact = p.priceBasis === 'listed_plot_price';
-  const guide = p.priceBasis === 'house_type_guide';
+  const guide = p.priceBasis === 'house_type_guide' || p.priceBasis === 'listed_plot_price_range';
   const lo = exact ? p.price : p.priceGuideMin;
   const hi = exact ? p.price : p.priceGuideMax;
   const unknown = {status:'unknown'};

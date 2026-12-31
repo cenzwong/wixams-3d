@@ -1,14 +1,14 @@
 # Wixams 3D backlog · 29 December 2026
 
-## Project status and next work · 31 December 2026, 09:53 UTC
+## Project status and next work · 31 December 2026, 10:35 UTC
 
-[Commit 8bc7074](https://github.com/cenzwong/wixams-3d/commit/8bc7074aa62b711326e47a5224ad6936ff8914e8) passed Pages run [464](https://github.com/cenzwong/wixams-3d/actions/runs/52942802824); the reusable review skill update [0e9c989](https://github.com/cenzwong/wixams-3d/commit/0e9c9896a65097c40a6cca3a9984460512970eac) passed run [465](https://github.com/cenzwong/wixams-3d/actions/runs/52943040834). Both completed the reproducible data check, full test suite, build and Pages deployment. The live desktop SVG budget panel passed keyboard and empty-state review: £100/ft² showed “No matches. Try wider limits.” with 50 insufficient-evidence records kept separate; £340/ft² restored Plot 68 as a possible match. Focus was visibly outlined. The official R8 council record still returned an upstream 503 on two loads, so its indexed condition discharge remains a retrieval lead only. Six issues remain open. The dated workload table below is historical.
+[Commit 8bc7074](https://github.com/cenzwong/wixams-3d/commit/8bc7074aa62b711326e47a5224ad6936ff8914e8) passed Pages run [464](https://github.com/cenzwong/wixams-3d/actions/runs/52942802824); the reusable review skill update [0e9c989](https://github.com/cenzwong/wixams-3d/commit/0e9c9896a65097c40a6cca3a9984460512970eac) passed run [465](https://github.com/cenzwong/wixams-3d/actions/runs/52943040834). This batch adds the dated DWH asking range for six reserved Wixams Falkirk apartments to the plot group card and keeps it out of per-home budget results. The 390 × 844 SVG and 1440 × 844 WebGL browser checks pass; all 286 tests, the reproducible data check and build pass. The official council R8 record returned HTTP 503 and its application-search page returned HTTP 403, so no geometry changed. Completed-sale matches, verified unit areas, rights and device checks remain open. The six GitHub issues remain open.
 
 Keep the original delivery order. Continue independent UI/data work while leaving evidence-dependent geometry and estimates unresolved. Record physical touch, screen-reader, GPU WebGL and walking checks separately from SVG and software-renderer results.
 
 ### [#3](https://github.com/cenzwong/wixams-3d/issues/3) G1–G3 · Garden and parking evidence
 
-G1 queue checks pass. Keep the eight unresolved garden references in review. For G2, match the approved Cromwell schedule to BLDG-19/34 and obtain the private divider at 101/102. The Phase 2 draft cannot resolve Phase 1 identities. For G3, obtain the garage schedule for R8 319 and the boundary sheet for 156–170. Preserve six labelled bays at 320–322. A [third-party planning index](https://planindex.co.uk/planning-applications/central-bedfordshire/parish/houghton-conquest) surfaces R8 application CB/26/02261/DOC (condition 2 under CB/22/02553/RM) as granted. The [council record](https://plantech.centralbedfordshire.gov.uk/PLANTECH/DCWebPages/acolnetcgi.gov?ACTION=UNWRAP&RIPNAME=Root.PgeResultDetail&TheSystemkey=646423) returned HTTP 503 with an upstream connection timeout on two browser loads; its decision and drawings remain unavailable in this review. Treat the application as a retrieval lead, not geometry evidence. A direct retry also returned HTTP 503. The [council guide](https://www.centralbedfordshire.gov.uk/planning-and-building/quick-guide-planning/knowing-about-planning-application-or-decision) identifies an alternative search by site address in My Central Bedfordshire. Obtain the condition decision and drawing schedule and check whether condition 2 even concerns layout before tracing. No geometry changed.
+G1 queue checks pass. Keep the eight unresolved garden references in review. For G2, match the approved Cromwell schedule to BLDG-19/34 and obtain the private divider at 101/102. The Phase 2 draft cannot resolve Phase 1 identities. For G3, obtain the garage schedule for R8 319 and the boundary sheet for 156–170. Preserve six labelled bays at 320–322. A [third-party planning index](https://planindex.co.uk/planning-applications/central-bedfordshire/parish/houghton-conquest) surfaces R8 application CB/26/02261/DOC (condition 2 under CB/22/02553/RM) as granted. The [council record](https://plantech.centralbedfordshire.gov.uk/PLANTECH/DCWebPages/acolnetcgi.gov?ACTION=UNWRAP&RIPNAME=Root.PgeResultDetail&TheSystemkey=646423) returned HTTP 503 with an upstream connection timeout on two browser loads; the council application-search page returned HTTP 403 (CloudFront request blocked). Its decision and drawings remain unavailable. Treat the indexed application as a retrieval lead, not geometry evidence. The [council guide](https://www.centralbedfordshire.gov.uk/planning-and-building/quick-guide-planning/knowing-about-planning-application-or-decision) identifies an alternative search by site address in My Central Bedfordshire. Obtain the condition decision and drawing schedule and check whether condition 2 concerns layout before tracing. No geometry changed.
 
 - [ ] Attach the drawing number, revision, plot crosswalk and two zoom levels for each affected row. Check intersections and compare SVG and WebGL edges before release.
 
@@ -28,28 +28,29 @@ The Greenway trial worsened independent error from 2.16 to 4.25 m. Keep the exis
 
 ### [#6](https://github.com/cenzwong/wixams-3d/issues/6) M1 · Publisher resources
 
-99 of 102 developer/type groups have links. One gap covers garages. The residential gaps are Oxford 605–606 and Falkirk 23–28. A [Plot 23 listing](qa/home-media-review-notes.md) supports the name only and does not resolve the plan conflict.
+99 of 102 developer/type groups have links. One gap covers garages. The residential gaps are Oxford 605–606 and Falkirk 23–28. The first-party DWH feed now confirms a dated asking/status snapshot for plots 23–28 under the Wixams Falkirk label, but it contains no matching floor plan or exterior asset. Keep the media gap open; see [review notes](qa/home-media-review-notes.md).
 
 - [ ] Match each to a local builder schedule with storeys and handedness. Track exterior and floor plan separately. Confirm rights before hosting images.
 - [ ] For 475–476 check entrance side, wall spans and roof against a local dimensioned drawing. Keep the Norbury model illustrative pending that match.
 
 ### [#7](https://github.com/cenzwong/wixams-3d/issues/7) S1 · Comparable sales
 
-The Tilia observations below are asking prices and add zero eligible transactions. One current HMLR transfer candidate at 13 Thorne Close (29 July 2026, £287,500) is recorded as flat/maisonette, while its official EPC calls it a detached house and gives no bedroom count. Exclude it until dwelling type, bedroom group and plot identity are resolved; the eligible sample remains zero. See [comparable-sales evidence](qa/comparable-sales.md).
+The Tilia and DWH observations below are asking prices and add zero eligible transactions. One current HMLR transfer candidate at 13 Thorne Close (29 July 2026, £287,500) is recorded as flat/maisonette, while its official EPC calls it a detached house and gives no bedroom count. Exclude it until dwelling type, bedroom group and plot identity are resolved; the eligible sample remains zero. See [comparable-sales evidence](qa/comparable-sales.md).
 
 - [ ] Match Land Registry transfers to dwelling attributes and tenure. Deduplicate by dwelling and exclude partial shares. Require five eligible dwellings per category in 12 months for two-bedroom flats and three- and five-bedroom houses.
 - [ ] Check development first and label any Wixams fallback. Show median, quartiles, dates and sample count only when the threshold passes.
 
 ### [#8](https://github.com/cenzwong/wixams-3d/issues/8) B1 · Greenway View asking prices and advertised areas
 
-[Five Tilia plot pages](qa/area-and-block-review.md#tilia-live-plot-listings--30-december-2026) now supply current plot-specific asking prices and advertised sizes for plots 68, 77, 73, 125 and 99. Their listing pages match mapped plot IDs, types and bedrooms. The measurement method and garage inclusion are unstated, so sizes remain opt-in reference estimates.
+[Five Tilia plot pages](qa/area-and-block-review.md#tilia-live-plot-listings--30-december-2026) supply current plot-specific asking prices and advertised sizes for plots 68, 77, 73, 125 and 99. The [DWH Willow Grove review](qa/willow-grove-price-range-review.md) records a dated £242,250–£249,491 asking range for six reserved two-bedroom flats at plots 23–28. The Tilia area method and garage inclusion are unstated, so sizes remain opt-in reference estimates; the DWH group has no unit area and stays unknown for £/ft².
 
 - [x] Add dated asking observations through the canonical data generator with publisher links. Keep prices separate from achieved sales.
 - [x] Expose the advertised area as an opt-in estimate. Keep verified internal area empty. Compare rate caps using full precision and show one decimal in the result list.
 - [ ] Obtain the publisher's area measurement basis and garage treatment before promoting these values to verified internal area.
-- [ ] Find current two-bedroom flat and five-bedroom house listings plus more three-bedroom listings. The current Wixams set contains only two three-bedroom homes.
+- [ ] Find currently available plot-matched two-bedroom flat and five-bedroom house listings plus more three-bedroom listings. The DWH range is a reserved multi-plot snapshot, not an available single-home price or sale.
 - [x] Test Plot 77 at a £340 cap. It is outside at £340.4/ft², even though whole-pound display would round to £340.
 - [x] Complete keyboard and empty-result review of the budget panel.
+- [x] Add the dated DWH asking range £242,250–£249,491 for six reserved two-bedroom apartments (plots 23–28). Show the source and reservation count in both renderers; keep the six-unit range out of per-home budget and £/ft² matching.
 
 ### G1 · P0 · Correct the review queue before tracing more gardens
 

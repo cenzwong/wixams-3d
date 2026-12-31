@@ -469,3 +469,20 @@ Live-browser review at 1180 × 740 used the deployed SVG fallback. Tilia Homes r
 No qualifying completed transaction sample was found in the repository or the focused search. HM Land Registry's official Price Paid Data remains the correct transaction source, but each row still needs a reliable dwelling/bedroom/tenure match. Current listings and Sold STC advertisements remain separate. See [the Tilia listing and price review](qa/tilia-listing-price-review.md) and [the comparable-sales note](qa/comparable-sales.md).
 
 The hard blockers remain: plot-linked garden/parking schedules and seam controls, approved road kerbs and missing plan revisions, physical/screen-reader and GPU WebGL checks, publisher reuse rights/variant identity, completed-sale matches, and unit-level internal areas/tenure. Continue independent UI and data-quality work while keeping those records explicitly unknown.
+
+
+### Current checkpoint · 31 December 2026, 10:35 UTC
+
+Added the first-party DWH Wixams Falkirk snapshot for plots 23–28 as a dated
+last-listed asking range of £242,250–£249,491; all six were Reserved on
+25 December. The app shows the range and feed source in both renderers, while
+the group stays unknown for per-home budget and £/ft² matching. The SVG card
+check passed at 390 × 844 and the WebGL card check passed at 1440 × 844 using
+SwiftShader; screenshots and source notes are in the [Willow Grove review](qa/willow-grove-price-range-review.md).
+
+`npm run data:check`, `npm test` (286/286), and `npm run build` pass. The
+council record still returns HTTP 503 and its search page returns HTTP 403;
+no garden, road or plan geometry changed. S1 remains at zero qualifying
+transactions. M1 still needs a plot-linked plan and image rights. All six
+issues remain open pending their evidence/device acceptance criteria. Push and
+Pages deployment verification for this batch are still pending.

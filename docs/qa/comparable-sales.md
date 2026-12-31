@@ -50,3 +50,12 @@ bedroom counts. Sources checked:
 The 30 December 2026 search added dated first-party asking observations for five Tilia plots and selected Abbey plots. They remain listed_plot_price records, not transactions. Search results for local two-bedroom flats included asking or Sold STC pages; those pages are not Land Registry completion records. A subsequent exact-address query of HM Land Registry Price Paid Data identified 13 Thorne Close, Wixams, MK42 6FN: £287,500 on 29 July 2026, freehold, recorded as flat/maisonette and not new-build ([official HMLR transaction](https://landregistry.data.gov.uk/data/ppi/transaction/5CD70F5C-D5DA-FB1F-E063-4704A8C08825/current)). The matching official EPC certificate records a detached house with 71 m² total floor area ([EPC certificate](https://find-energy-certificate.service.gov.uk/energy-certificate/0340-3610-5060-2479-8215)). The EPC provides no bedroom count, and the flat/maisonette versus detached-house conflict leaves this candidate unresolved as a two-bedroom apartment. Exclude it until the dwelling class, bedroom group and plot identity are independently matched. The previously surfaced June 2025 two-bedroom apartment sale remains outside the 12-month window. None is added to the comparable-sales input.
 
 Use [HM Land Registry Price Paid Data](https://www.gov.uk/government/statistical-data-sets/price-paid-data-single-file) for transaction price/date/transfer evidence, then match each transaction to a specific dwelling and bedroom/tenure evidence before admission. Do not infer bedroom group from an address, listing price, generic floor plan or street average. Production remains in the insufficient-data state until five distinct eligible sales per requested group are independently matched.
+
+## DWH Willow Grove asking snapshot · 25 December 2026
+
+The first-party feed snapshot lists six two-bedroom Wixams Falkirk apartments
+(plots 23–28) at £242,250–£249,491, all Reserved. This is asking evidence
+only and contributes zero transactions to the comparable-sales sample. The
+group-level record is excluded from per-home budget matching because it
+represents six units; no plot-level area is available for £/ft². See the
+[price range review](willow-grove-price-range-review.md).

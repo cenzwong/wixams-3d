@@ -102,6 +102,12 @@ Treat sold status as a dated observation. Leave a bedroom/property category
 without a current plot-matched listing unknown, especially when using nearby
 one-bedroom or house listings as possible substitutes for a two-bedroom flat.
 
+An aggregate asking range over a multi-unit block may be shown as a dated
+last-listed range with its unit count and status. Keep it out of per-dwelling
+budget and £/ft² matches: the range does not identify which price belongs to
+which dwelling, and a block price is not a unit price. Test that the multi-unit
+record remains unknown even when a budget cap overlaps the aggregate range.
+
 
 When a first-party draft site layout names the same parcel and phase as an
 existing approved plan, treat it as a candidate plot/type schedule, not an

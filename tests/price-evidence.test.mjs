@@ -27,6 +27,22 @@ test('asking prices retain observation dates and type guides have a separate tie
   }
 });
 
+test('DWH two-bedroom apartment range stays dated and excluded from per-home budgets',()=>{
+  const p=plots.find(p=>p.id==='V2-DWH-R6R7-10-P2328');
+  assert.ok(p);
+  assert.equal(p.unitCount,6);
+  assert.equal(p.bedrooms,2);
+  assert.equal(p.salesStatus,'reserved');
+  assert.equal(p.salesObservedAt,'2026-12-25');
+  assert.equal(p.priceBasis,'listed_plot_price_range');
+  assert.equal(p.priceGuideMin,242250);
+  assert.equal(p.priceGuideMax,249491);
+  assert.match(p.priceFormatted,/Last listed £242,250–£249,491 · 6 reserved plots/);
+  assert.match(p.priceSource,/live ISP, plots 23–28, observed 2026-12-25/);
+  assert.equal(getPriceTier(p),'guide_only');
+  assert.equal(budgetMatch(p,{maxPrice:250000}).status,'unknown');
+});
+
 import {budgetMatch,budgetResults} from '../src/data/filters.js';
 
 test('inclusive caps use only sourced individual internal areas and full prices',()=>{

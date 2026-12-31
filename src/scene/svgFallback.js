@@ -259,6 +259,7 @@ export function mountSvgFallback(stage, uiRoot, data, { reason = 'WebGL unavaila
       ${Number.isFinite(plot?.bedrooms) ? `<div class="svg-card-specs">${plot.bedrooms} ${plot.bedrooms === 1 ? 'bedroom' : 'bedrooms'}</div>` : ''}
       <div class="svg-card-meta">${escHtml(meta)}</div>
       ${priceSourceUrl ? `<p class="svg-card-source">Price source · <a href="${escHtml(priceSourceUrl)}" target="_blank" rel="noopener noreferrer">Publisher listing</a></p>` : ''}
+      ${plot?.priceSource && plot?.priceBasis === 'listed_plot_price_range' ? `<p class="svg-card-source">${escHtml(plot.priceSource)}</p>` : ''}
       ${areaRange ? `<p class="svg-card-source">Reference area estimate · ${areaRange}${areaReference.basis ? ` · ${escHtml(areaReference.basis)}` : ''}${areaSourceLinks ? ` · ${areaSourceLinks}` : ''}</p>` : ''}
       ${note ? `<p>${escHtml(note)}</p>` : ''}
       ${estimate.status === 'estimate' ? `<p>Comparable sales estimate · ${money(estimate.median)} median · ${money(estimate.lower)}–${money(estimate.upper)} middle 50% · ${estimate.count} sales · ${escHtml(estimate.scope)} · ${estimate.from} to ${estimate.to} · ${escHtml(estimate.sources.join(' / '))}</p>` : ''}

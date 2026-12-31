@@ -69,3 +69,15 @@ does not settle the earlier Stirling description or establish a layout for
 plots 24–28. Keep the plot group out of media and unit-rate calculations
 until a local schedule identifies each unit and its area basis. Check the
 publisher's rights for each image before hosting it.
+
+## DWH first-party feed snapshot · 25 December 2026
+
+The saved DWH interactive site-plan feed directly labels plots 23–28 as
+two-bedroom apartments named “Wixams Falkirk” and reports each as Reserved,
+with asking prices from £242,250 to £249,491. This supports the publisher
+house-name, bedroom, status and price fields in the saved snapshot. It does
+not include an image, floor plan, elevation variant, external dimensions,
+floor area or reuse rights. It also does not resolve the third-party “The
+Stirling” description for Plot 24. Keep the image and floor-plan association
+unassigned until a plot-linked DWH schedule or brochure is available. See the
+[price evidence review](willow-grove-price-range-review.md).

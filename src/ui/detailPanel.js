@@ -18,6 +18,7 @@ import {houseTypeDisplayLabel,plotDisplayLabel} from '../data/plotLabels.js';
 
 const PRICE_BASIS_LABELS = {
   listed_plot_price: 'Asking price',
+  listed_plot_price_range: 'Last listed range',
   house_type_guide: 'House-Type Guide',
   development_guide: 'Development Guide',
   not_published: 'No published price',

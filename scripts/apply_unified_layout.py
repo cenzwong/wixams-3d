@@ -22,12 +22,14 @@ Guarantees:
 from __future__ import annotations
 
 import json
+import gzip
 import math
 import os
 import re
 import sys
 import xml.etree.ElementTree as ET
 from collections import Counter
+from functools import lru_cache
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -181,6 +183,30 @@ GREENWAY_PRICE_GUIDES = {
 }
 
 
+@lru_cache(maxsize=1)
+def dwh_wixams_falkirk_listed_range() -> tuple[int, int, int] | None:
+    """Return the complete dated DWH asking-price range for apartment plots 23–28."""
+    path = REPO / "data-src" / "raw" / "dwh_isp.json.gz"
+    with gzip.open(path, "rt", encoding="utf-8") as source:
+        rows = json.load(source)
+    wanted = {str(n) for n in range(23, 29)}
+    matches = [
+        row for row in rows
+        if row.get("siteCode") == "DEV001897"
+        and row.get("houseName") == "Wixams Falkirk"
+        and str(row.get("plotNumber")) in wanted
+        and row.get("propertyType") == "Apartment"
+        and row.get("numberOfBedrooms") == 2
+        and row.get("salesStatus") == "Reserved"
+        and isinstance(row.get("price"), (int, float))
+        and row["price"] > 0
+    ]
+    if {str(row.get("plotNumber")) for row in matches} != wanted or len(matches) != 6:
+        return None
+    prices = [int(row["price"]) for row in matches]
+    return min(prices), max(prices), len(prices)
+
+
 def xz_to_ll(x: float, z: float) -> tuple[float, float]:
     return (ORIGIN_LAT - z / M_PER_LAT, ORIGIN_LON + x / M_PER_LON)
 
@@ -291,6 +317,18 @@ def apply_dev_guide_price(p: dict) -> None:
                 "priceFormatted": "£315k – £635k (dev guide)",
                 "priceBasis": "development_guide",
                 "priceSource": "Abbey New Homes Royal Gardens published guide range",
+            })
+    elif sid in ("v2-dwh-willow-grove", "v2-dwh-willow-grove-r1a") and ht == "Wixams Falkirk" and ptype == "Apartments":
+        listed = dwh_wixams_falkirk_listed_range()
+        if listed:
+            lo, hi, count = listed
+            p.update({
+                "priceGuideMin": lo,
+                "priceGuideMax": hi,
+                "priceFormatted": f"Last listed £{lo:,}–£{hi:,} · {count} reserved plots",
+                "priceBasis": "listed_plot_price_range",
+                "priceSource": "David Wilson Homes Willow Grove live ISP, plots 23–28, observed 2026-12-25",
+                "priceSourceUrl": "https://www.dwh.co.uk/new-homes/dev001897-willow-grove/",
             })
     elif sid in ("v2-dwh-willow-grove", "v2-dwh-willow-grove-r1a"):
         p.update({
