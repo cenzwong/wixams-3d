@@ -3,6 +3,7 @@
 import html
 import json
 from pathlib import Path
+import re
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "docs/qa/alignment-overlays.html"
@@ -13,6 +14,9 @@ CASES = [
      "v2-barratt-r8r9-2025-sales", [f"V2-BARRATT-R8-{n}" for n in range(290, 296)]),
     ("Shared roof · Plots 481–482", "barratt_31_2b", "barratt_31_2b.jpg",
      "v2-barratt-31-2b-sales", ["V2-BARRATT-31P2-10"]),
+    ("R8 courts · 185, 186 and 188–193", "barratt_r8_r9", "barratt_r8_r9.jpg",
+     "v2-barratt-r8r9-2025-sales",
+     [f"V2-BARRATT-{n}" for n in [185, 186, 188, 189, 190, 191, 192, 193]]),
 ]
 
 
@@ -86,7 +90,8 @@ def main():
                                    + '</figure>' for caption, show in
                                    (("Source plan", False), ("Map geometry", True)))
                          + '</div>')
-        sections.append(f'<section><h2>{html.escape(title)}</h2>'
+        anchor = re.sub(r"[^a-z0-9]+", "-", title.lower()).strip("-")
+        sections.append(f'<section id="{html.escape(anchor)}"><h2>{html.escape(title)}</h2>'
                         f'<p>{html.escape(plan["title"])} · '
                         f'{html.escape(", ".join(ids))}</p>{"".join(views)}</section>')
     page = '''<!doctype html>

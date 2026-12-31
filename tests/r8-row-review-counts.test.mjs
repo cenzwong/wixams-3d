@@ -15,6 +15,9 @@ const rows = [
   {key:'327–329', files:'327-329', ids:[327,328,329].map(n=>`V2-BARRATT-${n}`), expected:{plots:3,linked:1,gardenOnly:0,unresolved:2,bays:3}},
   {key:'330–332', files:'330-332', ids:[330,331,332].map(n=>`V2-BARRATT-${n}`), expected:{plots:3,linked:3,gardenOnly:0,unresolved:0,bays:6}},
   {key:'334–337', files:'334-337', ids:[334,335,336,337].map(n=>`V2-BARRATT-${n}`), expected:{plots:4,linked:2,gardenOnly:0,unresolved:2,bays:6}},
+  {key:'185, 186 and 188–193', overlayId:'r8-courts-185-186-and-188-193',
+    ids:[185,186,188,189,190,191,192,193].map(n=>`V2-BARRATT-${n}`),
+    expected:{plots:8,linked:8,gardenOnly:0,unresolved:0,bays:16}},
 ];
 
 function rowCounts(row) {
@@ -32,9 +35,14 @@ function rowCounts(row) {
 }
 
 test('reviewed R8 row crops and current evidence counts stay reproducible',()=>{
+  const overlayReview = readFileSync('docs/qa/alignment-overlays.html', 'utf8');
   for (const row of rows) {
-    assert.ok(existsSync(`docs/qa/r8-${row.files}-source.jpg`), `${row.key} source crop`);
-    assert.ok(existsSync(`docs/qa/r8-${row.files}-overlay.jpg`), `${row.key} registered overlay`);
+    if (row.files) {
+      assert.ok(existsSync(`docs/qa/r8-${row.files}-source.jpg`), `${row.key} source crop`);
+      assert.ok(existsSync(`docs/qa/r8-${row.files}-overlay.jpg`), `${row.key} registered overlay`);
+    } else {
+      assert.ok(overlayReview.includes(`id="${row.overlayId}"`), `${row.key} paired source/overlay view`);
+    }
     assert.deepEqual(rowCounts(row),row.expected,row.key);
   }
 });

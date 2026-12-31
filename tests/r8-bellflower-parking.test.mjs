@@ -64,15 +64,14 @@ test('R8 southern courts retain clear bays and withhold the 163 conflict', () =>
   }
 });
 
-test('R8 western courts preserve road conflict records', () => {
+test('R8 western courts retain two linked bays with no recorded bay-road conflicts', () => {
   const details = JSON.parse(readFileSync('public/data/site-details.json', 'utf8'));
   for (const n of [185,186,188,189,190,191,192,193]) {
     const id = 'V2-BARRATT-' + n;
-    const withheld = false;
     assert.deepEqual(details.driveways.filter(b => b.plotId === id && b.bay)
-      .map(b => b.bay).sort(), withheld ? [1] : [1,2], String(n));
+      .map(b => b.bay).sort(), [1,2], String(n));
     assert.deepEqual(details.metadata.numberedBayRoadConflicts.filter(b => b.plotId === id)
-      .map(b => b.bay).sort(), withheld ? [2] : [], String(n));
+      .map(b => b.bay).sort(), [], `${n} has no recorded numbered-bay road conflict`);
   }
 });
 

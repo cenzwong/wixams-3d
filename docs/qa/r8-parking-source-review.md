@@ -104,10 +104,17 @@ limits.
 
 ## R8 plots 185–193
 
-Traced the western courts from the printed labels and dividers. The
-current road registration withholds bay 2 at 186, 188 and 191–193.
-The conflict records remain available for later road reconciliation.
-Courts 185, 189 and 190 retain both spaces.
+Reviewed the western courts for plotted homes 185, 186 and 188–193; plot 187
+is absent from the published plot set. The sales-sheet labels and court rows
+are shown beside the registered roof, garden and bay geometry in the
+[paired context and detail overlays](alignment-overlays.html#r8-courts-185-186-and-188-193).
+The current generated data links two numbered bays for each of the eight
+plots (16 total) and has no `numberedBayRoadConflicts` entries for this row.
+This contradicts the older note that bay 2 was withheld at 186, 188 and
+191–193; that note described an earlier state and is superseded by the current
+data check. The sales-sheet revision is unknown, and the broad plan
+registration does not establish surveyed kerb clearance or exclusive parking.
+No geometry changed in this recheck.
 
 ## R8 plot 196 rear lawn
 
@@ -283,9 +290,9 @@ Reviewed the [source crop](r8-304-309-source.jpg) and [registered overlay](r8-30
 
 Reviewed the [source crop](r8-319-322-source.jpg) and [registered overlay](r8-319-322-overlay.jpg). The 2025 sales sheet labels the lawns, but the current sales-plan transform (5.92 m fit RMSE; 5.14 m independent-check RMSE) places the four garden candidates across their source roof areas. The polygons are therefore not safe to display as plot-specific gardens. Updated the data pipeline to retain GDN-R8-319–322 as withheld with reason `registration`; their candidate coordinates remain available for review. Plot 319 parking stays unassigned because the detached garage identity is unresolved, while plots 320–322 keep their two numbered bays each. Obtain local roof controls before tracing or restoring the lawns. Revision May 2025; `tests/r8-319-322.test.mjs` checks both the withheld garden state and independent bay assignments.
 
-## Current evidence-count snapshot · 31 December 2026, 16:28 UTC
+## Current evidence-count snapshot · 31 December 2026, 17:50 UTC
 
-The generated-data queue now has a regression for these nine reviewed row
+The generated-data queue now has a regression for these ten reviewed row
 groups. `Linked` means one indicative garden plus at least one numbered bay;
 `garden-only` means one indicative garden and no numbered bay; `unresolved`
 means the plot does not meet either condition. Bay totals count only bay
@@ -304,10 +311,12 @@ post-review counts, not historical before/after deltas.
 | 327–329 | 3 | 1 | 0 | 2 | 3 |
 | 330–332 | 3 | 3 | 0 | 0 | 6 |
 | 334–337 | 4 | 2 | 0 | 2 | 6 |
+| 185, 186 and 188–193 | 8 | 8 | 0 | 0 | 16 |
 
 [`tests/r8-row-review-counts.test.mjs`](../../tests/r8-row-review-counts.test.mjs)
-checks each source crop/registered overlay pair and the counts against the
-published plot and site-detail data. It does not establish legal garden
+checks each saved source crop/registered overlay pair, the added generated
+paired-view section for 185, 186 and 188–193, and counts against the published
+plot and site-detail data. It does not establish legal garden
 boundaries, final parking allocation, or the pre-review count delta. The
 remaining G3 queue still needs its own evidence packet and historical count
 comparison.

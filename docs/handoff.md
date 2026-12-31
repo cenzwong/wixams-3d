@@ -1,3 +1,15 @@
+## G3 R8 court count correction · 31 December 2026, 17:50 UTC
+
+Rechecked the western R8 courts for plots 185, 186 and 188–193 against the
+Barratt sales sheet. Plot 187 is absent from the published plot set. Current
+data has two numbered spaces and one indicative garden per mapped plot, for
+eight linked plots and 16 bays; it has no numbered-bay road-conflict metadata
+for this row. The older source-review sentence saying the second spaces were
+withheld was stale and has been corrected. Added a generated paired
+context/detail overlay and row-count regression. This does not establish
+surveyed kerb clearance or exclusive parking, and no geometry changed. See
+the [R8 review](qa/r8-parking-source-review.md#r8-plots-185193).
+
 # Wixams 3D Digital Twin — Implementation Handoff
 
 ## G2 live publisher-route check · 31 December 2026, 17:34 UTC
@@ -44,11 +56,11 @@ and plot crosswalk. See the [R8 retrieval review](qa/r8-council-record-review.md
 
 ## G3 reviewed-row count check · 31 December 2026, 16:28 UTC
 
-Added a row-count regression for nine focused R8 groups. The test verifies
-source/registered crop pairs and the generated linked, garden-only, unresolved
-and numbered-bay totals. The snapshot is not a historical before/after delta;
-legal boundary evidence and remaining row coverage stay open. See the
-[R8 source review](qa/r8-parking-source-review.md).
+Added a row-count regression for ten focused R8 groups. The test verifies
+source/registered crop pairs plus the generated 185–193 paired view, and the
+linked, garden-only, unresolved and numbered-bay totals. The snapshot is not
+a historical before/after delta; legal boundary evidence and remaining row
+coverage stay open. See the [R8 source review](qa/r8-parking-source-review.md).
 
 ## A2 Harrowden drawing references · 31 December 2026
 

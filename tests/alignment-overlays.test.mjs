@@ -21,12 +21,14 @@ test('source pixel conversion round-trips rotated and translated coordinates', (
 test('local review includes paired views and existing source assets', () => {
   const path = resolve('docs/qa/alignment-overlays.html');
   const html = readFileSync(path, 'utf8');
-  assert.equal((html.match(/<section>/g) || []).length, 3);
-  assert.equal((html.match(/<h3>Context<\/h3>/g) || []).length, 3);
-  assert.equal((html.match(/<h3>Detail<\/h3>/g) || []).length, 3);
+  assert.equal((html.match(/<section id=/g) || []).length, 4);
+  assert.equal((html.match(/<h3>Context<\/h3>/g) || []).length, 4);
+  assert.equal((html.match(/<h3>Detail<\/h3>/g) || []).length, 4);
   const assets = [...html.matchAll(/<image href="([^"]+)"/g)];
-  assert.equal(assets.length, 12);
+  assert.equal(assets.length, 16);
   for (const [, asset] of assets) assert.ok(existsSync(resolve(dirname(path), asset)), asset);
   const views = [...html.matchAll(/viewBox="([^"]+)"/g)].map(m => m[1]);
   for (let i = 0; i < views.length; i += 2) assert.equal(views[i], views[i + 1]);
+  assert.match(html, /id="r8-courts-185-186-and-188-193"/);
+  for (const n of [185,186,188,189,190,191,192,193]) assert.ok(html.includes(`V2-BARRATT-${n}`));
 });
