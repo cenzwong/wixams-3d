@@ -43,7 +43,10 @@ test('queue statuses account for every record and keep garages ancillary', () =>
   assert.equal(garageRows.length, 1);
   assert.match(garageRows[0], /\| 69 \| 33 \| 13 \| 0 \| 3 \| 8 \| 9 \| 3 \|/);
   const details = JSON.parse(readFileSync('public/data/site-details.json'));
-  const plots = JSON.parse(readFileSync('public/data/developer-plans.json')).plots;
+  const plots = [
+    ...JSON.parse(readFileSync('public/data/willow-grove-plots.json')).plots,
+    ...JSON.parse(readFileSync('public/data/developer-plans.json')).plots
+  ];
   const ancillary = plots.filter(p => ['Garage', 'GarageBlock'].includes(p.propertyType));
   assert.equal(ancillary.length, 3);
   const section = report.split('### v3-taylor-wimpey-ph1 · ancillary')[1].split('\n### ')[0];
