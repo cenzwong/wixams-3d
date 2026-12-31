@@ -111,3 +111,34 @@ test('SVG listing detail card links the asking source and labels floor area as a
   assert.match(card.innerHTML,/Area source 1/);
   assert.match(card.innerHTML,new RegExp(listingUrl.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')));
 });
+
+test('SVG guide card labels the publisher source as a house-type guide', () => {
+  const nodes = new Map(), events = {};
+  const node = () => ({
+    style:{}, children:[], clientWidth:1200, clientHeight:800,
+    setAttribute(k,v){ this[k]=v; if(k==='id')nodes.set('#'+v,this); },
+    append(...items){this.children.push(...items);},
+    appendChild(item){this.append(item);},
+    querySelector(k){if(!nodes.has(k)) nodes.set(k,node()); return nodes.get(k);},
+    replaceChildren(){this.children=[];}, addEventListener(){}, getBoundingClientRect(){return {bottom:110};}
+  });
+  globalThis.document = {createElementNS:node,createElement:node};
+  globalThis.window = {addEventListener(k,f){events[k]=f;}};
+  globalThis.location = {hash:'#fallback=svg&place=plot%3AV4-BM-BLDG-1'};
+  globalThis.history = {pushState(a,b,url){location.hash=url;}};
+  const uiRoot=node();
+  const sourceUrl='https://www.bellway.co.uk/new-homes/northern-home-counties/brook-meadows';
+  mountSvgFallback(node(),uiRoot,{
+    allPlots:[{
+      id:'V4-BM-BLDG-1', plotNumber:'BM-1', developer:'Bellway Homes', developmentName:'Brook Meadows',
+      houseType:'The Tailor', bedrooms:3, x:10,z:20,widthM:8.96,depthM:10.68,unitCount:1,propertyType:'House',
+      priceFormatted:'£365k – £375k (guide)', priceBasis:'house_type_guide',
+      priceSource:'Bellway Brook Meadows published guide range (2025–2026)', sourceUrl,
+    }],
+    developerParcels:[], zones:{features:[]}, siteDetails:{}, context:{}
+  });
+  const card=uiRoot.children.find(child=>child.className==='svg-fallback-card');
+  assert.match(card.innerHTML,/£365k – £375k \(guide\)/);
+  assert.match(card.innerHTML,/Publisher house-type guide/);
+  assert.ok(card.innerHTML.includes(sourceUrl));
+});

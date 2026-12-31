@@ -9,6 +9,8 @@ import {
   CONFIDENCE_STYLES,
   DEVELOPER_STYLES,
   formatPlotPrice,
+  getPriceSourceLinkLabel,
+  getPriceSourceLinkUrl,
 } from '../data/filters.js';
 import { homeMediaForPlot } from '../data/homeMedia.js';
 import { homeMediaMarkup } from './homeMediaMarkup.js';
@@ -195,6 +197,7 @@ export function createDetailPanel(container, {
     const money = n => '£'+Math.round(n).toLocaleString('en-GB');
     const priceLabel = formatPlotPrice(plot);
     const basisLabel = PRICE_BASIS_LABELS[plot.priceBasis] || 'Guide';
+    const priceSourceUrl = getPriceSourceLinkUrl(plot);
     const devColor = DEVELOPER_STYLES[plot.developer]?.color || '#23493f';
 
     const { neighbours, streets, nearbyZones } = computeSurroundings(plot);
@@ -282,7 +285,7 @@ export function createDetailPanel(container, {
         ${plot.incentiveBanner ? `<div class="price-callout__incentive">${esc(plot.incentiveBanner)}</div>` : ''}
         ${plot.areaReference ? `<div class="price-callout__src">Reference area estimate · ${esc(plot.areaReference.min)}–${esc(plot.areaReference.max)} ft² · ${esc(plot.areaReference.basis)} · ${plot.areaReference.sources.map((url,i)=>`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">Source ${i+1}</a>`).join(' / ')}</div>` : ''}
         ${plot.priceSource ? `<div class="price-callout__src">${esc(plot.priceSource)}</div>` : ''}
-        ${plot.priceSourceUrl ? `<div class="price-callout__src"><a href="${esc(plot.priceSourceUrl)}" target="_blank" rel="noopener noreferrer">Publisher listing</a></div>` : ''}
+        ${priceSourceUrl ? `<div class="price-callout__src"><a href="${esc(priceSourceUrl)}" target="_blank" rel="noopener noreferrer">${esc(getPriceSourceLinkLabel(plot.priceBasis))}</a></div>` : ''}
       </div>
 
       <div class="confidence-strip">

@@ -98,6 +98,9 @@ page directly names the source plot. If current first-party listings conflict wi
 raw availability label, and exact asking price with `listed_plot_price` basis.
 Keep asking prices separate from completed sales and development-wide guide
 prices; never propagate one plot's price to every home of the same type.
+Use “Publisher listing” only for a listing source. Label links for
+`house_type_guide` and `development_guide` records as publisher house-type and
+development guides so the link text preserves the evidence level.
 Treat sold status as a dated observation. Leave a bedroom/property category
 without a current plot-matched listing unknown, especially when using nearby
 one-bedroom or house listings as possible substitutes for a two-bedroom flat.

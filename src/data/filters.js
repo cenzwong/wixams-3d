@@ -114,6 +114,22 @@ export function formatPlotPrice(plot) {
   return 'Price TBC';
 }
 
+export function getPriceSourceLinkLabel(priceBasis) {
+  if (priceBasis === 'house_type_guide') return 'Publisher house-type guide';
+  if (priceBasis === 'development_guide') return 'Publisher development guide';
+  return 'Publisher listing';
+}
+
+export function getPriceSourceLinkUrl(plot) {
+  if (typeof plot?.priceSourceUrl === 'string') return plot.priceSourceUrl;
+  const isCurrentBellwayTailorGuide = plot?.priceBasis === 'house_type_guide'
+    && plot?.developer === 'Bellway Homes'
+    && plot?.developmentName === 'Brook Meadows'
+    && plot?.houseType === 'The Tailor'
+    && /^https:\/\/(www\.)?bellway\.co\.uk\//.test(plot?.sourceUrl || '');
+  return isCurrentBellwayTailorGuide ? plot.sourceUrl : null;
+}
+
 export function getPlotStyleForMode(plot, mode) {
   if (mode === 'developer') return DEVELOPER_STYLES[plot.developer] || { label: plot.developer || 'Developer', color: '#6e7b7e', hex: 0x6e7b7e };
   if (mode === 'price') return PRICE_STYLES[getPriceTier(plot)];

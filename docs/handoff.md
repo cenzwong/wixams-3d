@@ -1,6 +1,8 @@
 # Wixams 3D Digital Twin — Implementation Handoff
 
-## Source follow-up · 31 December 2026, 11:44 UTC
+## Source follow-up · 31 December 2026, 12:00 UTC
+
+Planning-source retrieval note [407f4ce](https://github.com/cenzwong/wixams-3d/commit/407f4ce60b5ee4ddbc91d3b953896c7fbb25470e) passed Pages run [474](https://github.com/cenzwong/wixams-3d/actions/runs/52958638573).
 
 Rechecked the official DWH pages for two listed five-bedroom plots and four
 listed three-bedroom plots; current plot prices and links are recorded in
@@ -10,11 +12,23 @@ areas, so £/ft² remains unknown. No available plot-matched two-bedroom flat
 was found: the DWH six-plot range is reserved in its dated snapshot, and the
 official Abbey Myrtle page marks both listed two-bedroom maisonettes sold.
 
+The current Bellway Brook Meadows page lists The Tailor from £365,000; an
+older Tailor page has a £375,000 guide. The Tailor remains a £365,000–£375,000
+house-type guide and now links to the current development page. Publisher guide
+links are labelled by evidence level in both renderers. The local build and
+data check pass, and all 289 tests pass. Chromium at 1212 × 886 verified the
+SVG card. That session mounted the SVG fallback, leaving WebGL visual
+acceptance open; see the [Bellway source review](qa/bellway-guide-price-review.md).
+
 For the R8 drawing blocker, My Central Bedfordshire My Maps and its Planning
 Control layer loaded, but the location search did not resolve Wixams or the R8
 site label. The direct council application-search page returned HTTP 403
 (CloudFront). The CBC publicViewer URL in source metadata is blocked from
-ChatGPT Search by robots.txt. No approved drawing or decision was retrieved, and no geometry changed. `npm run data:check`, all 286 tests, and `npm run build` passed for
+ChatGPT Search by robots.txt. A further focused ChatGPT Search for the
+application and official council domain returned only the third-party index;
+no official decision or drawing download was surfaced. No approved drawing
+or decision was retrieved, and no geometry changed. `npm run data:check`, all
+286 tests, and `npm run build` passed for
 this documentation batch. No application code or data changed, so a new visual
 regression capture was not applicable. Pages run [472](https://github.com/cenzwong/wixams-3d/actions/runs/52958033929) passed the documentation commit deployment; the application and data bundle are unchanged. Keep issues
 [#3](https://github.com/cenzwong/wixams-3d/issues/3) and

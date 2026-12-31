@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {getPriceTier,formatPlotPrice} from '../src/data/filters.js';
+import {getPriceTier,formatPlotPrice,getPriceSourceLinkLabel,getPriceSourceLinkUrl} from '../src/data/filters.js';
 
 const plots=['developer-plans','willow-grove-plots'].flatMap(name =>
   JSON.parse(readFileSync('public/data/'+name+'.json')).plots);
@@ -25,6 +25,22 @@ test('asking prices retain observation dates and type guides have a separate tie
     }
     if(p.priceBasis==='house_type_guide') assert.equal(getPriceTier(p),'guide_only');
   }
+});
+
+test('publisher source link labels distinguish listing, house-type and development guides',()=>{
+  assert.equal(getPriceSourceLinkLabel('listed_plot_price'),'Publisher listing');
+  assert.equal(getPriceSourceLinkLabel('house_type_guide'),'Publisher house-type guide');
+  assert.equal(getPriceSourceLinkLabel('development_guide'),'Publisher development guide');
+});
+
+test('Bellway Tailor guide links to the official current development page',()=>{
+  const p=plots.find(p=>p.id==='V4-BM-BLDG-1');
+  assert.ok(p);
+  assert.equal(p.priceBasis,'house_type_guide');
+  assert.equal(p.priceGuideMin,365000);
+  assert.equal(p.priceGuideMax,375000);
+  assert.equal(getPriceSourceLinkUrl(p),'https://www.bellway.co.uk/new-homes/northern-home-counties/brook-meadows');
+  assert.equal(getPriceSourceLinkUrl({...p,houseType:'The Tanner'}),null);
 });
 
 test('DWH two-bedroom apartment range stays dated and excluded from per-home budgets',()=>{
