@@ -9,7 +9,7 @@ those records separate and did not infer a crosswalk. No geometry changed.
 The paired overlay and absent-ID regression are in the
 [R8 source review](qa/r8-parking-source-review.md#jasmine-lane-row-plots-214219-and-222224).
 
-Hosted Pages run for this batch is pending.
+The row update [commit 051c124](https://github.com/cenzwong/wixams-3d/commit/051c124f29a00624043553b7ff2385aed50c4ffa) passed [Pages run 538](https://github.com/cenzwong/wixams-3d/actions/runs/53032243835), including data-check, `npm test`, build and deploy. The preceding documentation follow-up [commit 42be2e3](https://github.com/cenzwong/wixams-3d/commit/42be2e3035a07738713c5cd3b54570346ed8c871) passed [Pages run 537](https://github.com/cenzwong/wixams-3d/actions/runs/53031700726).
 
 ## G3 R8 parking registration review · 31 December 2026, 20:06 UTC
 
