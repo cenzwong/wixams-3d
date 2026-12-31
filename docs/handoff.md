@@ -1,8 +1,8 @@
-## N1 keyboard-operated navigation · 31 December 2026
+## N1 live desktop keyboard navigation · 31 December 2026
 
-On the live desktop Chrome SVG fallback (visible browser surface approximately 1212 × 886), used the focused location selector to navigate Whole Town → Village 3 · Cromwell Place → Greenway View → Tilia Homes, then selected Plot 129 · The Wickmere with the plot selector. The card showed two bedrooms, unknown price and the publisher/illustrative-plan note. Back returned to Tilia without a plot selection; Forward and reload restored Plot 129 and its card; keyboard reset returned to Whole Town.
+At approximately 1212 × 886 in Chrome, the `dim=3d` route mounted SVG fallback. Tab from the loaded Plot 129 URL focused Plot 476, then the location picker; focus outlines were visible. Keyboard selection navigated Whole Town → Village 3 · Cromwell Place → Greenway View → Tilia Homes, then Tab reached the plot picker and selected Plot 129 · The Wickmere. The card fit the view and showed two bedrooms, unknown price and publisher / illustrative-elevation caveats.
 
-This pass keyboard-operated the selectors after pointer focus. It did not verify tab-only reachability or focus outline visibility, and `dim=3d` still mounted SVG fallback. Physical touch, screen readers, mobile rendering, GPU WebGL and a moving-camera walk remain open. No geometry or property data changed. The documentation commit [9c1204c](https://github.com/cenzwong/wixams-3d/commit/9c1204c48104a6a7aef69c12eb77ce13289b2842) passed [Pages run 554](https://github.com/cenzwong/wixams-3d/actions/runs/53047173458): reproducible data check, full test suite, build and deployment. See [navigation browser review](qa/navigation-browser-review.md).
+Back returned to Tilia without a plot selection; Forward and reload restored Plot 129; Home + Return in the location picker reset to Whole Town. This verifies desktop keyboard route controls in SVG. Physical touch, screen readers, mobile, GPU WebGL and moving-camera checks remain open. No geometry or property data changed. See [navigation browser review](qa/navigation-browser-review.md).
 
 ## Barratt Plot 205 source lead · 31 December 2026, 21:10 UTC
 
