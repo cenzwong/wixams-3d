@@ -320,3 +320,8 @@ After a Pages deploy containing label clipping changes, reload the live page bef
 
 
 When a third-party application page exposes a Council portal link, compare its exact application reference and returned system key with the independent register crosswalk. If two differently numbered applications link to the same key, or an opened link contradicts the stored mapping, record the mismatch as unresolved and do not select a key from the third-party page alone. Retry the Council search by exact application number only when the route or source changes; do not infer decision status or approved drawings from index summaries.
+
+
+## Mobile budget panel and selected plot
+
+At narrow CSS viewports, inspect the selected plot card together with the expanded Budget & results panel. When the card is temporarily hidden to prevent overlap, verify that the budget panel explains where the details went and that closing the panel restores the same selected plot and its card. Record the exact responsive viewport and actual renderer; a `dim=3d` URL may still mount SVG fallback. Treat Chrome device emulation as layout evidence only, not physical-touch or screen-reader acceptance. Do not treat showing an area filter or reference-area option as proof that a plot has a verified internal area.

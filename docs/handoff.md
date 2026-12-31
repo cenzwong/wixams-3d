@@ -1074,3 +1074,10 @@ The R8/R9 P4 drawing list found in the 2 November 2021 committee report is attac
 ## S1 unit-tenure check · 31 December 2026
 
 Rechecked the current official ExtraCare Wixams page. Its two-bedroom example shows £185,000 for a 50% share and a separate market-rent example from £2,701 per month, but neither is tied to apartment numbers 141, 214 or 247. The official page therefore adds category context without resolving unit-level tenure. No comparable was admitted and no estimator output changed; S1 stays open for five verified full-market sales per group.
+
+
+## Continuation checkpoint · 31 December 2026 · mobile budget panel
+
+Fixed the phone-width overlap between a selected plot card and Budget & results: on widths up to 600px the card tucks away while the budget panel is open, shows a restore cue, and returns when the panel closes. The live SVG fallback review at 390 × 670 CSS pixels confirmed the cue and restored Plot 129 card. Navigation browser [run #32](https://github.com/cenzwong/wixams-3d/actions/runs/53056570584) and Pages [run #565](https://github.com/cenzwong/wixams-3d/actions/runs/53056570672) succeeded, including the full test job and deployment. Evidence: [navigation review](qa/navigation-browser-review.md).
+
+Ticket #5 gains responsive layout evidence but remains open for physical touch, screen-reader, real GPU WebGL and moving-camera acceptance. Ticket #8's current mobile panel shows price and £/ft² bounds and the verified/reference-area control; DWH R6–R7 still has no verified internal areas. No geometry, property evidence or area values changed. Source-backed boundaries, alignment, completed-sale comparables, tenure, exact media variants and plot-specific areas remain the independent blockers recorded above.

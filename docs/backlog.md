@@ -1096,3 +1096,15 @@ The council committee pack now confirms that the separate R8/R9 reserved-matters
 ## S1 ExtraCare tenure lead · 31 December 2026
 
 The current ExtraCare Wixams page shows two-bedroom full/shared-ownership and market-rent examples, including a £185,000 50% share and rent from £2,701 per month. It does not identify tenure for apartments 141, 214 or 247 or connect the examples to their completed transfers. Keep the three HMLR rows as candidates, not full-market comparables; the eligible sample remains zero. See [comparable-sales review](qa/comparable-sales.md).
+
+
+## N1/B1 mobile panel review · 31 December 2026
+
+The deployed SVG fallback was reviewed at 390 × 670 CSS pixels with Plot 129 selected. Opening Budget & results now hides the selected-plot card, shows an explanatory note in the budget panel, and closing the panel restores the card. Navigation browser run [#32](https://github.com/cenzwong/wixams-3d/actions/runs/53056570584) passed the mobile interaction regression; Pages [#565](https://github.com/cenzwong/wixams-3d/actions/runs/53056570672) passed data-check, tests, build and deployment. The [browser review](qa/navigation-browser-review.md) records the live visual check.
+
+| Ticket | Updated status | Still open |
+|---|---|---|
+| #5 N1–N2 | Selected plot and budget controls no longer overlap in the reviewed phone-width SVG view; the restore cue and card return were observed. | Physical touch, screen-reader, GPU WebGL and moving-camera checks remain. |
+| #8 B1 | The phone-width budget panel exposes price and £/ft² bounds plus verified/reference area choice. The DWH R6–R7 view explicitly reports no verified internal areas. | Plot-specific numeric internal area, measurement basis, tenure and reliable per-home joins remain missing; no £/ft² values were inferred. |
+
+No geometry, property evidence, or area values changed in this batch.

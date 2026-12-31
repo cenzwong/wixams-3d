@@ -183,3 +183,12 @@ Navigation browser workflow [run 30](https://github.com/cenzwong/wixams-3d/actio
 After Pages run [561](https://github.com/cenzwong/wixams-3d/actions/runs/53053369834) succeeded, the deployed source-plans route was reloaded in Cloud Chrome. At a 390px-wide DevTools responsive viewport, the SVG fallback showed Tilia and Plot 129 selected; the plot detail card fit, and the “Greenway View · Tilia” parcel label was fully hidden at the viewport edge rather than partially clipped. The picker and breadcrumb retained the complete location name. At the approximately 1180 × 734 desktop page viewport, the same label and Plot 129 card were readable. This is visual responsive emulation, not physical-touch acceptance.
 
 The dim=3d Cloud Chrome session mounted SVG fallback, so this live visual check does not test hardware WebGL or walking. Physical touch, screen-reader semantics, GPU-specific rendering/performance and moving-camera collision review remain outstanding. N1/N2 stay open. No geometry or property evidence changed.
+
+
+## Mobile budget panel and plot-card review · 31 December 2026
+
+After Pages run [#565](https://github.com/cenzwong/wixams-3d/actions/runs/53056570672) deployed commit [5d81363](https://github.com/cenzwong/wixams-3d/commit/5d81363d279e278d4aa3a058f070296fbdd13dc1), reviewed the live source-plans route in Cloud Chrome DevTools at a 390 × 670 CSS-pixel responsive viewport. The URL requested `dim=3d`, but the page mounted SVG fallback. Tilia Homes · Greenway View · Tilia and Plot 129 · The Wickmere were selected.
+
+With Budget & results expanded, the selected-plot detail card was hidden so it no longer covered the budget filters. The panel displayed a short explanation that plot details return when the panel closes. Its controls and evidence labels remained readable; the current DWH R6–R7 view stated that it had no verified internal areas and that reference estimates are opt-in. Closing Budget & results restored the Plot 129 card with its two-bedroom label and unknown-price state.
+
+Navigation browser [run #32](https://github.com/cenzwong/wixams-3d/actions/runs/53056570584) passed its SVG/SwiftShader route checks and mobile hide/restore regression. Pages #565 passed data-check, tests, build and deployment. The live check is responsive emulation only; it does not establish physical touch, screen-reader use, or GPU-specific behavior. This UI change does not add plot area, tenure, price, or geometry evidence. N1/N2 and B1 remain open.
