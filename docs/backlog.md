@@ -15,6 +15,13 @@ in [navigation review](qa/navigation-browser-review.md) and
 touch, screen-reader, continuous-motion, fence-collision or GPU timing work.
 Evidence commit [a0da25b](https://github.com/cenzwong/wixams-3d/commit/a0da25b9521e17ce2767cdaf06be01622f282f5d) passed Pages run [482](https://github.com/cenzwong/wixams-3d/actions/runs/52970614207), including build, data check and deployment. Issue [#5](https://github.com/cenzwong/wixams-3d/issues/5#issuecomment-8254942307) now links the run and evidence.
 
+The 31 December S1 recheck added the unclassified apartment 141 transaction
+from official HMLR Price Paid Data; it contributes zero eligible bedroom-group
+matches. Evidence commit [dc5a7d7](https://github.com/cenzwong/wixams-3d/commit/dc5a7d73dec4f44fec038f27c3ca5ad306dda305)
+passed Pages run [484](https://github.com/cenzwong/wixams-3d/actions/runs/52971781789).
+Issue [#7](https://github.com/cenzwong/wixams-3d/issues/7#issuecomment-8255118104)
+records the source and why the sale remains excluded.
+
 The 31 December Bellway check found The Tailor listed from £365,000 on the
 current Brook Meadows page; an older Tailor product page shows a £375,000
 starting guide. Retained £365,000–£375,000 as house-type guide evidence and

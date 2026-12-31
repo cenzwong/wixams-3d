@@ -9,7 +9,9 @@ indicator. ExtraCare's first-party brochure only says Wixams homes include
 one- and two-bedroom apartments and does not map apartment 141 to a bedroom
 group. Recorded it as an unclassified lead; no comparable record or estimate
 was added. The eligible matched sample remains zero. See the
-[comparable-sales review](qa/comparable-sales.md).
+[comparable-sales review](qa/comparable-sales.md). Commit
+[dc5a7d7](https://github.com/cenzwong/wixams-3d/commit/dc5a7d73dec4f44fec038f27c3ca5ad306dda305)
+passed Pages run [484](https://github.com/cenzwong/wixams-3d/actions/runs/52971781789).
 
 ## N1/N2 browser regression refresh · 31 December 2026, 13:07 UTC
 
