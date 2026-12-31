@@ -9,7 +9,7 @@ confirmed in the generated data; the earlier one-bay prose was stale. The
 visitor spaces marked V beside 146 remain unassigned. No geometry changed and
 the sales-sheet revision remains unknown.
 
-Focused local overlay-structure, row-count and Bellflower parking checks passed (3/3 relevant tests). The coordinate-conversion test's Python subprocess is blocked by this sandbox's EPERM restriction; hosted CI will run the complete suite.
+Focused local overlay-structure, row-count and Bellflower parking checks passed (3/3 relevant tests). The coordinate-conversion test's Python subprocess is blocked by this sandbox's EPERM restriction; hosted [Pages run 533](https://github.com/cenzwong/wixams-3d/actions/runs/53029393831) passed `npm test`, build, data-check and deployment.
 
 The paired source/registered view, count regression and reusable review rule
 are recorded in the [R8 source review](qa/r8-parking-source-review.md#bellflower-and-sunflower-courts-132147),
