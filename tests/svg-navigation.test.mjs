@@ -146,3 +146,36 @@ test('SVG guide card labels the publisher source as a house-type guide', () => {
   assert.match(card.innerHTML,/Publisher house-type guide/);
   assert.ok(card.innerHTML.includes(sourceUrl));
 });
+
+
+test('SVG hides parcel labels clipped by the current map viewport', () => {
+  const nodes = new Map(), events = {};
+  const node = () => ({
+    style:{}, children:[], clientWidth:390, clientHeight:844, textContent:'',
+    setAttribute(k,v){ this[k]=v; if(k==='id')nodes.set('#'+v,this); },
+    append(...items){this.children.push(...items);},
+    appendChild(item){this.append(item);},
+    querySelector(k){if(!nodes.has(k)) nodes.set(k,node()); return nodes.get(k);},
+    replaceChildren(){this.children=[];}, addEventListener(){}, getBoundingClientRect(){return {bottom:110};},
+    getBBox(){
+      const fontSize = Number.parseFloat(this.style.fontSize || '16') || 16;
+      const width = (this.textContent || '').length * fontSize * 0.55;
+      return {x:Number(this.x)-width/2,y:Number(this.y)-fontSize,width,height:fontSize};
+    }
+  });
+  globalThis.document = {createElementNS:node,createElement:node};
+  globalThis.window = {addEventListener(k,f){events[k]=f;}};
+  globalThis.location = {hash:'#fallback=svg&place=tilia'};
+  globalThis.history = {pushState(a,b,url){location.hash=url;}};
+  const stage=node();
+  mountSvgFallback(stage,node(),{
+    developerParcels:[
+      {id:'tilia',name:'Greenway View · Tilia',developer:'Tilia Homes',pts:[[0,0],[20,0],[20,20],[0,20]],labelXZ:[1,10]},
+      {id:'middle',name:'Central label',developer:'Hopkins Homes',pts:[[0,0],[20,0],[20,20],[0,20]],labelXZ:[10,10]}
+    ],
+    zones:{features:[]},siteDetails:{},context:{}
+  });
+  const labels=nodes.get('#svg-labels').children;
+  assert.equal(labels.find(label=>label.textContent.includes('Tilia')).visibility,'hidden');
+  assert.equal(labels.find(label=>label.textContent==='Central label').visibility,'visible');
+});

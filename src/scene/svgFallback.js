@@ -288,6 +288,15 @@ export function mountSvgFallback(stage, uiRoot, data, { reason = 'WebGL unavaila
     for (const label of [...gLabels.children,...villageLabels.children]) {
       label.style.fontSize = (13/pxPerM)+'px';
       label.style.strokeWidth = (3/pxPerM)+'px';
+      if (typeof label.getBBox === 'function') {
+        const box = label.getBBox();
+        const edge = 2 / pxPerM;
+        const fullyVisible = box.x >= vb.x + edge
+          && box.y >= vb.y + edge
+          && box.x + box.width <= vb.x + vb.w - edge
+          && box.y + box.height <= vb.y + vb.h - edge;
+        label.setAttribute('visibility', fullyVisible ? 'visible' : 'hidden');
+      }
     }
     const targets = [2, 5, 10, 25, 50, 100, 250, 500];
     let best = 250;
