@@ -34,8 +34,31 @@ function rowCounts(row) {
   return {plots:row.ids.length,linked,gardenOnly,unresolved,bays};
 }
 
-test('reviewed R8 row crops and current evidence counts stay reproducible',()=>{
+test('reviewed R8 rows match their crops, generated data, and documented count table',()=>{
   const overlayReview = readFileSync('docs/qa/alignment-overlays.html', 'utf8');
+  const sourceReview = readFileSync('docs/qa/r8-parking-source-review.md', 'utf8');
+  const tableStart = sourceReview.indexOf('| Reviewed row |', sourceReview.indexOf('## Current evidence-count snapshot'));
+  assert.notEqual(tableStart, -1, 'source review count table exists');
+  const tableLines = sourceReview.slice(tableStart).split('\n').slice(2);
+  const documentedRows = [];
+  for (const line of tableLines) {
+    if (!line.startsWith('|')) break;
+    const cells = line.split('|').slice(1, -1).map(value => value.trim());
+    if (cells.length === 6 && cells.slice(1).every(value => /^\d+$/.test(value))) {
+      documentedRows.push({
+        key: cells[0],
+        counts: {
+          plots: Number(cells[1]),
+          linked: Number(cells[2]),
+          gardenOnly: Number(cells[3]),
+          unresolved: Number(cells[4]),
+          bays: Number(cells[5]),
+        },
+      });
+    }
+  }
+  assert.equal(documentedRows.length, rows.length, 'one documented snapshot row per reviewed fixture');
+  const documentedByKey = new Map(documentedRows.map(row => [row.key, row.counts]));
   for (const row of rows) {
     if (row.files) {
       assert.ok(existsSync(`docs/qa/r8-${row.files}-source.jpg`), `${row.key} source crop`);
@@ -44,5 +67,6 @@ test('reviewed R8 row crops and current evidence counts stay reproducible',()=>{
       assert.ok(overlayReview.includes(`id="${row.overlayId}"`), `${row.key} paired source/overlay view`);
     }
     assert.deepEqual(rowCounts(row),row.expected,row.key);
+    assert.deepEqual(documentedByKey.get(row.key), row.expected, `${row.key} source-review snapshot`);
   }
 });
