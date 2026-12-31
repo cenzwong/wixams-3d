@@ -1,3 +1,7 @@
+## N1 direct deployed SVG review · 31 December 2026, 20:49 UTC
+
+Checked the deployed site in Chrome at 1180 × 757. The SVG route navigated Whole town → Cromwell Place → Greenway View → Tilia, then selected Plot 129 · The Wickmere. Its card showed two bedrooms, an unknown price and the publisher/illustrative-plan note. Browser Back returned to the Tilia parcel and cleared selection; Whole Town reset removed the plot state. This used Playwright `selectOption` and browser history, not keyboard or physical touch. Mobile viewport, screen reader, WebGL and hardware GPU checks remain open. See [navigation review](qa/navigation-browser-review.md).
+
 ## A1 verification and Willow Grove evidence follow-up · 31 December 2026, 20:36 UTC
 
 Pages run [542](https://github.com/cenzwong/wixams-3d/actions/runs/53033794916) passed the repeated plot-number regression. Six sampled cross-plan pairs keep distinct stable IDs and sitePlanIds; no geometry changed. Independent seam controls and the four roof-pair schedules remain unresolved.

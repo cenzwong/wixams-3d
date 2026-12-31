@@ -149,3 +149,10 @@ not garden boundary accuracy, WebGL, GPU-specific output, physical touch or
 screen-reader behavior. Pages run [524](https://github.com/cenzwong/wixams-3d/actions/runs/53022135448)
 passed the data check, full suite, build and deployment; Navigation browser
 run [28](https://github.com/cenzwong/wixams-3d/actions/runs/53022135407) passed.
+
+
+## Direct deployed SVG check · 31 December 2026, 20:49 UTC
+
+Opened the deployed source-plan URL in Chrome; the page rendered the SVG fallback at 1180 × 757. Selected Village 3 · Cromwell Place → Greenway View → Tilia Homes · Greenway View · Tilia. The breadcrumb tracked each location. The plot picker populated; selecting Plot 129 · The Wickmere opened a card with Tilia Homes, two bedrooms, an unknown price, the publisher brochure link, and the illustrative roof/elevation note. The town-scale labels and selected card fit in the observed viewport.
+
+Browser Back returned to the Tilia parcel and cleared the plot selection. The Whole Town button reset the URL and view to the town extent and removed the plot picker/card. This live check used Playwright `selectOption` and browser history. It was not a keyboard or physical-touch check. It did not test screen-reader behavior, a mobile viewport, WebGL, or hardware GPU rendering.

@@ -56,6 +56,10 @@ Run node --test tests/garden-review.test.mjs tests/svg-navigation.test.mjs tests
 Record browser checks in `docs/qa/navigation-browser-review.md` with viewport,
 renderer, navigation steps and remaining device checks. Browser automation
 selection does not establish physical touch or screen-reader behaviour.
+For the direct navigation regression, select a plot after reaching its
+developer location, confirm its detail card, use browser Back to restore the
+parcel, then reset Whole Town. Record whether selection used a keyboard,
+touch, or automation API; Playwright `selectOption` is not a keyboard check.
 If SwiftShader mounts WebGL and completes a walk, record it as a software
 renderer check. It can validate navigation and control flow, but not device
 frame rate. Keep the moving-camera route past 475 and live fence-toggle
