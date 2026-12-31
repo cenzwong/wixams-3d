@@ -1,3 +1,10 @@
+## G3 snapshot-table regression · 31 December 2026, 18:15 UTC
+
+Extended `tests/r8-row-review-counts.test.mjs` to parse the Markdown evidence
+table and compare each of its ten row counts against the generated plot and
+site-detail data. The focused regression passed locally. This catches a stale
+published count before it diverges from the reviewed data; no geometry changed.
+
 ## A2 Harrowden drawing search recheck · 31 December 2026, 18:09 UTC
 
 ChatGPT Search returned the earlier 21 September 2017 committee supplement,

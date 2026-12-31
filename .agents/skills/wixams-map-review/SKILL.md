@@ -31,7 +31,9 @@ garden boundary. Classify `Garage` and `GarageBlock` records as ancillary
 before evaluating residential gardens or bays, so stale traces cannot create
 residential garden tasks. Keep ancillary, shared, blocked and unreviewed
 records distinct, and test that the per-plan status sum matches its record
-total.
+total. For each published row snapshot, parse the Markdown table and assert
+every count against generated plot/site-detail data so documentation cannot
+drift from its fixture.
 
 ## Protect evidence quality
 
