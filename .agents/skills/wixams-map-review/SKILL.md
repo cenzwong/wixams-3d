@@ -172,6 +172,10 @@ has been checked. Treat any indexed decision date, status or document count as
 a retrieval lead until the official council page and underlying documents are
 read. If two links resolve to different case references, record both keys and
 keep their evidence separate.
+When committee packs list revised drawing numbers, keep earlier and later
+revision lists separate and follow the revision named by the later decision
+record. Catalog a drawing schedule without assigning geometry if the plan
+image, extent or independent controls are missing.
 
 Before downloading or publishing council plan material, check the council's
 current copyright terms and record the permitted use. Central Bedfordshire's

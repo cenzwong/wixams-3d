@@ -136,6 +136,21 @@ test('site-plan-inventory.json promotes 0231 & 0233, adds CBC Parcel 3.1 + live 
   assert.ok(cropped.length >= 19, `expected >= 19 overlays with cropUV, got ${cropped.length}`);
 });
 
+test('Harrowden Parcel 4.2 drawing schedule stays catalogued without geometry',()=>{
+  const inv=readJson('public/data/site-plan-inventory.json');
+  const plan=inv.plans.find(p=>p.id==='v4-morris-parcel42-2017-planning');
+  assert.ok(plan);
+  assert.equal(plan.coverageStatus,'catalogued_not_georeferenced');
+  assert.equal(plan.geometryConfidence,'missing');
+  assert.equal(plan.plotDigitisationStatus,'not_digitised');
+  assert.match(plan.revision,/PL01 Rev U/);
+  assert.match(plan.revision,/M2756\.01 Rev F/);
+  assert.match(plan.revision,/M2756\.02 Rev F/);
+  assert.equal(plan.alignment.rmseM,null);
+  assert.match(plan.alignment.warning,/does not provide the plan sheets/);
+  assert.equal(plan.overlayAsset,undefined);
+});
+
 test('Greenway View preserves exact 168 residential units and Plot 476 keeps core metadata', () => {
   const dp = readJson('public/data/developer-plans.json');
   const wg = readJson('public/data/willow-grove-plots.json');

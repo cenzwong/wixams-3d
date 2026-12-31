@@ -4,13 +4,13 @@ Snapshot date: **2026-12-22** | Version `1.0`
 
 ## Coverage Summary
 
-- **Total catalogued plans / gaps:** 47
+- **Total catalogued plans / gaps:** 48
 - **Georeferenced raster overlays:** 35 (committed under `public/site-plans/`)
-- **Plan Coverage:** saved+georef=35, saved_only=4, url_only=4, missing=2, superseded=2
-- **Model Coverage:** complete=16, partial=11, roads/parcel=3, outline=2, conceptual=2, none=13
+- **Plan Coverage:** saved+georef=35, saved_only=4, url_only=5, missing=2, superseded=2
+- **Model Coverage:** complete=16, partial=11, roads/parcel=3, outline=2, conceptual=2, none=14
 - **Superseded OSM buildings (hidden in Future Build-out, preserved for Present Day):** 0
 - **Partially georeferenced (roads / conceptual blocks):** 0
-- **Catalogued, not yet georeferenced:** 8
+- **Catalogued, not yet georeferenced:** 9
 - **Missing site plans (Priority 1 gaps):** 2
 - **Superseded historic plans:** 2
 - **Recorded conflicts / discrepancies:** 5
@@ -57,6 +57,7 @@ Snapshot date: **2026-12-22** | Version `1.0`
 | Harrowden Green (Village 4) | Bellway Homes | Bellway Homes — Parcel 4.5 Approved Site Layout (Brook View, 137 Homes) | `1_approved_planning` | WIX45-MCB-ZZ-ZZ-DR-A-0230 (D5-P4 (received 2019-09-11)) | `georeferenced_overlay` | `verified_approved` | RMSE 0.82 m (indep. check 0.98 m, median 0.91 m) | [Link](https://edrms.bedford.gov.uk/SearchResults.aspx?appNumber=19%2F00546%2FMAR) |
 | Harrowden Green (Village 4) | Bellway Homes | Bellway Homes Brook Meadows Official Site Plan | `2_developer_site_plan` | Brook_Meadows_Site_Plan_2026-05-01 (2026-05-01) | `georeferenced_overlay` | `developer_illustrative` | RMSE 0.84 m (indep. check 1.17 m, median 0.95 m) | [Link](https://cms.bellway.co.uk/media/resized-images/division/northern-home-counties/brook-meadows/siteplans/_huge/3213670/Brook_Meadows_Site_Plan_2026-05-01-144111_pfcj.webp) |
 | Harrowden Green (Village 4) | Bellway Homes / L&Q | L&Q / Bellway Brook View Historic Phase Brochure | `3_brochure_elevation` | FC-LQ-Brook-View (2020-11) | `catalogued_not_georeferenced` | `inferred_schematic` | Not fitted | [Link](https://lqhomes.com/brookview/wp-content/uploads/sites/226/2020/11/FC-LQ-Brook-View-brochure-Low-Res.pdf) |
+| Harrowden Green (Village 4) | Morris Homes | Morris Homes — Parcel 4.2 approved drawing schedule (187 homes) | `1_approved_planning` | B026/P/PL01; B026/P/MP/01; M2756.01; M2756.02; CBC/P/P01; 3007-641; B026/P/AH01 (PL01 Rev U; MP/01 Rev B; M2756.01 Rev F; M2756.02 Rev F; CBC/P/P01 Rev B; AH01 Rev D; 3007-641 revision unknown) | `catalogued_not_georeferenced` | `missing` | Not fitted | [Link](https://centralbeds.moderngov.co.uk/documents/g5756/Public%20reports%20pack%20Tuesday%2031-Jul-2018%2018.30%20WIXAMS%20JOINT%20DEVELOPMENT%20CONTROL%20COMMITTEE.pdf?T=10#page=12) |
 | Harrowden Green (Village 4) | TBD (multiple parcels) | Remaining Village 4 (Harrowden Green) Developer Site Plans | `2_developer_site_plan` | — | `missing_plan` | `missing` | Not fitted | [Link](https://www.wixams.town/maps-plans/) |
 | Lakeview (Village 1) | Miller Homes | Miller Homes — Pilgrims Gate Archived Brochure (Plots 1–113) | `3_brochure_elevation` | plg_brochure.pdf (Miller Homes archive) (Archived brochure) | `catalogued_not_georeferenced` | `inferred_schematic` | Not fitted | [Link](https://www.millerhomes.co.uk/-/media/developments/south-east/archive/pilgrims-gate/plg_brochure.pdf) |
 | Lakeview (Village 1) | Bloor, Careys, Lagan, Leech, Miller (Pilgrims Gate), Taylor Wimpey (Heritage Park) | Village 1 (Lakeview) Historical Developer Site Plans | `2_developer_site_plan` | Archival refs pending collection | `missing_plan` | `missing` | Not fitted | [Link](https://democracy.eastherts.gov.uk/documents/g2419/Public%20reports%20pack%2016th-Jan-2014%2019.00%20District%20Planning%20Executive%20Panel.pdf?J=1&T=10#page=132) |

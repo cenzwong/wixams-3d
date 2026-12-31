@@ -25,6 +25,14 @@ its extent, registration controls, or a plot-to-model mapping. A targeted
 follow-up search for `B026/P/PL01 Rev U` timed out before locating the drawing.
 No geometry, affordable flags, or plot records were changed.
 
+### Official drawing-revision trail · 31 December 2026
+
+A fresh ChatGPT Search check found the official [31 July 2018 public pack](https://centralbeds.moderngov.co.uk/documents/g5756/Public%20reports%20pack%20Tuesday%2031-Jul-2018%2018.30%20WIXAMS%20JOINT%20DEVELOPMENT%20CONTROL%20COMMITTEE.pdf?T=10#page=12), which reproduces the later committee record for the Parcel 4.2 application. Its condition 12 drawing list names planning layout `B026/P/PL01 Rev U`, materials dispersion `B026/P/MP/01 Rev B`, landscape structure `M2756.01 Rev F`, village street proposals `M2756.02 Rev F`, location plan `CBC/P/P01 Rev B`, contract plan `3007-641`, and affordable layout `B026/P/AH01 Rev D`.
+
+The earlier [21 September 2017 agenda supplement](https://centralbeds.moderngov.co.uk/documents/b9174/Planning%20Application%20CB1604143RM%20Thursday%2021-Sep-2017%2017.00%20WIXAMS%20JOINT%20DEVELOPMENT%20CONTROL%20C.pdf?T=9#page=17) lists `B026/P/PL01 Rev J`, `M2756.01 Rev C` and `M2756.02 Rev B`. Keep the later list as the current committee-record reference and do not use the earlier revisions as approved geometry. The committee records contain the schedule, not the drawing sheets or their registration controls; no footprint, road, landscape or affordable plot data changed.
+
+The drawing references are now catalogued in the [site-plan inventory](../../docs/site-plan-inventory.md) with `catalogued_not_georeferenced` coverage and no overlay asset. The decision notice and drawing files are still needed before any alignment or digitisation.
+
 ## Next steps
 
 - Retrieve the decision notice and `B026/P/PL01 Rev U` from the Bedford and

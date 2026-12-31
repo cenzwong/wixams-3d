@@ -23,6 +23,14 @@ and numbered-bay totals. The snapshot is not a historical before/after delta;
 legal boundary evidence and remaining row coverage stay open. See the
 [R8 source review](qa/r8-parking-source-review.md).
 
+## A2 Harrowden drawing references · 31 December 2026
+
+Official committee records now establish a revision trail for Morris Homes
+Parcel 4.2: the later list names PL01 Rev U, M2756.01 Rev F and M2756.02
+Rev F; an earlier September pack lists J/C/B. The inventory records the
+references only, with no georeference or overlay because the actual sheets and
+extent remain unavailable. See the [Harrowden review](qa/harrowden-source-review.md).
+
 ## S1 Price Paid recheck · 31 December 2026
 
 The official HM Land Registry Price Paid endpoint returned four 2026
