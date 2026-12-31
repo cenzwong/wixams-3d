@@ -17,6 +17,14 @@ Commit
 [4c28795](https://github.com/cenzwong/wixams-3d/commit/4c2879520f79b889cc3dee317b0e03fb6aef5264)
 passed Pages run [486](https://github.com/cenzwong/wixams-3d/actions/runs/52973359107).
 
+The first-party [ExtraCare 2025 Wixams brochure](https://www.extracare.org.uk/app/uploads/2025/03/Better-Lives-Wixams-2025.pdf)
+confirms 230 one- and two-bedroom apartments and lists outright ownership,
+shared ownership and social rent as options. Its 80/20 sale/rent proportion
+applies to all ExtraCare locations; it gives no tenure by apartment number.
+The 141, 214 and 247 transactions remain candidate leads, with zero eligible
+full-market comparables. Details are in
+[comparable-sales evidence](qa/comparable-sales.md).
+
 ## R8 planning-source access · 31 December 2026
 
 ChatGPT Search still finds only a third-party index for the condition-2

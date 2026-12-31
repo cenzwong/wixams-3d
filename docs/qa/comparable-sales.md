@@ -94,6 +94,17 @@ also unmet.
 Sources: [archived first-floor plan copy, printed pages 16–17](https://api.prd.lottie.org/images/Brochure_Wixams_d548d201ab.pdf#page=9),
 [archived second-floor plan copy, printed pages 18–19](https://api.prd.lottie.org/images/Brochure_Wixams_d548d201ab.pdf#page=10).
 
+### First-party tenure context · 31 December 2026, 15:52 UTC
+
+ExtraCare's official [Better Lives at Wixams 2025 brochure](https://www.extracare.org.uk/app/uploads/2025/03/Better-Lives-Wixams-2025.pdf)
+says Wixams Village has 230 one- and two-bedroom apartments, with outright
+ownership, shared ownership and social rent available. The brochure's
+approximately 80% ownership / 20% social-rent split is explicitly for all
+ExtraCare locations. It does not identify tenure by apartment number, so it
+does not resolve tenure for 141, 214 or 247. Those three Standard Price Paid
+transactions remain bedroom-mapped candidates with zero eligible full-market
+comparables; no area or £/ft² value is added.
+
 ## DWH Willow Grove asking snapshot · 25 December 2026
 
 The first-party feed snapshot lists six two-bedroom Wixams Falkirk apartments

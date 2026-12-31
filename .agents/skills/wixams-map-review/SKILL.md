@@ -63,6 +63,8 @@ until its source/revision is confirmed. Confirm unit-level ownership separately:
 a leasehold transaction does not distinguish outright ownership from shared
 ownership, and a social-rent unit is not a completed sale. Type-level typical
 floor area is not a unit measurement and cannot support a per-unit £/ft² value.
+Village-wide tenure options or overall sale/rent percentages do not establish
+the tenure of a specific apartment or an eligible comparable-sale basis.
 
 For R8/R9 row reviews, inspect the original sales-sheet labels and dividers
 independently for each plot before assigning bays. Keep lawn labels, roof
