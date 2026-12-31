@@ -155,10 +155,13 @@ observed error and leave geometry unchanged. An index summary is not approval
 evidence.
 
 When a planning index exposes a direct council-record link, follow that exact
-link once and preserve its full record key. Retire stale or independently
-guessed keys. Treat any indexed decision date, status or document count as a
-retrieval lead until the official council page and underlying documents are
-read.
+link once and preserve its full record key together with the planning
+application reference and parent permission. Nearby applications may have
+adjacent numeric keys; never call a key superseded until its linked application
+has been checked. Treat any indexed decision date, status or document count as
+a retrieval lead until the official council page and underlying documents are
+read. If two links resolve to different case references, record both keys and
+keep their evidence separate.
 
 Before downloading or publishing council plan material, check the council's
 current copyright terms and record the permitted use. Central Bedfordshire's

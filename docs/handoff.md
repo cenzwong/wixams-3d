@@ -33,7 +33,7 @@ including data check, full tests, build and deployment.
 
 ChatGPT Search still finds only a third-party index for the condition-2
 discharge; it now lists CB/26/02261/DOC as Granted. The council record has
-returned HTTP 503 on the earlier key 646423, and the official council register
+returned HTTP 503 on the earlier, misidentified key 646423, and the official council register
 page returned a CloudFront HTTP 403 in the shared browser. No decision notice
 or approved drawing list was retrieved. Keep R8 boundaries and parking
 unchanged; see the G1–G3 source note in [the backlog](backlog.md).
@@ -53,7 +53,12 @@ exposed its official “View on the council portal” link with system key
 `646424`. The index reports a 25 August decision and four documents on file;
 these details remain third-party leads. The correct [council record URL](https://plantech.centralbedfordshire.gov.uk/PLANTECH/DCWebPages/acolnetcgi.gov?ACTION=UNWRAP&RIPNAME=Root.PgeResultDetail&TheSystemkey=646424)
 timed out in the shared browser and could not be opened through Search. The
-older key `646423` is superseded. No geometry changed.
+key `646423` belongs to a separate CB/26/02260/DOC record under CB/20/04133/RM,
+covering Parcels R6/R8/R9 and conditions 1 and 2. Plota's 30 December snapshot
+says it remains under consideration; its direct council link could not be
+opened through Search. Neither record's official attachments have been read.
+The distinction and direct links are in the [R8 council retrieval review](qa/r8-council-record-review.md).
+No geometry changed.
 
 R8 record-link correction commit
 [4f803eb](https://github.com/cenzwong/wixams-3d/commit/4f803eb99efea99b9dfbadc8f9c5b4c4cf2d9558)
