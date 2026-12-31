@@ -59,7 +59,7 @@ test('reviewed R8 rows match their crops, generated data, and documented count t
     }
   }
   assert.equal(documentedRows.length, rows.length, 'one documented snapshot row per reviewed fixture');
-  const backlogStatus = backlog.match(/^\\| G3 \\| In progress \\| (Ten|\\d+) (?:reviewed )?R8 row groups have count regressions;/m);
+  const backlogStatus = backlog.match(/^\| G3 \| In progress \| (Ten|\d+) (?:reviewed )?R8 row groups have count regressions;/m);
   assert.ok(backlogStatus, 'backlog G3 status reports the reviewed row count');
   const backlogCount = Number(backlogStatus[1]) || ({Ten: 10}[backlogStatus[1]]);
   assert.equal(backlogCount, rows.length, 'backlog G3 status matches the source-review table');
