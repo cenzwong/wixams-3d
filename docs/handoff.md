@@ -5,7 +5,9 @@ report](qa/home-media-coverage.md): publisher links cover 100 of 103
 developer/type/variant groups. Barratt Oxford plots 605–606 and the DWH
 Wixams Falkirk group for plots 23–28 still lack a matching publisher resource.
 This count update assigns no new media and does not resolve elevation,
-handedness or reuse rights. See the [M1 review notes](qa/home-media-review-notes.md).
+handedness or reuse rights. The reusable map-review skill now separates the
+catalogue count from exact variant, floor-plan and rights evidence. See the
+[M1 review notes](qa/home-media-review-notes.md).
 
 ## G3 R8 court count correction · 31 December 2026, 17:50 UTC
 

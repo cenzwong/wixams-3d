@@ -210,7 +210,10 @@ site and named house type. Do not use a nearby development's similarly named
 home or a houses-only sales page for an apartment group. When an old plot URL
 redirects to a current development overview, verify the overview's bedroom
 range and keep unmatched variants unlinked. Mark garages and ancillary records
-as outside residential image coverage.
+as outside residential image coverage. Use the generated coverage report
+for current group and link counts. A publisher link does not establish the
+exact elevation or handedness, a matching floor plan, a usable asset or reuse
+permission; report those states separately.
 
 For current developer pages with a dynamic available-homes list, record the
 observation date and exact named plots shown. An omitted plot does not disprove
