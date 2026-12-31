@@ -8,8 +8,13 @@ unassigned and are excluded from linked totals. Added a paired context/detail
 view and a count regression; no geometry changed. The sheet revision remains
 unknown.
 
-Focused local R8 count tests passed (16/16) and the overlay structure test
-passed (1/1). Hosted full suite, data check, build and deployment are pending.
+Focused local R8 count tests passed (16/16), and the overlay structure test
+passed (1/1). Pages run [526](https://github.com/cenzwong/wixams-3d/actions/runs/53024725276)
+passed the reproducible data check, full suite, build and deployment.
+Navigation run [29](https://github.com/cenzwong/wixams-3d/actions/runs/53024725243)
+passed. The full local suite reports 60/63 because three Python-spawning
+harnesses hit this workspace's `EPERM` restriction; the hosted full suite
+passed all tests.
 See [R8 parking review](qa/r8-parking-source-review.md#r8-plots-154-and-156162)
 and [G3 plan](backlog.md).
 
