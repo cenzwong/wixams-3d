@@ -43,6 +43,11 @@ these details remain third-party leads. The correct [council record URL](https:/
 timed out in the shared browser and could not be opened through Search. The
 older key `646423` is superseded. No geometry changed.
 
+R8 record-link correction commit
+[4f803eb](https://github.com/cenzwong/wixams-3d/commit/4f803eb99efea99b9dfbadc8f9c5b4c4cf2d9558)
+passed Pages run [492](https://github.com/cenzwong/wixams-3d/actions/runs/52993575647),
+including data check, full tests, build and deployment.
+
 The same 13:53 source review reopened Barratt's first-party [Willow Grove
 page](https://www.barratthomes.co.uk/new-homes/dev001355-willow-grove/). Its
 current home list omitted plots 605–606 and Oxford, and a focused official
