@@ -1,3 +1,17 @@
+## G3 R8 parking evidence-count review · 31 December 2026, 19:32 UTC
+
+Reviewed plots 163–170 against the printed R8/R9 court marks and registered
+geometry. The sheet has two spaces per plot, but the lower 163 bay overlaps a
+registered structure and remains withheld. The published records therefore
+retain one bay for 163 and two each for 164–170 (15 total); no indicative garden
+is published for this group. Added a paired context/detail view and a row-count
+regression; no geometry changed. The sheet revision remains unknown.
+
+Focused local overlay and count regressions passed (1/1 each). Hosted data
+check, full suite, build and deployment are pending. See
+[R8 parking review](qa/r8-parking-source-review.md#r8-plots-163170) and
+[G3 plan](backlog.md).
+
 ## G3 R8 parking evidence-count review · 31 December 2026, 19:15 UTC
 
 Reviewed plots 154 and 156–162 from the printed R8/R9 source sheet and the
