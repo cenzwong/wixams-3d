@@ -56,6 +56,15 @@ The (1455,720)–(1495,761) crop shows the diagonal 147 pair, which
 passes the collision checks. Verify the garage identity before changing
 the 146 registration.
 
+## Magnolia Way courts, plots 234–244
+
+The paired source/registered view checks all 11 published Barratt plots.
+Each retains one indicative garden and two numbered bays (22 total). The
+roof, garden and parking traces follow the visible court pattern in the
+sales sheet. These remain illustrative outlines; they do not establish legal
+garden boundaries or exclusive parking. No geometry changed and the source
+sheet revision is unknown.
+
 ## Jasmine Lane row, plots 214–219 and 222–224
 
 The paired source/registered view checks nine Barratt R8/R9 model parcels.
@@ -342,9 +351,9 @@ Reviewed the [source crop](r8-304-309-source.jpg) and [registered overlay](r8-30
 
 Reviewed the [source crop](r8-319-322-source.jpg) and [registered overlay](r8-319-322-overlay.jpg). The 2025 sales sheet labels the lawns, but the current sales-plan transform (5.92 m fit RMSE; 5.14 m independent-check RMSE) places the four garden candidates across their source roof areas. The polygons are therefore not safe to display as plot-specific gardens. Updated the data pipeline to retain GDN-R8-319–322 as withheld with reason `registration`; their candidate coordinates remain available for review. Plot 319 parking stays unassigned because the detached garage identity is unresolved, while plots 320–322 keep their two numbered bays each. Obtain local roof controls before tracing or restoring the lawns. Revision May 2025; `tests/r8-319-322.test.mjs` checks both the withheld garden state and independent bay assignments.
 
-## Current evidence-count snapshot · 31 December 2026, 20:17 UTC
+## Current evidence-count snapshot · 31 December 2026, 20:20 UTC
 
-The generated-data queue now has a regression for these seventeen reviewed row
+The generated-data queue now has a regression for these eighteen reviewed row
 groups. `Linked` means one indicative garden plus at least one numbered bay;
 `garden-only` means one indicative garden and no numbered bay; `unresolved`
 means the plot does not meet either condition. Bay totals count only bay
@@ -360,6 +369,7 @@ post-review counts, not historical before/after deltas.
 | 195–202 and 204 | 9 | 8 | 1 | 0 | 16 |
 | 123–131 | 9 | 8 | 0 | 1 | 16 |
 | 214–219 and 222–224 | 9 | 9 | 0 | 0 | 18 |
+| 234–244 | 11 | 11 | 0 | 0 | 22 |
 | 132–147 | 16 | 14 | 1 | 1 | 28 |
 | 205–210 | 6 | 1 | 0 | 5 | 14 |
 | 265–271 | 7 | 6 | 0 | 1 | 14 |
@@ -374,7 +384,7 @@ post-review counts, not historical before/after deltas.
 
 [`tests/r8-row-review-counts.test.mjs`](../../tests/r8-row-review-counts.test.mjs)
 checks each saved source crop/registered overlay pair, the generated paired
-views for 148–153, 154 and 156–162, 163–170, 195–202 and 204, 123–131, 132–147, 214–219 and 222–224, and 185, 186 and 188–193, and counts against the published
+views for 148–153, 154 and 156–162, 163–170, 195–202 and 204, 123–131, 132–147, 214–219 and 222–224, 234–244, and 185, 186 and 188–193, and counts against the published
 plot and site-detail data. It does not establish legal garden
 boundaries, final parking allocation, or the pre-review count delta. The
 remaining G3 queue still needs its own evidence packet and historical count

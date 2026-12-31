@@ -1,3 +1,16 @@
+## G3 R8 court evidence-count review · 31 December 2026, 20:20 UTC
+
+Reviewed plots 234–244 against the Barratt R8/R9 source sheet and registered
+geometry. All 11 published model plots retain one indicative garden and two
+numbered bays, for 22 bays. The paired view follows the visible roof, lawn
+and parking pattern; these marketing-plan traces are not legal boundaries or
+exclusive allocations. No geometry changed and the source revision remains
+unknown.
+
+The row view, count regression and backlog item are in the
+[R8 source review](qa/r8-parking-source-review.md#magnolia-way-courts-plots-234244).
+Hosted Pages run for this batch is pending.
+
 ## G3 R8 parking and source-ID review · 31 December 2026, 20:17 UTC
 
 Reviewed the Jasmine Lane source row for the published Barratt plots 214–219
