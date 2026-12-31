@@ -2,6 +2,8 @@
 
 ## Latest ticket execution update · 31 December 2026, 20:36 UTC
 
+Evidence/source follow-up [c061f58](https://github.com/cenzwong/wixams-3d/commit/c061f58037334b1423d5ad95909fd8cee4bd648a) passed [Pages run 543](https://github.com/cenzwong/wixams-3d/actions/runs/53035010908), including reproducible data check, full test suite, build and deployment. This was a documentation and evidence update; app and geometry data did not change.
+
 A1's six repeated-number pairs now have a regression test and hosted verification: Pages run [542](https://github.com/cenzwong/wixams-3d/actions/runs/53033794916) passed. The measured centroid separations support keeping the sampled records under distinct stable IDs; distributed seam controls and roof-pair schedule checks remain open.
 
 A2's Rowan Road reference drawing search was repeated for `V41009-102-O` and Wixams kerb-plan variants. ChatGPT Search returned no indexed drawing. No approved kerb plan or revision crosswalk was obtained, so road/building geometry and the seven carriageway flags remain unchanged.

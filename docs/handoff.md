@@ -2,7 +2,7 @@
 
 Pages run [542](https://github.com/cenzwong/wixams-3d/actions/runs/53033794916) passed the repeated plot-number regression. Six sampled cross-plan pairs keep distinct stable IDs and sitePlanIds; no geometry changed. Independent seam controls and the four roof-pair schedules remain unresolved.
 
-ChatGPT Search rechecked Rowan Road drawing reference V41009-102-O but returned no indexed approved kerb drawing. A2 geometry stays unchanged. A separate search pass found an off-market OnTheMarket listing identifying DWH Willow Grove plot 24 as The Stirling and a NewHomeSearch listing identifying Barratt plot 605 as Oxford. These are candidate type leads only. They do not establish media reuse rights, all local variants, a completed transaction or unit-level internal area. See [Willow Grove listing review](qa/willow-grove-listing-review.md). Issues #4, #6, #7 and #8 remain open.
+ChatGPT Search rechecked Rowan Road drawing reference V41009-102-O but returned no indexed approved kerb drawing. A2 geometry stays unchanged. A separate search pass found an off-market OnTheMarket listing identifying DWH Willow Grove plot 24 as The Stirling and a NewHomeSearch listing identifying Barratt plot 605 as Oxford. These are candidate type leads only. They do not establish media reuse rights, all local variants, a completed transaction or unit-level internal area. See [Willow Grove listing review](qa/willow-grove-listing-review.md). Issues #4, #6, #7 and #8 remain open. Documentation/source commit [c061f58](https://github.com/cenzwong/wixams-3d/commit/c061f58037334b1423d5ad95909fd8cee4bd648a) passed [Pages run 543](https://github.com/cenzwong/wixams-3d/actions/runs/53035010908), including data checks, tests, build and deploy.
 
 ## A1 repeated plot-number identity check · 31 December 2026, 20:20 UTC
 
@@ -15,7 +15,7 @@ alone; no geometry changed. This does not resolve the independent seam-control
 or roof-schedule blockers.
 
 See the [A1 identity review](qa/remaining-alignment-evidence.md#reused-plot-numbers-across-plan-revisions)
-and [backlog](backlog.md). Hosted verification is pending.
+and [backlog](backlog.md). Hosted [Pages run 542](https://github.com/cenzwong/wixams-3d/actions/runs/53033794916) passed.
 
 ## G3 R8 court evidence-count review · 31 December 2026, 20:20 UTC
 
