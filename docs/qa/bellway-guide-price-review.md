@@ -32,6 +32,9 @@ shared price-link label is used by both the SVG and WebGL detail panels.
 The built local site was opened in Chromium at 1212 × 886 with Plot BM-1
 selected. The SVG card shows the £365k–£375k guide and the “Publisher
 house-type guide” link without covering the selected plot label or breaking
-the card layout. The browser session mounted the SVG fallback; it did not
-provide WebGL evidence. The WebGL panel uses the same tested price-source label
-helper, but a WebGL visual check remains outstanding.
+the card layout. The local browser session mounted the SVG fallback, so it did
+not show the WebGL detail panel. GitHub Actions navigation check
+[52961780830](https://github.com/cenzwong/wixams-3d/actions/runs/52961780830)
+passed its 390 × 844 and 1440 × 844 SVG and SwiftShader WebGL routes. That
+workflow verifies navigation and renderer startup, not the selected Tailor
+card in WebGL; physical touch and screen-reader reviews remain open.

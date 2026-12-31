@@ -1,8 +1,9 @@
 # Wixams 3D Digital Twin — Implementation Handoff
 
-## Source follow-up · 31 December 2026, 12:00 UTC
+## Source follow-up · 31 December 2026, 12:10 UTC
 
 Planning-source retrieval note [407f4ce](https://github.com/cenzwong/wixams-3d/commit/407f4ce60b5ee4ddbc91d3b953896c7fbb25470e) passed Pages run [474](https://github.com/cenzwong/wixams-3d/actions/runs/52958638573).
+Price-source label update [a71e717](https://github.com/cenzwong/wixams-3d/commit/a71e71786e5fbaf72129c17995c38626d4385d57) passed Pages run [52961780852](https://github.com/cenzwong/wixams-3d/actions/runs/52961780852) and navigation browser run [52961780830](https://github.com/cenzwong/wixams-3d/actions/runs/52961780830).
 
 Rechecked the official DWH pages for two listed five-bedroom plots and four
 listed three-bedroom plots; current plot prices and links are recorded in
@@ -17,8 +18,10 @@ older Tailor page has a £375,000 guide. The Tailor remains a £365,000–£375,
 house-type guide and now links to the current development page. Publisher guide
 links are labelled by evidence level in both renderers. The local build and
 data check pass, and all 289 tests pass. Chromium at 1212 × 886 verified the
-SVG card. That session mounted the SVG fallback, leaving WebGL visual
-acceptance open; see the [Bellway source review](qa/bellway-guide-price-review.md).
+SVG card. That session mounted the SVG fallback. The automated navigation
+workflow passed its 390 × 844 and 1440 × 844 SVG and SwiftShader WebGL routes;
+physical touch and screen-reader reviews remain open. See the
+[Bellway source review](qa/bellway-guide-price-review.md).
 
 For the R8 drawing blocker, My Central Bedfordshire My Maps and its Planning
 Control layer loaded, but the location search did not resolve Wixams or the R8

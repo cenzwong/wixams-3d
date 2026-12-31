@@ -1,8 +1,10 @@
 # Wixams 3D backlog · 29 December 2026
 
-## Project status and next work · 31 December 2026, 12:00 UTC
+## Project status and next work · 31 December 2026, 12:10 UTC
 
 Application/data commit [70485b7](https://github.com/cenzwong/wixams-3d/commit/70485b76154229f28f45f9dffc1b524354f2085f) passed Pages run [470](https://github.com/cenzwong/wixams-3d/actions/runs/52950695034). Documentation follow-up [2510db2](https://github.com/cenzwong/wixams-3d/commit/2510db2e0c266e3c0eae1d845462024514b0163c) passed Pages run [472](https://github.com/cenzwong/wixams-3d/actions/runs/52958033929), including data check, tests, build and deployment. Planning-source retrieval note [407f4ce](https://github.com/cenzwong/wixams-3d/commit/407f4ce60b5ee4ddbc91d3b953896c7fbb25470e) passed Pages run [474](https://github.com/cenzwong/wixams-3d/actions/runs/52958638573). The live Pages data endpoint and browser card check show the dated DWH asking range for six reserved Wixams Falkirk apartments in SVG at 390 × 844 and WebGL with SwiftShader at 1440 × 844. The range stays out of per-home budget and £/ft² results. A 31 December first-party check confirmed two listed five-bedroom houses and four listed three-bedroom houses; no numeric DWH unit area or available plot-matched two-bedroom flat was found. The council R8 record returned HTTP 503, My Maps did not resolve the parcel, and direct application search returned HTTP 403, so no geometry changed. Completed-sale matches, verified unit areas, rights and device checks remain open. The six GitHub issues remain open.
+
+Price-source label update [a71e717](https://github.com/cenzwong/wixams-3d/commit/a71e71786e5fbaf72129c17995c38626d4385d57) passed Pages run [52961780852](https://github.com/cenzwong/wixams-3d/actions/runs/52961780852) and navigation browser run [52961780830](https://github.com/cenzwong/wixams-3d/actions/runs/52961780830).
 
 The 31 December Bellway check found The Tailor listed from £365,000 on the
 current Brook Meadows page; an older Tailor product page shows a £375,000
@@ -11,7 +13,9 @@ linked the current page. Price-source links now say “Publisher house-type
 guide” or “Publisher development guide” where appropriate. Local checks pass:
 289 tests, `npm run data:check` and `npm run build`. The SVG card was reviewed
 in Chromium at 1212 × 886; this browser session used the SVG fallback, so WebGL
-visual acceptance remains open. See [the Bellway guide review](qa/bellway-guide-price-review.md).
+visual acceptance remains open. The automated navigation run passed at
+390 × 844 and 1440 × 844 in SVG and SwiftShader WebGL. See
+[the Bellway guide review](qa/bellway-guide-price-review.md).
 
 Keep the original delivery order. Continue independent UI/data work while leaving evidence-dependent geometry and estimates unresolved. Record physical touch, screen-reader, GPU WebGL and walking checks separately from SVG and software-renderer results.
 
