@@ -1,3 +1,12 @@
+## M1 media catalogue count sync · 31 December 2026, 18:02 UTC
+
+The backlog and issue #6 now match the generated [home-media coverage
+report](qa/home-media-coverage.md): publisher links cover 100 of 103
+developer/type/variant groups. Barratt Oxford plots 605–606 and the DWH
+Wixams Falkirk group for plots 23–28 still lack a matching publisher resource.
+This count update assigns no new media and does not resolve elevation,
+handedness or reuse rights. See the [M1 review notes](qa/home-media-review-notes.md).
+
 ## G3 R8 court count correction · 31 December 2026, 17:50 UTC
 
 Rechecked the western R8 courts for plots 185, 186 and 188–193 against the

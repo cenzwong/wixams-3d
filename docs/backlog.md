@@ -273,7 +273,7 @@ Use the existing walk controls and tests/walk*.test.mjs. The local SwiftShader c
 
 ### M1 · P1 · Verify exterior and floor-plan coverage
 
-[Catalogue](qa/home-media-coverage.md) links 87 of 90 groups. Oxford and Wixams Falkirk need publisher evidence. Review the ancillary group separately after G1.
+[Catalogue](qa/home-media-coverage.md) links 100 of 103 developer/type/variant groups. The remaining groups without publisher links are Barratt Oxford (plots 605–606) and DWH Wixams Falkirk (plots 23–28); both still need exact local variant evidence. Review the ancillary group separately after G1.
 
 - [ ] Track exterior and floor plan independently by developer, type, elevation and handedness. Check Hollingford House 130–138, Wickmere 129 and Hartwood 80–84 against the matching revision.
 - [ ] For 475/476 compare footprint scale, entrance side, roof and windows with the relevant Norbury drawing. Record wall thickness assumptions and uncertainty. Keep speculative solar details opt-in.
