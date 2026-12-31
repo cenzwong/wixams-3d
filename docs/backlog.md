@@ -110,7 +110,7 @@ The Greenway trial worsened independent error from 2.16 to 4.25 m. Keep the exis
 
 ### [#7](https://github.com/cenzwong/wixams-3d/issues/7) S1 · Comparable sales
 
-The Tilia and DWH observations below are asking prices and add zero eligible transactions. One current HMLR transfer candidate at 13 Thorne Close (29 July 2026, £287,500) is recorded as flat/maisonette, while its official EPC calls it a detached house and gives no bedroom count. Exclude it until dwelling type, bedroom group and plot identity are resolved; the eligible sample remains zero. See [comparable-sales evidence](qa/comparable-sales.md).
+The Tilia and DWH observations below are asking prices and add zero eligible transactions. The official HMLR recheck adds one recent candidate at apartment 141, Wixams Retirement Village (27 February 2026, £370,000, flat/maisonette, leasehold), but no bedroom count; the official village brochure does not map apartment numbers to bedrooms. It remains unclassified and ineligible. The 13 Thorne Close candidate (29 July 2026, £287,500) still conflicts with its official EPC, which calls it a detached house and gives no bedroom count. Neither enters the sample; see [comparable-sales evidence](qa/comparable-sales.md).
 
 - [ ] Match Land Registry transfers to dwelling attributes and tenure. Deduplicate by dwelling and exclude partial shares. Require five eligible dwellings per category in 12 months for two-bedroom flats and three- and five-bedroom houses.
 - [ ] Check development first and label any Wixams fallback. Show median, quartiles, dates and sample count only when the threshold passes.

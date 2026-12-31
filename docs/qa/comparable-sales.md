@@ -51,6 +51,12 @@ The 30 December 2026 search added dated first-party asking observations for five
 
 Use [HM Land Registry Price Paid Data](https://www.gov.uk/government/statistical-data-sets/price-paid-data-single-file) for transaction price/date/transfer evidence, then match each transaction to a specific dwelling and bedroom/tenure evidence before admission. Do not infer bedroom group from an address, listing price, generic floor plan or street average. Production remains in the insufficient-data state until five distinct eligible sales per requested group are independently matched.
 
+## Official Price Paid recheck · 31 December 2026
+
+A query to HM Land Registry's [official Price Paid Data endpoint](https://landregistry.data.gov.uk/landregistry/query) for postcode MK42 6EB and transactions from 31 December 2025 onward returned one record: [141, Wixams Retirement Village, Bedford Road, Bedford, MK42 6EB](https://landregistry.data.gov.uk/data/ppi/transaction/5834E4E8-663D-29C7-E063-4804A8C015BC/current). The current record identifies a £370,000 transaction dated 27 February 2026, flat/maisonette, leasehold, in the standard Price Paid category.
+
+This is a recent transaction and a confirmed broad flat category, but the HMLR row contains no bedroom count or shared-ownership indicator. ExtraCare's [first-party Wixams brochure](https://www.extracare.org.uk/app/uploads/2025/03/Better-Lives-Wixams-2025.pdf) says the village includes one- and two-bedroom apartments, without tying apartment 141 to either group. Keep this as one unclassified candidate, not an eligible two-bedroom sale. The matched sample remains zero and the estimator remains in its insufficient-data state.
+
 ## DWH Willow Grove asking snapshot · 25 December 2026
 
 The first-party feed snapshot lists six two-bedroom Wixams Falkirk apartments
