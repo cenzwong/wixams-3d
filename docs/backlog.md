@@ -41,6 +41,16 @@ still provides only a retrieval lead. No geometry changed.
 verified unit areas, completed-sale sample, media rights and device acceptance
 remain open.
 
+### B1 apartment availability recheck · 31 December 2026, 12:31 UTC
+
+The current Abbey [Royal Gardens overview](https://www.abbeynewhomes.co.uk/developments/royal-gardens/)
+advertises one- and two-bedroom apartments and general two-to-five-bedroom
+availability. Its listed two-bedroom types are a coach house and The Usher A
+house; the exact [Myrtle page](https://www.abbeynewhomes.co.uk/developments/royal-gardens/housetypes/rg-the-myrtle/)
+marks plots 60 and 134 sold. No current plot-matched two-bedroom apartment
+asking price is published. Keep B1's flat range unknown; do not infer Myrtle
+availability from the development-wide bedroom claim. See the [Abbey review](qa/abbey-plot-type-linkage.md).
+
 Keep the original delivery order. Continue independent UI/data work while leaving evidence-dependent geometry and estimates unresolved. Record physical touch, screen-reader, GPU WebGL and walking checks separately from SVG and software-renderer results.
 
 ### [#3](https://github.com/cenzwong/wixams-3d/issues/3) G1–G3 · Garden and parking evidence
@@ -87,6 +97,7 @@ The Tilia and DWH observations below are asking prices and add zero eligible tra
 - [ ] Obtain plot-specific internal areas and the Tilia advertised-area measurement basis and garage treatment before promoting any reference values to verified internal area.
 - [x] Recheck live plot-matched DWH listings: five-bedroom houses Plot 165 at £835,000 and Plot 60 at £789,995; three-bedroom houses Plot 225 at £446,995, Plot 233 at £436,000, Plot 188 at £457,995 and Plot 231 at £426,000. Direct links and observation date are in the Willow Grove review.
 - [x] Recheck Abbey Plot 29 on 31 December: its first-party page still shows Available at £365,000 for The Usher A, a two-bedroom house with a study. Refresh that plot's observation date; it does not satisfy the available two-bedroom-flat task.
+- [x] Recheck Abbey's current Royal Gardens overview and The Myrtle page on 31 December. The overview's general two-bedroom availability does not name an apartment plot; Myrtle plots 60 and 134 are sold. Keep the current available two-bedroom-flat price unknown.
 - [ ] Find a currently available plot-matched two-bedroom flat. DWH plots 23–28 are reserved in the dated snapshot and Abbey's official Myrtle page marks plots 60 and 134 sold. Keep the DWH group range as last-listed evidence only; do not substitute a two-bedroom house or coach house.
 - [x] Test Plot 77 at a £340 cap. It is outside at £340.4/ft², even though whole-pound display would round to £340.
 - [x] Complete keyboard and empty-result review of the budget panel.

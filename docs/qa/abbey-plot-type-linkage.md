@@ -80,6 +80,20 @@ recorded evidence. This remains a two-bedroom house, not a two-bedroom flat, and
 does not close the missing-flat-price task. The listed price is not an achieved
 sale or tenure evidence.
 
+## Royal Gardens two-bedroom apartment recheck · 31 December 2026
+
+Reopened the first-party [Royal Gardens overview](https://www.abbeynewhomes.co.uk/developments/royal-gardens/)
+and [The Myrtle page](https://www.abbeynewhomes.co.uk/developments/royal-gardens/housetypes/rg-the-myrtle/).
+The overview advertises one- and two-bedroom apartments and says homes with
+two, three, four and five bedrooms are available. Its current house-type list
+shows The Bower (a two-bedroom coach house) and The Usher A (a two-bedroom
+house), while the Myrtle page identifies plots 60 and 134 as Sold. The overview
+does not identify a currently available Myrtle plot or a plot-specific
+two-bedroom apartment asking price. Therefore the general development-level
+availability statement cannot populate the flat filter or its price range.
+Recorded plots 60 and 134 as sold with this 31 December observation date; no
+asking price was added.
+
 ## Images, dimensions and boundaries
 
 The UI links to first-party type pages, where the publisher's representative

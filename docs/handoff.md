@@ -18,6 +18,14 @@ decision or an R8 garage/boundary schedule. Keep #3 open and do not change
 garden or parking geometry. The currently available two-bedroom-flat task in
 #8 also remains open; Plot 29 is a house.
 
+An additional 31 December check of the Abbey Royal Gardens overview and The
+Myrtle page found a general two-bedroom availability claim but no currently
+available plot-linked Myrtle listing; Myrtle plots 60 and 134 are marked Sold
+in the dated plot data.
+The listed two-bedroom alternatives on the overview are a coach house and The
+Usher A house. Do not use those categories to fill the two-bedroom-flat range.
+Details are in the [Abbey plot/type review](qa/abbey-plot-type-linkage.md).
+
 `npm test` passed all 289 tests. `npm run data:check`, `npm run build`, and
 `git diff --check` passed for this batch. Source links and remaining evidence
 gaps are in the [backlog](backlog.md) and
