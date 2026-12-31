@@ -1,10 +1,18 @@
-# Wixams 3D backlog · 29 December 2026
+# Wixams 3D backlog · 31 December 2026
 
-## Project status and next work · 31 December 2026, 12:10 UTC
+## Project status and next work · 31 December 2026, 13:07 UTC
 
 Application/data commit [70485b7](https://github.com/cenzwong/wixams-3d/commit/70485b76154229f28f45f9dffc1b524354f2085f) passed Pages run [470](https://github.com/cenzwong/wixams-3d/actions/runs/52950695034). Documentation follow-up [2510db2](https://github.com/cenzwong/wixams-3d/commit/2510db2e0c266e3c0eae1d845462024514b0163c) passed Pages run [472](https://github.com/cenzwong/wixams-3d/actions/runs/52958033929), including data check, tests, build and deployment. Planning-source retrieval note [407f4ce](https://github.com/cenzwong/wixams-3d/commit/407f4ce60b5ee4ddbc91d3b953896c7fbb25470e) passed Pages run [474](https://github.com/cenzwong/wixams-3d/actions/runs/52958638573). The live Pages data endpoint and browser card check show the dated DWH asking range for six reserved Wixams Falkirk apartments in SVG at 390 × 844 and WebGL with SwiftShader at 1440 × 844. The range stays out of per-home budget and £/ft² results. A 31 December first-party check confirmed two listed five-bedroom houses and four listed three-bedroom houses; no numeric DWH unit area or available plot-matched two-bedroom flat was found. The council R8 record returned HTTP 503, My Maps did not resolve the parcel, and direct application search returned HTTP 403, so no geometry changed. Completed-sale matches, verified unit areas, rights and device checks remain open. The six GitHub issues remain open.
 
 Price-source label update [a71e717](https://github.com/cenzwong/wixams-3d/commit/a71e71786e5fbaf72129c17995c38626d4385d57) passed Pages run [52961780852](https://github.com/cenzwong/wixams-3d/actions/runs/52961780852) and navigation browser run [52961780830](https://github.com/cenzwong/wixams-3d/actions/runs/52961780830).
+
+The 13:07 N1/N2 regression refresh passed the built SVG fallback and WebGL
+SwiftShader navigation flow at 390 × 844 and 1440 × 844. Two stepped walk
+routes also restored the exact overhead camera, URL, selection and keyboard
+focus after Escape. The captures and software-renderer interval samples are
+in [navigation review](qa/navigation-browser-review.md) and
+[walk review](qa/source-plan-walk.md). These checks do not close physical
+touch, screen-reader, continuous-motion, fence-collision or GPU timing work.
 
 The 31 December Bellway check found The Tailor listed from £365,000 on the
 current Brook Meadows page; an older Tailor product page shows a £375,000
@@ -187,9 +195,10 @@ The [Greenway comparison](qa/greenway-registration.md) improved sheet agreement 
 
 ### N1 · P1 · Verify navigation after the portrait adjustment
 
-[Browser review](qa/navigation-browser-review.md) covered both renderers before the last framing change. Repeat Whole town → Cromwell Place → Greenway View → Tilia → Back → reset at 390 × 844 and 1440 × 844.
+[Browser review](qa/navigation-browser-review.md) records the latest repeat at both target sizes and renderers.
 
 - [x] At 390 × 844 and 1440 × 844, local SVG and SwiftShader WebGL pass Whole town → Cromwell Place → Greenway View → Tilia → Plot 52 → Back → Reset. The shared URL, breadcrumb, selection/history and mobile detail/reset interaction are covered in [the browser review](qa/navigation-browser-review.md).
+- [x] On the 31 December rerun, SVG and SwiftShader WebGL pass Whole town → Cromwell Place → Greenway View → Tilia → Back → Forward → reload → reset → Back at both viewport sizes, with no page errors. Captures are linked in the browser review. Touch was emulated; screen-reader and physical touch remain open.
 - [x] On the deployed SVG route in Cloud Chrome at 1180 × 740, keyboard-opened Plot 476 details and checked card visibility, source caveats, parcel-label readability and focus outlines through the location, plot and fence controls. See the [desktop review](qa/navigation-browser-review.md).
 - [x] Walk HUD exposes a labelled region and movement group, polite street-status announcement, descriptive direction names, Enter/Space press/release support and visible keyboard focus. Regression is in `tests/walk.test.mjs`.
 - [ ] Exercise physical touch and a screen reader on a device. Record device, browser and input method. Keep emulation labelled separately.
@@ -200,8 +209,9 @@ Use the existing walk controls and tests/walk*.test.mjs. The local SwiftShader c
 
 - [x] Verify that SVG offers usable map navigation when WebGL is unavailable. The live fallback route completed plot selection, Back and reset at 1200 × 800; automated SVG navigation and walk/collision checks pass.
 - [x] Confirm that WebGL mounts without page errors at 390 × 844 and 1440 × 844, starts walking on Alder Street from the Plot 476 default and exits cleanly. SwiftShader is software rendering, so this does not validate device performance.
+- [x] Capture six stepped positions on Plot 476 → 475 and Cromwell Plot 118 → 123 with indicative edges off and on. Escape restored URL, selection, overhead camera state and focus in all four runs. This verifies software-renderer control flow only; the [walk review](qa/source-plan-walk.md) records the captures and intervals, and live fence collision/continuous motion remain unverified.
 - [x] On the deployed SVG fallback, toggle indicative fences with the keyboard while Plot 476 is selected. The garden-edge lines appeared and disappeared while the plot card and camera extent remained. This verifies SVG visibility/state only; it does not establish WebGL fence collisions or path traversal.
-- [ ] In a WebGL-enabled browser, check walls, visible fences, open paths and crossings with fences on and off. Restore camera, zoom and selection on exit.
+- [ ] On a hardware-GPU browser/device, check walls, visible fences, open paths and crossings with fences on and off. Restore camera, zoom and selection on exit.
 - [ ] Record a repeatable moving-camera clip and frame times before and after any fix on the same device. Check for flickering roads, floating fences and disappearing roofs. Document any remaining hardware-specific failures.
 
 ## [Issue #6](https://github.com/cenzwong/wixams-3d/issues/6) · Home details

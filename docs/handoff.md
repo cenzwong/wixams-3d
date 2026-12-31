@@ -1,5 +1,18 @@
 # Wixams 3D Digital Twin — Implementation Handoff
 
+## N1/N2 browser regression refresh · 31 December 2026, 13:07 UTC
+
+At code commit `55dac5e`, Chromium 156 passed the full location navigation
+sequence in the built SVG fallback and WebGL/SwiftShader at 390 × 844 and
+1440 × 844. Two additional stepped walk routes (Plot 476 → 475 and Cromwell
+Plot 118 → 123) restored URL, selection, overhead camera state and keyboard
+focus after Escape with indicative edges off/on. The screenshot set and
+measured intervals are in the [navigation review](qa/navigation-browser-review.md)
+and [walk review](qa/source-plan-walk.md). These are software-renderer,
+automated checks: physical touch, screen-reader, continuous motion, fence
+collision and GPU timing acceptance remain open. No geometry or listing data
+changed.
+
 ## B1 listing refresh and R8 access recheck · 31 December 2026, 12:18 UTC
 
 Rechecked the first-party Abbey New Homes page for Royal Gardens Plot 29. It

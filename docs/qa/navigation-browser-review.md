@@ -107,3 +107,26 @@ physical-device performance.
 ## Live Pages browser availability check · 30 December 2026
 
 Revisited the deployed Wixams map in Cloud Chrome at the source-plans route. The visible page mounted the 2D SVG fallback; a read-only capability probe reported no WebGL context and zero canvases. The live walking HUD and renderer-level fence toggle were unavailable in this browser. Do not count this as a passed live-walk check or a deployed WebGL failure. The existing SwiftShader start/exit and collision tests remain useful software-renderer evidence, while a GPU-enabled browser/device is still needed for moving-camera and live fence-collision review.
+
+## Navigation regression refresh · 31 December 2026
+
+Ran `scripts/check-navigation-browser.mjs` against the built app at code
+commit `55dac5e`. Chromium passed SVG fallback and WebGL-with-SwiftShader at
+390 × 844 and 1440 × 844. At both sizes it completed Whole town → Cromwell
+Place → Greenway View → Tilia → Back → Forward → reload → reset → Back.
+The final picker, breadcrumb and URL state agreed; the mobile detail sheet
+stayed below the selected map centre; and there were no page errors.
+
+These are automated browser checks. The 390 px context emulates touch and
+does not establish physical-touch or screen-reader acceptance. SwiftShader is
+a software renderer, not a GPU performance check. Saved captures:
+
+| Renderer | 390 × 844 | 1440 × 844 |
+| --- | --- | --- |
+| SVG | [capture](navigation-swiftshader-2026-12-31/svg-390.png) | [capture](navigation-swiftshader-2026-12-31/svg-1440.png) |
+| WebGL / SwiftShader | [capture](navigation-swiftshader-2026-12-31/webgl-390.png) | [capture](navigation-swiftshader-2026-12-31/webgl-1440.png) |
+
+The separate [walk recheck](source-plan-walk.md)
+covered Plot 476 and a Cromwell terrace with indicative edges toggled before
+entry. Its stepped captures verify restoration and show sampled street views;
+they do not test continuous motion or fence collisions.
