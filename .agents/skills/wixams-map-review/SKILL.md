@@ -108,6 +108,12 @@ development guides so the link text preserves the evidence level.
 Treat sold status as a dated observation. Leave a bedroom/property category
 without a current plot-matched listing unknown, especially when using nearby
 one-bedroom or house listings as possible substitutes for a two-bedroom flat.
+Treat development-overview availability as category-level context only: it does
+not identify an available plot or property type unless the page names them.
+Reopen the exact named house-type page, record each explicitly named plot's
+status and observation date, and do not let a house or coach house satisfy a
+flat category. A sold status is not a price, and a named type's general price
+guide is not a plot asking price.
 When a ticket asks whether listings are currently available, reopen the exact
 first-party plot pages and record the observation date; do not describe an old
 feed snapshot as live availability. If the publisher states an area measurement
