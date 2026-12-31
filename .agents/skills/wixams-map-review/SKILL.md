@@ -325,3 +325,8 @@ When a third-party application page exposes a Council portal link, compare its e
 ## Mobile budget panel and selected plot
 
 At narrow CSS viewports, inspect the selected plot card together with the expanded Budget & results panel. When the card is temporarily hidden to prevent overlap, verify that the budget panel explains where the details went and that closing the panel restores the same selected plot and its card. Record the exact responsive viewport and actual renderer; a `dim=3d` URL may still mount SVG fallback. Treat Chrome device emulation as layout evidence only, not physical-touch or screen-reader acceptance. Do not treat showing an area filter or reference-area option as proof that a plot has a verified internal area.
+
+
+## Adjacent planning-case scope
+
+A committee report can list recommended drawing numbers without establishing the final decision schedule. Crosswalk the exact application reference, decision notice, drawing revision and parcel extent before using a sheet. When a report says adjacent parcels were approved under a separate reserved-matters case, keep those schedules separate even if the drawing numbers or site names look related. A named garden, parking or highways sheet is not usable geometry until its image, extent and controls are checked. Record register timeouts and access denials as source-access results, not evidence of approval or rejection.

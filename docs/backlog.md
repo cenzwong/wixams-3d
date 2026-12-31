@@ -1108,3 +1108,15 @@ The deployed SVG fallback was reviewed at 390 × 670 CSS pixels with Plot 129 se
 | #8 B1 | The phone-width budget panel exposes price and £/ft² bounds plus verified/reference area choice. The DWH R6–R7 view explicitly reports no verified internal areas. | Plot-specific numeric internal area, measurement basis, tenure and reliable per-home joins remain missing; no £/ft² values were inferred. |
 
 No geometry, property evidence, or area values changed in this batch.
+
+
+## Village 2 source-scope follow-up · 31 December 2026
+
+An official CBC committee report for CB/20/04133/RM lists recommended site-layout, external-boundary/surface, parking, garden-area and adaptable-highways drawing numbers. Its background separately identifies 56 R8/R9 homes as already approved under CB/20/04695/RM. This makes the schedule a retrieval lead for the wider case, not proof that those sheets cover or approve R8/R9. The actual sheet PDFs and signed decision notice were not retrieved. The known PlanTech key 646424 timed out in Cloud Chrome; the Council register gateway returned 403.
+
+| Ticket | Evidence added | Decision |
+|---|---|---|
+| #3 G1–G3 | CBC committee report condition 11 names candidate Garden Areas Plan -0247-D5-P3, external boundaries/surfaces -0237–0239-D5-P4, and layout sheets -0230–0233-D5-P4 under CB/20/04133/RM. | No garden/parking geometry changed. Obtain final notice and sheets; keep scope separate from CB/20/04695/RM. |
+| #4 A1–A2 | The same recommended schedule names Adaptable Highways Plan -0248-D5-P3 and site-layout sheets. | No road alignment changed; the report and drawing IDs do not supply the plan geometry or independent controls. |
+
+Details and access responses: [R8/R9 source retrieval review](qa/r8-r9-source-retrieval-review.md). This pass found no evidence sufficient to alter the model.

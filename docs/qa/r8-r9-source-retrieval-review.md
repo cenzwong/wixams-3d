@@ -36,3 +36,24 @@ Targeted searches for the exact CB/20/04695/RM council decision notice or its ap
 
 - [CBC committee report, page 4](https://cms-centralbedfordshire-uk.azeusconvene.com/data/9bfdfb98-2f5d-4a26-b594-e0f1d628e014/parts/6.2%20Officer%20Committee%20Report%20DMC%2002.11.2021.pdf#page=4) — CB/20/04695/RM approval history and separate 500-home case.
 - [CBC committee report, page 22](https://cms-centralbedfordshire-uk.azeusconvene.com/data/9bfdfb98-2f5d-4a26-b594-e0f1d628e014/parts/6.2%20Officer%20Committee%20Report%20DMC%2002.11.2021.pdf#page=22) — condition 11 plan list in the report.
+
+
+## Adjacent Village 2 schedule lead and current access check · 31 December 2026
+
+ChatGPT Search opened the official Central Bedfordshire committee report for **CB/20/04133/RM** (Wixams Joint Development Control Committee, 2 November 2021). Its report background describes a 500-home scheme across Parcels R1a, R6, R7, R8 and R9 and separately states that 56 R8/R9 homes had already received reserved-matters approval under **CB/20/04695/RM**. Under the report's *recommended* CBC conditions, condition 11 lists:
+
+- Site layout plans **WIXRP-MCB-ZZ-ZZ-DR-A-0230-D5-P4** through **-0233-D5-P4**.
+- External boundaries and surfaces **-0237-D5-P4** through **-0239-D5-P4**.
+- Parking strategy plans **-0244-D5-P4** through **-0246-D5-P4**.
+- Garden Areas Plan **-0247-D5-P3** and Adaptable Highways Plan **-0248-D5-P3**.
+
+This narrows the retrieval lead for the wider CB/20/04133/RM case and identifies candidate sheets for its garden, parking and highway review. The source is a committee report's recommended conditions, not the signed decision notice. The plan images themselves were not found in the search results. The schedule cannot be transferred to the separate **CB/20/04695/RM** R8/R9 approval merely because the reports mention neighboring parcels. No linework or plot identity is established by a drawing number alone.
+
+The current browser retrieval of the previously cross-checked PlanTech key **646424** returned “upstream connect error or disconnect/reset before headers. reset reason: connection timeout.” The Council's public planning-register gateway returned a CloudFront 403 in Cloud Chrome. These are access failures, not evidence about application status or document contents. No final decision notice or actual applicable plan sheet was read in this pass.
+
+**Next step:** obtain the signed decision notice and plan PDFs for CB/20/04133/RM, then spatially scope each sheet to parcel and revision before any R1a/R6/R7 change. Obtain the separate approved-plan list for CB/20/04695/RM before changing R8/R9. Keep geometry, parking, roads and garden boundaries unchanged until those checks and independent alignment controls are available.
+
+- [Official CBC committee report, application and scope](https://cms-centralbedfordshire-uk.azeusconvene.com/data/9bfdfb98-2f5d-4a26-b594-e0f1d628e014/parts/6.2%20Officer%20Committee%20Report%20DMC%2002.11.2021.pdf#page=10)
+- [Official CBC committee report, recommended condition 11 schedule](https://cms-centralbedfordshire-uk.azeusconvene.com/data/9bfdfb98-2f5d-4a26-b594-e0f1d628e014/parts/6.2%20Officer%20Committee%20Report%20DMC%2002.11.2021.pdf#page=22)
+- [CBC planning register gateway](https://www.centralbedfordshire.gov.uk/planning-and-building/view-and-comment-planning-applications)
+- [Previously cross-checked PlanTech record key 646424](https://plantech.centralbedfordshire.gov.uk/PLANTECH/DCWebPages/acolnetcgi.gov?ACTION=UNWRAP&RIPNAME=Root.PgeResultDetail&TheSystemkey=646424)
