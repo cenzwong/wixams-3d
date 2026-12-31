@@ -37,7 +37,10 @@ budget and £/ft² matching. See the [ExtraCare review](qa/extracare-apartment-g
 For this addition, `npm run data`, `npm run data:check`, all 289 tests,
 `npm run build`, and `git diff --check` pass. Chromium / SwiftShader verified
 the 1440 × 900 zone card and its caveats; the screenshot is in the ExtraCare
-review. No source-plan, plot, road, garden, or parking geometry changed.
+review. Commit [6686e9a](https://github.com/cenzwong/wixams-3d/commit/6686e9ae37ce8cb1d2d1dbfa7c651f2cdcd0cc41)
+passed Pages run [480](https://github.com/cenzwong/wixams-3d/actions/runs/52968240859).
+The deployed 1440 × 900 zone card includes the exact ExtraCare source link and
+no page errors. No source-plan, plot, road, garden, or parking geometry changed.
 
 `npm test` passed all 289 tests. `npm run data:check`, `npm run build`, and
 `git diff --check` passed for this batch. Source links and remaining evidence

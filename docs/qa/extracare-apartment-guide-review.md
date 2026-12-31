@@ -30,6 +30,10 @@ share note and availability/fee caveats were visible, with the ExtraCare source
 listed under Curated Sources. There were no page errors. Screenshot:
 [`extracare-zone-card-browser-review.png`](extracare-zone-card-browser-review.png).
 
+After publication, Pages run [480](https://github.com/cenzwong/wixams-3d/actions/runs/52968240859)
+passed. The deployed 1440 × 900 route returned the same note and exact
+ExtraCare source URL, with no browser page errors.
+
 ## Open evidence
 
 - Find a currently available unit with an identifiable plot or apartment

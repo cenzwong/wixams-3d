@@ -61,6 +61,15 @@ value, and the page gives no unit-linked internal area. Added the example and
 source to the existing retirement-village zone card only; it is excluded from
 plot-level price and £/ft² matches. See the [ExtraCare review](qa/extracare-apartment-guide-review.md).
 
+### B1 deployed zone-card verification · 31 December 2026, 12:56 UTC
+
+Commit [6686e9a](https://github.com/cenzwong/wixams-3d/commit/6686e9ae37ce8cb1d2d1dbfa7c651f2cdcd0cc41)
+passed Pages run [480](https://github.com/cenzwong/wixams-3d/actions/runs/52968240859).
+The deployed Wixams Retirement Village card was checked at 1440 × 900; the
+shared-ownership example, availability and fee caveats, and exact ExtraCare
+source URL were present, with no browser page errors. This still does not
+establish a plot-matched available flat or a full-ownership price.
+
 Keep the original delivery order. Continue independent UI/data work while leaving evidence-dependent geometry and estimates unresolved. Record physical touch, screen-reader, GPU WebGL and walking checks separately from SVG and software-renderer results.
 
 ### [#3](https://github.com/cenzwong/wixams-3d/issues/3) G1–G3 · Garden and parking evidence
