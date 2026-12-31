@@ -176,6 +176,10 @@ When committee packs list revised drawing numbers, keep earlier and later
 revision lists separate and follow the revision named by the later decision
 record. Catalog a drawing schedule without assigning geometry if the plan
 image, extent or independent controls are missing.
+When a planning register returns an access denial or service error, record the
+exact source route and observed response, distinguish the current browser
+result from a site-wide outage, and keep the evidence gap open. Do not infer
+approved geometry from an indexed drawing schedule.
 
 Before downloading or publishing council plan material, check the council's
 current copyright terms and record the permitted use. Central Bedfordshire's
