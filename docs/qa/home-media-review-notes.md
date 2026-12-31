@@ -81,3 +81,14 @@ floor area or reuse rights. It also does not resolve the third-party “The
 Stirling” description for Plot 24. Keep the image and floor-plan association
 unassigned until a plot-linked DWH schedule or brochure is available. See the
 [price evidence review](willow-grove-price-range-review.md).
+
+## Barratt Oxford recheck · 31 December 2026, 13:53 UTC
+
+Opened Barratt's current [Willow Grove page](https://www.barratthomes.co.uk/new-homes/dev001355-willow-grove/)
+through ChatGPT Search. Its available-home list named current plots, house
+types and bedroom counts but did not list Oxford or plots 605–606. A targeted
+official-domain search for those plot/type labels found no matching page. The
+page's omission is only a current sales-feed observation: it does not
+invalidate the mapped plot records or establish the Oxford variant. Keep the
+exterior and floor-plan associations unassigned until a local publisher
+schedule or matching brochure is found. No media was copied or added.

@@ -26,6 +26,22 @@ HTTP 403 in the shared browser. No decision notice or approved drawing list was
 retrieved. Keep R8 boundaries and parking unchanged; see the G1–G3 source note
 in [the backlog](backlog.md).
 
+At 13:53 UTC, the council landing page still returned CloudFront 403 after one
+reload. Its official [portal terms](https://www.centralbedfordshire.gov.uk/planning-and-building/view-and-comment-planning-applications/terms-and-conditions)
+state that the online service is updated daily and exposes site plans,
+drawings and decision notices. The same terms restrict further copies without
+the copyright owner's permission. Search still did not surface an official
+CB/26/02261/DOC record. Next unblock: retrieve the official condition decision,
+approved drawing list and affected-plot crosswalk through the council service;
+keep geometry unchanged until those are available and do not republish plan
+copies without rights clearance.
+
+The same 13:53 source review reopened Barratt's first-party [Willow Grove
+page](https://www.barratthomes.co.uk/new-homes/dev001355-willow-grove/). Its
+current home list omitted plots 605–606 and Oxford, and a focused official
+domain search did not find a matching Oxford page. Keep those media links
+unassigned; the current feed's omission does not disprove the mapped plots.
+
 Documentation and evidence follow-up [d9d90f4](https://github.com/cenzwong/wixams-3d/commit/d9d90f4f45b46c75c0857c1cc4c566d25663d350)
 passed Pages run [488](https://github.com/cenzwong/wixams-3d/actions/runs/52975679042):
 data check, all 289 tests, build and deployment. No production data or geometry

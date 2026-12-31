@@ -152,6 +152,15 @@ and parcel before using it. If the council portal cannot be reached, record the
 observed error and leave geometry unchanged. An index summary is not approval
 evidence.
 
+Before downloading or publishing council plan material, check the council's
+current copyright terms and record the permitted use. Central Bedfordshire's
+portal terms say submitted plans may be downloaded or printed for consultation,
+comparison with previous schemes, and checking completed development against
+approved plans; further copies require the copyright owner's permission. Do
+not assume portal access grants permission to republish drawings or plan
+screenshots. Keep source citations and permissions attached to any reused
+asset.
+
 
 When a registered later plan places a repeated printed plot number closest to a
 neighboring older-model footprint, record a revision-mismatch candidate rather
@@ -168,6 +177,12 @@ home or a houses-only sales page for an apartment group. When an old plot URL
 redirects to a current development overview, verify the overview's bedroom
 range and keep unmatched variants unlinked. Mark garages and ancillary records
 as outside residential image coverage.
+
+For current developer pages with a dynamic available-homes list, record the
+observation date and exact named plots shown. An omitted plot does not disprove
+the underlying plan record; it only means that the current page did not verify
+that plot or type. Do not fill an unresolved type from a third-party search
+snippet or a similar design at another development.
 
 
 For SVG detail cards, show a direct plot-specific price-source link when the
