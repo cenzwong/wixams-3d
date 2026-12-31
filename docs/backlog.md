@@ -1,8 +1,8 @@
 # Wixams 3D backlog · 29 December 2026
 
-## Project status and next work · 30 December 2026, 23:50 UTC
+## Project status and next work · 31 December 2026, 09:53 UTC
 
-[Commit d72cb7e](https://github.com/cenzwong/wixams-3d/commit/d72cb7e88358ac821921cfd08aa9a3ba18116b72) passed Pages run [461](https://github.com/cenzwong/wixams-3d/actions/runs/52865149753): reproducible data check, full test suite, static build and deployment succeeded. The live desktop SVG budget panel passed the keyboard/empty-state review: £100/ft² showed “No matches. Try wider limits.” and kept 50 insufficient-evidence records separate; £340/ft² restored Plot 68 as a possible match. Focus was visibly outlined. Six issues remain open. The dated workload table below is historical.
+[Commit 8bc7074](https://github.com/cenzwong/wixams-3d/commit/8bc7074aa62b711326e47a5224ad6936ff8914e8) passed Pages run [464](https://github.com/cenzwong/wixams-3d/actions/runs/52942802824); the reusable review skill update [0e9c989](https://github.com/cenzwong/wixams-3d/commit/0e9c9896a65097c40a6cca3a9984460512970eac) passed run [465](https://github.com/cenzwong/wixams-3d/actions/runs/52943040834). Both completed the reproducible data check, full test suite, build and Pages deployment. The live desktop SVG budget panel passed keyboard and empty-state review: £100/ft² showed “No matches. Try wider limits.” with 50 insufficient-evidence records kept separate; £340/ft² restored Plot 68 as a possible match. Focus was visibly outlined. The official R8 council record still returned an upstream 503 on two loads, so its indexed condition discharge remains a retrieval lead only. Six issues remain open. The dated workload table below is historical.
 
 Keep the original delivery order. Continue independent UI/data work while leaving evidence-dependent geometry and estimates unresolved. Record physical touch, screen-reader, GPU WebGL and walking checks separately from SVG and software-renderer results.
 
