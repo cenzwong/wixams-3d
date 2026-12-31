@@ -23,3 +23,7 @@ walking camera. Verified buildings and water remain collision obstacles.
 
 Regenerate after `npm run data` with `python3 scripts/qa_garden_overlays.py`.
 The optional overlay generator requires Pillow.
+
+The deployed SVG spot check for plot 118 and shared block 108–116 is recorded
+in [the live renderer review](../garden-live-renderer-review.md). That check
+does not establish live WebGL parity; the browser used the SVG fallback.

@@ -1,5 +1,20 @@
 # Wixams 3D Digital Twin — Implementation Handoff
 
+## G2 garden renderer and R8 blocker update · 31 December 2026, 16:15 UTC
+
+The deployed SVG route shows Plot 118's indicative edges when the layer is
+enabled and does not draw per-unit private gardens for the shared 108–116
+block. `dim=3d` still falls back to SVG in Cloud Chrome, so live WebGL parity,
+walking collisions and physical-device checks remain open. The retained
+artifact and test limits are recorded in the [garden renderer review](qa/garden-live-renderer-review.md).
+
+ChatGPT Search found official council instructions for locating condition
+discharge records but no `CB/26/02261/DOC` page or plan. The exact council URL
+remains inaccessible through Search. The council describes a £139.46 paid
+record-check service if the record cannot be found. No payment or contact was
+made; keep R8 geometry unchanged pending the official decision, drawing list
+and plot crosswalk. See the [R8 retrieval review](qa/r8-council-record-review.md).
+
 ## S1 Price Paid recheck · 31 December 2026
 
 The official HM Land Registry Price Paid endpoint returned four 2026

@@ -11,3 +11,17 @@ The two nearby condition-discharge applications have separate parent permissions
 This resolves the earlier key ambiguity: `646423` is not an older key for CB/26/02261/DOC; it is the separate CB/26/02260/DOC record. Keep `646424` attached to CB/26/02261/DOC. The related indexed garden NMA may be useful only after its official drawing and parcel crosswalk are retrieved; its plots 29–32 must not be assumed to be the R8 plot IDs used in this model. These third-party pages are retrieval leads only. No official decision attachment, drawing revision, affected-plot crosswalk or republishing permission has been verified.
 
 No garden, parking, road or building geometry changed. Continue to withhold the R8 candidates that lack an independently checked plot schedule, landscape/boundary plan or local registration controls. Check the council record and its underlying documents before using either case as geometry evidence.
+
+## Official lookup route recheck · 31 December 2026, 16:15 UTC
+
+ChatGPT Search returned the council's official instructions for the planning
+register and for checking discharged conditions, but no official result for
+CB/26/02261/DOC. Opening the exact `646424` portal URL through Search returned
+“not accessible”. The council guidance says DOC details and relevant
+information are available in the register and describes a £139.46 paid check
+when a record cannot be found. The official guidance links are in the [live
+renderer and blocker review](garden-live-renderer-review.md). This route may
+recover the missing documents, but it does not itself verify the case or its
+drawings. No payment or council contact was made. Keep the R8 garden, parking
+and road geometry unchanged until an official decision, drawing list and plot
+crosswalk are obtained.
