@@ -58,7 +58,10 @@ covering Parcels R6/R8/R9 and conditions 1 and 2. Plota's 30 December snapshot
 says it remains under consideration; its direct council link could not be
 opened through Search. Neither record's official attachments have been read.
 The distinction and direct links are in the [R8 council retrieval review](qa/r8-council-record-review.md).
-No geometry changed.
+No geometry changed. Evidence commit
+[b3aa3a9](https://github.com/cenzwong/wixams-3d/commit/b3aa3a955a39b0f93c71e058ac945380be582756)
+passed Pages run [496](https://github.com/cenzwong/wixams-3d/actions/runs/52995889059),
+including full tests, reproducible data check, build and deployment.
 
 R8 record-link correction commit
 [4f803eb](https://github.com/cenzwong/wixams-3d/commit/4f803eb99efea99b9dfbadc8f9c5b4c4cf2d9558)

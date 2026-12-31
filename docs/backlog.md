@@ -22,6 +22,8 @@ Correction commit [4f803eb](https://github.com/cenzwong/wixams-3d/commit/4f803eb
 
 Following the R8-only case's direct portal link exposed a separate CB/26/02260/DOC record: Plota's 30 December snapshot lists conditions 1 and 2 under CB/20/04133/RM across Parcels R6, R8 and R9 as still under consideration. Its exact council link uses key `646423`; the CB/26/02261/DOC R8-only case uses `646424`. ChatGPT Search could not open the 02260 council record. The previous `646423` attempt was therefore a different application, not a superseded key for 02261. Both records and their evidence limits are recorded in [the council retrieval review](qa/r8-council-record-review.md). This adds a second retrieval lead only; no decision attachment, drawing schedule, plot crosswalk or geometry was verified.
 
+Evidence commit [b3aa3a9](https://github.com/cenzwong/wixams-3d/commit/b3aa3a955a39b0f93c71e058ac945380be582756) passed Pages run [496](https://github.com/cenzwong/wixams-3d/actions/runs/52995889059), including the full test suite, reproducible data check, build and deployment.
+
 ### S1 first-party tenure context · 31 December 2026, 15:52 UTC
 
 The official [ExtraCare 2025 Wixams brochure](https://www.extracare.org.uk/app/uploads/2025/03/Better-Lives-Wixams-2025.pdf) says the village has 230 one- and two-bedroom apartments and lists outright ownership, shared ownership and social rent. Its approximately 80/20 split is for all ExtraCare locations, not unit-level tenure. It does not identify the tenure of apartments 141, 214 or 247, so the three HMLR transactions remain candidate leads and the eligible sample stays zero. See [comparable-sales evidence](qa/comparable-sales.md).
