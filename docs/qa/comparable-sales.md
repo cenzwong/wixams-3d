@@ -113,3 +113,8 @@ only and contributes zero transactions to the comparable-sales sample. The
 group-level record is excluded from per-home budget matching because it
 represents six units; no plot-level area is available for £/ft². See the
 [price range review](willow-grove-price-range-review.md).
+
+
+## ExtraCare tenure context recheck · 31 December 2026
+
+The current official [Wixams Village page](https://www.extracare.org.uk/villages/wixams/) continues to show example one- and two-bedroom apartments for full/shared ownership, with a two-bedroom example from £185,000 for a 50% share, and a separate market-rent example from £2,701 per month. It names no apartment number and does not link those example terms to apartments 141, 214 or 247 or to their HMLR transfers. This is category-level product context, not evidence of transaction tenure or full-market value. The three Standard Price Paid rows remain candidate leads only; the eligible comparable sample stays zero and the estimator remains in its insufficient-data state.

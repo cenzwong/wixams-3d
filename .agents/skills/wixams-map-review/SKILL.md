@@ -293,3 +293,6 @@ For drawings found in committee packs, verify the linked application, decision d
 
 
 When a developer reuses a house-type name across products, keep an exact plot page separate from a generic range page. A same-name range page can describe a different bedroom or layout variant. Do not resolve plot-specific media from the shared name; require a plot-linked asset or schedule and reconcile its alt text, bedrooms and layout before assignment. Keep external publisher links separate from a reuse licence.
+
+
+For sale-comparison research, keep village-wide example offers separate from unit-level transaction evidence. A page showing shared-ownership and market-rent examples does not establish the tenure, full value or sale status of a numbered apartment. Require an exact unit match and independent transaction/tenure evidence before admitting it to a comparable sample.

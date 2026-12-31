@@ -1061,3 +1061,8 @@ The council committee pack now confirms that the separate R8/R9 reserved-matters
 - **G1–G3, R8/R9:** the 2 November 2021 CBC report's condition 11 P4 site-layout list belongs to the separate CB/20/04133/RM report section. It does not establish the approved drawing schedule for CB/20/04695/RM, which separately approved 56 R8/R9 homes. Exact-case searches found no official decision notice or approved-plan schedule. Keep boundaries, parking, roads and footprints unchanged; see [retrieval review](qa/r8-r9-source-retrieval-review.md).
 - **M1:** DWH Plot 233's exact page confirms three-bedroom Ingleby, while the generic Ingleby page describes a four-bedroom design and the Plot 233 hero alt says Ingleby_4bed. The asset's variant remains unresolved and unassigned; see [media notes](qa/home-media-review-notes.md).
 - **B1:** the exact DWH Plot 165 page defines the area basis but gives no numeric total internal area. Its mapped record has two units. Keep per-home budget and £/ft² unknown; see [price review](qa/willow-grove-price-range-review.md).
+
+
+## S1 ExtraCare tenure lead · 31 December 2026
+
+The current ExtraCare Wixams page shows two-bedroom full/shared-ownership and market-rent examples, including a £185,000 50% share and rent from £2,701 per month. It does not identify tenure for apartments 141, 214 or 247 or connect the examples to their completed transfers. Keep the three HMLR rows as candidates, not full-market comparables; the eligible sample remains zero. See [comparable-sales review](qa/comparable-sales.md).

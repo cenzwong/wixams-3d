@@ -1043,3 +1043,8 @@ A CBC committee report confirms CB/20/04695/RM as the separate reserved-matters 
 ## Source blocker follow-up · 31 December 2026
 
 The R8/R9 P4 drawing list found in the 2 November 2021 committee report is attached to the separate CB/20/04133/RM report section; it does not identify the approved drawing schedule for the earlier CB/20/04695/RM approval. No exact-case decision notice or approved-plan list was found. Keep R8/R9 geometry unchanged. DWH Plot 233 is explicitly three-bedroom on its plot page, but its hero alt says Ingleby_4bed; DWH's generic Ingleby page describes a four-bedroom design, so no image assignment is justified. DWH Plot 165's exact page states the area measurement basis but no numeric total, and its mapped record has two units. Issues #3, #6 and #8 remain open for these evidence gaps. Details: [R8 review](qa/r8-r9-source-retrieval-review.md), [media review](qa/home-media-review-notes.md), [price review](qa/willow-grove-price-range-review.md).
+
+
+## S1 unit-tenure check · 31 December 2026
+
+Rechecked the current official ExtraCare Wixams page. Its two-bedroom example shows £185,000 for a 50% share and a separate market-rent example from £2,701 per month, but neither is tied to apartment numbers 141, 214 or 247. The official page therefore adds category context without resolving unit-level tenure. No comparable was admitted and no estimator output changed; S1 stays open for five verified full-market sales per group.
