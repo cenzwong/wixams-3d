@@ -88,8 +88,8 @@ export function mountSvgFallback(stage, uiRoot, data, { reason = 'WebGL unavaila
   const gOsmBldgs = el('g', { id: 'svg-osm-bldgs' });
   const gPlots = el('g', { id: 'svg-plots' });
   const gLabels = el('g', { id: 'svg-labels' });
-  const lawns = el('g', {id:'svg-lawns', fill:'#accb88','pointer-events':'none'});
-  const fences = el('g', {id:'svg-fences', stroke:'#647a5b','stroke-width':0.18,'stroke-dasharray':'1.1 0.8','pointer-events':'none'});
+  const lawns = el('g', {id:'svg-lawns', fill:'#accb88', display:'none','pointer-events':'none'});
+  const fences = el('g', {id:'svg-fences', stroke:'#647a5b','stroke-width':0.18,'stroke-dasharray':'1.1 0.8',display:'none','pointer-events':'none'});
   for (const g of data.siteDetails?.gardens || []) {
     lawns.append(el('polygon', {points:ptsAttr(g.pts), 'data-plot':g.plotId}));
   }
@@ -225,7 +225,7 @@ export function mountSvgFallback(stage, uiRoot, data, { reason = 'WebGL unavaila
     <nav id="svg-location-trail" class="location-trail" aria-label="Location breadcrumb"></nav>
     <select id="svg-plot" aria-label="Go to plot" hidden></select>
     <div class="topbar__meta">
-      <label class="svg-toggle"><input type="checkbox" id="svg-fence-toggle" /> Indicative plot edges</label>
+      <label class="svg-toggle" title="Approximate private garden shapes and edge lines from source plans; not legal boundaries."><input type="checkbox" id="svg-fence-toggle" /> Indicative gardens &amp; edges</label>
       <label class="svg-toggle"><input type="checkbox" id="svg-proposed" checked /> Proposed</label>
     </div>
   `;
@@ -312,7 +312,11 @@ export function mountSvgFallback(stage, uiRoot, data, { reason = 'WebGL unavaila
   }
   const picker = bar.querySelector('#svg-place');
   const fenceToggle = bar.querySelector('#svg-fence-toggle');
-  const renderFences = () => fences.setAttribute('display', fenceToggle.checked ? 'inline' : 'none');
+  const renderFences = () => {
+    const display = fenceToggle.checked ? 'inline' : 'none';
+    lawns.setAttribute('display', display);
+    fences.setAttribute('display', display);
+  };
   function goToPlace(id) {
     const parcel = places.find(p => p.id === id);
     picker.value = parcel?.id || '';

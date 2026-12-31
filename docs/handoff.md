@@ -1,3 +1,18 @@
+## G2 private garden display safeguard · 31 December 2026, 18:56 UTC
+
+A live SVG review of the R8–R9 parcel showed private garden fills still
+visible while the “Indicative plot edges” control was off; that control only
+gated the edge strokes. Updated WebGL and SVG so private garden fills and
+indicative edge marks share one opt-in. Public landscaping remains visible.
+The label now names both garden shapes and edges and explains they are
+approximate, not legal boundaries. No garden coordinates or property data
+changed.
+
+The focused garden and SVG navigation tests passed (9/9), and the local build
+passed. Hosted full-suite and deployment verification is pending. See the
+[map review skill](../.agents/skills/wixams-map-review/SKILL.md) and the
+[G2 plan](backlog.md).
+
 ## R8/R9 drawing lead is not approval evidence · 31 December 2026, 18:53 UTC
 
 ChatGPT Search found a council committee-hosted McBains layout titled Site

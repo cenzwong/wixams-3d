@@ -21,20 +21,29 @@ test('only unique non-wall edges of indicative gardens reach the scene', () => {
   for(const f of details.fences) assert.ok(edges.delete(key(f.p0,f.p1)));
 });
 
-test('indicative plot edges are low ground marks and never block walking', () => {
-  const details = {fences:[{kind:'timber_fence',p0:[0,0],p1:[3,0]}],ponds:[],gardens:[]};
+test('indicative garden fills and plot edges are opt-in and never block walking', () => {
+  const details = {
+    fences:[{kind:'timber_fence',p0:[0,0],p1:[3,0]}],
+    ponds:[],
+    gardens:[{pts:[[0,0],[3,0],[3,3]],tone:0}],
+  };
   const layer = buildGardenLayer(details);
   const blocked = obstacles([],{buildings:[],waterPolys:[]},details);
   assert.equal(layer.boundariesVisible(),false,'3D indicative boundaries start hidden');
+  const gardenMeshes = layer.group.getObjectByName('SiteDetailsFlatGround').children.filter(child=>child.isMesh);
+  assert.equal(gardenMeshes.length,1);
+  assert.equal(gardenMeshes[0].visible,false,'private garden fill starts hidden with its edges');
   assert.equal(blocked(1,0),false);
   layer.setBoundaries(true);
   assert.equal(layer.boundariesVisible(),true,'the layer control can opt into indicative boundaries');
+  assert.equal(gardenMeshes[0].visible,true,'the opt-in shows private garden fill');
   assert.equal(blocked(1,0),false);
   const mesh = layer.group.getObjectByName('IndicativeBoundaries').children.find(child => child.isMesh);
   mesh.geometry.computeBoundingBox();
   assert.ok(mesh.geometry.boundingBox.max.y - mesh.geometry.boundingBox.min.y < 0.06);
   layer.setBoundaries(false);
   assert.equal(layer.boundariesVisible(),false);
+  assert.equal(gardenMeshes[0].visible,false,'turning the layer off hides private garden fill');
   assert.ok(layer.group.visible);
   assert.equal(blocked(1,0),false);
   layer.setVisible(false);
@@ -53,12 +62,13 @@ test('source overlays cover corner, terrace and shared block at two zooms', () =
 });
 
 
-test('both map interfaces opt in to indicative plot edges', () => {
+test('both map interfaces expose indicative gardens and edges as opt-in', () => {
   const ui=readFileSync('src/ui/appUI.js','utf8');
   const svg=readFileSync('src/scene/svgFallback.js','utf8');
   assert.match(ui,/gardens: true, fences: false/);
-  assert.match(ui,/id="lyr-fences" \/> Indicative plot edges/);
+  assert.match(ui,/id="lyr-fences" \/> Indicative gardens &amp; edges/);
   assert.match(svg,/id="svg-fence-toggle" \/>/);
-  assert.match(svg,/id="svg-fence-toggle" \/> Indicative plot edges/);
+  assert.match(svg,/id="svg-fence-toggle" \/> Indicative gardens &amp; edges/);
+  assert.match(svg,/lawns\.setAttribute\('display', display\)/);
   assert.match(svg,/fenceToggle\.checked = hash\.get\('fences'\) === '1'/);
 });
