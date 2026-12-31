@@ -9,7 +9,7 @@ unknown.
 
 The row view, count regression and backlog item are in the
 [R8 source review](qa/r8-parking-source-review.md#magnolia-way-courts-plots-234244).
-Hosted Pages run for this batch is pending.
+The row review [commit d6b490a](https://github.com/cenzwong/wixams-3d/commit/d6b490aa69567d3644934e7c91ea03e874523742) passed [Pages run 540](https://github.com/cenzwong/wixams-3d/actions/runs/53032935883), including data-check, `npm test`, build and deploy. The prior documentation follow-up [commit ab0832b](https://github.com/cenzwong/wixams-3d/commit/ab0832bc46b9f073650f4cfd99cf0eec461dedda) passed [Pages run 539](https://github.com/cenzwong/wixams-3d/actions/runs/53032563046).
 
 ## G3 R8 parking and source-ID review · 31 December 2026, 20:17 UTC
 
