@@ -1,5 +1,9 @@
 # Wixams 3D backlog · 31 December 2026
 
+## R8 official-source retry · 2026-12-31 21:01 UTC
+
+A fresh ChatGPT Search pass for the exact Rowan Road drawing reference and council-domain Wixams records returned no indexed results. Opening the official CB/26/02261/DOC register link for Systemkey 646424 in Cloud Chrome returned “upstream connect error or disconnect/reset before headers” with a connection timeout. This is an access failure, not a decision or attachment review. No approved drawing, plot crosswalk or kerb schedule was recovered; garden, parking and road geometry remain unchanged. See [the council record review](qa/r8-council-record-review.md).
+
 ## N2 3D route renderer check · 2026-12-31 20:56:47 UTC
 
 Opening `dim=3d` in Cloud Chrome still displayed the SVG fallback. The browser reported WebGL context creation disabled, so no 3D walk was run. Keep WebGL, collision, moving-camera and hardware-GPU acceptance open; see the [renderer check](qa/navigation-browser-review.md).

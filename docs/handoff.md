@@ -1,3 +1,7 @@
+## R8 official record retry · 2026-12-31 21:01 UTC
+
+ChatGPT Search returned no result for the exact V41009 Rowan Road reference or a Central Bedfordshire Wixams search. The official CB/26/02261/DOC URL (Systemkey 646424) timed out in Cloud Chrome before headers. No source drawing or decision attachment was read. Continue to hold the R8/R9 garden and parking questions and Rowan Road alignment; this retry provides no geometry evidence. Details: [council record review](qa/r8-council-record-review.md).
+
 ## N2 Cloud Chrome renderer limit · 2026-12-31 20:56:47 UTC
 
 A direct `dim=3d` URL rendered the SVG fallback at 1180 × 757. The page identified itself as “Wixams 2D”; Chrome logged WebGL context creation disabled (`GL_VENDOR = Disabled`). This browser cannot validate 3D walking or GPU performance. Keep those acceptance checks open. See [navigation review](qa/navigation-browser-review.md).
