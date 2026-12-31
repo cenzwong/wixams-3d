@@ -1,4 +1,4 @@
-## G3 R8 court metadata reconciliation · 31 December 2026, 18:43 UTC
+## G3 R8 court metadata reconciliation · 31 December 2026, 18:50 UTC
 
 Reviewed plots 148–153 against the source sheet and generated data. The six
 plots retain two numbered bays each (12 total). Only plots 148 and 149 have
@@ -8,11 +8,14 @@ Corrected the earlier overbroad note, added a paired context/detail view and a
 row-count fixture, and made no geometry change. The sales-sheet revision,
 private boundaries, and exclusive parking allocation remain unverified.
 
-Local `npm run data:check` and `npm run build` passed. The focused R8 and
-overlay checks passed except for the existing Python subprocess test, which
-the local sandbox rejected with `spawnSync python3 EPERM`; GitHub Actions is
-the full-suite and deployment check. See the [R8 review](qa/r8-parking-source-review.md)
-and [G3 plan](backlog.md).
+Pages run [520](https://github.com/cenzwong/wixams-3d/actions/runs/53019824504)
+passed the reproducible data check, full test suite, build and deployment.
+Local `npm run data:check` and `npm run build` also passed. The local focused
+suite could not launch one Python subprocess (`spawnSync python3 EPERM`), but
+the hosted suite passed it. Local interactive preview of the generated HTML
+was blocked by the browser's file-URL policy; the paired-view and asset
+structure checks passed in the hosted suite. See the
+[R8 review](qa/r8-parking-source-review.md) and [G3 plan](backlog.md).
 
 ## G3 status-count regression · 31 December 2026, 18:29 UTC
 
