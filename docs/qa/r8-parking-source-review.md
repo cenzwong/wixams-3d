@@ -1,7 +1,7 @@
 # R8/R9 parking source review
 
 Source: [Barratt R8/R9 sales sheet](../../public/site-plans/barratt_r8_r9.jpg),
-2048 × 1433 pixels. Coordinates below refer to the original image, origin
+2048 × 1015 pixels. Coordinates below refer to the original image, origin
 at top left. These are inspection windows, not survey boundaries.
 
 ## Bellflower Road, 135–138
@@ -55,6 +55,18 @@ The 146 number labels the lawn. The adjacent spaces carry V markings and remain 
 The (1455,720)–(1495,761) crop shows the diagonal 147 pair, which
 passes the collision checks. Verify the garage identity before changing
 the 146 registration.
+
+## Primrose Drive courts, plots 123–131
+
+The paired source/registered view checks the nine model parcels in this row.
+Plots 124–131 each retain two numbered bays and one indicative garden (16
+bays total). Plot 123 has two small source marks carrying its number, but no
+numbered bay or indicative garden is linked in current model data. The
+R8/R9 sales-plan fit has 5.92 m RMSE and 5.14 m independent-check RMSE; this
+broad registration does not safely settle the plot 123/124 bay association.
+Keep the printed marks unassigned and leave the existing 124 traces unchanged
+until local independent controls or an approved parking schedule settle the
+association. No geometry changed. The sales sheet revision is unknown.
 
 ## Bellflower and Sunflower courts, 132–147
 
@@ -222,8 +234,11 @@ layout before changing the OSM geometry.
 The 315–317 rear lawns follow their registered roof edges. The 317
 outline remains withheld because it intersects OSM building
 1502853439. The 315 outline is inset to avoid the adjacent 332 garden.
-123 has no clear numbered parking in the inspected crop, 146 has
-visitor spaces, and the small 197 marking remains ambiguous.
+123 has two small source marks printed with its number, but no linked bay;
+registration cannot safely separate its association from the adjacent 124
+traces. The [123–131 review](#primrose-drive-courts-plots-123131) records the
+reason and keeps both marks unassigned. Plot 146 has visitor spaces, and the
+small 197 marking remains ambiguous.
 
 ## R8 plot 319 OSM identity check
 
@@ -239,7 +254,7 @@ and numbered markings.
 
 ## R8 plots 330–332 lawns and parking
 
-Reviewed the row in the original 2048 × 1433 R8/R9 sales sheet using the
+Reviewed the row in the original 2048 × 1015 R8/R9 sales sheet using the
 [source crop](r8-330-332-source.jpg) and [registered overlay](r8-330-332-overlay.jpg).
 The drawing labels the three lawns 330,
 331 and 332 and shows distinct roof outlines. The registered illustrative
@@ -316,9 +331,9 @@ Reviewed the [source crop](r8-304-309-source.jpg) and [registered overlay](r8-30
 
 Reviewed the [source crop](r8-319-322-source.jpg) and [registered overlay](r8-319-322-overlay.jpg). The 2025 sales sheet labels the lawns, but the current sales-plan transform (5.92 m fit RMSE; 5.14 m independent-check RMSE) places the four garden candidates across their source roof areas. The polygons are therefore not safe to display as plot-specific gardens. Updated the data pipeline to retain GDN-R8-319–322 as withheld with reason `registration`; their candidate coordinates remain available for review. Plot 319 parking stays unassigned because the detached garage identity is unresolved, while plots 320–322 keep their two numbered bays each. Obtain local roof controls before tracing or restoring the lawns. Revision May 2025; `tests/r8-319-322.test.mjs` checks both the withheld garden state and independent bay assignments.
 
-## Current evidence-count snapshot · 31 December 2026, 19:53 UTC
+## Current evidence-count snapshot · 31 December 2026, 20:06 UTC
 
-The generated-data queue now has a regression for these fifteen reviewed row
+The generated-data queue now has a regression for these sixteen reviewed row
 groups. `Linked` means one indicative garden plus at least one numbered bay;
 `garden-only` means one indicative garden and no numbered bay; `unresolved`
 means the plot does not meet either condition. Bay totals count only bay
@@ -332,6 +347,7 @@ post-review counts, not historical before/after deltas.
 | 154 and 156–162 | 8 | 1 | 0 | 7 | 16 |
 | 163–170 | 8 | 0 | 0 | 8 | 15 |
 | 195–202 and 204 | 9 | 8 | 1 | 0 | 16 |
+| 123–131 | 9 | 8 | 0 | 1 | 16 |
 | 132–147 | 16 | 14 | 1 | 1 | 28 |
 | 205–210 | 6 | 1 | 0 | 5 | 14 |
 | 265–271 | 7 | 6 | 0 | 1 | 14 |
@@ -346,7 +362,7 @@ post-review counts, not historical before/after deltas.
 
 [`tests/r8-row-review-counts.test.mjs`](../../tests/r8-row-review-counts.test.mjs)
 checks each saved source crop/registered overlay pair, the generated paired
-views for 148–153, 154 and 156–162, 163–170, 195–202 and 204, 132–147, and 185, 186 and 188–193, and counts against the published
+views for 148–153, 154 and 156–162, 163–170, 195–202 and 204, 123–131, 132–147, and 185, 186 and 188–193, and counts against the published
 plot and site-detail data. It does not establish legal garden
 boundaries, final parking allocation, or the pre-review count delta. The
 remaining G3 queue still needs its own evidence packet and historical count

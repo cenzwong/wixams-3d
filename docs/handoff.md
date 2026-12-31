@@ -1,3 +1,18 @@
+## G3 R8 parking registration review · 31 December 2026, 20:06 UTC
+
+Reviewed the Primrose Drive row for plots 123–131. The source shows two small
+parking marks labelled 123, but the model has no 123 bay or indicative garden.
+Plots 124–131 retain two numbered bays and one indicative garden each (16
+bays). The current plan transform reports 5.92 m fit RMSE and 5.14 m
+independent-check RMSE, so the paired view does not safely resolve whether
+those printed 123 spaces are distinct from the adjacent 124 trace. Kept the
+source marks unassigned and left all geometry unchanged pending local controls
+or an approved parking schedule. The sheet revision is unknown.
+
+The source note, paired view, regression, backlog item and reusable
+registration-quality rule are in the [R8 review](qa/r8-parking-source-review.md#primrose-drive-courts-plots-123131).
+Hosted Pages run for this batch is pending.
+
 ## G3 R8 parking evidence-count review · 31 December 2026, 19:53 UTC
 
 Reviewed the Bellflower and Sunflower courts for plots 132–147 against the
@@ -9,7 +24,7 @@ confirmed in the generated data; the earlier one-bay prose was stale. The
 visitor spaces marked V beside 146 remain unassigned. No geometry changed and
 the sales-sheet revision remains unknown.
 
-Focused local overlay-structure, row-count and Bellflower parking checks passed (3/3 relevant tests). The coordinate-conversion test's Python subprocess is blocked by this sandbox's EPERM restriction; hosted [Pages run 533](https://github.com/cenzwong/wixams-3d/actions/runs/53029393831) passed `npm test`, build, data-check and deployment.
+Focused local overlay-structure, row-count and Bellflower parking checks passed (3/3 relevant tests). The coordinate-conversion test's Python subprocess is blocked by this sandbox's EPERM restriction; hosted CI will run the complete suite.
 
 The paired source/registered view, count regression and reusable review rule
 are recorded in the [R8 source review](qa/r8-parking-source-review.md#bellflower-and-sunflower-courts-132147),
