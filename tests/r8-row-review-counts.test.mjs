@@ -18,6 +18,10 @@ const rows = [
   {key:'195–202 and 204', overlayId:'r8-courts-195-202-and-204',
     ids:[195,196,197,198,199,200,201,202,204].map(n=>`V2-BARRATT-${n}`),
     expected:{plots:9,linked:8,gardenOnly:1,unresolved:0,bays:16}},
+  {key:'214–219 and 222–224', overlayId:'r8-courts-214-219-and-222-224',
+    ids:[214,215,216,217,218,219,222,223,224].map(n=>`V2-BARRATT-${n}`),
+    sourceOnly:[211,212,213,220,221],
+    expected:{plots:9,linked:9,gardenOnly:0,unresolved:0,bays:18}},
   {key:'123–131', overlayId:'r8-courts-123-131',
     ids:["V2-BARRATT-123", "V2-BARRATT-124", ...[125,126,127,128,129,130,131].map(n=>`V2-BARRATT-R8-${n}`)],
     expected:{plots:9,linked:8,gardenOnly:0,unresolved:1,bays:16}},
@@ -83,6 +87,9 @@ test('reviewed R8 rows match their crops, generated data, and documented count t
   assert.equal(backlogCount, rows.length, 'backlog G3 status matches the source-review table');
   const documentedByKey = new Map(documentedRows.map(row => [row.key, row.counts]));
   for (const row of rows) {
+    for (const sourceNumber of row.sourceOnly ?? []) {
+      assert.equal(plots.some(p => p.sitePlanId === 'v2-barratt-r8r9-2025-sales' && p.plotNumber === String(sourceNumber)), false, `${row.key}: source-only plot ${sourceNumber} has no Barratt R8/R9 parcel`);
+    }
     if (row.files) {
       assert.ok(existsSync(`docs/qa/r8-${row.files}-source.jpg`), `${row.key} source crop`);
       assert.ok(existsSync(`docs/qa/r8-${row.files}-overlay.jpg`), `${row.key} registered overlay`);

@@ -109,7 +109,8 @@ with generated counts, recheck source pixels, tests and model records together.
 Correct stale prose and the count snapshot; do not infer a geometry change from
 stale prose. When a plan transform has a multi-metre independent-check RMSE,
 keep nearby plot associations unassigned unless local controls or a first-party
-schedule resolve them.
+schedule resolve them. Keep equal plot numbers from different developer plans
+separate until a source-backed site-plan or dwelling crosswalk proves identity.
 
 For adjacent R8/R9 lawns, keep the printed roof edge, numbered lawn edges and road buffer as separate evidence. Reuse identical registered endpoints on shared dividers. If a source edge falls within an OSM road buffer, retain the withheld status until the road width or land edge is independently supported; do not nudge vertices just to pass clearance. Test the positive neighboring garden and the withheld conflict together.
 

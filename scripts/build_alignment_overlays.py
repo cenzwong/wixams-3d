@@ -32,6 +32,9 @@ CASES = [
     ("R8 courts · 123–131", "barratt_r8_r9", "barratt_r8_r9.jpg",
      "v2-barratt-r8r9-2025-sales",
      ["V2-BARRATT-123", "V2-BARRATT-124"] + [f"V2-BARRATT-R8-{n}" for n in range(125, 132)]),
+    ("R8 courts · 214–219 and 222–224", "barratt_r8_r9", "barratt_r8_r9.jpg",
+     "v2-barratt-r8r9-2025-sales",
+     [f"V2-BARRATT-{n}" for n in [214, 215, 216, 217, 218, 219, 222, 223, 224]]),
 ]
 
 

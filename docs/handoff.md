@@ -1,3 +1,16 @@
+## G3 R8 parking and source-ID review · 31 December 2026, 20:17 UTC
+
+Reviewed the Jasmine Lane source row for the published Barratt plots 214–219
+and 222–224. All nine have one indicative garden and two numbered bays, for
+18 bays. The sales sheet also carries nearby 211/212 labels and 220/221
+parking marks without matching Barratt R8/R9 plot records. The separate DWH
+Parcel 3.1 data reuses some numbers 217–221 under different plan IDs; I kept
+those records separate and did not infer a crosswalk. No geometry changed.
+The paired overlay and absent-ID regression are in the
+[R8 source review](qa/r8-parking-source-review.md#jasmine-lane-row-plots-214219-and-222224).
+
+Hosted Pages run for this batch is pending.
+
 ## G3 R8 parking registration review · 31 December 2026, 20:06 UTC
 
 Reviewed the Primrose Drive row for plots 123–131. The source shows two small
