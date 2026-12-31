@@ -1,3 +1,7 @@
+## R8/R9 official retrieval route follow-up · 31 December 2026, 22:35 UTC
+
+ChatGPT Search found the Council's current [planning application quick guide](https://www.centralbedfordshire.gov.uk/planning-and-building/quick-guide-planning). It states that post-10 January 2020 condition-discharge details are individual DOC applications and recommends searching by site address or the interactive map to return related applications and their condition information. Direct Cloud Chrome access to that official guide returned CloudFront HTTP 403; Search did not reveal an approved-plan schedule, decision notice or drawing attachment. This is a better retrieval instruction, not approval evidence. Keep R8/R9 geometry and road/parking alignment unchanged; see the [council review](qa/r8-council-record-review.md).
+
 ## N1 live desktop keyboard navigation · 31 December 2026
 
 At an approximately 1212 × 886 Chrome desktop surface, the requested `dim=3d` route mounted the SVG fallback. From the loaded Plot 129 shared URL, Tab reached the Plot 476 shortcut and then the development selector. Visible focus outlines appeared on the Plot 476 button and location picker. With keyboard input, navigated Whole Town → Village 3 · Cromwell Place → Greenway View → Tilia Homes, then Tabbed to the plot picker and selected Plot 129 · The Wickmere. Its detail card fit the view and showed Tilia Homes, two bedrooms, unknown price and the publisher / illustrative-elevation caveat.

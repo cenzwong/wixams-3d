@@ -300,3 +300,7 @@ For sale-comparison research, keep village-wide example offers separate from uni
 ## Live keyboard navigation and history check
 
 On a clean route, inspect the focus target after load before testing. Record the actual Tab stops and whether any control was focused by pointer. Use Tab / Shift+Tab plus the native selector's keyboard operation to traverse town, village, development and plot; inspect the detail card and visible focus indication. Exercise browser Back, Forward, reload of the copied URL and Whole Town reset, recording which actions used keyboard input and which used browser history controls. Record viewport and actual renderer: a `dim=3d` URL can still mount SVG fallback. Keep physical touch, screen-reader, mobile and GPU WebGL acceptance separate.
+
+## Post-2020 council condition-discharge records
+
+For a site with a permission from 10 January 2020 onward, do not search only the parent application reference. The Council's current quick guide says condition discharges are separate DOC applications; search the site address or its interactive map and review the related DOC records. Cross-check each DOC against its parent permission, decision, approved drawing schedule, revision and parcel scope. The search guidance itself does not identify an approved drawing. If the official page cannot load, record the exact access error and surface, keep geometry unchanged, and resume only when access or supplied source material changes.

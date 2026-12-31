@@ -1,3 +1,7 @@
+## R8/R9 council retrieval route · 31 December 2026, 22:35 UTC
+
+The Council's [planning quick guide](https://www.centralbedfordshire.gov.uk/planning-and-building/quick-guide-planning) says post-10 January 2020 condition discharges are filed as separate DOC applications and should be searched by site address or interactive map to surface related applications. Direct Cloud Chrome access to that guide returned a CloudFront HTTP 403. Search returned no approved drawing schedule or attachment. This is retrieval guidance only; keep R8/R9 gardens, parking and roads unchanged until the parent permission and related DOC documents are read and crosswalked. See [council record review](qa/r8-council-record-review.md).
+
 ## N1 live desktop keyboard navigation · 31 December 2026
 
 At approximately 1212 × 886 in Chrome, the `dim=3d` route mounted SVG fallback. Tab from the loaded Plot 129 URL focused Plot 476, then the location picker; focus outlines were visible. Keyboard selection navigated Whole Town → Village 3 · Cromwell Place → Greenway View → Tilia Homes, then Tab reached the plot picker and selected Plot 129 · The Wickmere. The card fit the view and showed two bedrooms, unknown price and publisher / illustrative-elevation caveats.
