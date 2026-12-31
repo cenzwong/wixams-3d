@@ -152,6 +152,12 @@ and parcel before using it. If the council portal cannot be reached, record the
 observed error and leave geometry unchanged. An index summary is not approval
 evidence.
 
+When a planning index exposes a direct council-record link, follow that exact
+link once and preserve its full record key. Retire stale or independently
+guessed keys. Treat any indexed decision date, status or document count as a
+retrieval lead until the official council page and underlying documents are
+read.
+
 Before downloading or publishing council plan material, check the council's
 current copyright terms and record the permitted use. Central Bedfordshire's
 portal terms say submitted plans may be downloaded or printed for consultation,

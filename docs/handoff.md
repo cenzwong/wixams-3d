@@ -21,10 +21,10 @@ passed Pages run [486](https://github.com/cenzwong/wixams-3d/actions/runs/529733
 
 ChatGPT Search still finds only a third-party index for the condition-2
 discharge; it now lists CB/26/02261/DOC as Granted. The council record has
-returned HTTP 503, and the official council register page returned a CloudFront
-HTTP 403 in the shared browser. No decision notice or approved drawing list was
-retrieved. Keep R8 boundaries and parking unchanged; see the G1–G3 source note
-in [the backlog](backlog.md).
+returned HTTP 503 on the earlier key 646423, and the official council register
+page returned a CloudFront HTTP 403 in the shared browser. No decision notice
+or approved drawing list was retrieved. Keep R8 boundaries and parking
+unchanged; see the G1–G3 source note in [the backlog](backlog.md).
 
 At 13:53 UTC, the council landing page still returned CloudFront 403 after one
 reload. Its official [portal terms](https://www.centralbedfordshire.gov.uk/planning-and-building/view-and-comment-planning-applications/terms-and-conditions)
@@ -35,6 +35,13 @@ CB/26/02261/DOC record. Next unblock: retrieve the official condition decision,
 approved drawing list and affected-plot crosswalk through the council service;
 keep geometry unchanged until those are available and do not republish plan
 copies without rights clearance.
+
+At 15:46 UTC, the PlanIndex [application detail](https://planindex.co.uk/planning-applications/central-bedfordshire/cb-26-02261-doc)
+exposed its official “View on the council portal” link with system key
+`646424`. The index reports a 25 August decision and four documents on file;
+these details remain third-party leads. The correct [council record URL](https://plantech.centralbedfordshire.gov.uk/PLANTECH/DCWebPages/acolnetcgi.gov?ACTION=UNWRAP&RIPNAME=Root.PgeResultDetail&TheSystemkey=646424)
+timed out in the shared browser and could not be opened through Search. The
+older key `646423` is superseded. No geometry changed.
 
 The same 13:53 source review reopened Barratt's first-party [Willow Grove
 page](https://www.barratthomes.co.uk/new-homes/dev001355-willow-grove/). Its
