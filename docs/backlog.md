@@ -1,3 +1,7 @@
+## N1 mobile viewport review · 31 December 2026, 23:06 UTC
+
+At 390 × 844 in Chrome DevTools device emulation, the deployed `dim=3d` route mounted SVG fallback. Whole Town → Village 3 · Cromwell Place → Greenway View → Tilia Homes → Plot 129 completed through the accessible pickers. The detail card fit, document/body dimensions matched the viewport, and Back/Forward/reload restored selection and breadcrumb. The map label “Greenway View · Tilia” was clipped at the left edge, failing the mobile legibility criterion. This is emulated layout, not physical touch. No code or geometry changed. See [browser review](qa/navigation-browser-review.md); N1 remains open for the clipped label and physical/device checks.
+
 ## Parcel 3.4 approval and Abbey elevation review · 31 December 2026
 
 The official [Bedford Borough Annual Monitoring Report 2024–25](https://www.bedford.gov.uk/files/annual-monitoring-report-2024-2025.pdf/download?inline=#page=11) reports that 21/02615/MAR for 232 homes at Parcel 3.4 was granted in December 2022. The government-hosted [WSP committed-development appendix](https://assets.publishing.service.gov.uk/media/686291ef354985706f111afc/18.1_-_4.18.1.0_Appendix_18.1_Long_List_of_Committed_Developments.pdf#page=8) gives the 20 December 2022 decision date and records 23/01614/M73 as approved on 2 February 2024 to vary condition 1 and amend the location and mix of affordable units. This verifies the permission history, not the approved drawing list.

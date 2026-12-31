@@ -309,3 +309,6 @@ For a site with a permission from 10 January 2020 onward, do not search only the
 ## Candidate plans and later amendments
 
 A planning status or dwelling-count report can verify permission history without identifying the approved layout. Treat application-labelled drawings as candidates until the decision's approved drawing schedule is read. If a later permission varies an approved-plan condition, retrieve and crosswalk that revision before changing geometry or assigning plot-level variants. Compare each numbered source plot with stable in-app IDs; report missing IDs and count/coverage gaps. Numeric agreement alone is not proof of parcel identity. Keep image reuse permission separate from type identification.
+
+
+For Chrome DevTools device emulation, record the exact viewport and actual renderer. Treat it as responsive-layout evidence only; it does not establish physical touch or real-device behavior. When a selected place label clips at a viewport edge, record that as an N1 failure even if the controls and detail card fit.
