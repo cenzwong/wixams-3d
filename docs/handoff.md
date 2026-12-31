@@ -11,7 +11,9 @@ measured intervals are in the [navigation review](qa/navigation-browser-review.m
 and [walk review](qa/source-plan-walk.md). These are software-renderer,
 automated checks: physical touch, screen-reader, continuous motion, fence
 collision and GPU timing acceptance remain open. No geometry or listing data
-changed.
+changed. Evidence commit [a0da25b](https://github.com/cenzwong/wixams-3d/commit/a0da25b9521e17ce2767cdaf06be01622f282f5d)
+passed Pages run [482](https://github.com/cenzwong/wixams-3d/actions/runs/52970614207),
+including build, data check and deployment.
 
 ## B1 listing refresh and R8 access recheck · 31 December 2026, 12:18 UTC
 
