@@ -2,7 +2,7 @@
 
 In the deployed Chrome SVG fallback (visible browser surface approximately 1212 × 886), keyboard-operated the focused location and plot selectors: Whole Town → Village 3 · Cromwell Place → Greenway View → Tilia Homes → Plot 129 · The Wickmere. The plot card showed Tilia Homes, two bedrooms, unknown price and its publisher/illustrative-plan caveat. Browser Back restored Tilia with no plot selected; Forward restored Plot 129 and its card; reloading the shared URL restored the selection and breadcrumb; keyboard reset returned to Whole Town.
 
-This confirms keyboard operation of the focused selectors and route/history state in the SVG fallback. Pointer focus was used to enter the controls; tab-only reachability and focus-outline visibility were not verified in this pass. The URL requested `dim=3d`, but the actual renderer was SVG fallback. Touch, screen-reader, mobile, GPU WebGL and moving-camera checks remain open. See [the browser review](qa/navigation-browser-review.md).
+This confirms keyboard operation of the focused selectors and route/history state in the SVG fallback. The documentation commit [9c1204c](https://github.com/cenzwong/wixams-3d/commit/9c1204c48104a6a7aef69c12eb77ce13289b2842) passed [Pages run 554](https://github.com/cenzwong/wixams-3d/actions/runs/53047173458): reproducible data check, full test suite, build and deployment. Pointer focus was used to enter the controls; tab-only reachability and focus-outline visibility were not verified in this pass. The URL requested `dim=3d`, but the actual renderer was SVG fallback. Touch, screen-reader, mobile, GPU WebGL and moving-camera checks remain open. See [the browser review](qa/navigation-browser-review.md).
 
 # Wixams 3D backlog · 31 December 2026
 
