@@ -1,3 +1,15 @@
+## R8/R9 drawing lead is not approval evidence · 31 December 2026, 18:53 UTC
+
+ChatGPT Search found a council committee-hosted McBains layout titled Site
+Layout Plan for Parcels R8–R9 (drawing WIXRP-MCB-ZB-ZZ-DR-A-0233, revision P4,
+19 July 2021). Its included aggregate type/area schedules do not identify
+model plot IDs. The sheet says it was not consulted with the planning
+authority, its source layout cannot be guaranteed, and dimensions must be
+verified on site. It does not unblock approved geometry, floor-area, or type
+mapping. No production data changed. The browser tunnel failed on the PDF;
+this review uses the indexed text only. Details are in
+[the council record review](qa/r8-council-record-review.md).
+
 ## G3 R8 court metadata reconciliation · 31 December 2026, 18:50 UTC
 
 Reviewed plots 148–153 against the source sheet and generated data. The six

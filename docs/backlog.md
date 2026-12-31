@@ -16,6 +16,10 @@ The official [council portal terms](https://www.centralbedfordshire.gov.uk/plann
 
 For M1, the current [Barratt Willow Grove page](https://www.barratthomes.co.uk/new-homes/dev001355-willow-grove/) was opened through ChatGPT Search. Its current available-home list did not include Oxford or plots 605–606, and targeted official-domain searches found no matching Oxford type page. This is a dated listing-page observation, not proof that the mapped homes do not exist; keep their exterior and floor-plan links unassigned.
 
+### Council-hosted R8/R9 layout candidate · 31 December 2026, 18:52 UTC
+
+ChatGPT Search found a McBains site-layout PDF on the council committee document host. Its title block names R8–R9 and revision P4 dated 19 July 2021, and its text includes aggregate type/area schedules. The PDF says it was not consulted with the planning authority, warns against scaling the drawing, and says the layout information cannot be guaranteed. It has no verified plot-ID crosswalk to the model. Do not use it to change geometry or production property records; see the [council record review](qa/r8-council-record-review.md).
+
 ### R8 record-link correction · 31 December 2026, 15:46 UTC
 
 The PlanIndex [application detail](https://planindex.co.uk/planning-applications/central-bedfordshire/cb-26-02261-doc) reports a 25 August 2026 “Discharge of Condition Decision Released” and four documents on file. Its “View on the council portal” link points to system key `646424`. The exact linked [official council record](https://plantech.centralbedfordshire.gov.uk/PLANTECH/DCWebPages/acolnetcgi.gov?ACTION=UNWRAP&RIPNAME=Root.PgeResultDetail&TheSystemkey=646424) timed out in the shared browser; ChatGPT Search also reported it inaccessible. Treat the decision date, document count and status as index leads until the official page and documents are read. At the time, key `646423` was thought to be an older link for this case; the 15:59 follow-up found it belongs to separate CB/26/02260/DOC. No drawing, plot crosswalk or geometry was retrieved or changed.
@@ -284,6 +288,7 @@ Use the existing walk controls and tests/walk*.test.mjs. The local SwiftShader c
 - [x] Added the direct Plot 476 Barratt listing citation; run [377](https://github.com/cenzwong/wixams-3d/actions/runs/52821067944) passed full CI, data check, build and Pages deployment.
 - [x] Show existing publisher credit, source-page description and “Publisher link only” rights status beside links in both renderers. Keep publisher content on its source page unless reuse permission and the correct variant are verified.
 - [x] Keep “Show matching plots” available in the SVG fallback for named house types without a verified media link.
+- [x] Logged the council-hosted 2021 R8/R9 site-layout schedule as a candidate only. It gives aggregate type/area counts but says no planning-authority consultation occurred; no plot-level crosswalk or image rights were verified. Do not populate M1 or B1 production records from it. See the [council record review](qa/r8-council-record-review.md).
 - [ ] Verify use rights, alt text, missing and mirrored variants, and lazy loading before adding embedded images. Report links, usable assets and unresolved variants separately.
 
 ## [Issue #7](https://github.com/cenzwong/wixams-3d/issues/7) · Sales evidence

@@ -37,3 +37,13 @@ is an access failure on the exact NMA link, not confirmation of its status or
 drawings and not a new check of the R8-only `646424` record. The NMA's drawing,
 revision, parcel and crosswalk to model IDs remain unknown. Keep it as a
 retrieval lead; do not alter garden or parking geometry from the index text.
+
+
+## Council-hosted R8/R9 drawing lead · 31 December 2026, 18:52 UTC
+
+ChatGPT Search surfaced a [McBains site layout PDF on the Central Bedfordshire committee document host](https://cms-centralbedfordshire-uk.azeusconvene.com/data/9bfdfb98-2f5d-4a26-b594-e0f1d628e014/parts/6.5%20WIXRP-MCB-ZZ-ZZ-DR-A-0233-D5-P4-Site%20layout%20Plan-Parcels%20R8-R9%20Revised%20-%2009.08.2021%20PP3%20%20SV.pdf). Its title block identifies drawing WIXRP-MCB-ZB-ZZ-DR-A-0233, Site Layout Plan, Parcels R8–R9, revision P4 dated 19 July 2021, at 1:500 @ A0. The extracted sheet has aggregate R8/R9 type and floor-area schedules, including affordable rent and shared ownership categories.
+
+This is a retrieval lead, not verified approval evidence. The sheet itself says the schedules are based on information supplied by others, no consultation with the planning authority took place, the proposals should not be used for financial or commercial transactions, and dimensions must be verified on site rather than scaled. It refers to separate landscape drawings for actual planting. Its project labels and aggregate schedules have not been crosswalked to the model's `V2-BARRATT-*` IDs or the 2025 sales sheet. The council-hosted copy therefore does not establish an approved revision, plot identity, surveyed garden/kerb edge, exact type by plot, or a production floor-area value.
+
+The direct PDF could not be opened in the shared browser because the browser tunnel failed; the cited facts above are from the indexed PDF text. Keep geometry and property data unchanged. Retrieve the matching council case, approved drawing list and plot-level schedule before using this plan; see the [M1 catalogue](home-media-coverage.md) for existing media-link limits.
+
