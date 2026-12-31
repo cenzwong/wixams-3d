@@ -1,3 +1,7 @@
+## N1 SVG label edge guard · 31 December 2026, 23:08 UTC
+
+The SVG fallback now suppresses labels whose rendered text bounds cross the viewBox edge plus a 2px gutter. A regression test covers edge and in-bounds labels. Pages run [560](https://github.com/cenzwong/wixams-3d/actions/runs/53053020440) passed data check, tests, build and deployment. Navigation browser run [30](https://github.com/cenzwong/wixams-3d/actions/runs/53053020370) was still installing Chromium, with no post-fix browser result. Review the deployed 390px view before closing N1; physical touch, screen reader and real-device checks remain open.
+
 ## N1 mobile viewport review · 31 December 2026, 23:06 UTC
 
 Chrome DevTools emulation at 390 × 844 verified the deployed SVG fallback route through Whole Town → Village 3 · Cromwell Place → Greenway View → Tilia Homes → Plot 129. The detail card fit; document/body dimensions matched the viewport; Back, Forward and reload restored the selection. The Tilia map label clipped at the left edge, so N1 is not complete. Device emulation is not physical-touch acceptance. Next: fix and recheck label framing at 390px, then test physical touch/screen reader on an actual device. See [navigation review](qa/navigation-browser-review.md).

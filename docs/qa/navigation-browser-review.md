@@ -174,3 +174,10 @@ Browser Back returned to Tilia with no selected plot; Forward and reload restore
 Used Chrome DevTools device emulation at 390 × 844 CSS pixels. The URL requested `dim=3d`, but the deployed page mounted the SVG fallback. From Whole Town, the accessible development picker navigated Village 3 · Cromwell Place → Greenway View → Tilia Homes. The plot picker selected Plot 129 · The Wickmere. Its detail card fit inside the viewport. Browser Back removed the plot selection while retaining Tilia; Forward and reload restored Plot 129 and its breadcrumb. Read-only page metrics reported viewport, document and body at 390 × 844, with no document overflow.
 
 This was responsive layout emulation and selector-based navigation, not physical touch or screen-reader testing. The map label “Greenway View · Tilia” was visibly clipped at the left edge in the focused Tilia view, so the 390px label-legibility check is a failure. Keep N1 open and fix/recheck the label framing. No code or geometry changed in this review.
+
+
+## SVG label edge guard · 31 December 2026, 23:08 UTC
+
+The 390 × 844 review exposed a parcel label clipped at the left edge. The SVG fallback now measures each rendered parcel/village label against the current viewBox and hides it if its text box crosses the edge plus a 2px gutter. A Node regression test checks that an edge-crossing label is hidden while an in-bounds label remains visible. This leaves map geometry untouched and avoids showing partial place names; the picker and breadcrumb retain the selected place name.
+
+Pages run [560](https://github.com/cenzwong/wixams-3d/actions/runs/53053020440) passed the data check, full test suite, build and deployment. The separate navigation browser run [30](https://github.com/cenzwong/wixams-3d/actions/runs/53053020370) was still installing Chromium when this note was written. It has not yet supplied a post-fix screenshot or browser result. Keep the visual/device acceptance open until the deployed view is reviewed; physical touch and screen-reader checks remain outstanding.
