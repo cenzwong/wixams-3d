@@ -11,7 +11,7 @@ or an approved parking schedule. The sheet revision is unknown.
 
 The source note, paired view, regression, backlog item and reusable
 registration-quality rule are in the [R8 review](qa/r8-parking-source-review.md#primrose-drive-courts-plots-123131).
-Hosted Pages run for this batch is pending.
+Hosted [Pages run 535](https://github.com/cenzwong/wixams-3d/actions/runs/53030886900) passed data-check, `npm test`, build and deployment. A fresh ChatGPT Search check found the R8-only CB/26/02261/DOC index still points to parent CB/22/02553/RM and that its document list requires a PlanIndex membership; the council links for 646424, 646423 and 644460 remain inaccessible through Search. The separate R6/R8/R9 CB/26/02260/DOC record remains under consideration. No council decision attachments or plot crosswalk were retrieved; see the [council review](qa/r8-council-record-review.md).
 
 ## G3 R8 parking evidence-count review · 31 December 2026, 19:53 UTC
 
