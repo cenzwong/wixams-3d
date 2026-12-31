@@ -25,13 +25,16 @@ test('indicative plot edges are low ground marks and never block walking', () =>
   const details = {fences:[{kind:'timber_fence',p0:[0,0],p1:[3,0]}],ponds:[],gardens:[]};
   const layer = buildGardenLayer(details);
   const blocked = obstacles([],{buildings:[],waterPolys:[]},details);
+  assert.equal(layer.boundariesVisible(),false,'3D indicative boundaries start hidden');
   assert.equal(blocked(1,0),false);
   layer.setBoundaries(true);
+  assert.equal(layer.boundariesVisible(),true,'the layer control can opt into indicative boundaries');
   assert.equal(blocked(1,0),false);
   const mesh = layer.group.getObjectByName('IndicativeBoundaries').children.find(child => child.isMesh);
   mesh.geometry.computeBoundingBox();
   assert.ok(mesh.geometry.boundingBox.max.y - mesh.geometry.boundingBox.min.y < 0.06);
   layer.setBoundaries(false);
+  assert.equal(layer.boundariesVisible(),false);
   assert.ok(layer.group.visible);
   assert.equal(blocked(1,0),false);
   layer.setVisible(false);

@@ -37,8 +37,10 @@ No plan or decision notice was recovered. See the [Harrowden review](qa/harrowde
 
 Indicative edges stay hidden by default in the 3D and SVG renderers. They
 remain available through the explicit `fences=1` link option or the layer
-control. The existing garden review and SVG navigation tests passed; this
-display change does not establish legal or accurate garden boundaries. The
+control. The garden review and SVG navigation tests passed. On the deployed
+`#cv=source-plans&dim=2d` route, the SVG fallback's control was unchecked;
+this browser did not expose WebGL. This display change does not establish legal
+or accurate garden boundaries. The
 backlog and [issue #3](https://github.com/cenzwong/wixams-3d/issues/3) mark
 only the default-visibility criterion complete. Pages run
 [503](https://github.com/cenzwong/wixams-3d/actions/runs/53002954492) passed
