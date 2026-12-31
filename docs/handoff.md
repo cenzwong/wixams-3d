@@ -1,3 +1,14 @@
+## G3 status-count regression · 31 December 2026, 18:29 UTC
+
+Extended the R8 row-review test to compare the G3 status-matrix count with the
+ten reviewed rows in the evidence snapshot. This catches a stale project-level
+count when the detailed table changes. Commit
+[65c5fb4](https://github.com/cenzwong/wixams-3d/commit/65c5fb48f097bcca1d7c19f1d9ece22c30b5ddcc)
+passed the data check, full test suite, build and deployment in
+[Pages run 517](https://github.com/cenzwong/wixams-3d/actions/runs/53017243515).
+No geometry or data changed; source, parking allocation and device evidence
+gaps remain open. See the [R8 review](qa/r8-parking-source-review.md).
+
 ## G3 snapshot-table regression · 31 December 2026, 18:15 UTC
 
 Extended `tests/r8-row-review-counts.test.mjs` to parse the Markdown evidence
