@@ -1,4 +1,4 @@
-## G3 R8 parking evidence-count review · 31 December 2026, 19:32 UTC
+## G3 R8 parking evidence-count review · 31 December 2026, 19:38 UTC
 
 Reviewed plots 163–170 against the printed R8/R9 court marks and registered
 geometry. The sheet has two spaces per plot, but the lower 163 bay overlaps a
@@ -7,8 +7,11 @@ retain one bay for 163 and two each for 164–170 (15 total); no indicative gard
 is published for this group. Added a paired context/detail view and a row-count
 regression; no geometry changed. The sheet revision remains unknown.
 
-Focused local overlay and count regressions passed (1/1 each). Hosted data
-check, full suite, build and deployment are pending. See
+Focused local overlay and count regressions passed (1/1 each). Pages run
+[529](https://github.com/cenzwong/wixams-3d/actions/runs/53026475908) passed the
+reproducible data check, full suite, build and deployment. The full local suite
+reports 60/63 because three Python-spawning tests hit this workspace's
+`EPERM` restriction; the hosted full suite passed all tests. See
 [R8 parking review](qa/r8-parking-source-review.md#r8-plots-163170) and
 [G3 plan](backlog.md).
 
