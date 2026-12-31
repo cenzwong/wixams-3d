@@ -1,3 +1,13 @@
+## A2 Harrowden drawing search recheck · 31 December 2026, 18:09 UTC
+
+ChatGPT Search returned the earlier 21 September 2017 committee supplement,
+which repeats superseded drawing references already recorded in the source
+review. It also surfaced a Companies House MR01 filing containing a generic
+Morris Homes site plan. The filing has no Wixams, Harrowden or Ampthill Road
+match and includes a separate Phase 3–Acre Lane charge, so it is excluded as
+unrelated. The current approved Parcel 4.2 drawings remain unavailable; no
+geometry changed. See the [Harrowden review](qa/harrowden-source-review.md).
+
 ## M1 media catalogue count sync · 31 December 2026, 18:02 UTC
 
 The backlog and issue #6 now match the generated [home-media coverage

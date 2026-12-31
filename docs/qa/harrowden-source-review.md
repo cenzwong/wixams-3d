@@ -37,6 +37,10 @@ The drawing references are now catalogued in the [site-plan inventory](../../doc
 
 A targeted Search query and direct open of the [Bedford Borough register](https://edrms.bedford.gov.uk/SearchResults.aspx?appNumber=16%2F02595%2FMAR) did not expose the case documents. In the shared browser, the page returned a security-service access denial; no sign-in, form submission or document request was made. This describes the current browser result, not a site-wide outage. No decision notice or drawing sheet was recovered. The committee-pack schedule remains the only verified drawing evidence, so the plan remains unregistered and no geometry changed.
 
+### Drawing search false positive · 31 December 2026, 18:09 UTC
+
+A ChatGPT Search query for `B026/P/PL01`, `M2756.01`, `M2756.02` and Parcel 4.2 surfaced a [Companies House MR01 filing](https://find-and-update.company-information.service.gov.uk/company/02147769/filing-history/MzMwNDczMzcxOWFkaXF6a2N4/document#page=32) containing a generic “Site layout plan – Morris Homes”. Search found no `Wixams`, `Harrowden` or `Ampthill Road` match in that filing; its text includes a separate “Phase 3 – Acre Lane” charge. Exclude it as unrelated. The official [21 September 2017 agenda supplement](https://centralbeds.moderngov.co.uk/documents/b9174/Planning%20Application%20CB1604143RM%20Thursday%2021-Sep-2017%2017.00%20WIXAMS%20JOINT%20DEVELOPMENT%20CONTROL%20C.pdf?T=9#page=17) repeats earlier revisions already listed above and does not supply the later approved sheets. No drawing was imported and no geometry changed.
+
 ## Next steps
 
 - Retrieve the decision notice and `B026/P/PL01 Rev U` from the Bedford and
