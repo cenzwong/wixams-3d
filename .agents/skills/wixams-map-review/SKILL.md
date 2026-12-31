@@ -34,6 +34,12 @@ records distinct, and test that the per-plan status sum matches its record
 total. For each published row snapshot, parse the Markdown table and assert
 every count against generated plot/site-detail data so documentation cannot
 drift from its fixture.
+For a numbered-bay court, compare every plot's printed spaces with its
+generated bay links and any explicit `numberedBayDrivewayOverlays` metadata.
+Report the exact plots covered by an exception; a road tag or source-sheet
+mark does not imply that all neighboring plots have the metadata. Keep the
+bay count separate from any claim about surveyed kerb clearance or exclusive
+allocation.
 
 ## Protect evidence quality
 

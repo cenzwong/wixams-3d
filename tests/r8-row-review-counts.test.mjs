@@ -6,6 +6,9 @@ const plots = JSON.parse(readFileSync('public/data/willow-grove-plots.json', 'ut
 const details = JSON.parse(readFileSync('public/data/site-details.json', 'utf8'));
 
 const rows = [
+  {key:'148–153', overlayId:'r8-courts-148-153',
+    ids:[148,149,150,151,152,153].map(n=>`V2-BARRATT-${n}`),
+    expected:{plots:6,linked:6,gardenOnly:0,unresolved:0,bays:12}},
   {key:'205–210', files:'205-210', ids:[205,206,207,208,209,210].map(n=>`V2-BARRATT-${n}`), expected:{plots:6,linked:1,gardenOnly:0,unresolved:5,bays:14}},
   {key:'265–271', files:'265-271', ids:[265,266,267,268,269,270,271].map(n=>`V2-BARRATT-${n}`), expected:{plots:7,linked:6,gardenOnly:0,unresolved:1,bays:14}},
   {key:'304 and 306–309', files:'304-309', ids:[304,306,307,308,309].map(n=>`V2-BARRATT-R8-${n}`), expected:{plots:5,linked:0,gardenOnly:0,unresolved:5,bays:10}},

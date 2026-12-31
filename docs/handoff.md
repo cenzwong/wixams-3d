@@ -1,3 +1,19 @@
+## G3 R8 court metadata reconciliation · 31 December 2026, 18:43 UTC
+
+Reviewed plots 148–153 against the source sheet and generated data. The six
+plots retain two numbered bays each (12 total). Only plots 148 and 149 have
+explicit `numberedBayDrivewayOverlays` metadata for both bays; plots 150–153,
+including 152, have no entries and no numbered-bay road-conflict records.
+Corrected the earlier overbroad note, added a paired context/detail view and a
+row-count fixture, and made no geometry change. The sales-sheet revision,
+private boundaries, and exclusive parking allocation remain unverified.
+
+Local `npm run data:check` and `npm run build` passed. The focused R8 and
+overlay checks passed except for the existing Python subprocess test, which
+the local sandbox rejected with `spawnSync python3 EPERM`; GitHub Actions is
+the full-suite and deployment check. See the [R8 review](qa/r8-parking-source-review.md)
+and [G3 plan](backlog.md).
+
 ## G3 status-count regression · 31 December 2026, 18:29 UTC
 
 Extended the R8 row-review test to compare the G3 status-matrix count with the
