@@ -1,6 +1,6 @@
 # Wixams 3D backlog · 31 December 2026
 
-## Project status and next work · 31 December 2026, 13:29 UTC
+## Project status and next work · 31 December 2026, 13:31 UTC
 
 Application/data commit [70485b7](https://github.com/cenzwong/wixams-3d/commit/70485b76154229f28f45f9dffc1b524354f2085f) passed Pages run [470](https://github.com/cenzwong/wixams-3d/actions/runs/52950695034). Documentation follow-up [2510db2](https://github.com/cenzwong/wixams-3d/commit/2510db2e0c266e3c0eae1d845462024514b0163c) passed Pages run [472](https://github.com/cenzwong/wixams-3d/actions/runs/52958033929), including data check, tests, build and deployment. Planning-source retrieval note [407f4ce](https://github.com/cenzwong/wixams-3d/commit/407f4ce60b5ee4ddbc91d3b953896c7fbb25470e) passed Pages run [474](https://github.com/cenzwong/wixams-3d/actions/runs/52958638573). The live Pages data endpoint and browser card check show the dated DWH asking range for six reserved Wixams Falkirk apartments in SVG at 390 × 844 and WebGL with SwiftShader at 1440 × 844. The range stays out of per-home budget and £/ft² results. A 31 December first-party check confirmed two listed five-bedroom houses and four listed three-bedroom houses; no numeric DWH unit area or available plot-matched two-bedroom flat was found. The council R8 record returned HTTP 503, My Maps did not resolve the parcel, and direct application search returned HTTP 403, so no geometry changed. Completed-sale matches, verified unit areas, rights and device checks remain open. The six GitHub issues remain open.
 
@@ -20,6 +20,10 @@ Three are standard Price Paid records but have no unit bedroom evidence; the
 fourth is an Additional Price Paid record and stays excluded. None changes the
 zero eligible sample. The updated source table is in
 [comparable-sales evidence](qa/comparable-sales.md).
+Evidence commit [4c28795](https://github.com/cenzwong/wixams-3d/commit/4c2879520f79b889cc3dee317b0e03fb6aef5264)
+passed Pages run [486](https://github.com/cenzwong/wixams-3d/actions/runs/52973359107).
+Issue [#7](https://github.com/cenzwong/wixams-3d/issues/7#issuecomment-8255342190)
+now records the four official transaction rows and their eligibility status.
 
 The 31 December Bellway check found The Tailor listed from £365,000 on the
 current Brook Meadows page; an older Tailor product page shows a £375,000

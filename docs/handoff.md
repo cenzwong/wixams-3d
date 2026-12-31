@@ -10,8 +10,8 @@ first-party ExtraCare brochure does not map unit numbers to bedroom groups.
 These are unmatched leads, so no comparable record or estimate was added.
 The eligible matched sample remains zero. See the
 [comparable-sales review](qa/comparable-sales.md). Commit
-[dc5a7d7](https://github.com/cenzwong/wixams-3d/commit/dc5a7d73dec4f44fec038f27c3ca5ad306dda305)
-passed Pages run [484](https://github.com/cenzwong/wixams-3d/actions/runs/52971781789).
+[4c28795](https://github.com/cenzwong/wixams-3d/commit/4c2879520f79b889cc3dee317b0e03fb6aef5264)
+passed Pages run [486](https://github.com/cenzwong/wixams-3d/actions/runs/52973359107).
 
 ## N1/N2 browser regression refresh · 31 December 2026, 13:07 UTC
 
