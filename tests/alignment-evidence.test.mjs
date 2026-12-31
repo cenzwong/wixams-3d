@@ -28,6 +28,34 @@ test('plan evidence coverage accounts for every published record', () => {
   assert.equal(rows.reduce((sum, line) => sum + Number(line.split('|')[2].trim()), 0), plots.length);
 });
 
+test('queue statuses account for every record and keep garages ancillary', () => {
+  const report = readFileSync('docs/qa/alignment-batches.md', 'utf8');
+  const queue = report.split('| Plan or parcel | Records |')[1].split('\n\n')[0];
+  const rows = queue.split('\n').filter(line => line.startsWith('|')).slice(2);
+  for (const line of rows) {
+    const cells = line.split('|').slice(1, -1).map(value => value.trim());
+    const total = Number(cells[1]);
+    const classified = cells.slice(2).reduce((sum, count) => sum + Number(count), 0);
+    assert.equal(classified, total, `${cells[0]} queue statuses`);
+  }
+
+  const garageRows = rows.filter(line => line.includes('v3-taylor-wimpey-ph1'));
+  assert.equal(garageRows.length, 1);
+  assert.match(garageRows[0], /\| 69 \| 33 \| 13 \| 0 \| 3 \| 8 \| 9 \| 3 \|/);
+  const details = JSON.parse(readFileSync('public/data/site-details.json'));
+  const plots = JSON.parse(readFileSync('public/data/developer-plans.json')).plots;
+  const ancillary = plots.filter(p => ['Garage', 'GarageBlock'].includes(p.propertyType));
+  assert.equal(ancillary.length, 3);
+  const section = report.split('### v3-taylor-wimpey-ph1 · ancillary')[1].split('\n### ')[0];
+  for (const plot of ancillary) {
+    assert.ok(section.includes(plot.id), `${plot.id} appears in ancillary queue`);
+    assert.equal(details.gardens.some(
+      g => g.plotId === plot.id && g.reviewStatus === 'indicative'
+    ), false, `${plot.id} has no indicative residential garden task`);
+  }
+  assert.equal(details.gardens.find(g => g.id === 'GDN-844')?.reviewStatus, 'unverified');
+});
+
 test('unpublished garden references remain visible for reconciliation', () => {
   const report = readFileSync('docs/qa/alignment-batches.md', 'utf8');
   const details = JSON.parse(readFileSync('public/data/site-details.json'));

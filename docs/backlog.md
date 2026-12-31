@@ -28,6 +28,8 @@ Following the R8-only case's direct portal link exposed a separate CB/26/02260/D
 
 The same 2020 reserved-matters permission also has an indexed [CB/26/00303/NMA record](https://plota.co.uk/application/25xwfjel) for approved garden-plan changes at plots 29–32. Its exact linked council key is `644460`, but Search could not retrieve the official record. The amendment's parcel and drawing revision have not been identified, and its plot labels are not crosswalked to the model's R8 IDs. Treat this as a possible source lead only; no boundary change follows from the index text.
 
+At 17:19 UTC, the exact official `644460` link returned HTTP 503 in the shared browser; ChatGPT Search also returned no official-domain result for `CB/26/00303/NMA`. This does not verify the indexed approval or supply a drawing. Keep the NMA as a retrieval lead and the R8 geometry unchanged; details are in the [council record review](qa/r8-council-record-review.md).
+
 Evidence commit [b3aa3a9](https://github.com/cenzwong/wixams-3d/commit/b3aa3a955a39b0f93c71e058ac945380be582756) passed Pages run [496](https://github.com/cenzwong/wixams-3d/actions/runs/52995889059), including the full test suite, reproducible data check, build and deployment.
 
 ### S1 first-party tenure context · 31 December 2026, 15:52 UTC
@@ -182,7 +184,7 @@ The Tilia and DWH observations below are asking prices and add zero eligible tra
 
 The [alignment queue](qa/alignment-batches.md) separates six Cromwell Phase 1 records still awaiting source classification from nine legacy roofs whose identities were reviewed but remain evidence blocked. Three other records are already marked Garage (BLDG-6, 27, 30). P101, P102 and P133 have reviewed roofs but no established private lawn. A single status loses this distinction.
 
-- [x] In scripts/qa_alignment_batches.py separate building use, roof review, garden evidence and bay evidence. Keep a reason and source for each withheld edge. The evidence table now separates ancillary use, shared blocks, garden traces and bays, while per-plan totals retain all 1,538 records.
+- [x] In scripts/qa_alignment_batches.py separate building use, roof review, garden evidence and bay evidence. Keep a reason and source for each withheld edge. The queue now gives Garage/GarageBlock records an explicit ancillary status before garden classification; evidence coverage separately records shared blocks, garden traces and bays, while per-plan totals retain all 1,538 records.
 - [x] Test that garages receive no residential garden tasks, that 101/102 stay unresolved without a boundary drawing, and that 133 appears once without BLDG-24. Check that 108–116 remains one block with nine units.
 - [x] Regenerate twice. Both `npm run data:check` runs pass with identical generated counts. The coverage test accounts for all 1,538 source IDs; classification did not change geometry. Report future ID splits separately.
 

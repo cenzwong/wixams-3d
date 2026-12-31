@@ -25,3 +25,15 @@ recover the missing documents, but it does not itself verify the case or its
 drawings. No payment or council contact was made. Keep the R8 garden, parking
 and road geometry unchanged until an official decision, drawing list and plot
 crosswalk are obtained.
+
+## Exact garden-amendment link recheck · 31 December 2026, 17:19 UTC
+
+The official council URL for the indexed `CB/26/00303/NMA` garden-plan
+amendment (`644460`) was opened directly in the shared browser. It returned
+HTTP 503 with `upstream connect error or disconnect/reset before headers. reset
+reason: connection timeout`. A separate ChatGPT Search pass for the application
+number on the council and planning-portal domains returned no results. This
+is an access failure on the exact NMA link, not confirmation of its status or
+drawings and not a new check of the R8-only `646424` record. The NMA's drawing,
+revision, parcel and crosswalk to model IDs remain unknown. Keep it as a
+retrieval lead; do not alter garden or parking geometry from the index text.

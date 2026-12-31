@@ -27,7 +27,11 @@ For row-review queues, count a plot as linked only when it has exactly one
 indicative garden and a numbered bay. Report garden-only and unresolved
 counts separately from total bay records, and label current snapshots apart
 from before/after deltas. Do not use parking evidence to imply a complete
-garden boundary.
+garden boundary. Classify `Garage` and `GarageBlock` records as ancillary
+before evaluating residential gardens or bays, so stale traces cannot create
+residential garden tasks. Keep ancillary, shared, blocked and unreviewed
+records distinct, and test that the per-plan status sum matches its record
+total.
 
 ## Protect evidence quality
 

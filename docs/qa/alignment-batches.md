@@ -1,24 +1,24 @@
 # Alignment review queue
 
-Rebuilt by `npm run data`. Linked means one indicative garden and at least one numbered bay. Garden only means the lawn passed display checks and parking still needs review. Parking only means marked spaces are reviewed and no private lawn is identifiable. Shared review covers apartments, source-identified blocks and non-residential buildings. Review blocked means the source was inspected and a specific source gap remains. Other unreviewed records need source classification. Counts do not certify legal boundaries.
+Rebuilt by `npm run data`. Linked means one indicative garden and at least one numbered bay. Garden only means the lawn passed display checks and parking still needs review. Parking only means marked spaces are reviewed and no private lawn is identifiable. Ancillary records are garages or garage blocks and are excluded from residential garden tasks. Shared review covers apartments, source-identified blocks and non-residential buildings. Review blocked means the source was inspected and a specific source gap remains. Other unreviewed records need source classification. Counts do not certify legal boundaries.
 
-| Plan or parcel | Records | Linked | Garden only | Parking only | Shared review | Review blocked | Unreviewed |
-|---|---:|---:|---:|---:|---:|---:|---:|
-| tc-urban-civic-26-00991-rem | 6 | 0 | 0 | 0 | 6 | 0 | 0 |
-| v2-barratt-31-1b-sales | 61 | 61 | 0 | 0 | 0 | 0 | 0 |
-| v2-barratt-31-2b-sales | 149 | 147 | 0 | 1 | 1 | 0 | 0 |
-| v2-barratt-r8r9-2025-sales | 142 | 97 | 2 | 0 | 0 | 0 | 43 |
-| v2-dwh-barratt-parcel31-ph1 | 114 | 0 | 0 | 0 | 11 | 0 | 103 |
-| v2-dwh-barratt-parcel31-ph2 | 204 | 10 | 0 | 0 | 4 | 0 | 190 |
-| v2-dwh-willow-grove | 103 | 0 | 0 | 0 | 1 | 0 | 102 |
-| v2-dwh-willow-grove-r1a | 169 | 0 | 0 | 0 | 1 | 0 | 168 |
-| v3-abbey-royal-gardens-svg | 151 | 0 | 0 | 0 | 12 | 0 | 139 |
-| v3-taylor-wimpey-ph1 | 69 | 33 | 13 | 0 | 8 | 9 | 6 |
-| v3-taylor-wimpey-ph2 | 78 | 0 | 0 | 0 | 5 | 0 | 73 |
-| v3-tilia-hopkins-greenway-view-2025 | 153 | 0 | 0 | 0 | 2 | 0 | 151 |
-| v3-vistry-parcel32-archives-2025 | 38 | 0 | 0 | 0 | 7 | 0 | 31 |
-| v4-bellway-brook-meadows-2026 | 90 | 0 | 0 | 0 | 2 | 0 | 88 |
-| v4-bellway-parcel4-2024-planning | 11 | 0 | 0 | 0 | 2 | 0 | 9 |
+| Plan or parcel | Records | Linked | Garden only | Parking only | Ancillary | Shared review | Review blocked | Unreviewed |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| tc-urban-civic-26-00991-rem | 6 | 0 | 0 | 0 | 0 | 6 | 0 | 0 |
+| v2-barratt-31-1b-sales | 61 | 61 | 0 | 0 | 0 | 0 | 0 | 0 |
+| v2-barratt-31-2b-sales | 149 | 147 | 0 | 1 | 0 | 1 | 0 | 0 |
+| v2-barratt-r8r9-2025-sales | 142 | 97 | 2 | 0 | 0 | 0 | 0 | 43 |
+| v2-dwh-barratt-parcel31-ph1 | 114 | 0 | 0 | 0 | 0 | 11 | 0 | 103 |
+| v2-dwh-barratt-parcel31-ph2 | 204 | 10 | 0 | 0 | 0 | 4 | 0 | 190 |
+| v2-dwh-willow-grove | 103 | 0 | 0 | 0 | 0 | 1 | 0 | 102 |
+| v2-dwh-willow-grove-r1a | 169 | 0 | 0 | 0 | 0 | 1 | 0 | 168 |
+| v3-abbey-royal-gardens-svg | 151 | 0 | 0 | 0 | 0 | 12 | 0 | 139 |
+| v3-taylor-wimpey-ph1 | 69 | 33 | 13 | 0 | 3 | 8 | 9 | 3 |
+| v3-taylor-wimpey-ph2 | 78 | 0 | 0 | 0 | 0 | 5 | 0 | 73 |
+| v3-tilia-hopkins-greenway-view-2025 | 153 | 0 | 0 | 0 | 0 | 2 | 0 | 151 |
+| v3-vistry-parcel32-archives-2025 | 38 | 0 | 0 | 0 | 0 | 7 | 0 | 31 |
+| v4-bellway-brook-meadows-2026 | 90 | 0 | 0 | 0 | 0 | 2 | 0 | 88 |
+| v4-bellway-parcel4-2024-planning | 11 | 0 | 0 | 0 | 0 | 2 | 0 | 9 |
 
 ## Cromwell Phase 1 evidence review
 
@@ -297,6 +297,10 @@ The labelled roof is traced between gardens 132 and 134. The nearby 132, 134 and
 
 - V3-ABBEY-107, V3-ABBEY-136, V3-ABBEY-141, V3-ABBEY-144, V3-ABBEY-146, V3-ABBEY-147, V3-ABBEY-148, V3-ABBEY-151, V3-ABBEY-53, V3-ABBEY-58, V3-ABBEY-59, V3-ABBEY-91
 
+### v3-taylor-wimpey-ph1 · ancillary
+
+- V3-TW1-BLDG-27, V3-TW1-BLDG-30, V3-TW1-BLDG-6
+
 ### v3-taylor-wimpey-ph1 · garden_only
 
 - V3-TW1-P104, V3-TW1-P106, V3-TW1-P107, V3-TW1-P117, V3-TW1-P132, V3-TW1-P134, V3-TW1-P135, V3-TW1-P142, V3-TW1-P143, V3-TW1-P144, V3-TW1-P146, V3-TW1-P147
@@ -304,7 +308,7 @@ The labelled roof is traced between gardens 132 and 134. The nearby 132, 134 and
 
 ### v3-taylor-wimpey-ph1 · unreviewed
 
-- V3-TW1-BLDG-27, V3-TW1-BLDG-30, V3-TW1-BLDG-6, V3-TW1-P101, V3-TW1-P102, V3-TW1-P133
+- V3-TW1-P101, V3-TW1-P102, V3-TW1-P133
 
 ### v3-taylor-wimpey-ph1 · shared_review
 

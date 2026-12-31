@@ -44,6 +44,11 @@ def main():
         groups[p.get('sitePlanId') or p.get('parcel') or 'Unassigned'].append(p)
 
     def classify(p):
+        # Ancillary buildings are not residential garden-review tasks. Keep
+        # this check ahead of trace counts so stale geometry cannot make a
+        # garage look like a linked dwelling in the queue.
+        if p.get('propertyType') in ('Garage', 'GarageBlock'):
+            return 'ancillary'
         if traces[p['id']] == 1:
             return 'linked' if bays[p['id']] else 'garden_only'
         if p['id'] in SHARED_BLOCKS or p.get('propertyType') in ('Apartments', 'Retail', 'Civic', 'Healthcare', 'Education'):
@@ -98,16 +103,18 @@ def main():
         'Rebuilt by `npm run data`. Linked means one indicative garden and at least one numbered bay. '
         'Garden only means the lawn passed display checks and parking still needs review. '
         'Parking only means marked spaces are reviewed and no private lawn is identifiable. '
+        'Ancillary records are garages or garage blocks and are excluded from residential garden tasks. '
         'Shared review covers apartments, source-identified blocks and non-residential buildings. '
         'Review blocked means the source was inspected and a specific source gap remains. Other unreviewed records need source classification. Counts do not certify legal boundaries.',
-        '', '| Plan or parcel | Records | Linked | Garden only | Parking only | Shared review | Review blocked | Unreviewed |',
-        '|---|---:|---:|---:|---:|---:|---:|---:|']
+        '', '| Plan or parcel | Records | Linked | Garden only | Parking only | Ancillary | Shared review | Review blocked | Unreviewed |',
+        '|---|---:|---:|---:|---:|---:|---:|---:|---:|']
     pending = []
     for key,rows in sorted(groups.items()):
         counts = Counter(classify(p) for p in rows)
         lines.append(f"| {key} | {len(rows)} | {counts['linked']} | {counts['garden_only']} | "
-                     f"{counts['parking_only']} | {counts['shared_review']} | {counts['review_blocked']} | {counts['unreviewed']} |")
-        for status in ('garden_only', 'parking_only', 'unreviewed', 'shared_review', 'review_blocked'):
+                     f"{counts['parking_only']} | {counts['ancillary']} | {counts['shared_review']} | "
+                     f"{counts['review_blocked']} | {counts['unreviewed']} |")
+        for status in ('ancillary', 'garden_only', 'parking_only', 'unreviewed', 'shared_review', 'review_blocked'):
             remaining = sorted(p['id'] for p in rows if classify(p) == status)
             if not remaining:
                 continue

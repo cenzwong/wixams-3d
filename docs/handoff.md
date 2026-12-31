@@ -1,5 +1,23 @@
 # Wixams 3D Digital Twin — Implementation Handoff
 
+## G1 ancillary queue guard and R8 lookup · 31 December 2026, 17:19 UTC
+
+The G1 alignment report now assigns `Garage` and `GarageBlock` records to an
+explicit ancillary status before garden/bay classification. This prevents a
+stale trace from turning a garage into a residential garden task. The queue
+regression checks that every plan's status counts add up to its published
+record total and that all three mapped garages remain ancillary with no garden
+tasks. The raw `GDN-844` candidate for BLDG-6 remains explicitly unverified
+and off-map. Geometry and source data were unchanged.
+
+The exact official `CB/26/00303/NMA` garden-amendment link (council key
+`644460`) returned HTTP 503 in the shared browser; ChatGPT Search returned no
+official-domain result for the application number. This is a failed retrieval,
+not evidence of approval or a drawing revision. The separate R8-only
+`CB/26/02261/DOC` key remains `646424`; the new lookup did not check that key.
+Keep the NMA as a lead and do not change R8 gardens or parking. See the
+[council review](qa/r8-council-record-review.md) and [backlog](backlog.md).
+
 ## G2 garden renderer and R8 blocker update · 31 December 2026, 16:15 UTC
 
 The deployed SVG route shows Plot 118's indicative edges when the layer is
