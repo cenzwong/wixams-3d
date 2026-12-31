@@ -8,8 +8,16 @@ unassigned and are excluded from linked totals. Added a paired context/detail
 view and a count regression; no geometry changed. The sheet revision remains
 unknown.
 
+ChatGPT Search traced Systemkey 646423 to CB/26/02260/DOC, a pending discharge
+of Conditions 1 and 2 against CB/20/04133/RM for R6, R8 and R9. The index
+reports no decision as of 31 December despite the target date passing. A
+separate granted R8 record, CB/26/02261/DOC, references CB/22/02553/RM and
+still needs an approval/parcel crosswalk. The council page and attachments
+remain unavailable through search; no source-backed geometry was added. See
+[register review](qa/r8-council-record-review.md#current-r8r9-condition-discharge-register-lead).
+
 Focused local R8 count tests passed (16/16), and the overlay structure test
-passed (1/1). Pages run [526](https://github.com/cenzwong/wixams-3d/actions/runs/53024725276)
+passed (1/1). Pages run [527](https://github.com/cenzwong/wixams-3d/actions/runs/53025083487)
 passed the reproducible data check, full suite, build and deployment.
 Navigation run [29](https://github.com/cenzwong/wixams-3d/actions/runs/53024725243)
 passed. The full local suite reports 60/63 because three Python-spawning

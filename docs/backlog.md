@@ -325,7 +325,7 @@ On the deployed SVG route, Tab reached the Max £/ft² control, the £100 cap pr
 |---|---|---|
 | G1 | In progress | Eight withheld garden references still need source-level boundary evidence |
 | G2 | In progress | Private garden fills and edge traces are opt-in in both renderers; remaining Cromwell Phase 1 identities and private boundaries need approved schedules |
-| G3 | In progress | 12 reviewed R8 row groups have count regressions; remaining rows, 319 garage association and 156–170 boundaries need source evidence |
+| G3 | In progress | 12 reviewed R8 row groups have count regressions; CB/26/02260/DOC for R6/R8/R9 is still pending and CB/26/02261/DOC has a different parent approval; remaining rows, 319 garage association and 156–170 boundaries still need source evidence |
 | A1 | In progress | Independent Tilia/Hopkins and Parcel 3.1 ground controls and roof-pair schedules are missing |
 | A2 | In progress | Harrowden Parcel 4.2 drawing revisions are catalogued, but the actual sheets/extent, approved kerbs and endpoint classifications remain unavailable |
 | N1 | In progress | Automated SVG and SwiftShader routes pass; physical touch and screen-reader review remain |
