@@ -7,8 +7,9 @@ ambiguous; plot 203 has no matching parcel and is excluded. Added a paired
 view, row-count fixture and a reusable skill rule to keep ambiguous printed
 parking unassigned. No geometry changed; the source revision remains unknown.
 
-Focused local overlay and row-count checks passed (1/1 each). Hosted data
-check, full suite, build and deployment are pending. See
+Focused local overlay and row-count checks passed (1/1 each). Pages run
+[531](https://github.com/cenzwong/wixams-3d/actions/runs/53027401584) passed
+the reproducible data check, full suite, build and deployment. See
 [R8 parking review](qa/r8-parking-source-review.md#r8-plots-195202-and-204)
 and [G3 plan](backlog.md).
 
