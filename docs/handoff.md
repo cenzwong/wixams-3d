@@ -471,7 +471,7 @@ No qualifying completed transaction sample was found in the repository or the fo
 The hard blockers remain: plot-linked garden/parking schedules and seam controls, approved road kerbs and missing plan revisions, physical/screen-reader and GPU WebGL checks, publisher reuse rights/variant identity, completed-sale matches, and unit-level internal areas/tenure. Continue independent UI and data-quality work while keeping those records explicitly unknown.
 
 
-### Current checkpoint · 31 December 2026, 10:35 UTC
+### Current checkpoint · 31 December 2026, 10:49 UTC
 
 Added the first-party DWH Wixams Falkirk snapshot for plots 23–28 as a dated
 last-listed asking range of £242,250–£249,491; all six were Reserved on
@@ -481,8 +481,11 @@ check passed at 390 × 844 and the WebGL card check passed at 1440 × 844 using
 SwiftShader; screenshots and source notes are in the [Willow Grove review](qa/willow-grove-price-range-review.md).
 
 `npm run data:check`, `npm test` (286/286), and `npm run build` pass. The
-council record still returns HTTP 503 and its search page returns HTTP 403;
-no garden, road or plan geometry changed. S1 remains at zero qualifying
-transactions. M1 still needs a plot-linked plan and image rights. All six
-issues remain open pending their evidence/device acceptance criteria. Push and
-Pages deployment verification for this batch are still pending.
+corrected main commit [70485b7](https://github.com/cenzwong/wixams-3d/commit/70485b76154229f28f45f9dffc1b524354f2085f)
+passed Pages run [470](https://github.com/cenzwong/wixams-3d/actions/runs/52950695034).
+The deployed data endpoint returns the recorded range, and both deployed
+browser checks pass. The council record still returns HTTP 503 and its search
+page returns HTTP 403; no garden, road or plan geometry changed. S1 remains at
+zero qualifying transactions. M1 still needs a plot-linked plan and image
+rights. All six issues remain open pending their evidence/device acceptance
+criteria.

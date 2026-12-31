@@ -1,8 +1,8 @@
 # Wixams 3D backlog · 29 December 2026
 
-## Project status and next work · 31 December 2026, 10:35 UTC
+## Project status and next work · 31 December 2026, 10:49 UTC
 
-[Commit 8bc7074](https://github.com/cenzwong/wixams-3d/commit/8bc7074aa62b711326e47a5224ad6936ff8914e8) passed Pages run [464](https://github.com/cenzwong/wixams-3d/actions/runs/52942802824); the reusable review skill update [0e9c989](https://github.com/cenzwong/wixams-3d/commit/0e9c9896a65097c40a6cca3a9984460512970eac) passed run [465](https://github.com/cenzwong/wixams-3d/actions/runs/52943040834). This batch adds the dated DWH asking range for six reserved Wixams Falkirk apartments to the plot group card and keeps it out of per-home budget results. The 390 × 844 SVG and 1440 × 844 WebGL browser checks pass; all 286 tests, the reproducible data check and build pass. The official council R8 record returned HTTP 503 and its application-search page returned HTTP 403, so no geometry changed. Completed-sale matches, verified unit areas, rights and device checks remain open. The six GitHub issues remain open.
+[Commit 70485b7](https://github.com/cenzwong/wixams-3d/commit/70485b76154229f28f45f9dffc1b524354f2085f) passed Pages run [470](https://github.com/cenzwong/wixams-3d/actions/runs/52950695034), including the reproducible data check, 286 tests, build and deployment. The live Pages data endpoint and browser card check show the dated DWH asking range for six reserved Wixams Falkirk apartments in SVG at 390 × 844 and WebGL with SwiftShader at 1440 × 844. The range stays out of per-home budget and £/ft² results. The official council R8 record returned HTTP 503 and its application-search page returned HTTP 403, so no geometry changed. Completed-sale matches, verified unit areas, rights and device checks remain open. The six GitHub issues remain open.
 
 Keep the original delivery order. Continue independent UI/data work while leaving evidence-dependent geometry and estimates unresolved. Record physical touch, screen-reader, GPU WebGL and walking checks separately from SVG and software-renderer results.
 
