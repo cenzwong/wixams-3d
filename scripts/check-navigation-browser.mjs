@@ -63,6 +63,20 @@ try {
       await page.goBack();
       await picker.waitFor({ state: 'attached' });
       assert.equal(await picker.inputValue(), 'parcel-tilia-greenway-view');
+      if (mode === 'svg' && mobile) {
+        await page.locator('#svg-plot').selectOption('V3-GW-TILIA-129');
+        const detail = page.locator('.svg-fallback-card');
+        const budgetSummary = page.locator('.budget-panel summary');
+        assert.equal(await detail.isVisible(), true, 'plot card should show before opening budget');
+        await budgetSummary.click();
+        await page.waitForFunction(() => document.querySelector('.budget-panel')?.open
+          && document.querySelector('.svg-fallback-card')?.hidden);
+        assert.ok((await page.locator('.budget-detail-note').innerText()).includes('Close Budget & results'));
+        await budgetSummary.click();
+        await page.waitForFunction(() => !document.querySelector('.budget-panel')?.open
+          && !document.querySelector('.svg-fallback-card')?.hidden
+          && !document.querySelector('.budget-detail-note'));
+      }
       if (mode === 'webgl') {
         await page.locator('[data-dim="3d"]').click();
         await page.waitForFunction(() => !new URLSearchParams(location.hash.slice(1)).get('dim'));

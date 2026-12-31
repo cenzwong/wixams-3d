@@ -1980,6 +1980,7 @@ body.is-clean-view .detail-panel {
 .budget-panel[open] summary { position: sticky; top: 0; z-index: 2; background: #fff; }
 .budget-panel .budget-status { position: sticky; top: 34px; z-index: 2; margin: 0 0 8px; padding: 4px 6px; border-radius: 4px; background: #fff; }
 .budget-panel .filter-grid { margin-bottom: 8px; }
+.budget-detail-note { display: block; margin: 0 0 8px; padding: 6px 8px; border-left: 2px solid #88ab98; background: #f5faf7; color: #42594e; font-size: 11px; line-height: 1.35; }
 .budget-panel .filter-grid label { min-width: 0; text-transform: capitalize; }
 .budget-panel input, .budget-panel select { width: 100%; min-width: 0; border: 1px solid #bfd1c8; border-radius: 6px; padding: 7px; }
 .budget-list { max-height: 220px; overflow: auto; }

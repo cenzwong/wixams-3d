@@ -235,6 +235,7 @@ export function mountSvgFallback(stage, uiRoot, data, { reason = 'WebGL unavaila
   card.className = 'svg-fallback-card';
   card.hidden = true;
   uiRoot.appendChild(card);
+  let cardTemporarilyHiddenForBudget = false;
 
   const scaleEl = document.createElement('div');
   scaleEl.className = 'scale-bar svg-scale-bar';
@@ -277,7 +278,12 @@ export function mountSvgFallback(stage, uiRoot, data, { reason = 'WebGL unavaila
       refreshBudget();
       budget.panel.open = true;
     };
-    card.querySelector('.svg-card-close').onclick = () => { card.hidden = true; };
+    card.querySelector('.svg-card-close').onclick = () => {
+      card.hidden = true;
+      cardTemporarilyHiddenForBudget = false;
+      budget.panel.querySelector('.budget-detail-note')?.remove();
+    };
+    syncBudgetCardVisibility();
   }
 
   function applyVb() {
@@ -371,6 +377,27 @@ export function mountSvgFallback(stage, uiRoot, data, { reason = 'WebGL unavaila
     navigate('plot:'+p.id);
   },true);
   uiRoot.appendChild(budget.panel);
+  function syncBudgetCardVisibility() {
+    const viewportWidth = stage.clientWidth || window.innerWidth || 1000;
+    const detailNote = budget.panel.querySelector('.budget-detail-note');
+    if (viewportWidth <= 600 && budget.panel.open) {
+      if (!card.hidden) {
+        card.hidden = true;
+        cardTemporarilyHiddenForBudget = true;
+      }
+      if (cardTemporarilyHiddenForBudget && !detailNote) {
+        const note = document.createElement('small');
+        note.className = 'budget-detail-note';
+        note.textContent = 'Plot details are tucked away while budget filters are open. Close Budget & results to restore them.';
+        budget.panel.querySelector('.budget-status')?.after(note);
+      }
+    } else {
+      if (cardTemporarilyHiddenForBudget) card.hidden = false;
+      cardTemporarilyHiddenForBudget = false;
+      detailNote?.remove();
+    }
+  }
+  budget.panel.addEventListener('toggle', syncBudgetCardVisibility);
   function refreshBudget() {
     const candidates = [...plotNodes.keys()].filter(p=>conceptualVisible || !p.isProposed);
     const matched = new Set(budget.update(candidates));
@@ -432,7 +459,10 @@ export function mountSvgFallback(stage, uiRoot, data, { reason = 'WebGL unavaila
     applyVb();
   }, { passive: false });
 
-  window.addEventListener('resize', () => focusBox(vb.x+vb.w/2,vb.y+vb.h/2,vb.h));
+  window.addEventListener('resize', () => {
+    focusBox(vb.x+vb.w/2,vb.y+vb.h/2,vb.h);
+    syncBudgetCardVisibility();
+  });
   restore();
 
   window.__wixams = {
