@@ -15,6 +15,14 @@ record-check service if the record cannot be found. No payment or contact was
 made; keep R8 geometry unchanged pending the official decision, drawing list
 and plot crosswalk. See the [R8 retrieval review](qa/r8-council-record-review.md).
 
+## G3 reviewed-row count check · 31 December 2026, 16:28 UTC
+
+Added a row-count regression for nine focused R8 groups. The test verifies
+source/registered crop pairs and the generated linked, garden-only, unresolved
+and numbered-bay totals. The snapshot is not a historical before/after delta;
+legal boundary evidence and remaining row coverage stay open. See the
+[R8 source review](qa/r8-parking-source-review.md).
+
 ## S1 Price Paid recheck · 31 December 2026
 
 The official HM Land Registry Price Paid endpoint returned four 2026

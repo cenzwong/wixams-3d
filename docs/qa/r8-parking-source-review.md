@@ -282,3 +282,32 @@ Reviewed the [source crop](r8-304-309-source.jpg) and [registered overlay](r8-30
 ## R8 plots 319–322 garden registration review
 
 Reviewed the [source crop](r8-319-322-source.jpg) and [registered overlay](r8-319-322-overlay.jpg). The 2025 sales sheet labels the lawns, but the current sales-plan transform (5.92 m fit RMSE; 5.14 m independent-check RMSE) places the four garden candidates across their source roof areas. The polygons are therefore not safe to display as plot-specific gardens. Updated the data pipeline to retain GDN-R8-319–322 as withheld with reason `registration`; their candidate coordinates remain available for review. Plot 319 parking stays unassigned because the detached garage identity is unresolved, while plots 320–322 keep their two numbered bays each. Obtain local roof controls before tracing or restoring the lawns. Revision May 2025; `tests/r8-319-322.test.mjs` checks both the withheld garden state and independent bay assignments.
+
+## Current evidence-count snapshot · 31 December 2026, 16:28 UTC
+
+The generated-data queue now has a regression for these nine reviewed row
+groups. `Linked` means one indicative garden plus at least one numbered bay;
+`garden-only` means one indicative garden and no numbered bay; `unresolved`
+means the plot does not meet either condition. Bay totals count only bay
+records linked to those plot IDs. Unresolved includes withheld or unverified
+garden candidates and plots with no garden trace. These are current
+post-review counts, not historical before/after deltas.
+
+| Reviewed row | Plots | Linked | Garden-only | Unresolved | Numbered bays |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 205–210 | 6 | 1 | 0 | 5 | 14 |
+| 265–271 | 7 | 6 | 0 | 1 | 14 |
+| 304 and 306–309 | 5 | 0 | 0 | 5 | 10 |
+| 310–314 | 5 | 0 | 0 | 5 | 10 |
+| 315–318 | 4 | 2 | 0 | 2 | 8 |
+| 319–322 | 4 | 0 | 0 | 4 | 6 |
+| 327–329 | 3 | 1 | 0 | 2 | 3 |
+| 330–332 | 3 | 3 | 0 | 0 | 6 |
+| 334–337 | 4 | 2 | 0 | 2 | 6 |
+
+[`tests/r8-row-review-counts.test.mjs`](../../tests/r8-row-review-counts.test.mjs)
+checks each source crop/registered overlay pair and the counts against the
+published plot and site-detail data. It does not establish legal garden
+boundaries, final parking allocation, or the pre-review count delta. The
+remaining G3 queue still needs its own evidence packet and historical count
+comparison.

@@ -23,6 +23,11 @@ the block does not create private per-unit garden edges without a source
 crosswalk. Record the selected plot/block, `fences` URL state, viewport and
 actual renderer. If a requested 3D route mounts SVG fallback, report it as an
 SVG check and leave WebGL parity open.
+For row-review queues, count a plot as linked only when it has exactly one
+indicative garden and a numbered bay. Report garden-only and unresolved
+counts separately from total bay records, and label current snapshots apart
+from before/after deltas. Do not use parking evidence to imply a complete
+garden boundary.
 
 ## Protect evidence quality
 
