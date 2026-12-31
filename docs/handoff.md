@@ -2,7 +2,11 @@
 
 ## Engineering handoff · 30 December 2026
 
-### Latest checkpoint · 31 December 2026, 09:53 UTC
+### Source-plan walking and mobile navigation · 31 December 2026
+
+See the [walk review, clip and mobile capture](qa/source-plan-walk.md). Escape now restores the selected source plan and focus. Recheck physical touch, spoken feedback and continuous motion on hardware. The data rebuild reproduced seven carriageway flags, 41 kerb contacts, four overlapping pairs, zero disconnected plan roads and connected access to Plot 476. The council record again returned HTTP 503. See the [backlog](backlog.md) for the alternative lookup and [Falkirk follow-up](qa/home-media-review-notes.md) for the unresolved Plot 23 listing. No geometry or property values changed.
+
+### Previous checkpoint · 31 December 2026, 09:53 UTC
 
 The current [backlog checkpoint](https://github.com/cenzwong/wixams-3d/commit/2d4148e3e08860f2dd5bcea4bd96fecad1fcd9e5) passed Pages run [466](https://github.com/cenzwong/wixams-3d/actions/runs/52943283443): reproducible data check, full test suite, build and Pages deployment. The planning-source rule update in [commit 0e9c989](https://github.com/cenzwong/wixams-3d/commit/0e9c9896a65097c40a6cca3a9984460512970eac) passed run [465](https://github.com/cenzwong/wixams-3d/actions/runs/52943040834). The live desktop SVG budget review passed keyboard and empty-state checks with a visible focus outline. The official council URL for CB/26/02261/DOC returned HTTP 503 with an upstream connection timeout on two loads; its indexed application status is not accepted as geometry evidence. No geometry or production property evidence changed in that review. Six issues remain open; see the backlog for ticket-level blockers.
 

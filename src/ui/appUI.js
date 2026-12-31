@@ -770,6 +770,16 @@ export function mountAppUI({
     syncHash();
   }
 
+  function applyPlanAppearance(isSource) {
+    sitePlanLayer.setLayerVisible(isSource);
+    townLayer.setRoadsOnTop(isSource && state.roadsOnTop);
+    const shouldFade = isSource && state.compareFade;
+    townLayer.setBuildingFade(shouldFade);
+    plotLayer.setBuildingFade(shouldFade);
+    if (gardenLayer) gardenLayer.setCompareFade(shouldFade);
+    if (buildingDetailsLayer) buildingDetailsLayer.setFade(shouldFade);
+  }
+
   function setConceptualView(cv) {
     const prevCv = state.conceptualView;
     state.conceptualView = cv === 'source-plans' ? 'source-plans' : 'future';
@@ -782,7 +792,6 @@ export function mountAppUI({
     sidebar.querySelector('#source-plans-panel').hidden = !isSource;
     sidebar.querySelector('#explore-sections').hidden = isSource;
 
-    sitePlanLayer.setLayerVisible(isSource);
 
     if (isSource && prevCv !== 'source-plans') {
       state.dimBeforeSource = state.cameraDim;
@@ -799,20 +808,11 @@ export function mountAppUI({
       } else if (sitePlanLayer.getVisibleIds().length === 0) {
         sitePlanLayer.showNearest(engine.controls.target.x, engine.controls.target.z);
       }
-      townLayer.setRoadsOnTop(state.roadsOnTop);
     } else if (!isSource && prevCv === 'source-plans') {
-      townLayer.setRoadsOnTop(false);
       setCameraDim(state.dimBeforeSource || '3d');
-    } else if (isSource) {
-      townLayer.setRoadsOnTop(state.roadsOnTop);
     }
 
-    const shouldFade = isSource && state.compareFade;
-    townLayer.setBuildingFade(shouldFade);
-    plotLayer.setBuildingFade(shouldFade);
-    if (gardenLayer) gardenLayer.setCompareFade(shouldFade);
-    if (buildingDetailsLayer) buildingDetailsLayer.setFade(shouldFade);
-
+    applyPlanAppearance(isSource);
     updateLayers();
 
     if (isSource) {
@@ -1086,13 +1086,16 @@ export function mountAppUI({
   }
 
   header.querySelector('#walk-start').onclick = () => {
-    if (state.conceptualView !== 'future') setConceptualView('future');
+    // Keep the map mode, visible sheets and projection intact for walk exit.
+    if (state.conceptualView === 'source-plans') applyPlanAppearance(false);
     const selected = resolveWalkTarget(plots, state.selectedPlotId);
     plotLayer.setVisualMode('natural');
     townLayer.setVisualMode('natural');
     walk.enter(selected, () => {
+      if (state.conceptualView === 'source-plans') applyPlanAppearance(true);
       plotLayer.setVisualMode(state.mode);
       townLayer.setVisualMode(state.mode);
+      header.querySelector('#walk-start').focus({ preventScroll: true });
     });
   };
   // --- Event Listeners ---

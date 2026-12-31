@@ -8,7 +8,7 @@ Keep the original delivery order. Continue independent UI/data work while leavin
 
 ### [#3](https://github.com/cenzwong/wixams-3d/issues/3) G1–G3 · Garden and parking evidence
 
-G1 queue checks pass. Keep the eight unresolved garden references in review. For G2, match the approved Cromwell schedule to BLDG-19/34 and obtain the private divider at 101/102. The Phase 2 draft cannot resolve Phase 1 identities. For G3, obtain the garage schedule for R8 319 and the boundary sheet for 156–170. Preserve six labelled bays at 320–322. A [third-party planning index](https://planindex.co.uk/planning-applications/central-bedfordshire/parish/houghton-conquest) surfaces R8 application CB/26/02261/DOC (condition 2 under CB/22/02553/RM) as granted. The [council record](https://plantech.centralbedfordshire.gov.uk/PLANTECH/DCWebPages/acolnetcgi.gov?ACTION=UNWRAP&RIPNAME=Root.PgeResultDetail&TheSystemkey=646423) returned HTTP 503 with an upstream connection timeout on two browser loads; its decision and drawings remain unavailable in this review. Treat the application as a retrieval lead, not geometry evidence. No geometry changed.
+G1 queue checks pass. Keep the eight unresolved garden references in review. For G2, match the approved Cromwell schedule to BLDG-19/34 and obtain the private divider at 101/102. The Phase 2 draft cannot resolve Phase 1 identities. For G3, obtain the garage schedule for R8 319 and the boundary sheet for 156–170. Preserve six labelled bays at 320–322. A [third-party planning index](https://planindex.co.uk/planning-applications/central-bedfordshire/parish/houghton-conquest) surfaces R8 application CB/26/02261/DOC (condition 2 under CB/22/02553/RM) as granted. The [council record](https://plantech.centralbedfordshire.gov.uk/PLANTECH/DCWebPages/acolnetcgi.gov?ACTION=UNWRAP&RIPNAME=Root.PgeResultDetail&TheSystemkey=646423) returned HTTP 503 with an upstream connection timeout on two browser loads; its decision and drawings remain unavailable in this review. Treat the application as a retrieval lead, not geometry evidence. A direct retry also returned HTTP 503. The [council guide](https://www.centralbedfordshire.gov.uk/planning-and-building/quick-guide-planning/knowing-about-planning-application-or-decision) identifies an alternative search by site address in My Central Bedfordshire. Obtain the condition decision and drawing schedule and check whether condition 2 even concerns layout before tracing. No geometry changed.
 
 - [ ] Attach the drawing number, revision, plot crosswalk and two zoom levels for each affected row. Check intersections and compare SVG and WebGL edges before release.
 
@@ -21,14 +21,14 @@ The Greenway trial worsened independent error from 2.16 to 4.25 m. Keep the exis
 
 ### [#5](https://github.com/cenzwong/wixams-3d/issues/5) N1–N2 · Navigation and street walk
 
-Shared Chromium fell back to SVG. Earlier SwiftShader checks covered walk entry and exit. Moving views still need review.
+[Browser evidence and clip](qa/source-plan-walk.md) cover the source-plan return fix and mobile panel change. SwiftShader is a software renderer. Physical GPU, touch, screen reader and continuous crossing checks remain open.
 
-- [ ] Run an automated WebGL route from 476 past 475 and back overhead, then repeat at Cromwell 118–123. Capture frames with plot edges on and off and verify camera and selection restoration. Record renderer and frame times.
-- [ ] Repeat town → Cromwell → Greenway → Tilia → Back → reset at 390 and 1440 px. Record physical touch and screen reader checks separately.
+- [x] Run an automated WebGL route from 476 past 475 and back overhead, then repeat at Cromwell 118–123. Capture frames with plot edges on and off and verify camera and selection restoration. Record renderer and frame times.
+- [x] Repeat town → Cromwell → Greenway → Tilia → Back → Forward → reload → reset → Back at 390 and 1440 px in SVG and software WebGL. Physical touch and screen reader checks remain separate.
 
 ### [#6](https://github.com/cenzwong/wixams-3d/issues/6) M1 · Publisher resources
 
-99 of 102 developer/type groups have links. One gap covers garages. The residential gaps are Oxford 605–606 and Falkirk 23–28.
+99 of 102 developer/type groups have links. One gap covers garages. The residential gaps are Oxford 605–606 and Falkirk 23–28. A [Plot 23 listing](qa/home-media-review-notes.md) supports the name only and does not resolve the plan conflict.
 
 - [ ] Match each to a local builder schedule with storeys and handedness. Track exterior and floor plan separately. Confirm rights before hosting images.
 - [ ] For 475–476 check entrance side, wall spans and roof against a local dimensioned drawing. Keep the Norbury model illustrative pending that match.

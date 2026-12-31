@@ -59,3 +59,13 @@ Sources:
 - [DWH Plot 32, Easthorpe maisonette](https://www.dwh.co.uk/new-homes/dev001897-willow-grove/plot-32-h751832/)
 - [Third-party Plot 27 Falkirk listing](https://new-builds.co.uk/properties/plot-27-davidwilson-dev001897-willow-grove-261995)
 - [Third-party Plot 26 flat listing](https://newhomesearch.co.uk/property/bedford/2-bedroom-flat-willow-grove-blo3pjv3yyz)
+
+## Willow Grove Plot 23 follow-up · 31 December 2026
+
+[NewHomeSearch](https://newhomesearch.co.uk/property/bedford/2-bedroom-flat-willow-grove-bes5q5bm876)
+indexes Plot 23 as a two-bedroom Wixams Falkirk flat and references a
+development brochure. The linked brochure could not be verified. The listing
+does not settle the earlier Stirling description or establish a layout for
+plots 24–28. Keep the plot group out of media and unit-rate calculations
+until a local schedule identifies each unit and its area basis. Check the
+publisher's rights for each image before hosting it.

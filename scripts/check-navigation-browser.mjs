@@ -1,12 +1,13 @@
-import { chromium } from 'playwright';
+import { createRequire } from 'node:module';
+const { chromium } = createRequire(import.meta.url)('playwright');
 import assert from 'node:assert/strict';
 
 const browser = await chromium.launch({
-  headless: true,
+  headless: true, executablePath: process.env.CHROMIUM,
   args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'],
 });
 try {
-  for (const viewport of [{ width: 390, height: 844 }, { width: 1440, height: 900 }]) {
+  for (const viewport of [{ width: 390, height: 844 }, { width: 1440, height: 844 }]) {
     for (const mode of ['svg', 'webgl']) {
       const mobile = viewport.width < 600;
       const context = await browser.newContext({ viewport, hasTouch: mobile });
@@ -43,6 +44,12 @@ try {
         const trail = page.locator(mode === 'svg' ? '#svg-location-trail' : '#location-trail');
         assert.ok((await trail.textContent()).includes('Cromwell Place'));
       }
+      await page.goBack();
+      await page.waitForFunction(selector => document.querySelector(selector)?.value === 'greenway-view',
+        mode === 'svg' ? '#svg-place' : '#location-picker');
+      await page.goForward();
+      await page.waitForFunction(selector => document.querySelector(selector)?.value === 'parcel-tilia-greenway-view',
+        mode === 'svg' ? '#svg-place' : '#location-picker');
       await page.reload({ waitUntil: 'domcontentloaded' });
       await picker.waitFor({ state: 'attached', timeout: 60000 });
       assert.equal(await picker.inputValue(), 'parcel-tilia-greenway-view');
@@ -62,7 +69,12 @@ try {
         await openPanel();
         assert.equal(await picker.inputValue(), 'parcel-tilia-greenway-view');
       }
+      if (mobile && mode === 'webgl') {
+        const panel = await page.locator('.detail-panel').boundingBox();
+        assert.ok(panel && panel.y > viewport.height / 2, 'Details cover the selected map centre');
+      }
       assert.deepEqual(errors, [], mode + ' page errors');
+      if (process.env.QA_DIR) await page.screenshot({path: `${process.env.QA_DIR}/${mode}-${viewport.width}.png`});
       await context.close();
       console.log('Navigation passed:', mode, viewport.width);
     }

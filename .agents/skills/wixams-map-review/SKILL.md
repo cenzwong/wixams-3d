@@ -141,3 +141,14 @@ record has one. Show advertised floor areas as “Reference area estimate” wit
 publisher basis and a safe HTTPS source link. Never imply that a listing
 area is verified internal area; preserve the areaReference versus
 internalAreaM2 distinction across both renderers.
+
+## Source-plan round trip
+
+Serve dist on 127.0.0.1:4173 after building. With Playwright available to Node,
+run scripts/check-navigation-browser.mjs and scripts/check-walk-browser.mjs
+with Node. Set CHROMIUM to a system executable if needed and QA_DIR to an
+existing screenshot directory. Check the mobile card against the centre of
+the map. Enter from a selected source sheet, hide overlays only for the walk,
+then restore the projection, selection and keyboard focus after revealing
+the UI. Compare each route with plot edges off and on. Report stepped input
+and SwiftShader frame intervals separately from physical device performance.

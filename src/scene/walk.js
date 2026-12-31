@@ -156,9 +156,9 @@ export function createWalk(engine,rig,plots,data,layers) {
     detail.restore();
     if(beacon) beacon.visible=true;
     restoreCamera();
-    restoreView();
     engine.controls.enabled=true;
     document.body.classList.remove('walking');
+    restoreView();
   }
   const [home,leave]=hud.querySelectorAll('.walk-head button');
   home.onclick=()=>spawn(plots.find(p=>p.id==='V2-BARRATT-476'));

@@ -1305,7 +1305,8 @@ body.is-clean-view .detail-panel {
     right: 10px;
     bottom: 88px;
     width: auto;
-    max-height: 52vh;
+    /* Leave the map target visible above the scrollable details. */
+    max-height: clamp(120px, calc(50dvh - 144px), 34dvh);
     z-index: 20;
   }
 
