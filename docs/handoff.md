@@ -42,6 +42,12 @@ current home list omitted plots 605–606 and Oxford, and a focused official
 domain search did not find a matching Oxford page. Keep those media links
 unassigned; the current feed's omission does not disprove the mapped plots.
 
+Documentation and the reusable map-review skill were updated in
+[8a7cce8](https://github.com/cenzwong/wixams-3d/commit/8a7cce811311bbe396265411d776187ece342910).
+Pages run [490](https://github.com/cenzwong/wixams-3d/actions/runs/52977278312)
+passed the reproducible data check, full test suite, build and deployment.
+No app, geometry or production evidence data changed.
+
 Documentation and evidence follow-up [d9d90f4](https://github.com/cenzwong/wixams-3d/commit/d9d90f4f45b46c75c0857c1cc4c566d25663d350)
 passed Pages run [488](https://github.com/cenzwong/wixams-3d/actions/runs/52975679042):
 data check, all 289 tests, build and deployment. No production data or geometry

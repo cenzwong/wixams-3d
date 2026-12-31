@@ -12,6 +12,8 @@ The official [council portal terms](https://www.centralbedfordshire.gov.uk/plann
 
 For M1, the current [Barratt Willow Grove page](https://www.barratthomes.co.uk/new-homes/dev001355-willow-grove/) was opened through ChatGPT Search. Its current available-home list did not include Oxford or plots 605–606, and targeted official-domain searches found no matching Oxford type page. This is a dated listing-page observation, not proof that the mapped homes do not exist; keep their exterior and floor-plan links unassigned.
 
+Documentation and reusable-skill update [8a7cce8](https://github.com/cenzwong/wixams-3d/commit/8a7cce811311bbe396265411d776187ece342910) passed Pages run [490](https://github.com/cenzwong/wixams-3d/actions/runs/52977278312): data check, full test suite, build and deployment. No geometry or production property/media data changed.
+
 Price-source label update [a71e717](https://github.com/cenzwong/wixams-3d/commit/a71e71786e5fbaf72129c17995c38626d4385d57) passed Pages run [52961780852](https://github.com/cenzwong/wixams-3d/actions/runs/52961780852) and navigation browser run [52961780830](https://github.com/cenzwong/wixams-3d/actions/runs/52961780830).
 
 The 13:07 N1/N2 regression refresh passed the built SVG fallback and WebGL
