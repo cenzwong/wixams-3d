@@ -1,3 +1,7 @@
+## N2 Cloud Chrome renderer limit · 2026-12-31 20:56:47 UTC
+
+A direct `dim=3d` URL rendered the SVG fallback at 1180 × 757. The page identified itself as “Wixams 2D”; Chrome logged WebGL context creation disabled (`GL_VENDOR = Disabled`). This browser cannot validate 3D walking or GPU performance. Keep those acceptance checks open. See [navigation review](qa/navigation-browser-review.md).
+
 ## N1 direct deployed SVG review · 31 December 2026, 20:49 UTC
 
 Checked the deployed site in Chrome at 1180 × 757. The SVG route navigated Whole town → Cromwell Place → Greenway View → Tilia, then selected Plot 129 · The Wickmere. Its card showed two bedrooms, an unknown price and the publisher/illustrative-plan note. Browser Back returned to the Tilia parcel and cleared selection; Whole Town reset removed the plot state. This used Playwright `selectOption` and browser history, not keyboard or physical touch. Mobile viewport, screen reader, WebGL and hardware GPU checks remain open. See [navigation review](qa/navigation-browser-review.md).

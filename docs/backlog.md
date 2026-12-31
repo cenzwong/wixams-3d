@@ -1,5 +1,9 @@
 # Wixams 3D backlog · 31 December 2026
 
+## N2 3D route renderer check · 2026-12-31 20:56:47 UTC
+
+Opening `dim=3d` in Cloud Chrome still displayed the SVG fallback. The browser reported WebGL context creation disabled, so no 3D walk was run. Keep WebGL, collision, moving-camera and hardware-GPU acceptance open; see the [renderer check](qa/navigation-browser-review.md).
+
 ## N1 live deployed SVG navigation · 31 December 2026, 20:49 UTC
 
 At 1180 × 757 in Chrome, the deployed SVG fallback completed Whole town → Cromwell Place → Greenway View → Tilia, opened Plot 129's detail card, then restored the parcel with browser Back and reset to Whole Town. The card fit the viewport and showed its publisher link and illustrative-plan caveat. This used Playwright selection automation; it does not verify keyboard, touch, screen readers, mobile rendering, WebGL or hardware GPU behavior. See the [live navigation review](qa/navigation-browser-review.md).

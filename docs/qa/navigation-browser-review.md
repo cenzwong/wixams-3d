@@ -156,3 +156,8 @@ run [28](https://github.com/cenzwong/wixams-3d/actions/runs/53022135407) passed.
 Opened the deployed source-plan URL in Chrome; the page rendered the SVG fallback at 1180 × 757. Selected Village 3 · Cromwell Place → Greenway View → Tilia Homes · Greenway View · Tilia. The breadcrumb tracked each location. The plot picker populated; selecting Plot 129 · The Wickmere opened a card with Tilia Homes, two bedrooms, an unknown price, the publisher brochure link, and the illustrative roof/elevation note. The town-scale labels and selected card fit in the observed viewport.
 
 Browser Back returned to the Tilia parcel and cleared the plot selection. The Whole Town button reset the URL and view to the town extent and removed the plot picker/card. This live check used Playwright `selectOption` and browser history. It was not a keyboard or physical-touch check. It did not test screen-reader behavior, a mobile viewport, WebGL, or hardware GPU rendering.
+
+
+## Requested 3D route renderer check · 2026-12-31 20:56:47 UTC
+
+Opened the deployed `#cv=source-plans&dim=3d` URL in Cloud Chrome at 1180 × 757. The accessibility tree and screenshot showed the “Wixams 2D Vector Map fallback”; the visible page title remained “Wixams 2D”. Console diagnostics reported that Three.js could not create a WebGL context (`GL_VENDOR = Disabled`) and then mounted the interactive SVG fallback. This browser therefore did not run a 3D scene or walking route. It is a Cloud Chrome capability limitation, not evidence of a site-side walk result. Leave WebGL collision, camera motion and hardware performance acceptance open.

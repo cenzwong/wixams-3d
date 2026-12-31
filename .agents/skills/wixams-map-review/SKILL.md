@@ -18,6 +18,10 @@ In the SVG fallback, toggling indicative plot edges verifies drawing visibility 
 restoration only. It cannot establish WebGL walk collisions or whether paths
 remain traversable; exercise those in a WebGL-enabled browser and keep the
 renderer explicit in the review note.
+A `dim=3d` URL does not prove that WebGL mounted. Record the actual renderer
+from the visible page and browser diagnostics. If context creation fails and
+the SVG fallback mounts, report it as an SVG check and do not count it as a
+walking or collision test.
 When inspecting a shared apartment or townhouse block, verify that selecting
 the block does not create private per-unit garden edges without a source
 crosswalk. Record the selected plot/block, `fences` URL state, viewport and
