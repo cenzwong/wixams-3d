@@ -1,3 +1,18 @@
+## G3 R8 parking evidence-count review · 31 December 2026, 19:15 UTC
+
+Reviewed plots 154 and 156–162 from the printed R8/R9 source sheet and the
+registered map. Eight model plots retain two numbered bays each (16 total).
+Plot 154 has one indicative garden; the other seven have none. Plot 155 has
+printed parking marks but no matching model parcel, so its bays stay
+unassigned and are excluded from linked totals. Added a paired context/detail
+view and a count regression; no geometry changed. The sheet revision remains
+unknown.
+
+Focused local R8 count tests passed (16/16) and the overlay structure test
+passed (1/1). Hosted full suite, data check, build and deployment are pending.
+See [R8 parking review](qa/r8-parking-source-review.md#r8-plots-154-and-156162)
+and [G3 plan](backlog.md).
+
 ## G2/G3 live garden-overlay verification · 31 December 2026, 19:06 UTC
 
 Updated WebGL and SVG so private garden fills and indicative edge strokes

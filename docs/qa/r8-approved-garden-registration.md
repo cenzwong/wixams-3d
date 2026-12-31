@@ -1,9 +1,0 @@
-# R8 gardens 160, 162 and 167 · approved-layout registration check
-
-Source: Bedford Borough [approved R8/R9 site layout](https://edrms.bedford.gov.uk/OpenDocument.aspx?id=E9brRnmhH7xnXvwU3rHhuQ%3d%3d&name=20+02603+MAR+V011B.pdf), drawing `WIXRP-MCB-ZB-ZZ-DR-A-0233`, revision P4 dated 19 July 2021, application `20/02603/MAR`. The drawing is 1:500 at A0 and is identified as approved in its title block. The saved image is `public/site-plans/david_wilson_barratt_r8_r9_approved.jpg`. Its local transform has 0.27 m fit RMSE, 0.50 m independent-check RMSE and a 0.96 m maximum check residual. The separate Barratt sales sheet used for the three garden traces has 5.92 m fit RMSE and 5.14 m independent-check RMSE.
-
-Overlaid current plot footprints and the three visible sales-sheet garden polygons on the approved sheet. Those polygons land across separate lot cells and building/garage footprints. The approved layout supports plot identity and layout context, but its notes direct landscape detail to separate drawings; it does not by itself establish finished fence or title limits. See the [before/after source overlay](r8-160-162-167-registration-review.svg).
-
-Withheld `GDN-R8-160`, `GDN-R8-162` and `GDN-R8-167` with reason `registration`. Their digitised sales-sheet traces remain in the generated QA data, and no replacement boundary was inferred. Other plots 157–159, 161, 163–166 and 168–170 already remain withheld after building/garage conflicts. The numbered parking records are independent and unchanged. Plot 156 still has no garden trace.
-
-To restore garden outlines, trace the individual plot cells from the approved layout or obtain its matching landscape/boundary drawing, retain held-out alignment checks, and verify wall attachment, garage clearance and shared edges. A mapped plan boundary remains illustrative and is not a legal title survey.
