@@ -1,6 +1,6 @@
 # Wixams 3D Digital Twin — Implementation Handoff
 
-## Source follow-up · 31 December 2026, 11:35 UTC
+## Source follow-up · 31 December 2026, 11:42 UTC
 
 Rechecked the official DWH pages for two listed five-bedroom plots and four
 listed three-bedroom plots; current plot prices and links are recorded in
@@ -16,8 +16,7 @@ site label. The direct council application-search page returned HTTP 403
 (CloudFront). No approved drawing or decision was retrieved, and no geometry
 changed. `npm run data:check`, all 286 tests, and `npm run build` passed for
 this documentation batch. No application code or data changed, so a new visual
-regression capture was not applicable; Pages run 470 remains the deployed UI
-baseline until this documentation commit deploys. Keep issues
+regression capture was not applicable. Pages run [472](https://github.com/cenzwong/wixams-3d/actions/runs/52958033929) passed the documentation commit deployment; the application and data bundle are unchanged. Keep issues
 [#3](https://github.com/cenzwong/wixams-3d/issues/3) and
 [#8](https://github.com/cenzwong/wixams-3d/issues/8) open for their outstanding
 evidence.
