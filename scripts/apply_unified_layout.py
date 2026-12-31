@@ -43,7 +43,7 @@ OBSERVED_DATE = "2026-12-22"
 
 def _abbey_type(name: str, bedrooms: int | None, slug: str, property_type: str = "House",
                 sales_status: str | None = None, asking_price: int | None = None,
-                sales_observed_at: str = "2026-12-30") -> dict:
+                sales_observed_at: str = "2026-12-30", observed_at: str = "2026-12-30") -> dict:
     url = f"https://www.abbeynewhomes.co.uk/developments/royal-gardens/housetypes/{slug}/"
     record = {
         "name": name,
@@ -51,6 +51,7 @@ def _abbey_type(name: str, bedrooms: int | None, slug: str, property_type: str =
         "url": url,
         "propertyType": property_type,
         "unitCount": 1,
+        "observedAt": observed_at,
     }
     if sales_status:
         record.update(salesStatus=sales_status, salesStatusRaw="Available" if sales_status == "available" else "Sold",
@@ -67,11 +68,15 @@ ABBEY_HOUSE_TYPE_EVIDENCE = {
     18: _abbey_type("The Stewart", 5, "rg-the-stewart", sales_status="available", asking_price=605000),
     19: _abbey_type("The Bower", 2, "rg-the-bower", "Coach House"),
     21: _abbey_type("The Wilton A", 2, "rg-the-wiltona"),
+    27: _abbey_type("The Gascoyne", 2, "rg-the-gascoyne", "Coach House", sales_status="sold",
+                    sales_observed_at="2026-12-31", observed_at="2026-12-31"),
     28: _abbey_type("The Usher A", 2, "rg-the-usher-a", sales_status="sold"),
     29: _abbey_type("The Usher A", 2, "rg-the-usher-a", sales_status="available", asking_price=365000,
                     sales_observed_at="2026-12-31"),
     30: _abbey_type("The Oxford", None, "rg-the-oxford"),
     33: _abbey_type("The Stewart", 5, "rg-the-stewart", sales_status="available", asking_price=600000),
+    39: _abbey_type("The Gascoyne", 2, "rg-the-gascoyne", "Coach House", sales_status="sold",
+                    sales_observed_at="2026-12-31", observed_at="2026-12-31"),
     60: _abbey_type("The Myrtle", 2, "rg-the-myrtle", "Apartments", sales_status="sold",
                     sales_observed_at="2026-12-31"),
     66: _abbey_type("The Stewart", 5, "rg-the-stewart", sales_status="sold"),
@@ -129,7 +134,7 @@ def enrich_abbey_source_identity(buildings: list[dict]) -> None:
             type_evidence = None
         building["houseTypeIdentityStatus"] = "developer_page_plot_match" if type_evidence else "not_mapped"
         building["houseTypeSourceUrl"] = type_evidence["url"] if type_evidence else None
-        building["houseTypeSourceObservedAt"] = "2026-12-30" if type_evidence else None
+        building["houseTypeSourceObservedAt"] = type_evidence.get("observedAt", "2026-12-30") if type_evidence else None
         if type_evidence:
             building["houseType"] = type_evidence["name"]
             building["bedrooms"] = type_evidence["bedrooms"]

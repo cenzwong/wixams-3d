@@ -275,7 +275,8 @@ def extract_raster_buildings(
 # 1) ABBEY ROYAL GARDENS — Exact Vector SVG Footprint Extraction!
 # ---------------------------------------------------------------------------
 def _abbey_type(name: str, bedrooms: int | None, slug: str, property_type: str = "House",
-                sales_status: str | None = None, asking_price: int | None = None) -> dict:
+                sales_status: str | None = None, asking_price: int | None = None,
+                sales_observed_at: str = "2026-12-30", observed_at: str = "2026-12-30") -> dict:
     url = f"https://www.abbeynewhomes.co.uk/developments/royal-gardens/housetypes/{slug}/"
     record = {
         "name": name,
@@ -283,10 +284,11 @@ def _abbey_type(name: str, bedrooms: int | None, slug: str, property_type: str =
         "url": url,
         "propertyType": property_type,
         "unitCount": 1,
+        "observedAt": observed_at,
     }
     if sales_status:
         record.update(salesStatus=sales_status, salesStatusRaw="Available" if sales_status == "available" else "Sold",
-                      salesObservedAt="2026-12-30")
+                      salesObservedAt=sales_observed_at)
     if asking_price:
         record.update(price=asking_price, priceFormatted=f"£{asking_price:,} asking",
                       priceBasis="listed_plot_price", priceSource="Abbey New Homes plot listing",
@@ -299,10 +301,14 @@ ABBEY_HOUSE_TYPE_EVIDENCE = {
     18: _abbey_type("The Stewart", 5, "rg-the-stewart", sales_status="available", asking_price=605000),
     19: _abbey_type("The Bower", 2, "rg-the-bower", "Coach House"),
     21: _abbey_type("The Wilton A", 2, "rg-the-wiltona"),
+    27: _abbey_type("The Gascoyne", 2, "rg-the-gascoyne", "Coach House", sales_status="sold",
+                    sales_observed_at="2026-12-31", observed_at="2026-12-31"),
     28: _abbey_type("The Usher A", 2, "rg-the-usher-a", sales_status="sold"),
     29: _abbey_type("The Usher A", 2, "rg-the-usher-a", sales_status="available", asking_price=365000),
     30: _abbey_type("The Oxford", None, "rg-the-oxford"),
     33: _abbey_type("The Stewart", 5, "rg-the-stewart", sales_status="available", asking_price=600000),
+    39: _abbey_type("The Gascoyne", 2, "rg-the-gascoyne", "Coach House", sales_status="sold",
+                    sales_observed_at="2026-12-31", observed_at="2026-12-31"),
     60: _abbey_type("The Myrtle", 2, "rg-the-myrtle", "Apartments"),
     66: _abbey_type("The Stewart", 5, "rg-the-stewart", sales_status="sold"),
     76: _abbey_type("The Wilton A", 2, "rg-the-wiltona"),
@@ -388,7 +394,7 @@ def parse_abbey_svg_buildings(svg_path: Path, tf_jpg: dict, jpg_w: int = 1243, j
                     "propertyType": ptype,
                     "bedrooms": mapped_type["bedrooms"] if mapped_type else None,
                     "houseTypeSourceUrl": mapped_type["url"] if mapped_type else None,
-                    "houseTypeSourceObservedAt": "2026-12-30" if mapped_type else None,
+                    "houseTypeSourceObservedAt": mapped_type.get("observedAt", "2026-12-30") if mapped_type else None,
                     "storeys": 3 if is_apt else 2,
                     "heightM": 10.2 if is_apt else 7.8,
                     "widthM": round(smin, 2),

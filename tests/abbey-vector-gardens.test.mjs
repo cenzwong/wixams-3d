@@ -24,6 +24,7 @@ test('Abbey SVG plot IDs and publisher plot-type matches are shown without ordin
   const plots = read('public/data/developer-plans.json').plots
     .filter(p => p.sitePlanId === 'v3-abbey-royal-gardens-svg');
   const plot29 = plots.find(p => p.plotNumber === '29');
+  const gascoyne = plots.filter(p => ['27','39'].includes(p.plotNumber));
   const grouped = plots.find(p => p.plotIdentityStatus === 'shared_outline_multiple_plot_ids');
   assert.ok(plot29);
   assert.notEqual(plot29.plotOutlineIndex, 29);
@@ -43,13 +44,19 @@ test('Abbey SVG plot IDs and publisher plot-type matches are shown without ordin
   assert.match(picker, />Plot 29 · The Usher A/);
   assert.match(picker, /Shared site-plan outline/);
   const mapped = plots.filter(p => p.houseTypeIdentityStatus === 'developer_page_plot_match');
-  assert.equal(mapped.length, 28);
-  assert.equal(mapped.filter(p => Number.isInteger(p.bedrooms)).length, 24);
+  assert.equal(mapped.length, 30);
+  assert.equal(mapped.filter(p => Number.isInteger(p.bedrooms)).length, 26);
+  assert.equal(gascoyne.length, 2);
+  assert.ok(gascoyne.every(p => p.houseType === 'The Gascoyne' && p.bedrooms === 2));
+  assert.ok(gascoyne.every(p => p.propertyType === 'Coach House' && p.salesStatus === 'sold'));
+  assert.ok(gascoyne.every(p => p.salesObservedAt === '2026-12-31' && p.price == null));
+  assert.ok(gascoyne.every(p => p.houseTypeSourceObservedAt === '2026-12-31'));
+  assert.ok(gascoyne.every(p => p.houseTypeSourceUrl === 'https://www.abbeynewhomes.co.uk/developments/royal-gardens/housetypes/rg-the-gascoyne/'));
   const bedroomResults = budgetResults(plots, {developer:'Abbey New Homes', bedrooms:'2'});
-  assert.equal(bedroomResults.rows.length, 11);
-  assert.equal(bedroomResults.unclassifiedBedrooms, 127);
+  assert.equal(bedroomResults.rows.length, 13);
+  assert.equal(bedroomResults.unclassifiedBedrooms, 125);
   assert.deepEqual(bedroomResults.rows.map(r => Number(r.plot.plotNumber)).sort((a,b) => a-b),
-    [19,21,28,29,60,76,116,119,121,129,134]);
+    [19,21,27,28,29,39,60,76,116,119,121,129,134]);
   const plot29Ask = bedroomResults.rows.find(r => r.plot.plotNumber === '29');
   assert.equal(plot29Ask.plot.price, 365000);
   assert.equal(plot29Ask.plot.priceBasis, 'listed_plot_price');

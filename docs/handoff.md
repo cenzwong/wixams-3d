@@ -727,3 +727,10 @@ page returns HTTP 403; no garden, road or plan geometry changed. S1 remains at
 zero qualifying transactions. M1 still needs a plot-linked plan and image
 rights. All six issues remain open pending their evidence/device acceptance
 criteria.
+
+
+## B1 / M1 · Abbey Gascoyne listing check · 31 December 2026
+
+The official [Gascoyne type page](https://www.abbeynewhomes.co.uk/developments/royal-gardens/housetypes/rg-the-gascoyne/) identifies a two-bedroom coach house and names Royal Gardens plots 27 and 39 as sold. The canonical generator now maps both plots to that type and dated status. The listing publishes no current asking price and no numeric whole-home floor area, so neither value was added. Keep these records out of the two-bedroom-flat estimate and £/ft² categories.
+
+M1 publisher links now cover 100 of 103 developer/type groups. Oxford 605–606 and Wixams Falkirk 23–28 remain residential resource gaps; the third unlinked group is garages. The Gascoyne page does not establish plot-specific elevation/handing or reuse permission. See the [area review](qa/area-and-block-review.md#abbey-gascoyne--current-publisher-check--31-december-2026) and the [home-media coverage report](qa/home-media-coverage.md).

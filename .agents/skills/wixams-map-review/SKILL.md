@@ -135,6 +135,7 @@ Reopen the exact named house-type page, record each explicitly named plot's
 status and observation date, and do not let a house or coach house satisfy a
 flat category. A sold status is not a price, and a named type's general price
 guide is not a plot asking price.
+Record property form independently from bedroom count: a coach house is not a flat, even when both have two bedrooms. Do not let sold coach houses satisfy an available two-bedroom-flat search or enter that category's price/rate estimate.
 When a ticket asks whether listings are currently available, reopen the exact
 first-party plot pages and record the observation date; do not describe an old
 feed snapshot as live availability. If the publisher states an area measurement

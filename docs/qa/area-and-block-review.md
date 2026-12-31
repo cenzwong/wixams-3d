@@ -183,3 +183,10 @@ listing set. Continue seeking matching listings from other builders.
 Five current first-party Tilia pages identify the exact mapped plot, type, bedroom count and asking price. The publisher also exposes a floor-area figure on each page. The pages do not state the measurement method or whether garage area is included. These values therefore remain areaReference entries that users can opt into, not internalAreaM2/verified unit areas. Dividing the ask by the advertised figure is only an indicative arithmetic rate.
 
 See the [plot-by-plot review](tilia-listing-price-review.md) for all five source URLs, dates and calculations. The budget panel's default remains verified area only. Reference mode labels the result as an estimate and keeps unknown-area records separate.
+
+
+## Abbey Gascoyne · current publisher check · 31 December 2026
+
+The official [The Gascoyne page](https://www.abbeynewhomes.co.uk/developments/royal-gardens/housetypes/rg-the-gascoyne/) describes a two-bedroom coach house and lists Royal Gardens plots 27 and 39 as sold. The mapped records now carry that exact house type, bedroom count, property form, sold status, observation date and source URL. The page gives no current asking price or numeric whole-home internal area, so both remain unknown. Coach houses are not included in the two-bedroom-flat price filter or rate calculations.
+
+The type page supports the type mapping; it does not prove each plot's elevation, handing or dimensions. Keep the source image and floor-plan resource as links only until plot matching and reuse rights are established.
