@@ -1,3 +1,16 @@
+## A1 repeated plot-number identity check · 31 December 2026, 20:20 UTC
+
+Compared matching plot numbers across the Barratt R8/R9, Barratt Parcel 3.1
+Phase 2 and DWH Parcel 3.1 Phase 2 records. Six sample pairs are 679–697 m
+apart or 881–890 m apart by current footprint centroid, with different
+sitePlanIds and stable IDs. The current records have no shared OSM building
+IDs or UPRNs for these samples. Added a regression against merging by number
+alone; no geometry changed. This does not resolve the independent seam-control
+or roof-schedule blockers.
+
+See the [A1 identity review](qa/remaining-alignment-evidence.md#reused-plot-numbers-across-plan-revisions)
+and [backlog](backlog.md). Hosted verification is pending.
+
 ## G3 R8 court evidence-count review · 31 December 2026, 20:20 UTC
 
 Reviewed plots 234–244 against the Barratt R8/R9 source sheet and registered

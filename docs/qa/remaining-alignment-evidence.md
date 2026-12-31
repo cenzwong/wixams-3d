@@ -82,6 +82,32 @@ Keep both affordable pairs flagged until original roof polygons or
 plot-specific controls establish the shared wall. Do not split or shift the
 block from this sales-plan crop alone.
 
+
+
+## Reused plot numbers across plan revisions
+
+The same printed number appears in different developer plans and is not a
+stable dwelling key. The six samples below have different stable IDs and
+sitePlanIds. Their current footprint-centroid separations are hundreds of
+metres, so merging these entries by plot number would join different model
+locations. None of the pairs has a shared OSM building ID or UPRN in the
+current records. These are source-record comparisons, not survey controls.
+
+| Printed number | R8/R9 record | Other plan record | Centroid separation |
+| ---: | --- | --- | ---: |
+| 245 | `V2-BARRATT-R8-245` | `V2-BARRATT-32B-245` | 679.4 m |
+| 246 | `V2-BARRATT-R8-246` | `V2-BARRATT-32B-246` | 686.4 m |
+| 247 | `V2-BARRATT-R8-247` | `V2-BARRATT-32B-247` | 696.8 m |
+| 217 | `V2-BARRATT-217` | `V2-DWH-31P2-6-P217` | 889.9 m |
+| 218 | `V2-BARRATT-218` | `V2-DWH-31P2-6-P218` | 881.1 m |
+| 219 | `V2-BARRATT-219` | `V2-DWH-31P2-10-P219` | 889.5 m |
+
+Added `tests/plan-identity.test.mjs` to preserve the six record pairs and
+require more than 500 m separation. Keep stable IDs and plan IDs in joins;
+plot-number-only merges are unsafe. This sample does not establish one active
+representation for every dwelling, resolve the four roof-pair flags, or
+replace independent registration controls. No geometry changed.
+
 ## Recheck
 
 Run `npm run data`, `npm test`, `npm run build` and `npm run data:check`. Inspect the matching source in the plan inspector at local zoom. Preserve shared junctions and verify Plot 476 remains connected. Record the source revision, control points, held-out errors and any changed flags. Revisit this note when new evidence arrives.
