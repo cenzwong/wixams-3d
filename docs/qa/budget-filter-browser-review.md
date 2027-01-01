@@ -67,7 +67,10 @@ At 1440 × 844 in SwiftShader WebGL, the Plot 165 detail card showed the same
 reference caveat and all three links, with no browser page errors. The source
 plan WebGL route does not expose the budget panel, so the interactive filter
 check was run on the SVG fallback. These local browser checks do not establish
-physical-device behavior or screen-reader support.
+physical-device behavior or screen-reader support. After Pages run [576](https://github.com/cenzwong/wixams-3d/actions/runs/53065777271)
+deployed successfully, the same Chromium check passed against the live Pages
+URL at both viewports; the mobile reference filter and desktop card rendered
+with no page errors.
 
 ![Plot 165 reference area card in mobile SVG](dwh-moreton-card-svg-390.png)
 
