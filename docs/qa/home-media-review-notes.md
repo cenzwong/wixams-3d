@@ -133,3 +133,8 @@ ChatGPT Search opened the official [Willow Grove page](https://www.dwh.co.uk/new
 ## DWH Plot 22 property-form evidence · 1 January 2027
 
 ChatGPT Search returned the exact first-party [DWH Plot 22 page](https://www.dwh.co.uk/new-homes/dev001897-willow-grove/plot-22-h751822/) as Easthorpe, two bedrooms, maisonette, sold. The page now redirects to the generic [Willow Grove overview](https://www.dwh.co.uk/new-homes/dev001897-willow-grove/), so use the indexed result as dated identity/type evidence only. Do not refresh its 25 December price/status snapshot, infer a whole-home area, or reuse the page images. The source link does not establish image rights or the exact elevation/floor-plan variant. The prepared mapping changes only the property form from House to Maisonette; media coverage remains unresolved.
+
+
+## DWH Plot 22 type correction published · 1 January 2027
+
+Commit [4ee3c95](https://github.com/cenzwong/wixams-3d/commit/4ee3c95902515f7f80d1a99902725f9ad58c384b) records the indexed first-party Plot 22 page as the source for the two-bedroom Easthorpe maisonette. The plot URL redirects to the overview today, so the change does not refresh availability or price and adds no area. The property-form change is deployed; no image or floor plan was copied. The page does not grant reuse permission or confirm an exact elevation variant. Pages run [53086050776](https://github.com/cenzwong/wixams-3d/actions/runs/53086050776) and browser checks [53086050761](https://github.com/cenzwong/wixams-3d/actions/runs/53086050761) passed.
