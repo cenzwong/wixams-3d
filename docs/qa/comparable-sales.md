@@ -135,3 +135,19 @@ The official table contains transaction IDs and UPRNs only. It provides a stable
 Next step: use these UPRNs only with a source that exposes a licensed unit-level EPC/address match, then confirm the apartment-number / mapped-plot relationship against an official ExtraCare schedule and verify tenure. Keep the estimator in its insufficient-data state until five distinct eligible full-market sales per group are independently matched. Do not infer a floor area or £/ft² from a block-level location.
 
 The CSV is [the November 2026 HMLR lookup file](https://price-paid-data.publicdata.landregistry.gov.uk/pp-uprn-lookup-nov-2026.csv). Attribution: Contains HM Land Registry data © Crown copyright and database right 30 December 2026. This data is licensed under the Open Government Licence v3.0. UPRNs contain OS data © Crown copyright and database rights 30 December 2026. This data is licensed under the Open Government Licence v3.0. When used with Price Paid address data, the separate PPD licensing conditions still apply.
+
+
+## Official EPC register cross-check · 1 January 2027
+
+The public [Energy Performance Certificate Register](https://www.gov.uk/find-energy-certificate) returns current unit-address certificates for the two Standard Price Paid Wixams Retirement Village candidates:
+
+| Apartment | EPC certificate | Property type | EPC total floor area | Certificate date |
+| --- | --- | --- | ---: | --- |
+| 214 · MK42 6ED | [0069-3823-7528-9721-9535](https://find-energy-certificate.service.gov.uk/energy-certificate/0069-3823-7528-9721-9535) | Top-floor flat | 71 m² | 28 February 2019 |
+| 247 · MK42 6ED | [8471-7732-6650-2273-5922](https://find-energy-certificate.service.gov.uk/energy-certificate/8471-7732-6650-2273-5922) | Mid-floor flat | 91 m² | 28 February 2019 |
+
+Each public certificate shows the exact apartment number and postcode, property form and an EPC “total floor area”. The visible certificate does not state bedroom count, unit tenure or the area measurement basis. These checks were matched by exact address/postcode; the EPC certificate page does not expose its UPRN, so this does not prove a transaction-ID → UPRN → EPC identifier join. Government guidance says EPC UPRNs may be missing, incorrect, non-unique or change over time, and flats are especially difficult to match. The EPC API requires a GOV.UK One Login bearer token.
+
+These ExtraCare retirement-village units are not GV-APT-HOLLINGFORD: that mapped record is Tilia Homes Greenway View’s shared nine-apartment block for plots 130–138 ([mapped plan data](https://github.com/cenzwong/wixams-3d/blob/main/public/data/developer-plans.json)). Do not assign either EPC area to that block or any other mapped plot. The figures are useful unit-level type/area evidence for the sales candidates, but they do not meet the bedrooms and tenure gates for comparable eligibility or the verified mapped-plot gate for B1 £/ft². No production sample or area filter changed.
+
+Sources: [EPC UPRN limitations](https://get-energy-performance-data.communities.gov.uk/guidance/unique-property-reference-numbers) · [EPC API access](https://get-energy-performance-data.communities.gov.uk/guidance/energy-certificate-data-apis).
