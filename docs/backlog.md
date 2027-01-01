@@ -1267,3 +1267,7 @@ A ChatGPT Search recheck found the [2 November 2021 Central Bedfordshire officer
 ## R8/R9 source access follow-up · 1 January 2027
 
 The [Bedford Borough application summary](https://publicaccess.bedford.gov.uk/online-applications/applicationDetails.do?activeTab=summary&keyVal=QJ9LC8CU03600) confirms related application 20/02603/MAR was granted on 5 November 2021 and exposes a Documents link to Bedford Borough's EDRMS. Opening that linked document index in Cloud Chrome returned the site's explicit Barracuda block (`HEADER_COUNT_EXCEEDED`). No further request was made to that host. This is a browser access limitation, not evidence that the documents are absent. The application is the cross-boundary 500-home case, not the separate CBC 56-plot approval 04695; its document schedule cannot close the R8/R9 scope gate. Continue from the council report's published sheet IDs and keep geometry unchanged until source sheets and a verified parcel crosswalk are available.
+
+## M1 · Plot 24 variant lead · 1 January 2027
+
+A now-off-market [OnTheMarket listing](https://www.onthemarket.com/details/19743291/) names Plot 24 / The Stirling as a two-bedroom apartment at Willow Grove. The tenure is unspecified and the publisher link goes to the development overview. This is a third-party lead only; no image, floor plan, price, type mapping or area was added. DWH's current feed does not identify plots 23–28. M1 remains open for the matching first-party schedule, exact local elevation/plan and confirmed image rights.
