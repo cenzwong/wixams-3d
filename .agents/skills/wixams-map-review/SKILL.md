@@ -391,3 +391,8 @@ For renderable garden rings, test interior intersections and containment against
 ## Council pack with a candidate plan sheet
 
 When a committee pack exposes the plan image itself, record the exact application, report date, proposed condition number, drawing number/revision, sheet title-block date, and the page’s schedule heading separately. A P4 title block beside a P3 schedule heading is a revision conflict until reconciled. An officer report and late sheet show recommended conditions, not necessarily the final decision. Keep an earlier reserved-matters case for part of the same parcel separate from a later neighboring permission; shared parcel names do not prove plot identity. Review late-sheet overrides such as deleted parking spaces and turning conditions against the base plan. Check any accuracy, no-consultation or financial-use disclaimer before using schedule values; never promote type-level Sq.ft figures to per-unit measured areas without a stated basis and exact plot crosswalk.
+
+
+## Budget sorting regression checks
+
+When filtering by budget and £/ft², keep exact and possible results separate and verify three things together: ascending and descending rate order, price order, and placement of unknown-area records after known-rate records. Use stable plot IDs as the tie-breaker. A unit-test pass verifies sorting logic; it does not replace rendered panel/list/map synchronization checks or device accessibility review.

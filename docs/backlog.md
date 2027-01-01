@@ -1,3 +1,7 @@
+## B1 · budget sorting regression · 1 January 2027
+
+Added coverage for ascending and descending £/ft² ordering, price ordering, and placing records with unknown unit area after records with known rates. The test commit [423f6b5](https://github.com/cenzwong/wixams-3d/commit/423f6b5806ec945f9c2d0aefb45fc31b8e898ddf) passed [Pages run 603](https://github.com/cenzwong/wixams-3d/actions/runs/53082022314): data check, test suite, build and deploy. This verifies the sorting function; combined live-panel, pin, device and assistive-technology acceptance remains open.
+
 ## R8/R9 decision-record recheck · 1 January 2027, 03:20 UTC
 
 Exact-reference ChatGPT Search queries for the final 04695/RM and 04133/RM notices and approved-plan lists returned no indexed results. A Bedford Borough query found only a housing-monitoring report. The open Central Bedfordshire browser record 646423 still returns an upstream connection timeout / HTTP 503. These failures do not establish that documents are absent; avoid repeating the same portal route unless it changes. No new approval, plot crosswalk or geometry evidence was obtained. Keep source-dependent gates open.

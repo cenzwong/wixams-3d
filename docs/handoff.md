@@ -1,3 +1,7 @@
+## B1 · budget sorting regression · 1 January 2027
+
+Added coverage for ascending and descending £/ft² ordering, price ordering, and placing records with unknown unit area after records with known rates. The test commit [423f6b5](https://github.com/cenzwong/wixams-3d/commit/423f6b5806ec945f9c2d0aefb45fc31b8e898ddf) passed [Pages run 603](https://github.com/cenzwong/wixams-3d/actions/runs/53082022314): data check, test suite, build and deploy. This verifies the sorting function; combined live-panel, pin, device and assistive-technology acceptance remains open.
+
 ## Decision-record search recheck · 1 January 2027, 03:20 UTC
 
 The search recheck docs commit [c33090b](https://github.com/cenzwong/wixams-3d/commit/c33090b208e82593075d202309def13ff5cf70b1) passed [Pages run 601](https://github.com/cenzwong/wixams-3d/actions/runs/53081610255), including data-check, tests/build and deployment.
