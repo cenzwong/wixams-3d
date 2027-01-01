@@ -1,3 +1,7 @@
+## G1 validation and renderer-parity criteria · 1 January 2027
+
+The passing [Pages workflow 636](https://github.com/cenzwong/wixams-3d/actions/runs/53148066030) includes garden regressions that withhold self-intersecting and degenerate rings, reject overlaps with other gardens/buildings and road centerlines, verify candidate/published overlays for a corner, terrace and shared block at context/detail zooms, and compare SVG vertices with the corresponding 3D garden mesh. These tests support the two issue #3 criteria now checked. No geometry changed. Plot-by-plot source/revision crosswalks and the remaining G2/G3 review rows are still open. See [garden review tests](../tests/garden-review.test.mjs), [renderer parity tests](../tests/plan-renderer-parity.test.mjs), and [garden overlay index](qa/garden-overlays/README.md).
+
 ## S1 and B1 regression criteria verified · 1 January 2027
 
 Pages workflow [635](https://github.com/cenzwong/wixams-3d/actions/runs/53147697161) on commit [0f74f1e](https://github.com/cenzwong/wixams-3d/commit/0f74f1ee4229de3d2f40a1117ec2e54a27abc567) passed build, the full test suite, reproducible data checks and deployment. The S1 fixture tests verify the four-versus-five threshold for two-bedroom flats and three- and five-bedroom houses, reject duplicate, stale, partial-share and unverified records, test development-first/Wixams fallback, and check the reported median and range against hand-calculated data. Those test criteria are complete; production still has zero eligible matched sales.
