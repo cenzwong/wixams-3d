@@ -401,3 +401,8 @@ When filtering by budget and £/ft², keep exact and possible results separate a
 ## Indexed first-party plot pages that redirect
 
 When ChatGPT Search returns an exact developer plot page but opening that URL redirects to a development overview, record the original plot URL, the date the indexed result was observed, and the redirect behavior. Use the indexed result only for exact stable identity or property-form fields it names. Do not treat it as a current availability or asking-price check; do not infer area, variant, image rights, or planning geometry from it. Keep each field tied to its own source and leave unsupported fields unchanged. When the indexed URL is also the URL on an older sales source record, preserve that older record and its observed date; append a separate type-only source entry instead of changing the sales observation date. If the search result reports crawl age, record that age so the observation date is not mistaken for source freshness. Test both source entries and assert that price, status, and area remain unchanged.
+
+
+## Sale-agreed listing leads
+
+Treat “SOLD STC”, “sale agreed” and “under offer” as marketing states. Preserve the advertised amount, listing status and observation date as asking evidence only; do not call it a completed sale or feed it to the HMLR comparable-sales estimator. A third-party listing size is not a mapped unit's verified internal area unless the listing is identity-matched and its measurement basis is clear; do not feed it to the £/ft² filter. Eligibility still requires a completed HMLR transaction, a distinct dwelling, matched address/UPRN and site-plan identity, verified bedrooms/property type and tenure, and the required five-sale sample.
