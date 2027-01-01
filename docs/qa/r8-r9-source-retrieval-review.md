@@ -66,3 +66,12 @@ A fresh ChatGPT Search pass opened the council-hosted committee-pack attachment 
 The 19 July 2021 P4 date is after the 22 April 2021 decision for CB/20/04695/RM. The PDF is now confirmed retrievable from the official committee-pack host, but neither its attachment to the separate committee pack nor its architectural title-block approval connects that revision to the approved-plan schedule for CB/20/04695/RM. It remains a candidate only. Do not transfer its plot labels or use it for R8/R9 footprints, roads, parking or garden boundaries until the signed decision notice or an approved-plan schedule confirms the exact sheet and revision.
 
 No geometry was traced or changed. The remaining blocker is approval and parcel-scope linkage, rather than access to this candidate PDF.
+
+
+## Council search scope recheck · 1 January 2027
+
+A fresh ChatGPT Search pass for CB/20/04695/RM and official council sources returned the [2 November 2021 committee report for CB/20/04133/RM](https://cms-centralbedfordshire-uk.azeusconvene.com/data/9bfdfb98-2f5d-4a26-b594-e0f1d628e014/parts/6.2%20Officer%20Committee%20Report%20DMC%2002.11.2021.pdf#page=4), which confirms the separate 56-plot CB/20/04695/RM decision on 22 April 2021. The report does not reproduce that case’s approved-plan schedule. Its page 9 states the Village 2 Design Code was approved in October 2015 and later amended for the school relocation; keep that framework distinct from the 04695 reserved-matters sheet list.
+
+The Council’s [current Wixams page](https://www.centralbedfordshire.gov.uk/current-major-developments/wixams) describes further Village 2 and Village 4 design-code work as under discussion and awaiting approval. It does not provide an approved revision or parcel drawings for the 2021 R8/R9 decision. A direct browser visit to the Council’s [planning search page](https://www.centralbedfordshire.gov.uk/planning-and-building/view-and-comment-planning-applications) returned a CloudFront 403 in this browser. This is a current access result for that browser session, not evidence that the application record or approval is absent.
+
+No signed 04695 decision notice, approved drawing schedule, exact plan sheet, independent control or plot crosswalk was retrieved. Keep R8/R9 garden, parking, road and footprint geometry unchanged. Record 0233 P4 only as the existing post-decision sketch lead; do not substitute the 04133 schedule or a design-code framework for the approved 04695 sheets.

@@ -1154,3 +1154,8 @@ Official register pages now confirm 214 Wixams Retirement Village as a top-floor
 ## Reusable evidence-join rule · 1 January 2027
 
 Updated the [map-review skill](../.agents/skills/wixams-map-review/SKILL.md) with a reproducible transaction / UPRN / EPC / mapped-plot check. It keeps HMLR lookup keys, EPC total floor area, bedroom count, tenure, plot identity and measurement basis as separate facts and preserves the cautions identified in the S1/B1 review. No sales or area data changed.
+
+
+## Council register access recheck · 1 January 2027
+
+ChatGPT Search again surfaced the official 04133 committee report, not an approved-sheet schedule for the separate CB/20/04695/RM decision. The report confirms 56 R8/R9 plots were approved on 22 April 2021 and says the 2015 Village 2 Design Code was later amended. The current CBC Wixams page describes further Village 2/Village 4 design-code work as under discussion. Opening the Council application-search page in Cloud Chrome returned a CloudFront 403; that is a browser access result only. No approved 04695 sheets or parcel crosswalk were found. Leave geometry unchanged. See [R8/R9 retrieval review](qa/r8-r9-source-retrieval-review.md).
