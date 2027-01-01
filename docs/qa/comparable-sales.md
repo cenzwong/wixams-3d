@@ -118,3 +118,20 @@ represents six units; no plot-level area is available for £/ft². See the
 ## ExtraCare tenure context recheck · 31 December 2026
 
 The current official [Wixams Village page](https://www.extracare.org.uk/villages/wixams/) continues to show example one- and two-bedroom apartments for full/shared ownership, with a two-bedroom example from £185,000 for a 50% share, and a separate market-rent example from £2,701 per month. It names no apartment number and does not link those example terms to apartments 141, 214 or 247 or to their HMLR transfers. This is category-level product context, not evidence of transaction tenure or full-market value. The three Standard Price Paid rows remain candidate leads only; the eligible comparable sample stays zero and the estimator remains in its insufficient-data state.
+
+
+## S1 · official UPRN lookup check · 1 January 2027
+
+HM Land Registry's current [Transaction unique identifier and UPRN Look Up Table](https://www.gov.uk/government/statistical-data-sets/transaction-unique-identifier-and-uprn-look-up-table-dataset) (November 2026 CSV, published 30 December) now supplies a UPRN for three previously reviewed Wixams Retirement Village transfers:
+
+| Apartment | PPD class | Transaction ID | UPRN |
+| --- | --- | --- | --- |
+| 214 · MK42 6ED | Standard Price Paid | 61A330B5-0A64-AA48-E063-4704A8C08FF8 | 10094798259 |
+| 247 · MK42 6ED | Standard Price Paid | 61A330B5-0A78-AA48-E063-4704A8C08FF8 | 10094073724 |
+| 234 · MK42 6ED | Additional Price Paid | 61A330B6-1CEB-AA48-E063-4704A8C08FF8 | 10094798246 |
+
+The official table contains transaction IDs and UPRNs only. It provides a stable join key, not the apartment address, bedroom count, area, unit tenure or a Wixams site-plan plot crosswalk. The transaction IDs for apartment 141 and the Thorne Close candidate do not occur in this November lookup file. Apartment 234 remains excluded as Additional Price Paid; 214 and 247 remain bedroom-mapped candidates only, pending a first-party unit schedule and unit-level full-market tenure confirmation. No candidate enters the production dataset and the eligible sample remains zero.
+
+Next step: use these UPRNs only with a source that exposes a licensed unit-level EPC/address match, then confirm the apartment-number / mapped-plot relationship against an official ExtraCare schedule and verify tenure. Keep the estimator in its insufficient-data state until five distinct eligible full-market sales per group are independently matched. Do not infer a floor area or £/ft² from a block-level location.
+
+The CSV is [the November 2026 HMLR lookup file](https://price-paid-data.publicdata.landregistry.gov.uk/pp-uprn-lookup-nov-2026.csv). Attribution: Contains HM Land Registry data © Crown copyright and database right 30 December 2026. This data is licensed under the Open Government Licence v3.0. UPRNs contain OS data © Crown copyright and database rights 30 December 2026. This data is licensed under the Open Government Licence v3.0. When used with Price Paid address data, the separate PPD licensing conditions still apply.
