@@ -1100,3 +1100,8 @@ A fresh search also reopened the official council-hosted candidate 0233 P4. The 
 ## Evidence checkpoint · 2027-01-01 · unresolved publisher media
 
 Third-party search surfaced a Plot 605 Oxford listing and Wixams Falkirk flat listings for plots 23–25 and 28. Their developer-site links and current publisher pages do not identify an exact Oxford/Falkirk image variant or grant reuse permission. Keep the groups unlinked and the images unassigned. The Plot 605 aggregator price conflicts with the current general Barratt Willow Grove range and carries Sold STC status, so it is not budget or completed-sale evidence. No price or media data changed. Review: [media notes](qa/home-media-review-notes.md#oxford-and-wixams-falkirk-media-cross-check--1-january-2027), [price notes](qa/willow-grove-price-range-review.md#plot-605-oxford-third-party-listing--1-january-2027).
+
+
+## Data-check recovery · 2027-01-01
+
+Pages [run #570](https://github.com/cenzwong/wixams-3d/actions/runs/53060420238) caught manual text appended to the generated `docs/qa/home-media-coverage.md`. Commit [47c02b8](https://github.com/cenzwong/wixams-3d/commit/47c02b8e3a41b2a2213ad9e3318cebbeb656bf0a) restored the generated report from the last clean tree; Pages [run #571](https://github.com/cenzwong/wixams-3d/actions/runs/53060587791) then passed data-check, build, tests and deployment. Put manual source notes in `docs/qa/home-media-review-notes.md`, backlog or handoff, and change the generator when the generated report itself needs a new field.

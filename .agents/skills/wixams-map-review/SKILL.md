@@ -335,3 +335,8 @@ A committee report can list recommended drawing numbers without establishing the
 ## Exact listing versus publisher media
 
 A third-party plot page can be a useful crosswalk lead when it names a development, plot and type. Follow its developer link and compare the exact plot, type, bedroom count and current page scope. If the official plot URL redirects to a general development page or the listed image alt/text names another type, record the discrepancy and leave the image/floor-plan mapping unassigned. An “Images: developer” label is attribution, not a reuse license; never substitute another variant's gallery image as if it were the mapped home.
+
+
+## Generated review reports
+
+Check whether a review report is generated before appending evidence. `docs/qa/home-media-coverage.md` is compared with regenerated output by the repository data-check; manual edits cause drift. Record human review findings in `docs/qa/home-media-review-notes.md`, backlog or handoff. Update the generator and verify the generated output only when the report's structure or data should change.
