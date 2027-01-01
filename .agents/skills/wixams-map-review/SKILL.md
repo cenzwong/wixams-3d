@@ -269,7 +269,7 @@ internalAreaM2 distinction across both renderers.
 
 ## Unavailable council source records
 
-When an official planning register cannot be read, log the UTC time, exact system key and URL, access surface, and the observed response. Distinguish a connection timeout from an HTTP error or a successfully read decision; neither a third-party index status nor a search result is the council decision or its approved drawing schedule. A failed search establishes only that the selected index returned no result. Keep affected garden, kerb, parking and road geometry unchanged until the approved drawing and plot/revision crosswalk are read. Continue independent work, and do not repeat an identical access attempt unless the endpoint or access conditions change.
+When an official planning register cannot be read, log the UTC time, exact system key and URL, access surface, and the observed response. Distinguish a connection timeout from an HTTP error or a successfully read decision; neither a third-party index status nor a search result is the council decision or its approved drawing schedule. A failed search establishes only that the selected index returned no result. Keep affected garden, kerb, parking and road geometry unchanged until the approved drawing and plot/revision crosswalk are read. Continue independent work, and do not repeat an identical access attempt unless the endpoint or access conditions change. A Council help page may identify an alternative route, but treat it as a navigation lead. Record the route's actual response separately; a 403 on guidance is not the underlying application decision, a drawing schedule or proof that documents are absent.
 
 ## First-party listing without a map join
 

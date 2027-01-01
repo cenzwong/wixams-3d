@@ -129,3 +129,8 @@ Cloud Chrome navigation to the Central Bedfordshire public viewer for CB/20/0413
 ## ChatGPT Search recheck · CB/26/00303/NMA · 1 January 2027
 
 The Plota page for [CB/26/00303/NMA](https://plota.co.uk/application/25xwfjel) reports approval on 31 March 2026 for garden-plan changes to plots 29–32 under CB/20/04133/RM. Its Council link resolves to Systemkey `644460`. ChatGPT Search could not open the official URL and reported it was not accessible via that tool. This is a separate observed access failure; it does not establish that the application or documents are absent. No decision attachment, plan image, drawing revision, parcel extent or plot-to-model-ID crosswalk was recovered. Keep the index description as a retrieval lead only and leave geometry unchanged.
+
+
+## Official Council guidance page access · 1 January 2027
+
+The Council's public guide says records can be searched by reference or address, or through My Maps under Planning Control. It says selecting the site and reference opens application details and documents. The live guide URL returned CloudFront HTTP 403 in Cloud Chrome; one reload repeated the same response. This is a browser access limitation on the guide, not evidence that an application or its documents are absent. No Council record or attachment was opened from this route. Do not treat the guide as drawing evidence or use its instructions as a verified 04695/RM crosswalk.
