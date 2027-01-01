@@ -325,7 +325,7 @@
       "parcelName": "Willow Grove · DWH R6–R7",
       "sitePlanId": "v2-dwh-willow-grove",
       "houseType": "Easthorpe",
-      "propertyType": "House",
+      "propertyType": "Maisonette",
       "bedrooms": 2,
       "storeys": 2,
       "heightM": 8,
@@ -353,7 +353,7 @@
         ]
       ],
       "planningStatus": "reserved_matters_approved",
-      "planningNote": "Digitised from Bedford Borough Council approved planning layout 20/02603/MAR (Willow Grove · DWH R6–R7). Crosswalked to DWH retail Plot 32 (Parcel R7, dev001897 snapshot 2026-12-25).",
+      "planningNote": "Digitised from Bedford Borough Council approved planning layout 20/02603/MAR (Willow Grove · DWH R6–R7). Crosswalked to DWH retail Plot 32 (Parcel R7, dev001897 snapshot 2026-12-25). Property form verified from the indexed DWH first-party Plot 32 page on 2027-01-01; exact URL now redirects, so sales fields were not refreshed.",
       "constructionStatus": "planned",
       "geometryConfidence": "verified_approved",
       "geometryAccuracy": "site_plan_gcp_aligned",
@@ -383,6 +383,12 @@
           "url": "https://www.dwh.co.uk/new-homes/dev001897-willow-grove/plot-32-h751832/",
           "quality": "developer_first_party",
           "observedAt": "2026-12-25"
+        },
+        {
+          "label": "David Wilson Homes — Willow Grove Plot 32 (indexed first-party page; redirects as of 2027-01-01)",
+          "url": "https://www.dwh.co.uk/new-homes/dev001897-willow-grove/plot-32-h751832/",
+          "quality": "developer_first_party",
+          "observedAt": "2027-01-01"
         }
       ],
       "lastVerified": "2026-12-25"

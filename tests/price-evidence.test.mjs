@@ -201,7 +201,35 @@ test('DWH Plot 22 keeps its indexed maisonette type separate from the dated sale
   assert.equal(p.salesObservedAt,'2026-12-25');
   assert.equal(p.lastVerified,'2026-12-25');
   assert.equal(p.salesStatus,'not_applicable');
+  assert.ok(raw.sources.some(s=>s.url==='https://www.dwh.co.uk/new-homes/dev001897-willow-grove/'&&s.observedAt==='2026-12-25'));
   assert.match(p.planningNote,/current availability and price were not refreshed/);
+});
+
+
+test('DWH Plot 32 records maisonette evidence without refreshing dated sales data',()=>{
+  const generated=JSON.parse(readFileSync('public/data/developer-plans.json','utf8')).plots;
+  const source=JSON.parse(readFileSync('data-src/digitised/dwh_digitised.json','utf8')).buildings;
+  const p=generated.find(row=>row.id==='V2-DWH-R6R7-14');
+  const raw=source.find(row=>row.id==='V2-DWH-R6R7-14');
+  const url='https://www.dwh.co.uk/new-homes/dev001897-willow-grove/plot-32-h751832/';
+  assert.ok(p);
+  assert.ok(raw);
+  for(const row of [p,raw]){
+    assert.equal(row.plotNumber,'32');
+    assert.equal(row.houseType,'Easthorpe');
+    assert.equal(row.bedrooms,2);
+    assert.equal(row.propertyType,'Maisonette');
+    assert.equal(row.urlToPlotPage,url);
+    assert.ok(row.sources.some(s=>s.url===url&&s.quality==='developer_first_party'&&s.observedAt==='2027-01-01'&&/indexed first-party page/.test(s.label)));
+    assert.equal(row.internalArea,undefined);
+    assert.equal(row.areaReference,undefined);
+  }
+  assert.ok(raw.sources.some(s=>s.url===url&&s.quality==='developer_first_party'&&s.observedAt==='2026-12-25'&&/live ISP/.test(s.label)));
+  assert.equal(p.salesObservedAt,'2026-12-25');
+  assert.equal(p.lastVerified,'2026-12-25');
+  assert.equal(p.salesStatus,'reserved');
+  assert.equal(p.price,285000);
+  assert.match(p.planningNote,/sales fields were not refreshed/);
 });
 
 

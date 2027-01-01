@@ -70,9 +70,9 @@ CURRENT_PLOT_PAGE_EVIDENCE: dict[tuple[str, str], dict] = {
     ("dwh-31-ph2", "165"): {"id": "V2-DWH-31P2-34", "houseType": "Moreton", "bedrooms": 5, "price": 835000, "unitCount": 1, "url": "https://www.dwh.co.uk/new-homes/dev001897-willow-grove/plot-165-h8833165/",},
 }
 
-# Exact plot identity and property form from a first-party indexed result.
-# The DWH plot URL redirects to the development page as of 2027-01-01, so
-# this entry updates the stable type only and does not refresh sales fields.
+# Exact plot identity and property form from first-party indexed results.
+# The DWH plot URLs redirect to the development page as of 2027-01-01, so
+# these entries update the stable type only and do not refresh sales fields.
 CURRENT_PLOT_TYPE_EVIDENCE: dict[tuple[str, str], dict] = {
     ("dwh-willow-grove", "22"): {
         "id": "V2-DWH-R6R7-10-P22",
@@ -81,6 +81,15 @@ CURRENT_PLOT_TYPE_EVIDENCE: dict[tuple[str, str], dict] = {
         "propertyType": "Maisonette",
         "unitCount": 1,
         "url": "https://www.dwh.co.uk/new-homes/dev001897-willow-grove/plot-22-h751822/",
+        "observedAt": "2027-01-01",
+    },
+    ("dwh-willow-grove", "32"): {
+        "id": "V2-DWH-R6R7-14",
+        "houseType": "Easthorpe",
+        "bedrooms": 2,
+        "propertyType": "Maisonette",
+        "unitCount": 1,
+        "url": "https://www.dwh.co.uk/new-homes/dev001897-willow-grove/plot-32-h751832/",
         "observedAt": "2027-01-01",
     },
 }
@@ -458,16 +467,27 @@ def apply_retail_fields(
             "observedAt": PLOT_PAGE_OBSERVED_DATE,
         })
     elif plot_type_evidence:
-        dwh_source = next((s for s in existing_sources if s.get("url") == dwh_url), None)
+        dwh_source = next((
+            s for s in existing_sources
+            if s.get("url") == dwh_url
+            and s.get("observedAt") == plot_type_evidence["observedAt"]
+            and "indexed first-party page" in (s.get("label") or "")
+        ), None)
         if dwh_source is None:
-            dwh_source = {}
+            dwh_source = {
+                "label": f"David Wilson Homes — Willow Grove Plot {pnum} (indexed first-party page; redirects as of {plot_type_evidence['observedAt']})",
+                "url": dwh_url,
+                "quality": "developer_first_party",
+                "observedAt": plot_type_evidence["observedAt"],
+            }
             existing_sources.append(dwh_source)
-        dwh_source.update({
-            "label": f"David Wilson Homes — Willow Grove Plot {pnum} (indexed first-party page; redirects as of {plot_type_evidence['observedAt']})",
-            "url": dwh_url,
-            "quality": "developer_first_party",
-            "observedAt": plot_type_evidence["observedAt"],
-        })
+        else:
+            dwh_source.update({
+                "label": f"David Wilson Homes — Willow Grove Plot {pnum} (indexed first-party page; redirects as of {plot_type_evidence['observedAt']})",
+                "url": dwh_url,
+                "quality": "developer_first_party",
+                "observedAt": plot_type_evidence["observedAt"],
+            })
     elif not any("dwh.co.uk" in (s.get("url") or "") for s in existing_sources):
         existing_sources.append({
             "label": f"David Wilson Homes — Willow Grove Plot {pnum} (dev001897 live ISP)",
