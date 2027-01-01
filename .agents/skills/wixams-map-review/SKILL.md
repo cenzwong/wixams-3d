@@ -376,3 +376,8 @@ Sources: [HMLR UPRN lookup](https://www.gov.uk/government/statistical-data-sets/
 ## Current publisher-feed omission rule
 
 When a first-party development page omits a mapped plot, record the URL, review date, exact listed scope and candidate IDs checked. Treat the result as a snapshot of the page's current sales feed only; search silence or omission does not prove that no historical publisher page, approved schedule or brochure exists. Keep exact type, variant, media and rights unassigned until a matching first-party resource is found.
+
+
+## Garden polygon validity
+
+Before rendering an indicative garden, require finite two-dimensional vertices, nonzero area, and no non-adjacent segment intersections. Withhold a malformed polygon and its fence edges together. Keep adjacent gardens' shared edges valid; geometry review for overlaps with neighboring gardens, roads and buildings is a separate check that needs spatial evidence and should not be inferred from polygon validity alone.

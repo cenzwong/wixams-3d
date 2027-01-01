@@ -72,3 +72,28 @@ test('both map interfaces expose indicative gardens and edges as opt-in', () => 
   assert.match(svg,/lawns\.setAttribute\('display', display\)/);
   assert.match(svg,/fenceToggle\.checked = hash\.get\('fences'\) === '1'/);
 });
+
+
+test('self-intersecting or degenerate garden rings are withheld from scene and fence edges', () => {
+  const details = reviewedSiteDetails({
+    gardens: [
+      {
+        id: 'valid-square', reviewStatus: 'indicative', plotId: 'P-1',
+        sourceSheet: 'approved-plan.jpg', pts: [[0, 0], [2, 0], [2, 2], [0, 2]],
+      },
+      {
+        id: 'bow-tie', reviewStatus: 'indicative', plotId: 'P-2',
+        sourceSheet: 'approved-plan.jpg', pts: [[0, 0], [2, 2], [0, 2], [2, 0]],
+      },
+      {
+        id: 'zero-area', reviewStatus: 'indicative', plotId: 'P-3',
+        sourceSheet: 'approved-plan.jpg', pts: [[0, 0], [1, 0], [2, 0]],
+      },
+    ],
+    fences: [
+      { reviewStatus: 'indicative', kind: 'timber_fence', p0: [0, 0], p1: [2, 2] },
+    ],
+  });
+  assert.deepEqual(details.gardens.map(g => g.id), ['valid-square']);
+  assert.deepEqual(details.fences, [], 'edges from withheld polygons are not rendered');
+});

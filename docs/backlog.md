@@ -1198,3 +1198,8 @@ ChatGPT Search again surfaced the official 04133 committee report, not an approv
 ## M1 · official DWH feed recheck · 1 January 2027
 
 The official [DWH Willow Grove page](https://www.dwh.co.uk/new-homes/dev001897-willow-grove/) currently lists plots 233, 231, 225, 188, 180, 162, 169, 224, 223, 60 and 165 as three- to five-bedroom houses. It omits the third-party Wixams Falkirk flat candidates 23–28. This narrows the current sales feed only and does not establish historical absence or an exact house type. Keep those media unmatched; M1 remains open. Evidence: [home-media review](qa/home-media-review-notes.md).
+
+
+## G1 · garden ring validity guard · 1 January 2027
+
+`reviewedSiteDetails` now withholds degenerate and self-intersecting garden rings from the scene; matching fence edges are withheld with them. A focused test covers a valid square, a bow-tie ring and a zero-area ring. A source-data audit found 363 renderable indicative polygons and zero invalid rings, so this guard changes no current map geometry. Garden-to-garden and garden-to-road/building overlap checks remain open, as do the source-revision and row-overlay acceptance checks.

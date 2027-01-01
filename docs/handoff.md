@@ -1163,3 +1163,8 @@ ChatGPT Search again surfaced the official 04133 committee report, not an approv
 ## M1 DWH current-feed recheck · 1 January 2027
 
 The official Willow Grove available-homes list now shows 11 current plots, all three- to five-bedroom houses, and no plots 23–28. This dated snapshot does not resolve historical Wixams Falkirk apartment identity, exact variant or media rights. M1 remains open and the catalogue stays unchanged. See [home-media review](qa/home-media-review-notes.md).
+
+
+## G1 garden validity guard · 1 January 2027
+
+The scene loader now rejects degenerate and self-intersecting garden rings, with a regression test that also confirms fence edges from withheld polygons stay out. The current renderable candidate set has 363 polygons and zero invalid rings, so no current geometry changed. Cross-layer overlap validation and row-by-row approved-source verification remain open.
