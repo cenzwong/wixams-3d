@@ -1225,3 +1225,9 @@ The official [DWH Willow Grove page](https://www.dwh.co.uk/new-homes/dev001897-w
 ## G1 · garden overlap regression checks · 1 January 2027
 
 Added regression checks for interior overlaps between renderable gardens, town-context building footprints and road centerlines. The predicate permits shared garden edges and rejects only interior crossings or containment. A source-data audit found zero conflicts across the 363 renderable candidates, so this batch changes no current boundary geometry. Road-edge buffers and source-approved boundary verification remain separate open checks.
+
+## DWH Plot 32 property-form evidence · 1 January 2027
+
+Commit [e78df7d](https://github.com/cenzwong/wixams-3d/commit/e78df7d27905f6dbe2ab5d21f3ccbda0e3cebb39) corrects DWH Willow Grove Plot 32 from House to Maisonette. The exact first-party [Plot 32 page](https://www.dwh.co.uk/new-homes/dev001897-willow-grove/plot-32-h751832/) appears in ChatGPT Search as a two-bedroom Easthorpe maisonette, but the index reports a crawl from about two months earlier and opening the exact URL redirects to the development overview. Treat this as type evidence only. The existing 2026-12-25 reserved status and £285,000 asking snapshot are preserved, with their original source record kept separately; no internal area, image, rights claim or geometry was added.
+
+Pages run [53088562506](https://github.com/cenzwong/wixams-3d/actions/runs/53088562506) and browser run [53088562559](https://github.com/cenzwong/wixams-3d/actions/runs/53088562559) passed. Issues [#6](https://github.com/cenzwong/wixams-3d/issues/6) and [#8](https://github.com/cenzwong/wixams-3d/issues/8) remain open for exact media variants and reuse rights, plot-specific measured area and tenure, comparable-sale coverage, and complete combined-filter/device acceptance. No garden, parking or road geometry changed.

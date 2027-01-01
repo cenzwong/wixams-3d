@@ -138,3 +138,10 @@ ChatGPT Search returned the exact first-party [DWH Plot 22 page](https://www.dwh
 ## DWH Plot 22 type correction published · 1 January 2027
 
 Commit [4ee3c95](https://github.com/cenzwong/wixams-3d/commit/4ee3c95902515f7f80d1a99902725f9ad58c384b) records the indexed first-party Plot 22 page as the source for the two-bedroom Easthorpe maisonette. The plot URL redirects to the overview today, so the change does not refresh availability or price and adds no area. The property-form change is deployed; no image or floor plan was copied. The page does not grant reuse permission or confirm an exact elevation variant. Pages run [53086050776](https://github.com/cenzwong/wixams-3d/actions/runs/53086050776) and browser checks [53086050761](https://github.com/cenzwong/wixams-3d/actions/runs/53086050761) passed.
+
+
+## DWH Plot 32 type correction published · 1 January 2027
+
+Commit [e78df7d](https://github.com/cenzwong/wixams-3d/commit/e78df7d27905f6dbe2ab5d21f3ccbda0e3cebb39) corrects Plot 32 from House to Maisonette from the indexed first-party [DWH Plot 32 page](https://www.dwh.co.uk/new-homes/dev001897-willow-grove/plot-32-h751832/). The result identifies the two-bedroom Easthorpe as a maisonette, but its search index reports a crawl about two months earlier and the exact URL currently redirects to the Willow Grove overview. This adds no exact elevation, floor-plan match or image reuse permission; leave the media variant unresolved and link to the publisher.
+
+The 25 December reservation and £285,000 asking snapshot remain dated to the original listing evidence. The newer type-only source is stored separately from the same-URL sales source. Pages run [53088562506](https://github.com/cenzwong/wixams-3d/actions/runs/53088562506) and browser run [53088562559](https://github.com/cenzwong/wixams-3d/actions/runs/53088562559) passed.
