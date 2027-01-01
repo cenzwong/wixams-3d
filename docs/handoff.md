@@ -1254,3 +1254,8 @@ A live Cloud Chrome keyboard check confirmed the deployed SVG developer picker c
 ## Candidate 0233 type/area schedule · 1 January 2027
 
 A focused ChatGPT Search pass exposed R8/R9 schedules in Council-hosted drawing 0233, including type names, bedrooms, tenure groups and type-level square-foot values. The drawing’s title block is P4 dated 19 July 2021, while its internal R8/R9 schedules are labelled P3 and dated before the 22 April 2021 decision; the 04133 report separately records 56 R8/R9 dwellings in CBC already approved under CB/20/04695/RM. This does not establish the 0233 P4 sheet or its broader cross-boundary schedules as the approved 04695 plan set or current-model plot crosswalk. Some types explicitly include garages and the source disclaims accuracy and Council consultation. Keep all type, area and geometry inputs unchanged. See [retrieval review](qa/r8-r9-source-retrieval-review.md), [media notes](qa/home-media-review-notes.md), and [area review](qa/area-and-block-review.md).
+
+
+## Live 3D-route fallback check · 1 January 2027
+
+Opened the deployed Tilia route with `dim=3d`: [exact route](https://cenzwong.github.io/wixams-3d/#cv=source-plans&dim=3d&place=parcel-tilia-greenway-view&proposed=1&fences=0). The accessibility tree identified the stage as “Wixams 2D Vector Map fallback” and the heading as “Wixams 2D”; no 3D walk controls appeared. This Cloud Chrome check confirms that the URL request alone does not establish a WebGL renderer or walking session. It is specific to this browser and does not establish physical-device or hardware GPU behavior. Keep N2 open for a real WebGL walk and moving-camera check.

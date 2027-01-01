@@ -437,3 +437,8 @@ A first-party developer site plan can support a candidate plot-label or parcel-c
 ## Type schedules in planning and marketing plans
 
 Treat a type schedule as a type-level lead until each plot is matched to the exact approved revision and model ID. A schedule’s “Sq.ft” field is not a verified internal area when its basis is unstated, some entries include garages, affordable variants may require customisation, or source accuracy is disclaimed. Keep those values out of `internalArea` and `areaReference` until the plot crosswalk and measurement scope are verified. Do not use a type/bedroom schedule to assign an exterior image, floor plan or elevation unless the exact variant and rights are separately supported.
+
+
+## Distinguish requested dimension from rendered mode
+
+When a URL requests `dim=3d`, inspect the live stage label and controls before reporting a 3D or walking check. The app may mount its SVG fallback instead. Record the exact route and actual renderer; absence of walk controls in a fallback session is a browser-specific limitation, not proof that a hardware GPU is unavailable or that the walk passes. Keep physical-device, hardware-WebGL and moving-camera acceptance distinct.
