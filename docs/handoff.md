@@ -1088,3 +1088,10 @@ Ticket #5 gains responsive layout evidence but remains open for physical touch, 
 A targeted ChatGPT Search pass found an official CBC committee report for CB/20/04133/RM. Its recommended condition 11 names site-layout sheets 0230–0233 P4, boundary/surface sheets 0237–0239 P4, parking sheets 0244–0246 P4, Garden Areas Plan 0247 P3 and Adaptable Highways Plan 0248 P3. The report separately says that 56 R8/R9 homes were approved earlier under CB/20/04695/RM; do not treat the 04133 schedule as the R8/R9 approval schedule. The actual drawings and signed notice remain unverified. Cloud Chrome reported a timeout at the cross-checked PlanTech key 646424 and a 403 at the Council register gateway. Full record: [R8/R9 source review](qa/r8-r9-source-retrieval-review.md).
 
 This provides a parcel-scope retrieval lead for #3 and #4 but no traceable geometry. Garden, parking, road and footprint data remain unchanged pending the final notice, actual drawing sheets and independent controls.
+
+
+## Continuation checkpoint · 2027-01-01 · mobile accessibility and source status
+
+Committed `f6cf5b1` adds focus transfer when opening mobile budget filters from a selected plot card, marks the restore cue as a polite status, and extends the 390 px keyboard regression. Navigation browser [run #33](https://github.com/cenzwong/wixams-3d/actions/runs/53059340973) and Pages [run #568](https://github.com/cenzwong/wixams-3d/actions/runs/53059340952) passed. A live 390 × 670 responsive SVG fallback review observed the budget cue and restored Plot 129 card. This does not establish screen-reader or physical-device behavior.
+
+A fresh search also reopened the official council-hosted candidate 0233 P4. The file itself marks its schedule as a sketch and says there was no planning-authority consultation; its P4 date postdates CB/20/04695/RM. Candidate access is confirmed, approval linkage is still missing. Keep R8/R9 geometry unchanged and retain #3/#4 as open. The complete distinction is in the [retrieval review](qa/r8-r9-source-retrieval-review.md#official-candidate-sheet-status-recheck--1-january-2027).

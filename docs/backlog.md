@@ -1120,3 +1120,14 @@ An official CBC committee report for CB/20/04133/RM lists recommended site-layou
 | #4 A1–A2 | The same recommended schedule names Adaptable Highways Plan -0248-D5-P3 and site-layout sheets. | No road alignment changed; the report and drawing IDs do not supply the plan geometry or independent controls. |
 
 Details and access responses: [R8/R9 source retrieval review](qa/r8-r9-source-retrieval-review.md). This pass found no evidence sufficient to alter the model.
+
+
+## Continuation checkpoint · 1 January 2027 · mobile budget keyboard flow
+
+On the deployed SVG fallback at 390 × 670 CSS pixels, Plot 129's card tucked away when Budget & results opened and returned when the panel closed. Navigation browser [run #33](https://github.com/cenzwong/wixams-3d/actions/runs/53059340973) passed at 390 × 844 and 1440 × 844. The mobile regression now opens the panel by keyboard from “Show matching plots”; it verifies focus moves from the hidden plot card to the budget summary and that the restore cue has `role=status` plus `aria-live=polite`. Pages [run #568](https://github.com/cenzwong/wixams-3d/actions/runs/53059340952) passed data-check, build, tests and deployment.
+
+Issue #5 N1/N2 remains open for actual screen-reader use, physical touch, GPU WebGL and moving-camera acceptance. The UI regression is responsive/browser evidence only.
+
+## R8/R9 candidate source recheck · 1 January 2027
+
+The CBC committee-pack attachment for site-layout drawing 0233 P4 is publicly retrievable. It labels its accommodation schedule as a sketch, disclaims accuracy and states that the planning authority was not consulted. The title block's P4 date is 19 July 2021, after the 22 April 2021 CB/20/04695/RM decision. This confirms the PDF is a useful retrieval lead but does not prove it is part of the approved schedule for the 56 R8/R9 plots. Issues #3 and #4 remain open for the signed decision notice/approved-plan list and exact parcel crosswalk; no garden, parking, road or footprint geometry changed. Evidence: [R8/R9 retrieval review](qa/r8-r9-source-retrieval-review.md#official-candidate-sheet-status-recheck--1-january-2027).

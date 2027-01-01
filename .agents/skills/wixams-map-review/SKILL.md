@@ -324,7 +324,7 @@ When a third-party application page exposes a Council portal link, compare its e
 
 ## Mobile budget panel and selected plot
 
-At narrow CSS viewports, inspect the selected plot card together with the expanded Budget & results panel. When the card is temporarily hidden to prevent overlap, verify that the budget panel explains where the details went and that closing the panel restores the same selected plot and its card. Record the exact responsive viewport and actual renderer; a `dim=3d` URL may still mount SVG fallback. Treat Chrome device emulation as layout evidence only, not physical-touch or screen-reader acceptance. Do not treat showing an area filter or reference-area option as proof that a plot has a verified internal area.
+At narrow CSS viewports, inspect the selected plot card together with the expanded Budget & results panel. When the card is temporarily hidden to prevent overlap, verify that the budget panel explains where the details went and that closing the panel restores the same selected plot and its card. Record the exact responsive viewport and actual renderer; a `dim=3d` URL may still mount SVG fallback. Treat Chrome device emulation as layout evidence only, not physical-touch or screen-reader acceptance. Do not treat showing an area filter or reference-area option as proof that a plot has a verified internal area. When “Show matching plots” opens the panel from inside that card, assert keyboard focus moves to the budget summary before the card is hidden. Expose the restore cue with `role="status"` and a polite live announcement; test its semantics in the browser workflow and keep real screen-reader acceptance separate.
 
 
 ## Adjacent planning-case scope

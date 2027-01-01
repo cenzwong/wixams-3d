@@ -57,3 +57,12 @@ The current browser retrieval of the previously cross-checked PlanTech key **646
 - [Official CBC committee report, recommended condition 11 schedule](https://cms-centralbedfordshire-uk.azeusconvene.com/data/9bfdfb98-2f5d-4a26-b594-e0f1d628e014/parts/6.2%20Officer%20Committee%20Report%20DMC%2002.11.2021.pdf#page=22)
 - [CBC planning register gateway](https://www.centralbedfordshire.gov.uk/planning-and-building/view-and-comment-planning-applications)
 - [Previously cross-checked PlanTech record key 646424](https://plantech.centralbedfordshire.gov.uk/PLANTECH/DCWebPages/acolnetcgi.gov?ACTION=UNWRAP&RIPNAME=Root.PgeResultDetail&TheSystemkey=646424)
+
+
+## Official candidate sheet status recheck · 1 January 2027
+
+A fresh ChatGPT Search pass opened the council-hosted committee-pack attachment [WIXRP-MCB-ZZ-ZZ-DR-A-0233](https://cms-centralbedfordshire-uk.azeusconvene.com/data/9bfdfb98-2f5d-4a26-b594-e0f1d628e014/parts/6.5%20WIXRP-MCB-ZZ-ZZ-DR-A-0233-D5-P4-Site%20layout%20Plan-Parcels%20R8-R9%20Revised%20-%2009.08.2021%20PP3%20%20SV.pdf). Its extracted first-page heading calls the accommodation schedule a “Sketch Layout / Site Layout P3”. The title block identifies drawing 0233, revision P4 dated 19 July 2021, at 1:500 @ A0. The schedule says it is based on site-plan information supplied by others, disclaims accuracy, and says no planning-authority consultation took place. “Approved by: POR” appears in the architect title block and does not establish council approval.
+
+The 19 July 2021 P4 date is after the 22 April 2021 decision for CB/20/04695/RM. The PDF is now confirmed retrievable from the official committee-pack host, but neither its attachment to the separate committee pack nor its architectural title-block approval connects that revision to the approved-plan schedule for CB/20/04695/RM. It remains a candidate only. Do not transfer its plot labels or use it for R8/R9 footprints, roads, parking or garden boundaries until the signed decision notice or an approved-plan schedule confirms the exact sheet and revision.
+
+No geometry was traced or changed. The remaining blocker is approval and parcel-scope linkage, rather than access to this candidate PDF.

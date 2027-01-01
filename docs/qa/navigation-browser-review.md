@@ -192,3 +192,12 @@ After Pages run [#565](https://github.com/cenzwong/wixams-3d/actions/runs/530565
 With Budget & results expanded, the selected-plot detail card was hidden so it no longer covered the budget filters. The panel displayed a short explanation that plot details return when the panel closes. Its controls and evidence labels remained readable; the current DWH R6–R7 view stated that it had no verified internal areas and that reference estimates are opt-in. Closing Budget & results restored the Plot 129 card with its two-bedroom label and unknown-price state.
 
 Navigation browser [run #32](https://github.com/cenzwong/wixams-3d/actions/runs/53056570584) passed its SVG/SwiftShader route checks and mobile hide/restore regression. Pages #565 passed data-check, tests, build and deployment. The live check is responsive emulation only; it does not establish physical touch, screen-reader use, or GPU-specific behavior. This UI change does not add plot area, tenure, price, or geometry evidence. N1/N2 and B1 remain open.
+
+
+## Mobile budget keyboard and live review · 1 January 2027
+
+The deployed source-plans route was opened in Chrome responsive emulation at 390 × 670 CSS pixels. The actual renderer was the SVG fallback despite the URL's `dim=3d` setting. With Tilia Homes · Greenway View · Tilia and Plot 129 selected, activating “Show matching plots” opened Budget & results, hid the plot card, and showed the restore cue. Closing the budget panel restored the same Plot 129 card. This live visual pass confirms the mobile layout and restoration behavior; the activation in this visual pass used the pointer.
+
+Navigation browser [run #33](https://github.com/cenzwong/wixams-3d/actions/runs/53059340973) passed at 390 × 844 and 1440 × 844. Its 390 px SVG check focuses “Show matching plots” and presses Enter, then asserts that the panel opens, the card hides, the note exposes `role=status` and `aria-live=polite`, and keyboard focus moves to the open Budget & results summary. It also checks that closing the panel restores the card, and covers opening/closing the panel directly from its summary. Pages [run #568](https://github.com/cenzwong/wixams-3d/actions/runs/53059340952) passed the data check, full test suite, build and deployment.
+
+This verifies responsive emulation and browser keyboard behavior. It does not verify a physical touch device or a screen reader. GPU WebGL and moving-camera acceptance remain separate.
