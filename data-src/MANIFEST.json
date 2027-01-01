@@ -12,10 +12,10 @@
     },
     {
       "path": "data-src/digitised/dwh_digitised.json",
-      "sha256": "7cb208e37f25df4797808e16a500778c5d0d28c63bfa004abc11b6ba7df3221b",
-      "bytes": 1238167,
+      "sha256": "b3e3ec9e4678c6db00903db4135ecc9d509a786e44bb779fb6b1324626f682d9",
+      "bytes": 1238290,
       "origin": "S2 (740e7403) / digitise_dwh_willow_grove.py",
-      "description": "Digitised DWH Willow Grove R6-R7, R1a (planned + built OSM), Parcel 3.1 Ph 1 & Ph 2 enriched with live dwh.co.uk dev001897 retail plots, prices & statuses; Barratt 2B north row and 528–532 court and 544–552 bend roof divisions checked against V41009-102-O. South edge registration and access road per V41009-102-O and Barratt 2B. DWH 1D plots 234–239 locally aligned to the shared 2B frontage. Blocks 596–601 and 609–611 traced on Barratt 2B. Blocks 583–585 and 586–587 traced on Barratt 2B. Blocks 554–556 traced on Barratt 2B.",
+      "description": "Digitised DWH Willow Grove R6-R7, R1a (planned + built OSM), Parcel 3.1 Ph 1 & Ph 2 enriched with live dwh.co.uk dev001897 retail plots, prices & statuses; Barratt 2B north row and 528–532 court and 544–552 bend roof divisions checked against V41009-102-O. South edge registration and access road per V41009-102-O and Barratt 2B. DWH 1D plots 234–239 locally aligned to the shared 2B frontage. Blocks 596–601 and 609–611 traced on Barratt 2B. Blocks 583–585 and 586–587 traced on Barratt 2B. Blocks 554–556 traced on Barratt 2B.; first-party indexed Plot 22 page identifies Easthorpe as a two-bedroom maisonette (page redirects as of 2027-01-01).",
       "licence": "Derivative of Bedford Borough Council approved planning layout 20/02603/MAR"
     },
     {

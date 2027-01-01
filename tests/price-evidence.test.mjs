@@ -162,6 +162,8 @@ test('current DWH first-party plot pages refresh only exact parcel and plot matc
     assert.doesNotMatch(p.planningNote,/unverified|snapshot 2026-12-25/i);
   }
   const plot165=generated.find(p=>p.id==='V2-DWH-31P2-34');
+  const plot165Source=JSON.parse(readFileSync('data-src/digitised/dwh_digitised.json','utf8')).buildings.find(p=>p.id==='V2-DWH-31P2-34');
+  assert.equal(plot165Source.unitCount,1);
   assert.equal(plot165.unitCount,1);
   assert.equal(plot165.internalArea,undefined);
   assert.equal(plot165.areaReference.min,2361);
@@ -176,6 +178,32 @@ test('current DWH first-party plot pages refresh only exact parcel and plot matc
   assert.equal(refRate.rate,835000/2361);
   assert.equal(budgetMatch({...plot165,unitCount:2},{maxRate:400,areaMode:'reference'}).status,'unknown');
 });
+
+
+test('DWH Plot 22 keeps its indexed maisonette type separate from the dated sales snapshot',()=>{
+  const generated=JSON.parse(readFileSync('public/data/developer-plans.json','utf8')).plots;
+  const source=JSON.parse(readFileSync('data-src/digitised/dwh_digitised.json','utf8')).buildings;
+  const p=generated.find(row=>row.id==='V2-DWH-R6R7-10-P22');
+  const raw=source.find(row=>row.id==='V2-DWH-R6R7-10-P22');
+  const url='https://www.dwh.co.uk/new-homes/dev001897-willow-grove/plot-22-h751822/';
+  assert.ok(p);
+  assert.ok(raw);
+  for(const row of [p,raw]){
+    assert.equal(row.plotNumber,'22');
+    assert.equal(row.houseType,'Easthorpe');
+    assert.equal(row.bedrooms,2);
+    assert.equal(row.propertyType,'Maisonette');
+    assert.equal(row.urlToPlotPage,url);
+    assert.ok(row.sources.some(s=>s.url===url&&s.quality==='developer_first_party'&&s.observedAt==='2027-01-01'));
+    assert.equal(row.internalArea,undefined);
+    assert.equal(row.areaReference,undefined);
+  }
+  assert.equal(p.salesObservedAt,'2026-12-25');
+  assert.equal(p.lastVerified,'2026-12-25');
+  assert.equal(p.salesStatus,'not_applicable');
+  assert.match(p.planningNote,/current availability and price were not refreshed/);
+});
+
 
 test('same-number DWH Plot 60 keeps the Parcel 3.1 Phase 2 record separate',()=>{
   const generated=JSON.parse(readFileSync('public/data/developer-plans.json','utf8')).plots;

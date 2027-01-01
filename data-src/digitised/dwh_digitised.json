@@ -15,7 +15,7 @@
       "propertyType": "House",
       "bedrooms": null,
       "storeys": 2,
-      "heightM": 8.0,
+      "heightM": 8,
       "widthM": 8.25,
       "depthM": 8.47,
       "orientationDeg": 24.9,
@@ -63,7 +63,7 @@
       "propertyType": "House",
       "bedrooms": null,
       "storeys": 2,
-      "heightM": 8.0,
+      "heightM": 8,
       "widthM": 4.69,
       "depthM": 5.93,
       "orientationDeg": 279.8,
@@ -111,7 +111,7 @@
       "propertyType": "House",
       "bedrooms": 5,
       "storeys": 2,
-      "heightM": 8.0,
+      "heightM": 8,
       "widthM": 6.27,
       "depthM": 9.52,
       "orientationDeg": 24.1,
@@ -128,7 +128,7 @@
         ],
         [
           -4.02,
-          -66.0
+          -66
         ],
         [
           -7.9,
@@ -184,7 +184,7 @@
       "propertyType": "House",
       "bedrooms": null,
       "storeys": 2,
-      "heightM": 8.0,
+      "heightM": 8,
       "widthM": 7.91,
       "depthM": 8.83,
       "orientationDeg": 20.1,
@@ -232,10 +232,10 @@
       "propertyType": "House",
       "bedrooms": null,
       "storeys": 2,
-      "heightM": 8.0,
+      "heightM": 8,
       "widthM": 4.22,
       "depthM": 6.27,
-      "orientationDeg": 283.0,
+      "orientationDeg": 283,
       "x": 104.67,
       "z": -63.29,
       "footprint": [
@@ -280,7 +280,7 @@
       "propertyType": "House",
       "bedrooms": null,
       "storeys": 2,
-      "heightM": 8.0,
+      "heightM": 8,
       "widthM": 8.04,
       "depthM": 8.53,
       "orientationDeg": 15.7,
@@ -328,7 +328,7 @@
       "propertyType": "House",
       "bedrooms": 2,
       "storeys": 2,
-      "heightM": 8.0,
+      "heightM": 8,
       "widthM": 8.87,
       "depthM": 9.37,
       "orientationDeg": 60.8,
@@ -402,7 +402,7 @@
       "propertyType": "House",
       "bedrooms": null,
       "storeys": 2,
-      "heightM": 8.0,
+      "heightM": 8,
       "widthM": 4.66,
       "depthM": 5.58,
       "orientationDeg": 248.4,
@@ -418,7 +418,7 @@
           -25.41
         ],
         [
-          147.0,
+          147,
           -30.6
         ],
         [
@@ -450,7 +450,7 @@
       "propertyType": "House",
       "bedrooms": 3,
       "storeys": 2,
-      "heightM": 8.0,
+      "heightM": 8,
       "widthM": 4.91,
       "depthM": 8.21,
       "orientationDeg": 80.4,
@@ -524,7 +524,7 @@
       "propertyType": "House",
       "bedrooms": 4,
       "storeys": 2,
-      "heightM": 8.0,
+      "heightM": 8,
       "widthM": 5.32,
       "depthM": 8.71,
       "orientationDeg": 65.1,
@@ -597,7 +597,7 @@
       "propertyType": "House",
       "bedrooms": null,
       "storeys": 2,
-      "heightM": 8.0,
+      "heightM": 8,
       "widthM": 5.49,
       "depthM": 8.68,
       "orientationDeg": 60.7,
@@ -665,7 +665,7 @@
       "propertyType": "House",
       "bedrooms": null,
       "storeys": 2,
-      "heightM": 8.0,
+      "heightM": 8,
       "widthM": 7.68,
       "depthM": 8.78,
       "orientationDeg": 60.7,
@@ -733,7 +733,7 @@
       "propertyType": "House",
       "bedrooms": null,
       "storeys": 2,
-      "heightM": 8.0,
+      "heightM": 8,
       "widthM": 7.58,
       "depthM": 8.78,
       "orientationDeg": 60.7,
@@ -741,7 +741,7 @@
       "z": -6.76,
       "footprint": [
         [
-          144.0,
+          144,
           -7.92
         ],
         [
@@ -801,7 +801,7 @@
       "propertyType": "House",
       "bedrooms": 4,
       "storeys": 2,
-      "heightM": 8.0,
+      "heightM": 8,
       "widthM": 7.94,
       "depthM": 8.32,
       "orientationDeg": 208.3,
@@ -875,7 +875,7 @@
       "propertyType": "House",
       "bedrooms": 5,
       "storeys": 2,
-      "heightM": 8.0,
+      "heightM": 8,
       "widthM": 8.14,
       "depthM": 9.27,
       "orientationDeg": 125.4,
@@ -949,7 +949,7 @@
       "propertyType": "House",
       "bedrooms": null,
       "storeys": 2,
-      "heightM": 8.0,
+      "heightM": 8,
       "widthM": 5.49,
       "depthM": 5.67,
       "orientationDeg": 34.1,
@@ -997,7 +997,7 @@
       "propertyType": "House",
       "bedrooms": null,
       "storeys": 2,
-      "heightM": 8.0,
+      "heightM": 8,
       "widthM": 5.78,
       "depthM": 9.18,
       "orientationDeg": 265.4,
@@ -1065,7 +1065,7 @@
       "propertyType": "House",
       "bedrooms": null,
       "storeys": 2,
-      "heightM": 8.0,
+      "heightM": 8,
       "widthM": 7.78,
       "depthM": 8.77,
       "orientationDeg": 32.6,
@@ -1133,7 +1133,7 @@
       "propertyType": "House",
       "bedrooms": null,
       "storeys": 2,
-      "heightM": 8.0,
+      "heightM": 8,
       "widthM": 5.72,
       "depthM": 5.85,
       "orientationDeg": 208.3,
@@ -1181,7 +1181,7 @@
       "propertyType": "House",
       "bedrooms": null,
       "storeys": 2,
-      "heightM": 8.0,
+      "heightM": 8,
       "widthM": 7.28,
       "depthM": 7.78,
       "orientationDeg": 60.8,
@@ -1249,7 +1249,7 @@
       "propertyType": "House",
       "bedrooms": null,
       "storeys": 2,
-      "heightM": 8.0,
+      "heightM": 8,
       "widthM": 7.77,
       "depthM": 8.68,
       "orientationDeg": 60.7,
@@ -1317,7 +1317,7 @@
       "propertyType": "House",
       "bedrooms": null,
       "storeys": 2,
-      "heightM": 8.0,
+      "heightM": 8,
       "widthM": 5.09,
       "depthM": 8.07,
       "orientationDeg": 60.8,
@@ -1385,7 +1385,7 @@
       "propertyType": "House",
       "bedrooms": null,
       "storeys": 2,
-      "heightM": 8.0,
+      "heightM": 8,
       "widthM": 5.33,
       "depthM": 8.46,
       "orientationDeg": 65.1,
@@ -1453,7 +1453,7 @@
       "propertyType": "House",
       "bedrooms": null,
       "storeys": 2,
-      "heightM": 8.0,
+      "heightM": 8,
       "widthM": 5.35,
       "depthM": 7.81,
       "orientationDeg": 46.7,
@@ -1521,7 +1521,7 @@
       "propertyType": "House",
       "bedrooms": null,
       "storeys": 2,
-      "heightM": 8.0,
+      "heightM": 8,
       "widthM": 5.38,
       "depthM": 6.98,
       "orientationDeg": 60.7,
@@ -1569,7 +1569,7 @@
       "propertyType": "House",
       "bedrooms": null,
       "storeys": 2,
-      "heightM": 8.0,
+      "heightM": 8,
       "widthM": 7.67,
       "depthM": 8.72,
       "orientationDeg": 65.1,
@@ -1637,10 +1637,10 @@
       "propertyType": "House",
       "bedrooms": null,
       "storeys": 2,
-      "heightM": 8.0,
+      "heightM": 8,
       "widthM": 5.16,
       "depthM": 7.74,
-      "orientationDeg": 148.0,
+      "orientationDeg": 148,
       "x": 144.3,
       "z": 35.75,
       "footprint": [
@@ -1705,7 +1705,7 @@
       "propertyType": "House",
       "bedrooms": null,
       "storeys": 2,
-      "heightM": 8.0,
+      "heightM": 8,
       "widthM": 6.38,
       "depthM": 11.16,
       "orientationDeg": 281.5,
@@ -1753,7 +1753,7 @@
       "propertyType": "House",
       "bedrooms": null,
       "storeys": 2,
-      "heightM": 8.0,
+      "heightM": 8,
       "widthM": 4.58,
       "depthM": 8.48,
       "orientationDeg": 32.6,
@@ -1774,7 +1774,7 @@
         ],
         [
           200.91,
-          49.0
+          49
         ]
       ],
       "planningStatus": "reserved_matters_approved",
@@ -1801,7 +1801,7 @@
       "propertyType": "House",
       "bedrooms": null,
       "storeys": 2,
-      "heightM": 8.0,
+      "heightM": 8,
       "widthM": 5.15,
       "depthM": 8.08,
       "orientationDeg": 163.2,
@@ -1869,7 +1869,7 @@
       "propertyType": "House",
       "bedrooms": null,
       "storeys": 2,
-      "heightM": 8.0,
+      "heightM": 8,
       "widthM": 5.58,
       "depthM": 5.69,
       "orientationDeg": 150.7,
@@ -1917,7 +1917,7 @@
       "propertyType": "House",
       "bedrooms": null,
       "storeys": 2,
-      "heightM": 8.0,
+      "heightM": 8,
       "widthM": 5.44,
       "depthM": 8.48,
       "orientationDeg": 59.2,
@@ -1985,7 +1985,7 @@
       "propertyType": "House",
       "bedrooms": null,
       "storeys": 2,
-      "heightM": 8.0,
+      "heightM": 8,
       "widthM": 5.24,
       "depthM": 5.81,
       "orientationDeg": 91.7,
@@ -2033,7 +2033,7 @@
       "propertyType": "House",
       "bedrooms": null,
       "storeys": 2,
-      "heightM": 8.0,
+      "heightM": 8,
       "widthM": 7.55,
       "depthM": 8.72,
       "orientationDeg": 91.7,
@@ -2046,7 +2046,7 @@
         ],
         [
           134.1,
-          66.0
+          66
         ],
         [
           133.87,
@@ -2101,7 +2101,7 @@
       "propertyType": "House",
       "bedrooms": null,
       "storeys": 2,
-      "heightM": 8.0,
+      "heightM": 8,
       "widthM": 5.4,
       "depthM": 5.57,
       "orientationDeg": 305.3,
@@ -2149,7 +2149,7 @@
       "propertyType": "House",
       "bedrooms": null,
       "storeys": 2,
-      "heightM": 8.0,
+      "heightM": 8,
       "widthM": 8.14,
       "depthM": 9.23,
       "orientationDeg": 14.7,
@@ -2217,7 +2217,7 @@
       "propertyType": "House",
       "bedrooms": null,
       "storeys": 2,
-      "heightM": 8.0,
+      "heightM": 8,
       "widthM": 4.94,
       "depthM": 5.52,
       "orientationDeg": 91.7,
@@ -2265,7 +2265,7 @@
       "propertyType": "House",
       "bedrooms": null,
       "storeys": 2,
-      "heightM": 8.0,
+      "heightM": 8,
       "widthM": 6.68,
       "depthM": 9.1,
       "orientationDeg": 206.4,
@@ -2313,10 +2313,10 @@
       "propertyType": "House",
       "bedrooms": null,
       "storeys": 2,
-      "heightM": 8.0,
+      "heightM": 8,
       "widthM": 8.1,
       "depthM": 9.12,
-      "orientationDeg": 13.0,
+      "orientationDeg": 13,
       "x": 122.31,
       "z": 101.08,
       "footprint": [
@@ -2381,7 +2381,7 @@
       "propertyType": "House",
       "bedrooms": null,
       "storeys": 2,
-      "heightM": 8.0,
+      "heightM": 8,
       "widthM": 5.45,
       "depthM": 5.49,
       "orientationDeg": 14.7,
@@ -2429,7 +2429,7 @@
       "propertyType": "House",
       "bedrooms": null,
       "storeys": 2,
-      "heightM": 8.0,
+      "heightM": 8,
       "widthM": 5.36,
       "depthM": 9.72,
       "orientationDeg": 14.2,
@@ -2477,10 +2477,10 @@
       "propertyType": "House",
       "bedrooms": null,
       "storeys": 2,
-      "heightM": 8.0,
+      "heightM": 8,
       "widthM": 5.67,
       "depthM": 9.43,
-      "orientationDeg": 17.0,
+      "orientationDeg": 17,
       "x": 194.71,
       "z": 110.19,
       "footprint": [
@@ -2545,7 +2545,7 @@
       "propertyType": "House",
       "bedrooms": null,
       "storeys": 2,
-      "heightM": 8.0,
+      "heightM": 8,
       "widthM": 4.19,
       "depthM": 13.21,
       "orientationDeg": 104.4,
@@ -2593,7 +2593,7 @@
       "propertyType": "House",
       "bedrooms": null,
       "storeys": 2,
-      "heightM": 8.0,
+      "heightM": 8,
       "widthM": 5.69,
       "depthM": 9.6,
       "orientationDeg": 25.7,
@@ -2661,7 +2661,7 @@
       "propertyType": "House",
       "bedrooms": null,
       "storeys": 2,
-      "heightM": 8.0,
+      "heightM": 8,
       "widthM": 4.15,
       "depthM": 8.43,
       "orientationDeg": 283.9,
@@ -2709,7 +2709,7 @@
       "propertyType": "House",
       "bedrooms": null,
       "storeys": 2,
-      "heightM": 8.0,
+      "heightM": 8,
       "widthM": 8.5,
       "depthM": 12.99,
       "orientationDeg": 14.9,
@@ -2757,7 +2757,7 @@
       "propertyType": "House",
       "bedrooms": null,
       "storeys": 2,
-      "heightM": 8.0,
+      "heightM": 8,
       "widthM": 5.47,
       "depthM": 5.81,
       "orientationDeg": 13.2,
@@ -2805,7 +2805,7 @@
       "propertyType": "House",
       "bedrooms": null,
       "storeys": 2,
-      "heightM": 8.0,
+      "heightM": 8,
       "widthM": 7.98,
       "depthM": 8.46,
       "orientationDeg": 15.9,
@@ -2853,12 +2853,12 @@
       "propertyType": "House",
       "bedrooms": null,
       "storeys": 2,
-      "heightM": 8.0,
+      "heightM": 8,
       "widthM": 7.32,
       "depthM": 9.62,
       "orientationDeg": 104.4,
       "x": 177.66,
-      "z": 160.0,
+      "z": 160,
       "footprint": [
         [
           173.91,
@@ -2901,7 +2901,7 @@
       "propertyType": "House",
       "bedrooms": null,
       "storeys": 2,
-      "heightM": 8.0,
+      "heightM": 8,
       "widthM": 8.22,
       "depthM": 9.22,
       "orientationDeg": 176.6,
@@ -2949,7 +2949,7 @@
       "propertyType": "House",
       "bedrooms": null,
       "storeys": 2,
-      "heightM": 8.0,
+      "heightM": 8,
       "widthM": 5.36,
       "depthM": 8.22,
       "orientationDeg": 13.2,
@@ -2997,7 +2997,7 @@
       "propertyType": "House",
       "bedrooms": null,
       "storeys": 2,
-      "heightM": 8.0,
+      "heightM": 8,
       "widthM": 7.39,
       "depthM": 9.59,
       "orientationDeg": 345.5,
@@ -3006,7 +3006,7 @@
       "footprint": [
         [
           110.96,
-          185.0
+          185
         ],
         [
           108.56,
@@ -3045,7 +3045,7 @@
       "propertyType": "House",
       "bedrooms": null,
       "storeys": 2,
-      "heightM": 8.0,
+      "heightM": 8,
       "widthM": 4.84,
       "depthM": 6.05,
       "orientationDeg": 328.2,
@@ -3093,7 +3093,7 @@
       "propertyType": "House",
       "bedrooms": null,
       "storeys": 2,
-      "heightM": 8.0,
+      "heightM": 8,
       "widthM": 4.28,
       "depthM": 6.2,
       "orientationDeg": 177.4,
@@ -3141,7 +3141,7 @@
       "propertyType": "House",
       "bedrooms": null,
       "storeys": 2,
-      "heightM": 8.0,
+      "heightM": 8,
       "widthM": 5.44,
       "depthM": 5.8,
       "orientationDeg": 63.6,
@@ -3189,7 +3189,7 @@
       "propertyType": "House",
       "bedrooms": null,
       "storeys": 2,
-      "heightM": 8.0,
+      "heightM": 8,
       "widthM": 5.37,
       "depthM": 9.02,
       "orientationDeg": 274.6,
@@ -3237,7 +3237,7 @@
       "propertyType": "House",
       "bedrooms": null,
       "storeys": 2,
-      "heightM": 8.0,
+      "heightM": 8,
       "widthM": 4.07,
       "depthM": 7.56,
       "orientationDeg": 91.8,
@@ -3285,7 +3285,7 @@
       "propertyType": "House",
       "bedrooms": null,
       "storeys": 2,
-      "heightM": 8.0,
+      "heightM": 8,
       "widthM": 5.35,
       "depthM": 5.75,
       "orientationDeg": 46.9,
@@ -3333,7 +3333,7 @@
       "propertyType": "House",
       "bedrooms": null,
       "storeys": 2,
-      "heightM": 8.0,
+      "heightM": 8,
       "widthM": 7.61,
       "depthM": 9.81,
       "orientationDeg": 105.9,
@@ -3381,7 +3381,7 @@
       "propertyType": "House",
       "bedrooms": null,
       "storeys": 2,
-      "heightM": 8.0,
+      "heightM": 8,
       "widthM": 7.81,
       "depthM": 9.05,
       "orientationDeg": 46.9,
@@ -3390,7 +3390,7 @@
       "footprint": [
         [
           128.14,
-          211.0
+          211
         ],
         [
           133.84,
@@ -3429,7 +3429,7 @@
       "propertyType": "House",
       "bedrooms": null,
       "storeys": 2,
-      "heightM": 8.0,
+      "heightM": 8,
       "widthM": 5.63,
       "depthM": 5.85,
       "orientationDeg": 40.5,
@@ -3477,7 +3477,7 @@
       "propertyType": "House",
       "bedrooms": null,
       "storeys": 2,
-      "heightM": 8.0,
+      "heightM": 8,
       "widthM": 7.89,
       "depthM": 9.19,
       "orientationDeg": 312.1,
@@ -3525,7 +3525,7 @@
       "propertyType": "House",
       "bedrooms": null,
       "storeys": 2,
-      "heightM": 8.0,
+      "heightM": 8,
       "widthM": 4.95,
       "depthM": 8.23,
       "orientationDeg": 46.8,
@@ -3534,7 +3534,7 @@
       "footprint": [
         [
           453.44,
-          338.0
+          338
         ],
         [
           459.44,
@@ -3625,7 +3625,7 @@
       "heightM": 7.4,
       "widthM": 4.59,
       "depthM": 8.63,
-      "orientationDeg": 274.0,
+      "orientationDeg": 274,
       "x": 248.36,
       "z": 55.39,
       "footprint": [
@@ -3822,7 +3822,7 @@
       "widthM": 4.56,
       "depthM": 8.53,
       "orientationDeg": 273.3,
-      "x": 265.0,
+      "x": 265,
       "z": 124.98,
       "footprint": [
         [
@@ -3994,7 +3994,7 @@
         ],
         [
           442.41,
-          135.0
+          135
         ],
         [
           441.52,
@@ -4099,7 +4099,7 @@
           222.49
         ],
         [
-          171.0,
+          171,
           228.66
         ],
         [
@@ -4824,7 +4824,7 @@
       "heightM": 7.4,
       "widthM": 4.65,
       "depthM": 8.52,
-      "orientationDeg": 139.0,
+      "orientationDeg": 139,
       "x": 479.67,
       "z": 312.55,
       "footprint": [
@@ -4842,7 +4842,7 @@
         ],
         [
           481.36,
-          308.0
+          308
         ]
       ],
       "osmBuildingId": 1501831311,
@@ -4873,7 +4873,7 @@
       "heightM": 7.4,
       "widthM": 4.63,
       "depthM": 8.52,
-      "orientationDeg": 49.0,
+      "orientationDeg": 49,
       "x": 482.71,
       "z": 316.05,
       "footprint": [
@@ -4922,7 +4922,7 @@
       "heightM": 7.4,
       "widthM": 4.66,
       "depthM": 8.66,
-      "orientationDeg": 50.0,
+      "orientationDeg": 50,
       "x": 475.48,
       "z": 307.7,
       "footprint": [
@@ -5020,7 +5020,7 @@
       "heightM": 5.4,
       "widthM": 9.01,
       "depthM": 9.71,
-      "orientationDeg": 295.0,
+      "orientationDeg": 295,
       "x": 212.38,
       "z": 247.4,
       "footprint": [
@@ -5517,7 +5517,7 @@
       "heightM": 7.4,
       "widthM": 9.03,
       "depthM": 9.7,
-      "orientationDeg": 195.0,
+      "orientationDeg": 195,
       "x": 269.05,
       "z": 274.7,
       "footprint": [
@@ -5633,7 +5633,7 @@
         ],
         [
           359.66,
-          300.0
+          300
         ]
       ],
       "osmBuildingId": 1501831404,
@@ -5713,7 +5713,7 @@
       "heightM": 5.4,
       "widthM": 4.37,
       "depthM": 8.53,
-      "orientationDeg": 195.0,
+      "orientationDeg": 195,
       "x": 211.8,
       "z": 205.5,
       "footprint": [
@@ -5762,7 +5762,7 @@
       "heightM": 5.4,
       "widthM": 4.57,
       "depthM": 8.53,
-      "orientationDeg": 195.0,
+      "orientationDeg": 195,
       "x": 209.45,
       "z": 214.23,
       "footprint": [
@@ -5866,7 +5866,7 @@
       "footprint": [
         [
           237.64,
-          199.0
+          199
         ],
         [
           236.97,
@@ -5964,7 +5964,7 @@
       "footprint": [
         [
           237.64,
-          199.0
+          199
         ],
         [
           246.08,
@@ -6073,7 +6073,7 @@
           173.29
         ],
         [
-          236.0,
+          236,
           181.73
         ]
       ],
@@ -6107,7 +6107,7 @@
       "depthM": 8.52,
       "orientationDeg": 7.5,
       "x": 247.78,
-      "z": 179.0,
+      "z": 179,
       "footprint": [
         [
           246.17,
@@ -6693,7 +6693,7 @@
       "heightM": 5.4,
       "widthM": 6.13,
       "depthM": 8.77,
-      "orientationDeg": 106.0,
+      "orientationDeg": 106,
       "x": 185.19,
       "z": 200.58,
       "footprint": [
@@ -6853,7 +6853,7 @@
           205.24
         ],
         [
-          411.0,
+          411,
           204.6
         ],
         [
@@ -7575,9 +7575,9 @@
       "heightM": 7.4,
       "widthM": 6.14,
       "depthM": 8.76,
-      "orientationDeg": 226.0,
+      "orientationDeg": 226,
       "x": 474.84,
-      "z": 345.0,
+      "z": 345,
       "footprint": [
         [
           480.09,
@@ -8704,7 +8704,7 @@
       "depthM": 8.29,
       "orientationDeg": 16.9,
       "x": 372.09,
-      "z": 278.0,
+      "z": 278,
       "footprint": [
         [
           375.48,
@@ -10777,7 +10777,7 @@
       "z": 243.2,
       "footprint": [
         [
-          367.0,
+          367,
           240.37
         ],
         [
@@ -10830,7 +10830,7 @@
           242.19
         ],
         [
-          367.0,
+          367,
           240.37
         ],
         [
@@ -10936,7 +10936,7 @@
           181.34
         ],
         [
-          320.0,
+          320,
           181.51
         ],
         [
@@ -11390,7 +11390,7 @@
       "depthM": 8.52,
       "orientationDeg": 76.2,
       "x": 404.14,
-      "z": 151.0,
+      "z": 151,
       "footprint": [
         [
           402.92,
@@ -11486,7 +11486,7 @@
       "heightM": 7.4,
       "widthM": 6.19,
       "depthM": 11.42,
-      "orientationDeg": 65.0,
+      "orientationDeg": 65,
       "x": 418.19,
       "z": 147.69,
       "footprint": [
@@ -11552,7 +11552,7 @@
           165.82
         ],
         [
-          -102.0,
+          -102,
           169.73
         ],
         [
@@ -11931,7 +11931,7 @@
       "z": 187.83,
       "footprint": [
         [
-          -152.0,
+          -152,
           182.6
         ],
         [
@@ -12174,7 +12174,7 @@
       "widthM": 10.44,
       "depthM": 11.51,
       "orientationDeg": 238.8,
-      "x": -179.0,
+      "x": -179,
       "z": 197.64,
       "footprint": [
         [
@@ -13128,7 +13128,7 @@
       "heightM": 11.2,
       "widthM": 16.52,
       "depthM": 20.79,
-      "orientationDeg": 43.0,
+      "orientationDeg": 43,
       "x": -280.63,
       "z": 229.36,
       "footprint": [
@@ -13182,7 +13182,7 @@
       "heightM": 7.4,
       "widthM": 11.73,
       "depthM": 19.97,
-      "orientationDeg": 238.0,
+      "orientationDeg": 238,
       "x": -223.83,
       "z": 234.54,
       "footprint": [
@@ -13483,7 +13483,7 @@
       "heightM": 8.4,
       "widthM": 10.17,
       "depthM": 10.72,
-      "orientationDeg": 231.0,
+      "orientationDeg": 231,
       "x": -40.17,
       "z": 252.78,
       "footprint": [
@@ -13557,7 +13557,7 @@
       "heightM": 8.4,
       "widthM": 9.15,
       "depthM": 10.17,
-      "orientationDeg": 113.0,
+      "orientationDeg": 113,
       "x": -98.19,
       "z": 260.28,
       "footprint": [
@@ -13738,7 +13738,7 @@
         ],
         [
           -255.81,
-          265.0
+          265
         ],
         [
           -260.16,
@@ -13776,7 +13776,7 @@
       "storeys": 2,
       "heightM": 8.4,
       "widthM": 6.42,
-      "depthM": 11.0,
+      "depthM": 11,
       "orientationDeg": 57.5,
       "x": -21.93,
       "z": 270.41,
@@ -14023,7 +14023,7 @@
       "heightM": 8.4,
       "widthM": 5.73,
       "depthM": 5.89,
-      "orientationDeg": 55.0,
+      "orientationDeg": 55,
       "x": -26.51,
       "z": 281.05,
       "footprint": [
@@ -14173,7 +14173,7 @@
       "heightM": 7.4,
       "widthM": 11.17,
       "depthM": 22.25,
-      "orientationDeg": 237.0,
+      "orientationDeg": 237,
       "x": -307.76,
       "z": 287.32,
       "footprint": [
@@ -15146,7 +15146,7 @@
       "storeys": 2,
       "heightM": 7.8,
       "widthM": 6.97,
-      "depthM": 10.0,
+      "depthM": 10,
       "orientationDeg": 148.8,
       "x": -300.22,
       "z": 321.84,
@@ -15519,7 +15519,7 @@
           324.46
         ],
         [
-          -385.0,
+          -385,
           321.07
         ],
         [
@@ -15926,7 +15926,7 @@
       "bedrooms": 4,
       "storeys": 2,
       "heightM": 8.4,
-      "widthM": 9.0,
+      "widthM": 9,
       "depthM": 10.24,
       "orientationDeg": 46.3,
       "x": 28.8,
@@ -16180,7 +16180,7 @@
       "footprint": [
         [
           -205.25,
-          359.0
+          359
         ],
         [
           -201.25,
@@ -16296,7 +16296,7 @@
       "heightM": 7.8,
       "widthM": 10.51,
       "depthM": 12.01,
-      "orientationDeg": 202.0,
+      "orientationDeg": 202,
       "x": -182.55,
       "z": 362.72,
       "footprint": [
@@ -16492,7 +16492,7 @@
       "heightM": 7.8,
       "widthM": 6.77,
       "depthM": 12.65,
-      "orientationDeg": 23.0,
+      "orientationDeg": 23,
       "x": -171.69,
       "z": 367.48,
       "footprint": [
@@ -16614,7 +16614,7 @@
       "heightM": 8.4,
       "widthM": 8.65,
       "depthM": 11.03,
-      "orientationDeg": 57.0,
+      "orientationDeg": 57,
       "x": 11.45,
       "z": 381.47,
       "footprint": [
@@ -16809,8 +16809,8 @@
       "storeys": 3,
       "heightM": 10.2,
       "widthM": 11.57,
-      "depthM": 20.0,
-      "orientationDeg": 57.0,
+      "depthM": 20,
+      "orientationDeg": 57,
       "x": 22.1,
       "z": 395.52,
       "footprint": [
@@ -16908,7 +16908,7 @@
       "heightM": 8.4,
       "widthM": 6.53,
       "depthM": 12.66,
-      "orientationDeg": 237.0,
+      "orientationDeg": 237,
       "x": -2.75,
       "z": 411.03,
       "footprint": [
@@ -17611,7 +17611,7 @@
       "heightM": 7.8,
       "widthM": 9.84,
       "depthM": 10.91,
-      "orientationDeg": 332.0,
+      "orientationDeg": 332,
       "x": -399.64,
       "z": 372.8,
       "footprint": [
@@ -19470,7 +19470,7 @@
       "footprint": [
         [
           -183.61,
-          428.0
+          428
         ],
         [
           -184.91,
@@ -19944,7 +19944,7 @@
       "heightM": 7.8,
       "widthM": 10.74,
       "depthM": 12.43,
-      "orientationDeg": 204.0,
+      "orientationDeg": 204,
       "x": -240.62,
       "z": 453.96,
       "footprint": [
@@ -19961,7 +19961,7 @@
           457.46
         ],
         [
-          -243.0,
+          -243,
           446.09
         ]
       ],
@@ -21329,7 +21329,7 @@
       "bedrooms": null,
       "storeys": 2,
       "heightM": 7.8,
-      "widthM": 9.0,
+      "widthM": 9,
       "depthM": 10.83,
       "orientationDeg": 264.5,
       "x": -402.22,
@@ -21465,7 +21465,7 @@
         ],
         [
           44.95,
-          494.0
+          494
         ]
       ],
       "planningStatus": "reserved_matters_approved",
@@ -21957,7 +21957,7 @@
         ],
         [
           -407.88,
-          502.0
+          502
         ]
       ],
       "planningStatus": "reserved_matters_approved",
@@ -22180,7 +22180,7 @@
       "heightM": 8.4,
       "widthM": 6.74,
       "depthM": 9.66,
-      "orientationDeg": 67.0,
+      "orientationDeg": 67,
       "x": 53.33,
       "z": 501.56,
       "footprint": [
@@ -22526,7 +22526,7 @@
         ],
         [
           -364.36,
-          504.0
+          504
         ]
       ],
       "planningStatus": "reserved_matters_approved",
@@ -22624,7 +22624,7 @@
       "heightM": 8.4,
       "widthM": 11.11,
       "depthM": 12.03,
-      "orientationDeg": 67.0,
+      "orientationDeg": 67,
       "x": 83.34,
       "z": 512.17,
       "footprint": [
@@ -22698,7 +22698,7 @@
       "heightM": 7.8,
       "widthM": 10.52,
       "depthM": 12.47,
-      "orientationDeg": 265.0,
+      "orientationDeg": 265,
       "x": -401.16,
       "z": 512.57,
       "footprint": [
@@ -22779,7 +22779,7 @@
           506.29
         ],
         [
-          -50.0,
+          -50,
           513.02
         ],
         [
@@ -23191,7 +23191,7 @@
       "heightM": 8.4,
       "widthM": 10.19,
       "depthM": 10.87,
-      "orientationDeg": 157.0,
+      "orientationDeg": 157,
       "x": 61.32,
       "z": 521.07,
       "footprint": [
@@ -23426,7 +23426,7 @@
       "heightM": 8.4,
       "widthM": 6.13,
       "depthM": 7.96,
-      "orientationDeg": 67.0,
+      "orientationDeg": 67,
       "x": 35.49,
       "z": 525.44,
       "footprint": [
@@ -23638,7 +23638,7 @@
       "heightM": 8.4,
       "widthM": 9.19,
       "depthM": 8.39,
-      "orientationDeg": 60.0,
+      "orientationDeg": 60,
       "x": -119.28,
       "z": 518.38,
       "footprint": [
@@ -23690,7 +23690,7 @@
       "heightM": 7.8,
       "widthM": 10.77,
       "depthM": 12.42,
-      "orientationDeg": 85.0,
+      "orientationDeg": 85,
       "x": -395.19,
       "z": 529.38,
       "footprint": [
@@ -23758,7 +23758,7 @@
       "heightM": 8.4,
       "widthM": 8.36,
       "depthM": 12.1,
-      "orientationDeg": 67.0,
+      "orientationDeg": 67,
       "x": 45.91,
       "z": 531.55,
       "footprint": [
@@ -23946,7 +23946,7 @@
       "widthM": 9.06,
       "depthM": 10.33,
       "orientationDeg": 337.6,
-      "x": -47.0,
+      "x": -47,
       "z": 536.43,
       "footprint": [
         [
@@ -24156,7 +24156,7 @@
       "storeys": 2,
       "heightM": 8.4,
       "widthM": 9.06,
-      "depthM": 9.0,
+      "depthM": 9,
       "orientationDeg": 59.8,
       "x": -109.19,
       "z": 527.62,
@@ -24209,7 +24209,7 @@
       "heightM": 8.4,
       "widthM": 8.81,
       "depthM": 10.11,
-      "orientationDeg": 337.0,
+      "orientationDeg": 337,
       "x": -57.51,
       "z": 540.05,
       "footprint": [
@@ -24257,7 +24257,7 @@
       "heightM": 8.4,
       "widthM": 6.05,
       "depthM": 7.44,
-      "orientationDeg": 67.0,
+      "orientationDeg": 67,
       "x": -8.41,
       "z": 543.28,
       "footprint": [
@@ -24357,7 +24357,7 @@
       "heightM": 8.4,
       "widthM": 8.96,
       "depthM": 10.19,
-      "orientationDeg": 67.0,
+      "orientationDeg": 67,
       "x": -68.9,
       "z": 545.88,
       "footprint": [
@@ -24810,7 +24810,7 @@
       "z": 555.88,
       "footprint": [
         [
-          -9.0,
+          -9,
           548.65
         ],
         [
@@ -24907,7 +24907,7 @@
       "footprint": [
         [
           -276.37,
-          556.0
+          556
         ],
         [
           -286.09,
@@ -24953,7 +24953,7 @@
       "heightM": 8.4,
       "widthM": 5.97,
       "depthM": 7.43,
-      "orientationDeg": 157.0,
+      "orientationDeg": 157,
       "x": -40.79,
       "z": 557.1,
       "footprint": [
@@ -25654,7 +25654,7 @@
         ],
         [
           -311.15,
-          576.0
+          576
         ],
         [
           -301.54,
@@ -25692,7 +25692,7 @@
       "heightM": 8.4,
       "widthM": 8.35,
       "depthM": 11.95,
-      "orientationDeg": 67.0,
+      "orientationDeg": 67,
       "x": -45.58,
       "z": 568.37,
       "footprint": [
@@ -25877,7 +25877,7 @@
           572.27
         ],
         [
-          -73.0,
+          -73,
           574.74
         ]
       ],
@@ -25976,7 +25976,7 @@
       "heightM": 8.4,
       "widthM": 6.75,
       "depthM": 8.58,
-      "orientationDeg": 247.0,
+      "orientationDeg": 247,
       "x": -112.11,
       "z": 572.41,
       "footprint": [
@@ -26044,7 +26044,7 @@
       "heightM": 7.8,
       "widthM": 5.71,
       "depthM": 8.41,
-      "orientationDeg": 181.0,
+      "orientationDeg": 181,
       "x": -196.1,
       "z": 566.3,
       "footprint": [
@@ -26495,7 +26495,7 @@
       "heightM": 8.4,
       "widthM": 5.99,
       "depthM": 7.51,
-      "orientationDeg": 337.0,
+      "orientationDeg": 337,
       "x": -135.69,
       "z": 582.75,
       "footprint": [
@@ -26543,7 +26543,7 @@
       "heightM": 7.8,
       "widthM": 8.81,
       "depthM": 11.1,
-      "orientationDeg": 4.0,
+      "orientationDeg": 4,
       "x": -394.16,
       "z": 585.88,
       "footprint": [
@@ -26611,7 +26611,7 @@
       "heightM": 7.8,
       "widthM": 8.23,
       "depthM": 10.41,
-      "orientationDeg": 184.0,
+      "orientationDeg": 184,
       "x": -364.81,
       "z": 586.47,
       "footprint": [
@@ -26679,7 +26679,7 @@
       "heightM": 7.8,
       "widthM": 8.18,
       "depthM": 9.38,
-      "orientationDeg": 7.0,
+      "orientationDeg": 7,
       "x": -315.73,
       "z": 586.42,
       "footprint": [
@@ -26883,7 +26883,7 @@
       "heightM": 8.4,
       "widthM": 5.98,
       "depthM": 7.44,
-      "orientationDeg": 67.0,
+      "orientationDeg": 67,
       "x": -114.95,
       "z": 588.47,
       "footprint": [
@@ -26931,7 +26931,7 @@
       "heightM": 8.4,
       "widthM": 10.19,
       "depthM": 12.1,
-      "orientationDeg": 157.0,
+      "orientationDeg": 157,
       "x": -104.77,
       "z": 591.77,
       "footprint": [
@@ -27141,7 +27141,7 @@
       "footprint": [
         [
           -378.88,
-          604.0
+          604
         ],
         [
           -376.31,
@@ -27251,7 +27251,7 @@
       "heightM": 8.4,
       "widthM": 5.97,
       "depthM": 7.43,
-      "orientationDeg": 67.0,
+      "orientationDeg": 67,
       "x": -130.87,
       "z": 595.47,
       "footprint": [
@@ -27365,7 +27365,7 @@
       "bedrooms": null,
       "storeys": 2,
       "heightM": 7.8,
-      "widthM": 6.0,
+      "widthM": 6,
       "depthM": 8.01,
       "orientationDeg": 94.6,
       "x": -385.49,
@@ -27373,7 +27373,7 @@
       "footprint": [
         [
           -389.24,
-          591.0
+          591
         ],
         [
           -381.26,
@@ -27483,7 +27483,7 @@
       "heightM": 8.4,
       "widthM": 10.81,
       "depthM": 12.48,
-      "orientationDeg": 247.0,
+      "orientationDeg": 247,
       "x": -118.79,
       "z": 600.5,
       "footprint": [
@@ -27551,7 +27551,7 @@
       "heightM": 8.4,
       "widthM": 5.9,
       "depthM": 7.51,
-      "orientationDeg": 157.0,
+      "orientationDeg": 157,
       "x": -146.9,
       "z": 602.32,
       "footprint": [
@@ -27646,7 +27646,7 @@
       "storeys": 2,
       "heightM": 7.8,
       "widthM": 6.01,
-      "depthM": 8.0,
+      "depthM": 8,
       "orientationDeg": 176.4,
       "x": -393.89,
       "z": 601.92,
@@ -28179,7 +28179,7 @@
       "heightM": 7.8,
       "widthM": 7.41,
       "depthM": 14.08,
-      "orientationDeg": 4.0,
+      "orientationDeg": 4,
       "x": -232.98,
       "z": 615.45,
       "footprint": [
@@ -28275,12 +28275,12 @@
       "heightM": 8.4,
       "widthM": 9.12,
       "depthM": 11.57,
-      "orientationDeg": 337.0,
+      "orientationDeg": 337,
       "x": -149.46,
       "z": 615.34,
       "footprint": [
         [
-          -153.0,
+          -153,
           621.8
         ],
         [
@@ -28623,7 +28623,7 @@
       "heightM": 7.8,
       "widthM": 10.02,
       "depthM": 12.94,
-      "orientationDeg": 202.0,
+      "orientationDeg": 202,
       "x": -294.68,
       "z": 619.36,
       "footprint": [
@@ -29082,7 +29082,7 @@
       "heightM": 7.8,
       "widthM": 9.24,
       "depthM": 13.5,
-      "orientationDeg": 94.0,
+      "orientationDeg": 94,
       "x": -261.32,
       "z": 626.36,
       "footprint": [
@@ -30819,10 +30819,10 @@
       "propertyType": "House",
       "bedrooms": null,
       "storeys": 2,
-      "heightM": 8.0,
+      "heightM": 8,
       "widthM": 5.15,
       "depthM": 8.14,
-      "orientationDeg": 117.0,
+      "orientationDeg": 117,
       "x": 241.34,
       "z": 76.16,
       "footprint": [
@@ -30887,10 +30887,10 @@
       "propertyType": "House",
       "bedrooms": null,
       "storeys": 2,
-      "heightM": 8.0,
+      "heightM": 8,
       "widthM": 5.15,
       "depthM": 8.14,
-      "orientationDeg": 117.0,
+      "orientationDeg": 117,
       "x": 246.06,
       "z": 78.57,
       "footprint": [
@@ -30955,7 +30955,7 @@
       "propertyType": "House",
       "bedrooms": null,
       "storeys": 2,
-      "heightM": 8.0,
+      "heightM": 8,
       "widthM": 3.01,
       "depthM": 4.11,
       "orientationDeg": 136.7,
@@ -31023,7 +31023,7 @@
       "propertyType": "House",
       "bedrooms": null,
       "storeys": 2,
-      "heightM": 8.0,
+      "heightM": 8,
       "widthM": 3.01,
       "depthM": 4.11,
       "orientationDeg": 136.7,
@@ -31091,10 +31091,10 @@
       "propertyType": "House",
       "bedrooms": null,
       "storeys": 2,
-      "heightM": 8.0,
+      "heightM": 8,
       "widthM": 4.6,
       "depthM": 7.63,
-      "orientationDeg": 30.0,
+      "orientationDeg": 30,
       "x": 206.98,
       "z": 58.95,
       "footprint": [
@@ -31159,10 +31159,10 @@
       "propertyType": "House",
       "bedrooms": null,
       "storeys": 2,
-      "heightM": 8.0,
+      "heightM": 8,
       "widthM": 4.6,
       "depthM": 7.64,
-      "orientationDeg": 30.0,
+      "orientationDeg": 30,
       "x": 211.09,
       "z": 61.32,
       "footprint": [
@@ -31227,7 +31227,7 @@
       "propertyType": "House",
       "bedrooms": null,
       "storeys": 2,
-      "heightM": 8.0,
+      "heightM": 8,
       "widthM": 3.49,
       "depthM": 5.78,
       "orientationDeg": 150.7,
@@ -31295,7 +31295,7 @@
       "propertyType": "House",
       "bedrooms": null,
       "storeys": 2,
-      "heightM": 8.0,
+      "heightM": 8,
       "widthM": 3.43,
       "depthM": 5.78,
       "orientationDeg": 150.7,
@@ -31363,7 +31363,7 @@
       "propertyType": "House",
       "bedrooms": 2,
       "storeys": 2,
-      "heightM": 8.0,
+      "heightM": 8,
       "widthM": 3.49,
       "depthM": 5.78,
       "orientationDeg": 150.7,
@@ -31508,7 +31508,7 @@
       "parcelName": "Willow Grove · DWH R6–R7",
       "sitePlanId": "v2-dwh-willow-grove",
       "houseType": "Easthorpe",
-      "propertyType": "House",
+      "propertyType": "Maisonette",
       "bedrooms": 2,
       "storeys": 3,
       "heightM": 10.2,
@@ -31536,7 +31536,7 @@
         ]
       ],
       "planningStatus": "reserved_matters_approved",
-      "planningNote": "Digitised from Bedford Borough Council approved planning layout 20/02603/MAR (Willow Grove · DWH R6–R7). Crosswalked to DWH retail Plot 22 (Parcel R7, dev001897 snapshot 2026-12-25).",
+      "planningNote": "Digitised from Bedford Borough Council approved planning layout 20/02603/MAR (Willow Grove · DWH R6–R7). Crosswalked to DWH retail Plot 22 (Parcel R7, dev001897 snapshot 2026-12-25). DWH indexed first-party Plot 22 page (observed 2027-01-01) calls the two-bedroom Easthorpe a maisonette; the exact page now redirects, so current availability and price were not refreshed.",
       "constructionStatus": "planned",
       "geometryConfidence": "verified_approved",
       "geometryAccuracy": "site_plan_gcp_aligned",
@@ -31565,9 +31565,16 @@
           "url": "https://www.dwh.co.uk/new-homes/dev001897-willow-grove/",
           "quality": "developer_first_party",
           "observedAt": "2026-12-25"
+        },
+        {
+          "label": "David Wilson Homes — Willow Grove Plot 22 (indexed first-party page; redirects as of 2027-01-01)",
+          "url": "https://www.dwh.co.uk/new-homes/dev001897-willow-grove/plot-22-h751822/",
+          "quality": "developer_first_party",
+          "observedAt": "2027-01-01"
         }
       ],
-      "lastVerified": "2026-12-25"
+      "lastVerified": "2026-12-25",
+      "urlToPlotPage": "https://www.dwh.co.uk/new-homes/dev001897-willow-grove/plot-22-h751822/"
     },
     {
       "id": "V2-DWH-R6R7-10-P21",
@@ -31657,7 +31664,7 @@
       "propertyType": "House",
       "bedrooms": 2,
       "storeys": 2,
-      "heightM": 8.0,
+      "heightM": 8,
       "widthM": 3.24,
       "depthM": 7.28,
       "orientationDeg": 42.8,
@@ -31731,7 +31738,7 @@
       "propertyType": "House",
       "bedrooms": 2,
       "storeys": 2,
-      "heightM": 8.0,
+      "heightM": 8,
       "widthM": 3.16,
       "depthM": 7.28,
       "orientationDeg": 42.8,
@@ -31805,7 +31812,7 @@
       "propertyType": "House",
       "bedrooms": 2,
       "storeys": 2,
-      "heightM": 8.0,
+      "heightM": 8,
       "widthM": 3.24,
       "depthM": 7.28,
       "orientationDeg": 42.8,
@@ -31879,10 +31886,10 @@
       "propertyType": "House",
       "bedrooms": 3,
       "storeys": 2,
-      "heightM": 8.0,
+      "heightM": 8,
       "widthM": 4.17,
       "depthM": 8.42,
-      "orientationDeg": 176.0,
+      "orientationDeg": 176,
       "x": 79.33,
       "z": -47.59,
       "footprint": [
@@ -31952,10 +31959,10 @@
       "propertyType": "House",
       "bedrooms": 3,
       "storeys": 2,
-      "heightM": 8.0,
+      "heightM": 8,
       "widthM": 4.17,
       "depthM": 8.42,
-      "orientationDeg": 176.0,
+      "orientationDeg": 176,
       "x": 79.63,
       "z": -43.3,
       "footprint": [
@@ -32025,7 +32032,7 @@
       "propertyType": "House",
       "bedrooms": null,
       "storeys": 2,
-      "heightM": 8.0,
+      "heightM": 8,
       "widthM": 5.12,
       "depthM": 7.66,
       "orientationDeg": 14.2,
@@ -32093,7 +32100,7 @@
       "propertyType": "House",
       "bedrooms": null,
       "storeys": 2,
-      "heightM": 8.0,
+      "heightM": 8,
       "widthM": 5.12,
       "depthM": 7.66,
       "orientationDeg": 14.2,
@@ -32161,7 +32168,7 @@
       "propertyType": "House",
       "bedrooms": 3,
       "storeys": 2,
-      "heightM": 8.0,
+      "heightM": 8,
       "widthM": 4.22,
       "depthM": 8.42,
       "orientationDeg": 23.5,
@@ -32234,7 +32241,7 @@
       "propertyType": "House",
       "bedrooms": null,
       "storeys": 2,
-      "heightM": 8.0,
+      "heightM": 8,
       "widthM": 4.22,
       "depthM": 8.42,
       "orientationDeg": 23.5,
@@ -32302,7 +32309,7 @@
       "propertyType": "House",
       "bedrooms": null,
       "storeys": 2,
-      "heightM": 8.0,
+      "heightM": 8,
       "widthM": 2.61,
       "depthM": 4.92,
       "orientationDeg": 141.4,
@@ -32370,7 +32377,7 @@
       "propertyType": "House",
       "bedrooms": null,
       "storeys": 2,
-      "heightM": 8.0,
+      "heightM": 8,
       "widthM": 2.61,
       "depthM": 4.92,
       "orientationDeg": 141.4,
@@ -32438,7 +32445,7 @@
       "propertyType": "House",
       "bedrooms": null,
       "storeys": 2,
-      "heightM": 8.0,
+      "heightM": 8,
       "widthM": 2.94,
       "depthM": 5.76,
       "orientationDeg": 46.7,
@@ -32506,7 +32513,7 @@
       "propertyType": "House",
       "bedrooms": null,
       "storeys": 2,
-      "heightM": 8.0,
+      "heightM": 8,
       "widthM": 2.89,
       "depthM": 5.76,
       "orientationDeg": 46.7,
@@ -32574,7 +32581,7 @@
       "propertyType": "House",
       "bedrooms": null,
       "storeys": 2,
-      "heightM": 8.0,
+      "heightM": 8,
       "widthM": 2.94,
       "depthM": 5.76,
       "orientationDeg": 46.7,
@@ -32642,7 +32649,7 @@
       "propertyType": "House",
       "bedrooms": null,
       "storeys": 2,
-      "heightM": 8.0,
+      "heightM": 8,
       "widthM": 4.25,
       "depthM": 7.88,
       "orientationDeg": 235.4,
@@ -32710,7 +32717,7 @@
       "propertyType": "House",
       "bedrooms": null,
       "storeys": 2,
-      "heightM": 8.0,
+      "heightM": 8,
       "widthM": 4.25,
       "depthM": 7.88,
       "orientationDeg": 235.4,
@@ -32778,7 +32785,7 @@
       "propertyType": "House",
       "bedrooms": null,
       "storeys": 2,
-      "heightM": 8.0,
+      "heightM": 8,
       "widthM": 2.49,
       "depthM": 5.25,
       "orientationDeg": 30.7,
@@ -32846,7 +32853,7 @@
       "propertyType": "House",
       "bedrooms": 4,
       "storeys": 2,
-      "heightM": 8.0,
+      "heightM": 8,
       "widthM": 2.43,
       "depthM": 5.26,
       "orientationDeg": 30.7,
@@ -32919,7 +32926,7 @@
       "propertyType": "House",
       "bedrooms": null,
       "storeys": 2,
-      "heightM": 8.0,
+      "heightM": 8,
       "widthM": 2.49,
       "depthM": 5.25,
       "orientationDeg": 30.7,
@@ -32987,7 +32994,7 @@
       "propertyType": "House",
       "bedrooms": null,
       "storeys": 2,
-      "heightM": 8.0,
+      "heightM": 8,
       "widthM": 4.19,
       "depthM": 5.4,
       "orientationDeg": 59.2,
@@ -33055,7 +33062,7 @@
       "propertyType": "House",
       "bedrooms": null,
       "storeys": 2,
-      "heightM": 8.0,
+      "heightM": 8,
       "widthM": 4.19,
       "depthM": 5.4,
       "orientationDeg": 59.2,
@@ -33123,7 +33130,7 @@
       "propertyType": "House",
       "bedrooms": null,
       "storeys": 2,
-      "heightM": 8.0,
+      "heightM": 8,
       "widthM": 4.15,
       "depthM": 8.24,
       "orientationDeg": 14.7,
@@ -33191,7 +33198,7 @@
       "propertyType": "House",
       "bedrooms": null,
       "storeys": 2,
-      "heightM": 8.0,
+      "heightM": 8,
       "widthM": 4.15,
       "depthM": 8.24,
       "orientationDeg": 14.7,
@@ -33204,7 +33211,7 @@
         ],
         [
           124.71,
-          114.0
+          114
         ],
         [
           122.62,
@@ -33259,10 +33266,10 @@
       "propertyType": "House",
       "bedrooms": null,
       "storeys": 2,
-      "heightM": 8.0,
+      "heightM": 8,
       "widthM": 4.74,
       "depthM": 7.6,
-      "orientationDeg": 30.0,
+      "orientationDeg": 30,
       "x": 187.95,
       "z": 78.59,
       "footprint": [
@@ -33279,7 +33286,7 @@
           83.07
         ],
         [
-          184.0,
+          184,
           80.7
         ]
       ],
@@ -33327,10 +33334,10 @@
       "propertyType": "House",
       "bedrooms": null,
       "storeys": 2,
-      "heightM": 8.0,
+      "heightM": 8,
       "widthM": 4.74,
       "depthM": 7.61,
-      "orientationDeg": 30.0,
+      "orientationDeg": 30,
       "x": 192.17,
       "z": 81.03,
       "footprint": [
@@ -33395,7 +33402,7 @@
       "propertyType": "House",
       "bedrooms": null,
       "storeys": 2,
-      "heightM": 8.0,
+      "heightM": 8,
       "widthM": 3.8,
       "depthM": 6.65,
       "orientationDeg": 119.6,
@@ -33463,7 +33470,7 @@
       "propertyType": "House",
       "bedrooms": null,
       "storeys": 2,
-      "heightM": 8.0,
+      "heightM": 8,
       "widthM": 3.74,
       "depthM": 6.65,
       "orientationDeg": 119.6,
@@ -33531,7 +33538,7 @@
       "propertyType": "House",
       "bedrooms": null,
       "storeys": 2,
-      "heightM": 8.0,
+      "heightM": 8,
       "widthM": 3.8,
       "depthM": 6.65,
       "orientationDeg": 119.6,
@@ -33599,7 +33606,7 @@
       "propertyType": "House",
       "bedrooms": null,
       "storeys": 2,
-      "heightM": 8.0,
+      "heightM": 8,
       "widthM": 4.29,
       "depthM": 8.05,
       "orientationDeg": 296.7,
@@ -33667,11 +33674,11 @@
       "propertyType": "House",
       "bedrooms": null,
       "storeys": 2,
-      "heightM": 8.0,
+      "heightM": 8,
       "widthM": 4.22,
       "depthM": 8.04,
       "orientationDeg": 296.7,
-      "x": 219.0,
+      "x": 219,
       "z": 96.27,
       "footprint": [
         [
@@ -33735,7 +33742,7 @@
       "propertyType": "House",
       "bedrooms": null,
       "storeys": 2,
-      "heightM": 8.0,
+      "heightM": 8,
       "widthM": 4.29,
       "depthM": 8.04,
       "orientationDeg": 296.7,
@@ -33803,7 +33810,7 @@
       "propertyType": "House",
       "bedrooms": null,
       "storeys": 2,
-      "heightM": 8.0,
+      "heightM": 8,
       "widthM": 7.04,
       "depthM": 7.6,
       "orientationDeg": 302.1,
@@ -33871,7 +33878,7 @@
       "propertyType": "House",
       "bedrooms": null,
       "storeys": 2,
-      "heightM": 8.0,
+      "heightM": 8,
       "widthM": 7.04,
       "depthM": 7.6,
       "orientationDeg": 302.1,
@@ -33939,7 +33946,7 @@
       "propertyType": "House",
       "bedrooms": null,
       "storeys": 2,
-      "heightM": 8.0,
+      "heightM": 8,
       "widthM": 4.66,
       "depthM": 7.41,
       "orientationDeg": 46.7,
@@ -34007,7 +34014,7 @@
       "propertyType": "House",
       "bedrooms": null,
       "storeys": 2,
-      "heightM": 8.0,
+      "heightM": 8,
       "widthM": 4.66,
       "depthM": 7.4,
       "orientationDeg": 46.7,
@@ -34020,7 +34027,7 @@
         ],
         [
           235.86,
-          117.0
+          117
         ],
         [
           240.93,
@@ -34075,7 +34082,7 @@
       "propertyType": "House",
       "bedrooms": null,
       "storeys": 2,
-      "heightM": 8.0,
+      "heightM": 8,
       "widthM": 3.19,
       "depthM": 5.09,
       "orientationDeg": 279.8,
@@ -34143,7 +34150,7 @@
       "propertyType": "House",
       "bedrooms": null,
       "storeys": 2,
-      "heightM": 8.0,
+      "heightM": 8,
       "widthM": 3.13,
       "depthM": 5.09,
       "orientationDeg": 279.8,
@@ -34211,7 +34218,7 @@
       "propertyType": "House",
       "bedrooms": null,
       "storeys": 2,
-      "heightM": 8.0,
+      "heightM": 8,
       "widthM": 3.19,
       "depthM": 5.09,
       "orientationDeg": 279.8,
@@ -34764,7 +34771,7 @@
       "heightM": 7.8,
       "widthM": 5.52,
       "depthM": 9.51,
-      "orientationDeg": 274.0,
+      "orientationDeg": 274,
       "x": -238.13,
       "z": 595.36,
       "footprint": [
@@ -34832,7 +34839,7 @@
       "heightM": 7.8,
       "widthM": 5.52,
       "depthM": 9.51,
-      "orientationDeg": 274.0,
+      "orientationDeg": 274,
       "x": -243.77,
       "z": 594.97,
       "footprint": [
@@ -34902,7 +34909,7 @@
       "depthM": 9.81,
       "orientationDeg": 8.4,
       "x": -278.09,
-      "z": 594.0,
+      "z": 594,
       "footprint": [
         [
           -283.36,
@@ -35308,7 +35315,7 @@
       "heightM": 7.8,
       "widthM": 5.45,
       "depthM": 9.88,
-      "orientationDeg": 265.0,
+      "orientationDeg": 265,
       "x": -374.22,
       "z": 416.54,
       "footprint": [
@@ -35376,7 +35383,7 @@
       "heightM": 7.8,
       "widthM": 5.45,
       "depthM": 9.88,
-      "orientationDeg": 265.0,
+      "orientationDeg": 265,
       "x": -379.79,
       "z": 417.04,
       "footprint": [
@@ -35444,7 +35451,7 @@
       "heightM": 8.4,
       "widthM": 5.42,
       "depthM": 9.9,
-      "orientationDeg": 172.0,
+      "orientationDeg": 172,
       "x": -186.95,
       "z": 592.73,
       "footprint": [
@@ -35454,7 +35461,7 @@
         ],
         [
           -188.95,
-          598.0
+          598
         ],
         [
           -190.32,
@@ -35512,7 +35519,7 @@
       "heightM": 8.4,
       "widthM": 5.42,
       "depthM": 9.91,
-      "orientationDeg": 172.0,
+      "orientationDeg": 172,
       "x": -192.45,
       "z": 593.49,
       "footprint": [
@@ -35580,7 +35587,7 @@
       "heightM": 8.4,
       "widthM": 5.41,
       "depthM": 9.81,
-      "orientationDeg": 247.0,
+      "orientationDeg": 247,
       "x": -170.83,
       "z": 591.71,
       "footprint": [
@@ -35648,8 +35655,8 @@
       "heightM": 8.4,
       "widthM": 5.41,
       "depthM": 9.81,
-      "orientationDeg": 247.0,
-      "x": -173.0,
+      "orientationDeg": 247,
+      "x": -173,
       "z": 586.62,
       "footprint": [
         [
@@ -35993,7 +36000,7 @@
       "z": 472.95,
       "footprint": [
         [
-          -30.0,
+          -30,
           472.3
         ],
         [
