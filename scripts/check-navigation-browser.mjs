@@ -68,6 +68,23 @@ try {
         const detail = page.locator('.svg-fallback-card');
         const budgetSummary = page.locator('.budget-panel summary');
         assert.equal(await detail.isVisible(), true, 'plot card should show before opening budget');
+
+        const matchingTypes = detail.locator('.svg-matching-types');
+        await matchingTypes.focus();
+        await page.keyboard.press('Enter');
+        await page.waitForFunction(() => document.querySelector('.budget-panel')?.open
+          && document.querySelector('.svg-fallback-card')?.hidden);
+        assert.ok((await page.locator('.budget-detail-note').innerText()).includes('Close Budget & results'));
+        assert.equal(await page.locator('.budget-detail-note').getAttribute('role'), 'status');
+        assert.equal(await page.locator('.budget-detail-note').getAttribute('aria-live'), 'polite');
+        assert.equal(await page.evaluate(() => document.activeElement === document.querySelector('.budget-panel summary')), true,
+          'keyboard focus should move to the open budget summary when its focused plot card is hidden');
+
+        await budgetSummary.click();
+        await page.waitForFunction(() => !document.querySelector('.budget-panel')?.open
+          && !document.querySelector('.svg-fallback-card')?.hidden
+          && !document.querySelector('.budget-detail-note'));
+
         await budgetSummary.click();
         await page.waitForFunction(() => document.querySelector('.budget-panel')?.open
           && document.querySelector('.svg-fallback-card')?.hidden);

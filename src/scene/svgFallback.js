@@ -383,12 +383,20 @@ export function mountSvgFallback(stage, uiRoot, data, { reason = 'WebGL unavaila
     const detailNote = budget.panel.querySelector('.budget-detail-note');
     if (viewportWidth <= 600 && budget.panel.open) {
       if (!card.hidden) {
+        const cardHasFocus = typeof card.contains === 'function'
+          && card.contains(document.activeElement);
         card.hidden = true;
         cardTemporarilyHiddenForBudget = true;
+        if (cardHasFocus) {
+          const summary = budget.panel.querySelector('summary');
+          if (typeof summary?.focus === 'function') summary.focus();
+        }
       }
       if (cardTemporarilyHiddenForBudget && !detailNote) {
         const note = document.createElement('small');
         note.className = 'budget-detail-note';
+        note.setAttribute('role', 'status');
+        note.setAttribute('aria-live', 'polite');
         note.textContent = 'Plot details are tucked away while budget filters are open. Close Budget & results to restore them.';
         budget.panel.querySelector('.budget-status')?.after(note);
       }
