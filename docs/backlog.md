@@ -1141,3 +1141,8 @@ A fresh ChatGPT Search pass found third-party plot-level leads for Barratt Plot 
 ## Exact home-name disambiguation · 1 January 2027
 
 A fresh search found Redrow's “The Oxford” and “The Oxford Lifestyle” PDFs hosted under Barratt's shared asset domain, plus DWH pages for the Scottish town of Falkirk. Neither source matches the Barratt Willow Grove Plot 605 or the Wixams Falkirk flats. The result is a name-collision warning, not media coverage. Do not substitute those images or plans; issue #6 stays open for an exact publisher crosswalk and reuse rights. See [media review](qa/home-media-review-notes.md#house-type-name-collision-check--1-january-2027).
+
+
+## B1 keyboard pagination follow-up · 1 January 2027
+
+The budget result list now keeps keyboard focus in the list when “Show more” replaces itself. It moves focus to the next “Show more” control, or to the first new result after the final page. Navigation browser [run #34](https://github.com/cenzwong/wixams-3d/actions/runs/53061837886) passed at 390 × 844 and 1440 × 844; Pages [run #574](https://github.com/cenzwong/wixams-3d/actions/runs/53061837868) passed. Issue #8 remains open for missing plot-specific internal areas, measurement basis and tenure; no £/ft² values were inferred.

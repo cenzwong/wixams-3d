@@ -1110,3 +1110,8 @@ Pages [run #570](https://github.com/cenzwong/wixams-3d/actions/runs/53060420238)
 ## M1 name collision follow-up · 2027-01-01
 
 “Oxford” search results under Barratt's shared asset domain identify Redrow house brochures, and DWH “Falkirk” results can describe a Scottish location. These do not match the Wixams plot groups. No image or floor plan was assigned. Exact variant and reuse-rights evidence remains open for issue #6. See [media review notes](qa/home-media-review-notes.md#house-type-name-collision-check--1-january-2027).
+
+
+## B1 pagination checkpoint · 2027-01-01
+
+Commit [de4fa31](https://github.com/cenzwong/wixams-3d/commit/de4fa31e6314de823340536e1efbf4b212945b0b) keeps keyboard focus in the budget result list after “Show more”. Navigation browser [run #34](https://github.com/cenzwong/wixams-3d/actions/runs/53061837886) passed its mobile keyboard check. Pages [run #574](https://github.com/cenzwong/wixams-3d/actions/runs/53061837868) passed data-check, build, tests and deployment. This closes the focus-loss defect, not B1's evidence gaps; exact areas, measurement basis and tenure remain missing.

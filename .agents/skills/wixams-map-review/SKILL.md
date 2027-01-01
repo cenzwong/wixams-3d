@@ -345,3 +345,8 @@ Check whether a review report is generated before appending evidence. `docs/qa/h
 ## Cross-builder and place-name collisions
 
 Search results for a common home name or development word can point to another builder, brand or town. For example, a Redrow Oxford brochure on a Barratt-owned asset host is not a match for a Barratt Willow Grove plot, and a DWH Scotland/Falkirk page is not a match for Wixams Falkirk apartments. Require the same developer, development and plot/type crosswalk before assigning a floor plan or image. A shared asset domain or name alone is not enough.
+
+
+## Budget result pagination
+
+When a “Show more” button is replaced after activation, preserve keyboard focus. Move it to the replacement “Show more” control; when the final page has no replacement, move it to the first newly appended result. Verify with a list longer than one page, keyboard activation and a rendered browser workflow. Keep actual screen-reader acceptance as a separate check.

@@ -201,3 +201,10 @@ The deployed source-plans route was opened in Chrome responsive emulation at 390
 Navigation browser [run #33](https://github.com/cenzwong/wixams-3d/actions/runs/53059340973) passed at 390 × 844 and 1440 × 844. Its 390 px SVG check focuses “Show matching plots” and presses Enter, then asserts that the panel opens, the card hides, the note exposes `role=status` and `aria-live=polite`, and keyboard focus moves to the open Budget & results summary. It also checks that closing the panel restores the card, and covers opening/closing the panel directly from its summary. Pages [run #568](https://github.com/cenzwong/wixams-3d/actions/runs/53059340952) passed the data check, full test suite, build and deployment.
 
 This verifies responsive emulation and browser keyboard behavior. It does not verify a physical touch device or a screen reader. GPU WebGL and moving-camera acceptance remain separate.
+
+
+## Budget result pagination keyboard review · 1 January 2027
+
+Navigation browser [run #34](https://github.com/cenzwong/wixams-3d/actions/runs/53061837886) passed at 390 × 844 and 1440 × 844. In the mobile SVG check, clearing the plot-matching filter displayed more than 30 budget results. The test focused “Show more”, activated it with Enter and asserted focus remained on the replacement pagination control within the result list. The implementation focuses the newly created “Show more” button after each page; on the final page it focuses the first newly added result because no pagination control remains.
+
+Pages [run #574](https://github.com/cenzwong/wixams-3d/actions/runs/53061837868) passed data-check, the full test suite, build and deployment. This verifies browser keyboard behavior only; screen-reader acceptance remains separate. No price or area evidence changed.
