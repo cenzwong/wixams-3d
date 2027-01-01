@@ -56,3 +56,22 @@ test('combined bedroom filters report affordable plots with no recorded bedroom 
   assert.equal(noRecordedMatches.rows.length,0);
   assert.equal(noRecordedMatches.unclassifiedBedrooms,1);
 });
+
+test('price and £/ft² sorting keep unknown areas after known evidence', () => {
+  const homes = [
+    {...plots[0], id:'mid-rate', price:360000,
+     internalArea:{value:900,unit:'ft²',scope:'unit',basis:'floor plan',source:'publisher'}},
+    {...plots[1], id:'low-rate', price:200000,
+     internalArea:{value:1000,unit:'ft²',scope:'unit',basis:'floor plan',source:'publisher'}},
+    {...plots[1], id:'high-rate', price:500000,
+     internalArea:{value:1000,unit:'ft²',scope:'unit',basis:'floor plan',source:'publisher'}},
+    {...plots[1], id:'unknown-area', price:300000},
+  ];
+  const ids = criteria => budgetResults(homes,criteria).rows.map(row=>row.plot.id);
+  assert.deepEqual(ids({sort:'rate',direction:'lowest'}),
+    ['low-rate','mid-rate','high-rate','unknown-area']);
+  assert.deepEqual(ids({sort:'rate',direction:'highest'}),
+    ['high-rate','mid-rate','low-rate','unknown-area']);
+  assert.deepEqual(ids({sort:'price',direction:'lowest'}),
+    ['low-rate','unknown-area','mid-rate','high-rate']);
+});
