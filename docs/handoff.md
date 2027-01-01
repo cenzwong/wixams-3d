@@ -4,6 +4,10 @@ Plot 165's exact DWH Willow Grove page says it is one detached five-bedroom More
 
 Rechecked the DWH two-bedroom Plot 31 Belstead lead against the current Willow Grove overview. The DWH available-homes list now shows three-, four- and five-bedroom homes; the indexed Plot 31 page is stale and resolves to the general development page. Third-party Plot 31 copies conflict on price and one is explicitly off market, so none establishes a current asking price or availability. Keep the currently available two-bedroom-flat task open and do not refresh this record from those copies. See [the dated recheck](qa/willow-grove-price-range-review.md#plot-31-belstead-availability-recheck--1-january-2027).
 
+## B1 · Abbey Royal Gardens current two-bedroom listings · 1 January 2027
+
+Added current first-party asking prices for mapped Plot 19, The Bower, a two-bedroom coach house at £315,000, and Plot 29, The Usher A, a two-bedroom house at £365,000. Both show as available on the exact publisher type pages. Their areas and £/ft² remain unknown; they are not flats or sold comparables. `tests/price-evidence.test.mjs` covers the stable plot IDs and price/area behavior. See [area review](qa/area-and-block-review.md#abbey-royal-gardens--current-two-bedroom-asking-listings--1-january-2027).
+
 ## R8/R9 condition-record cross-check · 31 December 2026
 
 ChatGPT Search re-opened the separate PlanIndex detail pages for CB/26/02261/DOC (reported granted for R8 under CB/22/02553/RM) and CB/26/02260/DOC (reported awaiting decision for R6/R8/R9 under CB/20/04133/RM). Their current council-link targets are Systemkeys 646424 and 646423 respectively, which reconciles the known case mapping; the earlier 02261→646423 result remains a conflicting observation. PlanIndex reports its council register last checked on 30 December, and its document list requires membership. Search still cannot open either exact council URL. No official decision attachment, approved drawing list or plot crosswalk was read; keep gardens, parking and alignment unchanged. See [review](qa/r8-council-record-review.md) and [issue #3](https://github.com/cenzwong/wixams-3d/issues/3).

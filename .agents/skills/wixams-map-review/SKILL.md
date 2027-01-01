@@ -48,6 +48,7 @@ allocation.
 ## Protect evidence quality
 
 - Keep development ranges on parcel cards. Retain dated asking prices, guides and verified achieved sales as separate categories. Sold status alone does not establish a sale amount.
+- For developer listings, require the exact plot, type, bedroom count, property form, current status and full-home asking amount before updating a mapped home. Keep houses, coach houses, maisonettes and flats distinct; availability is not tenure evidence, and an asking price is not a completed sale. If the page has no numeric whole-unit area and stated measurement basis, leave £/ft² unknown.
 - Treat `isAffordable: true` as an explicit affordable classification. A false or missing flag means “not flagged”, not confirmed market tenure. Keep the filter label and note clear about this distinction.
 - When bedroom filtering excludes records with no bedroom count, report those records as unclassified so an empty result does not imply that the bedroom group has no homes. Do not infer bedroom counts from a roof or an unlabelled house type.
 - When a village has no plot records, explain the gap in the budget panel. Do not convert OSM building features into priceable dwellings or counts of homes without plot-level evidence.

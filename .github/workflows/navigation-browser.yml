@@ -5,9 +5,17 @@ on:
     branches: [main, qa/r8-bellflower-parking-review]
     paths:
       - 'src/ui/appUI.js'
+      - 'src/ui/detailPanel.js'
+      - 'src/ui/budget.js'
+      - 'src/data/filters.js'
       - 'src/scene/svgFallback.js'
       - 'src/data/locationNavigation.js'
       - 'scripts/check-navigation-browser.mjs'
+      - 'scripts/check-price-range-browser.mjs'
+      - 'scripts/apply_unified_layout.py'
+      - 'scripts/digitise_other_developers.py'
+      - 'public/data/developer-plans.json'
+      - 'tests/price-evidence.test.mjs'
       - '.github/workflows/navigation-browser.yml'
 permissions:
   contents: read
@@ -24,9 +32,10 @@ jobs:
       - run: npm install --no-save --package-lock=false playwright@1.55.1
       - run: npx playwright install --with-deps chromium
       - run: npm run build
-      - name: Check navigation
+      - name: Check navigation and price evidence
         run: |
           python3 -m http.server 4173 --directory dist &
           server=$!
           trap 'kill "$server"' EXIT
           node scripts/check-navigation-browser.mjs
+          node scripts/check-price-range-browser.mjs

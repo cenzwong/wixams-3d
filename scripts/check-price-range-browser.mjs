@@ -7,7 +7,7 @@ const id = 'V2-DWH-R6R7-10-P2328';
 const moretonId = 'V2-DWH-31P2-34';
 const moretonSitePlanId = 'v2-dwh-barratt-parcel31-ph2';
 const output = process.env.QA_DIR || '/tmp/wixams-price-review';
-const siteUrl = process.env.SITE_URL || 'http://127.0.0.1:4175';
+const siteUrl = process.env.SITE_URL || 'http://127.0.0.1:4173';
 mkdirSync(output, { recursive: true });
 const browser = await chromium.launch({
   executablePath: process.env.CHROMIUM,

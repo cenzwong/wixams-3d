@@ -38,6 +38,10 @@ Browser Back returned to Tilia with no plot selected; Forward and reload restore
 
 # Wixams 3D backlog · 31 December 2026
 
+## B1 · Abbey Royal Gardens current two-bedroom listings · 1 January 2027
+
+The first-party [The Bower page](https://www.abbeynewhomes.co.uk/developments/royal-gardens/housetypes/rg-the-bower/) lists mapped Plot 19 / `V3-ABBEY-128` as an available two-bedroom coach house at £315,000. The [The Usher A page](https://www.abbeynewhomes.co.uk/developments/royal-gardens/housetypes/rg-the-usher-a/) lists mapped Plot 29 / `V3-ABBEY-122` as an available two-bedroom house at £365,000. Both now carry exact plot-matched dated asking evidence. Neither is a flat or a completed-sale comparable. No whole-unit area or stated measurement basis was found, so £/ft² stays unknown. This adds current budget examples but does not close the available two-bedroom-flat item. See [area review](qa/area-and-block-review.md#abbey-royal-gardens--current-two-bedroom-asking-listings--1-january-2027) and [issue #8](https://github.com/cenzwong/wixams-3d/issues/8).
+
 ## Barratt Plot 205 evidence update · 2026-12-31 21:10 UTC
 
 Barratt's first-party Willow Grove page lists Plot 205 Marlowe, five bedrooms, from £684,995. The current project data snapshot has no plot 205 or Marlowe spatial record. The plot page gives room dimensions across three floors and states the whole-area measurement basis, but no total area; this does not support a £/ft² value. The named exterior is illustrative and no reuse permission is stated. Keep the asking price as one unjoined listing lead, not a sale estimate or map record. Details: [listing review](qa/willow-grove-listing-review.md), [area review](qa/area-and-block-review.md), and [media review](qa/home-media-review-notes.md).

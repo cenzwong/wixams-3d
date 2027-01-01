@@ -59,6 +59,33 @@ test('DWH two-bedroom apartment range stays dated and excluded from per-home bud
   assert.equal(budgetMatch(p,{maxPrice:250000}).status,'unknown');
 });
 
+test('current Abbey two-bedroom coach house and house asks stay separate from flats and area estimates',()=>{
+  const bower=plots.find(p=>p.id==='V3-ABBEY-128');
+  const usher=plots.find(p=>p.id==='V3-ABBEY-122');
+  assert.ok(bower);
+  assert.ok(usher);
+  for(const [plot,number,type,form,price] of [
+    [bower,'19','The Bower','Coach House',315000],
+    [usher,'29','The Usher A','House',365000],
+  ]){
+    assert.equal(plot.plotNumber,number);
+    assert.equal(plot.houseType,type);
+    assert.equal(plot.propertyType,form);
+    assert.equal(plot.bedrooms,2);
+    assert.equal(plot.unitCount,1);
+    assert.equal(plot.salesStatus,'available');
+    assert.equal(plot.salesObservedAt,'2027-01-01');
+    assert.equal(plot.houseTypeSourceObservedAt,'2027-01-01');
+    assert.equal(plot.price,price);
+    assert.equal(plot.priceBasis,'listed_plot_price');
+    assert.equal(plot.priceSourceUrl,`https://www.abbeynewhomes.co.uk/developments/royal-gardens/housetypes/${number==='19'?'rg-the-bower':'rg-the-usher-a'}/`);
+    assert.ok(plot.internalArea==null);
+    assert.ok(plot.areaReference==null);
+    assert.equal(budgetMatch(plot,{maxPrice:price}).status,'asking');
+    assert.equal(budgetMatch(plot,{maxRate:400}).status,'unknown');
+  }
+});
+
 import {budgetMatch,budgetResults} from '../src/data/filters.js';
 
 test('inclusive caps use only sourced individual internal areas and full prices',()=>{

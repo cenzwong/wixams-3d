@@ -61,7 +61,13 @@ test('Abbey SVG plot IDs and publisher plot-type matches are shown without ordin
   assert.equal(plot29Ask.plot.price, 365000);
   assert.equal(plot29Ask.plot.priceBasis, 'listed_plot_price');
   assert.equal(plot29Ask.plot.salesStatus, 'available');
-  assert.equal(plot29Ask.plot.salesObservedAt, '2026-12-31');
+  assert.equal(plot29Ask.plot.salesObservedAt, '2027-01-01');
+  const plot19Ask = bedroomResults.rows.find(r => r.plot.plotNumber === '19');
+  assert.equal(plot19Ask.plot.houseType, 'The Bower');
+  assert.equal(plot19Ask.plot.propertyType, 'Coach House');
+  assert.equal(plot19Ask.plot.price, 315000);
+  assert.equal(plot19Ask.plot.salesStatus, 'available');
+  assert.equal(plot19Ask.plot.salesObservedAt, '2027-01-01');
   const myrtlePlots = plots.filter(p => ['60','134'].includes(p.plotNumber));
   assert.equal(myrtlePlots.length, 2);
   assert.ok(myrtlePlots.every(p => p.salesStatus === 'sold' && p.salesObservedAt === '2026-12-31'));
