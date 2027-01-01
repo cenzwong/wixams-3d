@@ -1238,3 +1238,7 @@ The official 2 November 2021 officer report for CB/20/04133/RM lists the P4 site
 ## Bedford document access note · 1 January 2027
 
 The official [Bedford Borough application summary](https://publicaccess.bedford.gov.uk/online-applications/applicationDetails.do?activeTab=summary&keyVal=QJ9LC8CU03600) confirms application 20/02603/MAR was granted on 5 November 2021 and links its Documents tab to Bedford Borough EDRMS. Cloud Chrome received the host's Barracuda security block with code `HEADER_COUNT_EXCEEDED`; I stopped without retrying. The application summary remains accessible, but its document index is not available in this browser. This is separate from 04695's CBC portal timeout and does not resolve that 56-plot approved-sheet schedule. Keep R8/R9 geometry unchanged.
+
+## M1 · Plot 24 listing lead · 1 January 2027
+
+The [OnTheMarket Plot 24 listing](https://www.onthemarket.com/details/19743291/) names The Stirling and describes a two-bedroom apartment, but it is no longer on the market and does not state tenure. Its DWH link resolves to the Willow Grove development overview. Keep this as a third-party lead only; no plot media or variant was assigned. The local first-party plan crosswalk and reuse rights remain open.
