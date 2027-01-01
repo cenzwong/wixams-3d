@@ -76,6 +76,24 @@ lists its two-bedroom maisonette plots 60 and 134 as Sold. Do not treat a
 two-bedroom house or coach house as a flat, and do not replace the dated DWH
 range with a third-party listing that conflicts with the builder's plot page.
 
+## Plot 31 Belstead availability recheck · 1 January 2027
+
+The current first-party [DWH Willow Grove overview](https://www.dwh.co.uk/new-homes/dev001897-willow-grove/)
+describes three-, four- and five-bedroom homes; its available-homes list names
+no two-bedroom flat. The exact [Plot 31 · Belstead page](https://www.dwh.co.uk/new-homes/dev001897-willow-grove/plot-31-h751831/)
+was returned by Search as an 11-month-old page with a £319,995 "From" price,
+but its current lookup resolves to the general development page. That is not
+current plot-specific availability.
+
+Cached third-party copies also disagree: [Rightmove](https://www.rightmove.co.uk/properties/95131290)
+shows £297,000, [Zoopla](https://www.zoopla.co.uk/new-homes/details/72133433/)
+shows £303,795, and [OnTheMarket](https://www.onthemarket.com/details/18467224/)
+marks a £297,000 listing no longer on the market. These are older listing
+copies and do not resolve the current status or asking price. Do not refresh
+Plot 31 or add it as a currently available flat from these records. Keep the
+available two-bedroom-flat blocker open; retain the dated plots 23–28 range
+as last-listed evidence only.
+
 
 ## Plot-page refresh and safe use · 2026-12-31
 
