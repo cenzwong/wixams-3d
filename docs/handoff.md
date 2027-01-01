@@ -1,3 +1,7 @@
+## R8 garden amendment recheck · 1 January 2027
+
+A fresh ChatGPT Search pass found the third-party [CB/26/00303/NMA record](https://plota.co.uk/application/25xwfjel), which reports approval on 31 March 2026 for garden-plan changes to plots 29–32 under CB/20/04133/RM. Its linked official Council record is Systemkey `644460`. Opening that link through Search returned “URL ... is not accessible via this tool”; the prior shared-browser attempt returned HTTP 503. The Council decision attachment, approved drawing number/revision, affected parcel and plot-to-model-ID crosswalk remain unread. This does not prove the documents are absent and does not support a geometry change. Keep G1–G3 open pending the approved drawing and independent source controls; see the [R8 Council-record review](qa/r8-council-record-review.md).
+
 ## Abbey plan dimensions check · 1 January 2027
 
 The current first-party [The Usher A page](https://www.abbeynewhomes.co.uk/developments/royal-gardens/housetypes/rg-the-usher-a/) lists Plot 29 as available at £365,000 and provides room dimensions only; it gives no total internal area or whole-home measurement basis and says its dimensions are guidance. The [The Bower page](https://www.abbeynewhomes.co.uk/developments/royal-gardens/housetypes/rg-the-bower/) lists Plot 19 at £315,000 and has a plan image but no numeric whole-home area. Keep both £/ft² results unknown; do not sum selected room dimensions into a whole-home area. Images remain publisher resources with no reuse permission established.

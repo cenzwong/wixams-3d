@@ -124,3 +124,8 @@ A fresh exact-number Search pass for the 0237–0239 boundary/surface sheets, 02
 ## CBC public-viewer access retry · 1 January 2027
 
 Cloud Chrome navigation to the Central Bedfordshire public viewer for CB/20/04133/RM returned HTTP 403 and the visible text “Your request was blocked”. One reload returned the same page. This is an access denial on the public viewer, separate from the HTTP 503 on PlantTech Systemkey 646423; it does not establish that the planning record or drawings are absent. No decision or attachment was read.
+
+
+## ChatGPT Search recheck · CB/26/00303/NMA · 1 January 2027
+
+The Plota page for [CB/26/00303/NMA](https://plota.co.uk/application/25xwfjel) reports approval on 31 March 2026 for garden-plan changes to plots 29–32 under CB/20/04133/RM. Its Council link resolves to Systemkey `644460`. ChatGPT Search could not open the official URL and reported it was not accessible via that tool. This is a separate observed access failure; it does not establish that the application or documents are absent. No decision attachment, plan image, drawing revision, parcel extent or plot-to-model-ID crosswalk was recovered. Keep the index description as a retrieval lead only and leave geometry unchanged.
