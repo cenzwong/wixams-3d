@@ -442,3 +442,8 @@ Treat a type schedule as a type-level lead until each plot is matched to the exa
 ## Distinguish requested dimension from rendered mode
 
 When a URL requests `dim=3d`, inspect the live stage label and controls before reporting a 3D or walking check. The app may mount its SVG fallback instead. Record the exact route and actual renderer; absence of walk controls in a fallback session is a browser-specific limitation, not proof that a hardware GPU is unavailable or that the walk passes. Keep physical-device, hardware-WebGL and moving-camera acceptance distinct.
+
+
+## Keep issue acceptance status current
+
+After a successful browser or automated regression, update only the issue checkboxes exercised by that evidence and link the workflow plus the relevant review note. Keep physical-touch, assistive-technology, hardware-renderer, source-evidence and moving-camera criteria open until those exact checks pass. Browser emulation does not verify physical touch, screen-reader behavior or a hardware GPU.
