@@ -406,3 +406,7 @@ When ChatGPT Search returns an exact developer plot page but opening that URL re
 ## Sale-agreed listing leads
 
 Treat “SOLD STC”, “sale agreed” and “under offer” as marketing states. Preserve the advertised amount, listing status and observation date as asking evidence only; do not call it a completed sale or feed it to the HMLR comparable-sales estimator. A third-party listing size is not a mapped unit's verified internal area unless the listing is identity-matched and its measurement basis is clear; do not feed it to the £/ft² filter. Eligibility still requires a completed HMLR transaction, a distinct dwelling, matched address/UPRN and site-plan identity, verified bedrooms/property type and tenure, and the required five-sale sample.
+
+## Adjacent condition, variation and amendment records
+
+Keep each later variation, non-material amendment and condition discharge tied to its own parent permission, conditions, site extent and decision. A parish agenda can identify the scope of an application but does not establish its decision or approved replacement-plan schedule. If exact-number searches find only the committee report that named a drawing, record that result as an index lead; do not describe the sheet as obtained or approved.

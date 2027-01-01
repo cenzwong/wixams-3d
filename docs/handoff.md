@@ -1,3 +1,7 @@
+## R8/R9 source checkpoint · 1 January 2027
+
+The Council's 2 November 2021 officer report for CB/20/04133/RM names proposed layout sheets 0230–0233 D5-P4, boundary/surface sheets 0237–0239 D5-P4, parking 0244–0246 D5-P4, Garden Areas 0247 D5-P3 and Adaptable Highways 0248 D5-P3. This is a retrieval index, not the final approved schedule or sheet images. Houghton Conquest Parish Council's 2022 minutes report a separate CB/22/02553/RM approval for two R8 dwellings. Its 2023 agenda identifies CB/23/02443/VOC as a proposed Condition 11 variation for house-type substitutions across R1a/R6/R7/R8/R9; its final schedule is unread. Exact-number searches returned the committee report, not the sheets. The official 646423 council record still returns HTTP 503. Keep geometry unchanged pending the decision and variation schedules, actual sheets, printed-plot/model crosswalk and independent registration controls. See [R8 council review](qa/r8-council-record-review.md).
+
 ## DWH Plot 22 type correction shipped · 1 January 2027
 
 Commit [4ee3c95](https://github.com/cenzwong/wixams-3d/commit/4ee3c95902515f7f80d1a99902725f9ad58c384b) corrects mapped Plot 22 from House to Maisonette, records the exact indexed DWH Plot 22 source and its current redirect, and leaves the 25 December sales fields and unknown area untouched. It also corrects the Plot 165 enrichment mapping to one home and updates the frozen-input manifest. No image was copied and no geometry changed.
