@@ -1168,3 +1168,7 @@ The official Willow Grove available-homes list now shows 11 current plots, all t
 ## G1 garden validity guard · 1 January 2027
 
 The scene loader now rejects degenerate and self-intersecting garden rings, with a regression test that also confirms fence edges from withheld polygons stay out. The current renderable candidate set has 363 polygons and zero invalid rings, so no current geometry changed. Cross-layer overlap validation and row-by-row approved-source verification remain open.
+
+## G1 overlap regression checks · 1 January 2027
+
+Regression coverage now checks renderable garden polygons against one another, building footprints and road centerlines while allowing shared edges between neighboring plots. The current 363 renderable candidates have zero interior conflicts. This is a publication guard, not proof that indicative lines match legal or approved boundaries; the source and road-edge checks remain open.

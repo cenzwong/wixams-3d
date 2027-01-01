@@ -1203,3 +1203,7 @@ The official [DWH Willow Grove page](https://www.dwh.co.uk/new-homes/dev001897-w
 ## G1 · garden ring validity guard · 1 January 2027
 
 `reviewedSiteDetails` now withholds degenerate and self-intersecting garden rings from the scene; matching fence edges are withheld with them. A focused test covers a valid square, a bow-tie ring and a zero-area ring. A source-data audit found 363 renderable indicative polygons and zero invalid rings, so this guard changes no current map geometry. Garden-to-garden and garden-to-road/building overlap checks remain open, as do the source-revision and row-overlay acceptance checks.
+
+## G1 · garden overlap regression checks · 1 January 2027
+
+Added regression checks for interior overlaps between renderable gardens, town-context building footprints and road centerlines. The predicate permits shared garden edges and rejects only interior crossings or containment. A source-data audit found zero conflicts across the 363 renderable candidates, so this batch changes no current boundary geometry. Road-edge buffers and source-approved boundary verification remain separate open checks.

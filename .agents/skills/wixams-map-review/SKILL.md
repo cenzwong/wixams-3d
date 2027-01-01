@@ -381,3 +381,8 @@ When a first-party development page omits a mapped plot, record the URL, review 
 ## Garden polygon validity
 
 Before rendering an indicative garden, require finite two-dimensional vertices, nonzero area, and no non-adjacent segment intersections. Withhold a malformed polygon and its fence edges together. Keep adjacent gardens' shared edges valid; geometry review for overlaps with neighboring gardens, roads and buildings is a separate check that needs spatial evidence and should not be inferred from polygon validity alone.
+
+
+## Garden overlap regression
+
+For renderable garden rings, test interior intersections and containment against neighboring gardens and building footprints, and test road centerlines separately. Shared boundary edges between adjacent plots are valid and must not trigger the overlap guard. Keep roads' carriageway and kerb buffers distinct from centerline tests; a clear centerline check does not certify road-edge clearance. Do not compare gardens with parcel envelopes, which intentionally contain the garden.
