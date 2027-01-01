@@ -419,3 +419,7 @@ Keep each later variation, non-material amendment and condition discharge tied t
 ## Partial room dimensions and whole-home area
 
 Do not add partial room dimensions as a whole-home internal area or sum them to estimate one. Use a unit-level area only when a matched plan or certificate gives the complete measured area and its basis. Preserve room dimensions as separate source facts, retain the publisher's guidance caveat, and keep £/ft² unknown when total area is absent.
+
+## Release check for a listing-area reference
+
+After adding a matched but method-unclear listing area as an opt-in reference, verify the deployed data and the live selected-plot card separately. The card must retain the reference label, source link and every material caveat (status, guidance-only measurement, missing scope/method); the verified internal-area field must remain unset. With no matched price input, confirm the plot and £/ft² stay unknown even when reference-area mode is selected. Inspect the rendered card for readable wrapping, and record the actual renderer and route. Treat CI, browser automation, manual visual review, screen-reader use, physical touch and GPU/WebGL walking checks as distinct evidence; passing one does not imply the others.
