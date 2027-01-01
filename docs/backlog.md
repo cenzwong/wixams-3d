@@ -1,5 +1,9 @@
-Warning: truncated output (original token count: 33661)
-Total output lines: 1160
+Warning: truncated output (original token count: 33992)
+Total output lines: 1164
+
+## G3/A2 · official R8/R9 drawing schedule lead · 1 January 2027
+
+The Council's 2 November 2021 officer committee report for CB/20/04133/RM reproduces a proposed Condition 11 schedule: site layouts 0230–0233 D5-P4; external boundaries and surfaces 0237–0239 D5-P4; parking 0244–0246 D5-P4; garden areas 0247 D5-P3; and adaptable highways 0248 D5-P3. It also names parking drawings 0244–0246 in proposed Condition 9. This is a useful first-party drawing index, not the final decision notice or the plan sheets. Keep the later CB/23/02443/VOC variation, garden-plan CB/26/00303/NMA and condition discharge records separate until their final decisions and drawing revisions are checked. The direct CB/26/02260/DOC council record (key 646423) still returns HTTP 503 in the current browser; its third-party index reports Conditions 1 and 2 under consideration. No garden, parking, road or building geometry changed. Next evidence gate: retrieve the listed boundary/garden/parking sheets and final variation schedule, then crosswalk plot labels and check independent registration controls. Details: [R8 council review](qa/r8-council-record-review.md).
 
 ## B1 · DWH Moreton unit and area reference · 1 January 2027
 
@@ -11,7 +15,7 @@ The current DWH [Willow Grove overview](https://www.dwh.co.uk/new-homes/dev00189
 
 ## R8/R9 condition-record cross-check · 31 December 2026
 
-ChatGPT Search re-opened the separate PlanIndex details for CB/26/02261/DOC (reported granted for R8 under CB/22/02553/RM) and CB/26/02260/DOC (reported awaiting decision for R6/R8/R9 under CB/20/04133/RM). Their current council-link targets are Systemkeys 646424 and 646423 respectively, reconciling the known case mapping; the earlier 02261→646423 result remains a conflicting observation. PlanIndex says its council register check was 30 December and requires membership to open documents. Both exact council links remain inaccessible to Search, so neither the decision attachments nor approved drawing schedules were read. No plot crosswalk or geometry evidence is added; keep gardens, parking, roads and buildings unchanged pending a readable official file. See [council record review](qa/r8-council-record-review.md) and [issue #3](https://github.com/cenzwong/wixams-3d/issues/3).
+ChatGPT Search re-opened the separate PlanIndex details for CB/26/02261/DOC (reported granted for R8 under CB/22/02553/RM) and CB/26/02260/DOC (reported awaiting decision for R6/R8/R9 under CB/20/04133/RM). Their current council-link targets are Systemkeys 646424 and 646423 respectively, reconciling the known case mapping; the earlier 02261→646423 result remains a conflicting observation. A 2 November 2021 Council officer committee report now provides a first-party proposed Condition 11 drawing schedule for the parent CB/20/04133/RM permission, including separate R8/R9 boundary/surface, garden-area and parking sheet numbers. It does not provide the plan images or prove the final/current revision. The direct 646423 council page still times out (HTTP 503); no decision attachments or later approved revisions were read. No plot crosswalk or geometry evidence is added; keep gardens, parking, roads and buildings unchanged. See [council record review](qa/r8-council-record-review.md) and [issue #3](https://github.com/cenzwong/wixams-3d/issues/3).
 
 ## N1 post-fix responsive review · 31 December 2026
 
@@ -133,145 +137,7 @@ touch, screen-reader, continuous-motion, fence-collision or GPU timing work.
 Evidence commit [a0da25b](https://github.com/cenzwong/wixams-3d/commit/a0da25b9521e17ce2767cdaf06be01622f282f5d) passed Pages run [482](https://github.com/cenzwong/wixams-3d/actions/runs/52970614207), including build, data check and deployment. Issue [#5](https://github.com/cenzwong/wixams-3d/issues/5#issuecomment-8254942307) now links the run and evidence.
 
 The 31 December HMLR recheck found four Wixams Retirement Village flat sales.
-An archived brochure copy maps the three Standard Price Paid rows to two-bed
-types, but its revision and unit tenure remain unverified. The fourth is an
-Additional Price Paid record and stays excluded. None changes the zero eligible
-sample. The updated source table is in
-[comparable-sales evidence](qa/comparable-sales.md).
-Evidence commit [4c28795](https://github.com/cenzwong/wixams-3d/commit/4c2879520f79b889cc3dee317b0e03fb6aef5264)
-passed Pages run [486](https://github.com/cenzwong/wixams-3d/actions/runs/52973359107).
-Issue [#7](https://github.com/cenzwong/wixams-3d/issues/7#issuecomment-8255342190)
-now records the four official transaction rows and their eligibility status.
-
-The 31 December Bellway check found The Tailor listed from £365,000 on the
-current Brook Meadows page; an older Tailor product page shows a £375,000
-starting guide. Retained £365,000–£375,000 as house-type guide evidence and
-linked the current page. Price-source links now say “Publisher house-type
-guide” or “Publisher development guide” where appropriate. Local checks pass:
-289 tests, `npm run data:check` and `npm run build`. The SVG card was reviewed
-in Chromium at 1212 × 886; this browser session used the SVG fallback, so WebGL
-visual acceptance remains open. The automated navigation run passed at
-390 × 844 and 1440 × 844 in SVG and SwiftShader WebGL. See
-[the Bellway guide review](qa/bellway-guide-price-review.md).
-
-### Source recheck · 31 December 2026, 12:18 UTC
-
-Reopened Abbey's first-party [The Usher A page](https://www.abbeynewhomes.co.uk/developments/royal-gardens/housetypes/rg-the-usher-a/).
-It names Plot 29 as available at £365,000 and describes a two-bedroom house
-with a study. Refreshed only that plot's `salesObservedAt` field to 31 December;
-the price and category are unchanged. A conflicting search snippet was ignored
-in favour of the opened publisher page. The rebuilt SVG card at 1212 × 886
-shows Plot 29, the asking price, date, publisher link and its unverified roof
-note. No layout or geometry changed.
-
-For R8, My Central Bedfordshire's visible location search returned “No address
-found” for both `CB/26/02261/DOC` and `Ampthill Road, Houghton Conquest`. The
-[Houghton Conquest parish council minutes](https://houghtonconquest-pc.gov.uk/wp-content/uploads/simple-file-list/Minutes-Archive/Minutes-2022/HCMinsSept22.pdf#page=3)
-confirm the base permission CB/22/02553/RM concerns two dwellings and associated
-parking, landscaping, access, appearance, layout and scale. This identifies the
-reserved-matters scope but contains no condition-2 discharge decision or R8
-garage/boundary schedule. The third-party [planning index](https://planindex.co.uk/planning-applications/central-bedfordshire/parish/houghton-conquest)
-still provides only a retrieval lead. No geometry changed.
-
-`npm test` passed all 289 tests; `npm run data:check`, `npm run build`, and
-`git diff --check` passed. The R8 drawing, current available two-bedroom flat,
-verified unit areas, completed-sale sample, media rights and device acceptance
-remain open.
-
-### B1 apartment availability recheck · 31 December 2026, 12:31 UTC
-
-The current Abbey [Royal Gardens overview](https://www.abbeynewhomes.co.uk/developments/royal-gardens/)
-advertises one- and two-bedroom apartments and general two-to-five-bedroom
-availability. Its listed two-bedroom types are a coach house and The Usher A
-house; the exact [Myrtle page](https://www.abbeynewhomes.co.uk/developments/royal-gardens/housetypes/rg-the-myrtle/)
-marks plots 60 and 134 sold. No current plot-matched two-bedroom apartment
-asking price is published. Keep B1's flat range unknown; do not infer Myrtle
-availability from the development-wide bedroom claim. See the [Abbey review](qa/abbey-plot-type-linkage.md).
-
-### B1 ExtraCare apartment reference · 31 December 2026, 12:44 UTC
-
-ExtraCare's first-party [Wixams Village two-bedroom apartment page](https://www.extracare.org.uk/properties/2-bed-apt-wixams-bedford/)
-provides a category-level example from £185,000 for a 50% shared-ownership
-share. The publisher says availability may change and monthly charges and
-deferred fees apply. This is not a plot-specific asking price or full-ownership
-value, and the page gives no unit-linked internal area. Added the example and
-source to the existing retirement-village zone card only; it is excluded from
-plot-level price and £/ft² matches. See the [ExtraCare review](qa/extracare-apartment-guide-review.md).
-
-### B1 deployed zone-card verification · 31 December 2026, 12:56 UTC
-
-Commit [6686e9a](https://github.com/cenzwong/wixams-3d/commit/6686e9ae37ce8cb1d2d1dbfa7c651f2cdcd0cc41)
-passed Pages run [480](https://github.com/cenzwong/wixams-3d/actions/runs/52968240859).
-The deployed Wixams Retirement Village card was checked at 1440 × 900; the
-shared-ownership example, availability and fee caveats, and exact ExtraCare
-source URL were present, with no browser page errors. This still does not
-establish a plot-matched available flat or a full-ownership price.
-
-Keep the original delivery order. Continue independent UI/data work while leaving evidence-dependent geometry and estimates unresolved. Record physical touch, screen-reader, GPU WebGL and walking checks separately from SVG and software-renderer results.
-
-### [#3](https://github.com/cenzwong/wixams-3d/issues/3) G1–G3…17661 tokens truncated…
-bays where the sales-sheet labels support them. Withheld lawn candidates that
-cross labelled parking, lack clear private dividers, or rely on a registration
-too coarse for the narrow garden cells. Corrected the lower bay beside 334 to
-plot 336; 319's detached-garage identity remains unresolved. See the row-level
-records in [R8 parking and garden source review](qa/r8-parking-source-review.md).
-
-`npm run data`, `npm run data:check`, `npm run build`, and `git diff --check`
-pass. All changed R8 tests pass. GitHub Actions run 364 passed the complete
-suite, data check and build, then deployed Pages. The three unrelated tests
-that spawn Python cannot run from this cloud shell (`spawnSync python3 EPERM`);
-the remote CI runner permits those child processes. G3 still needs the
-remaining R8 rows and local controls for garden registration.
-
-### Batch · A1 Hopkins plots 9, 10 and 12 secondary-sheet check · 30 December 2026
-
-Compared the joint Greenway sheet with the separate Hopkins brochure. The
-second source prints plots 9, 10 and 12 and links them to the Lynford, Brundon
-and Southorpe type names. Its source transform uses 39 fit points (0.93 m
-RMSE, 2.98 m worst fit residual) and 20 independent checks (0.97 m RMSE,
-2.90 m worst check at plot 10). Saved a crop and registered footprint overlay.
-The brochure says the layout is not to scale and exposes no revision label;
-the overlaps remain unconfirmed, so no footprint moved. The affordable pairs
-88/91 and 93/94 still need original shared-block polygons and matching
-registration. Focused alignment evidence test and `npm run data:check` pass.
-
-The Tilia sheet was also reviewed for 88/91 and 93/94. All four plot labels
-are visible, but none is among that sheet's 32 fit points or 16 independent
-checks. Its 0.80 m check RMSE and 2.91 m maximum remain too coarse to resolve
-the small shared-edge flags. Added a paired source/overlay crop; no boundary
-was shifted. GitHub Actions run 366 passed full tests, data check, build and
-Pages deployment.
-
-### Batch · G3 R8 plots 315–318 evidence review · 30 December 2026
-
-Reviewed the registered source crop and overlay. Preserved the two labelled
-bays at each plot. The 315 and 316 lawn candidates remain indicative; 317
-remains withheld on its building conflict; 318 has no source-supported garden
-polygon and stays untraced. Added a focused regression and review record. No
-production geometry changed. Sales-sheet revision is unknown; garden edges
-remain indicative only. `npm run data:check`, `npm run build`, and all 270
-tests pass.
-
-
-### N2 live Pages browser availability check · 30 December 2026
-
-Revisited the deployed site in the Cloud Chrome browser at the existing source-plans route. The page mounted the SVG fallback; the browser reported no WebGL context and the page contained no canvas. Walking controls therefore were not available in this browser, so the walk, live fence toggle, and collisions remain unverified here. This is a browser capability limit, not evidence that the deployed WebGL build fails. Local SwiftShader interaction checks remain software-renderer evidence only.
-
-### Batch · G3 R8 plots 304 and 306–309 registration evidence · 30 December 2026
-
-The source sheet labels lawn cells at 304 and 306–309 and two parking bays at
-each. The existing 304/306/307/308 garden candidates cross neighboring labels
-or the road edge in the registered overlay. The area transform has 5.92 m fit
-RMSE and 5.14 m independent-check RMSE, too coarse for these narrow private
-cells. Kept all four candidates unverified/hidden and 309 untraced; preserved
-the ten labelled bays. Added crop, overlay and regression. No production
-geometry changed. `npm run data:check`, `npm run build`, and all 271 tests
-pass. Obtain local roof controls before tracing these boundaries.
-
-### Batch · G3 R8 plots 319–322 garden registration correction · 30 December 2026
-
-The sales-plan overlay placed all four public garden candidates across their
-printed roof areas under the current 5.92 m / 5.14 m area registration. Changed
+An archived brochure copy ma…19992 tokens truncated…current 5.92 m / 5.14 m area registration. Changed
 the pipeline to withhold 319–322 with reason `registration`; the digitised
 candidates remain for review. Preserved the six source-numbered bays on 320–322
 and kept the detached-garage court at 319 unassigned. Added a source crop,

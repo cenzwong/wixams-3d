@@ -212,6 +212,12 @@ When committee packs list revised drawing numbers, keep earlier and later
 revision lists separate and follow the revision named by the later decision
 record. Catalog a drawing schedule without assigning geometry if the plan
 image, extent or independent controls are missing.
+An officer committee report may contain recommended conditions and a drawing
+schedule without being the final decision notice. Use it to name exact
+retrieval targets, then verify the decision and any later VOC, NMA or DOC
+schedule. Match the drawing number and revision to the sheet title block; do
+not treat a similarly named or inaccessible PDF as the scheduled plan or infer
+geometry from the index alone.
 When a planning register returns an access denial or service error, record the
 exact source route and observed response, distinguish the current browser
 result from a site-wide outage, and keep the evidence gap open. Do not infer

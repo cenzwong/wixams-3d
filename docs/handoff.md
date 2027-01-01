@@ -1,5 +1,5 @@
-Warning: truncated output (original token count: 22057)
-Total output lines: 1129
+Warning: truncated output (original token count: 22240)
+Total output lines: 1131
 
 ## B1 · DWH Moreton unit and area reference · 1 January 2027
 
@@ -15,7 +15,9 @@ After removing two null fields to match the deterministic generator, Pages run [
 
 ## R8/R9 condition-record cross-check · 31 December 2026
 
-ChatGPT Search re-opened the separate PlanIndex detail pages for CB/26/02261/DOC (reported granted for R8 under CB/22/02553/RM) and CB/26/02260/DOC (reported awaiting decision for R6/R8/R9 under CB/20/04133/RM). Their current council-link targets are Systemkeys 646424 and 646423 respectively, which reconciles the known case mapping; the earlier 02261→646423 result remains a conflicting observation. PlanIndex reports its council register last checked on 30 December, and its document list requires membership. Search still cannot open either exact council URL. No official decision attachment, approved drawing list or plot crosswalk was read; keep gardens, parking and alignment unchanged. See [review](qa/r8-council-record-review.md) and [issue #3](https://github.com/cenzwong/wixams-3d/issues/3).
+ChatGPT Search re-opened the separate PlanIndex detail pages for CB/26/02261/DOC (reported granted for R8 under CB/22/02553/RM) and CB/26/02260/DOC (reported awaiting decision for R6/R8/R9 under CB/20/04133/RM). Their current council-link targets are Systemkeys 646424 and 646423 respectively, reconciling the known case mapping; the earlier 02261→646423 result remains a conflicting observation. The official 2 November 2021 Council committee report for the parent CB/20/04133/RM permission lists proposed Condition 11 drawing numbers for site layouts, external boundaries/surfaces, parking, garden areas and adaptable highways. It is a drawing index, not the final decision or source sheets. The direct 646423 council record still returns HTTP 503 in the current browser; no later decision attachments or revision crosswalk were read. Keep gardens, parking and road geometry unchanged until exact plan sheets and later decision schedules are available. See [review](qa/r8-council-record-review.md) and [issue #3](https://github.com/cenzwong/wixams-3d/issues/3).
+
+For the parent permission, the report's proposed schedule identifies layout sheets 0230–0233 D5-P4, external boundaries/surfaces 0237–0239 D5-P4, parking 0244–0246 D5-P4, Garden Areas 0247 D5-P3 and Adaptable Highways 0248 D5-P3. Current issue #3 needs exact drawings, plot-label crosswalk and revision status before edge edits; issue #4 needs the parking/adoptable-highways sheets plus independent road registration. No geometry changed in this evidence batch.
 
 ## N1 post-fix responsive review · 31 December 2026
 
@@ -300,93 +302,7 @@ Rechecked the western R8 courts for plots 185, 186 and 188–193 against the
 Barratt sales sheet. Plot 187 is absent from the published plot set. Current
 data has two numbered spaces and one indicative garden per mapped plot, for
 eight linked plots and 16 bays; it has no numbered-bay road-conflict metadata
-for this row. The older source-review sentence saying the second spaces were
-withheld was stale and has been corrected. Added a generated paired
-context/detail overlay and row-count regression. This does not establish
-surveyed kerb clearance or exclusive parking, and no geometry changed. See
-the [R8 review](qa/r8-parking-source-review.md#r8-plots-185193).
-
-# Wixams 3D Digital Twin — Implementation Handoff
-
-## G2 live publisher-route check · 31 December 2026, 17:34 UTC
-
-ChatGPT Search found Taylor Wimpey's indexed Cromwell Place page with Phase 1
-map and key image labels, but no image URL or identity crosswalk. Opening the
-exact old developer route in the shared browser redirected to the general
-Wixams search page, which displayed no Cromwell Phase 1 map. The legacy roofs
-remain unmapped to the nearby printed plot labels; no roof, garden or parking
-geometry changed. See the [identity review](qa/cromwell-identity-review.md).
-
-## G1 ancillary queue guard and R8 lookup · 31 December 2026, 17:19 UTC
-
-The G1 alignment report now assigns `Garage` and `GarageBlock` records to an
-explicit ancillary status before garden/bay classification. This prevents a
-stale trace from turning a garage into a residential garden task. The queue
-regression checks that every plan's status counts add up to its published
-record total and that all three mapped garages remain ancillary with no garden
-tasks. The raw `GDN-844` candidate for BLDG-6 remains explicitly unverified
-and off-map. Geometry and source data were unchanged.
-
-The exact official `CB/26/00303/NMA` garden-amendment link (council key
-`644460`) returned HTTP 503 in the shared browser; ChatGPT Search returned no
-official-domain result for the application number. This is a failed retrieval,
-not evidence of approval or a drawing revision. The separate R8-only
-`CB/26/02261/DOC` key remains `646424`; the new lookup did not check that key.
-Keep the NMA as a lead and do not change R8 gardens or parking. See the
-[council review](qa/r8-council-record-review.md) and [backlog](backlog.md).
-
-## G2 garden renderer and R8 blocker update · 31 December 2026, 16:15 UTC
-
-The deployed SVG route shows Plot 118's indicative edges when the layer is
-enabled and does not draw per-unit private gardens for the shared 108–116
-block. `dim=3d` still falls back to SVG in Cloud Chrome, so live WebGL parity,
-walking collisions and physical-device checks remain open. The retained
-artifact and test limits are recorded in the [garden renderer review](qa/garden-live-renderer-review.md).
-
-ChatGPT Search found official council instructions for locating condition
-discharge records but no `CB/26/02261/DOC` page or plan. The exact council URL
-remains inaccessible through Search. The council describes a £139.46 paid
-record-check service if the record cannot be found. No payment or contact was
-made; keep R8 geometry unchanged pending the official decision, drawing list
-and plot crosswalk. See the [R8 retrieval review](qa/r8-council-record-review.md).
-
-## G3 reviewed-row count check · 31 December 2026, 16:28 UTC
-
-Added a row-count regression for ten focused R8 groups. The test verifies
-source/registered crop pairs plus the generated 185–193 paired view, and the
-linked, garden-only, unresolved and numbered-bay totals. The snapshot is not
-a historical before/after delta; legal boundary evidence and remaining row
-coverage stay open. See the [R8 source review](qa/r8-parking-source-review.md).
-
-## A2 Harrowden drawing references · 31 December 2026
-
-Official committee records now establish a revision trail for Morris Homes
-Parcel 4.2: the later list names PL01 Rev U, M2756.01 Rev F and M2756.02
-Rev F; an earlier September pack lists J/C/B. The inventory records the
-references only, with no georeference or overlay because the actual sheets and
-extent remain unavailable. The Bedford Borough register did not expose the
-case documents in the shared browser; it returned a security-service denial.
-No plan or decision notice was recovered. See the [Harrowden review](qa/harrowden-source-review.md).
-
-## G2 default-off boundary display · 31 December 2026
-
-Indicative edges stay hidden by default in the 3D and SVG renderers. They
-remain available through the explicit `fences=1` link option or the layer
-control. The garden review and SVG navigation tests passed. On the deployed
-`#cv=source-plans&dim=2d` route, the SVG fallback's control was unchecked;
-this browser did not expose WebGL. This display change does not establish legal
-or accurate garden boundaries. The
-backlog and [issue #3](https://github.com/cenzwong/wixams-3d/issues/3) mark
-only the default-visibility criterion complete. Pages run
-[503](https://github.com/cenzwong/wixams-3d/actions/runs/53002954492) passed
-the build/test, data-check and deploy jobs.
-
-…6057 tokens truncated…–123 have twelve marked spaces traced from the Taylor Wimpey sheet. The 154–162 gardens and numbered bay pairs pass pixel-level source checks; nearby V-marked spaces remain excluded. BLDG-14/16/20/23/31/32/36 were checked on the source crop; their historic IDs cannot be mapped to printed plots from this sheet. Plot 104 parking stays unassigned because candidate bays overlap its registered roof. P106/P107 parking stays unassigned because trial extents include the tree symbol or approach neighboring roofs. P132–135 parking stays unassigned because nearby arrows do not establish plot-specific bays. P142–144 and P146–148 have no plot-labelled bay rectangles; P145 and P149 keep separate printed pairs. Plot 117 stays unassigned. BLDG-19/34 remain unresolved. | Obtain an approved schedule and matching plan revision for the reviewed legacy IDs and BLDG-19/34, plus clearer plot-specific parking evidence for 104, 106, 107, 117, 132–135 and 142–148. Keep 101/102 garden boundary unresolved; the red line does not allocate private land. |
-| G3 · [#3](https://github.com/cenzwong/wixams-3d/issues/3) | **Verified subchecks:** 475–476 retain the curved corner, two numbered bays and a continuous indicative shared garden edge; 320–322 retain six source-numbered bays. The 156–170 R8 garden candidates were reviewed; 157–159, 161, 163–166 and 168–170 stay withheld where they meet detached OSM garages. The stronger P4 approved layout reveals that sales-sheet lawns 160, 162 and 167 also cross lot/structure footprints; these are now withheld for registration. Keep R8 plot 319's two marks unassigned: nearby OSM way 1502853458 is a one-space garage with no plot label and does not match 319's footprint reference. | Obtain matching landscape/boundary detail to retrace the R8 gardens and plot/garage schedules for remaining uncertain associations. Compare overhead and street views for the 475/476 walls and road. Keep garden limits indicative and PV illustrative unless confirmed per plot. See [R8 approved-layout check](qa/r8-approved-garden-registration.md). |
-| A1 · [#4](https://github.com/cenzwong/wixams-3d/issues/4) | **Rechecked:** the 123-match audit retains 41 spatial holdouts; candidate sheet RMSE improves 2.04→0.79 m while independent ground RMSE worsens 2.16→4.25 m. Keep the original registration. | Obtain independent landmarks and plot schedules for both seams and four roof pairs. Do not adopt the candidate without improved held-out ground error. |
-| A2 · [#4](https://github.com/cenzwong/wixams-3d/issues/4) | **Rechecked:** road conflict and topology tests pass; Station Approach's two endpoint rows share one coordinate and remain one possible future junction. | Resolve seven carriageway contacts using approved kerbs, retain the 41 kerb-only contacts as separately classified candidates, and classify endpoint gaps from approved phases. Preserve zero disconnected plan roads and access to 476. |
-| N1/N2 · [#5](https://github.com/cenzwong/wixams-3d/issues/5) | **Responsive route and default walk start verified** in local SVG and SwiftShader WebGL at 390×844 and 1440×844. Continue with desktop details/keyboard review and the walk past 475. | Test fence visibility and collisions, then restore camera, zoom and selection. On the live Pages revisit, Cloud Chrome had WebGL unavailable (no canvas; SVG fallback active), so live walk/fence checks could not be exercised there. Keep the GPU-enabled walk, fence and physical-device timing checks open; software-renderer results are not hardware performance. |
-| M1 · [#6](https://github.com/cenzwong/wixams-3d/issues/6) | **Verified UI subchecks:** both renderers show publisher credit, source reference and link-only rights status; SVG matching remains available with no media. See the [desktop](qa/m1-media-resource-desktop.png) and [mobile](qa/m1-media-resource-mobile.png) checks. | Obtain reuse rights and exact developer/variant matches before embedding an exterior or floor plan. Oxford and Wixams Falkirk remain unresolved; continue reviewing 475/476 against matching Norbury elevations. |
+for this row. The older source-review sentence saying the se…8240 tokens truncated…ord and Wixams Falkirk remain unresolved; continue reviewing 475/476 against matching Norbury elevations. |
 | S1 · [#7](https://github.com/cenzwong/wixams-3d/issues/7) | **Threshold fixtures complete:** four-versus-five now covers 2-bed apartments, 3-bed houses and 5-bed houses; development-first, Wixams fallback and hand-calculated quartiles remain tested. Production input stays empty. | Obtain five distinct full-market sales per eligible group and match bedroom/type/tenure from independent evidence. Asking or Sold STC listings and mixed street averages do not qualify. |
 | B1 · [#8](https://github.com/cenzwong/wixams-3d/issues/8) | **Browser checks done:** desktop/mobile SVG controls, desktop WebGL controls, clear, Back, empty-result keyboard flow, sorting, plot selection and map-count parity. Both renderers agree: 73 explicitly marked affordable homes; the two-bedroom query reports all 73 without bedroom data. The missing-data status stays visible while scrolling. | Add source-backed bedrooms, tenure and unit internal areas. No mapped plot currently has tenure data. Keep exact £/ft² unknown unless a reference is explicitly selected, and keep the 1,106–1,117 ft² Norbury range from another site opt-in. |
 
