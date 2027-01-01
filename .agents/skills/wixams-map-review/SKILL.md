@@ -447,3 +447,8 @@ When a URL requests `dim=3d`, inspect the live stage label and controls before r
 ## Keep issue acceptance status current
 
 After a successful browser or automated regression, update only the issue checkboxes exercised by that evidence and link the workflow plus the relevant review note. Keep physical-touch, assistive-technology, hardware-renderer, source-evidence and moving-camera criteria open until those exact checks pass. Browser emulation does not verify physical touch, screen-reader behavior or a hardware GPU.
+
+
+## Keyboard acceptance when the input bridge fails
+
+For a live keyboard acceptance check, distinguish focus from completed interaction. If keyboard focus reaches a control but text entry or activation fails because the desktop accessibility/input bridge is unavailable, capture the visible control value and result list, leave the interaction criterion unchecked, and record the failure as a tool limitation. Do not infer empty-state, clear/reset, screen-reader, or physical-device behavior from focus evidence alone.
