@@ -330,3 +330,8 @@ At narrow CSS viewports, inspect the selected plot card together with the expand
 ## Adjacent planning-case scope
 
 A committee report can list recommended drawing numbers without establishing the final decision schedule. Crosswalk the exact application reference, decision notice, drawing revision and parcel extent before using a sheet. When a report says adjacent parcels were approved under a separate reserved-matters case, keep those schedules separate even if the drawing numbers or site names look related. A named garden, parking or highways sheet is not usable geometry until its image, extent and controls are checked. Record register timeouts and access denials as source-access results, not evidence of approval or rejection.
+
+
+## Exact listing versus publisher media
+
+A third-party plot page can be a useful crosswalk lead when it names a development, plot and type. Follow its developer link and compare the exact plot, type, bedroom count and current page scope. If the official plot URL redirects to a general development page or the listed image alt/text names another type, record the discrepancy and leave the image/floor-plan mapping unassigned. An “Images: developer” label is attribution, not a reuse license; never substitute another variant's gallery image as if it were the mapped home.

@@ -100,3 +100,8 @@ No first-party page supplied a numeric total internal area for these plots. £/f
 ## Exact Plot 165 floor-area recheck · 31 December 2026
 
 Opened the first-party [DWH Plot 165 page](https://www.dwh.co.uk/new-homes/dev001897-willow-grove/plot-165-h8833165/). It names Plot 165 as a five-bedroom Moreton and gives an asking price from £835,000. The page defines square footage as total internal floor area measured from the internal face of blockwork, excluding garage and low-headroom space and counting stairs on both floors served, but gives no numeric total internal area. The mapped record still has unitCount: 2, so neither a per-home budget match nor a £/ft² value can be derived. No area was inferred from the floor-plan tabs or partial room details.
+
+
+## Plot 605 Oxford third-party listing · 1 January 2027
+
+NewHomeSearch currently surfaces [Plot 605 · Oxford](https://newhomesearch.co.uk/property/bedford/5-bedroom-semi-detached-house-willow-grove-bpshp3aohv9) as a five-bedroom semi-detached home with £286,065 displayed and a Sold STC status. Its linked official Barratt plot URL redirects to the general [Willow Grove page](https://www.barratthomes.co.uk/new-homes/dev001355-willow-grove/), which currently advertises four- and five-bedroom homes at £425,995–£684,995 and does not identify Plot 605/Oxford. This conflict is a source-quality warning, not an achieved sale or a current exact-plot price. Exclude it from budget calibration and from the S1 transaction sample until the developer or a reliable transaction record resolves status and scope. No estimate changed.
