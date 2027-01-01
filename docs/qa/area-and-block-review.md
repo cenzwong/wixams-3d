@@ -254,3 +254,8 @@ Store 807 ft² only as an opt-in `areaReference` with the listing caveat. Keep `
 ## Plot 129 reference-area release check · 1 January 2027
 
 The selected Plot 129 card on the deployed source-plans SVG view visibly shows the 807 ft² opt-in reference, its Compass Elevation source link, the Sold STC/no-longer-on-market status, the guidance-only warning, and the missing measurement method/whole-area scope. Plot price and £/ft² both display unknown. The caveat was shortened in commit [78dca88](https://github.com/cenzwong/wixams-3d/commit/78dca8865a2041e2de09234fe5c7194db9158814). Pages [run 617](https://github.com/cenzwong/wixams-3d/actions/runs/53141463678) passed data-check, tests, build and deploy; navigation/browser [run 40](https://github.com/cenzwong/wixams-3d/actions/runs/53141463680) passed. This release check confirms rendering and the unknown-rate guard, not the listing figure as a verified internal area. Keep the reference opt-in, leave `internalArea` unset, and keep B1 open for plot-specific measured area/basis, matched current price, tenure, and wider accessible/device acceptance.
+
+
+## R8/R9 type-area schedule lead · 1 January 2027
+
+The Council-hosted 0233 candidate lists type-level “Sq.ft” values and bedrooms in R8/R9 schedules, and explicitly marks some home sizes as including garages. It does not state a consistent whole-home area measurement basis, and the schedules are not crosswalked to the 56-dwelling CB/20/04695/RM scope or current mapped plot IDs. The sheet also includes accuracy/no-planning-consultation disclaimers. Keep these figures out of `internalArea` and `areaReference`; do not calculate £/ft² from them. See the [R8/R9 retrieval review](r8-r9-source-retrieval-review.md).

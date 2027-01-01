@@ -149,3 +149,8 @@ The 25 December reservation and £285,000 asking snapshot remain dated to the or
 ## DWH Wixams Falkirk Plot 24 listing lead · 1 January 2027
 
 ChatGPT Search opened an [OnTheMarket listing](https://www.onthemarket.com/details/19743291/) for “Wixams Falkirk at Willow Grove.” It says the listing is no longer on the market, calls the home a two-bedroom apartment and explicitly labels it “Plot 24, The Stirling.” Its tenure field says ask the agent, and its image disclaimer says the images are illustrative. The developer link resolves to the Willow Grove overview, not a plot-specific DWH page. DWH's current available-homes feed does not identify plots 23–28. Treat this as a third-party type/variant lead only; do not add a local elevation, floor plan, price, tenure or image. Exact publisher schedule and media reuse rights remain unverified.
+
+
+## R8/R9 type schedule lead · 1 January 2027
+
+The Council-hosted 0233 candidate includes type names, bedroom descriptions, tenure sections and type-level square-foot figures for R8/R9. The PDF is a P4 site layout dated 19 July 2021 but its internal accommodation schedules are labelled P3 and carry a no-Council-consultation/accuracy disclaimer. The schedules are not a verified plot-by-plot match for the 56-dwelling CB/20/04695/RM approval. They do not supply exterior/floor-plan image reuse rights or establish a matching elevation variant. Do not add a media record or map a type to the current IDs from this lead alone. See [R8/R9 retrieval review](r8-r9-source-retrieval-review.md).
