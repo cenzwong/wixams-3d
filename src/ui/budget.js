@@ -127,6 +127,7 @@ export function budgetPanel(plots, refresh, select, compact=false) {
     let shown = 0;
     list.replaceChildren();
     function more() {
+      let firstAddedButton = null;
       for(const row of rows.slice(shown,shown+30)) {
         const p = row.plot;
         const button = document.createElement('button');
@@ -137,6 +138,7 @@ export function budgetPanel(plots, refresh, select, compact=false) {
           (row.areaEstimated ? ' · reference area estimate' : '')+
           (row.rate != null ? ' · £'+formatBudgetRate(row.rate)+(row.highRate!==row.rate?'–'+formatBudgetRate(row.highRate):'')+'/ft²' : '');
         button.onclick = () => select(p);
+        if (!firstAddedButton) firstAddedButton = button;
         list.append(button);
         if (row.areaEstimated && p.areaReference) {
           const evidence = document.createElement('details');
@@ -158,13 +160,20 @@ export function budgetPanel(plots, refresh, select, compact=false) {
         }
       }
       shown += 30;
+      let next = null;
       if(shown < rows.length) {
-        const next = document.createElement('button');
+        next = document.createElement('button');
         next.type = 'button';
         next.textContent = 'Show more';
-        next.onclick = () => { next.remove(); more(); };
+        next.onclick = () => {
+          next.remove();
+          const replacement = more();
+          const focusTarget = replacement || firstAddedButton;
+          if (typeof focusTarget?.focus === 'function') focusTarget.focus();
+        };
         list.append(next);
       }
+      return next || firstAddedButton;
     }
     if(panel.open) more();
     panel.ontoggle = () => { if(panel.open && !shown) more(); };

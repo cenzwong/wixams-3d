@@ -89,6 +89,23 @@ try {
         await page.waitForFunction(() => document.querySelector('.budget-panel')?.open
           && document.querySelector('.svg-fallback-card')?.hidden);
         assert.ok((await page.locator('.budget-detail-note').innerText()).includes('Close Budget & results'));
+
+        await page.locator('.budget-panel .link-btn').click();
+        await page.waitForFunction(() => {
+          const buttons = [...document.querySelectorAll('.budget-list button')];
+          return buttons.length >= 31 && buttons.at(-1)?.textContent === 'Show more';
+        });
+        const showMore = page.locator('.budget-list button').last();
+        await showMore.focus();
+        await page.keyboard.press('Enter');
+        await page.waitForFunction(() => {
+          const list = document.querySelector('.budget-list');
+          return list?.contains(document.activeElement)
+            && document.activeElement?.textContent === 'Show more';
+        });
+        assert.equal(await page.evaluate(() => document.querySelector('.budget-list')?.contains(document.activeElement)), true,
+          'keyboard focus should remain in the result list after loading more');
+
         await budgetSummary.click();
         await page.waitForFunction(() => !document.querySelector('.budget-panel')?.open
           && !document.querySelector('.svg-fallback-card')?.hidden
