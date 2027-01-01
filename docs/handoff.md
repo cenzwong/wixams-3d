@@ -1105,3 +1105,8 @@ Third-party search surfaced a Plot 605 Oxford listing and Wixams Falkirk flat li
 ## Data-check recovery · 2027-01-01
 
 Pages [run #570](https://github.com/cenzwong/wixams-3d/actions/runs/53060420238) caught manual text appended to the generated `docs/qa/home-media-coverage.md`. Commit [47c02b8](https://github.com/cenzwong/wixams-3d/commit/47c02b8e3a41b2a2213ad9e3318cebbeb656bf0a) restored the generated report from the last clean tree; Pages [run #571](https://github.com/cenzwong/wixams-3d/actions/runs/53060587791) then passed data-check, build, tests and deployment. Put manual source notes in `docs/qa/home-media-review-notes.md`, backlog or handoff, and change the generator when the generated report itself needs a new field.
+
+
+## M1 name collision follow-up · 2027-01-01
+
+“Oxford” search results under Barratt's shared asset domain identify Redrow house brochures, and DWH “Falkirk” results can describe a Scottish location. These do not match the Wixams plot groups. No image or floor plan was assigned. Exact variant and reuse-rights evidence remains open for issue #6. See [media review notes](qa/home-media-review-notes.md#house-type-name-collision-check--1-january-2027).

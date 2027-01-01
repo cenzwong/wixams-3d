@@ -340,3 +340,8 @@ A third-party plot page can be a useful crosswalk lead when it names a developme
 ## Generated review reports
 
 Check whether a review report is generated before appending evidence. `docs/qa/home-media-coverage.md` is compared with regenerated output by the repository data-check; manual edits cause drift. Record human review findings in `docs/qa/home-media-review-notes.md`, backlog or handoff. Update the generator and verify the generated output only when the report's structure or data should change.
+
+
+## Cross-builder and place-name collisions
+
+Search results for a common home name or development word can point to another builder, brand or town. For example, a Redrow Oxford brochure on a Barratt-owned asset host is not a match for a Barratt Willow Grove plot, and a DWH Scotland/Falkirk page is not a match for Wixams Falkirk apartments. Require the same developer, development and plot/type crosswalk before assigning a floor plan or image. A shared asset domain or name alone is not enough.

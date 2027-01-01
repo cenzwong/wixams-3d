@@ -115,3 +115,12 @@ ChatGPT Search opened the third-party NewHomeSearch record for [Willow Grove Plo
 For DWH, a fresh search surfaced NewHomeSearch records for [Plot 23](https://newhomesearch.co.uk/property/bedford/2-bedroom-flat-willow-grove-bes5q5bm876), [Plot 24](https://newhomesearch.co.uk/property/bedford/2-bedroom-flat-willow-grove-bx1lmxhp8eh), [Plot 25](https://newhomesearch.co.uk/property/bedford/2-bedroom-flat-willow-grove-bp01b6orpks) and [Plot 28](https://newhomesearch.co.uk/property/bedford/2-bedroom-flat-willow-grove-bogikjt56jo), all described as two-bedroom Wixams Falkirk flats. These third-party records do not supply a plot-specific approved type/elevation schedule or image-use permission. The official DWH site search did not surface matching publisher pages for plots 23–28; its current Willow Grove links and sitemap list other plots. That current-feed omission does not prove these flats were never listed.
 
 Keep the Oxford and Wixams Falkirk images/floor plans unassigned. No external image was copied and no house variant was inferred.
+
+
+## House-type name collision check · 1 January 2027
+
+A targeted ChatGPT Search for the Plot 605 label “Oxford” returned first-party Barratt-hosted PDF pages for Redrow's “The Oxford” and “The Oxford Lifestyle”. Those PDFs identify Redrow and do not match the Barratt Willow Grove Plot 605 listing; the shared corporate asset domain is not enough to join the type. The [exact third-party Plot 605 record](https://newhomesearch.co.uk/property/bedford/5-bedroom-semi-detached-house-willow-grove-bpshp3aohv9) still has no corresponding plot-specific Barratt page because its developer link redirects to the generic Willow Grove overview.
+
+Likewise, DWH searches for “Falkirk” surfaced its Scotland/Falkirk geographic development pages, not an exact Wixams Falkirk flat type or plot-linked gallery. Do not substitute those materials for the Wixams units at plots 23–28. Keep the two groups unlinked and their images/floor plans unassigned.
+
+Sources: [Redrow The Oxford brochure page](https://assets.barratthomes.co.uk/pdfbrochures/devr432631/#page=51) · [DWH Scotland/Falkirk page](https://www.dwh.co.uk/new-homes/scotland/falkirk/) · [Barratt Willow Grove page](https://www.barratthomes.co.uk/new-homes/dev001355-willow-grove/).

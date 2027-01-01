@@ -1136,3 +1136,8 @@ The CBC committee-pack attachment for site-layout drawing 0233 P4 is publicly re
 ## Continuation checkpoint · 1 January 2027 · home-media source leads
 
 A fresh ChatGPT Search pass found third-party plot-level leads for Barratt Plot 605 · Oxford (five-bedroom, marked Sold STC) and DWH Willow Grove plots 23, 24, 25 and 28 · Wixams Falkirk (two-bedroom flats). The Barratt plot link redirects to the generic development page, whose current image labels do not identify Oxford. Exact DWH publisher plot pages and image reuse rights remain unresolved. No images or variants were added; #6 M1 stays open. The Plot 605 third-party price conflicts with Barratt's current broad development range and is not an achieved sale, so it does not enter price filters or the S1 sample. See [media review](qa/home-media-review-notes.md#oxford-and-wixams-falkirk-media-cross-check--1-january-2027) and [price review](qa/willow-grove-price-range-review.md#plot-605-oxford-third-party-listing--1-january-2027).
+
+
+## Exact home-name disambiguation · 1 January 2027
+
+A fresh search found Redrow's “The Oxford” and “The Oxford Lifestyle” PDFs hosted under Barratt's shared asset domain, plus DWH pages for the Scottish town of Falkirk. Neither source matches the Barratt Willow Grove Plot 605 or the Wixams Falkirk flats. The result is a name-collision warning, not media coverage. Do not substitute those images or plans; issue #6 stays open for an exact publisher crosswalk and reuse rights. See [media review](qa/home-media-review-notes.md#house-type-name-collision-check--1-january-2027).
