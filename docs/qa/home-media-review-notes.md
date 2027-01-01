@@ -154,3 +154,8 @@ ChatGPT Search opened an [OnTheMarket listing](https://www.onthemarket.com/detai
 ## R8/R9 type schedule lead · 1 January 2027
 
 The Council-hosted 0233 candidate includes type names, bedroom descriptions, tenure sections and type-level square-foot figures for R8/R9. The PDF is a P4 site layout dated 19 July 2021 but its internal accommodation schedules are labelled P3 and carry a no-Council-consultation/accuracy disclaimer. The schedules are not a verified plot-by-plot match for the 56-dwelling CB/20/04695/RM approval. They do not supply exterior/floor-plan image reuse rights or establish a matching elevation variant. Do not add a media record or map a type to the current IDs from this lead alone. See [R8/R9 retrieval review](r8-r9-source-retrieval-review.md).
+
+
+## DWH sitemap check for Willow Grove Plot 24 · 1 January 2027
+
+The current first-party [DWH sitemap](https://www.dwh.co.uk/sitemap/) lists Willow Grove plots 1, 2, 20, 60, 162, 165, 169, 180, 188, 223, 224, 225, 231, 233 and 237. It does not include plots 23–28, although the sitemap lists Plot 24 under other developments. Treat this as a current publisher-index snapshot only. It does not prove the Wixams Falkirk apartments were never published or resolve their exact house type/elevation. No image, floor plan, price, tenure or map association was added.
