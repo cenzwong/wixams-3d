@@ -88,7 +88,16 @@ ABBEY_HOUSE_TYPE_EVIDENCE = {
     119: _abbey_type("The Wilton A", 2, "rg-the-wiltona"),
     121: _abbey_type("The Usher A", 2, "rg-the-usher-a"),
     122: _abbey_type("The Stewart", 5, "rg-the-stewart", sales_status="sold"),
-    129: _abbey_type("The Bower A", 2, "rg-the-bowera", "Coach House"),
+    129: {
+        **_abbey_type("The Bower A", 2, "rg-the-bowera", "Coach House"),
+        "areaReference": {
+            "min": 807,
+            "max": 807,
+            "unit": "ft²",
+            "basis": "Compass Elevation's OnTheMarket listing names Plot 129, The Bower A and advertises 807 sq ft. It marks the home Sold STC/no longer on market and says all measurements are guidance only; no measurement method or full-area scope is stated. Display-only reference, not a verified internal area. No matched current price is available, so £/ft² remains unknown.",
+            "sources": ["https://www.onthemarket.com/details/17353660/"],
+        },
+    },
     134: _abbey_type("The Myrtle", 2, "rg-the-myrtle", "Apartments", sales_status="sold",
                     sales_observed_at="2026-12-31"),
     61: _abbey_type("The Maple", 1, "rg-the-maple", "Apartments", "available", 240000),
@@ -142,7 +151,7 @@ def enrich_abbey_source_identity(buildings: list[dict]) -> None:
             building["propertyType"] = type_evidence["propertyType"]
             building["unitCount"] = type_evidence["unitCount"]
             for key in ("salesStatus", "salesStatusRaw", "salesObservedAt", "price", "priceFormatted",
-                        "priceBasis", "priceSource", "priceSourceUrl"):
+                        "priceBasis", "priceSource", "priceSourceUrl", "areaReference"):
                 if key in type_evidence:
                     building[key] = type_evidence[key]
 

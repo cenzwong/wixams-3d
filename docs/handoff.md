@@ -1,3 +1,7 @@
+## B1 Plot 129 reference-area follow-up · 1 January 2027
+
+The exact Plot 129 / The Bower A listing provides an 807 sq ft marketing reference, but its page is no longer on the market, says Sold STC, and warns that measurements are guidance only without stating a measurement method. The generated map stores it in opt-in `areaReference` only; `internalArea`, price and £/ft² remain unknown. See the [area review](qa/area-and-block-review.md#abbey-plot-129-listing-area-reference--1-january-2027). The automated regression verifies this boundary. B1 remains open for a verified unit-area basis, a matched price snapshot and tenure.
+
 ## R8 garden amendment recheck · 1 January 2027
 
 A fresh ChatGPT Search pass found the third-party [CB/26/00303/NMA record](https://plota.co.uk/application/25xwfjel), which reports approval on 31 March 2026 for garden-plan changes to plots 29–32 under CB/20/04133/RM. Its linked official Council record is Systemkey `644460`. Opening that link through Search returned “URL ... is not accessible via this tool”; the prior shared-browser attempt returned HTTP 503. The Council decision attachment, approved drawing number/revision, affected parcel and plot-to-model-ID crosswalk remain unread. This does not prove the documents are absent and does not support a geometry change. Keep G1–G3 open pending the approved drawing and independent source controls; see the [R8 Council-record review](qa/r8-council-record-review.md).

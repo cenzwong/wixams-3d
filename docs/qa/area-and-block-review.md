@@ -243,3 +243,10 @@ The developer pages do not provide a numeric whole-unit internal area with a sta
 ## Abbey plan dimensions check · 1 January 2027
 
 The current first-party [The Usher A page](https://www.abbeynewhomes.co.uk/developments/royal-gardens/housetypes/rg-the-usher-a/) lists Plot 29 as available at £365,000 and provides room dimensions only; it gives no total internal area or whole-home measurement basis and says its dimensions are guidance. The [The Bower page](https://www.abbeynewhomes.co.uk/developments/royal-gardens/housetypes/rg-the-bower/) lists Plot 19 at £315,000 and has a plan image but no numeric whole-home area. Keep both £/ft² results unknown; do not sum selected room dimensions into a whole-home area. Images remain publisher resources with no reuse permission established.
+
+
+## Abbey Plot 129 listing-area reference · 1 January 2027
+
+The first-party [Abbey The Bower A page](https://www.abbeynewhomes.co.uk/developments/royal-gardens/housetypes/rg-the-bowera/) identifies Plot 129 as a two-bedroom coach house and labels the plot sold; it does not publish a whole-home area. The exact [Compass Elevation listing](https://www.onthemarket.com/details/17353660/) names Plot 129 / The Bower A and advertises 807 sq ft. That listing is now marked Sold STC and no longer on the market, and it says all measurements are guidance only. It gives no whole-home measurement method or scope.
+
+Store 807 ft² only as an opt-in `areaReference` with the listing caveat. Keep `internalArea` unset and leave price / `priceBasis` at null / `not_published`; there is no matched current price input. Even with reference mode selected, the plot's £/ft² result must stay unknown. The B1 acceptance gates for verified area basis, matched price and tenure remain open. A regression test covers the exact plot/type join and unknown-rate behavior.
