@@ -1,5 +1,7 @@
 ## Decision-record search recheck · 1 January 2027, 03:20 UTC
 
+The search recheck docs commit [c33090b](https://github.com/cenzwong/wixams-3d/commit/c33090b208e82593075d202309def13ff5cf70b1) passed [Pages run 601](https://github.com/cenzwong/wixams-3d/actions/runs/53081610255), including data-check, tests/build and deployment.
+
 No final decision notice or separate approved-plan schedule surfaced in focused ChatGPT Search queries for CB/20/04695/RM or CB/20/04133/RM. The Bedford Borough search result was a housing-monitoring report. The already-open Central Bedfordshire record key 646423 still shows HTTP 503 / upstream connection timeout. Do not repeat that exact route without a changed access condition. This adds no geometry evidence; continue independent ticket work while the approved revisions and crosswalk remain open.
 
 ## R8/R9 source recovery update · 1 January 2027
