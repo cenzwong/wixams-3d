@@ -4,7 +4,7 @@ Plot 165's exact DWH Willow Grove page says it is one detached five-bedroom More
 
 ## R8/R9 condition-record cross-check · 31 December 2026
 
-ChatGPT Search identified separate index entries for CB/26/02261/DOC (reported granted for R8 under CB/22/02553/RM) and CB/26/02260/DOC (reported pending for R6/R8/R9 under CB/20/04133/RM). These are discovery leads. The 02261 PlanIndex portal link now surfaced Systemkey 646423, conflicting with the existing key cross-check that associates 646424 with 02261 and 646423 with 02260. The Council page is unreadable from Search, so keep the discrepancy open and do not select a key from a third-party link. Approved revisions and plot crosswalk remain missing; keep gardens, parking and alignment unchanged. See [review](qa/r8-council-record-review.md) and [issue #3](https://github.com/cenzwong/wixams-3d/issues/3).
+ChatGPT Search re-opened the separate PlanIndex detail pages for CB/26/02261/DOC (reported granted for R8 under CB/22/02553/RM) and CB/26/02260/DOC (reported awaiting decision for R6/R8/R9 under CB/20/04133/RM). Their current council-link targets are Systemkeys 646424 and 646423 respectively, which reconciles the known case mapping; the earlier 02261→646423 result remains a conflicting observation. PlanIndex reports its council register last checked on 30 December, and its document list requires membership. Search still cannot open either exact council URL. No official decision attachment, approved drawing list or plot crosswalk was read; keep gardens, parking and alignment unchanged. See [review](qa/r8-council-record-review.md) and [issue #3](https://github.com/cenzwong/wixams-3d/issues/3).
 
 ## N1 post-fix responsive review · 31 December 2026
 
