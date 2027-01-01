@@ -113,7 +113,7 @@ test('current DWH first-party plot pages refresh only exact parcel and plot matc
     {id:"V2-DWH-31P1-64",parcel:"dwh-31-ph1",plotNumber:"225",houseType:"Ingleby",bedrooms:3,price:446995,unitCount:1,url:"https://www.dwh.co.uk/new-homes/dev001897-willow-grove/plot-225-h8774225/"},
     {id:"V2-DWH-31P1-53",parcel:"dwh-31-ph1",plotNumber:"188",houseType:"Ingleby",bedrooms:3,price:457995,unitCount:1,url:"https://www.dwh.co.uk/new-homes/dev001897-willow-grove/plot-188-h8774188/"},
     {id:"V2-DWH-R6R7-25",parcel:"dwh-willow-grove",plotNumber:"60",houseType:"Buckingham",bedrooms:5,price:789995,unitCount:1,url:"https://www.dwh.co.uk/new-homes/dev001897-willow-grove/plot-60-h751860/"},
-    {id:"V2-DWH-31P2-34",parcel:"dwh-31-ph2",plotNumber:"165",houseType:"Moreton",bedrooms:5,price:835000,unitCount:2,url:"https://www.dwh.co.uk/new-homes/dev001897-willow-grove/plot-165-h8833165/"}
+    {id:"V2-DWH-31P2-34",parcel:"dwh-31-ph2",plotNumber:"165",houseType:"Moreton",bedrooms:5,price:835000,unitCount:1,url:"https://www.dwh.co.uk/new-homes/dev001897-willow-grove/plot-165-h8833165/"}
   ];
   for(const item of current){
     const p=generated.find(row=>row.id===item.id);
@@ -135,7 +135,19 @@ test('current DWH first-party plot pages refresh only exact parcel and plot matc
     assert.doesNotMatch(p.planningNote,/unverified|snapshot 2026-12-25/i);
   }
   const plot165=generated.find(p=>p.id==='V2-DWH-31P2-34');
-  assert.equal(budgetMatch(plot165,{maxPrice:835000}).status,'unknown');
+  assert.equal(plot165.unitCount,1);
+  assert.equal(plot165.internalArea,undefined);
+  assert.equal(plot165.areaReference.min,2361);
+  assert.equal(plot165.areaReference.max,2361);
+  assert.match(plot165.areaReference.basis,/another development/);
+  assert.ok(plot165.areaReference.sources.includes('https://www.dwh.co.uk/new-homes/dev001897-willow-grove/plot-165-h8833165/'));
+  assert.equal(budgetMatch(plot165,{maxPrice:835000}).status,'asking');
+  assert.equal(budgetMatch(plot165,{maxRate:400}).status,'unknown');
+  const refRate=budgetMatch(plot165,{maxRate:400,areaMode:'reference'});
+  assert.equal(refRate.status,'possible');
+  assert.equal(refRate.areaEstimated,true);
+  assert.equal(refRate.rate,835000/2361);
+  assert.equal(budgetMatch({...plot165,unitCount:2},{maxRate:400,areaMode:'reference'}).status,'unknown');
 });
 
 test('same-number DWH Plot 60 keeps the Parcel 3.1 Phase 2 record separate',()=>{

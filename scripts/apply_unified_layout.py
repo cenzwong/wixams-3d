@@ -420,6 +420,45 @@ def apply_tilia_live_plot_listing(plot: dict) -> None:
     })
 
 
+DWH_MORETON_REFERENCE = {
+    "id": "V2-DWH-31P2-34",
+    "areaFt2": 2361,
+    "publisherUrl": "https://www.dwh.co.uk/new-homes/dev002686-corinthian-place/plot-1-h75441/",
+    "listingUrl": "https://www.onthemarket.com/details/19225384/",
+    "plotUrl": "https://www.dwh.co.uk/new-homes/dev001897-willow-grove/plot-165-h8833165/",
+}
+
+
+def apply_dwh_moreton_area_reference(plot: dict) -> None:
+    """Attach an opt-in type reference, never a verified Plot 165 area."""
+    if plot.get("id") != DWH_MORETON_REFERENCE["id"]:
+        return
+    if (plot.get("developer") != "David Wilson Homes" or
+            plot.get("houseType") != "Moreton" or plot.get("bedrooms") != 5 or
+            plot.get("unitCount", 1) != 1 or
+            plot.get("urlToPlotPage") != DWH_MORETON_REFERENCE["plotUrl"]):
+        raise ValueError("DWH Moreton reference no longer matches mapped Plot 165")
+    plot["areaReference"] = {
+        "min": DWH_MORETON_REFERENCE["areaFt2"],
+        "max": DWH_MORETON_REFERENCE["areaFt2"],
+        "unit": "ft²",
+        "basis": (
+            "The OnTheMarket copy of DWH Corinthian Place Plot 1 preserves a 2,361 ft² "
+            "listing for the same named five-bedroom Moreton type at another development; "
+            "the original DWH Plot 1 URL now redirects and the copy is marked off market. "
+            "DWH defines square footage as total internal floor area from the internal "
+            "face of blockwork, excluding "
+            "garage and areas below 1.5 m clear headroom, with stairs counted on both "
+            "floors served. Reference estimate only; not a measured Willow Grove Plot 165 area."
+        ),
+        "sources": [
+            DWH_MORETON_REFERENCE["publisherUrl"],
+            DWH_MORETON_REFERENCE["listingUrl"],
+            DWH_MORETON_REFERENCE["plotUrl"],
+        ],
+    }
+
+
 def _convex_hull_padded(pts: list[tuple[float, float]], pad: float = 12.0) -> list[list[float]]:
     uniq = sorted(set((round(x, 2), round(z, 2)) for x, z in pts))
     if len(uniq) < 3:
@@ -791,6 +830,7 @@ def main() -> None:
         seen_ids.add(p["id"])
         apply_dev_guide_price(p)
         apply_tilia_live_plot_listing(p)
+        apply_dwh_moreton_area_reference(p)
         dev_plots.append(p)
 
     # Deduplicate cross-plan seam duplicates ONLY when intersection area > 35% of smaller footprint

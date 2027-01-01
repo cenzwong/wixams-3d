@@ -51,7 +51,7 @@ allocation.
 - Treat `isAffordable: true` as an explicit affordable classification. A false or missing flag means “not flagged”, not confirmed market tenure. Keep the filter label and note clear about this distinction.
 - When bedroom filtering excludes records with no bedroom count, report those records as unclassified so an empty result does not imply that the bedroom group has no homes. Do not infer bedroom counts from a roof or an unlabelled house type.
 - When a village has no plot records, explain the gap in the budget panel. Do not convert OSM building features into priceable dwellings or counts of homes without plot-level evidence.
-- In src/data/filters.js and src/ui/budget.js compare one full dwelling at a time. Exclude partial shares and block prices. Require a sourced unit-level internal area and measurement basis. Convert m² to ft² with 10.7639. Missing or zero area remains unknown. Reference designs from other applications may only be used with explicit opt-in, an estimated range and source links. They never establish a verified plot area. For publisher-advertised floor area with an unstated measurement method or garage inclusion, store it as an opt-in reference estimate with its source. Do not populate verified internal area. Compare caps using unrounded values and display enough precision to make the boundary clear.
+- In src/data/filters.js and src/ui/budget.js compare one full dwelling at a time. Exclude partial shares and block prices. Require a sourced unit-level internal area and measurement basis for exact results. Convert m² to ft² with 10.7639. Missing or zero area remains unknown. A same-builder, same-named type reference from another development may be used only with explicit opt-in, a clearly labelled estimate and source links after developer, type and bedroom count match the exact plot record. It never becomes a verified plot area; do not infer a tolerance range. For publisher-advertised area with an unstated measurement method, garage inclusion or a redirected source page, record the limitation and keep the value reference-only. Compare caps using unrounded values and display enough precision to make the boundary clear.
 
 - Check that £360,000 / 900 ft² passes an inclusive £400 cap. Count unknowns separately, mark a range crossing a limit as possible, and verify that the list and map select the same IDs. Test clear filters and no results.
 
@@ -92,7 +92,9 @@ copy can produce a candidate mapping, but keep it out of the production sample
 until its source/revision is confirmed. Confirm unit-level ownership separately:
 a leasehold transaction does not distinguish outright ownership from shared
 ownership, and a social-rent unit is not a completed sale. Type-level typical
-floor area is not a unit measurement and cannot support a per-unit £/ft² value.
+floor area is not a unit measurement and cannot support an exact per-unit
+£/ft² value. A same-builder/type/bedroom reference may support only an opt-in
+estimate; keep it separate from verified area and label any rate match possible.
 Village-wide tenure options or overall sale/rent percentages do not establish
 the tenure of a specific apartment or an eligible comparable-sale basis.
 

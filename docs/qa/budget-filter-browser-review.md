@@ -53,6 +53,28 @@ other-site context; it remains visibly labelled as an unverified reference
 when used. Obtain per-unit floor area and its basis/source before reporting an
 exact plot-specific £/ft² value.
 
+### DWH Moreton reference filter · 1 January 2027
+
+At 390 × 844 in Chromium SVG fallback, the Plot 165 card showed its £835,000
+asking price and the 2,361 ft² same-type reference with the other-development
+caveat. Filtering to the DWH Parcel 3.1 Phase 2 Moreton records at a maximum
+£400/ft² returned no matches with area evidence set to `verified`. Switching
+to `reference` returned exactly Plot 165 as a possible match at £353.7/ft²;
+its expandable evidence listed all three sources and retained the other-site
+warning. The unit area stayed unset.
+
+At 1440 × 844 in SwiftShader WebGL, the Plot 165 detail card showed the same
+reference caveat and all three links, with no browser page errors. The source
+plan WebGL route does not expose the budget panel, so the interactive filter
+check was run on the SVG fallback. These local browser checks do not establish
+physical-device behavior or screen-reader support.
+
+![Plot 165 reference area card in mobile SVG](dwh-moreton-card-svg-390.png)
+
+![Plot 165 reference-area budget filter in mobile SVG](dwh-moreton-budget-svg-390.png)
+
+![Plot 165 reference area card in desktop WebGL](dwh-moreton-card-webgl-1440.png)
+
 This review used a local build. It does not verify physical-device behavior
 or screen-reader support. WebGL’s combined bedroom query was checked at the
 desktop viewport; the mobile combined-query check used the SVG fallback.

@@ -22609,7 +22609,7 @@
     {
       "id": "V2-DWH-31P2-34",
       "plotNumber": "165",
-      "unitCount": 2,
+      "unitCount": 1,
       "developer": "David Wilson Homes",
       "developmentName": "Willow Grove",
       "village": "v2-willow-grove",
@@ -22646,7 +22646,7 @@
         ]
       ],
       "planningStatus": "reserved_matters_approved",
-      "planningNote": "Digitised from Central Bedfordshire Council approved layout CB/26/02062/VOC (V41009-102-O, Oct 2026 — Parcel 3.1 Phase 2: 163 DWH + 200 Barratt = 363 homes). Verified against DWH first-party Plot 165 page on 2026-12-31.",
+      "planningNote": "Digitised from Central Bedfordshire Council approved layout CB/26/02062/VOC (V41009-102-O, Oct 2026 — Parcel 3.1 Phase 2: 163 DWH + 200 Barratt = 363 homes). Verified against DWH first-party Plot 165 page on 2026-12-31; that page describes one detached five-bedroom home.",
       "constructionStatus": "planned",
       "geometryConfidence": "verified_approved",
       "geometryAccuracy": "site_plan_gcp_aligned",

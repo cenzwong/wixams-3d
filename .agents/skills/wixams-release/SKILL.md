@@ -48,10 +48,12 @@ when image reuse rights and exact elevations are unconfirmed. Run
 
 ## Budget review
 
-Check both map modes with the same budget fields. Use only full-value prices
-and sourced unit internal areas for £/ft². Keep unknowns last when sorting
-in either direction. Do not infer internal area from a footprint or treat a
-development guide as a dwelling price. Run `tests/price-evidence.test.mjs`.
+Check both map modes with the same budget fields. Exact £/ft² requires a
+full-value price and sourced unit internal area. Reference areas are opt-in;
+keep their source, measurement basis and estimate status visible, and mark
+rate matches possible. Keep unknowns last when sorting in either direction.
+Do not infer internal area from a footprint or treat a development guide as a
+dwelling price. Run `tests/price-evidence.test.mjs`.
 
 ## Comparable sales
 

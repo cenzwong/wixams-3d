@@ -90,7 +90,7 @@ A fresh first-party DWH available-homes review confirmed the six exact pages bel
 | 60 | Buckingham | 5 | £789,995 | [DWH Plot 60](https://www.dwh.co.uk/new-homes/dev001897-willow-grove/plot-60-h751860/) |
 | 165 | Moreton | 5 | £835,000 | [DWH Plot 165](https://www.dwh.co.uk/new-homes/dev001897-willow-grove/plot-165-h8833165/) |
 
-The four mapped three-bedroom listings span £426,000–£457,995. The two five-bedroom listings span £789,995–£835,000 as published asking examples. These are not achieved-sale comparables. Plot 165's mapped record currently has `unitCount: 2`; its £835,000 listing stays out of per-home budget matching until that unit crosswalk is reconciled. The test checks that it remains unknown to a per-home price filter.
+The four mapped three-bedroom listings span £426,000–£457,995. The two five-bedroom listings span £789,995–£835,000 as published asking examples. These are not achieved-sale comparables. Plot 165's exact DWH page describes one detached five-bedroom home. The mapped residential unit count is corrected to 1; the previously stored value of 2 was inconsistent with that exact plot page. Its asking price now participates in per-home price filtering, while tenure remains unknown.
 
 Plot 60's R6–R7 route ends in `h751860` and maps to `V2-DWH-R6R7-25`. The same printed number in Parcel 3.1 Phase 2 ends in `h883360`, maps to a separate record, and remains not for sale with no price. The refresh is guarded by parcel, printed number, stable model ID, unit count, bedrooms, house type, price, status and full URL.
 
@@ -99,7 +99,7 @@ No first-party page supplied a numeric total internal area for these plots. £/f
 
 ## Exact Plot 165 floor-area recheck · 31 December 2026
 
-Opened the first-party [DWH Plot 165 page](https://www.dwh.co.uk/new-homes/dev001897-willow-grove/plot-165-h8833165/). It names Plot 165 as a five-bedroom Moreton and gives an asking price from £835,000. The page defines square footage as total internal floor area measured from the internal face of blockwork, excluding garage and low-headroom space and counting stairs on both floors served, but gives no numeric total internal area. The mapped record still has unitCount: 2, so neither a per-home budget match nor a £/ft² value can be derived. No area was inferred from the floor-plan tabs or partial room details.
+The first-party [DWH Plot 165 page](https://www.dwh.co.uk/new-homes/dev001897-willow-grove/plot-165-h8833165/) identifies a detached five-bedroom Moreton at £835,000. It publishes DWH's square-footage basis (internal face of blockwork; garage and areas below 1.5 m clear headroom excluded; stairs counted on both floors served) but no numeric Plot 165 total. A separate DWH Moreton at Corinthian Place was advertised at 2,361 ft²; its [DWH Plot 1 page](https://www.dwh.co.uk/new-homes/dev002686-corinthian-place/plot-1-h75441/) now redirects, while the [OnTheMarket copy](https://www.onthemarket.com/details/19225384/) retains the type and area and is marked off market. This supports an opt-in reference estimate for the same named five-bedroom DWH type only. It does not establish Plot 165's measured area or exact £/ft². The record keeps `internalArea` absent and `areaReference` at 2,361 ft²; budget results mark any rate match as possible/estimated. The one-dwelling count is corrected from 2 to 1 based on Plot 165's exact detached-home listing.
 
 
 ## Plot 605 Oxford third-party listing · 1 January 2027
