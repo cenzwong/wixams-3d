@@ -103,3 +103,10 @@ The recovered sheet’s title block identifies 0233 revision P4, dated 19 July 2
 The Council’s late sheet for the 2 November 2021 committee adds an override to the 0231 P4 layout: visitor parking space VP221 on Road 01 must be removed. It also adds refuse-vehicle turning conditions at Roads N26/N26A. [Council late sheet](https://cms-centralbedfordshire-uk.azeusconvene.com/data/9bfdfb98-2f5d-4a26-b594-e0f1d628e014/parts/8.1%2008.%20Late%20Sheet.pdf). This means the P4 drawing schedule alone does not capture all proposed committee changes.
 
 The source blocker is therefore reduced but remains open. The accessible official report is a recommendation, not the final decision notice. The exact decision schedule for the earlier 04695/RM case, approved 04133/RM notice, plan images for 0237–0239, 0244–0248, later CB/23/02443/VOC changes, and approved 2026 NMA/DOC revisions remain unchecked. Do not transfer the 04133 schedule to the 56-plot 04695 case by matching the R8/R9 names. No geometry, parking, road or area data changed.
+
+
+## Decision-record search and portal recheck · 1 January 2027, 03:20 UTC
+
+A focused ChatGPT Search pass for the exact CB/20/04695/RM and CB/20/04133/RM references with “decision notice” and “approved plans” returned no indexed decision notice or separate plan schedule. A Bedford Borough search surfaced a housing-monitoring report, not an approved drawing list. Search silence is not evidence that a record or plan does not exist.
+
+The shared browser page for Central Bedfordshire record key 646423 still renders HTTP 503 with “upstream connect error or disconnect/reset before headers. reset reason: connection timeout”. This is a current-browser access failure; the record’s contents were not read. Do not repeat the same URL while the route is unchanged. No new geometry or approval evidence was obtained.

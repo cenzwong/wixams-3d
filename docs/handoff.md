@@ -1,3 +1,7 @@
+## Decision-record search recheck · 1 January 2027, 03:20 UTC
+
+No final decision notice or separate approved-plan schedule surfaced in focused ChatGPT Search queries for CB/20/04695/RM or CB/20/04133/RM. The Bedford Borough search result was a housing-monitoring report. The already-open Central Bedfordshire record key 646423 still shows HTTP 503 / upstream connection timeout. Do not repeat that exact route without a changed access condition. This adds no geometry evidence; continue independent ticket work while the approved revisions and crosswalk remain open.
+
 ## R8/R9 source recovery update · 1 January 2027
 
 The Council-hosted 0233 P4 plan is now discoverable in the 2 November 2021 committee pack for CB/20/04133/RM. The report recommends approval and names 0230–0233 P4 site layouts, 0244–0246 P4 parking, 0247 P3 gardens and 0248 P3 highways; its late sheet requires removing visitor bay VP221 from 0231 P4 and adds N26/N26A refuse-turning conditions. The report’s planning-history table separately records CB/20/04695/RM (56 R8/R9 plots) as approved 22 April 2021.

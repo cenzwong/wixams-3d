@@ -1,3 +1,7 @@
+## R8/R9 decision-record recheck · 1 January 2027, 03:20 UTC
+
+Exact-reference ChatGPT Search queries for the final 04695/RM and 04133/RM notices and approved-plan lists returned no indexed results. A Bedford Borough query found only a housing-monitoring report. The open Central Bedfordshire browser record 646423 still returns an upstream connection timeout / HTTP 503. These failures do not establish that documents are absent; avoid repeating the same portal route unless it changes. No new approval, plot crosswalk or geometry evidence was obtained. Keep source-dependent gates open.
+
 ## R8/R9 Council-pack source recovery · 1 January 2027
 
 A focused ChatGPT Search pass found the Council-hosted [0233 P4 R8/R9 sheet](https://cms-centralbedfordshire-uk.azeusconvene.com/data/9bfdfb98-2f5d-4a26-b594-e0f1d628e014/parts/6.5%20WIXRP-MCB-ZZ-ZZ-DR-A-0233-D5-P4-Site%20layout%20Plan-Parcels%20R8-R9%20Revised%20-%2009.08.2021%20PP3%20%20SV.pdf) inside the 2 November 2021 committee pack for CB/20/04133/RM. The Council officer report recommends approval, lists site layouts 0230–0233 P4 in proposed Condition 11 and parking sheets 0244–0246 P4 in proposed Condition 9, and lists garden plan 0247 P3 and adaptable-highways plan 0248 P3. Its planning-history table says the separate CB/20/04695/RM reserved-matters case for 56 plots in part of R8/R9 was approved on 22 April 2021. Keep the two application scopes separate.
