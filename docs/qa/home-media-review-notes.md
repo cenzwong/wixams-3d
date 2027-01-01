@@ -124,3 +124,7 @@ A targeted ChatGPT Search for the Plot 605 label “Oxford” returned first-par
 Likewise, DWH searches for “Falkirk” surfaced its Scotland/Falkirk geographic development pages, not an exact Wixams Falkirk flat type or plot-linked gallery. Do not substitute those materials for the Wixams units at plots 23–28. Keep the two groups unlinked and their images/floor plans unassigned.
 
 Sources: [Redrow The Oxford brochure page](https://assets.barratthomes.co.uk/pdfbrochures/devr432631/#page=51) · [DWH Scotland/Falkirk page](https://www.dwh.co.uk/new-homes/scotland/falkirk/) · [Barratt Willow Grove page](https://www.barratthomes.co.uk/new-homes/dev001355-willow-grove/).
+
+## Official DWH available-homes snapshot · 1 January 2027
+
+ChatGPT Search opened the official [Willow Grove page](https://www.dwh.co.uk/new-homes/dev001897-willow-grove/) today. Its “Available Homes” section lists plots 233, 231, 225, 188, 180, 162, 169, 224, 223, 60 and 165 as three-, four- or five-bedroom houses; it does not list the third-party Wixams Falkirk candidates 23–28. This is a dated current-sales-feed observation only. It does not establish that the flats were never published, and the page does not identify an exact apartment variant, elevation or plot-linked floor plan. Keep the Wixams Falkirk media association unassigned. No image was copied.

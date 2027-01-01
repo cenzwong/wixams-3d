@@ -372,3 +372,7 @@ A public EPC certificate can confirm its displayed exact address, property type 
 Before using an EPC area for a mapped home, match the certificate to the exact mapped dwelling through an official plan or plot schedule. A same-town or same-block certificate is not plot-specific evidence. Keep bedrooms, tenure and price basis as separate gates for a comparable sale; do not fill one from another field. Leave production area and comparable inputs unchanged when any gate is missing.
 
 Sources: [HMLR UPRN lookup](https://www.gov.uk/government/statistical-data-sets/transaction-unique-identifier-and-uprn-look-up-table-dataset) · [EPC UPRN limitations](https://get-energy-performance-data.communities.gov.uk/guidance/unique-property-reference-numbers) · [EPC API guidance](https://get-energy-performance-data.communities.gov.uk/guidance/energy-certificate-data-apis).
+
+## Current publisher-feed omission rule
+
+When a first-party development page omits a mapped plot, record the URL, review date, exact listed scope and candidate IDs checked. Treat the result as a snapshot of the page's current sales feed only; search silence or omission does not prove that no historical publisher page, approved schedule or brochure exists. Keep exact type, variant, media and rights unassigned until a matching first-party resource is found.

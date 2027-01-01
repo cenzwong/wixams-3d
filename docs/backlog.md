@@ -1194,3 +1194,7 @@ Updated the [map-review skill](../.agents/skills/wixams-map-review/SKILL.md) wit
 ## Council register access recheck · 1 January 2027
 
 ChatGPT Search again surfaced the official 04133 committee report, not an approved-sheet schedule for the separate CB/20/04695/RM decision. The report confirms 56 R8/R9 plots were approved on 22 April 2021 and says the 2015 Village 2 Design Code was later amended. The current CBC Wixams page describes further Village 2/Village 4 design-code work as under discussion. Opening the Council application-search page in Cloud Chrome returned a CloudFront 403; that is a browser access result only. No approved 04695 sheets or parcel crosswalk were found. Leave geometry unchanged. See [R8/R9 retrieval review](qa/r8-r9-source-retrieval-review.md).
+
+## M1 · official DWH feed recheck · 1 January 2027
+
+The official [DWH Willow Grove page](https://www.dwh.co.uk/new-homes/dev001897-willow-grove/) currently lists plots 233, 231, 225, 188, 180, 162, 169, 224, 223, 60 and 165 as three- to five-bedroom houses. It omits the third-party Wixams Falkirk flat candidates 23–28. This narrows the current sales feed only and does not establish historical absence or an exact house type. Keep those media unmatched; M1 remains open. Evidence: [home-media review](qa/home-media-review-notes.md).
