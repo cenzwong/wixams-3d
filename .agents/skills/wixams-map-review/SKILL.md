@@ -386,3 +386,8 @@ Before rendering an indicative garden, require finite two-dimensional vertices, 
 ## Garden overlap regression
 
 For renderable garden rings, test interior intersections and containment against neighboring gardens and building footprints, and test road centerlines separately. Shared boundary edges between adjacent plots are valid and must not trigger the overlap guard. Keep roads' carriageway and kerb buffers distinct from centerline tests; a clear centerline check does not certify road-edge clearance. Do not compare gardens with parcel envelopes, which intentionally contain the garden.
+
+
+## Council pack with a candidate plan sheet
+
+When a committee pack exposes the plan image itself, record the exact application, report date, proposed condition number, drawing number/revision, sheet title-block date, and the page’s schedule heading separately. A P4 title block beside a P3 schedule heading is a revision conflict until reconciled. An officer report and late sheet show recommended conditions, not necessarily the final decision. Keep an earlier reserved-matters case for part of the same parcel separate from a later neighboring permission; shared parcel names do not prove plot identity. Review late-sheet overrides such as deleted parking spaces and turning conditions against the base plan. Check any accuracy, no-consultation or financial-use disclaimer before using schedule values; never promote type-level Sq.ft figures to per-unit measured areas without a stated basis and exact plot crosswalk.
