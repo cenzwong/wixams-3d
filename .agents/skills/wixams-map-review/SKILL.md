@@ -427,3 +427,8 @@ After adding a matched but method-unclear listing area as an opt-in reference, v
 ## Planning drawing application scope
 
 Before treating an approved drawing list as evidence for a map revision, bind the drawing to the exact planning application, decision and red-line extent. A drawing number appearing in one reserved-matters condition does not establish that the same revision governed a separately approved parcel application. Keep each application’s plan schedule, site scope and model crosswalk separate; use plan IDs from adjacent or later applications only as retrieval leads until the geometry and parcel identity are confirmed.
+
+
+## Developer marketing site plans
+
+A first-party developer site plan can support a candidate plot-label or parcel-context cross-check when the exact development and dated source are clear. It cannot establish approved footprints, private garden ownership, parking allocation, road or kerb geometry, tenure, or planning revision when the publisher calls the layout illustrative or subject to change. Keep this evidence class separate from council-approved schedules and measured controls; preserve the URL, observation date and disclaimer. Never move mapped geometry to make it agree with an illustrative marketing layout.

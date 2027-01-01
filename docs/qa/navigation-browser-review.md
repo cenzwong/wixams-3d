@@ -208,3 +208,10 @@ This verifies responsive emulation and browser keyboard behavior. It does not ve
 Navigation browser [run #34](https://github.com/cenzwong/wixams-3d/actions/runs/53061837886) passed at 390 × 844 and 1440 × 844. In the mobile SVG check, clearing the plot-matching filter displayed more than 30 budget results. The test focused “Show more”, activated it with Enter and asserted focus remained on the replacement pagination control within the result list. The implementation focuses the newly created “Show more” button after each page; on the final page it focuses the first newly added result because no pagination control remains.
 
 Pages [run #574](https://github.com/cenzwong/wixams-3d/actions/runs/53061837868) passed data-check, the full test suite, build and deployment. This verifies browser keyboard behavior only; screen-reader acceptance remains separate. No price or area evidence changed.
+
+
+## Live SVG developer-picker and history check · 1 January 2027
+
+In the deployed Cloud Chrome route, the actual renderer was exposed as “Wixams 2D Vector Map fallback.” From the Abbey Royal Gardens plot route, keyboard input on the development picker selected Taylor Wimpey · Cromwell Place, then Tilia Homes · Greenway View · Tilia. The hash changed to `place=parcel-cromwell-place-tw` and then `place=parcel-tilia-greenway-view`; the breadcrumb showed Greenway View. The Tilia plot picker exposed Plot 129 · The Wickmere and the grouped “Plots 130–138 · Hollingford House (9 Apartments)” record. Browser Back restored the Taylor Wimpey selection and Forward restored Tilia with the same breadcrumb and plot list.
+
+This is a live desktop-browser SVG keyboard/history check, not a complete town-to-village walk-through. It does not establish WebGL/GPU rendering, physical touch, screen-reader behavior or moving-camera performance. No plan geometry changed. Verified destination: [Tilia Homes · Greenway View · Tilia](https://cenzwong.github.io/wixams-3d/#cv=source-plans&dim=2d&fallback=svg&place=parcel-tilia-greenway-view&proposed=1&fences=0).

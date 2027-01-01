@@ -1271,3 +1271,10 @@ The [Bedford Borough application summary](https://publicaccess.bedford.gov.uk/on
 ## M1 · Plot 24 variant lead · 1 January 2027
 
 A now-off-market [OnTheMarket listing](https://www.onthemarket.com/details/19743291/) names Plot 24 / The Stirling as a two-bedroom apartment at Willow Grove. The tenure is unspecified and the publisher link goes to the development overview. This is a third-party lead only; no image, floor plan, price, type mapping or area was added. DWH's current feed does not identify plots 23–28. M1 remains open for the matching first-party schedule, exact local elevation/plan and confirmed image rights.
+
+
+## Evidence update · 1 January 2027
+
+ChatGPT Search found Barratt Homes’ current Willow Grove page listing an R8/R9 site plan, but the publisher says development layouts are illustrative, for general guidance and subject to change, including planning changes. Use it for plot-label/context cross-checks only; it does not establish approved boundaries, parking, road alignment or survey controls. Exact 04695 searches surfaced no separate approved-sheet schedule, which is a retrieval limitation rather than evidence that the record is absent. The 0233 council-hosted drawing remains a post-decision sketch/P3 schedule with a P4 title block and is not promoted to approved geometry. R8/R9 geometry stays unchanged. See [source retrieval review](qa/r8-r9-source-retrieval-review.md).
+
+A live Cloud Chrome keyboard check confirmed the deployed SVG developer picker changed from Taylor Wimpey · Cromwell Place to Tilia Homes · Greenway View · Tilia, updated the hash, and restored Taylor/Tilia with Back/Forward. The renderer was the 2D SVG fallback. This supports the picker/history path only; physical touch, screen reader, hardware WebGL and moving-camera checks remain open. See [navigation review](qa/navigation-browser-review.md).
