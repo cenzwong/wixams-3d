@@ -1184,3 +1184,8 @@ The CSV is [the November 2026 HMLR lookup file](https://price-paid-data.publicda
 ## Official EPC register cross-check · 1 January 2027
 
 The official public EPC Register now confirms apartment 214 as a top-floor flat with 71 m² total floor area and apartment 247 as a mid-floor flat with 91 m². Certificate pages show exact unit address and postcode, but no bedrooms, tenure or measurement basis. They are ExtraCare retirement-village units, not the Tilia Greenway View GV-APT-HOLLINGFORD block (plots 130–138). Keep both as S1 candidates only; do not write either area into mapped plot data or B1 £/ft². The official EPC API requires a bearer token, and government guidance warns that UPRN matches for flats can be missing or wrong. Details: [comparable-sales review](qa/comparable-sales.md) and [area review](qa/area-and-block-review.md). No eligible sample or mapped-area coverage changed.
+
+
+## Reusable evidence-join rule · 1 January 2027
+
+Updated the [map-review skill](../.agents/skills/wixams-map-review/SKILL.md) with a reproducible transaction / UPRN / EPC / mapped-plot check. It keeps HMLR lookup keys, EPC total floor area, bedroom count, tenure, plot identity and measurement basis as separate facts and preserves the cautions identified in the S1/B1 review. No sales or area data changed.

@@ -1149,3 +1149,8 @@ The CSV is [the November 2026 HMLR lookup file](https://price-paid-data.publicda
 ## Official EPC register cross-check · 1 January 2027
 
 Official register pages now confirm 214 Wixams Retirement Village as a top-floor flat with 71 m² EPC total floor area and 247 as a mid-floor flat with 91 m². These are exact-address candidate facts only: neither EPC page states bedrooms, tenure or area basis. They are in ExtraCare, outside the mapped Tilia GV-APT-HOLLINGFORD block (plots 130–138), so no mapped plot area or £/ft² value changed. Government guidance cautions against relying on EPC UPRNs alone, especially for flats; the EPC API requires a GOV.UK One Login bearer token. S1 remains at zero eligible transactions; B1 remains blocked on plot-specific mapped areas/basis/tenure. Full evidence: [sales review](qa/comparable-sales.md), [area review](qa/area-and-block-review.md).
+
+
+## Reusable evidence-join rule · 1 January 2027
+
+Updated the [map-review skill](../.agents/skills/wixams-map-review/SKILL.md) with a reproducible transaction / UPRN / EPC / mapped-plot check. It keeps HMLR lookup keys, EPC total floor area, bedroom count, tenure, plot identity and measurement basis as separate facts and preserves the cautions identified in the S1/B1 review. No sales or area data changed.

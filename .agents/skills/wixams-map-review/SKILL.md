@@ -359,3 +359,16 @@ Search results for a common home name or development word can point to another b
 ## Budget result pagination
 
 When a “Show more” button is replaced after activation, preserve keyboard focus. Move it to the replacement “Show more” control; when the final page has no replacement, move it to the first newly appended result. Verify with a list longer than one page, keyboard activation and a rendered browser workflow. Keep actual screen-reader acceptance as a separate check.
+
+
+## Transaction and EPC identity joins
+
+For comparable sales or area evidence, keep each identity claim separate. HM Land Registry Price Paid transactions establish recorded transaction fields; Standard Price Paid and Additional Price Paid remain distinct. A leasehold flag is not proof of unit-level tenure or full-market eligibility. Record the transaction ID, exact address, postcode, class and date before matching other evidence.
+
+The HM Land Registry transaction-ID / UPRN lookup, published for monthly data from 28 August 2026, supplies a stable join key only. Record the exact CSV vintage and required attribution. It does not add address, bedroom count, property type, tenure or floor-area basis.
+
+A public EPC certificate can confirm its displayed exact address, property type and total floor area. Record the certificate URL, number, date, and the field name exactly as published. Do not call its total floor area an internal-area measurement when the certificate does not state that basis. The public EPC API requires a GOV.UK One Login bearer token. Official guidance says EPC UPRNs may be absent, wrong, non-unique or updated; flats are especially difficult to match. Use exact address and postcode as a cross-check and never treat a UPRN alone as definitive identity.
+
+Before using an EPC area for a mapped home, match the certificate to the exact mapped dwelling through an official plan or plot schedule. A same-town or same-block certificate is not plot-specific evidence. Keep bedrooms, tenure and price basis as separate gates for a comparable sale; do not fill one from another field. Leave production area and comparable inputs unchanged when any gate is missing.
+
+Sources: [HMLR UPRN lookup](https://www.gov.uk/government/statistical-data-sets/transaction-unique-identifier-and-uprn-look-up-table-dataset) · [EPC UPRN limitations](https://get-energy-performance-data.communities.gov.uk/guidance/unique-property-reference-numbers) · [EPC API guidance](https://get-energy-performance-data.communities.gov.uk/guidance/energy-certificate-data-apis).
