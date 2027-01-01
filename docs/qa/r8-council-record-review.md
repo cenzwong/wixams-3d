@@ -119,3 +119,8 @@ ChatGPT Search surfaced the Houghton Conquest Parish Council's [September 2022 m
 The Parish Council's [September 2023 agenda](https://houghtonconquest-pc.gov.uk/wp-content/uploads/2023/09/hcagendaSept23.pdf#page=1) identifies CB/23/02443/VOC as a proposed variation of Condition 11 under CB/20/04133/RM, to accommodate house-type substitutions across Parcels R1a, R6, R7, R8 and R9. The agenda documents the application scope, not its decision or final replacement-plan schedule. The indexed CB/26/00303/NMA is separately described as an approved garden-detail change for plots 29–32, but its drawing and parcel/model-ID crosswalk remain unavailable.
 
 A fresh exact-number Search pass for the 0237–0239 boundary/surface sheets, 0244–0246 parking sheets, 0247 garden sheet and 0248 highways sheet returned the 2021 committee-report schedule, not the plan images. The schedule therefore identifies what to retrieve but does not resolve the source blocker. Next gate: read the final CB/20/04133/RM decision and any CB/23/02443/VOC replacement-plan schedule, obtain the actual sheets, then map their printed plot labels to stable model IDs and register against independent controls. No geometry or plot-level area was changed from this search.
+
+
+## CBC public-viewer access retry · 1 January 2027
+
+Cloud Chrome navigation to the Central Bedfordshire public viewer for CB/20/04133/RM returned HTTP 403 and the visible text “Your request was blocked”. One reload returned the same page. This is an access denial on the public viewer, separate from the HTTP 503 on PlantTech Systemkey 646423; it does not establish that the planning record or drawings are absent. No decision or attachment was read.

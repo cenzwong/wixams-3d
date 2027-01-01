@@ -1,3 +1,7 @@
+## CBC public-viewer access retry · 1 January 2027
+
+Cloud Chrome navigation to the Central Bedfordshire public viewer for CB/20/04133/RM returned HTTP 403 and the visible text “Your request was blocked”. One reload returned the same page. This is an access denial on the public viewer, separate from the HTTP 503 on PlantTech Systemkey 646423; it does not establish that the planning record or drawings are absent. No decision or attachment was read.
+
 ## R8/R9 source checkpoint · 1 January 2027
 
 The Council's 2 November 2021 officer report for CB/20/04133/RM names proposed layout sheets 0230–0233 D5-P4, boundary/surface sheets 0237–0239 D5-P4, parking 0244–0246 D5-P4, Garden Areas 0247 D5-P3 and Adaptable Highways 0248 D5-P3. This is a retrieval index, not the final approved schedule or sheet images. Houghton Conquest Parish Council's 2022 minutes report a separate CB/22/02553/RM approval for two R8 dwellings. Its 2023 agenda identifies CB/23/02443/VOC as a proposed Condition 11 variation for house-type substitutions across R1a/R6/R7/R8/R9; its final schedule is unread. Exact-number searches returned the committee report, not the sheets. The official 646423 council record still returns HTTP 503. Keep geometry unchanged pending the decision and variation schedules, actual sheets, printed-plot/model crosswalk and independent registration controls. See [R8 council review](qa/r8-council-record-review.md).
