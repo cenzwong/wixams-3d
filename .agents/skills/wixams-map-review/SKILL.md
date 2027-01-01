@@ -423,3 +423,7 @@ Do not add partial room dimensions as a whole-home internal area or sum them to 
 ## Release check for a listing-area reference
 
 After adding a matched but method-unclear listing area as an opt-in reference, verify the deployed data and the live selected-plot card separately. The card must retain the reference label, source link and every material caveat (status, guidance-only measurement, missing scope/method); the verified internal-area field must remain unset. With no matched price input, confirm the plot and £/ft² stay unknown even when reference-area mode is selected. Inspect the rendered card for readable wrapping, and record the actual renderer and route. Treat CI, browser automation, manual visual review, screen-reader use, physical touch and GPU/WebGL walking checks as distinct evidence; passing one does not imply the others.
+
+## Planning drawing application scope
+
+Before treating an approved drawing list as evidence for a map revision, bind the drawing to the exact planning application, decision and red-line extent. A drawing number appearing in one reserved-matters condition does not establish that the same revision governed a separately approved parcel application. Keep each application’s plan schedule, site scope and model crosswalk separate; use plan IDs from adjacent or later applications only as retrieval leads until the geometry and parcel identity are confirmed.
