@@ -84,7 +84,7 @@ Named developer/type/variant groups: 103. Groups with at least one publisher lin
 | David Wilson Homes | Parkin | Unknown | 3/3 | [David Wilson Homes](https://www.dwh.co.uk/new-homes/dev-002640-the-waterside/plot-1-h91121/) · Publisher link only |
 | David Wilson Homes | Wilford | Unknown | 3/3 | [David Wilson Homes](https://www.dwh.co.uk/range/the-wilford/) · Publisher link only |
 | David Wilson Homes | Wincham 2 | Unknown | 4/4 | [David Wilson Homes](https://www.dwh.co.uk/new-homes/dev-002657-the-watlings-at-towcester/) · Publisher link only |
-| David Wilson Homes | Wixams Falkirk | Unknown | 0/1 | No catalogue link; the official current feed checked 1 January 2027 lists houses at other plots only and does not establish the old flat variants. See the reviewed gap below. |
+| David Wilson Homes | Wixams Falkirk | Unknown | 0/1 | No catalogue link |
 | Hopkins Homes | The Appleton | Unknown | 2/2 | [Hopkins Homes](https://www.hopkinshomes.co.uk/media/s4hlhq4q/59267_hopkins-homes_abbots-vale_brochure-webfile_nh_v5.pdf#page=29) · Publisher link only |
 | Hopkins Homes | The Barnston | Unknown | 5/5 | [Hopkins Homes](https://www.hopkinshomes.co.uk/developments/bedfordshire/wixams/hopkins-homes-at-wixams/the-barnston-35/) · Publisher link only |
 | Hopkins Homes | The Brundon | Unknown | 4/4 | [Hopkins Homes](https://www.hopkinshomes.co.uk/developments/bedfordshire/wixams/hopkins-homes-at-wixams/the-brundon-28/) · Publisher link only |
@@ -117,5 +117,5 @@ These gaps have been checked against the current publisher pages. Keep them unli
 | Developer | Type | Plots | Review |
 | --- | --- | ---: | --- |
 | Barratt Homes | Oxford | 2 | Two Willow Grove plot records are named Oxford, but the current search did not surface an accessible first-party type page for this exact home. Keep the existing plot links as evidence; do not substitute another Barratt home. [Publisher page](https://www.barratthomes.co.uk/new-homes/dev001355-willow-grove/) |
-| David Wilson Homes | Wixams Falkirk | 1 | The mapped record is a two-bedroom apartment group. The 1 January 2027 official “Available Homes” feed lists plots 233, 231, 225, 188, 180, 162, 169, 224, 223, 60 and 165 as three- to five-bedroom houses, with no plots 23–28. This is a current-feed snapshot, not proof of historical absence; no exact apartment variant or plot-linked floor plan is available. [Publisher page](https://www.dwh.co.uk/new-homes/dev001897-willow-grove/) |
+| David Wilson Homes | Wixams Falkirk | 1 | This mapped record is a two-bedroom apartment group. Its old plot page resolves to the current Willow Grove overview, which lists three-, four- and five-bedroom homes; no matching apartment resource was found. [Publisher page](https://www.dwh.co.uk/new-homes/dev001897-willow-grove/) |
 | Taylor Wimpey | Cromwell Place ancillary building | 3 | These three records are garages, not residential home types. They need no house-image resource. [Publisher page](https://www.taylorwimpey.co.uk/new-homes/wixams/cromwell-place-at-wixams) |
