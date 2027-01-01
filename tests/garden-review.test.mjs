@@ -83,7 +83,7 @@ test('self-intersecting or degenerate garden rings are withheld from scene and f
       },
       {
         id: 'bow-tie', reviewStatus: 'indicative', plotId: 'P-2',
-        sourceSheet: 'approved-plan.jpg', pts: [[0, 0], [2, 2], [0, 2], [2, 0]],
+        sourceSheet: 'approved-plan.jpg', pts: [[0, 0], [3, 2], [0, 3], [2, 0]],
       },
       {
         id: 'zero-area', reviewStatus: 'indicative', plotId: 'P-3',

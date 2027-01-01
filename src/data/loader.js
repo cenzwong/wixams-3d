@@ -56,7 +56,7 @@ function segmentsIntersect(a, b, c, d) {
   const o2 = orientation(a, b, d);
   const o3 = orientation(c, d, a);
   const o4 = orientation(c, d, b);
-  if (o1 !== o2 && o3 !== o4) return true;
+  if (o1 * o2 < 0 && o3 * o4 < 0) return true;
   return (o1 === 0 && pointOnSegment(c, a, b)) ||
     (o2 === 0 && pointOnSegment(d, a, b)) ||
     (o3 === 0 && pointOnSegment(a, c, d)) ||
