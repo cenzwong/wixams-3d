@@ -16,7 +16,7 @@ Navigation browser run [30](https://github.com/cenzwong/wixams-3d/actions/runs/5
 
 ## N1 mobile viewport review · 31 December 2026, 23:06 UTC
 
-At 390 × 844 in Chrome DevTools device emulation, the deployed `dim=3d` route mounted SVG fallback. Whole Town → Village 3 · Cromwell Place → Greenway View → Tilia Homes → Plot 129 completed through the accessible pickers. The detail card fit, document/body dimensions matched the viewport, and Back/Forward/reload restored selection and breadcrumb. The map label “Greenway View · Tilia” was clipped at the left edge, failing the mobile legibility criterion. This is emulated layout, not physical touch. No code or geometry changed. See [browser review](qa/navigation-browser-review.md); N1 remains open for the clipped label and physical/device checks.
+This was the initial 390 × 844 Chrome DevTools emulation pass, before the label-framing fix. It found the “Greenway View · Tilia” map label clipped at the left edge. The subsequent [post-fix responsive review](#n1-post-fix-responsive-review--31-december-2026) confirmed that the label is fully suppressed at the edge while the picker and breadcrumb keep the complete location name. Keep the failed observation here as regression history; the current N1 gaps are physical touch, screen-reader, hardware WebGL and moving-camera checks, not the label-framing defect. See the [browser review](qa/navigation-browser-review.md).
 
 ## Parcel 3.4 approval and Abbey elevation review · 31 December 2026
 
