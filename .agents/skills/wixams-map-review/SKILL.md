@@ -410,3 +410,8 @@ Treat “SOLD STC”, “sale agreed” and “under offer” as marketing state
 ## Adjacent condition, variation and amendment records
 
 Keep each later variation, non-material amendment and condition discharge tied to its own parent permission, conditions, site extent and decision. A parish agenda can identify the scope of an application but does not establish its decision or approved replacement-plan schedule. If exact-number searches find only the committee report that named a drawing, record that result as an index lead; do not describe the sheet as obtained or approved.
+
+
+## Partial room dimensions and whole-home area
+
+Do not add partial room dimensions as a whole-home internal area or sum them to estimate one. Use a unit-level area only when a matched plan or certificate gives the complete measured area and its basis. Preserve room dimensions as separate source facts, retain the publisher's guidance caveat, and keep £/ft² unknown when total area is absent.

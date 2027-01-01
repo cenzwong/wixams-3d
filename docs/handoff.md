@@ -1,3 +1,7 @@
+## Abbey plan dimensions check · 1 January 2027
+
+The current first-party [The Usher A page](https://www.abbeynewhomes.co.uk/developments/royal-gardens/housetypes/rg-the-usher-a/) lists Plot 29 as available at £365,000 and provides room dimensions only; it gives no total internal area or whole-home measurement basis and says its dimensions are guidance. The [The Bower page](https://www.abbeynewhomes.co.uk/developments/royal-gardens/housetypes/rg-the-bower/) lists Plot 19 at £315,000 and has a plan image but no numeric whole-home area. Keep both £/ft² results unknown; do not sum selected room dimensions into a whole-home area. Images remain publisher resources with no reuse permission established.
+
 ## CBC public-viewer access retry · 1 January 2027
 
 Cloud Chrome navigation to the Central Bedfordshire public viewer for CB/20/04133/RM returned HTTP 403 and the visible text “Your request was blocked”. One reload returned the same page. This is an access denial on the public viewer, separate from the HTTP 503 on PlantTech Systemkey 646423; it does not establish that the planning record or drawings are absent. No decision or attachment was read.
