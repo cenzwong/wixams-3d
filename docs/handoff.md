@@ -1,3 +1,11 @@
+## DWH Plot 22 type evidence and verification gate · 1 January 2027
+
+The indexed first-party [Plot 22 page](https://www.dwh.co.uk/new-homes/dev001897-willow-grove/plot-22-h751822/) identifies a two-bedroom Easthorpe maisonette; opening the exact URL redirects to the Willow Grove overview. Prepared data changes correct that stable property form, keep price/status on the 25 December feed snapshot, and add no floor area or media. The Plot 165 enrichment map is corrected to unitCount 1 and the digitised-input manifest is updated. Issues [#6](https://github.com/cenzwong/wixams-3d/issues/6) and [#8](https://github.com/cenzwong/wixams-3d/issues/8) remain open.
+
+Local verification in an isolated full-repository copy: reproducible data check passed; build passed; price-evidence tests 12/12; full Node tests 60/64. Four tests require Python child-process spawning and hit sandbox EPERM; their direct Python equivalents passed. The main ref update was automatically rejected because full CI verification is incomplete. The candidate code/data commit is not on main. Next: rerun the full Node suite in a runner that permits child processes, check Pages CI and deployment, then publish. Do not represent the Plot 22 correction as live until that succeeds.
+
+A fresh ChatGPT Search pass surfaced no final approval notice or separate approved-plan schedule for CB/20/04133/RM or CB/20/04695/RM. The 0233 Council committee-pack sheet retains its P4 title/P3 schedule conflict and disclaimer. Geometry and parking remain unchanged; continue G1–G3 only after the exact decision/drawing schedule and plot crosswalk are available. See [issue #3](https://github.com/cenzwong/wixams-3d/issues/3) and [R8 review](qa/r8-council-record-review.md).
+
 ## B1 · budget sorting regression · 1 January 2027
 
 Added coverage for ascending and descending £/ft² ordering, price ordering, and placing records with unknown unit area after records with known rates. The test commit [423f6b5](https://github.com/cenzwong/wixams-3d/commit/423f6b5806ec945f9c2d0aefb45fc31b8e898ddf) passed [Pages run 603](https://github.com/cenzwong/wixams-3d/actions/runs/53082022314): data check, test suite, build and deploy. This verifies the sorting function; combined live-panel, pin, device and assistive-technology acceptance remains open.

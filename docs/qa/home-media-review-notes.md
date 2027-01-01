@@ -128,3 +128,8 @@ Sources: [Redrow The Oxford brochure page](https://assets.barratthomes.co.uk/pdf
 ## Official DWH available-homes snapshot · 1 January 2027
 
 ChatGPT Search opened the official [Willow Grove page](https://www.dwh.co.uk/new-homes/dev001897-willow-grove/) today. Its “Available Homes” section lists plots 233, 231, 225, 188, 180, 162, 169, 224, 223, 60 and 165 as three-, four- or five-bedroom houses; it does not list the third-party Wixams Falkirk candidates 23–28. This is a dated current-sales-feed observation only. It does not establish that the flats were never published, and the page does not identify an exact apartment variant, elevation or plot-linked floor plan. Keep the Wixams Falkirk media association unassigned. No image was copied.
+
+
+## DWH Plot 22 property-form evidence · 1 January 2027
+
+ChatGPT Search returned the exact first-party [DWH Plot 22 page](https://www.dwh.co.uk/new-homes/dev001897-willow-grove/plot-22-h751822/) as Easthorpe, two bedrooms, maisonette, sold. The page now redirects to the generic [Willow Grove overview](https://www.dwh.co.uk/new-homes/dev001897-willow-grove/), so use the indexed result as dated identity/type evidence only. Do not refresh its 25 December price/status snapshot, infer a whole-home area, or reuse the page images. The source link does not establish image rights or the exact elevation/floor-plan variant. The prepared mapping changes only the property form from House to Maisonette; media coverage remains unresolved.

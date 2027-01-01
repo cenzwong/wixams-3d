@@ -396,3 +396,8 @@ When a committee pack exposes the plan image itself, record the exact applicatio
 ## Budget sorting regression checks
 
 When filtering by budget and £/ft², keep exact and possible results separate and verify three things together: ascending and descending rate order, price order, and placement of unknown-area records after known-rate records. Use stable plot IDs as the tie-breaker. A unit-test pass verifies sorting logic; it does not replace rendered panel/list/map synchronization checks or device accessibility review.
+
+
+## Indexed first-party plot pages that redirect
+
+When ChatGPT Search returns an exact developer plot page but opening that URL redirects to a development overview, record the original plot URL, the date the indexed result was observed, and the redirect behavior. Use the indexed result only for exact stable identity or property-form fields it names. Do not treat it as a current availability or asking-price check; do not infer area, variant, image rights, or planning geometry from it. Keep each field tied to its own source and leave unsupported fields unchanged.
