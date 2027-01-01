@@ -94,7 +94,7 @@ ABBEY_HOUSE_TYPE_EVIDENCE = {
             "min": 807,
             "max": 807,
             "unit": "ft²",
-            "basis": "Compass Elevation's OnTheMarket listing names Plot 129, The Bower A and advertises 807 sq ft. It marks the home Sold STC/no longer on market and says all measurements are guidance only; no measurement method or full-area scope is stated. Display-only reference, not a verified internal area. No matched current price is available, so £/ft² remains unknown.",
+            "basis": "Compass Elevation advertises 807 sq ft for Plot 129 / The Bower A. Listing is Sold STC/no longer on market; measurements are guidance only and no measurement method is stated. Reference only, not a verified internal area.",
             "sources": ["https://www.onthemarket.com/details/17353660/"],
         },
     },

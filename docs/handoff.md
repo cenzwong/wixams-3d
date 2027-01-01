@@ -1,6 +1,6 @@
 ## B1 Plot 129 reference-area follow-up · 1 January 2027
 
-The exact Plot 129 / The Bower A listing provides an 807 sq ft marketing reference, but its page is no longer on the market, says Sold STC, and warns that measurements are guidance only without stating a measurement method. The generated map stores it in opt-in `areaReference` only; `internalArea`, price and £/ft² remain unknown. See the [area review](qa/area-and-block-review.md#abbey-plot-129-listing-area-reference--1-january-2027). The automated regression verifies this boundary. B1 remains open for a verified unit-area basis, a matched price snapshot and tenure.
+The exact Plot 129 / The Bower A listing provides an 807 sq ft marketing reference, but its page is no longer on the market, says Sold STC, and warns that measurements are guidance only without stating a measurement method. The generated map stores it in opt-in `areaReference` only; `internalArea`, price and £/ft² remain unknown. See the [area review](qa/area-and-block-review.md#abbey-plot-129-listing-area-reference--1-january-2027). The automated regression verifies this boundary. A live SVG browser review confirmed the reference and caveat render on the selected Plot 129 card; the long note was shortened while the full source explanation stays in the area review. B1 remains open for a verified unit-area basis, a matched price snapshot and tenure.
 
 ## R8 garden amendment recheck · 1 January 2027
 
